@@ -101,9 +101,9 @@ def o02():
     loop_field('c4l2-o02-d.svg', 'into', 'مقدار المجال B يتزايد')
     # e: حلقة مربعة تُسحب خارج منطقة مجال داخل في الورقة
     w, h = 520, 270; b = f'<rect x="20" y="30" width="270" height="210" fill="#f1f8f3" stroke="{FIELD}" stroke-width="1.5" stroke-dasharray="6 5"/>'
-    b += grid(45, 55, 285, 215, 'into', clear=((215, 85, 300, 185),))
+    b += grid(45, 55, 265, 215, 'into', clear=((215, 85, 300, 185),))
     b += f'<rect x="230" y="85" width="120" height="100" fill="none" stroke="{COPPER}" stroke-width="6"/>'
-    b += grid(255, 115, 285, 155, 'into', dx=30, dy=40)
+    b += grid(252, 115, 274, 155, 'into', dx=22, dy=40)
     b += ARROW(365, 135, 440, 135, C_VEL, 3) + lab_v(402, 122) + lab_B(40, 22, 'B', 18)
     b += T(155, 262, 'منطقة المجال', 13, color=MUTED) + T(420, 230, 'لا مجال هنا', 13, color=MUTED)
     C('c4l2-o02-e.svg', w, h, b)
@@ -148,11 +148,12 @@ def o04():
     b += f'<polygon points="200,200 230,120 260,200" fill="{IRON_L}" stroke="{INK}" stroke-width="1.5"/>' + RECT(150, 200, 160, 14, INK, IRON_L, 1.5)
     b += L(70, 115, 400, 115, INK, 5) + DOT(230, 117, 5)
     b += L(70, 115, 70, 150, INK, 1.5) + f'<path d="M 30 150 L 110 150 L 100 162 L 40 162 Z" fill="{IRON_L}" stroke="{INK}" stroke-width="1.5"/>' + T(70, 185, 'الكفة', 13, color=MUTED)
-    b += RECT(400, 95, 10, 50, INK, '#b0b7c1', 1.5)
-    b += RECT(355, 60, 40, 30, INK, NRED, 1.5) + T(375, 81, 'N', 15, color='#fff', weight='bold')
-    b += RECT(355, 150, 40, 30, INK, SBLUE, 1.5) + T(375, 171, 'S', 15, color='#fff', weight='bold')
-    b += ARROW(440, 90, 440, 150, FIELD, 2) + lab_B(458, 125)
-    b += T(470, 60, 'صفيحة فلزية', 13, color=MUTED) + L(440, 64, 412, 100, MUTED, 1)
+    # الصفيحة معلقة تحت طرف الذراع، والقطبان على جانبيها فيكون المجال أفقيًّا عموديًّا على حركتها الرأسية (كالشكل 12-4)
+    b += RECT(396, 118, 10, 54, INK, '#b0b7c1', 1.5)
+    b += RECT(350, 125, 40, 40, INK, NRED, 1.5) + T(370, 151, 'N', 15, color='#fff', weight='bold')
+    b += RECT(412, 125, 40, 40, INK, SBLUE, 1.5) + T(432, 151, 'S', 15, color='#fff', weight='bold')
+    b += ARROW(355, 190, 447, 190, FIELD, 2) + lab_B(401, 212)
+    b += T(470, 70, 'صفيحة فلزية', 13, color=MUTED) + L(450, 76, 406, 128, MUTED, 1)
     C('c4l2-o04-balance.svg', w, h, b)
     # حلقتان من الألومنيوم على قلب حديدي لملف يمر فيه تيار متناوب
     w, h = 520, 300; b = ''
