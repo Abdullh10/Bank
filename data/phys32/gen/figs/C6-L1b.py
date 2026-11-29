@@ -170,8 +170,8 @@ def ke(f, f0): return H_EV * (f - f0)
 
 
 def o13():
-    f0 = 5.0; pts = [6.5, 8.0, 9.5, 11.0]
-    graph('c6l1-o13-graph.svg', [{'pts': [(f0, 0), (12, ke(12, f0))], 'color': WAVE, 'w': 2.6}], (3, 12), (0, 3), XL, YL, 1, 0.5,
+    f0 = 4.0; pts = [5.5, 7.0, 8.5, 10.0]
+    graph('c6l1-o13-graph.svg', [{'pts': [(f0, 0), (f0 + 3 / H_EV, 3)], 'color': WAVE, 'w': 2.6}], (3, 12), (0, 3), XL, YL, 1, 0.5,
           w=560, h=380, extra=xlab(), marks=[(f, ke(f, f0), '') for f in pts])
     # فلزان A وB: خطان متوازيان
     fa, fb = 4.4, 6.0; fa_end = fa + 3 / H_EV
@@ -190,6 +190,7 @@ def o14():
 
 if __name__ == '__main__':
     o08(); o09(); o10(); o13(); o14()
-    for f in (6.5, 8.0, 9.5, 11.0): print('G1', f, round(ke(f, 5.0), 3))
+    for f in (5.5, 7.0, 8.5, 10.0): print('G1', f, round(ke(f, 4.0), 3))
+    print('G1 end', 4.0 + 3 / H_EV)
     for f in (8.0, 9.5, 11.0): print('G3', f, round(ke(f, 7.0), 3))
     print('A end', 4.4 + 3 / H_EV, 'B at 12', ke(12, 6.0))

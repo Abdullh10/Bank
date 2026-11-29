@@ -91,17 +91,17 @@ def spectrum(name, curves, band=True, w=600, h=410):
     L0, R0, T0, B0 = 82, w - 30, 46, h - 64
     X = lambda x: L0 + x / 12 * (R0 - L0); Y = lambda y: B0 - y / 10 * (B0 - T0)
     b = ''
-    if band:  # منطقة الضوء المرئي (4.3–7.5) ×10^14 Hz بتدرج ألوان الطيف
+    if band:  # منطقة الضوء المرئي (4.5–7.5) ×10^14 Hz كالشكل 1-6 بتدرج ألوان الطيف
         b += ('<defs><linearGradient id="vis" x1="0" x2="1" y1="0" y2="0">'
               '<stop offset="0" stop-color="#e53935"/><stop offset="0.2" stop-color="#fb8c00"/><stop offset="0.38" stop-color="#fdd835"/>'
               '<stop offset="0.58" stop-color="#43a047"/><stop offset="0.8" stop-color="#1e88e5"/><stop offset="1" stop-color="#6a1b9a"/></linearGradient></defs>')
-        b += f'<rect x="{X(4.3):.1f}" y="{T0}" width="{X(7.5) - X(4.3):.1f}" height="{B0 - T0}" fill="#eef0f4"/>'
-        b += f'<rect x="{X(4.3):.1f}" y="{Y(2.0):.1f}" width="{X(7.5) - X(4.3):.1f}" height="{B0 - Y(2.0):.1f}" fill="url(#vis)" opacity="0.55"/>'
+        b += f'<rect x="{X(4.5):.1f}" y="{T0}" width="{X(7.5) - X(4.5):.1f}" height="{B0 - T0}" fill="#eef0f4"/>'
+        b += f'<rect x="{X(4.5):.1f}" y="{Y(2.5):.1f}" width="{X(7.5) - X(4.5):.1f}" height="{B0 - Y(2.5):.1f}" fill="url(#vis)" opacity="0.55"/>'
     for k in range(13): b += L(X(k), T0, X(k), B0, GRID, 1)
     for k in range(11): b += L(L0, Y(k), R0, Y(k), GRID, 1)
     if band:
-        b += L(X(4.3), T0 - 14, X(4.3), B0, MUTED, 1.4, '6 4') + L(X(7.5), T0 - 14, X(7.5), B0, MUTED, 1.4, '6 4')
-        b += T((X(0) + X(4.3)) / 2, T0 - 18, 'تحت حمراء', 14, color=INK) + T((X(4.3) + X(7.5)) / 2, T0 - 18, 'مرئي', 14, color=INK)
+        b += L(X(4.5), T0 - 14, X(4.5), B0, MUTED, 1.4, '6 4') + L(X(7.5), T0 - 14, X(7.5), B0, MUTED, 1.4, '6 4')
+        b += T((X(0) + X(4.5)) / 2, T0 - 18, 'تحت حمراء', 14, color=INK) + T((X(4.5) + X(7.5)) / 2, T0 - 18, 'مرئي', 14, color=INK)
         b += T((X(7.5) + X(12)) / 2, T0 - 18, 'فوق بنفسجية', 14, color=INK)
     b += L(L0, B0, R0, B0, INK, 2) + L(L0, B0, L0, T0, INK, 2)
     for k in range(13): b += L(X(k), B0, X(k), B0 + 5, INK, 1.5) + T(X(k), B0 + 20, str(k), 13, color=MUTED)
