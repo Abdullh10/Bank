@@ -228,7 +228,7 @@
    "solution_steps": [
     "$\\mathrm{q} = 2(1.60\\times10^{-19}\\ \\text{C}) = 3.20\\times10^{-19}\\ \\text{C}$",
     "$m = \\frac{\\mathrm{q}\\mathrm{B}^2r^2}{2\\mathrm{V}} = \\frac{(3.20\\times10^{-19})(0.040)^2(0.144)^2}{2(80.0)} = 6.64\\times10^{-26}\\ \\text{kg} \\approx 6.6\\times10^{-26}\\ \\text{kg}$",
-    "$N = \\frac{6.64\\times10^{-26}}{1.67\\times10^{-27}} \\approx 40$"
+    "عدد كتل البروتون $= \\frac{6.64\\times10^{-26}}{1.67\\times10^{-27}} \\approx 40$"
    ],
    "marks": [
     {

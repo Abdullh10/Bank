@@ -201,7 +201,8 @@ def o04():
     b += arc(150, yc + R1, R1, -90, -90 + math.degrees(math.asin(400 / R1)), INK, 2, '7 5')
     y3e = yc + R1 - R1 * math.cos(math.asin(400 / R1))
     b += T(x1e + 12, y3e + 16, '(3)', 15, 'start', weight='bold')
-    b += L(150, yc, 560, yc, INK, 2, '7 5') + T(572, yc + 6, '(4)', 15, 'start', weight='bold')
+    r4 = 55
+    b += arc(150, yc - r4, r4, 90, 0, INK, 2, '7 5', sweep=0) + T(212, yc - 60, '(4)', 15, 'start', weight='bold')
     b += ARROW(122, yc - 16, 150, yc - 16, C_VEL, 2.2, 9) + lab_v(136, yc - 24)
     C('c5l1-o04-paths.svg', 640, 330, b)
     # مقالي 1: أنبوب تومسون بعد تعديله: عكس المجال بين القطبين وإضافة غاز الهيدروجين
@@ -236,7 +237,7 @@ def o05():
     b += L(20, yc, 300, yc, ION, 3) + proton(32, yc - 22, 8)
     R = 120; b += arc(300, yc - R, R, 90, 0, ION, 2.8, sweep=0)
     b += L(300, yc - R, 300 + R * math.cos(math.radians(30)), yc - R + R * math.sin(math.radians(30)), INK, 1.8, '5 4')
-    b += RECT(366, yc - 116, 52, 26, '#fff', '#fff', 0) + T(372, yc - 98, 'r = ?', 15, 'start', italic=False)
+    b += RECT(354, yc - 118, 52, 26, '#fff', '#fff', 0) + T(360, yc - 100, 'r = ?', 15, 'start', italic=False)
     b += T(160, yc - 66, 'E = 6.0×10^3 N/C', 14, italic=False) + T(160, yc + 80, 'B = 0.20 T', 14, color=C_FIELD)
     b += T(560, 30, 'B = 0.20 T', 14, 'end', color=C_FIELD)
     C('c5l1-o05-selector.svg', 600, 360, b)
