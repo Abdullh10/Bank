@@ -2,7 +2,7 @@ import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..')
 # رسوم الدرس 5-2 (الجزء a: الأهداف O01–O07): خصائص الموجة الكهرومغناطيسية، حسابات λ = c/f، الانتشار والهوائي،
 # طرق التوليد (دائرة الملف والمكثف، المحول والمضخم)، الكهرباء الإجهادية وبلورة الكوارتز.
 # اصطلاح الكتاب (الشكلان 5-5 و7-5 ص145 و148): المجال الكهربائي بنفسجي، والمجال المغناطيسي أخضر، والسرعة سهم أحمر؛
-# الرموز E وB وv في الشكل 7-5 مائلة (غير عريضة)، فتُرسم هنا كذلك. القوة سهم أزرق رمزه F مائل.
+# الرموز E وB وv في الشكل 7-5 مائلة (غير عريضة)، فتُرسم هنا كذلك؛ أما الشكل 5-5 فيطبع E وB قائمين عريضين. القوة سهم أزرق رمزه F مائل.
 import math
 
 C_E = '#6b3fa0'; C_B = '#1e8449'; QUARTZ = '#d9e6f2'; METAL = '#9aa5b4'
@@ -84,8 +84,9 @@ def o03_loops():
         a = math.radians(rot); qx, qy = ex + 78 * math.cos(a), ey + 78 * math.sin(a)
         tx, ty = math.cos(a + math.pi / 2), math.sin(a + math.pi / 2)
         b += ARROW(qx - 9 * tx, qy - 9 * ty, qx + 9 * tx, qy + 9 * ty, C_E, 2, 9)
-    b += lab(cx + ux * 185 + 12, cy + uy * 185 + 4, 'B', C_B)
-    b += lab(cx + ux * 60 - 70, cy + uy * 60 - 52, 'E', C_E)
+    # الشكل 5-5 ص145 يطبع الرمزين E وB قائمين عريضين (بخلاف الشكل 7-5 ص148 المائل)
+    b += T(cx + ux * 185 + 12, cy + uy * 185 + 4, 'B', 18, 'middle', C_B, 'bold')
+    b += T(cx + ux * 60 - 70, cy + uy * 60 - 52, 'E', 18, 'middle', C_E, 'bold')
     C('c5l2-o03-loops.svg', w, h, b)
 
 def ac_src(x, y, r=17):
@@ -105,7 +106,7 @@ def o03_antenna():
         b += ARROW(ax + bx, mid - 8, ax + bx, mid + 6, C_E, 2, 9)
     b += note(ax - 6, top - 14, 'الهوائي', 14, 'middle', INK)
     b += note(ax - 60, mid + 46, 'مصدر', 13, 'middle', INK) + note(ax - 60, mid + 63, 'متناوب', 13, 'middle', INK)
-    b += note(430, 300, 'خطوط المجال الكهربائي', 13, 'middle', C_E)
+    b += note(395, 305, 'خطوط المجال الكهربائي', 13, 'middle', C_E)
     C('c5l2-o03-antenna.svg', w, h, b)
 
 # ───────────── رموز الدوائر: ملف وأسلاك ومكثف
@@ -182,10 +183,10 @@ def o04_osc():
     b += f'<g transform="translate({2 * xs} 0) scale(-1 1)">' + coil_v(xs, ym - 30, ym + 30, 6, 10) + '</g>'
     for r in (34, 46):
         b += f'<ellipse cx="{(xs + xp) / 2:.1f}" cy="{ym}" rx="{r - 10}" ry="{r}" fill="none" stroke="{C_B}" stroke-width="1.4"/>'
-    b += L(xs, ym - 30, xs, yt - 20, INK, 2) + L(xs, yt - 20, 80, yt - 20, INK, 2) + L(80, yt - 20, 80, 230, INK, 2)
-    b += L(xs, ym + 30, xs, 180, INK, 2) + L(xs, 180, 200, 180, INK, 2) + L(200, 180, 200, 250, INK, 2) + L(200, 250, 230, 250, INK, 2)
+    # سلكا الملف الثانوي إلى مدخلي المضخم دون تقاطع
+    b += L(xs, ym - 30, xs, yt - 20, INK, 2) + L(xs, yt - 20, 80, yt - 20, INK, 2) + L(80, yt - 20, 80, 250, INK, 2) + L(80, 250, 230, 250, INK, 2)
+    b += L(xs, ym + 30, xs, 195, INK, 2) + L(xs, 195, 200, 195, INK, 2) + L(200, 195, 200, 230, INK, 2) + L(200, 230, 230, 230, INK, 2)
     # المضخم في الأسفل يعيد الإشارة إلى دائرة الملف والمكثف
-    b += L(80, 230, 230, 230, INK, 2)
     b += f'<polygon points="230,220 230,260 266,240" fill="#fff" stroke="{INK}" stroke-width="2"/>'
     b += L(266, 240, 470, 240, INK, 2) + L(470, 240, 470, yb, INK, 2) + L(470, yb, xc, yb, INK, 2)
     b += note(248, 282, 'مضخم', 13, 'middle', INK) + note(xc + 26, ym + 4, 'مكثف', 13, 'start', INK)
