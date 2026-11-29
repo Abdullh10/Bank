@@ -4,7 +4,7 @@ import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..')
 # رموز الفصل 6 مائلة (h، p، m، v، λ)، وفرق الجهد V قائم كما في المثال 3 ص178.
 import math
 
-WAVE = '#c0392b'; METAL = '#9aa4b1'; E_BLUE = '#2f6fb5'; ORANGE_A = '#e08a1e'
+BEAM = '#3d4a5c'; WAVE = '#c0392b'; METAL = '#9aa4b1'; E_BLUE = '#2f6fb5'; ORANGE_A = '#e08a1e'
 
 
 def electron(x, y, r=8):
@@ -58,19 +58,19 @@ def davisson():
     b += T((x0 + x1) / 2, 312, 'بلورة سميكة (ذرات مرتبة بنمط منتظم)', 12, color=MUTED)
     px, py = 260, yt
     b += f'<rect x="30" y="40" width="70" height="40" rx="6" fill="#eef2f8" stroke="{INK}" stroke-width="2"/>' + T(65, 65, 'مصدر', 13)
-    b += ARROW(100, 70, px - 4, py - 4, C_FORCE, 2.6, 11)
+    b += ARROW(100, 70, px - 4, py - 4, BEAM, 2.6, 11)
     for t in (0.35, 0.6):
         b += electron(100 + t * (px - 100), 70 + t * (py - 70) - 14, 6)
     b += T(120, 140, 'حزمة إلكترونات', 12, 'end', MUTED)
     for ang, w, dash in ((50, 1.4, '5 4'), (75, 3.6, ''), (100, 1.4, '5 4'), (125, 1.4, '5 4')):
-        a = math.radians(ang); L2 = 150 if w > 2 else 110
+        a = math.radians(ang); L2 = 160 if w > 2 else 110
         ex, ey = px + L2 * math.cos(a), py - L2 * math.sin(a)
-        b += (ARROW(px, py, ex, ey, C_FORCE, w, 12) if not dash else L(px, py, ex, ey, C_FORCE, w, dash))
+        b += (ARROW(px, py, ex, ey, BEAM, w, 12) if not dash else L(px, py, ex, ey, BEAM, w, dash))
     a = math.radians(75); dx_, dy_ = px + 172 * math.cos(a), py - 172 * math.sin(a)
     b += f'<rect x="{dx_ - 20:.1f}" y="{dy_ - 26:.1f}" width="40" height="26" rx="5" fill="#fff7e0" stroke="{INK}" stroke-width="2" transform="rotate(-15 {dx_:.1f} {dy_:.1f})"/>'
     b += T(dx_ - 32, dy_ - 8, 'كاشف', 13, 'end')
     b += f'<path d="M {px + 205 * math.cos(math.radians(40)):.1f} {py - 205 * math.sin(math.radians(40)):.1f} A 205 205 0 0 0 {px + 205 * math.cos(math.radians(135)):.1f} {py - 205 * math.sin(math.radians(135)):.1f}" fill="none" stroke="{MUTED}" stroke-width="1.2" stroke-dasharray="3 5"/>'
-    b += T(470, 40, 'يتحرك الكاشف', 12, 'end', MUTED) + T(470, 56, 'على هذا القوس', 12, 'end', MUTED)
+    b += T(474, 104, 'يتحرك الكاشف', 12, 'end', MUTED) + T(474, 120, 'على هذا القوس', 12, 'end', MUTED)
     save('c6l2-o02-davisson.svg', svg(480, 325, b))
 
 
@@ -146,7 +146,7 @@ def scale():
     for e, t, s in marks:
         b += L(X(e), y, X(e), y - 42, MUTED, 1.4, '4 3') + DOT(X(e), y, 4.5, INK) + T(X(e), y - 50, t, 12, color=INK)
     for e, t in ((-33.5, 'Q'), (-10.1, 'P')):
-        b += ARROW(X(e), y + 70 - 4, X(e), y + 8, C_FORCE, 2.4, 10) + T(X(e), y + 92, t, 17, color=C_FORCE, weight='bold')
+        b += ARROW(X(e), y + 70 - 4, X(e), y + 8, INK, 2.4, 10) + T(X(e), y + 92, t, 17, color=INK, weight='bold')
     save('c6l2-o05-scale.svg', svg(640, 230, b))
 
 
