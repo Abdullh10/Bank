@@ -163,16 +163,16 @@
  "essay": [
   {
    "stem": "يبعث مصباح صوديوم ضوءًا أصفر طوله الموجي 589 nm. احسب طاقة فوتون واحد من هذا الضوء بوحدة eV ثم بوحدة الجول. ($1\\ \\text{eV} = 1.60\\times10^{-19}\\ \\text{J}$)",
-   "model_answer": "$E = \\frac{1240\\ \\text{eV.nm}}{\\lambda} = \\frac{1240\\ \\text{eV.nm}}{589\\ \\text{nm}} = 2.11\\ \\text{eV}$. وبالجول: $E = (2.11\\ \\text{eV})\\left(\\frac{1.60\\times10^{-19}\\ \\text{J}}{1\\ \\text{eV}}\\right) = 3.37\\times10^{-19}\\ \\text{J}$.",
+   "model_answer": "$E = \\frac{1240\\ \\text{eV.nm}}{\\lambda} = \\frac{1240\\ \\text{eV.nm}}{589\\ \\text{nm}} = 2.11\\ \\text{eV}$. وبالجول: $E = (2.11\\ \\text{eV})\\left(\\frac{1.60\\times10^{-19}\\ \\text{J}}{1\\ \\text{eV}}\\right) = 3.38\\times10^{-19}\\ \\text{J}$.",
    "answer_elements": [
     "استعمال $E = \\frac{1240\\ \\text{eV.nm}}{\\lambda}$ بالطول الموجي بوحدة nm",
     "الطاقة 2.11 eV",
     "التحويل إلى الجول بالضرب في $1.60\\times10^{-19}$",
-    "الطاقة $3.37\\times10^{-19}\\ \\text{J}$"
+    "الطاقة $3.38\\times10^{-19}\\ \\text{J}$"
    ],
    "solution_steps": [
     "$E = \\frac{1240\\ \\text{eV.nm}}{589\\ \\text{nm}} = 2.11\\ \\text{eV}$",
-    "$E = 2.11\\times1.60\\times10^{-19} = 3.37\\times10^{-19}\\ \\text{J}$"
+    "$E = 2.11\\times1.60\\times10^{-19} = 3.38\\times10^{-19}\\ \\text{J}$"
    ],
    "marks": [
     {
