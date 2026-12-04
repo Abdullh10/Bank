@@ -6,7 +6,7 @@ import { qrPath } from './omr-qr.js';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const t = (x, y, s, size = 3.2, extra = '') => `<text x="${x}" y="${y}" font-size="${size}" ${extra}>${esc(s)}</text>`;
 const rt = (x, y, s, size = 3.2, extra = '') => t(x, y, s, size, `direction="rtl" text-anchor="start" ${extra}`); // محاذاة يمين عند x
-const ct = (x, y, s, size = 3.2, extra = '') => t(x, y, s, size, `text-anchor="middle" ${extra}`);
+const ct = (x, y, s, size = 3.2, extra = '') => t(x, y, s, size, `direction="rtl" text-anchor="middle" ${extra}`);
 // نص طويل: يصغر خطه حتى لا يتجاوز عرضه (بالتقريب) فيدخل منطقة الرمز
 const fit = (s, size, maxMm) => Math.max(2.4, Math.min(size, maxMm / Math.max(1, String(s).length * 0.5)));
 const circle = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#000" stroke-width="0.3"/>`;
@@ -68,7 +68,7 @@ export function sheetSvg({ exam, kind, sheet = null, student = null, qrcode = nu
   }
 
   // رمز النموذج
-  parts.push(rt(MODEL.right + 18, MODEL.y + 1.2, personal ? `ظلّل نموذجك (${model.label}):` : 'ظلّل رمز النموذج:', 3.2, 'font-weight="700"'));
+  parts.push(rt(190, MODEL.y + 1.2, personal ? `ظلّل نموذجك (${model.label}):` : 'ظلّل رمز النموذج:', 3.2, 'font-weight="700"'));
   exam.models.forEach(m => {
     const [x, yy] = modelBubble(m.index);
     parts.push(circle(x, yy, MODEL.r), ct(x, yy - 3.6, m.label, 2.9));

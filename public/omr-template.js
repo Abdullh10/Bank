@@ -62,7 +62,7 @@ export const ID = { digits: 7, x0: 24, dx: 6, y0: 41, dy: 5.2, r: 2.0, boxY: 33 
 export const idBubble = (c, d) => [ID.x0 + c * ID.dx, ID.y0 + d * ID.dy];
 
 // رمز النموذج: أ ب ج د من اليمين لليسار
-export const MODEL = { y: 96, right: 174, dx: 8, r: BUBBLE_R };
+export const MODEL = { y: 96, right: 150, dx: 8, r: BUBBLE_R };
 export const modelBubble = k => [MODEL.right - (k - 1) * MODEL.dx, MODEL.y]; // k من 1
 
 // موضع رمز QR للورقة الشخصية (مكان شبكة رقم الطالب نفسه)
