@@ -314,6 +314,21 @@ export async function supaApi(path, { method = 'GET', body = {} } = {}) {
   if ((m = p.match(/^\/impact\/(\d+)\/delete$/))) { await rpc('impact_delete', { p_id: Number(m[1]) }); return { ok: true }; }
   if ((m = p.match(/^\/impact\/(\d+)\/import$/))) return rpc('impact_import', { p_id: Number(m[1]), p_phase: body.phase, p_rows: body.rows });
   if (p === '/exam/answers') return rpc('get_exam_answers', { p_ids: body.ids });
+  // التصحيح الآلي (OMR)
+  if (p === '/omr/save') return { id: await rpc('omr_save_exam', { p: body, p_course: course }) };
+  if (p === '/omr/list') return rpc('omr_list_exams', { p_course: course });
+  if (p === '/omr/exam') return rpc('omr_get_exam', { p_id: Number(f.id) });
+  if (p === '/omr/issue') return rpc('omr_issue_sheets', { p_exam: Number(body.exam), p_students: body.students || [], p_model: Number(body.model) || 0 });
+  if (p === '/omr/void-sheet') { await rpc('omr_void_sheet', { p_sheet: Number(body.id) }); return { ok: true }; }
+  if (p === '/omr/package') return rpc('omr_package', { p_exam: Number(f.id) });
+  if (p === '/omr/scan') return rpc('omr_submit_scan', { p: body });
+  if (p === '/omr/review') return rpc('omr_review_list', { p_exam: Number(f.id) });
+  if (p === '/omr/resolve') return rpc('omr_resolve_scan', { p_scan: body.scan, p_action: body.action, p: body.p || {} });
+  if (p === '/omr/results') return rpc('omr_results', { p_exam: Number(f.id) });
+  if (p === '/omr/void-result') { await rpc('omr_void_result', { p_result: Number(body.id), p_reason: body.reason }); return { ok: true }; }
+  if (p === '/omr/essay') { await rpc('omr_set_essay', { p_result: Number(body.id), p_score: body.score }); return { ok: true }; }
+  if (p === '/omr/status') { await rpc('omr_set_status', { p_exam: Number(body.exam), p_status: body.status }); return { ok: true }; }
+  if (p === '/omr/delete') { await rpc('omr_delete_exam', { p_exam: Number(body.exam) }); return { ok: true }; }
   if (p === '/notes') {
     if (method === 'GET') return rpc('get_notes', { p_code: f.code || null, p_status: f.status || 'open' });
     return rpc('add_note', { p_code: body.code, p_entity: body.entity, p_body: body.body, p_question: body.question ?? null });

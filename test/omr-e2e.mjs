@@ -1,0 +1,271 @@
+// اختبار التصحيح الآلي (OMR) بالمتصفح من البداية للنهاية على قاعدة PostgreSQL محلية (كما في test/supabase-e2e.mjs):
+//   منشئ الاختبارات (نموذجان) ← حفظ للتصحيح الآلي ← إصدار أوراق شخصية وطباعتها ← رسم الورقة المطبوعة صورةً وتظليلها
+//   وتصويرها مائلة بإضاءة متدرجة ← رفعها في شاشة المسح ← اعتماد آلي/تكرار/مراجعة ← انقطاع الإنترنت ثم الإرسال
+//   ← المسح المتتابع بكاميرا مُحاكاة (ملف فيديو) ← المراجعة البشرية ← النتائج وتحليل الأسئلة.
+// التشغيل: PGURL=postgres://postgres@localhost:54329/sbtest PG_MODULE=<مجلد فيه pg و qrcode-generator و jsqr> node test/omr-e2e.mjs <مجلد الإخراج>
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import { createRequire } from 'node:module';
+import { execSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const require = createRequire(execSync('npm root -g').toString().trim() + '/');
+const { chromium } = require('playwright');
+const mods = process.env.PG_MODULE;
+const pg = createRequire(mods + '/')('pg');
+const pool = new pg.Pool({ connectionString: process.env.PGURL });
+const OUT = process.argv[2] || fs.mkdtempSync(path.join(os.tmpdir(), 'omr-e2e-'));
+fs.mkdirSync(OUT, { recursive: true });
+const results = [], errors = [];
+const ok = (n, v, extra = '') => { results.push(`${v ? 'PASS' : 'FAIL'} ${n}${extra ? ' — ' + extra : ''}`); };
+const q = (sql, p) => pool.query(sql, p).then(r => r.rows);
+// فشل غير متوقع: اطبع ما تجمّع من نتائج وأخطاء الصفحة قبل الخروج
+process.on('uncaughtException', e => { console.log(results.join('\n')); console.log('ERROR', e.message.split('\n')[0], '| page errors:', errors.join(' | ')); process.exit(1); });
+
+// ---------- البيانات ----------
+const T = 'cccccccc-0000-0000-0000-000000000001';
+const S = [1, 2, 3, 4, 5].map(i => `dddddddd-0000-0000-0000-00000000000${i}`);
+const NAMES = ['سارة الأولى', 'نورة الثانية', 'هند الثالثة', 'ريم الرابعة', 'لينا الخامسة'];
+await q(`delete from public.omr_exams where created_by = $1`, [T]);
+await q(`delete from auth.users where id = any($1) or email like 'st8000_@chem21.local'`, [[T, ...S]]);
+await q(`insert into auth.users (id, email) select unnest($1::uuid[]), unnest($2::text[])`, [[T, ...S], ['omrt@chem21.local', ...S.map((_, i) => `st8000${i + 1}@chem21.local`)]]);
+await q(`update public.profiles set role = 'viewer', display_name = 'معلمة التجربة' where user_id = $1`, [T]);
+for (let i = 0; i < S.length; i++) await q(`update public.profiles set role = 'student', managed = true, section = '2', display_name = $2 where user_id = $1`, [S[i], NAMES[i]]);
+await q(`insert into public.course_enrollments (user_id, course_id) select unnest($1::uuid[]), 1`, [S]);
+await q(`insert into public.teacher_courses (teacher_id, course_id) values ($1, 1)`, [T]);
+await q(`insert into public.teacher_students (teacher_id, student_id) select $1, unnest($2::uuid[])`, [T, S]);
+await q(`update public.courses set status = 'ready' where id = 1`);
+
+// ---------- خادم محلي ومحاكي supabase-js (كما في supabase-e2e.mjs) ----------
+async function asRole(uid, sql, params) {
+  const c = await pool.connect();
+  try {
+    await c.query('begin'); await c.query(`set local role ${uid ? 'authenticated' : 'anon'}`);
+    await c.query(`select set_config('request.jwt.claim.sub', $1, true)`, [uid || '']);
+    const r = await c.query(sql, params); await c.query('commit');
+    return { data: r.rows[0]?.r ?? null, error: null };
+  } catch (e) { await c.query('rollback'); return { data: null, error: { message: e.message, code: e.code } }; } finally { c.release(); }
+}
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.json': 'application/json' };
+const server = http.createServer(async (req, res) => {
+  const url = new URL(req.url, 'http://x');
+  if (url.pathname.startsWith('/mock/')) {
+    let body = ''; for await (const ch of req) body += ch;
+    const b = body ? JSON.parse(body) : {}, uid = req.headers.authorization || null;
+    let out;
+    if (url.pathname === '/mock/login') {
+      const r = await pool.query('select id from auth.users where email = $1', [b.email]);
+      out = r.rows[0] ? { uid: r.rows[0].id } : { error: { message: 'Invalid login credentials' } };
+    } else {
+      const fn = url.pathname.slice('/mock/rpc/'.length);
+      if (!/^[a-z_]+$/.test(fn) || fn.startsWith('_')) out = { error: { message: 'not found', code: '42883' } };
+      else {
+        const meta = await pool.query(`select unnest(proargnames) n, unnest(proargtypes::regtype[]::text[]) t from pg_proc where proname = $1 and pronamespace = 'public'::regnamespace`, [fn]);
+        const names = Object.keys(b), isArr = n => /\[\]$/.test(meta.rows.find(r => r.n === n)?.t || '');
+        out = await asRole(uid, `select to_jsonb(public.${fn}(${names.map((n, i) => `${n} => $${i + 1}::${meta.rows.find(r => r.n === n)?.t || 'text'}`).join(', ')})) r`,
+          names.map(n => (b[n] !== null && typeof b[n] === 'object' && !isArr(n) ? JSON.stringify(b[n]) : b[n])));
+      }
+    }
+    res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify(out)); return;
+  }
+  const file = path.join(root, decodeURIComponent(url.pathname));
+  if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
+    const idx = path.join(file, 'index.html');
+    if (fs.existsSync(idx)) { res.writeHead(200, { 'content-type': 'text/html' }); res.end(fs.readFileSync(idx)); return; }
+    res.writeHead(404); res.end(); return;
+  }
+  res.writeHead(200, { 'content-type': MIME[path.extname(file)] || 'application/octet-stream' }); res.end(fs.readFileSync(file));
+}).listen(8767);
+const BASE = 'http://localhost:8767/public/';
+const SDK = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm';
+const FAKE_SDK = `
+const M = location.origin + '/mock';
+export function createClient() {
+  let token = localStorage.getItem('mocktok');
+  const post = (p, b) => fetch(M + p, { method: 'POST', headers: { 'content-type': 'application/json', ...(token ? { authorization: token } : {}) }, body: JSON.stringify(b || {}) }).then(r => r.json());
+  return {
+    rpc: (fn, args) => post('/rpc/' + fn, args),
+    auth: {
+      signInWithPassword: async ({ email }) => { const r = await post('/login', { email }); if (r.error) return { error: r.error }; token = r.uid; localStorage.setItem('mocktok', token); return { data: {} }; },
+      signOut: async () => { token = null; localStorage.removeItem('mocktok'); return {}; },
+    },
+  };
+}`;
+async function prepare(ctx) {
+  await ctx.route(SDK, r => r.fulfill({ contentType: 'text/javascript', body: FAKE_SDK, headers: { 'access-control-allow-origin': '*' } }));
+  await ctx.route('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js', r => r.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(mods + '/node_modules/qrcode-generator/qrcode.js'), headers: { 'access-control-allow-origin': '*' } }));
+  await ctx.route('https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js', r => r.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(mods + '/node_modules/jsqr/dist/jsQR.js'), headers: { 'access-control-allow-origin': '*' } }));
+  await ctx.route(/fonts\.(googleapis|gstatic)\.com/, r => r.fulfill({ status: 200, body: '' }));
+}
+async function login(page) {
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('console', m => { if (m.type() === 'error' && !/favicon|fonts|Failed to load resource/.test(m.text())) errors.push(m.text()); });
+  await page.goto(BASE + '#/'); await page.waitForSelector('#l-user');
+  await page.fill('#l-user', 'omrt'); await page.fill('#l-pass', 'x'); await page.click('button[type=submit]');
+  await page.waitForSelector('#logout', { timeout: 15000 });
+}
+
+// رسم ورقة SVG المطبوعة صورةً، ثم تظليلها، ثم «تصويرها» مائلة على طاولة بإضاءة متدرجة. يعيد JPEG وبكسلات رمادية.
+const PHOTO = `async ({ svgIndex, fill, rot = 6, shade = '#3a3a3a', w = 960, h = 1280, gray = false }) => {
+  const T = await import('./omr-template.js');
+  const svg = document.querySelectorAll('.omr-print svg')[svgIndex];
+  const S = 6, c = Object.assign(document.createElement('canvas'), { width: 210 * S, height: 297 * S }), x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+  const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+  await img.decode(); x.drawImage(img, 0, 0, c.width, c.height);
+  x.fillStyle = shade;
+  const dot = ([mx, my], r = 2.0) => { x.beginPath(); x.ellipse(mx * S + (Math.random() - .5) * 2, my * S + (Math.random() - .5) * 2, r * S, r * S * 0.9, 0, 0, 7); x.fill(); };
+  (fill.answers || []).forEach((a, i) => [].concat(a).forEach(k => { if (k) dot(T.itemGeom(i + 1).bubbles[k - 1]); }));
+  if (fill.model) dot(T.modelBubble(fill.model));
+  if (fill.code) [...fill.code].forEach((d, col) => dot(T.idBubble(col, Number(d)), 1.7));
+  const p = Object.assign(document.createElement('canvas'), { width: w, height: h }), y = p.getContext('2d');
+  y.fillStyle = '#6b6258'; y.fillRect(0, 0, w, h);
+  y.save(); y.translate(w / 2, h / 2); y.rotate(rot * Math.PI / 180);
+  const sc = (h * 0.86) / c.height; y.scale(sc, sc); y.drawImage(c, -c.width / 2, -c.height / 2); y.restore();
+  const gr = y.createLinearGradient(0, 0, w, h); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,0.35)');
+  y.fillStyle = gr; y.fillRect(0, 0, w, h);
+  const out = { jpeg: p.toDataURL('image/jpeg', 0.9) };
+  if (gray) { const d = y.getImageData(0, 0, w, h).data, g = new Array(w * h); for (let i = 0; i < w * h; i++) g[i] = (d[i * 4] * 77 + d[i * 4 + 1] * 150 + d[i * 4 + 2] * 29) >> 8; out.gray = g; }
+  return out;
+}`;
+const jpegBuf = d => Buffer.from(d.split(',')[1], 'base64');
+async function upload(page, jpeg, name, expect) {
+  const before = await page.locator('.omr-last').innerText().catch(() => '');
+  await page.setInputFiles('.omr-upload input', { name: name + '.jpg', mimeType: 'image/jpeg', buffer: jpegBuf(jpeg) });
+  await page.waitForFunction(b => { const t = document.querySelector('.omr-last')?.innerText || ''; return t && t !== b; }, before, { timeout: 20000 });
+  // الواجهة تعزل الأرقام بعلامات اتجاه (bidi.js)؛ تُحذف قبل المقارنة
+  const t = (await page.locator('.omr-last').innerText()).replace(/[\u2066-\u2069]/g, '');
+  return { t, ok: expect.test(t) };
+}
+
+// ---------- 1) المتصفح الأول: المعلمة ----------
+const browser = await chromium.launch();
+const ctx = await browser.newContext({ viewport: { width: 1200, height: 950 }, locale: 'ar' });
+await prepare(ctx);
+const page = await ctx.newPage();
+await login(page);
+await page.goto(BASE + '#/exam'); await page.waitForSelector('#x-build', { timeout: 20000 });
+await page.fill('#x-mcq', '10'); await page.fill('#x-essay', '0'); await page.selectOption('#x-models', '2'); await page.fill('#x-seed', '777');
+await page.click('#x-build'); await page.waitForSelector('#x-omr');
+ok('save-for-OMR button on exam builder', true);
+// المفتاح المطبوع في ورقة مفتاح كل نموذج (للمقارنة مع اللقطة المجمّدة)
+const printedKeys = await page.$$eval('.set-key .paper', ps => ps.map(p => [...p.querySelectorAll('.answer-grid.key td')].map(td => td.textContent.trim())));
+await page.click('#x-omr'); await page.waitForSelector('#omr-save'); await page.click('#omr-save');
+await page.waitForFunction(() => /#\/omr\/\d+/.test(location.hash), null, { timeout: 15000 });
+const examId = Number((await page.evaluate(() => location.hash)).split('/')[2]);
+ok('exam saved and opened', examId > 0, 'id ' + examId);
+const items = await q(`select model_index, position, correct_position from omr_model_items where exam_id = $1 order by 1, 2`, [examId]);
+const key = m => items.filter(r => r.model_index === m).map(r => r.correct_position);
+const L = ['أ', 'ب', 'ج', 'د'];
+ok('frozen keys equal printed answer keys (both models)', [1, 2].every(m => key(m).map(k => L[k - 1]).join() === printedKeys[m - 1].join()), JSON.stringify([key(1), key(2)]));
+
+await page.waitForSelector('#omr-issue');
+await page.click('#omr-issue'); await page.waitForSelector('[data-void]', { timeout: 15000 });
+const sheets = await q(`select s.student_id, s.id, s.model_index from omr_sheets s where exam_id = $1 and status = 'issued'`, [examId]);
+ok('personal sheets issued for 5 students', sheets.length === 5, sheets.map(s => s.model_index).join(''));
+await page.evaluate(() => { window.print = () => {}; });
+await page.click('#omr-print-p'); await page.waitForFunction(() => document.querySelectorAll('.omr-print svg').length === 5);
+// ترتيب الأوراق المطبوعة = ترتيب جدول الطلاب
+const order = await page.$$eval('[data-st]', xs => xs.map(x => x.dataset.st));
+await page.screenshot({ path: path.join(OUT, '1-sheets.png') });
+const svgOf = sid => order.indexOf(sid);
+const modelOf = sid => sheets.find(s => s.student_id === sid).model_index;
+const sheetShot = await page.evaluate(async () => { const svg = document.querySelector('.omr-print svg'); return new XMLSerializer().serializeToString(svg).length; });
+ok('printed sheet SVG has content', sheetShot > 5000);
+const qrOk = await page.$$eval('.omr-print svg', ss => ss.every(s => s.querySelector('path[d^="M"]')));
+ok('QR drawn on every personal sheet', qrOk);
+
+// صور الأوراق: الأولى صحيحة كلها، والثانية بثلاثة أخطاء، والرابعة صحيحة (للانقطاع)، والخامسة للكاميرا
+const wrong = (k, n) => k.map((a, i) => (i < n ? (a % 3) + 1 : a));
+const photo = (sid, answers, extra = {}) => page.evaluate(`(${PHOTO})(${JSON.stringify({ svgIndex: svgOf(sid), fill: { answers, model: modelOf(sid) }, ...extra })})`);
+const p1 = await photo(S[0], key(modelOf(S[0])));
+const p2 = await photo(S[1], wrong(key(modelOf(S[1])), 3), { rot: -5 });
+const p4 = await photo(S[3], key(modelOf(S[3])), { rot: 3 });
+const p5 = await photo(S[4], key(modelOf(S[4])), { rot: 4, gray: true });
+fs.writeFileSync(path.join(OUT, '2-photo-student1.jpg'), jpegBuf(p1.jpeg));
+
+// الورقة الموحدة للطالبة الثالثة: رقمها ونموذج 2 وتظليل مزدوج في السؤال 4
+await page.evaluate(() => { window.print = () => {}; });
+await page.click('#omr-print-codes');
+await page.waitForFunction(() => document.querySelector('.omr-print .omr-codes'));
+const codesText = await page.locator('.omr-print .omr-codes').innerText();
+ok('usernames list printed', /st80001/.test(codesText) && /st80005/.test(codesText), codesText.split('\n').slice(0, 3).join(' | '));
+const code3 = '80003'; // st80003
+await page.fill('#omr-copies', '1'); await page.click('#omr-print-u');
+await page.waitForFunction(() => document.querySelectorAll('.omr-print svg').length === 1);
+const ans3 = key(2).map((a, i) => (i === 3 ? [a, (a % 4) + 1] : a));
+const p3 = await page.evaluate(`(${PHOTO})(${JSON.stringify({ svgIndex: 0, fill: { answers: ans3, model: 2, code: code3 }, rot: -3 })})`);
+fs.writeFileSync(path.join(OUT, '3-photo-unified.jpg'), jpegBuf(p3.jpeg));
+
+// ---------- المسح بالرفع ----------
+await page.goto(BASE + `#/omr/${examId}/scan`); await page.waitForSelector('.omr-upload input', { timeout: 15000, state: 'attached' });
+let r = await upload(page, p1.jpeg, 's1', /اعتُمدت: 10 من 10/);
+ok('student 1 auto-accepted 10/10', r.ok, r.t.split('\n')[0]);
+r = await upload(page, p2.jpeg, 's2', /اعتُمدت: 7 من 10/);
+ok('student 2 auto-accepted 7/10 (other model key)', r.ok, r.t.split('\n')[0]);
+r = await upload(page, p1.jpeg, 's1-again', /سبق تصحيح/);
+ok('same sheet again = duplicate', r.ok, r.t.split('\n')[0]);
+r = await upload(page, p3.jpeg, 's3-unified', /للمراجعة/);
+ok('unified sheet with double mark -> review', r.ok && /مزدوج/.test(r.t), r.t.replace(/\n/g, ' ').slice(0, 120));
+await page.screenshot({ path: path.join(OUT, '4-scan.png') });
+
+// انقطاع الإنترنت: تُحفظ القراءة على الجهاز ثم تُرسل عند العودة
+await ctx.setOffline(true);
+r = await upload(page, p4.jpeg, 's4-offline', /حُفظت على الجهاز/);
+ok('offline scan queued on device', r.ok, r.t.split('\n')[0]);
+ok('nothing in DB while offline', (await q(`select count(*)::int n from omr_results where exam_id = $1 and student_id = $2`, [examId, S[3]]))[0].n === 0);
+await ctx.setOffline(false);
+await page.evaluate(() => window.dispatchEvent(new Event('online')));
+await page.waitForFunction(() => /بانتظار الإرسال 0/.test(document.querySelector('.omr-counters')?.innerText || ''), null, { timeout: 15000 }).catch(() => {});
+await new Promise(res => setTimeout(res, 800));
+ok('queued scan sent once back online', (await q(`select count(*)::int n from omr_results where exam_id = $1 and student_id = $2 and status = 'final'`, [examId, S[3]]))[0].n === 1);
+
+// ---------- 2) المسح المتتابع بكاميرا مُحاكاة ----------
+const W = 960, H = 1280, y4m = path.join(OUT, 'sheet5.y4m');
+{
+  const Y = Buffer.from(p5.gray), U = Buffer.alloc((W / 2) * (H / 2), 128);
+  fs.writeFileSync(y4m, Buffer.concat([Buffer.from(`YUV4MPEG2 W${W} H${H} F10:1 Ip A1:1 C420jpeg\nFRAME\n`), Y, U, U]));
+}
+const camBrowser = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', `--use-file-for-fake-video-capture=${y4m}`] });
+const camCtx = await camBrowser.newContext({ viewport: { width: 420, height: 900 }, locale: 'ar', permissions: ['camera'] });
+await prepare(camCtx);
+const cam = await camCtx.newPage();
+await login(cam);
+await cam.goto(BASE + `#/omr/${examId}/scan`); await cam.waitForSelector('[data-mode="auto"]', { timeout: 15000 });
+await cam.waitForFunction(() => document.querySelector('.omr-video')?.videoWidth > 0, null, { timeout: 15000 });
+await cam.click('[data-mode="auto"]');
+const camOk = await cam.waitForFunction(() => /معتمدة 1/.test(document.querySelector('.omr-counters')?.innerText || ''), null, { timeout: 30000 }).then(() => true).catch(() => false);
+await cam.screenshot({ path: path.join(OUT, '5-camera-continuous.png') });
+ok('continuous camera scan auto-accepted', camOk, (await cam.locator('.omr-last').innerText().catch(() => '')).split('\n')[0]);
+await new Promise(res => setTimeout(res, 2500)); // الورقة نفسها تبقى أمام الكاميرا: لا إرسال ثانٍ
+ok('same sheet held in front of camera not resubmitted', (await q(`select count(*)::int n from omr_scans where exam_id = $1 and student_id = $2`, [examId, S[4]]))[0].n === 1);
+await camBrowser.close();
+
+// ---------- المراجعة البشرية ----------
+await page.goto(BASE + `#/omr/${examId}/review`); await page.waitForSelector('.omr-rev', { timeout: 15000 });
+ok('review card shows crop and reason', await page.locator('.omr-rev img.omr-crop').count() === 1 && /مزدوج/.test(await page.locator('.omr-rev').innerText()));
+ok('review prefilled student from code', await page.$eval('.omr-rev [data-f="student"]', s => s.value) === S[2]);
+await page.screenshot({ path: path.join(OUT, '6-review.png'), fullPage: true });
+await page.selectOption('.omr-rev [data-a="3"]', String(key(2)[3]));
+await page.click('.omr-rev [data-act="approve"]');
+await page.waitForSelector('.empty', { timeout: 15000 });
+ok('review approved', (await q(`select score::int s, method from omr_results where exam_id = $1 and student_id = $2 and status = 'final'`, [examId, S[2]]))[0]?.s === 10);
+
+// ---------- النتائج ----------
+await page.goto(BASE + `#/omr/${examId}/results`); await page.waitForSelector('.omr-ia', { timeout: 15000 });
+const rows = await page.locator('#omr-body table.list').first().locator('tbody tr').count();
+ok('results table lists 5 students', rows === 5, rows);
+ok('item analysis 10 questions', (await page.locator('.omr-ia tbody tr').count()) === 10);
+await page.screenshot({ path: path.join(OUT, '7-results.png'), fullPage: true });
+const db = await q(`select p.display_name n, r.score::float s, r.method from omr_results r join profiles p on p.user_id = r.student_id where exam_id = $1 and status = 'final' order by 1`, [examId]);
+console.log(db.map(x => `${x.n}: ${x.s} (${x.method})`).join(' | '));
+ok('no page errors', !errors.length, errors.slice(0, 3).join(' | '));
+
+console.log(results.join('\n'));
+const nf = results.filter(x => x.startsWith('FAIL')).length;
+console.log(`\n${results.length - nf}/${results.length} passed · output: ${OUT}`);
+await browser.close(); server.close(); await pool.end();
+process.exit(nf ? 1 : 0);

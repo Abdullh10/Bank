@@ -1103,7 +1103,9 @@ async function route() {
     else if (page === 'objective') { objState.answers = {}; await pageObjective(decodeURIComponent(arg)); }
     else if (page === 'bank' && can('bank')) await pageBank();
     else if (page === 'reports') await (state.supabase ? pageDashboard(nctx()) : pageReports());
-    else if (page === 'exam' && can('exam')) await pageExam({ api, esc, fail, toast, $app, course: state.course, protectedBank: protectedBank() });
+    else if (page === 'exam' && can('exam')) await pageExam({ api, esc, fail, toast, $app, course: state.course, protectedBank: protectedBank(),
+      saveOmr: can('omr') && state.supabase ? payload => import('./omr.js').then(m => m.openSaveDialog(nctx(), payload)).catch(fail) : null });
+    else if (page === 'omr' && can('omr') && state.supabase) await (await import('./omr.js')).pageOmr(nctx(), arg, hash.split('/')[3]);
     else if (page === 'impact' && can('impact') && state.supabase) await pageImpact(ctx, arg ? decodeURIComponent(arg) : '');
     else if (page === 'progress' && can('progress')) await pageTeacherProgress(ctx);
     else if (page === 'grades' && can('progress') && state.supabase) await pageTeacherGrades(ctx);
@@ -1123,7 +1125,7 @@ async function route() {
 }
 
 // صفحات تعمل على قاعدة Supabase فقط (لا يوفرها الخادم المحلي القديم)
-const SUPABASE_ONLY = ['notes', 'impact'];
+const SUPABASE_ONLY = ['notes', 'impact', 'omr'];
 window.addEventListener('hashchange', route);
 
 // القائمة الجانبية: تُفتح بزر الثلاث شرطات، وتُغلق بالاختيار أو بالخلفية أو بزر الإغلاق أو بـ Esc.

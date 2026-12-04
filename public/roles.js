@@ -11,10 +11,11 @@
 //   bank      صفحة «بنك الأسئلة» (المعلم لا يراها؛ يختار أسئلته من منشئ الاختبارات)
 //   answers   الإجابات في صفحة الهدف (المعلم لا يراها؛ مفتاح الإجابة يأتيه مع الاختبار الذي ينشئه)
 //   fullbank  البنك كاملًا بإجاباته وطباعته (غيرهما: إجابات هدف واحد في كل مرة، ومفتاح الاختبار لأسئلته فقط)
+//   omr       التصحيح الآلي للاختبارات الورقية بالكاميرا (المعلم لاختباراته وطلابه، والمالك للكل)
 export const PERMS = {
-  admin: ['edit', 'review', 'notes', 'exam', 'progress', 'dashboard', 'impact', 'accounts', 'fullbank', 'bank', 'answers'],
+  admin: ['edit', 'review', 'notes', 'exam', 'progress', 'dashboard', 'impact', 'accounts', 'fullbank', 'bank', 'answers', 'omr'],
   reviewer: ['review', 'notes', 'exam', 'progress', 'dashboard', 'impact', 'fullbank', 'bank', 'answers'],
-  viewer: ['exam', 'progress', 'dashboard', 'impact'],
+  viewer: ['exam', 'progress', 'dashboard', 'impact', 'omr'],
   supervisor: ['exam', 'dashboard', 'impact', 'bank', 'answers'],
   principal: ['dashboard', 'impact', 'bank', 'answers'],
 };
