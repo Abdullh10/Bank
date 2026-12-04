@@ -1755,3 +1755,50 @@ table.cmp td small { font-weight: 500; color: var(--ink-2); font-size: .8rem; }
 @media (max-width: 760px) { .tm-assign-box { position: sticky; inset-inline-start: 0; max-width: calc(100vw - 4.6rem); } }
 .sc-act { text-align: end; }
 @media (max-width: 760px) { .page-head .actions { flex-wrap: wrap; } .page-head .actions > .cmp-link { order: 3; flex-basis: 100%; } }
+
+/* ===== التصحيح الآلي (OMR) ===== */
+.omr-head h1 { margin: .2rem 0; }
+.omr-tabs { margin: .8rem 0 1rem; flex-wrap: wrap; }
+.omr-code { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; letter-spacing: .08em; direction: ltr; unicode-bidi: isolate; }
+.omr-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; margin-bottom: 1rem; }
+.omr-stats .card { display: flex; flex-direction: column; gap: .15rem; padding: .8rem 1rem; }
+.omr-stats b { font-size: 1.4rem; color: var(--brand-2); }
+.omr-stats span { font-size: .85rem; color: var(--muted); }
+@media screen and (max-width: 700px) { .omr-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.omr-scan { display: grid; gap: .8rem; }
+.omr-cam-wrap { position: relative; background: #000; border-radius: var(--radius-sm); overflow: hidden; aspect-ratio: 3 / 4; max-height: 72vh; margin-inline: auto; width: min(100%, calc(72vh * .75)); }
+.omr-video, .omr-overlay { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.omr-guide { position: absolute; inset: 6% 9%; border: 2px dashed rgba(255, 255, 255, .55); border-radius: 6px; pointer-events: none; }
+.omr-hint { position: absolute; inset-inline: 0; bottom: 0; padding: .55rem .8rem; background: rgba(0, 0, 0, .62); color: #fff; font-size: .95rem; text-align: center; }
+.omr-controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: center; }
+.omr-controls .omr-shot { min-height: 48px; padding-inline: 1.6rem; font-size: 1.05rem; }
+.omr-torch.on { background: var(--warn-soft); }
+.omr-counters { display: flex; flex-wrap: wrap; gap: .35rem; justify-content: center; }
+.omr-ans, .omr-edit { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .5rem; }
+.omr-ans span, .omr-edit label { display: inline-flex; align-items: center; gap: .25rem; padding: .1rem .4rem; border: 1px solid var(--line); border-radius: 6px; font-size: .85rem; background: var(--surface); margin: 0; }
+.omr-ans i, .omr-edit i { font-style: normal; color: var(--muted); font-size: .75rem; }
+.omr-edit select { width: auto; min-height: 30px; padding: .1rem .3rem; }
+.omr-ans .q-flag, .omr-edit .q-flag { border-color: var(--bad); background: var(--bad-soft); }
+.omr-rev { margin-bottom: 1rem; }
+.omr-rev-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1rem; }
+@media screen and (max-width: 860px) { .omr-rev-grid { grid-template-columns: minmax(0, 1fr); } }
+.omr-crop { width: 100%; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.omr-ia .omr-stem { min-width: 16rem; }
+.omr-ia .omr-right { font-weight: 700; color: var(--ok); }
+.omr-ia tr.omr-weak td { background: var(--warn-soft); }
+.omr-essay { width: 6rem; }
+.omr-print { display: none; }
+@media print {
+  @page omr { size: A4 portrait; margin: 0; }
+  body.omr-printing > :not(.omr-print) { display: none !important; }
+  body.omr-printing { background: #fff !important; }
+  body.omr-printing::before, body.omr-printing::after { display: none !important; }
+  body.omr-printing .omr-print { display: block; }
+  .omr-page { page: omr; width: 210mm; height: 297mm; overflow: hidden; break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .omr-page:last-child { break-after: auto; }
+  .omr-page svg { display: block; width: 210mm; height: 297mm; }
+  .omr-codes, .omr-keypage { padding: 15mm; font: 11pt/1.6 "IBM Plex Sans Arabic", sans-serif; color: #000; }
+  .omr-codes table, .omr-keypage table { width: 100%; border-collapse: collapse; }
+  .omr-codes th, .omr-codes td, .omr-keypage th, .omr-keypage td { border: 1px solid #555; padding: 4pt 6pt; text-align: center; }
+  .omr-codes .omr-code { font-size: 13pt; font-weight: 700; }
+}

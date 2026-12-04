@@ -152,7 +152,7 @@ function loadDocx() {
 export const resetExam = () => { state.exam = null; state.opts = null; };
 
 export async function pageExam(ctx) {
-  const { api, esc, fail, toast, $app, course, protectedBank } = ctx;
+  const { api, esc, fail, toast, $app, course, protectedBank, saveOmr } = ctx;
   // الكليشة تتبع المقرر المختار: المادة والصف وعنوان الفصل الدراسي (مرة عند تغيير المقرر؛ تعديلاتك بعدها تبقى)
   if (course) {
     const prev = state.header.courseId ?? 1;
@@ -315,7 +315,8 @@ export async function pageExam(ctx) {
         mcq: order.map(q => {
           const base = [...q.options.keys()];
           const idx = mi > 0 && o.shuffleOptions ? shuffle(base, mr) : base;
-          return { q, options: idx.map(i => q.options[i]), correct: hasAnswers ? idx.indexOf(q.correctIndex) : -1 };
+          // order: ترتيب البدائل الأصلية في هذا النموذج (يُحفظ مع الاختبار للتصحيح الآلي)
+          return { q, options: idx.map(i => q.options[i]), correct: hasAnswers ? idx.indexOf(q.correctIndex) : -1, order: idx };
         }),
         essay: mi === 0 ? sortByCh(essay) : shuffle(essay, mr),
       };
@@ -418,6 +419,10 @@ export async function pageExam(ctx) {
         ${hasAnswers ? `<button type="button" data-xword="key">Word — مفتاح الإجابة</button><button type="button" data-xword="all">Word — الكل</button>` : ''}
         <span class="small muted">ملف Word قابل للتعديل والتنسيق، وكل سؤال فيه لا ينقسم بين صفحتين.</span>
       </div>
+      ${saveOmr && hasAnswers && ex.models[0].mcq.length ? `<div class="actions no-print exam-actions">
+        <button type="button" id="x-omr">حفظ للتصحيح الآلي بالكاميرا</button>
+        <span class="small muted">يحفظ نماذج الاختبار ومفاتيحها كما هي، لطباعة أوراق الإجابة وتصحيحها بالجوال.</span>
+      </div>` : ''}
       <p class="small muted no-print">لاستبدال سؤال في النموذج (أ): اضغط عليه في المعاينة.</p>
       <div class="papers">
         <div class="set-student">${ex.models.map(studentPaper).join('')}</div>
@@ -429,6 +434,8 @@ export async function pageExam(ctx) {
       window.print();
     });
     out.querySelectorAll('.set-student .paper:first-child [data-swap]').forEach(li => li.onclick = () => swap(li.dataset.swap));
+    const omrBtn = out.querySelector('#x-omr');
+    if (omrBtn) omrBtn.onclick = () => saveOmr({ exam: state.exam, header: h, opts: o });
     fitPapers(out);
     out.querySelectorAll('[data-xword]').forEach(b => b.onclick = async () => {
       if (b.disabled) return;
@@ -512,7 +519,7 @@ export async function pageExam(ctx) {
         // نحافظ على نمط خلط البدائل للنموذج؛ وإن اختلف عدد البدائل يُخلط البديل الجديد بنمط مستقل
         let idx = keep.options.map(op => cur.options.indexOf(op));
         if (alt.options.length !== idx.length) idx = m === m0 ? [...alt.options.keys()] : shuffle([...alt.options.keys()], rand);
-        m.mcq[i] = { q: alt, options: idx.map(k => alt.options[k]), correct: hasAnswers ? idx.indexOf(alt.correctIndex) : -1 };
+        m.mcq[i] = { q: alt, options: idx.map(k => alt.options[k]), correct: hasAnswers ? idx.indexOf(alt.correctIndex) : -1, order: idx };
       } else {
         const i = m.essay.findIndex(q => q.id === cur.id);
         m.essay[i] = alt;

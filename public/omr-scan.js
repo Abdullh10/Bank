@@ -1,0 +1,270 @@
+// شاشة المسح بكاميرا الجوال: فردي (التقاط ورقة ثم التالية) أو متتابع (تُلتقط كل ورقة تلقائيًا حين تثبت قراءتها).
+// المعالجة كلها على الجهاز (omr-engine.js)؛ يُرسل إلى قاعدة البيانات القراءة فقط، والدرجة تُحسب هناك من المفتاح المجمّد.
+// انقطاع الإنترنت: تُحفظ القراءة في طابور الجهاز (omr-queue.js) وتُرسل عند عودته دون تكرار.
+import { readSheet, rectify, AMBIGUOUS, DOUBLE } from './omr-engine.js';
+import { LETTERS, parseQr } from './omr-template.js';
+import { decodeQr } from './omr-qr.js';
+import * as queue from './omr-queue.js';
+
+export const REASONS = {
+  quality: 'جودة الصورة ضعيفة', blur: 'الصورة غير واضحة', glare: 'انعكاس ضوء أو ظل على الإجابات', dark: 'الإضاءة ضعيفة',
+  perspective: 'الورقة مائلة كثيرًا', qr_mismatch: 'رمز QR لا يطابق شريط الورقة', template: 'قالب غير معروف',
+  id_unreadable: 'رقم الطالب غير مقروء', model_unreadable: 'رمز النموذج غير مظلل بوضوح',
+  unknown_sheet: 'ورقة غير معروفة', void_sheet: 'ورقة ملغاة', model_mismatch: 'النموذج المظلل يخالف نموذج الورقة',
+  bad_code: 'رقم الطالب لا يجتاز رقم التحقق', unknown_student: 'رقم طالب غير معروف', no_identity: 'الطالب غير محدد',
+  not_in_roster: 'الطالب ليس في قائمة هذا الاختبار', unknown_model: 'النموذج غير محدد', double: 'تظليل مزدوج',
+  ambiguous: 'تظليل ملتبس (خفيف أو ممسوح)', outside_options: 'تظليل في دائرة غير مستخدمة', already_graded: 'للطالب درجة معتمدة بقراءة مختلفة',
+};
+const ENGINE_ERRORS = {
+  no_markers: 'لم تظهر المربعات السوداء الأربعة كاملة؛ أدخل الورقة كلها في الإطار',
+  no_strip: 'تعذر قراءة شريط الورقة السفلي؛ قرّب الكاميرا وحسّن الإضاءة',
+  unknown_exam: 'هذه الورقة لاختبار آخر', out_of_frame: 'جزء من الورقة خارج الإطار',
+};
+export const answerText = v => (v >= 1 ? LETTERS[v - 1] : v === 0 ? '—' : v === DOUBLE ? 'مزدوج' : '؟');
+
+const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+  const r = crypto.getRandomValues(new Uint8Array(1))[0] & 15; return (c === 'x' ? r : (r & 3) | 8).toString(16); }));
+
+let active = null; // جلسة المسح الحالية (تُغلق الكاميرا عند مغادرة الصفحة)
+export function stopScanner() { active?.stop(); active = null; }
+
+export async function mountScanner(root, { api, esc, toast, state, exam }) {
+  stopScanner();
+  const pkg = await api('/omr/package?id=' + exam.id);
+  const owner = state.user?.id || state.user?.username || 'me';
+  const sheetsById = new Map(), byCode = new Map();
+  for (const s of pkg.roster) { if (s.sheet) sheetsById.set(s.sheet.id, s); if (s.code) byCode.set(s.code, s); }
+  const models = new Map(pkg.models.map(m => [m.index, m]));
+  const session = { accepted: 0, review: 0, queued: 0, dup: 0, rejected: 0, done: new Set(), log: [] };
+
+  root.innerHTML = `
+    <div class="omr-scan">
+      <div class="omr-cam-wrap">
+        <video class="omr-video" playsinline muted autoplay></video>
+        <canvas class="omr-overlay"></canvas>
+        <div class="omr-guide" aria-hidden="true"></div>
+        <div class="omr-hint" role="status" aria-live="polite">جارٍ تشغيل الكاميرا…</div>
+      </div>
+      <div class="omr-controls">
+        <div class="seg" role="radiogroup" aria-label="طريقة المسح">
+          <button type="button" data-mode="single" class="on" aria-pressed="true">مسح فردي</button>
+          <button type="button" data-mode="auto" aria-pressed="false">مسح متتابع</button>
+        </div>
+        <button type="button" class="primary omr-shot">التقاط وتصحيح</button>
+        <button type="button" class="omr-torch" hidden>الإضاءة</button>
+        <label class="btn omr-upload">رفع صورة<input type="file" accept="image/*" hidden></label>
+      </div>
+      <div class="omr-counters small"></div>
+      <div class="omr-last"></div>
+      <div class="omr-log"></div>
+    </div>`;
+  const $ = s => root.querySelector(s);
+  const video = $('.omr-video'), overlay = $('.omr-overlay'), hint = $('.omr-hint');
+  const frame = document.createElement('canvas');
+  let stream = null, mode = 'single', timer = null, busy = false, stable = null, stopped = false;
+
+  const counters = () => {
+    $('.omr-counters').innerHTML = `<span class="badge ok">معتمدة ${session.accepted}</span> <span class="badge warn">للمراجعة ${session.review}</span>
+      <span class="badge">مكررة ${session.dup}</span> <span class="badge info">بانتظار الإرسال ${session.queued}</span>`;
+  };
+  counters();
+
+  // ---------- الكاميرا ----------
+  async function startCamera() {
+    if (!navigator.mediaDevices?.getUserMedia) { hint.textContent = 'المتصفح لا يتيح الكاميرا هنا؛ استخدم «رفع صورة» أو افتح الموقع عبر https'; return; }
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } });
+      if (stopped) { stream.getTracks().forEach(t => t.stop()); return; }
+      video.srcObject = stream;
+      await video.play().catch(() => {});
+      hint.textContent = 'ضع الورقة كاملة داخل الإطار بإضاءة جيدة';
+      const track = stream.getVideoTracks()[0];
+      if (track?.getCapabilities?.().torch) {
+        const b = $('.omr-torch'); b.hidden = false; let on = false;
+        b.onclick = async () => { on = !on; try { await track.applyConstraints({ advanced: [{ torch: on }] }); b.classList.toggle('on', on); } catch { b.hidden = true; } };
+      }
+    } catch (e) {
+      hint.textContent = e?.name === 'NotAllowedError' ? 'لم يُسمح باستخدام الكاميرا؛ اسمح بها من إعدادات المتصفح أو استخدم «رفع صورة»' : 'تعذر تشغيل الكاميرا؛ استخدم «رفع صورة»';
+    }
+  }
+  function grab() {
+    if (!video.videoWidth) return null;
+    frame.width = video.videoWidth; frame.height = video.videoHeight;
+    const ctx = frame.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(video, 0, 0);
+    return ctx.getImageData(0, 0, frame.width, frame.height);
+  }
+  function drawCorners(corners, good) {
+    const w = overlay.clientWidth, h = overlay.clientHeight;
+    overlay.width = w; overlay.height = h;
+    const c = overlay.getContext('2d'); c.clearRect(0, 0, w, h);
+    if (!corners || !video.videoWidth) return;
+    // الفيديو معروض بـ object-fit: cover
+    const s = Math.max(w / video.videoWidth, h / video.videoHeight), ox = (w - video.videoWidth * s) / 2, oy = (h - video.videoHeight * s) / 2;
+    c.strokeStyle = good ? '#1f9d55' : '#d97706'; c.lineWidth = 4; c.beginPath();
+    corners.forEach(([x, y], i) => (i ? c.lineTo : c.moveTo).call(c, ox + x * s, oy + y * s)); c.closePath(); c.stroke();
+  }
+
+  // ---------- القراءة ----------
+  const itemsFor = strip => (strip.examId === pkg.id ? pkg.items : null);
+  function identify(r) {
+    if (r.strip.sheetId) {
+      const st = sheetsById.get(r.strip.sheetId);
+      return st ? { key: 's' + r.strip.sheetId, student: st, token: st.sheet.token, model: st.sheet.model, personal: true }
+        : { key: 's' + r.strip.sheetId, student: null, token: null, model: r.model, personal: true, unknownSheet: true };
+    }
+    const st = r.id?.code ? byCode.get(r.id.code) : null;
+    return { key: r.id?.code ? 'c' + r.id.code : null, student: st || null, code: r.id?.code || null, model: r.model, personal: false };
+  }
+  function preview(r, who) {
+    const m = models.get(who.model);
+    if (!m || r.answers.some(a => a < 0)) return null;
+    return m.items.reduce((s, it, i) => s + (r.answers[i] === it.correct ? 1 : 0), 0) * pkg.mcqMark;
+  }
+  function cropOf(img, H) {
+    const g = rectify(img, H, [4, 4, 206, 293], 2.2);
+    const c = Object.assign(document.createElement('canvas'), { width: g.width, height: g.height });
+    const ctx = c.getContext('2d'), id = ctx.createImageData(g.width, g.height);
+    for (let i = 0; i < g.gray.length; i++) { const v = g.gray[i]; id.data[i * 4] = id.data[i * 4 + 1] = id.data[i * 4 + 2] = v; id.data[i * 4 + 3] = 255; }
+    ctx.putImageData(id, 0, 0);
+    return c.toDataURL('image/jpeg', 0.6);
+  }
+
+  async function processImage(img, canvasForQr, { auto = false } = {}) {
+    const r = readSheet(img, { items: itemsFor });
+    if (!r.ok) return { error: r.error, corners: r.corners, strip: r.strip };
+    const who = identify(r);
+    const reasons = [...r.reasons];
+    // تأكيد رمز QR (إن قُرئ يجب أن يطابق الشريط)
+    let qr = null;
+    if (canvasForQr) {
+      const txt = await decodeQr(canvasForQr);
+      qr = txt ? parseQr(txt) : null;
+      if (qr && (qr.examId !== pkg.id || qr.sheetId !== r.strip.sheetId || (who.token && qr.token && qr.token !== who.token))) reasons.push('qr_mismatch');
+    }
+    const needsReview = reasons.length || r.answers.some(a => a < 0) || !who.student || !who.model;
+    const payload = {
+      id: uuid(), exam: pkg.id, sheet: who.token || null, code: who.code || null,
+      model: who.personal ? null : r.model, modelMarked: r.model, answers: r.answers, reasons,
+      reading: { fills: r.fills, margins: r.margins, model: r.modelFills, thresholds: r.thresholds, paper: Math.round(r.paper), strip: r.strip, qr: !!qr, id: r.id?.raw ?? null, auto },
+      crop: needsReview ? cropOf(img, r.H) : null, scannedAt: new Date().toISOString(),
+    };
+    return { r, who, payload, preview: preview(r, who) };
+  }
+
+  function showResult(res, out) {
+    const box = $('.omr-last');
+    if (res.error) {
+      box.innerHTML = `<div class="notice bad">${esc(ENGINE_ERRORS[res.error] || 'تعذرت القراءة')}</div>`;
+      return;
+    }
+    const st = out?.status;
+    const cls = st === 'auto_accepted' ? 'ok' : st === 'duplicate' ? 'info' : st === 'queued' ? 'info' : 'bad';
+    const title = st === 'auto_accepted' ? `اعتُمدت: ${out.score} من ${out.max}` : st === 'duplicate' ? 'سبق تصحيح هذه الورقة بالقراءة نفسها (لم يتغير شيء)'
+      : st === 'queued' ? 'حُفظت على الجهاز وستُرسل عند عودة الإنترنت' : st === 'needs_review' ? 'أُحيلت للمراجعة' : st === 'error' ? 'تعذر الإرسال' : '';
+    const reasons = (out?.reasons || res.payload.reasons || []).map(k => `<span class="badge warn">${esc(REASONS[k] || k)}</span>`).join(' ');
+    box.innerHTML = `<div class="notice ${cls}"><b>${esc(res.who.student?.name || 'طالب غير محدد')}</b>
+      ${res.who.model ? ` · النموذج (${esc(models.get(res.who.model)?.label || '?')})` : ''} — ${esc(title)}
+      ${res.preview != null && st === 'queued' ? ` · الدرجة المبدئية ${res.preview} من ${pkg.items * pkg.mcqMark}` : ''}
+      ${out?.error ? `<div class="small">${esc(out.error)}</div>` : ''}<div>${reasons}</div>
+      <div class="omr-ans">${res.r.answers.map((a, i) => `<span class="${a < 0 ? 'q-flag' : ''}"><i>${i + 1}</i>${esc(answerText(a))}</span>`).join('')}</div></div>`;
+  }
+
+  const send = p => api('/omr/scan', { method: 'POST', body: p, keep: true });
+  function record(out, res) {
+    if (out.status === 'auto_accepted') session.accepted++;
+    else if (out.status === 'needs_review') session.review++;
+    else if (out.status === 'duplicate') session.dup++;
+    session.log.unshift(`${res?.who?.student?.name || out.name || 'غير محدد'}: ${out.status === 'auto_accepted' ? out.score + '/' + out.max : out.status === 'duplicate' ? 'مكررة' : 'للمراجعة'}`);
+    $('.omr-log').innerHTML = session.log.slice(0, 12).map(s => `<div class="small muted">${esc(s)}</div>`).join('');
+    counters();
+  }
+  async function submit(res) {
+    let out;
+    try { out = await send(res.payload); record(out, res); }
+    catch (e) {
+      if (queue.isTransient(e)) {
+        await queue.enqueue(owner, res.payload).catch(() => {});
+        session.queued++; counters(); out = { status: 'queued' };
+      } else out = { status: 'error', error: e.message };
+    }
+    navigator.vibrate?.(out.status === 'auto_accepted' ? 60 : [60, 80, 60]);
+    showResult(res, out);
+    return out;
+  }
+  // إرسال ما في طابور الجهاز (عند التشغيل وعودة الإنترنت وكل 20 ثانية)
+  const flush = () => queue.flush(owner, send, out => { session.queued = Math.max(0, session.queued - 1); record(out); })
+    .then(async () => { const left = (await queue.pending(owner).catch(() => [])).filter(x => x.exam === pkg.id); session.queued = left.length; counters();
+      const failed = left.filter(x => x.error); if (failed.length) toast(`${failed.length} قراءة لم تُقبل: ${failed[0].error}`, true); })
+    .catch(() => {});
+  const onOnline = () => flush();
+  window.addEventListener('online', onOnline);
+  const flushTimer = setInterval(flush, 20000);
+  flush();
+
+  // ---------- الوضعان ----------
+  async function single() {
+    if (busy) return; busy = true;
+    try {
+      const img = grab();
+      if (!img) { toast('الكاميرا غير جاهزة', true); return; }
+      hint.textContent = 'جارٍ القراءة…';
+      const res = await processImage(img, frame);
+      drawCorners(res.corners || res.r?.corners, !res.error);
+      if (res.error) { showResult(res); hint.textContent = ENGINE_ERRORS[res.error] || 'تعذرت القراءة'; return; }
+      await submit(res);
+      hint.textContent = 'جاهز للورقة التالية';
+    } finally { busy = false; }
+  }
+  // المتتابع: قراءتان متطابقتان متتاليتان لورقة جديدة قبل الإرسال؛ والورقة المرسلة لا تُرسل ثانية في الجلسة
+  async function tick() {
+    if (busy || stopped || mode !== 'auto') return;
+    busy = true;
+    try {
+      const img = grab();
+      if (!img) return;
+      const r = readSheet(img, { items: itemsFor });
+      drawCorners(r.corners, r.ok);
+      if (!r.ok) { stable = null; hint.textContent = ENGINE_ERRORS[r.error] || 'ضع الورقة داخل الإطار'; return; }
+      const who = identify(r), sig = `${who.key}|${r.model}|${r.answers.join(',')}`;
+      if (who.key && session.done.has(who.key)) { hint.textContent = `تم مسح ورقة ${who.student?.name || ''}؛ ضع الورقة التالية`; return; }
+      if (stable !== sig) { stable = sig; hint.textContent = 'ثبّت الورقة…'; return; }
+      stable = null;
+      hint.textContent = 'جارٍ التصحيح…';
+      const res = await processImage(img, frame, { auto: true });
+      if (res.error) return;
+      if (who.key) session.done.add(who.key);
+      await submit(res);
+      hint.textContent = 'ضع الورقة التالية';
+    } finally { busy = false; }
+  }
+  const setMode = m => {
+    mode = m;
+    root.querySelectorAll('[data-mode]').forEach(b => { b.classList.toggle('on', b.dataset.mode === m); b.setAttribute('aria-pressed', String(b.dataset.mode === m)); });
+    $('.omr-shot').hidden = m === 'auto';
+    clearInterval(timer); timer = null; stable = null;
+    if (m === 'auto') timer = setInterval(tick, 350);
+  };
+  root.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+  $('.omr-shot').onclick = single;
+  $('.omr-upload input').onchange = async e => {
+    const f = e.target.files?.[0]; e.target.value = '';
+    if (!f) return;
+    busy = true;
+    try {
+      const bmp = await createImageBitmap(f);
+      const c = Object.assign(document.createElement('canvas'), { width: bmp.width, height: bmp.height });
+      const ctx = c.getContext('2d', { willReadFrequently: true }); ctx.drawImage(bmp, 0, 0);
+      const res = await processImage(ctx.getImageData(0, 0, c.width, c.height), c);
+      if (res.error) showResult(res); else await submit(res);
+    } catch (err) { toast(err.message || 'تعذرت قراءة الصورة', true); } finally { busy = false; }
+  };
+
+  active = {
+    stop() {
+      stopped = true; clearInterval(timer); clearInterval(flushTimer); window.removeEventListener('online', onOnline);
+      stream?.getTracks().forEach(t => t.stop());
+    },
+  };
+  startCamera();
+}
