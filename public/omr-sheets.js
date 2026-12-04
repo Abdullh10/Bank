@@ -1,6 +1,6 @@
 // رسم أوراق الإجابة (القالب ITQ-OMR-A4-v1) بصيغة SVG بوحدة المليمتر، فتُطبع بأبعادها الحقيقية على A4 بالأبيض والأسود.
 // الهندسة كلها من omr-template.js (المرجع نفسه الذي يقرأ به المحرك).
-import { MARKERS, MARKER_SIZE, STRIP, stripCell, encodeStrip, itemGeom, columnsFor, ANS, BUBBLE_R, LETTERS, ID, idBubble, MODEL, modelBubble, QR, TEMPLATE, qrText } from './omr-template.js';
+import { MARKERS, MARKER_SIZE, STRIP, stripCell, encodeStrip, itemGeom, columnsFor, ANS, BUBBLE_R, LETTERS, ID, idBubble, USER_PREFIX, usernameOf, MODEL, modelBubble, QR, TEMPLATE, qrText } from './omr-template.js';
 import { qrPath } from './omr-qr.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -37,7 +37,7 @@ export function sheetSvg({ exam, kind, sheet = null, student = null, qrcode = nu
   parts.push(rt(190, y, 'ورقة الإجابة' + (h.subject ? ` — ${h.subject}` : ''), 3.4)); y += 7;
   if (personal) {
     parts.push(rt(190, y, `الطالب: ${student.name}`, fit(student.name + 'الطالب: ', 3.8, 128), 'font-weight="700"')); y += 5.5;
-    parts.push(rt(190, y, `${student.section ? 'الشعبة: ' + student.section + '   ' : ''}رقم الطالب: ${student.code || '—'}`, 3.2)); y += 6;
+    parts.push(rt(190, y, `${student.section ? 'الشعبة: ' + student.section + '   ' : ''}اسم المستخدم: ${usernameOf(student.code) || student.username || '—'}`, 3.2)); y += 6;
   } else {
     parts.push(rt(190, y, 'اسم الطالب: .............................................', 3.6)); y += 6.5;
     parts.push(rt(190, y, 'الشعبة: ..................', 3.4)); y += 6;
@@ -46,7 +46,7 @@ export function sheetSvg({ exam, kind, sheet = null, student = null, qrcode = nu
     'ظلّل الدائرة كاملةً بقلم رصاص أو قلم أزرق/أسود.',
     'دائرة واحدة لكل سؤال؛ لا تضع ✓ ولا ×.',
     'عند التغيير امسح التظليل السابق جيدًا.',
-    personal ? 'لا تكتب على الرمز المربع ولا قرب المربعات السوداء.' : 'اكتب رقمك في المربعات وظلّل كل رقم تحته.',
+    personal ? 'لا تكتب على الرمز المربع ولا قرب المربعات السوداء.' : 'اكتب أرقام اسم المستخدم بعد st وظلّل كل رقم تحته.',
   ];
   parts.push(`<rect x="108" y="${y - 3.5}" width="84" height="${tips.length * 4.6 + 3}" rx="1.5" fill="none" stroke="#000" stroke-width="0.25"/>`);
   tips.forEach((s, i) => parts.push(rt(189, y + 1.2 + i * 4.6, '• ' + s, 2.9)));
@@ -58,7 +58,10 @@ export function sheetSvg({ exam, kind, sheet = null, student = null, qrcode = nu
     parts.push(ct(QR.x + QR.size / 2, QR.y + QR.size + 6, `النموذج (${model.label})`, 5.2, 'font-weight="800"'));
     parts.push(ct(QR.x + QR.size / 2, QR.y + QR.size + 11, `ورقة رقم ${sheet.id}`, 2.6, 'fill="#444"'));
   } else {
-    parts.push(ct(ID.x0 + ((ID.digits - 1) * ID.dx) / 2, 27, 'رقم الطالب', 3.4, 'font-weight="700"'));
+    parts.push(ct(ID.x0 + ((ID.digits - 2) * ID.dx) / 2, 27, 'اسم المستخدم', 3.4, 'font-weight="700"'));
+    // خانة «st» ثابتة مطبوعة (لا تُظلَّل) فوق عمود أرقام 0–9
+    parts.push(`<rect x="${ID.x0 - ID.dx - 2.6}" y="${ID.boxY - 3}" width="5.2" height="5.6" fill="#e6e6e6" stroke="#000" stroke-width="0.25"/>`);
+    parts.push(`<text x="${ID.x0 - ID.dx}" y="${ID.boxY + 1.1}" font-size="3.4" font-weight="700" text-anchor="middle" direction="ltr">${USER_PREFIX}</text>`);
     for (let c = 0; c < ID.digits; c++) {
       const [x] = idBubble(c, 0);
       parts.push(`<rect x="${x - 2.6}" y="${ID.boxY - 3}" width="5.2" height="5.6" fill="none" stroke="#000" stroke-width="0.25"/>`);
@@ -96,9 +99,9 @@ export function sheetSvg({ exam, kind, sheet = null, student = null, qrcode = nu
 
 // قائمة أرقام الطلاب للورقة الموحدة (يوزعها المعلم قبل الاختبار)
 export function codesListHtml(exam, roster) {
-  const rows = roster.map((s, i) => `<tr><td>${i + 1}</td><td>${esc(s.name)}</td><td>${esc(s.section || '')}</td><td class="omr-code">${esc(s.code || '—')}</td></tr>`).join('');
-  return `<div class="omr-codes"><h2>${esc(exam.title)} — أرقام الطلاب للورقة الموحدة</h2>
-    <table><thead><tr><th>م</th><th>الطالب</th><th>الشعبة</th><th>رقم الطالب</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  const rows = roster.map((s, i) => `<tr><td>${i + 1}</td><td>${esc(s.name)}</td><td>${esc(s.section || '')}</td><td class="omr-code" dir="ltr">${esc(usernameOf(s.code) || '— (ورقة شخصية)')}</td></tr>`).join('');
+  return `<div class="omr-codes"><h2>${esc(exam.title)} — أسماء المستخدمين للورقة الموحدة</h2>
+    <table><thead><tr><th>م</th><th>الطالب</th><th>الشعبة</th><th>اسم المستخدم</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 // طباعة: صفحات A4 بلا هوامش (الحجم الفعلي)؛ تُحذف بعد الطباعة

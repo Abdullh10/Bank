@@ -9,9 +9,9 @@ import * as queue from './omr-queue.js';
 export const REASONS = {
   quality: 'جودة الصورة ضعيفة', blur: 'الصورة غير واضحة', glare: 'انعكاس ضوء أو ظل على الإجابات', dark: 'الإضاءة ضعيفة',
   perspective: 'الورقة مائلة كثيرًا', qr_mismatch: 'رمز QR لا يطابق شريط الورقة', template: 'قالب غير معروف',
-  id_unreadable: 'رقم الطالب غير مقروء', model_unreadable: 'رمز النموذج غير مظلل بوضوح',
+  id_unreadable: 'اسم المستخدم غير مظلل بوضوح', model_unreadable: 'رمز النموذج غير مظلل بوضوح',
   unknown_sheet: 'ورقة غير معروفة', void_sheet: 'ورقة ملغاة', model_mismatch: 'النموذج المظلل يخالف نموذج الورقة',
-  bad_code: 'رقم الطالب لا يجتاز رقم التحقق', unknown_student: 'رقم طالب غير معروف', no_identity: 'الطالب غير محدد',
+  bad_code: 'اسم المستخدم المظلل غير صالح', unknown_student: 'لا يوجد طالب بهذا اسم المستخدم', no_identity: 'الطالب غير محدد',
   not_in_roster: 'الطالب ليس في قائمة هذا الاختبار', unknown_model: 'النموذج غير محدد', double: 'تظليل مزدوج',
   ambiguous: 'تظليل ملتبس (خفيف أو ممسوح)', outside_options: 'تظليل في دائرة غير مستخدمة', already_graded: 'للطالب درجة معتمدة بقراءة مختلفة',
 };

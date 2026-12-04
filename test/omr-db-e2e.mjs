@@ -28,9 +28,9 @@ const q1 = (sql, p) => pool.query(sql, p).then(r => r.rows);
 const T = 'aaaaaaaa-0000-0000-0000-000000000001', T2 = 'aaaaaaaa-0000-0000-0000-000000000002', OWNER = 'aaaaaaaa-0000-0000-0000-000000000009';
 const S = [1, 2, 3, 4].map(i => `bbbbbbbb-0000-0000-0000-00000000000${i}`);
 await q1(`delete from public.omr_exams where created_by in ($1, $2, $3)`, [T, T2, OWNER]);
-await q1(`delete from auth.users where id = any($1)`, [[T, T2, OWNER, ...S]]);
-await q1(`insert into auth.users (id, email) values ($1,'omr-t1@chem21.local'),($2,'omr-t2@chem21.local'),($3,'omr-own@chem21.local'),
-  ($4,'omr-s1@chem21.local'),($5,'omr-s2@chem21.local'),($6,'omr-s3@chem21.local'),($7,'omr-s4@chem21.local')`, [T, T2, OWNER, ...S]);
+await q1(`delete from auth.users where id = any($1) or split_part(email, '@', 1) in ('st90001','st90002','st90003','st90004','st90009')`, [[T, T2, OWNER, ...S]]);
+await q1(`insert into auth.users (id, email) values ($1,'omr-t1@chem21.local'),($2,'st90009@chem21.local'),($3,'omr-own@chem21.local'),
+  ($4,'st90001@chem21.local'),($5,'st90002@chem21.local'),($6,'st90003@chem21.local'),($7,'st90004@chem21.local')`, [T, T2, OWNER, ...S]);
 await q1(`update public.profiles set role='viewer', display_name='معلم أ' where user_id = $1`, [T]);
 await q1(`update public.profiles set role='viewer', display_name='معلم ب' where user_id = $1`, [T2]);
 await q1(`update public.profiles set role='admin', display_name='المالك' where user_id = $1`, [OWNER]);
@@ -82,12 +82,11 @@ ok('out-of-roster student rejected', await fails(() => call(T, 'omr_issue_sheets
 let roster = await call(T, 'omr_issue_sheets', { p_exam: examId, p_students: [S[0], S[1]], p_model: 0 });
 const r1 = roster.find(r => r.id === S[0]), r2 = roster.find(r => r.id === S[1]);
 ok('sheets rotate models', r1.sheet.model === 1 && r2.sheet.model === 2);
-ok('codes valid luhn 7 digits', /^[1-9]\d{6}$/.test(r1.code));
+ok('code = username digits', r1.code === '90001' && r1.username === 'st90001');
 roster = await call(T, 'omr_issue_sheets', { p_exam: examId, p_students: [S[0]], p_model: 2 });
 ok('re-issue keeps same sheet', roster.find(r => r.id === S[0]).sheet.token === r1.sheet.token);
-roster = await call(T, 'omr_assign_codes', { p_exam: examId });
 const r3 = roster.find(r => r.id === S[2]);
-ok('unified codes assigned', /^\d{7}$/.test(r3.code) && !r3.sheet);
+ok('unified student has code without a sheet', r3.code === '90003' && !r3.sheet);
 const pkg = await call(T, 'omr_package', { p_exam: examId });
 ok('package has keys', pkg.models[1].items[0].correct === keyB[0] && pkg.roster.length === 3);
 
@@ -118,10 +117,13 @@ const dbl = keyB.slice(); dbl[2] = -1;
 s = await scan({ id: uuid(), code: r3.code, model: 2, answers: dbl });
 ok('double mark -> review', s.status === 'needs_review' && s.reasons.includes('double'));
 const reviewId = s.id;
-const badCode = r3.code.slice(0, 6) + ((Number(r3.code[6]) + 1) % 10);
-s = await scan({ id: uuid(), code: badCode, model: 2, answers: keyB });
-ok('bad check digit -> review', s.status === 'needs_review' && s.reasons.includes('bad_code'));
-const s4code = (await q1(`select public._omr_code_for($1) c`, [S[3]]))[0].c;
+s = await scan({ id: uuid(), code: '0123', model: 2, answers: keyB });
+ok('malformed code -> review', s.status === 'needs_review' && s.reasons.includes('bad_code'));
+s = await scan({ id: uuid(), code: '90009', model: 2, answers: keyB });
+ok('st username of a non-student is not accepted', s.status === 'needs_review' && s.reasons.includes('unknown_student') && !s.student);
+s = await scan({ id: uuid(), code: '90077', model: 2, answers: keyB });
+ok('unknown username -> review', s.status === 'needs_review' && s.reasons.includes('unknown_student'));
+const s4code = '90004';
 s = await scan({ id: uuid(), code: s4code, model: 1, answers: keyA });
 ok('student outside teacher scope -> review, no identity', s.status === 'needs_review' && s.reasons.includes('not_in_roster') && !s.student);
 s = await scan({ id: uuid(), code: r3.code, answers: keyA });

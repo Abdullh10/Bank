@@ -1,7 +1,7 @@
 // التصحيح الآلي للاختبارات الورقية (OMR): الاختبارات المحفوظة، وأوراق الإجابة، والمسح، والمراجعة البشرية، والنتائج وتحليل الأسئلة.
 // يعمل على قاعدة Supabase فقط (مثل حسابات الطلاب). الصلاحيات تفرضها دوال omr_* في قاعدة البيانات.
 import { icon } from './icons.js';
-import { LETTERS, TEMPLATE } from './omr-template.js';
+import { LETTERS, TEMPLATE, usernameOf } from './omr-template.js';
 import { sheetSvg, codesListHtml, printPages } from './omr-sheets.js';
 import { loadQrGenerator } from './omr-qr.js';
 import { mountScanner, stopScanner, REASONS, answerText } from './omr-scan.js';
@@ -94,6 +94,7 @@ async function pageOmrExam(ctx, id, tab) {
 function tabSheets(c) {
   const { api, esc, exam, body, toast, fail, reload } = c;
   const roster = exam.roster;
+  const noCode = roster.filter(s => !s.code).length;
   const label = i => exam.models.find(m => m.index === i)?.label || '?';
   body.innerHTML = `
     <div class="grid2">
@@ -104,9 +105,9 @@ function tabSheets(c) {
         <div class="actions"><button type="button" class="primary" id="omr-issue">إصدار أوراق للمحددين</button><button type="button" id="omr-print-p">طباعة أوراق المحددين</button></div>
       </section>
       <section class="card">${ttl('print', 'ورقة موحدة', 'h3', 24)}
-        <p class="small muted">ورقة واحدة للجميع: يظلل الطالب رقمه (7 أرقام) ورمز نموذجه. وزّع قائمة الأرقام على الطلاب قبل الاختبار.</p>
+        <p class="small muted">ورقة واحدة للجميع: ورقة واحدة للجميع: يظلل الطالب أرقام اسم المستخدم بعد st (مثل st12345 ← 12345) ورمز نموذجه.${noCode ? ` <b>${noCode} طالب اسمه لا يطابق هذا النمط: اطبع لهم ورقة شخصية.</b>` : ''}</p>
         <div class="form-grid"><div><label for="omr-copies">عدد النسخ</label><input id="omr-copies" type="number" min="1" max="300" value="${Math.max(1, roster.length)}"></div></div>
-        <div class="actions"><button type="button" id="omr-print-u">طباعة الورقة الموحدة</button><button type="button" id="omr-print-codes">طباعة أرقام الطلاب</button></div>
+        <div class="actions"><button type="button" id="omr-print-u">طباعة الورقة الموحدة</button><button type="button" id="omr-print-codes">طباعة أسماء المستخدمين</button></div>
       </section>
     </div>
     <section class="card" style="margin-top:1rem">
@@ -114,9 +115,9 @@ function tabSheets(c) {
         <span><button type="button" id="omr-keys">طباعة مفاتيح النماذج</button>
         ${exam.status === 'open' ? '<button type="button" id="omr-close">إغلاق الاختبار</button>' : '<button type="button" id="omr-open">إعادة فتح الاختبار</button>'}
         ${exam.results ? '' : '<button type="button" class="danger" id="omr-del">حذف الاختبار</button>'}</span></div>
-      ${roster.length ? `<table class="list"><thead><tr><th><input type="checkbox" id="omr-all" aria-label="تحديد الكل" checked></th><th>الطالب</th><th>الشعبة</th><th>رقم الطالب</th><th>الورقة الشخصية</th><th>الدرجة</th></tr></thead><tbody>
+      ${roster.length ? `<table class="list"><thead><tr><th><input type="checkbox" id="omr-all" aria-label="تحديد الكل" checked></th><th>الطالب</th><th>الشعبة</th><th>اسم المستخدم</th><th>الورقة الشخصية</th><th>الدرجة</th></tr></thead><tbody>
         ${roster.map(s => `<tr><td><input type="checkbox" data-st="${s.id}" checked aria-label="${esc(s.name)}"></td><td>${esc(s.name)}</td><td>${esc(s.section || '')}</td>
-          <td class="omr-code">${esc(s.code || '—')}</td>
+          <td class="omr-code" dir="ltr">${esc(s.username || '—')}${s.code ? '' : ' <span class="badge warn">ورقة شخصية فقط</span>'}</td>
           <td>${s.sheet ? `النموذج (${esc(label(s.sheet.model))}) · ورقة ${s.sheet.id} <button type="button" class="link small" data-void="${s.sheet.id}">إلغاء</button>` : '<span class="muted">—</span>'}</td>
           <td>${s.result ? fmt(s.result.score) : '<span class="muted">—</span>'}</td></tr>`).join('')}</tbody></table>`
         : '<div class="empty">لا يوجد طلاب في هذا الاختبار: يلزم أن يكونوا من طلابك المسندين، ومسجلين في المقرر، ومن الشعب المحددة.</div>'}
@@ -146,9 +147,7 @@ function tabSheets(c) {
     await printPages(Array.from({ length: n }, () => one));
   });
   $('#omr-print-codes').onclick = e => busy(e.currentTarget, async () => {
-    const r = await api('/omr/codes', { method: 'POST', body: { exam: exam.id } });
-    await printPages([codesListHtml(exam, r)]);
-    reload();
+    await printPages([codesListHtml(exam, roster)]);
   });
   $('#omr-keys').onclick = () => printPages(exam.models.map(m => `<div class="omr-keypage"><h2>${esc(exam.title)} — مفتاح النموذج (${esc(m.label)})</h2>
     <table><tbody>${Array.from({ length: Math.ceil(m.items.length / 10) }, (_, r) => {
@@ -181,8 +180,8 @@ async function tabReview(c) {
         <div>
           <div>${s.reasons.map(k => `<span class="badge warn">${esc(REASONS[k] || k)}</span>`).join(' ')}</div>
           <div class="form-grid" style="margin-top:.6rem">
-            <div><label>الطالب</label><select data-f="student"><option value="">— اختر —</option>${exam.roster.map(r => `<option value="${r.id}" ${r.id === s.student ? 'selected' : ''}>${esc(r.name)}${r.code ? ' · ' + r.code : ''}</option>`).join('')}</select>
-              ${s.code && !s.student ? `<div class="small muted">الرقم المقروء: ${esc(s.code)}</div>` : ''}</div>
+            <div><label>الطالب</label><select data-f="student"><option value="">— اختر —</option>${exam.roster.map(r => `<option value="${r.id}" ${r.id === s.student ? 'selected' : ''}>${esc(r.name)}${r.username ? ' · ' + r.username : ''}</option>`).join('')}</select>
+              ${s.code && !s.student ? `<div class="small muted">اسم المستخدم المقروء: ${esc(usernameOf(s.code))}</div>` : ''}</div>
             <div><label>النموذج</label><select data-f="model"><option value="">— اختر —</option>${exam.models.map(x => `<option value="${x.index}" ${x.index === s.model ? 'selected' : ''}>(${esc(x.label)})</option>`).join('')}</select></div>
           </div>
           <div class="omr-edit">${s.answers.map((a, i) => {
@@ -275,8 +274,8 @@ async function tabResults(c) {
   body.querySelector('#omr-xlsx').onclick = async () => {
     try {
       const XLSX = await loadXlsx();
-      const head = ['الطالب', 'الشعبة', 'رقم الطالب', 'النموذج', 'الاختيار من متعدد', 'من', ...(exam.essayMax ? ['المقالي', 'المجموع'] : []), 'الرصد'];
-      const rows = res.map(r => [r.name, r.section || '', r.code || '', label(r.model), Number(r.score), max,
+      const head = ['الطالب', 'الشعبة', 'اسم المستخدم', 'النموذج', 'الاختيار من متعدد', 'من', ...(exam.essayMax ? ['المقالي', 'المجموع'] : []), 'الرصد'];
+      const rows = res.map(r => [r.name, r.section || '', r.username || usernameOf(r.code), label(r.model), Number(r.score), max,
         ...(exam.essayMax ? [r.essay ?? '', r.essay == null ? '' : Number(r.score) + Number(r.essay)] : []), r.method === 'auto' ? 'آلي' : 'بعد المراجعة']);
       const items = [['#', 'السؤال', 'السهولة %', 'التمييز', ...LETTERS.slice(0, 4).map(l => l + ' %'), 'فارغ %'],
         ...ia.map((x, i) => [i + 1, x.q.stem, pct(x.correct, x.n), x.disc == null ? '' : +x.disc.toFixed(2), ...[0, 1, 2, 3].map(o => (o < x.dist.length ? pct(x.dist[o], x.n) : '')), pct(x.blank, x.n)])];

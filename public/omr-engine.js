@@ -3,7 +3,7 @@
 //   ← فك شريط الرمز مع التحقق CRC (يحسم الاتجاه وصحة الهندسة معًا) ← قياس تظليل كل دائرة نسبةً إلى بياض الورق حولها
 //   ← معايرة العتبات لكل ورقة ← تصنيف كل سؤال: إجابة واحدة / فارغ / مزدوج / ملتبس.
 // المبدأ: الشك لا يتحول إلى إجابة. كل ما ليس واضحًا يُعلَّم ملتبسًا فتُحال الورقة للمراجعة البشرية.
-import { MARKERS, MARKER_SIZE, STRIP, stripCell, decodeStrip, itemGeom, MAX_OPTIONS, BUBBLE_R, ID, idBubble, MODEL, modelBubble, luhnDigit, PAGE } from './omr-template.js';
+import { MARKERS, MARKER_SIZE, STRIP, stripCell, decodeStrip, itemGeom, MAX_OPTIONS, BUBBLE_R, ID, idBubble, MODEL, modelBubble, validCode, PAGE } from './omr-template.js';
 
 export const BLANK = 0, DOUBLE = -1, AMBIGUOUS = -2;
 
@@ -237,7 +237,7 @@ export function readSheet(img, opts = {}) {
     const digits = idM.map(col => classify(col.map(m => m.fill), T).value);
     const okDigits = digits.every(d => d >= 1);
     const code = okDigits ? digits.map(d => d - 1).join('') : null;
-    id = { digits, code: code && /^[1-9]\d{6}$/.test(code) && luhnDigit(code.slice(0, 6)) === Number(code[6]) ? code : null, raw: code };
+    id = { digits, code: validCode(code) ? code : null, raw: code };
     if (!id.code) reasons.add('id_unreadable');
   }
   if (!(model.value >= 1)) reasons.add('model_unreadable');

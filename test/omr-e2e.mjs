@@ -30,8 +30,8 @@ const T = 'cccccccc-0000-0000-0000-000000000001';
 const S = [1, 2, 3, 4, 5].map(i => `dddddddd-0000-0000-0000-00000000000${i}`);
 const NAMES = ['سارة الأولى', 'نورة الثانية', 'هند الثالثة', 'ريم الرابعة', 'لينا الخامسة'];
 await q(`delete from public.omr_exams where created_by = $1`, [T]);
-await q(`delete from auth.users where id = any($1)`, [[T, ...S]]);
-await q(`insert into auth.users (id, email) select unnest($1::uuid[]), unnest($2::text[])`, [[T, ...S], ['omrt@chem21.local', ...S.map((_, i) => `omrs${i}@chem21.local`)]]);
+await q(`delete from auth.users where id = any($1) or email like 'st8000_@chem21.local'`, [[T, ...S]]);
+await q(`insert into auth.users (id, email) select unnest($1::uuid[]), unnest($2::text[])`, [[T, ...S], ['omrt@chem21.local', ...S.map((_, i) => `st8000${i + 1}@chem21.local`)]]);
 await q(`update public.profiles set role = 'viewer', display_name = 'معلمة التجربة' where user_id = $1`, [T]);
 for (let i = 0; i < S.length; i++) await q(`update public.profiles set role = 'student', managed = true, section = '2', display_name = $2 where user_id = $1`, [S[i], NAMES[i]]);
 await q(`insert into public.course_enrollments (user_id, course_id) select unnest($1::uuid[]), 1`, [S]);
@@ -188,11 +188,12 @@ const p5 = await photo(S[4], key(modelOf(S[4])), { rot: 4, gray: true });
 fs.writeFileSync(path.join(OUT, '2-photo-student1.jpg'), jpegBuf(p1.jpeg));
 
 // الورقة الموحدة للطالبة الثالثة: رقمها ونموذج 2 وتظليل مزدوج في السؤال 4
-await page.evaluate(() => { document.querySelector('#omr-body table').dataset.old = '1'; });
-await page.click('#omr-print-codes');
-await page.waitForFunction(() => document.querySelector('#omr-body table') && !document.querySelector('#omr-body table[data-old]'));
-const code3 = (await q(`select code from omr_student_codes where student_id = $1`, [S[2]]))[0].code;
 await page.evaluate(() => { window.print = () => {}; });
+await page.click('#omr-print-codes');
+await page.waitForFunction(() => document.querySelector('.omr-print .omr-codes'));
+const codesText = await page.locator('.omr-print .omr-codes').innerText();
+ok('usernames list printed', /st80001/.test(codesText) && /st80005/.test(codesText), codesText.split('\n').slice(0, 3).join(' | '));
+const code3 = '80003'; // st80003
 await page.fill('#omr-copies', '1'); await page.click('#omr-print-u');
 await page.waitForFunction(() => document.querySelectorAll('.omr-print svg').length === 1);
 const ans3 = key(2).map((a, i) => (i === 3 ? [a, (a % 4) + 1] : a));

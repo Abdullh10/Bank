@@ -57,8 +57,10 @@ export function itemGeom(i) { // i من 1
 }
 export const columnsFor = n => Math.ceil(n / ANS.rows);
 
-// رقم الطالب (الورقة الموحدة): 7 أعمدة (الرقم الأول يسارًا كما يُكتب) × الأرقام 0–9
-export const ID = { digits: 7, x0: 24, dx: 6, y0: 41, dy: 5.2, r: 2.0, boxY: 33 };
+// رقم الطالب (الورقة الموحدة) = أرقام اسم المستخدم بعد st (st12345 ← 12345):
+//   خانة «st» مطبوعة ثابتة ثم 5 أعمدة (الرقم الأول يسارًا كما يُكتب) × الأرقام 0–9
+export const USER_PREFIX = 'st';
+export const ID = { digits: 5, x0: 30, dx: 6, y0: 41, dy: 5.2, r: 2.0, boxY: 33 };
 export const idBubble = (c, d) => [ID.x0 + c * ID.dx, ID.y0 + d * ID.dy];
 
 // رمز النموذج: أ ب ج د من اليمين لليسار
@@ -68,17 +70,9 @@ export const modelBubble = k => [MODEL.right - (k - 1) * MODEL.dx, MODEL.y]; // 
 // موضع رمز QR للورقة الشخصية (مكان شبكة رقم الطالب نفسه)
 export const QR = { x: 20, y: 26, size: 30 };
 
-// رقم تحقق لون (Luhn): يطابق _omr_luhn في قاعدة البيانات
-export function luhnDigit(s) {
-  let sum = 0;
-  for (let i = 0; i < s.length; i++) {
-    let d = Number(s[s.length - 1 - i]);
-    if (i % 2 === 0) { d *= 2; if (d > 9) d -= 9; }
-    sum += d;
-  }
-  return (10 - (sum % 10)) % 10;
-}
-export const validCode = c => /^[1-9]\d{6}$/.test(c) && luhnDigit(c.slice(0, 6)) === Number(c[6]);
+// يطابق _omr_code_of في قاعدة البيانات: 5 أرقام أولها ليس صفرًا
+export const validCode = c => /^[1-9]\d{4}$/.test(String(c || ''));
+export const usernameOf = c => (c ? USER_PREFIX + c : '');
 
 // نص رمز QR: ITQ1.<الاختبار>.<الورقة>.<الرمز السري> (الورقة الموحدة: ITQ1.<الاختبار>.0)
 export const qrText = (examId, sheetId = 0, token = '') => `ITQ1.${examId}.${sheetId}${token ? '.' + token : ''}`;

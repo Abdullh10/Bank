@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readSheet, homography, project, BLANK, DOUBLE, AMBIGUOUS, rectify } from '../public/omr-engine.js';
-import { MARKERS, MARKER_SIZE, encodeStrip, decodeStrip, stripCell, STRIP, itemGeom, BUBBLE_R, ID, idBubble, modelBubble, MODEL, luhnDigit, validCode, parseQr, qrText } from '../public/omr-template.js';
+import { MARKERS, MARKER_SIZE, encodeStrip, decodeStrip, stripCell, STRIP, itemGeom, BUBBLE_R, ID, idBubble, modelBubble, MODEL, validCode, usernameOf, parseQr, qrText } from '../public/omr-template.js';
 
 // ---------- مولّد صورة ورقة ----------
 // marks: Map(موضع السؤال → [[رقم الدائرة من 1, شدة الرمادي], ...])
@@ -78,9 +78,9 @@ test('القالب: شريط الرمز ورقم التحقق ورمز QR', () =
   assert.deepEqual(decodeStrip(bits), { version: 1, examId: 1234, sheetId: 98765 });
   const bad = bits.slice(); bad[20] ^= 1;
   assert.equal(decodeStrip(bad), null, 'بت واحد خاطئ يرفضه CRC');
-  assert.equal(luhnDigit('7992739871'), 3);
-  assert.ok(validCode('1234566'));
-  assert.ok(!validCode('1234567'));
+  assert.ok(validCode('12345'));
+  assert.ok(!validCode('01234') && !validCode('123456') && !validCode('1234'));
+  assert.equal(usernameOf('12345'), 'st12345');
   assert.deepEqual(parseQr(qrText(5, 9, 'Ab12')), { examId: 5, sheetId: 9, token: 'Ab12' });
   assert.equal(parseQr('https://x.com'), null);
   // المواضع داخل الورقة ولا تتداخل الدوائر
@@ -110,7 +110,7 @@ test('ورقة مقلوبة رأسًا على عقب تُقرأ صحيحة', () 
 });
 
 test('ورقة موحدة: رقم الطالب ورمز النموذج', () => {
-  const code = '4821' + '73'; const full = code + luhnDigit(code);
+  const full = '48217';
   const ans = [1, 2, 3, 4, 0, 2, 1, 3, 4, 1];
   const S = sheetShapes({ examId: 12, sheetId: 0, nItems: 10, marks: keyMarks(ans), model: 3, code: full });
   const r = readSheet(shoot(S, { corners: cornersFor({ rot: 3, persp: 0.05 }) }), { items: 10 });
