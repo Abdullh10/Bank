@@ -8,6 +8,8 @@ import math
 
 LEVEL = '#5aa0d8'; PHOTON = '#d0312d'; TRANS = '#1f2a44'
 LO, HI = 400, 750
+# ألوان خطوط الهيدروجين كما يسردها الكتاب ص196: الأحمر، والأخضر، والأزرق، والبنفسجي (486 nm أخضر)
+HCOL = {410: '#7a00d6', 434: '#2a3cff', 486: '#2fbf3a', 656: '#ff1a1a'}
 
 def C(name, w, h, body): save(name, svg(w, h, body))
 
@@ -24,7 +26,7 @@ def wl_rgb(nm):
     return '#%02x%02x%02x' % tuple(int(255 * (c * f) ** 0.8) for c in (r, g, b))
 
 _gid = [0]
-def strip(x, y, w, h, kind, lines=(), nums=False, numsize=12, tw=3.2):
+def strip(x, y, w, h, kind, lines=(), nums=False, numsize=12, tw=3.2, col=None):
     X = lambda nm: x + (nm - LO) / (HI - LO) * w
     b = ''
     if kind in ('cont', 'abs'):
@@ -37,7 +39,7 @@ def strip(x, y, w, h, kind, lines=(), nums=False, numsize=12, tw=3.2):
     else:
         b += f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#0b0b0f" stroke="{INK}" stroke-width="1.2"/>'
         for nm in lines:
-            b += f'<rect x="{X(nm) - tw / 2:.1f}" y="{y + 2}" width="{tw}" height="{h - 4}" fill="{wl_rgb(nm)}"/>'
+            b += f'<rect x="{X(nm) - tw / 2:.1f}" y="{y + 2}" width="{tw}" height="{h - 4}" fill="{(col or {}).get(nm, wl_rgb(nm))}"/>'
     if nums:
         for nm in lines:
             b += T(X(nm), y + h + 16, f'{nm}', numsize)
@@ -123,7 +125,7 @@ def o10_compare():
 # ───────── O12: طيفا انبعاث مرقمان: (1) أربعة خطوط (الهيدروجين)، (2) خطوط كثيرة
 def o12_two():
     w, h = 600, 200; x, sw = 70, 500; b = ''
-    b += tag(36, 52, '1') + strip(x, 30, sw, 44, 'emis', (410, 434, 486, 656))
+    b += tag(36, 52, '1') + strip(x, 30, sw, 44, 'emis', (410, 434, 486, 656), col=HCOL)
     many = (413, 427, 455, 471, 493, 518, 535, 553, 577, 585, 600, 614, 631, 649, 660, 668, 706, 728)
     b += tag(36, 132, '2') + strip(x, 110, sw, 44, 'emis', many, tw=2.6)
     b += scale(x, 180, sw)
@@ -133,7 +135,7 @@ def o12_two():
 # ───────── O12: الطيف المرئي لذرة الهيدروجين (كالشكل 8-7)
 def o12_h():
     w, h = 560, 120; x, sw = 30, 500; b = ''
-    b += strip(x, 16, sw, 56, 'emis', (410, 434, 486, 656), nums=True)
+    b += strip(x, 16, sw, 56, 'emis', (410, 434, 486, 656), nums=True, col=HCOL)
     b += T(x, 108, 'nm', 13, 'start', MUTED)
     C('c7l1-o12-h.svg', w, h, b)
 

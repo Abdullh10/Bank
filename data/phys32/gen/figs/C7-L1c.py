@@ -3,7 +3,7 @@ import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..')
 # بخطوط أفقية زرقاء فاتحة معلّمة بقيم eV وبالرموز E1…E6 / n = 1…6، والانتقالات أسهم رأسية (الانبعاث إلى أسفل)،
 # والفوتون خط متموج أحمر؛ نموذج تومسون والنموذج النووي، أنبوب تفريغ الغاز، منحنيات r وE مقابل n،
 # إلكترون في مدار دائري (القوة زرقاء نحو المركز، والسرعة حمراء مماسية)، ونموذج مختبر «إيجاد حجم الذرة» (ص212).
-# اصطلاح الفصل 7 (ص198–200): E، n، r، m، v، h، F مائلة؛ k وq قائمان؛ الوحدات قائمة.
+# اصطلاح الفصل 7 (ص198–200): E، n، r، m، v، h، F مائلة غير عريضة (ومنها تسميتا v وF في رسم O27)؛ k وq قائمان؛ الوحدات قائمة.
 import math
 
 LEVEL = '#5aa0d8'      # خطوط مستويات الطاقة (أزرق فاتح كالشكل 7-12)
@@ -87,7 +87,7 @@ def o20_zero():
 
 # ───────── O21: مجموعات الانتقالات A وB وC (كالشكل 7-12)
 def o21_series():
-    w, h = 560, 440; x1, x2 = 120, 430; b = ''
+    w, h = 560, 452; x1, x2 = 120, 430; b = ''
     bb, ys = ladder(H_LEVELS, x1, x2, top=40, bottom=410)
     b += bb
     groups = [('A', 160, 1, (2, 3, 4)), ('B', 260, 2, (3, 4, 5)), ('C', 360, 3, (4, 5, 6))]
@@ -124,7 +124,7 @@ def o23_atom():
         b += L(x1, y, x2, y, LEVEL, 2.4) + T(x1 - 8, y + 5, lab, 14, 'end') + T(x2 + 8, y + 5, E_lab(n), 15, 'start', italic=True)
     for lab, x, a, c in (('1', 170, 4, 1), ('2', 240, 4, 2), ('3', 310, 3, 2)):
         b += ARROW(x, ys[a], x, ys[c] - 1, TRANS, 2.1, 9)
-        b += T(x + 12, (ys[a] + ys[c]) / 2 + 5, lab, 15, 'start', INK, 'bold')
+        b += T(x + 10, ys[a] + 30, lab, 15, 'start', INK, 'bold')
     C('c7l1-o23-atom.svg', w, h, b)
 
 # ───────── O24: نموذجان X (تومسون) وY (النموذج النووي)
@@ -207,10 +207,10 @@ def o27_orbit():
     b += L(cx, cy, ex, ey, MUTED, 1.2, '4 4') + T((cx + ex) / 2 - 8, (cy + ey) / 2 + 20, 'r', 17, italic=True)
     # السرعة مماسية (عكس عقارب الساعة على الشاشة)
     tx, ty = math.sin(T_), -math.cos(T_)
-    b += ARROW(ex, ey, ex + 80 * tx, ey + 80 * ty, C_VEL, 3, 12) + V(ex + 80 * tx + 14, ey + 80 * ty + 2, 'v', C_VEL, 18, 'start')
+    b += ARROW(ex, ey, ex + 80 * tx, ey + 80 * ty, C_VEL, 3, 12) + T(ex + 80 * tx + 14, ey + 80 * ty + 2, 'v', 19, 'start', C_VEL, italic=True)
     # القوة نحو المركز (زرقاء) تبدأ من الإلكترون
     ux, uy = (cx - ex) / r, (cy - ey) / r
-    b += ARROW(ex, ey, ex + 62 * ux, ey + 62 * uy, C_FORCE, 3, 12) + V(ex + 62 * ux - 14, ey + 62 * uy - 8, 'F', C_FORCE, 18, 'end')
+    b += ARROW(ex, ey, ex + 62 * ux, ey + 62 * uy, C_FORCE, 3, 12) + T(ex + 62 * ux - 14, ey + 62 * uy - 8, 'F', 19, 'end', C_FORCE, italic=True)
     b += f'<circle cx="{ex:.1f}" cy="{ey:.1f}" r="10" fill="#d5e3f6" stroke="{INK}" stroke-width="1.4"/>' + T(ex, ey + 5, '−', 15, weight='bold')
     b += T(cx + 30, cy + 40, 'بروتون', 13, 'start', MUTED) + T(ex + 16, ey - 14, 'إلكترون', 13, 'start', MUTED)
     C('c7l1-o27-orbit.svg', w, h, b)

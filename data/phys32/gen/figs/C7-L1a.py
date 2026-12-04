@@ -125,26 +125,15 @@ def o02_paths():
     b += T(48, 24, 'α', 18, 'start', ALPHA, 'bold', True)
     C('c7l1-o02-paths.svg', w, h, b)
 
-# ───────────── O03: جسيم ألفا يصطدم بالشاشة المطلية فتنبعث ومضة، ومراقب بالمجهر
+# ───────────── O03: جسيم ألفا يتجه نحو الشاشة المطلية (ما يحدث عند الاصطدام غير مرسوم: هو المسؤول عنه)
 def o03_screen():
-    w, h = 590, 300; b = ''
-    b += RECT(300, 40, 22, 220, INK, SCREEN, 2)
-    b += T(311, 284, 'شاشة مطلية', 14)
-    b += L(40, 150, 296, 150, ALPHA, 2.4) + ARROW(240, 150, 298, 150, ALPHA, 2.4, 11)
+    w, h = 520, 300; b = ''
+    b += RECT(330, 40, 22, 220, INK, SCREEN, 2)
+    b += T(341, 284, 'شاشة مطلية بكبريتات الزنك', 14)
+    b += L(40, 150, 250, 150, ALPHA, 2.4) + ARROW(200, 150, 262, 150, ALPHA, 2.4, 11)
     b += T(70, 138, 'α', 18, 'start', ALPHA, 'bold', True)
-    # ومضة
-    fx, fy = 322, 150
-    for k in range(10):
-        a = 2 * math.pi * k / 10 - math.pi / 2
-        b += L(fx + 10 * math.cos(a), fy + 10 * math.sin(a), fx + 24 * math.cos(a), fy + 24 * math.sin(a), ORANGE, 2)
-    b += f'<circle cx="{fx}" cy="{fy}" r="8" fill="#fff59a" stroke="{ORANGE}" stroke-width="1.5"/>'
-    # مجهر
-    b += f'<g transform="translate(470 150) rotate(90)">' \
-         f'<rect x="-14" y="-90" width="28" height="70" fill="#dfe3ea" stroke="{INK}" stroke-width="1.8"/>' \
-         f'<rect x="-9" y="-20" width="18" height="40" fill="#c9ced8" stroke="{INK}" stroke-width="1.6"/>' \
-         f'<rect x="-18" y="20" width="36" height="12" fill="#9aa5b4" stroke="{INK}" stroke-width="1.6"/></g>'
-    b += T(470, 120, 'مجهر', 14)
-    b += leader(fx + 8, fy + 20, 360, 230) + T(370, 246, 'ومضة', 14, 'start')
+    b += L(268, 150, 322, 150, MUTED, 1.4, '5 4')
+    b += f'<circle cx="{341}" cy="150" r="15" fill="#fff" stroke="{INK}" stroke-width="1.6"/>' + T(341, 156, '?', 18, weight='bold')
     C('c7l1-o03-screen.svg', w, h, b)
 
 # ───────────── O04: المطياف مرقم الأجزاء (كالشكل 5a-7)
