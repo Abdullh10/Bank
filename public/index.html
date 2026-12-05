@@ -15,10 +15,10 @@
   <meta name="theme-color" content="#12305a" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#081322" media="(prefers-color-scheme: dark)">
   <!-- version:start (يُولَّد بـ scripts/stamp-version.js؛ لا تعدّله يدويًا) -->
-  <meta name="itqan-version" content="84c72daa19">
-  <script type="importmap">{"imports":{"./app.js":"./app.js?v=84c72daa19","./bidi.js":"./bidi.js?v=84c72daa19","./config.js":"./config.js?v=84c72daa19","./courses.js":"./courses.js?v=84c72daa19","./dashboard.js":"./dashboard.js?v=84c72daa19","./dates.js":"./dates.js?v=84c72daa19","./exam-docx.js":"./exam-docx.js?v=84c72daa19","./exam.js":"./exam.js?v=84c72daa19","./icons.js":"./icons.js?v=84c72daa19","./impact-stats.js":"./impact-stats.js?v=84c72daa19","./impact.js":"./impact.js?v=84c72daa19","./math.js":"./math.js?v=84c72daa19","./media.js":"./media.js?v=84c72daa19","./notes.js":"./notes.js?v=84c72daa19","./omr-engine.js":"./omr-engine.js?v=84c72daa19","./omr-qr.js":"./omr-qr.js?v=84c72daa19","./omr-queue.js":"./omr-queue.js?v=84c72daa19","./omr-scan.js":"./omr-scan.js?v=84c72daa19","./omr-sheets.js":"./omr-sheets.js?v=84c72daa19","./omr-template.js":"./omr-template.js?v=84c72daa19","./omr.js":"./omr.js?v=84c72daa19","./roles.js":"./roles.js?v=84c72daa19","./staff.js":"./staff.js?v=84c72daa19","./student.js":"./student.js?v=84c72daa19","./subjects.js":"./subjects.js?v=84c72daa19","./supa.js":"./supa.js?v=84c72daa19","./survey.js":"./survey.js?v=84c72daa19","./validate.js":"./validate.js?v=84c72daa19"}}</script>
-  <link rel="stylesheet" href="styles.css?v=84c72daa19">
-  <script type="module" src="app.js?v=84c72daa19"></script>
+  <meta name="itqan-version" content="e38a20fd20">
+  <script type="importmap">{"imports":{"./app.js":"./app.js?v=e38a20fd20","./bidi.js":"./bidi.js?v=e38a20fd20","./config.js":"./config.js?v=e38a20fd20","./courses.js":"./courses.js?v=e38a20fd20","./dashboard.js":"./dashboard.js?v=e38a20fd20","./dates.js":"./dates.js?v=e38a20fd20","./exam-docx.js":"./exam-docx.js?v=e38a20fd20","./exam.js":"./exam.js?v=e38a20fd20","./icons.js":"./icons.js?v=e38a20fd20","./impact-stats.js":"./impact-stats.js?v=e38a20fd20","./impact.js":"./impact.js?v=e38a20fd20","./math.js":"./math.js?v=e38a20fd20","./media.js":"./media.js?v=e38a20fd20","./notes.js":"./notes.js?v=e38a20fd20","./omr-engine.js":"./omr-engine.js?v=e38a20fd20","./omr-qr.js":"./omr-qr.js?v=e38a20fd20","./omr-queue.js":"./omr-queue.js?v=e38a20fd20","./omr-scan.js":"./omr-scan.js?v=e38a20fd20","./omr-sheets.js":"./omr-sheets.js?v=e38a20fd20","./omr-template.js":"./omr-template.js?v=e38a20fd20","./omr.js":"./omr.js?v=e38a20fd20","./roles.js":"./roles.js?v=e38a20fd20","./staff.js":"./staff.js?v=e38a20fd20","./student.js":"./student.js?v=e38a20fd20","./subjects.js":"./subjects.js?v=e38a20fd20","./supa.js":"./supa.js?v=e38a20fd20","./survey.js":"./survey.js?v=e38a20fd20","./validate.js":"./validate.js?v=e38a20fd20"}}</script>
+  <link rel="stylesheet" href="styles.css?v=e38a20fd20">
+  <script type="module" src="app.js?v=e38a20fd20"></script>
   <!-- version:end -->
   <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm" crossorigin>
 </head>
@@ -46,8 +46,7 @@
         <a href="#/" data-nav="home" data-perm="staff"><i data-line="home"></i><span>الرئيسية</span></a>
         <a href="#/course" data-nav="course" data-perm="staff"><i data-line="layers"></i><span>المقرر</span></a>
         <a href="#/bank" data-nav="bank" data-perm="bank"><i data-line="bank"></i><span>بنك الأسئلة</span></a>
-        <a href="#/exam" data-nav="exam" data-perm="exam"><i data-line="exam"></i><span>منشئ الاختبارات</span></a>
-        <a href="#/omr" data-nav="omr" data-perm="omr"><i data-line="scan"></i><span>التصحيح الآلي</span></a>
+        <a href="#/exam" data-nav="exam" data-perm="exam"><i data-line="exam"></i><span>الاختبارات</span></a>
       </div>
       <div class="nav-group"><h6>الطلاب</h6>
         <a href="#/progress" data-nav="progress" data-perm="progress"><i data-line="trend"></i><span>متابعة الطلاب</span></a>
@@ -58,7 +57,7 @@
         <a href="#/impact" data-nav="impact" data-perm="impact"><i data-line="trophy"></i><span>قياس الأثر</span></a>
       </div>
       <div class="nav-group"><h6>الإدارة</h6>
-        <a href="#/students" data-nav="students" data-perm="accounts"><i data-line="users"></i><span>الحسابات</span></a>
+        <a href="#/students" data-nav="students" data-perm="accounts"><i data-line="users"></i><span>الحسابات والإعدادات</span></a>
       </div>
       <div class="nav-group"><h6>تعلّمي</h6>
         <a href="#/" data-nav="home" data-perm="student"><i data-line="practice"></i><span>تدرّب</span></a>

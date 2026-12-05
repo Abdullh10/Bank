@@ -3,7 +3,7 @@ import { pageExam, resetExam } from './exam.js';
 import { SUPABASE } from './config.js';
 import { similarPairs } from './validate.js';
 import { pageStudentHome, pageStudentHistory, pageStudentRank, pageStudentBalance, pageStudentInbox, pageStudentPrep, pageStudentConfirm, resetStudentSession } from './student.js';
-import { pageTeacherProgress, pageTeacherGrades, pageTeacherComms, pageTeacherPrep, pageAdminStudents, pageAdminTeam, resetStaffState } from './staff.js';
+import { pageTeacherProgress, pageTeacherGrades, pageTeacherComms, pageTeacherPrep, pageAdminStudents, pageAdminTeam, pageAdminSettings, resetStaffState } from './staff.js';
 import { pageDashboard } from './dashboard.js';
 import { pageImpact } from './impact.js';
 import { pageNotes, notesCard, noteDialog, resetNotesState } from './notes.js';
@@ -1065,7 +1065,7 @@ async function route() {
       && (a.dataset.nav !== 'prep' || (state.supabase && prepOpen))
       : p === 'staff' ? !isStudent : staffAllowed(a.dataset.nav, p));
   });
-  subtabsFor = isStudent ? null : page;
+  subtabsFor = isStudent || (page === 'omr' && arg) ? null : page;
   const ctx = { api, esc, fail, toast, $app, state, done: () => route() };
   if (isStudent) {
     if (state.supabase && page !== 'inbox') refreshInboxBadge();
@@ -1121,6 +1121,7 @@ async function route() {
     else if (page === 'notes' && can('notes') && state.supabase) await pageNotes(nctx());
     else if (page === 'students' && can('accounts')) await pageAdminStudents(ctx);
     else if (page === 'team' && can('accounts') && state.supabase) await pageAdminTeam(ctx);
+    else if (page === 'settings' && can('accounts') && state.supabase) await pageAdminSettings(ctx);
     else if (page === 'login') location.hash = '#/';
     else $app.innerHTML = '<div class="empty">الصفحة غير موجودة أو غير متاحة لدورك.</div>';
   } catch (e) {
@@ -1175,11 +1176,12 @@ function staffAllowed(nav, perm) {
 const SECTIONS = {
   bank: { label: 'أقسام بنك الأسئلة', tabs: [['bank', 'الأسئلة', 'bank', 'bank'], ['notes', 'ملاحظات المراجعة', 'notes', 'notes']] },
   progress: { label: 'أقسام متابعة الطلاب', tabs: [['progress', 'تقدم الطلاب', 'progress', 'progress'], ['grades', 'رصيد الدرجات', 'coin', 'progress']] },
+  exam: { label: 'أقسام الاختبارات', tabs: [['exam', 'إنشاء اختبار', 'exam', 'exam'], ['omr', 'التصحيح الآلي', 'check', 'omr']] },
   comms: { label: 'أقسام التواصل والمهام', tabs: [['comms', 'الرسائل والمهام', 'mail', 'progress'], ['prep', 'الاستعداد للاختبار', 'objectives', 'progress']] },
 };
 // الصفحة ← عنصر القائمة الذي يضيء لها
 const NAV_OF = { notes: 'bank', grades: 'progress', prep: 'comms', chapters: 'course', chapter: 'course', objective: 'course',
-  team: 'students', subject: 'home', compare: 'home' };
+  omr: 'exam', team: 'students', settings: 'students', subject: 'home', compare: 'home' };
 let subtabsFor = null;
 function subtabsHtml(page) {
   const sec = SECTIONS[NAV_OF[page] || page];
