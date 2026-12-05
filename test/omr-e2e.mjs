@@ -272,6 +272,31 @@ const W = 960, H = 1280, y4m = path.join(OUT, 'sheet5.y4m');
   const Y = Buffer.from(p5.gray), U = Buffer.alloc((W / 2) * (H / 2), 128);
   fs.writeFileSync(y4m, Buffer.concat([Buffer.from(`YUV4MPEG2 W${W} H${H} F10:1 Ip A1:1 C420jpeg\nFRAME\n`), Y, U, U]));
 }
+// كاميرا مهتزة/غير مركّزة: لا تُرسل الورقة إطلاقًا، ويُطلب تثبيت الجوال
+{
+  const box = (src, r) => { // تمويه صندوقي أفقي ثم رأسي
+    const a = new Float32Array(src.length), b = new Uint8Array(src.length);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let s = 0, c = 0; for (let k = -r; k <= r; k++) { const xx = x + k; if (xx >= 0 && xx < W) { s += src[y * W + xx]; c++; } } a[y * W + x] = s / c; }
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let s = 0, c = 0; for (let k = -r; k <= r; k++) { const yy = y + k; if (yy >= 0 && yy < H) { s += a[yy * W + x]; c++; } } b[y * W + x] = s / c; }
+    return b;
+  };
+  let g = Uint8Array.from(p5.gray); for (let i = 0; i < 3; i++) g = box(g, 6);
+  const y4b = path.join(OUT, 'sheet5-blur.y4m'), U = Buffer.alloc((W / 2) * (H / 2), 128);
+  fs.writeFileSync(y4b, Buffer.concat([Buffer.from(`YUV4MPEG2 W${W} H${H} F10:1 Ip A1:1 C420jpeg\nFRAME\n`), Buffer.from(g), U, U]));
+  const bb = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', `--use-file-for-fake-video-capture=${y4b}`] });
+  const bctx = await bb.newContext({ viewport: { width: 420, height: 900 }, locale: 'ar', permissions: ['camera'] });
+  await prepare(bctx);
+  const bp = await bctx.newPage();
+  await login(bp);
+  await bp.goto(BASE + `#/omr/${examId}/scan`); await bp.waitForSelector('[data-mode="auto"]', { timeout: 15000 });
+  await bp.waitForFunction(() => document.querySelector('.omr-video')?.videoWidth > 0, null, { timeout: 15000 });
+  await bp.click('[data-mode="auto"]');
+  await new Promise(res => setTimeout(res, 5000));
+  const bh = await bp.locator('.omr-hint').innerText();
+  await bp.click('[data-mode="single"]').catch(() => {});
+  ok('blurry camera: nothing submitted, asks to hold steady', /غير واضحة/.test(bh) && (await q(`select count(*)::int n from omr_scans where exam_id = $1 and student_id = $2`, [examId, S[4]]))[0].n === 0, bh);
+  await bb.close();
+}
 const camBrowser = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', `--use-file-for-fake-video-capture=${y4m}`] });
 const camCtx = await camBrowser.newContext({ viewport: { width: 420, height: 900 }, locale: 'ar', permissions: ['camera'] });
 await prepare(camCtx);

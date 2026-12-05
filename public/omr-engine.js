@@ -373,7 +373,16 @@ export function readSheet(img, opts = {}) {
   // الحلقات المطبوعة يجب أن تظهر حيث نقرأ؛ وإلا فالهندسة خاطئة (ورقة منحنية بشدة أو علامة مغطاة): لا نقرأ إطلاقًا
   const ringAt = geoms.map((gm, k) => { let s = 0, m = 0; for (const [x, y] of gm.bubbles.slice(0, 2)) { const v = ringContrast(g, H, x + rowShift[k].dx, y + rowShift[k].dy, L.bubbleR); if (!Number.isNaN(v)) { s += v; m++; } } return m ? s / m : 0; });
   const ringLevel = median(ringAt);
-  if (!(ringLevel >= 6) || ringAt.filter(v => v < Math.max(4, ringLevel * 0.35)).length > Math.max(1, n * 0.1)) return { ok: false, error: 'alignment', strip, corners };
+  // الحلقات باهتة عمومًا (نسبةً إلى تباين الورق مع العلامات السوداء) = صورة مهتزة أو غير مركّزة؛
+  // وإلا فضعف بعضها = ورقة منحنية أو مطوية
+  const ringBad = !(ringLevel >= 6) || ringAt.filter(v => v < Math.max(4, ringLevel * 0.35)).length > Math.max(1, n * 0.1);
+  if (ringBad) {
+    const inkL = median(corners.map(([x, y]) => sampleAt(g, x, y)).filter(v => !Number.isNaN(v)));
+    const pg = []; for (let i = 1; i < 10; i++) for (let j = 1; j < 10; j++) { const [x, y] = project(H, L.page.w * i / 10, L.page.h * j / 10); const v = sampleAt(g, x, y); if (!Number.isNaN(v)) pg.push(v); }
+    pg.sort((a, b) => a - b);
+    const span = (pg.length ? pg[Math.floor(pg.length * 0.9)] : 255) - (Number.isFinite(inkL) ? inkL : 0);
+    return { ok: false, error: ringLevel / Math.max(25, span) < 0.12 ? 'blur' : 'alignment', strip, corners };
+  }
   const items = [];
   for (let k = 0; k < n; k++) {
     const fills = [], whites = [], { dx, dy } = rowShift[k];
@@ -415,6 +424,10 @@ export function readSheet(img, opts = {}) {
   const sides = [0, 1, 2, 3].map(i => dist(corners[i], corners[(i + 1) % 4]));
   if (Math.max(sides[0], sides[2]) / Math.min(sides[0], sides[2]) > 1.6 || Math.max(sides[1], sides[3]) / Math.min(sides[1], sides[3]) > 1.6) reasons.add('perspective');
   if (strip.contrast < 0.25) reasons.add('quality');
+  // الحدة: تباين حلقات الدوائر المطبوعة (خط 0.3 مم) نسبةً إلى تباين العلامات السوداء مع الورق.
+  // التمويه (اهتزاز اليد أو قبل ضبط التركيز) يمحو الخط الرفيع أولًا فتنخفض النسبة، بغض النظر عن بعد الجوال أو الإضاءة
+  const ink = median(corners.map(([x, y]) => sampleAt(g, x, y)).filter(v => !Number.isNaN(v)));
+  const sharp = +(ringLevel / Math.max(25, paper - (Number.isFinite(ink) ? ink : 0))).toFixed(3);
 
   return {
     ok: true, strip, layout: L.version, crop: L.crop, corners, H, thresholds: T, paper,
@@ -422,7 +435,7 @@ export function readSheet(img, opts = {}) {
     margins: answers.map(a => +a.margin.toFixed(3)),
     fills: items.map(it => it.fills.map(f => +f.toFixed(3))),
     model: model.value >= 1 ? model.value : null, modelFills: modelM.map(m => +m.fill.toFixed(3)),
-    id, reasons: [...reasons],
+    id, reasons: [...reasons], sharp,
   };
 }
 

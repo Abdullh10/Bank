@@ -21,6 +21,7 @@ const ENGINE_ERRORS = {
   unknown_exam: 'هذه الورقة لاختبار آخر', out_of_frame: 'جزء من الورقة خارج الإطار',
   alignment: 'الورقة منحنية أو مطوية؛ ضعها مستوية على الطاولة',
   template: 'قالب الورقة لا يتسع لعدد أسئلة هذا الاختبار',
+  blur: 'الصورة غير واضحة (اهتزاز أو تركيز)؛ ثبّت الجوال وأعد المحاولة',
 };
 export const answerText = v => (v >= 1 ? LETTERS[v - 1] : v === 0 ? '—' : v === DOUBLE ? 'مزدوج' : '؟');
 
@@ -118,6 +119,17 @@ export async function mountScanner(root, { api, esc, toast, state, exam }) {
     ...[...sheetsById.keys()].flatMap(sheetId => [1, 2, 3].map(version => ({ version, examId: pkg.id, sheetId }))),
   ];
   const read = img => readSheet(img, { items: itemsFor, candidates });
+  // جودة اللقطة قبل الإرسال: لقطة مهتزة أو قبل ضبط التركيز (حدة منخفضة) لا تُرسل أبدًا،
+  // ولقطة فيها التباس (تظليل غير محسوم أو هوية أو نموذج غير مقروء) لا تُحال للمراجعة إلا إذا استمر الالتباس في لقطات واضحة.
+  const SHARP_MIN = 0.06, UNCLEAR_WAIT = 3000;
+  const blurry = r => r.ok && r.sharp < SHARP_MIN;
+  function clean(r) {
+    if (!r.ok || blurry(r) || r.answers.some(a => a < 0)) return false;
+    const who = identify(r);
+    return !!(who.student && who.model) && !r.reasons.some(k => k !== 'model_unreadable' || !who.personal);
+  }
+  const BLUR_HINT = 'الصورة غير واضحة: ثبّت الجوال وانتظر حتى يتضح التركيز';
+  const UNCLEAR_HINT = 'بعض الإجابات غير واضحة: ثبّت الجوال أو قرّبه قليلًا…';
   function identify(r) {
     if (r.strip.sheetId) {
       const st = sheetsById.get(r.strip.sheetId);
@@ -145,7 +157,8 @@ export async function mountScanner(root, { api, esc, toast, state, exam }) {
     const r = pre || read(img);
     if (!r.ok) return { error: r.error, corners: r.corners, strip: r.strip };
     const who = identify(r);
-    const reasons = [...r.reasons];
+    // الورقة الشخصية نموذجها معروف من التوزيع: عدم تظليله لا يستدعي المراجعة (ومخالفته يكشفها الخادم)
+    const reasons = r.reasons.filter(k => !(k === 'model_unreadable' && who.personal && who.student));
     // تأكيد رمز QR (إن قُرئ يجب أن يطابق الشريط)
     let qr = null;
     if (canvasForQr) {
@@ -252,14 +265,20 @@ export async function mountScanner(root, { api, esc, toast, state, exam }) {
     try {
       if (!grab()) { toast('الكاميرا غير جاهزة', true); return; }
       hint.textContent = 'جارٍ القراءة…';
-      let img = null, r = null;
-      const until = performance.now() + 2500;
+      // لقطات متتالية حتى 3 ثوانٍ: تتوقف عند أول لقطة واضحة بلا التباس؛ وإلا تؤخذ أوضح لقطة مقروءة (غير مهتزة)
+      let img = null, r = null, best = null, last = null;
+      const until = performance.now() + 3000;
       do {
-        img = grab(); r = read(img);
-        drawCorners(r.corners, r.ok);
-        if (r.ok) break;
+        const im = grab(), rr = read(im);
+        last = { img: im, r: rr };
+        drawCorners(rr.corners, rr.ok && !blurry(rr));
+        if (clean(rr)) { best = last; break; }
+        if (rr.ok && !blurry(rr) && (!best || rr.sharp > best.r.sharp)) best = last;
+        if (rr.ok) hint.textContent = blurry(rr) ? BLUR_HINT : UNCLEAR_HINT;
         await new Promise(res => setTimeout(res, 60));
       } while (performance.now() < until && !stopped);
+      if (!best && last?.r.ok) { showResult({ error: 'blur' }); hint.textContent = BLUR_HINT; return; }
+      ({ img, r } = best || last);
       const res = await processImage(img, frame, { pre: r });
       drawCorners(res.corners || res.r?.corners, !res.error);
       if (res.error) { showResult(res); hint.textContent = ENGINE_ERRORS[res.error] || 'تعذرت القراءة'; return; }
@@ -269,7 +288,7 @@ export async function mountScanner(root, { api, esc, toast, state, exam }) {
   }
   // المتتابع: تُقرأ اللقطات تباعًا دون انتظار؛ تُرسل الورقة حين تتطابق قراءتان من آخر ثلاث (تأكيد دون بطء)،
   // والورقة المرسلة لا تُرسل ثانية في الجلسة. لقطة فاشلة بين قراءتين لا تُلغي التأكيد.
-  let recent = [];
+  let recent = [], unclear = null;
   async function tick() {
     if (busy || stopped || mode !== 'auto') return;
     busy = true;
@@ -281,11 +300,24 @@ export async function mountScanner(root, { api, esc, toast, state, exam }) {
       if (!r.ok) { recent = recent.slice(-2); hint.textContent = ENGINE_ERRORS[r.error] || 'ضع الورقة داخل الإطار'; return; }
       const who = identify(r), sig = `${who.key}|${r.model}|${r.answers.join(',')}`;
       if (who.key && session.done.has(who.key)) { hint.textContent = `تم مسح ورقة ${who.student?.name || ''}؛ ضع الورقة التالية`; recent = []; return; }
-      recent = [...recent.slice(-2), sig];
-      if (recent.filter(x => x === sig).length < 2) { hint.textContent = 'ثبّت الورقة…'; return; }
+      // لقطة مهتزة: لا تُحسب إطلاقًا
+      if (blurry(r)) { drawCorners(r.corners, false); hint.textContent = BLUR_HINT; return; }
+      let pick = { img, r };
+      if (!clean(r)) {
+        // التباس في لقطة واضحة: ننتظر لقطة أوضح؛ وإن استمر 3 ثوانٍ على الورقة نفسها تُرسل أوضح لقطة للمراجعة
+        if (!unclear || unclear.key !== who.key) unclear = { key: who.key, since: performance.now(), best: pick };
+        else if (r.sharp > unclear.best.r.sharp) unclear.best = pick;
+        recent = [];
+        if (performance.now() - unclear.since < UNCLEAR_WAIT) { hint.textContent = UNCLEAR_HINT; return; }
+        pick = unclear.best; unclear = null;
+      } else {
+        recent = [...recent.slice(-2), sig];
+        if (recent.filter(x => x === sig).length < 2) { hint.textContent = 'ثبّت الورقة…'; return; }
+        unclear = null;
+      }
       recent = [];
       hint.textContent = 'جارٍ التصحيح…';
-      const res = await processImage(img, frame, { auto: true, pre: r });
+      const res = await processImage(pick.img, frame, { auto: true, pre: pick.r });
       if (res.error) return;
       if (who.key) session.done.add(who.key);
       await submit(res);
@@ -296,7 +328,7 @@ export async function mountScanner(root, { api, esc, toast, state, exam }) {
     mode = m;
     root.querySelectorAll('[data-mode]').forEach(b => { b.classList.toggle('on', b.dataset.mode === m); b.setAttribute('aria-pressed', String(b.dataset.mode === m)); });
     $('.omr-shot').hidden = m === 'auto';
-    clearInterval(timer); timer = null; recent = [];
+    clearInterval(timer); timer = null; recent = []; unclear = null;
     if (m === 'auto') timer = setInterval(tick, 90); // tick يتجاهل الاستدعاء أثناء معالجة لقطة سابقة
   };
   root.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => setMode(b.dataset.mode));
