@@ -157,19 +157,21 @@ h3 { font-size: 1.02rem; font-weight: 600; }
 .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
 .muted { color: var(--ink-2); }
 .small { font-size: .875rem; }
-.ic { flex: none; display: inline-block; vertical-align: middle; color: var(--ic-glyph-shadow); overflow: visible; }
+.ic { flex: none; display: inline-block; vertical-align: middle; overflow: visible; }
+/* بلاطة فاتحة ورمز خطي بلون الدرجة (نفس أيقونات القائمة والوصول السريع) */
+.ic { --icf-bg: var(--brand-soft); color: var(--brand-3); }
+.icf-bg { fill: var(--icf-bg); }
+.ic-teal { --icf-bg: var(--accent-soft); color: var(--accent); }
+.ic-gold { --icf-bg: var(--warn-soft); color: var(--warn); }
+.ic-green { --icf-bg: var(--ok-soft); color: var(--ok-2); }
+.ic-rose { --icf-bg: var(--bad-soft); color: var(--bad); }
+.ic-bronze { --icf-bg: color-mix(in srgb, #9a5a2a 16%, var(--surface)); color: #9a5a2a; }
+.ic-silver { --icf-bg: color-mix(in srgb, #7d8ea3 18%, var(--surface)); color: #5f7088; }
+.ic-gilt { --icf-bg: color-mix(in srgb, #c58a10 18%, var(--surface)); color: #a8740a; }
+:root[data-theme="dark"] .ic-bronze { color: #e0a070; } :root[data-theme="dark"] .ic-silver { color: #b7c4d3; } :root[data-theme="dark"] .ic-gilt { color: #f0c04a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ic-bronze { color: #e0a070; } :root:not([data-theme="light"]) .ic-silver { color: #b7c4d3; } :root:not([data-theme="light"]) .ic-gilt { color: #f0c04a; } }
 .li { flex: none; display: inline-block; vertical-align: middle; }
 .ic-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
-.ic-shadow { fill: var(--ic-cast); }
-.ic-gs { opacity: .55; }
-.ic-navy-1 { stop-color: var(--ic-navy-1); } .ic-navy-2 { stop-color: var(--ic-navy-2); }
-.ic-teal-1 { stop-color: var(--ic-teal-1); } .ic-teal-2 { stop-color: var(--ic-teal-2); }
-.ic-gold-1 { stop-color: var(--ic-gold-1); } .ic-gold-2 { stop-color: var(--ic-gold-2); }
-.ic-green-1 { stop-color: var(--ic-green-1); } .ic-green-2 { stop-color: var(--ic-green-2); }
-.ic-rose-1 { stop-color: var(--ic-rose-1); } .ic-rose-2 { stop-color: var(--ic-rose-2); }
-.ic-g-1 { stop-color: var(--ic-g-1); } .ic-g-2 { stop-color: var(--ic-g-2); }
-.ic-d-1 { stop-color: var(--ic-d-1); } .ic-d-2 { stop-color: var(--ic-d-2); }
-.ic-a-1 { stop-color: var(--ic-a-1); } .ic-a-2 { stop-color: var(--ic-a-2); }
 /* عنوان مع أيقونة */
 .ttl { display: flex; align-items: center; gap: .6rem; }
 .ttl > .ic { margin-block: -.25rem; }
@@ -1146,9 +1148,6 @@ fieldset.field legend { font-weight: 600; margin-bottom: .4rem; color: var(--ink
 /* ألوان أيقونات الأوسمة */
 :root { --ic-bronze-1: #efbf94; --ic-bronze-2: #9a5a2a; --ic-silver-1: #eef2f6; --ic-silver-2: #7d8ea3; --ic-gilt-1: #ffe38e; --ic-gilt-2: #c58a10; }
 .bal-badges li .ic { width: 2.4rem; height: 2.4rem; }
-.ic-bronze-1 { stop-color: var(--ic-bronze-1); } .ic-bronze-2 { stop-color: var(--ic-bronze-2); }
-.ic-silver-1 { stop-color: var(--ic-silver-1); } .ic-silver-2 { stop-color: var(--ic-silver-2); }
-.ic-gilt-1 { stop-color: var(--ic-gilt-1); } .ic-gilt-2 { stop-color: var(--ic-gilt-2); }
 
 /* الإبلاغ عن مشكلة في سؤال */
 .st-qhead { display: flex; flex-wrap: wrap; gap: .4rem .8rem; align-items: center; justify-content: space-between; }
