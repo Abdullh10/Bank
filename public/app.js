@@ -3,7 +3,7 @@ import { pageExam, resetExam } from './exam.js';
 import { SUPABASE } from './config.js';
 import { similarPairs } from './validate.js';
 import { pageStudentHome, pageStudentHistory, pageStudentRank, pageStudentBalance, pageStudentInbox, pageStudentPrep, pageStudentConfirm, resetStudentSession } from './student.js';
-import { pageTeacherProgress, pageTeacherGrades, pageTeacherComms, pageTeacherPrep, pageAdminStudents, pageAdminTeam, resetStaffState } from './staff.js';
+import { pageTeacherProgress, pageTeacherGrades, pageTeacherComms, pageTeacherPrep, pageAdminStudents, pageAdminTeam, pageAdminSettings, resetStaffState } from './staff.js';
 import { pageDashboard } from './dashboard.js';
 import { pageImpact } from './impact.js';
 import { pageNotes, notesCard, noteDialog, resetNotesState } from './notes.js';
@@ -14,6 +14,7 @@ import { icon, line, hydrateIcons, CHAPTER_ICONS } from './icons.js';
 import { startBidi } from './bidi.js';
 import { startMath } from './math.js';
 import { qImages, okImage, MAX_IMAGES } from './media.js';
+import { hijri } from './dates.js';
 const $app = document.getElementById('app');
 const $dlg = document.getElementById('dlg');
 const state = { user: null, selection: new Set(), courses: null, course: null, subjects: null };
@@ -323,14 +324,14 @@ function chapterCard(c) {
 
 async function pageChapters() {
   const chapters = await api('/chapters');
-  $app.innerHTML = `<div class="crumbs"><a href="#/course">الرئيسية</a> ‹ الفصول</div>
+  $app.innerHTML = `<div class="crumbs"><a href="#/course">المقرر</a> ‹ الفصول</div>
     <div class="hero"><div class="hero-ic">${icon('chapters', 52)}<div><h1>${state.course?.kind === 'tahsili' ? 'مواد الاختبار ووحداتها' : 'فصول المقرر'}</h1><p class="muted">مرتبة وفق ملف أهداف المقرر المعتمد في المشروع.</p></div></div></div>
     <div class="grid cards">${chapters.map(chapterCard).join('')}</div>`;
 }
 
 async function pageChapter(n) {
   const ch = await api('/chapters/' + n);
-  $app.innerHTML = `<div class="crumbs"><a href="#/course">الرئيسية</a> ‹ <a href="#/chapters">الفصول</a> ‹ ${chWord()} ${ch.number}</div>
+  $app.innerHTML = `<div class="crumbs"><a href="#/course">المقرر</a> ‹ <a href="#/chapters">الفصول</a> ‹ ${chWord()} ${ch.number}</div>
     <div class="hero"><div class="hero-ic">${icon(CHAPTER_ICONS[ch.number] || 'chapters', 52)}<div><h1>${chWord()} ${ch.number}: ${esc(ch.title)}</h1></div></div></div>
     ${ch.lessons.map(l => `
       <section class="card lesson" id="lesson-${l.number}">
@@ -378,7 +379,7 @@ async function pageObjective(code) {
   const active = q => !q.excluded;
   const idx = data.lessonNav.indexOf(o.code);
   $app.innerHTML = `
-    <div class="crumbs"><a href="#/course">الرئيسية</a> ‹ <a href="#/chapter/${o.chapter.number}">${chWord()} ${o.chapter.number}: ${esc(o.chapter.title)}</a>
+    <div class="crumbs"><a href="#/course">المقرر</a> ‹ <a href="#/chapter/${o.chapter.number}">${chWord()} ${o.chapter.number}: ${esc(o.chapter.title)}</a>
       ‹ <a href="#/chapter/${o.chapter.number}">الدرس ${o.chapter.number}-${o.lesson.number}: ${esc(o.lesson.title)}</a></div>
     <div class="print-only"><h2>${esc(o.chapter.title)} — ${esc(o.lesson.title)}</h2></div>
     <div class="hero">
@@ -820,7 +821,7 @@ async function pageBank() {
   const f = (k, label, opts) => `<div><label for="f-${k}">${label}</label><select id="f-${k}" data-f="${k}"><option value="">الكل</option>
     ${opts.map(([v, t]) => `<option value="${esc(v)}" ${String(bankFilter[k] || '') === String(v) ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></div>`;
   const countText = () => `${res.questions.length} سؤالًا ${state.selection.size ? `· المحدد للاختبار: ${state.selection.size}` : ''}`;
-  $app.innerHTML = `<div class="crumbs no-print"><a href="#/course">الرئيسية</a> ‹ بنك الأسئلة</div>
+  $app.innerHTML = `<div class="crumbs no-print"><a href="#/course">المقرر</a> ‹ بنك الأسئلة</div>
     <div class="hero no-print"><div class="hero-ic">${icon('bank', 52)}<div><h1>بنك الأسئلة</h1><p class="muted">بحث وتصفية وإنشاء أوراق أسئلة لهدف أو درس أو فصل أو اختبار شامل.</p></div></div>
       <div class="actions">${isReviewer() ? (state.supabase
         ? `<button class="btn" data-export="questions">تصدير الأسئلة CSV</button><button class="btn" data-export="objectives">تصدير الأهداف CSV</button>`
@@ -940,7 +941,7 @@ async function pageReports() {
   const o = s.objectives, q = s.questions;
   const maxLevel = Math.max(1, ...s.levels.map(l => l.n));
   const maxCh = Math.max(1, ...s.byChapter.map(c => c.questions));
-  $app.innerHTML = `<div class="crumbs"><a href="#/course">الرئيسية</a> ‹ التقارير</div>
+  $app.innerHTML = `<div class="crumbs"><a href="#/course">المقرر</a> ‹ التقارير</div>
     <div class="hero"><div class="hero-ic">${icon('reports', 52)}<div><h1>التقارير والمؤشرات</h1>
     <p class="muted">تُحسب كل الأرقام لحظيًا من قاعدة البيانات.</p></div></div></div>
     <div class="grid kpi">${kpi(o.n, 'إجمالي الأهداف', 'objectives')}${kpi(o.reviewed || 0, 'أهداف روجعت', 'shield', 'navy')}${kpi(o.approved || 0, 'أهداف معتمدة', 'check')}
@@ -1046,9 +1047,9 @@ async function route() {
   setDrawer(false);
   const hash = location.hash.replace(/^#/, '') || '/';
   const [, page, arg] = hash.split('/');
-  document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('active',
-    a.dataset.nav === (page || 'home') || (a.dataset.nav === 'chapters' && ['chapter', 'objective'].includes(page))
-    || (a.dataset.nav === 'students' && page === 'team') || (a.dataset.nav === 'home' && ['course', 'subject', 'compare'].includes(page))));
+  subtabsFor = null;
+  const navKey = NAV_OF[page] || page || 'home';
+  document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === navKey));
   document.body.classList.remove('print-student', 'print-teacher', 'exam-printing', 'xprint-student', 'xprint-key', 'xprint-all');
   // المنصة مغلقة: بلا دخول تظهر صفحة الدخول فقط، والحساب غير المفعّل يرى رسالة الانتظار.
   const locked = !state.user || state.user.role === 'pending';
@@ -1062,8 +1063,9 @@ async function route() {
     a.hidden = !(p === 'student' ? isStudent && (!['rank', 'balance', 'inbox'].includes(a.dataset.nav) || state.supabase)
       && (a.dataset.nav !== 'tahsili' || (state.user.courses || []).some(c => c.kind === 'tahsili'))
       && (a.dataset.nav !== 'prep' || (state.supabase && prepOpen))
-      : p === 'staff' ? !isStudent : can(p) && (state.supabase || !(SUPABASE_ONLY.includes(p) || ['grades', 'comms', 'prep'].includes(a.dataset.nav))) && (!['comms', 'prep'].includes(a.dataset.nav) || ['admin', 'viewer'].includes(role)));
+      : p === 'staff' ? !isStudent : staffAllowed(a.dataset.nav, p));
   });
+  subtabsFor = isStudent || (page === 'omr' && arg) ? null : page;
   const ctx = { api, esc, fail, toast, $app, state, done: () => route() };
   if (isStudent) {
     if (state.supabase && page !== 'inbox') refreshInboxBadge();
@@ -1076,7 +1078,12 @@ async function route() {
       else if (page === 'inbox' && state.supabase) { await pageStudentInbox(ctx); setInboxBadge(0); inboxAt = Date.now(); }
       else if (page === 'tahsili') await pageStudentHome(ctx, 'tahsili');
       else if (page === 'prep' && state.supabase) await pageStudentPrep(ctx);
-      else { if (page) location.replace('#/'); await pageStudentHome(ctx); }
+      else {
+        if (page) location.replace('#/');
+        await pageStudentHome(ctx);
+        // الوصول السريع فوق إعداد التدريب (لا يظهر أثناء جلسة جارية ولا في ملخصها)
+        if (!page && seq === routeSeq && $app.querySelector('.st-setup')) $app.insertAdjacentHTML('afterbegin', quickAccess(['home']));
+      }
     } catch (e) {
       if (e?.status === 401) return fail(e);
       if (!e?.stale && seq === routeSeq) $app.innerHTML = `<div class="notice bad">${esc(e.message)}</div>`;
@@ -1093,8 +1100,8 @@ async function route() {
     }
     // رئيسية مالك المشروع: «المواد» (تبقى صفحة المقررات لغيره، وللقاعدة التي لم تُرقَّ بعد إلى المواد)
     const sctx = { esc, $app, state, api, fail, toast, select: setCourse, refresh: refreshCourses };
-    if (!page && can('edit') && state.subjects?.length) await pageSubjects(sctx);
-    else if (!page) pageCourses({ esc, $app, courses: state.courses, current: state.course, isOwner: can('edit'), select: setCourse });
+    if (!page && can('edit') && state.subjects?.length) { await pageSubjects(sctx); homeTop(); }
+    else if (!page) { pageCourses({ esc, $app, courses: state.courses, current: state.course, isOwner: can('edit'), select: setCourse }); homeTop(true); }
     else if (page === 'subject' && can('edit') && state.subjects?.length) await pageSubject(sctx, decodeURIComponent(arg || ''));
     else if (page === 'compare' && can('edit') && state.subjects?.length) await pageCompare(sctx);
     else if (page === 'course') await pageHome();
@@ -1114,6 +1121,7 @@ async function route() {
     else if (page === 'notes' && can('notes') && state.supabase) await pageNotes(nctx());
     else if (page === 'students' && can('accounts')) await pageAdminStudents(ctx);
     else if (page === 'team' && can('accounts') && state.supabase) await pageAdminTeam(ctx);
+    else if (page === 'settings' && can('accounts') && state.supabase) await pageAdminSettings(ctx);
     else if (page === 'login') location.hash = '#/';
     else $app.innerHTML = '<div class="empty">الصفحة غير موجودة أو غير متاحة لدورك.</div>';
   } catch (e) {
@@ -1124,8 +1132,73 @@ async function route() {
   window.scrollTo(0, 0);
 }
 
+// ---------- رئيسية الفريق: ترحيب ووصول سريع ----------
+// بطاقات الوصول السريع تُشتق من روابط القائمة الظاهرة لهذا الحساب بعد تطبيق صلاحيات دوره،
+// فلا تظهر بطاقة لصفحة لا يملك فتحها. skip: أقسام لا تُكرَّر (الصفحة الحالية).
+function quickAccess(skip = []) {
+  const seen = new Set();
+  const links = [...document.querySelectorAll('.nav a[data-nav]:not([hidden])')]
+    .filter(a => !skip.includes(a.dataset.nav) && !seen.has(a.getAttribute('href')) && seen.add(a.getAttribute('href')));
+  if (!links.length) return '';
+  return `<section class="qa no-print" aria-labelledby="qa-h"><h2 class="sec-h" id="qa-h">الوصول السريع</h2>
+    <div class="qa-grid c${qaCols(links.length)}">${links.map(a => `<a class="qa-card" href="${escRaw(a.getAttribute('href'))}"><span class="qa-ic">${a.querySelector('svg.li')?.outerHTML || ''}</span>
+      <span>${esc(a.querySelector('span')?.textContent.trim())}</span></a>`).join('')}</div></section>`;
+}
+// عدد الأعمدة يوزّع البطاقات صفوفًا متوازنة (6 ← 3+3 لا 5+1)
+const qaCols = n => (n <= 4 ? Math.max(n, 2) : n <= 6 || n === 9 ? 3 : 4);
+const dayFmt = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn', { weekday: 'long' });
+// withTotals: أرقام مختصرة من قائمة المقررات المحمّلة أصلًا (لا استعلام إضافي)؛ رئيسية المالك تعرض أرقامها بنفسها
+function homeTop(withTotals) {
+  const u = state.user, first = String(u.displayName || '').trim().split(/\s+/)[0];
+  const ready = (state.courses || []).filter(c => c.status === 'ready');
+  const sum = k => ready.reduce((a, c) => a + (Number(c[k]) || 0), 0);
+  const n = v => Number(v || 0).toLocaleString('ar-SA-u-nu-latn');
+  const totals = withTotals && ready.length ? `<div class="totals home-totals">
+      <div class="total"><b>${n(ready.length)}</b><span>${ready.length === 1 ? 'مقرر متاح' : 'مقررات متاحة'}</span></div>
+      <div class="total"><b>${n(sum('objectives'))}</b><span>هدفًا تعليميًا</span></div>
+      <div class="total"><b>${n(sum('questions'))}</b><span>سؤالًا · ${pct(sum('approved'), sum('questions'))}% معتمدة</span></div>
+      <div class="total"><b>${n(sum('students'))}</b><span>طالبًا</span></div></div>` : '';
+  $app.insertAdjacentHTML('afterbegin', `<header class="home-head"><h1>مرحبًا، ${esc(first)}</h1>
+    <p><span>${esc(ROLE_NAMES[u.role] || '')}</span><span>${dayFmt.format(new Date())}، ${hijri(new Date())}</span></p></header>
+    ${quickAccess(['home'])}${totals}`);
+}
+
 // صفحات تعمل على قاعدة Supabase فقط (لا يوفرها الخادم المحلي القديم)
 const SUPABASE_ONLY = ['notes', 'impact', 'omr'];
+// هل يفتح حساب الفريق هذا القسم؟ (نفس شروط الموجّه؛ تُستعمل للقائمة وللتبويبات)
+function staffAllowed(nav, perm) {
+  return can(perm) && (state.supabase || !(SUPABASE_ONLY.includes(perm) || ['grades', 'comms', 'prep'].includes(nav)))
+    && (!['comms', 'prep'].includes(nav) || ['admin', 'viewer'].includes(state.user?.role));
+}
+
+// ---------- أقسام مدمجة: صفحات متقاربة تظهر تبويبات داخل قسم واحد في القائمة ----------
+// كل تبويب يبقى بمساره القديم (#/notes، #/grades، #/prep...) فلا تنكسر الروابط المحفوظة.
+const SECTIONS = {
+  bank: { label: 'أقسام بنك الأسئلة', tabs: [['bank', 'الأسئلة', 'bank', 'bank'], ['notes', 'ملاحظات المراجعة', 'notes', 'notes']] },
+  progress: { label: 'أقسام متابعة الطلاب', tabs: [['progress', 'تقدم الطلاب', 'progress', 'progress'], ['grades', 'رصيد الدرجات', 'coin', 'progress']] },
+  exam: { label: 'أقسام الاختبارات', tabs: [['exam', 'إنشاء اختبار', 'exam', 'exam'], ['omr', 'التصحيح الآلي', 'check', 'omr']] },
+  comms: { label: 'أقسام التواصل والمهام', tabs: [['comms', 'الرسائل والمهام', 'mail', 'progress'], ['prep', 'الاستعداد للاختبار', 'objectives', 'progress']] },
+};
+// الصفحة ← عنصر القائمة الذي يضيء لها
+const NAV_OF = { notes: 'bank', grades: 'progress', prep: 'comms', chapters: 'course', chapter: 'course', objective: 'course',
+  omr: 'exam', team: 'students', settings: 'students', subject: 'home', compare: 'home' };
+let subtabsFor = null;
+function subtabsHtml(page) {
+  const sec = SECTIONS[NAV_OF[page] || page];
+  if (!sec || !sec.tabs.some(t => t[0] === page)) return '';
+  const tabs = sec.tabs.filter(([nav, , , perm]) => staffAllowed(nav, perm));
+  if (tabs.length < 2) return '';
+  return `<div class="seg subtabs no-print" role="tablist" aria-label="${sec.label}">${tabs.map(([nav, t, ic]) =>
+    `<a class="btn ${nav === page ? 'on' : ''}" href="#/${nav}" role="tab" aria-selected="${nav === page}">${icon(ic, 22)}${t}</a>`).join('')}</div>`;
+}
+// الصفحات تعيد رسم نفسها بعد الحفظ والتصفية؛ فيُعاد وضع التبويبات أعلاها كلما استُبدل محتواها
+new MutationObserver(() => {
+  if (!subtabsFor || $app.querySelector(':scope > .subtabs')) return;
+  const html = subtabsHtml(subtabsFor);
+  if (!html) return;
+  const crumbs = $app.querySelector(':scope > .crumbs');
+  if (crumbs) crumbs.insertAdjacentHTML('afterend', html); else $app.insertAdjacentHTML('afterbegin', html);
+}).observe($app, { childList: true });
 window.addEventListener('hashchange', route);
 
 // القائمة الجانبية: تُفتح بزر الثلاث شرطات، وتُغلق بالاختيار أو بالخلفية أو بزر الإغلاق أو بـ Esc.
@@ -1148,6 +1221,31 @@ function setDrawer(open) {
   }
 }
 $menuBtn.onclick = () => setDrawer(!$drawer.classList.contains('open'));
+// سطح المكتب (1024px فأكثر): القائمة ثابتة بجانب المحتوى (لا خلفية ولا حبس للتركيز)، وتُطوى إلى شريط أيقونات
+// بزر «طي القائمة»، ويُتذكر الاختيار على هذا الجهاز. اللوحي والجوال: القائمة المنزلقة كما هي.
+const SIDE_KEY = 'itqan-side', wide = matchMedia('(min-width: 1024px)'), $sideBtn = document.getElementById('side-toggle');
+function setCollapsed(on, save) {
+  document.documentElement.classList.toggle('side-collapsed', on);
+  const label = on ? 'توسيع القائمة' : 'طي القائمة';
+  $sideBtn.setAttribute('aria-expanded', String(!on));
+  $sideBtn.title = label; $sideBtn.querySelector('span').textContent = label;
+  // الشريط المطوي يُخفي العناوين: يظهر اسم القسم تلميحًا عند المرور
+  $drawer.querySelectorAll('.nav a').forEach(a => { if (on && wide.matches) a.title = a.querySelector('span').textContent.trim(); else a.removeAttribute('title'); });
+  if (save) try { localStorage.setItem(SIDE_KEY, on ? 'collapsed' : 'open'); } catch { /* التخزين غير متاح */ }
+}
+function syncSide() {
+  if (wide.matches) {
+    $drawer.classList.remove('open'); document.body.classList.remove('drawer-open');
+    $drawerBd.classList.remove('show'); $drawerBd.hidden = true;
+    $drawer.inert = false; $drawer.removeAttribute('aria-hidden'); $menuBtn.setAttribute('aria-expanded', 'false');
+  } else if (!$drawer.classList.contains('open')) { $drawer.inert = true; $drawer.setAttribute('aria-hidden', 'true'); }
+  setCollapsed(document.documentElement.classList.contains('side-collapsed'));
+}
+let sideSaved = null; try { sideSaved = localStorage.getItem(SIDE_KEY); } catch { /* التخزين غير متاح */ }
+document.documentElement.classList.toggle('side-collapsed', sideSaved === 'collapsed');
+$sideBtn.onclick = () => setCollapsed(!document.documentElement.classList.contains('side-collapsed'), true);
+wide.addEventListener('change', syncSide);
+syncSide();
 $drawerBd.onclick = () => setDrawer(false);
 document.getElementById('drawer-x').onclick = () => setDrawer(false);
 $drawer.addEventListener('click', e => { if (e.target.closest('a')) setDrawer(false); });

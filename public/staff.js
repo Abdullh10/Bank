@@ -582,25 +582,6 @@ export async function pageAdminStudents(ctx) {
   $app.innerHTML = `
     <section class="hero"><div class="hero-ic">${icon('students', 52)}<div><h1>حسابات الطلاب</h1><p class="muted">الطالب يرى صفحة التدريب فقط: لا إجابات جماعية ولا مراجعة ولا منشئ اختبارات.</p></div></div>
       ${accountTabs('students', ctx)}</section>
-    ${ctx.state?.supabase ? `<section class="card" id="rank-term-card">${ttl('trophy', 'الفصل الدراسي ونقاط التميّز', 'h2', 30)}
-      <p class="small muted">قائمة التميّز تحسب نقاط الطلاب من بداية الفصل الحالي. عند انتهاء الفصل ابدأ فصلًا جديدًا لتُصفَّر النقاط؛ سجل التدريب نفسه لا يُمسّ. وتُصفَّر نقاط الطالب تلقائيًا عند نقله إلى صف آخر.</p>
-      <p id="rank-term-info" class="small">جارٍ التحميل…</p>
-      <div class="actions"><button type="button" id="rank-new-term" class="danger">بدء فصل دراسي جديد (تصفير نقاط التميّز)</button></div></section>` : ''}
-    ${ctx.state?.supabase ? `<section class="card" id="comm-set-card">${ttl('mail', 'رسائل ومهام المعلمين: الحدود', 'h2', 30)}
-      <p class="small muted">يرسل المعلمون لطلابهم المسندين رسائل ومهامًا من «رسائل ومهام». تضبط هنا حدودهم (لا تُطبَّق عليك أنت).</p>
-      <div class="gs-form"><label>الحد اليومي للمعلم (إرسالات) <input type="number" id="cs-daily" min="1" max="500"></label>
-        <label>أقصى مهام نشطة لكل طالب <input type="number" id="cs-active" min="1" max="20"></label>
-        <label>أقصى مستلمين في الإرسال الواحد <input type="number" id="cs-max" min="1" max="1000"></label>
-        <button type="button" class="primary" id="cs-save">حفظ</button></div></section>` : ''}
-    ${ctx.state?.supabase ? `<section class="card" id="grade-set-card">${ttl('coin', 'الرصيد: استبدال النقاط بدرجات', 'h2', 30)}
-      <p class="small muted">يستبدل الطالب نقاط التميّز بدرجات يرصدها المعلم. غيّر القيم هنا متى شئت؛ التغيير يسري على الاستبدالات القادمة فقط.</p>
-      <div class="gs-form"><label>نقاط الدرجة الواحدة <input type="number" id="gs-rate" min="1" max="10000"></label>
-        <label>السقف الأسبوعي (درجات) <input type="number" id="gs-weekly" min="0" max="50"></label>
-        <label>أقصى كوبون للمعلم (نقطة) <input type="number" id="gs-cmax" min="1" max="500"></label>
-        <label>حصة المعلم الأسبوعية (نقطة) <input type="number" id="gs-cquota" min="0"></label>
-        <label class="st-radio"><input type="checkbox" id="gs-on"> الاستبدال مفعّل</label>
-        <label>سبب الإيقاف (يراه الطلاب) <input id="gs-reason" maxlength="120" placeholder="مثال: فترة الاختبارات"></label>
-        <button type="button" class="primary" id="gs-save">حفظ</button></div><p id="gs-info" class="small"></p></section>` : ''}
     <section class="card">${ttl('students', 'إضافة طلاب', 'h2', 30)}
       <div class="as-add">
         <div>
@@ -700,35 +681,6 @@ export async function pageAdminStudents(ctx) {
     list.map(s => [s.name, s.username, s.grade || '', s.section || '', ROLE[s.role], s.sessions, s.answered, s.answered ? pct(s.correct, s.answered) + '%' : '',
       s.lastActive ? hijri(s.lastActive) : '']));
   const refilter = () => pageAdminStudents(ctx).catch(fail);
-  if (ctx.state?.supabase) {
-    const fmtD = d => hijri(d);
-    const info = document.getElementById('rank-term-info');
-    api('/admin/rank/term').then(t => { info.textContent = `الفصل الحالي بدأ احتساب نقاطه في ${fmtD(t.startedAt)}.`; }).catch(() => { info.textContent = 'يتطلب تحديث قاعدة البيانات (schema.sql).'; });
-    const csv = x => { document.getElementById('cs-daily').value = x.daily; document.getElementById('cs-active').value = x.activeTasks; document.getElementById('cs-max').value = x.maxRecipients; };
-    api('/admin/comms/settings').then(csv).catch(() => {});
-    document.getElementById('cs-save').onclick = async e => {
-      const b = e.currentTarget; b.disabled = true;
-      try { csv(await api('/admin/comms/settings', { method: 'POST', body: { daily: document.getElementById('cs-daily').value, activeTasks: document.getElementById('cs-active').value, maxRecipients: document.getElementById('cs-max').value } })); toast('حُفظت الحدود'); }
-      catch (err) { fail(err); } finally { b.disabled = false; }
-    };
-    const gi = document.getElementById('gs-info'), gv = x => { document.getElementById('gs-rate').value = x.rate; document.getElementById('gs-weekly').value = x.weeklyCap; document.getElementById('gs-cmax').value = x.couponMax; document.getElementById('gs-cquota').value = x.couponQuota;
-      document.getElementById('gs-on').checked = x.enabled; document.getElementById('gs-reason').value = x.reason || ''; };
-    api('/admin/grades/settings').then(gv).catch(() => { gi.textContent = 'يتطلب تحديث قاعدة البيانات (schema.sql).'; });
-    document.getElementById('gs-save').onclick = async e => {
-      const b = e.currentTarget; b.disabled = true;
-      try {
-        gv(await api('/admin/grades/settings', { method: 'POST', body: { rate: document.getElementById('gs-rate').value, weekly: document.getElementById('gs-weekly').value,
-          enabled: document.getElementById('gs-on').checked, reason: document.getElementById('gs-reason').value,
-          couponMax: document.getElementById('gs-cmax').value, couponQuota: document.getElementById('gs-cquota').value } }));
-        toast('حُفظت إعدادات الرصيد'); gi.textContent = '';
-      } catch (err) { fail(err); } finally { b.disabled = false; }
-    };
-    document.getElementById('rank-new-term').onclick = async e => {
-      if (!confirm('ستُصفَّر نقاط التميّز لكل الطلاب ويبدأ احتسابها من الآن. لا يُحذف أي سجل تدريب. هل تريد المتابعة؟')) return;
-      const b = e.currentTarget; b.disabled = true;
-      try { const t = await api('/admin/rank/term', { method: 'POST', body: {} }); info.textContent = `بدأ فصل جديد في ${fmtD(t.startedAt)}.`; toast('بدأ فصل دراسي جديد'); } catch (err) { fail(err); } finally { b.disabled = false; }
-    };
-  }
   document.getElementById('as-enroll-sec')?.addEventListener('click', () => enrollDialog({ ...ctx, refresh: async () => refilter() }, { students: all }));
   document.getElementById('af-grade').onchange = e => { adminFilter.grade = e.target.value; adminFilter.section = ''; refilter(); };
   document.getElementById('af-sec').onchange = e => { adminFilter.section = e.target.value; refilter(); };
@@ -811,10 +763,64 @@ export async function pageAdminStudents(ctx) {
     };
   });
 }
-// تبويبا صفحة الحسابات: الطلاب | الفريق (الفريق على Supabase فقط)
-const accountTabs = (cur, ctx) => (ctx.state?.supabase ? `<div class="seg no-print" role="tablist" aria-label="نوع الحسابات">
-  <a class="btn ${cur === 'students' ? 'on' : ''}" href="#/students" role="tab" aria-selected="${cur === 'students'}">${icon('students', 22)}الطلاب</a>
-  <a class="btn ${cur === 'team' ? 'on' : ''}" href="#/team" role="tab" aria-selected="${cur === 'team'}">${icon('team', 22)}الفريق</a></div>` : '');
+// تبويبات صفحة الحسابات: الطلاب | الفريق | الإعدادات (الفريق والإعدادات على Supabase فقط)
+const accountTabs = (cur, ctx) => (ctx.state?.supabase ? `<div class="seg no-print" role="tablist" aria-label="الحسابات والإعدادات">
+  ${[['students', 'الطلاب', 'students'], ['team', 'الفريق', 'team'], ['settings', 'إعدادات المنصة', 'sliders']].map(([k, t, ic]) =>
+    `<a class="btn ${cur === k ? 'on' : ''}" href="#/${k}" role="tab" aria-selected="${cur === k}">${icon(ic, 22)}${t}</a>`).join('')}</div>` : '');
+
+// ---------- إعدادات المنصة (للمالك، على Supabase): الفصل الدراسي ونقاط التميّز، وحدود الرسائل، واستبدال النقاط ----------
+export async function pageAdminSettings(ctx) {
+  const { $app, api, fail, toast } = ctx;
+  $app.innerHTML = `
+    <section class="hero"><div class="hero-ic">${icon('sliders', 52)}<div><h1>إعدادات المنصة</h1><p class="muted">إعدادات عامة تسري على كل المعلمين والطلاب.</p></div></div>
+      ${accountTabs('settings', ctx)}</section>
+    <section class="card" id="rank-term-card">${ttl('trophy', 'الفصل الدراسي ونقاط التميّز', 'h2', 30)}
+      <p class="small muted">قائمة التميّز تحسب نقاط الطلاب من بداية الفصل الحالي. عند انتهاء الفصل ابدأ فصلًا جديدًا لتُصفَّر النقاط؛ سجل التدريب نفسه لا يُمسّ. وتُصفَّر نقاط الطالب تلقائيًا عند نقله إلى صف آخر.</p>
+      <p id="rank-term-info" class="small">جارٍ التحميل…</p>
+      <div class="actions"><button type="button" id="rank-new-term" class="danger">بدء فصل دراسي جديد (تصفير نقاط التميّز)</button></div></section>
+    <section class="card" id="comm-set-card">${ttl('mail', 'رسائل ومهام المعلمين: الحدود', 'h2', 30)}
+      <p class="small muted">يرسل المعلمون لطلابهم المسندين رسائل ومهامًا من «رسائل ومهام». تضبط هنا حدودهم (لا تُطبَّق عليك أنت).</p>
+      <div class="gs-form"><label>الحد اليومي للمعلم (إرسالات) <input type="number" id="cs-daily" min="1" max="500"></label>
+        <label>أقصى مهام نشطة لكل طالب <input type="number" id="cs-active" min="1" max="20"></label>
+        <label>أقصى مستلمين في الإرسال الواحد <input type="number" id="cs-max" min="1" max="1000"></label>
+        <button type="button" class="primary" id="cs-save">حفظ</button></div></section>
+    <section class="card" id="grade-set-card">${ttl('coin', 'الرصيد: استبدال النقاط بدرجات', 'h2', 30)}
+      <p class="small muted">يستبدل الطالب نقاط التميّز بدرجات يرصدها المعلم. غيّر القيم هنا متى شئت؛ التغيير يسري على الاستبدالات القادمة فقط.</p>
+      <div class="gs-form"><label>نقاط الدرجة الواحدة <input type="number" id="gs-rate" min="1" max="10000"></label>
+        <label>السقف الأسبوعي (درجات) <input type="number" id="gs-weekly" min="0" max="50"></label>
+        <label>أقصى كوبون للمعلم (نقطة) <input type="number" id="gs-cmax" min="1" max="500"></label>
+        <label>حصة المعلم الأسبوعية (نقطة) <input type="number" id="gs-cquota" min="0"></label>
+        <label class="st-radio"><input type="checkbox" id="gs-on"> الاستبدال مفعّل</label>
+        <label>سبب الإيقاف (يراه الطلاب) <input id="gs-reason" maxlength="120" placeholder="مثال: فترة الاختبارات"></label>
+        <button type="button" class="primary" id="gs-save">حفظ</button></div><p id="gs-info" class="small"></p></section>`;
+  const fmtD = d => hijri(d);
+  const info = document.getElementById('rank-term-info');
+  api('/admin/rank/term').then(t => { info.textContent = `الفصل الحالي بدأ احتساب نقاطه في ${fmtD(t.startedAt)}.`; }).catch(() => { info.textContent = 'يتطلب تحديث قاعدة البيانات (schema.sql).'; });
+  const csv = x => { document.getElementById('cs-daily').value = x.daily; document.getElementById('cs-active').value = x.activeTasks; document.getElementById('cs-max').value = x.maxRecipients; };
+  api('/admin/comms/settings').then(csv).catch(() => {});
+  document.getElementById('cs-save').onclick = async e => {
+    const b = e.currentTarget; b.disabled = true;
+    try { csv(await api('/admin/comms/settings', { method: 'POST', body: { daily: document.getElementById('cs-daily').value, activeTasks: document.getElementById('cs-active').value, maxRecipients: document.getElementById('cs-max').value } })); toast('حُفظت الحدود'); }
+    catch (err) { fail(err); } finally { b.disabled = false; }
+  };
+  const gi = document.getElementById('gs-info'), gv = x => { document.getElementById('gs-rate').value = x.rate; document.getElementById('gs-weekly').value = x.weeklyCap; document.getElementById('gs-cmax').value = x.couponMax; document.getElementById('gs-cquota').value = x.couponQuota;
+    document.getElementById('gs-on').checked = x.enabled; document.getElementById('gs-reason').value = x.reason || ''; };
+  api('/admin/grades/settings').then(gv).catch(() => { gi.textContent = 'يتطلب تحديث قاعدة البيانات (schema.sql).'; });
+  document.getElementById('gs-save').onclick = async e => {
+    const b = e.currentTarget; b.disabled = true;
+    try {
+      gv(await api('/admin/grades/settings', { method: 'POST', body: { rate: document.getElementById('gs-rate').value, weekly: document.getElementById('gs-weekly').value,
+        enabled: document.getElementById('gs-on').checked, reason: document.getElementById('gs-reason').value,
+        couponMax: document.getElementById('gs-cmax').value, couponQuota: document.getElementById('gs-cquota').value } }));
+      toast('حُفظت إعدادات الرصيد'); gi.textContent = '';
+    } catch (err) { fail(err); } finally { b.disabled = false; }
+  };
+  document.getElementById('rank-new-term').onclick = async e => {
+    if (!confirm('ستُصفَّر نقاط التميّز لكل الطلاب ويبدأ احتسابها من الآن. لا يُحذف أي سجل تدريب. هل تريد المتابعة؟')) return;
+    const b = e.currentTarget; b.disabled = true;
+    try { const t = await api('/admin/rank/term', { method: 'POST', body: {} }); info.textContent = `بدأ فصل جديد في ${fmtD(t.startedAt)}.`; toast('بدأ فصل دراسي جديد'); } catch (err) { fail(err); } finally { b.disabled = false; }
+  };
+}
 
 // ---------- حسابات الفريق: مراجع علمي، مشرف تربوي، مدير المدرسة، معلم ----------
 export async function pageAdminTeam(ctx) {
