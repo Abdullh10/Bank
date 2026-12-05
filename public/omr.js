@@ -187,6 +187,9 @@ async function tabReview(c) {
   const list = await api('/omr/review?id=' + exam.id);
   if (!list.length) { body.innerHTML = '<div class="empty">لا توجد أوراق بانتظار المراجعة.</div>'; return; }
   const model = i => exam.models.find(m => m.index === i);
+  const max = exam.items * exam.mcqMark;
+  // درجة القراءة بعد تصحيح المعلم (المزدوج والملتبس والفارغ لا تُحسب)
+  const scoreOf = (m, ans) => (m ? m.items.reduce((t, it, i) => t + (Number(ans[i]) === it.correct ? 1 : 0), 0) * exam.mcqMark : null);
   const card = s => {
     const m = model(s.model) || exam.models[0];
     return `<section class="card omr-rev" data-scan="${s.id}">
@@ -205,26 +208,37 @@ async function tabReview(c) {
               ${a < 0 ? `<option value="" selected>${esc(answerText(a))} ←</option>` : ''}<option value="0" ${a === 0 ? 'selected' : ''}>فارغ</option>
               ${Array.from({ length: n }, (_, k) => `<option value="${k + 1}" ${a === k + 1 ? 'selected' : ''}>${LETTERS[k]}</option>`).join('')}</select></label>`;
           }).join('')}</div>
-          ${s.existing ? `<label class="chk"><input type="checkbox" data-f="replace"> استبدال الدرجة المعتمدة (${fmt(s.existing.score)})</label>` : ''}
+          ${s.existing ? `<div class="omr-cmp">
+            <div><span class="small muted">الدرجة المعتمدة${s.existing.model ? ` · النموذج (${esc(model(s.existing.model)?.label || '?')})` : ''}</span><b>${fmt(s.existing.score)} / ${fmt(max)}</b></div>
+            <div><span class="small muted">هذه القراءة (تتحدث مع التصحيح)</span><b><span data-new>${s.newScore == null ? '—' : fmt(s.newScore)}</span> / ${fmt(max)}</b></div></div>` : ''}
           <label>ملاحظة</label><input data-f="note" maxlength="300" placeholder="اختياري">
-          <div class="actions"><button type="button" class="primary" data-act="approve">اعتماد</button><button type="button" class="danger" data-act="reject">رفض الورقة</button></div>
+          <div class="actions">${s.existing
+            ? '<button type="button" class="primary" data-act="approve" data-replace="1">استبدال بالقراءة الجديدة</button><button type="button" data-act="reject" data-keep="1">الاحتفاظ بالدرجة السابقة</button>'
+            : '<button type="button" class="primary" data-act="approve">اعتماد</button><button type="button" class="danger" data-act="reject">رفض الورقة</button>'}</div>
           <div class="small muted">${esc(new Date(s.scannedAt).toLocaleString('ar-SA'))}${m ? '' : ''}</div>
         </div>
       </div></section>`;
   };
   body.innerHTML = `<p class="small muted">راجع كل ورقة بالصورة، وصحّح القراءة إن لزم ثم اعتمدها؛ أو ارفضها (مثل ورقة لطالب ليس من طلابك). كل اعتماد يُسجَّل باسمك.</p>${list.map(card).join('')}`;
+  body.querySelectorAll('.omr-rev').forEach(el => {
+    const nw = el.querySelector('[data-new]');
+    if (nw) el.addEventListener('change', () => {
+      const v = scoreOf(model(Number(el.querySelector('[data-f="model"]').value)), [...el.querySelectorAll('[data-a]')].map(x => x.value));
+      nw.textContent = v == null ? '—' : fmt(v);
+    });
+  });
   body.querySelectorAll('.omr-rev').forEach(el => el.querySelectorAll('[data-act]').forEach(b => b.onclick = async () => {
     if (b.disabled) return;
     const get = k => el.querySelector(`[data-f="${k}"]`);
-    const p = { note: get('note').value.trim() };
+    const p = { note: get('note').value.trim() || (b.dataset.keep ? 'الاحتفاظ بالدرجة السابقة' : '') };
     if (b.dataset.act === 'approve') {
       const ans = [...el.querySelectorAll('[data-a]')].map(s => s.value);
       if (ans.some(v => v === '')) return toast('حدد إجابة أو «فارغ» لكل سؤال معلَّم', true);
       if (!get('student').value || !get('model').value) return toast('حدد الطالب والنموذج', true);
-      Object.assign(p, { student: get('student').value, model: Number(get('model').value), answers: ans.map(Number), replace: !!get('replace')?.checked });
+      Object.assign(p, { student: get('student').value, model: Number(get('model').value), answers: ans.map(Number), replace: !!b.dataset.replace });
     }
     b.disabled = true;
-    try { await api('/omr/resolve', { method: 'POST', body: { scan: el.dataset.scan, action: b.dataset.act, p } }); toast(b.dataset.act === 'approve' ? 'اعتُمدت' : 'رُفضت'); reload(); }
+    try { await api('/omr/resolve', { method: 'POST', body: { scan: el.dataset.scan, action: b.dataset.act, p } }); toast(b.dataset.replace ? 'استُبدلت الدرجة' : b.dataset.keep ? 'احتُفظ بالدرجة السابقة' : b.dataset.act === 'approve' ? 'اعتُمدت' : 'رُفضت'); reload(); }
     catch (e) { fail(e); b.disabled = false; }
   }));
 }
