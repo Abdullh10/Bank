@@ -5,7 +5,12 @@
 // دون قسمة سؤال بين صفحتين، ويبقى عنوان السؤال (وجدول الإجابة بعده) مع أول سؤال تحته.
 
 const MM = 96 / 25.4;
-const CONTENT_H = 273 * MM; // 297 − 10 (أعلى) − 14 (أسفل، فيها رقم الصفحة)
+// وضعان للصفحة:
+// fixed: هامش الطباعة صفر (Chrome وEdge وFirefox)، فالصفحة A4 كاملة بحشوة 10 مم ورقمها في أسفلها؛ المحتوى حتى 273 مم بعرض 190 مم.
+// flow: Safari وكل متصفحات iPhone/iPad تتجاهل الهامش الصفري وتضيف هوامشها وترويستها، فلا تُثبَّت الصفحة بارتفاع
+//       (كان يفيض فتظهر صفحات فارغة)؛ يُترك للمتصفح هامشه، ويُقلَّل المحتوى (235 مم بعرض 180 مم) ليتسع دائمًا، والرقم تحته.
+const MODES = { fixed: { h: 273, w: 190 }, flow: { h: 235, w: 180 } };
+let CONTENT_H = MODES.fixed.h * MM;
 
 // وحدات الورقة بالترتيب: كل ابن مباشر للورقة، إلا القوائم والأقسام فتُفتح إلى عناصرها
 function atomsOf(paper) {
@@ -62,19 +67,21 @@ function buildPage(paper, atoms) {
 }
 
 /** يبني من أوراق out نسخة الطباعة مقسمة إلى صفحات، ويعيد عنصرها. */
-export async function paginatePapers(out) {
+export async function paginatePapers(out, mode = 'fixed') {
   document.querySelector('.papers-paged')?.remove();
   const src = out.querySelector('.papers');
   if (!src) return null;
+  CONTENT_H = MODES[mode].h * MM;
   // القياس بتنسيق الطباعة لا بتنسيق الشاشة الصغيرة
   const meas = Object.assign(document.createElement('div'), { className: 'pp-measure' });
+  meas.style.width = MODES[mode].w + 'mm';
   meas.append(src.cloneNode(true));
   document.body.append(meas);
   // صور الأسئلة: يُنتظر تحميلها (بحد أقصى 3 ثوانٍ) حتى يُحسب ارتفاعها الفعلي
   const imgs = [...meas.querySelectorAll('img')].filter(i => !i.complete);
   if (imgs.length) await Promise.race([Promise.all(imgs.map(i => i.decode().catch(() => {}))), new Promise(r => setTimeout(r, 3000))]);
   document.body.classList.add('pp-measuring');
-  const paged = Object.assign(document.createElement('div'), { className: 'papers-paged' });
+  const paged = Object.assign(document.createElement('div'), { className: 'papers-paged pp-' + mode });
   for (const set of meas.querySelectorAll('.set-student, .set-key')) {
     const box = Object.assign(document.createElement('div'), { className: set.className });
     for (const paper of set.querySelectorAll(':scope > .paper')) {
@@ -95,19 +102,29 @@ export async function paginatePapers(out) {
   return paged;
 }
 
-// Safari وكل متصفحات iPhone/iPad قد تفرض هوامش للطباعة: تُصغَّر الصفحة قليلًا لتتسع فلا تنقسم على صفحتين
+// Safari وكل متصفحات iPhone/iPad (ومنها Chrome على iPad) تفرض هوامشها في الطباعة
 export const isWebKit = () => {
   const ua = navigator.userAgent || '';
   return /AppleWebKit/.test(ua) && !/(Chrome|Chromium|Edg|OPR)\//.test(ua);
 };
 
-// قاعدة الصفحة بهامش صفر أثناء طباعة الاختبار فقط، عبر CSSOM (تسمح به سياسة أمان المحتوى بخلاف عنصر <style>)
+// قاعدة الصفحة أثناء طباعة الاختبار فقط، عبر CSSOM (تسمح به سياسة أمان المحتوى بخلاف عنصر <style>):
+// fixed بهامش صفر فلا يبقى للمتصفح مكان للرابط والتاريخ؛ flow بهامش عادي ودون ترقيم الصفحات العام (لكل نموذج ترقيمه).
+const RULES = {
+  fixed: '@page { size: A4 portrait; margin: 0; }',
+  flow: '@page { size: A4 portrait; margin: 10mm 10mm 12mm; @bottom-center { content: none; } }',
+};
 let pageSheet = null;
-/** يعيد false إن تعذّر (متصفح قديم): تبقى هوامش الطباعة العامة، فتُصغَّر الصفحات لتتسع داخلها. */
-export function setPageRule(on) {
+/** يعيد false إن تعذّر (متصفح قديم). */
+export function setPageRule(mode) {
   if (!('adoptedStyleSheets' in document) || typeof CSSStyleSheet?.prototype?.replaceSync !== 'function') return false;
-  if (!pageSheet) { pageSheet = new CSSStyleSheet(); pageSheet.replaceSync('@page { size: A4 portrait; margin: 0; }'); }
   const rest = document.adoptedStyleSheets.filter(x => x !== pageSheet);
-  document.adoptedStyleSheets = on ? [...rest, pageSheet] : rest;
+  if (!mode) { document.adoptedStyleSheets = rest; return true; }
+  if (!pageSheet) pageSheet = new CSSStyleSheet();
+  try { pageSheet.replaceSync(RULES[mode]); } catch { pageSheet.replaceSync(RULES[mode].replace(/@bottom-center[^}]*}/, '')); }
+  document.adoptedStyleSheets = [...rest, pageSheet];
   return true;
 }
+
+/** وضع الصفحة المناسب لهذا المتصفح */
+export const printMode = () => (isWebKit() || !('adoptedStyleSheets' in document) ? 'flow' : 'fixed');
