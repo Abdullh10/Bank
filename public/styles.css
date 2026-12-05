@@ -684,7 +684,9 @@ label.chk input { width: auto; }
     break-after: page; page-break-after: always; break-inside: avoid; }
   body.xprint-student .set-student > .ppage:last-child, body.xprint-key .set-key > .ppage:last-child,
   body.xprint-all .papers-paged > :last-child > .ppage:last-child { break-after: auto; page-break-after: auto; }
-  .pp-webkit .ppage { zoom: .9; }
+  /* Safari وiPad: المتصفح يضع هوامشه؛ الصفحة بلا ارتفاع ثابت، ومحتواها أقصر من المساحة المتاحة، ورقمها تحتها */
+  .pp-flow .ppage { width: auto; height: auto; padding: 0; overflow: visible; }
+  .pp-flow .ppage-no { position: static; margin-top: 4mm; }
   body.exam-printing .ppage > .paper { break-after: auto; page-break-after: auto; }
   .ppage-no { position: absolute; inset-inline: 0; bottom: 6mm; text-align: center; font: 9pt "IBM Plex Sans Arabic", sans-serif; color: #555; }
   body.exam-printing { background: #fff; }
