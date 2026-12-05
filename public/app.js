@@ -10,6 +10,7 @@ import { pageImpact } from './impact.js';
 import { pageNotes, notesCard, noteDialog, resetNotesState } from './notes.js';
 import { PERMS, ROLE_NAMES, shortName, staffName } from './roles.js';
 import { dailyLine } from './daily.js';
+import { setPageRule } from './paginate.js';
 import { pageCourses, pickCourse, rememberCourse, courseLine } from './courses.js';
 import { pageSubjects, pageSubject, pageCompare, renderContext, pushRecent } from './subjects.js';
 import { icon, line, hydrateIcons, CHAPTER_ICONS } from './icons.js';
@@ -1042,6 +1043,7 @@ async function route() {
   const navKey = NAV_OF[page] || page || 'home';
   document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === navKey));
   document.body.classList.remove('print-student', 'print-teacher', 'exam-printing', 'xprint-student', 'xprint-key', 'xprint-all');
+  document.querySelector('.papers-paged')?.remove(); setPageRule(null); // إن لم يُطلق المتصفح afterprint
   // المنصة مغلقة: بلا دخول تظهر صفحة الدخول فقط، والحساب غير المفعّل يرى رسالة الانتظار.
   const locked = !state.user || state.user.role === 'pending';
   document.body.classList.toggle('locked', locked);

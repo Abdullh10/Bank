@@ -1,4 +1,5 @@
 // منشئ نماذج الاختبارات: اختيار الفصول والعدد والمستوى والنوع، ونماذج متعددة، وكليشة المدرسة، وتصدير PDF عبر الطباعة.
+import { paginatePapers, printMode, setPageRule } from './paginate.js';
 import { icon } from './icons.js';
 import { qImages, okImage } from './media.js';
 const ttl = (ic, html, tag = 'h2', size = 30) => `<${tag} class="ttl">${icon(ic, size)}<span>${html}</span></${tag}>`;
@@ -600,10 +601,19 @@ export function mountPapers(out, { exam: ex, header: h, opts: o, hasAnswers, esc
         <div class="set-student">${ex.models.map(studentPaper).join('')}</div>
         ${hasAnswers ? `<div class="set-key">${ex.models.map(keyPaper).join('')}</div>` : ''}
       </div>`;
-  out.querySelectorAll('[data-xprint]').forEach(b => b.onclick = () => {
-    document.body.classList.remove('xprint-student', 'xprint-key', 'xprint-all');
-    document.body.classList.add('exam-printing', 'xprint-' + b.dataset.xprint);
-    window.print();
+  out.querySelectorAll('[data-xprint]').forEach(b => b.onclick = async () => {
+    if (b.disabled) return;
+    b.disabled = true;
+    try {
+      // صفحات بترقيم مستقل لكل نموذج، وهامش صفر فلا يضيف المتصفح الرابط والتاريخ وترقيمه
+      const mode = printMode();
+      const paged = await paginatePapers(out, mode);
+      if (!paged) return;
+      setPageRule(mode);
+      document.body.classList.remove('xprint-student', 'xprint-key', 'xprint-all');
+      document.body.classList.add('exam-printing', 'xprint-' + b.dataset.xprint);
+      window.print();
+    } catch (e) { fail(e); } finally { b.disabled = false; }
   });
   if (onSwap) out.querySelectorAll('.set-student .paper:first-child [data-swap]').forEach(li => li.onclick = () => onSwap(li.dataset.swap));
   fitPapers(out);
@@ -615,4 +625,8 @@ export function mountPapers(out, { exam: ex, header: h, opts: o, hasAnswers, esc
   });
 }
 
-window.addEventListener('afterprint', () => document.body.classList.remove('exam-printing', 'xprint-student', 'xprint-key', 'xprint-all'));
+window.addEventListener('afterprint', () => {
+  document.body.classList.remove('exam-printing', 'xprint-student', 'xprint-key', 'xprint-all');
+  setPageRule(null);
+  document.querySelector('.papers-paged')?.remove();
+});

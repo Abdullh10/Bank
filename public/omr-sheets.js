@@ -178,7 +178,8 @@ const isWebKitPrint = () => {
 
 /**
  * طباعة أوراق أو مستندات، كل عنصر في صفحة A4 مستقلة، ثم تُحذف بعد الطباعة.
- * mode: 'sheet' ورقة A4 لكل صفحة | 'quad' أربع أوراق ربع صفحة في كل صفحة مع خطوط القص | 'doc' مستند نصي متدفق (قوائم ومفاتيح)
+ * mode: 'sheet' ورقة A4 لكل صفحة | 'half' ورقتان A4 مصغّرتان (A5) في كل صفحة مع خط القص | 'quad' أربع أوراق ربع صفحة في كل صفحة مع خطوط القص
+ *       | 'doc' مستند نصي متدفق (قوائم ومفاتيح)
  */
 export async function printPages(items, { mode = 'doc' } = {}) {
   document.querySelector('.omr-print')?.remove();
@@ -189,6 +190,16 @@ export async function printPages(items, { mode = 'doc' } = {}) {
     for (let i = 0; i < items.length; i += 4) {
       const four = items.slice(i, i + 4);
       pages.push(`<div class="omr-a4 omr-quad">${four.map(x => `<div class="omr-cell">${x}</div>`).join('')}${'<div class="omr-cell"></div>'.repeat(4 - four.length)}</div>`);
+    }
+  } else if (mode === 'half') {
+    // نصف الصفحة: ورقة A4 نفسها (القالب v2) مصغّرة إلى A5 ومُدارة ربع دورة لتملأ نصف الصفحة (210 × 148.5 مم).
+    // نسبة الأبعاد والعلامات الأربع كما في A4، فيقرؤها المحرك كورقة A4 دون أي تغيير (يقيس من العلامات مهما كان الحجم).
+    const turn = x => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 297 210" preserveAspectRatio="xMidYMid meet"><g transform="translate(297 0) rotate(90)">${
+      x.replace(/width="([\d.]+)mm" height="([\d.]+)mm"/, 'width="$1" height="$2"')}</g></svg>`;
+    pages = [];
+    for (let i = 0; i < items.length; i += 2) {
+      const two = items.slice(i, i + 2);
+      pages.push(`<div class="omr-a4 omr-half">${two.map(x => `<div class="omr-cell">${turn(x)}</div>`).join('')}${two.length < 2 ? '<div class="omr-cell"></div>' : ''}</div>`);
     }
   } else if (mode === 'sheet') pages = items.map(x => `<div class="omr-a4">${x}</div>`);
   else pages = items.map(x => `<div class="omr-doc">${x}</div>`);
