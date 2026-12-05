@@ -11,3 +11,14 @@ test('اسم الكادر: «أ.» ثابتة ثم الاسم الأول وال�
   assert.equal(staffName('أ.'), '');
   assert.equal(shortName(''), '');
 });
+
+test('رسالة اليوم تتغير يوميًا وتثبت طوال اليوم', async () => {
+  const { dailyLine, DAILY_LINES } = await import('../public/daily.js');
+  const d1 = new Date(2026, 11, 5, 8), d1b = new Date(2026, 11, 5, 22), d2 = new Date(2026, 11, 6, 8);
+  for (const k of ['teacher', 'student']) {
+    assert.equal(dailyLine(k, d1), dailyLine(k, d1b));
+    assert.notEqual(dailyLine(k, d1), dailyLine(k, d2));
+  }
+  const seen = new Set(Array.from({ length: 31 }, (_, i) => dailyLine('student', new Date(2026, 0, 1 + i))));
+  assert.equal(seen.size, DAILY_LINES.STUDENT.length);
+});
