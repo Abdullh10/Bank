@@ -14,6 +14,7 @@ import { icon, line, hydrateIcons, CHAPTER_ICONS } from './icons.js';
 import { startBidi } from './bidi.js';
 import { startMath } from './math.js';
 import { qImages, okImage, MAX_IMAGES } from './media.js';
+import { hijri } from './dates.js';
 const $app = document.getElementById('app');
 const $dlg = document.getElementById('dlg');
 const state = { user: null, selection: new Set(), courses: null, course: null, subjects: null };
@@ -1076,7 +1077,12 @@ async function route() {
       else if (page === 'inbox' && state.supabase) { await pageStudentInbox(ctx); setInboxBadge(0); inboxAt = Date.now(); }
       else if (page === 'tahsili') await pageStudentHome(ctx, 'tahsili');
       else if (page === 'prep' && state.supabase) await pageStudentPrep(ctx);
-      else { if (page) location.replace('#/'); await pageStudentHome(ctx); }
+      else {
+        if (page) location.replace('#/');
+        await pageStudentHome(ctx);
+        // الوصول السريع فوق إعداد التدريب (لا يظهر أثناء جلسة جارية ولا في ملخصها)
+        if (!page && seq === routeSeq && $app.querySelector('.st-setup')) $app.insertAdjacentHTML('afterbegin', quickAccess(['home']));
+      }
     } catch (e) {
       if (e?.status === 401) return fail(e);
       if (!e?.stale && seq === routeSeq) $app.innerHTML = `<div class="notice bad">${esc(e.message)}</div>`;
@@ -1093,8 +1099,8 @@ async function route() {
     }
     // رئيسية مالك المشروع: «المواد» (تبقى صفحة المقررات لغيره، وللقاعدة التي لم تُرقَّ بعد إلى المواد)
     const sctx = { esc, $app, state, api, fail, toast, select: setCourse, refresh: refreshCourses };
-    if (!page && can('edit') && state.subjects?.length) await pageSubjects(sctx);
-    else if (!page) pageCourses({ esc, $app, courses: state.courses, current: state.course, isOwner: can('edit'), select: setCourse });
+    if (!page && can('edit') && state.subjects?.length) { await pageSubjects(sctx); homeTop(); }
+    else if (!page) { pageCourses({ esc, $app, courses: state.courses, current: state.course, isOwner: can('edit'), select: setCourse }); homeTop(true); }
     else if (page === 'subject' && can('edit') && state.subjects?.length) await pageSubject(sctx, decodeURIComponent(arg || ''));
     else if (page === 'compare' && can('edit') && state.subjects?.length) await pageCompare(sctx);
     else if (page === 'course') await pageHome();
@@ -1124,6 +1130,37 @@ async function route() {
   window.scrollTo(0, 0);
 }
 
+// ---------- رئيسية الفريق: ترحيب ووصول سريع ----------
+// بطاقات الوصول السريع تُشتق من روابط القائمة الظاهرة لهذا الحساب بعد تطبيق صلاحيات دوره،
+// فلا تظهر بطاقة لصفحة لا يملك فتحها. skip: أقسام لا تُكرَّر (الصفحة الحالية).
+function quickAccess(skip = []) {
+  const seen = new Set();
+  const links = [...document.querySelectorAll('.nav a[data-nav]:not([hidden])')]
+    .filter(a => !skip.includes(a.dataset.nav) && !seen.has(a.getAttribute('href')) && seen.add(a.getAttribute('href')));
+  if (!links.length) return '';
+  return `<section class="qa no-print" aria-labelledby="qa-h"><h2 class="sec-h" id="qa-h">الوصول السريع</h2>
+    <div class="qa-grid c${qaCols(links.length)}">${links.map(a => `<a class="qa-card" href="${escRaw(a.getAttribute('href'))}"><span class="qa-ic">${a.querySelector('svg.li')?.outerHTML || ''}</span>
+      <span>${esc(a.querySelector('span')?.textContent.trim())}</span></a>`).join('')}</div></section>`;
+}
+// عدد الأعمدة يوزّع البطاقات صفوفًا متوازنة (6 ← 3+3 لا 5+1)
+const qaCols = n => (n <= 4 ? Math.max(n, 2) : n <= 6 || n === 9 ? 3 : 4);
+const dayFmt = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn', { weekday: 'long' });
+// withTotals: أرقام مختصرة من قائمة المقررات المحمّلة أصلًا (لا استعلام إضافي)؛ رئيسية المالك تعرض أرقامها بنفسها
+function homeTop(withTotals) {
+  const u = state.user, first = String(u.displayName || '').trim().split(/\s+/)[0];
+  const ready = (state.courses || []).filter(c => c.status === 'ready');
+  const sum = k => ready.reduce((a, c) => a + (Number(c[k]) || 0), 0);
+  const n = v => Number(v || 0).toLocaleString('ar-SA-u-nu-latn');
+  const totals = withTotals && ready.length ? `<div class="totals home-totals">
+      <div class="total"><b>${n(ready.length)}</b><span>${ready.length === 1 ? 'مقرر متاح' : 'مقررات متاحة'}</span></div>
+      <div class="total"><b>${n(sum('objectives'))}</b><span>هدفًا تعليميًا</span></div>
+      <div class="total"><b>${n(sum('questions'))}</b><span>سؤالًا · ${pct(sum('approved'), sum('questions'))}% معتمدة</span></div>
+      <div class="total"><b>${n(sum('students'))}</b><span>طالبًا</span></div></div>` : '';
+  $app.insertAdjacentHTML('afterbegin', `<header class="home-head"><h1>مرحبًا، ${esc(first)}</h1>
+    <p><span>${esc(ROLE_NAMES[u.role] || '')}</span><span>${dayFmt.format(new Date())}، ${hijri(new Date())}</span></p></header>
+    ${quickAccess(['home'])}${totals}`);
+}
+
 // صفحات تعمل على قاعدة Supabase فقط (لا يوفرها الخادم المحلي القديم)
 const SUPABASE_ONLY = ['notes', 'impact', 'omr'];
 window.addEventListener('hashchange', route);
@@ -1148,6 +1185,31 @@ function setDrawer(open) {
   }
 }
 $menuBtn.onclick = () => setDrawer(!$drawer.classList.contains('open'));
+// سطح المكتب (1024px فأكثر): القائمة ثابتة بجانب المحتوى (لا خلفية ولا حبس للتركيز)، وتُطوى إلى شريط أيقونات
+// بزر «طي القائمة»، ويُتذكر الاختيار على هذا الجهاز. اللوحي والجوال: القائمة المنزلقة كما هي.
+const SIDE_KEY = 'itqan-side', wide = matchMedia('(min-width: 1024px)'), $sideBtn = document.getElementById('side-toggle');
+function setCollapsed(on, save) {
+  document.documentElement.classList.toggle('side-collapsed', on);
+  const label = on ? 'توسيع القائمة' : 'طي القائمة';
+  $sideBtn.setAttribute('aria-expanded', String(!on));
+  $sideBtn.title = label; $sideBtn.querySelector('span').textContent = label;
+  // الشريط المطوي يُخفي العناوين: يظهر اسم القسم تلميحًا عند المرور
+  $drawer.querySelectorAll('.nav a').forEach(a => { if (on && wide.matches) a.title = a.querySelector('span').textContent.trim(); else a.removeAttribute('title'); });
+  if (save) try { localStorage.setItem(SIDE_KEY, on ? 'collapsed' : 'open'); } catch { /* التخزين غير متاح */ }
+}
+function syncSide() {
+  if (wide.matches) {
+    $drawer.classList.remove('open'); document.body.classList.remove('drawer-open');
+    $drawerBd.classList.remove('show'); $drawerBd.hidden = true;
+    $drawer.inert = false; $drawer.removeAttribute('aria-hidden'); $menuBtn.setAttribute('aria-expanded', 'false');
+  } else if (!$drawer.classList.contains('open')) { $drawer.inert = true; $drawer.setAttribute('aria-hidden', 'true'); }
+  setCollapsed(document.documentElement.classList.contains('side-collapsed'));
+}
+let sideSaved = null; try { sideSaved = localStorage.getItem(SIDE_KEY); } catch { /* التخزين غير متاح */ }
+document.documentElement.classList.toggle('side-collapsed', sideSaved === 'collapsed');
+$sideBtn.onclick = () => setCollapsed(!document.documentElement.classList.contains('side-collapsed'), true);
+wide.addEventListener('change', syncSide);
+syncSide();
 $drawerBd.onclick = () => setDrawer(false);
 document.getElementById('drawer-x').onclick = () => setDrawer(false);
 $drawer.addEventListener('click', e => { if (e.target.closest('a')) setDrawer(false); });
