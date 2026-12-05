@@ -253,8 +253,8 @@ await page.click('.omr-last [data-decide="keep"]');
 await page.waitForFunction(() => /بقيت الدرجة السابقة/.test(document.querySelector('.omr-last .omr-cmp')?.innerText || ''), null, { timeout: 15000 });
 const kept = await q(`select s.status, s.result_id, (select score::int from omr_results where exam_id = $1 and student_id = $2 and status = 'final') sc from omr_scans s where exam_id = $1 and student_id = $2 order by received_at desc limit 1`, [examId, S[0]]);
 ok('keep: scan rejected, not linked, old grade 10 kept', kept[0].status === 'rejected' && kept[0].result_id === null && kept[0].sc === 10, JSON.stringify(kept[0]));
-r = await upload(page, p3.jpeg, 's3-unified', /للمراجعة/);
-ok('unified sheet with double mark -> review', r.ok && /مزدوج/.test(r.t), r.t.replace(/\n/g, ' ').slice(0, 120));
+r = await upload(page, p3.jpeg, 's3-unified', /اعتُمدت/);
+ok('unified sheet with double mark: accepted at once (counted wrong) with a note', r.ok && /9 من 10/.test(r.t) && /ظلّل إجابتين في الفقرة 4/.test(r.t), r.t.replace(/\n/g, ' ').slice(0, 160));
 await page.screenshot({ path: path.join(OUT, '4-scan.png') });
 
 // انقطاع الإنترنت: تُحفظ القراءة على الجهاز ثم تُرسل عند العودة
@@ -315,8 +315,16 @@ ok('same sheet held in front of camera not resubmitted', (await q(`select count(
 await camBrowser.close();
 
 // ---------- المراجعة البشرية ----------
-await page.goto(BASE + `#/omr/${examId}/review`); await page.waitForSelector('.omr-rev', { timeout: 15000 });
-ok('review card shows crop and reason', await page.locator('.omr-rev img.omr-crop').count() === 1 && /مزدوج/.test(await page.locator('.omr-rev').innerText()));
+// المعلم يفتح ورقة الطالب من النتائج (صورة + ملاحظة) ويحيلها للمراجعة لتعديل القراءة
+const r3id = (await q(`select id from omr_results where exam_id = $1 and student_id = $2 and status = 'final'`, [examId, S[2]]))[0].id;
+await page.goto(BASE + `#/omr/${examId}/results`); await page.waitForSelector(`[data-sheet="${r3id}"]`, { timeout: 15000 });
+ok('results notes column shows the double mark', /ظلّل إجابتين في الفقرة 4/.test((await page.locator('#omr-body table.list').first().innerText()).replace(/[\u2066-\u2069]/g, '')));
+await page.click(`[data-sheet="${r3id}"]`); await page.waitForSelector('dialog[open] img.omr-crop', { timeout: 15000 });
+ok('sheet viewer shows the photo and note', /ظلّل إجابتين/.test(await page.locator('dialog[open]').innerText()));
+await page.screenshot({ path: path.join(OUT, '6a-sheet-viewer.png') });
+await page.click('dialog[open] [data-reopen]');
+await page.waitForSelector('.omr-rev', { timeout: 15000 });
+ok('review card shows crop and teacher reason', await page.locator('.omr-rev img.omr-crop').count() === 1 && /أحالها المعلم/.test(await page.locator('.omr-rev').innerText()));
 ok('review prefilled student from code', await page.$eval('.omr-rev [data-f="student"]', s => s.value) === S[2]);
 await page.screenshot({ path: path.join(OUT, '6-review.png'), fullPage: true });
 await page.selectOption('.omr-rev [data-a="3"]', String(key(2)[3]));

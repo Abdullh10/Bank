@@ -1806,6 +1806,11 @@ table.cmp td small { font-weight: 500; color: var(--ink-2); font-size: .8rem; }
 .omr-rev-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1rem; }
 @media screen and (max-width: 860px) { .omr-rev-grid { grid-template-columns: minmax(0, 1fr); } }
 .omr-crop { width: 100%; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.omr-crop-big { max-height: 62vh; object-fit: contain; }
+.omr-ans .q-ok { border-color: color-mix(in srgb, var(--ok, #1f9d55) 45%, transparent); }
+.omr-ans .q-bad { border-color: var(--bad); color: var(--bad); }
+.omr-ans small { color: var(--muted); font-size: .72rem; }
+td.nowrap { white-space: nowrap; }
 .omr-ia .omr-stem { min-width: 16rem; }
 .omr-ia .omr-right { font-weight: 700; color: var(--ok); }
 .omr-ia tr.omr-weak td { background: var(--warn-soft); }

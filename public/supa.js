@@ -328,6 +328,8 @@ export async function supaApi(path, { method = 'GET', body = {} } = {}) {
   if (p === '/omr/review') return rpc('omr_review_list', { p_exam: Number(f.id) });
   if (p === '/omr/resolve') return rpc('omr_resolve_scan', { p_scan: body.scan, p_action: body.action, p: body.p || {} });
   if (p === '/omr/results') return rpc('omr_results', { p_exam: Number(f.id) });
+  if (p === '/omr/sheet') return rpc('omr_result_sheet', { p_result: Number(f.id) });
+  if (p === '/omr/reopen') { await rpc('omr_reopen_result', { p_result: Number(body.id) }); return { ok: true }; }
   if (p === '/omr/void-result') { await rpc('omr_void_result', { p_result: Number(body.id), p_reason: body.reason }); return { ok: true }; }
   if (p === '/omr/essay') { await rpc('omr_set_essay', { p_result: Number(body.id), p_score: body.score }); return { ok: true }; }
   if (p === '/omr/status') { await rpc('omr_set_status', { p_exam: Number(body.exam), p_status: body.status }); return { ok: true }; }
