@@ -116,7 +116,7 @@ s = await scan({ id: conflictId, sheet: r1.sheet.token, answers: keyA.map(() => 
 ok('replay of review scan returns comparison', s.replayed && Number(s.existing?.score) === 10 && s.replaceable === true);
 const dblId = uuid(), dblAns = keyA.slice(); dblAns[0] = -1;
 s = await scan({ id: dblId, sheet: r1.sheet.token, answers: dblAns });
-ok('graded student + double mark: comparison shown, direct replace not offered', s.replaceable === false && Number(s.existing?.score) === 10 && Number(s.newScore) === 8, JSON.stringify(s));
+ok('graded student + double mark: double counts wrong, direct replace offered', s.replaceable === true && Number(s.existing?.score) === 10 && Number(s.newScore) === 8, JSON.stringify(s));
 ok('keep previous grade (reject)', (await call(T, 'omr_resolve_scan', { p_scan: dblId, p_action: 'reject', p: { note: 'الاحتفاظ بالدرجة السابقة' } })).status === 'rejected');
 const nFinal = (await q1(`select count(*)::int n from omr_results where exam_id = $1 and status = 'final'`, [examId]))[0].n;
 ok('still one final grade', nFinal === 1);
@@ -129,9 +129,9 @@ s = await scan({ id: uuid(), sheet: r2.sheet.token, modelMarked: 1, answers: key
 ok('model bubble != sheet model -> review', s.status === 'needs_review' && s.reasons.includes('model_mismatch'));
 
 // الورقة الموحدة
-const dbl = keyB.slice(); dbl[2] = -1;
+const dbl = keyB.slice(); dbl[2] = -2;
 s = await scan({ id: uuid(), code: r3.code, model: 2, answers: dbl });
-ok('double mark -> review', s.status === 'needs_review' && s.reasons.includes('double'));
+ok('ambiguous mark -> review', s.status === 'needs_review' && s.reasons.includes('ambiguous') && !s.reasons.includes('double'));
 const reviewId = s.id;
 s = await scan({ id: uuid(), code: '0123', model: 2, answers: keyB });
 ok('malformed code -> review', s.status === 'needs_review' && s.reasons.includes('bad_code'));
@@ -155,7 +155,7 @@ ok('invalid answer length rejected', await fails(() => scan({ id: uuid(), code: 
 const list = await call(T, 'omr_review_list', { p_exam: examId });
 ok('review list', list.length >= 6, list.length);
 ok('review list carries new score beside existing', list.some(x => x.existing && Number(x.existing.score) === 10 && Number(x.newScore) === 0));
-ok('approve with unresolved double refused', await fails(() => call(T, 'omr_resolve_scan', { p_scan: reviewId, p_action: 'approve', p: {} })));
+ok('approve with unresolved ambiguous refused', await fails(() => call(T, 'omr_resolve_scan', { p_scan: reviewId, p_action: 'approve', p: {} })));
 const fixed = dbl.slice(); fixed[2] = keyB[2];
 let rr = await call(T, 'omr_resolve_scan', { p_scan: reviewId, p_action: 'approve', p: { answers: fixed, note: 'التظليل الثاني ممسوح' } });
 ok('review approved -> manual result', rr.status === 'approved' && Number(rr.score) === 10);
@@ -204,6 +204,32 @@ ok('bank key edit does not change frozen grade', await (async () => {
 
 // ---------- الحذف النهائي ----------
 await call(T, 'omr_set_status', { p_exam: examId, p_status: 'open' });
+// ---------- التظليل المزدوج يُعتمد مباشرة، وصورة الورقة تُفتح من النتائج، وإحالة المعلم للمراجعة ----------
+const r2res = (await q1(`select id from omr_results where exam_id = $1 and student_id = $2 and status = 'final'`, [examId, S[1]]))[0].id;
+await call(T, 'omr_void_result', { p_result: r2res, p_reason: 'اختبار التظليل المزدوج' });
+const dbl2 = keyB.slice(); dbl2[0] = -1; dbl2[3] = 0;
+const crop = 'data:image/jpeg;base64,' + 'A'.repeat(200);
+s = await scan({ id: uuid(), sheet: r2.sheet.token, answers: dbl2, crop });
+ok('double + blank auto-accepted, both counted wrong', s.status === 'auto_accepted' && s.nCorrect === 3 && Number(s.score) === 6, JSON.stringify(s));
+const dres = s.resultId;
+let sh = await call(T, 'omr_result_sheet', { p_result: dres });
+ok('accepted sheet image kept and answers returned', sh.crop === crop && sh.answers[0] === -1 && sh.answers[3] === 0 && sh.reviewing === true);
+const resl = (await call(T, 'omr_results', { p_exam: examId })).results.find(r => r.id === dres);
+ok('results carry answers and image flag', resl.image === true && resl.answers[0] === -1);
+ok('other teacher cannot open the sheet', await fails(() => call(T2, 'omr_result_sheet', { p_result: dres })));
+ok('reopen refused while the student has a pending review', await fails(() => call(T, 'omr_reopen_result', { p_result: dres }), /المراجعة بالفعل/));
+for (const x of (await call(T, 'omr_review_list', { p_exam: examId })).filter(x => x.student === S[1])) await call(T, 'omr_resolve_scan', { p_scan: x.id, p_action: 'reject', p: {} });
+await call(T, 'omr_reopen_result', { p_result: dres });
+ok('reopened sheet appears in review with teacher reason', (await call(T, 'omr_review_list', { p_exam: examId })).some(x => x.student === S[1] && x.reasons.includes('teacher') && x.existing?.id === dres));
+ok('reopen twice refused', await fails(() => call(T, 'omr_reopen_result', { p_result: dres })));
+const keep = (await call(T, 'omr_review_list', { p_exam: examId })).find(x => x.student === S[1]);
+ok('keep grade restores the sheet', (await call(T, 'omr_resolve_scan', { p_scan: keep.id, p_action: 'reject', p: {} })).status === 'kept'
+  && (await call(T, 'omr_result_sheet', { p_result: dres })).crop === crop && (await q1(`select status, result_id from omr_scans where id = $1`, [keep.id]))[0].result_id == dres);
+await call(T, 'omr_reopen_result', { p_result: dres });
+const fix2 = keyB.slice(); fix2[3] = 0;
+const rr2 = await call(T, 'omr_resolve_scan', { p_scan: keep.id, p_action: 'approve', p: { answers: fix2, replace: true, note: 'تصحيح المعلم' } });
+ok('teacher correction replaces grade, image kept', Number(rr2.score) === 8 && (await call(T, 'omr_result_sheet', { p_result: rr2.resultId })).crop === crop
+  && (await q1(`select status from omr_results where id = $1`, [dres]))[0].status === 'void');
 ok('delete of open exam with results refused', await fails(() => call(T, 'omr_delete_exam', { p_exam: examId, p_confirm: 'حذف' }), /أغلقه/));
 await call(T, 'omr_set_status', { p_exam: examId, p_status: 'closed' });
 ok('closed exam kept', (await q1(`select count(*)::int n from omr_exams where id = $1`, [examId]))[0].n === 1);
@@ -215,6 +241,7 @@ ok('delete is permanent (all rows gone)', (await q1(`select (select count(*) fro
   + (select count(*) from omr_exam_models where exam_id = $1) n`, [examId]))[0].n == 0);
 ok('delete logged with counts', (await q1(`select before_json from revisions where entity = 'omr_exam' and entity_id = $1 and action = 'delete'`, [examId]))
   .some(r => Number((r.before_json || {}).results) > 0));
+
 
 console.log(res.join('\n'));
 const nf = res.filter(r => r.startsWith('FAIL')).length;

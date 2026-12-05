@@ -14,7 +14,7 @@ export const REASONS = {
   unknown_sheet: 'ورقة غير معروفة', void_sheet: 'ورقة ملغاة', model_mismatch: 'النموذج المظلل يخالف نموذج الورقة',
   bad_code: 'اسم المستخدم المظلل غير صالح', unknown_student: 'لا يوجد طالب بهذا اسم المستخدم', no_identity: 'الطالب غير محدد',
   not_in_roster: 'الطالب ليس في قائمة هذا الاختبار', unknown_model: 'النموذج غير محدد', double: 'تظليل مزدوج',
-  ambiguous: 'تظليل ملتبس (خفيف أو ممسوح)', outside_options: 'تظليل في دائرة غير مستخدمة', already_graded: 'للطالب درجة معتمدة بقراءة مختلفة',
+  ambiguous: 'تظليل ملتبس (خفيف أو ممسوح)', teacher: 'أحالها المعلم للمراجعة', outside_options: 'تظليل في دائرة غير مستخدمة', already_graded: 'للطالب درجة معتمدة بقراءة مختلفة',
 };
 const ENGINE_ERRORS = {
   no_markers: 'لم تظهر المربعات السوداء الأربعة كاملة؛ أدخل الورقة كلها في الإطار',
@@ -24,6 +24,14 @@ const ENGINE_ERRORS = {
   template: 'قالب الورقة لا يتسع لعدد أسئلة هذا الاختبار',
   blur: 'الصورة غير واضحة (اهتزاز أو تركيز)؛ ثبّت الجوال وأعد المحاولة',
 };
+// ملاحظات الورقة المعتمدة: الفقرات المظللة مرتين أو المتروكة (تُحسب خطأً)
+export function sheetNotes(answers = []) {
+  const at = v => answers.map((a, i) => (a === v ? i + 1 : 0)).filter(Boolean);
+  const dbl = at(DOUBLE), blank = at(0), out = [];
+  if (dbl.length) out.push(`${dbl.length === 1 ? 'ظلّل إجابتين في الفقرة' : 'ظلّل أكثر من إجابة في الفقرات'} ${dbl.join('، ')}`);
+  if (blank.length) out.push(`${blank.length === 1 ? 'ترك الفقرة' : 'ترك الفقرات'} ${blank.join('، ')} ${blank.length === 1 ? 'فارغة' : 'فارغة'}`);
+  return out;
+}
 export const answerText = v => (v >= 1 ? LETTERS[v - 1] : v === 0 ? '—' : v === DOUBLE ? 'مزدوج' : '؟');
 
 const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
@@ -127,7 +135,7 @@ export async function mountScanner(root, { api, esc, toast, state, exam }) {
   const SHARP_MIN = 0.06, UNCLEAR_WAIT = 3000;
   const blurry = r => r.ok && r.sharp < SHARP_MIN;
   function clean(r) {
-    if (!r.ok || blurry(r) || r.answers.some(a => a < 0)) return false;
+    if (!r.ok || blurry(r) || r.answers.some(a => a === AMBIGUOUS)) return false;
     const who = identify(r);
     return !!(who.student && who.model) && !r.reasons.some(k => k !== 'model_unreadable' || !who.personal);
   }
@@ -144,7 +152,7 @@ export async function mountScanner(root, { api, esc, toast, state, exam }) {
   }
   function preview(r, who) {
     const m = models.get(who.model);
-    if (!m || r.answers.some(a => a < 0)) return null;
+    if (!m || r.answers.some(a => a === AMBIGUOUS)) return null;
     return m.items.reduce((s, it, i) => s + (r.answers[i] === it.correct ? 1 : 0), 0) * pkg.mcqMark;
   }
   function cropOf(img, H, mm) { // mm: حدود الورقة في قالبها (A4 أو ربع صفحة)
@@ -169,12 +177,12 @@ export async function mountScanner(root, { api, esc, toast, state, exam }) {
       qr = txt ? parseQr(txt) : null;
       if (qr && (qr.examId !== pkg.id || qr.sheetId !== r.strip.sheetId || (who.token && qr.token && qr.token !== who.token))) reasons.push('qr_mismatch');
     }
-    const needsReview = reasons.length || r.answers.some(a => a < 0) || !who.student || !who.model;
     const payload = {
       id: uuid(), exam: pkg.id, sheet: who.token || null, code: who.code || null,
       model: who.personal ? null : r.model, modelMarked: r.model, answers: r.answers, reasons,
       reading: { fills: r.fills, margins: r.margins, model: r.modelFills, thresholds: r.thresholds, paper: Math.round(r.paper), strip: r.strip, qr: !!qr, id: r.id?.raw ?? null, auto },
-      crop: needsReview ? cropOf(img, r.H, r.crop) : null, scannedAt: new Date().toISOString(),
+      // صورة الورقة تُحفظ مع الدرجة ليفتحها المعلم من النتائج
+      crop: cropOf(img, r.H, r.crop), scannedAt: new Date().toISOString(),
     };
     return { r, who, payload, preview: preview(r, who) };
   }
@@ -193,7 +201,7 @@ export async function mountScanner(root, { api, esc, toast, state, exam }) {
     box.innerHTML = `<div class="notice ${cls}"><b>${esc(res.who.student?.name || 'طالب غير محدد')}</b>
       ${res.who.model ? ` · النموذج (${esc(models.get(res.who.model)?.label || '?')})` : ''} — ${esc(title)}
       ${res.preview != null && st === 'queued' ? ` · الدرجة المبدئية ${res.preview} من ${pkg.items * pkg.mcqMark}` : ''}
-      ${out?.error ? `<div class="small">${esc(out.error)}</div>` : ''}<div>${reasons}</div>
+      ${out?.error ? `<div class="small">${esc(out.error)}</div>` : ''}<div>${reasons}${st === 'auto_accepted' ? sheetNotes(res.r.answers).map(n => ` <span class="badge">${esc(n)}</span>`).join('') : ''}</div>
       ${out?.existing ? compareHtml(out) : ''}
       <div class="omr-ans">${res.r.answers.map((a, i) => `<span class="${a < 0 ? 'q-flag' : ''}"><i>${i + 1}</i>${esc(answerText(a))}</span>`).join('')}</div></div>`;
     if (out?.existing) bindDecision(box, out);
