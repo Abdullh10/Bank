@@ -112,15 +112,17 @@ async function login(page) {
 const PHOTO = `async ({ svgIndex, fill, rot = 6, shade = '#3a3a3a', w = 960, h = 1280, gray = false }) => {
   const T = await import('./omr-template.js');
   const svg = document.querySelectorAll('.omr-print svg')[svgIndex];
-  const S = 6, c = Object.assign(document.createElement('canvas'), { width: 210 * S, height: 297 * S }), x = c.getContext('2d');
+  // قالب الورقة من وسمها (A4 أو ربع صفحة مقصوصة)؛ الربع يُصوَّر بدقة أعلى لصغره
+  const L = T.LAYOUTS[svg.dataset.layout], n = (fill.answers || []).length;
+  const S = L.page.w < 150 ? 10 : 6, c = Object.assign(document.createElement('canvas'), { width: L.page.w * S, height: L.page.h * S }), x = c.getContext('2d');
   x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
   const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg));
   await img.decode(); x.drawImage(img, 0, 0, c.width, c.height);
   x.fillStyle = shade;
-  const dot = ([mx, my], r = 2.0) => { x.beginPath(); x.ellipse(mx * S + (Math.random() - .5) * 2, my * S + (Math.random() - .5) * 2, r * S, r * S * 0.9, 0, 0, 7); x.fill(); };
-  (fill.answers || []).forEach((a, i) => [].concat(a).forEach(k => { if (k) dot(T.itemGeom(i + 1).bubbles[k - 1]); }));
-  if (fill.model) dot(T.modelBubble(fill.model));
-  if (fill.code) [...fill.code].forEach((d, col) => dot(T.idBubble(col, Number(d)), 1.7));
+  const dot = ([mx, my], r = L.bubbleR * 0.87) => { x.beginPath(); x.ellipse(mx * S + (Math.random() - .5) * 2, my * S + (Math.random() - .5) * 2, r * S, r * S * 0.9, 0, 0, 7); x.fill(); };
+  (fill.answers || []).forEach((a, i) => [].concat(a).forEach(k => { if (k) dot(L.itemGeom(i + 1, n).bubbles[k - 1]); }));
+  if (fill.model) dot(L.modelBubble(fill.model));
+  if (fill.code) [...fill.code].forEach((d, col) => dot(L.idBubble(col, Number(d)), L.id.r * 0.85));
   const p = Object.assign(document.createElement('canvas'), { width: w, height: h }), y = p.getContext('2d');
   y.fillStyle = '#6b6258'; y.fillRect(0, 0, w, h);
   y.save(); y.translate(w / 2, h / 2); y.rotate(rot * Math.PI / 180);
@@ -167,7 +169,10 @@ await page.click('#omr-issue'); await page.waitForSelector('[data-void]', { time
 const sheets = await q(`select s.student_id, s.id, s.model_index from omr_sheets s where exam_id = $1 and status = 'issued'`, [examId]);
 ok('personal sheets issued for 5 students', sheets.length === 5, sheets.map(s => s.model_index).join(''));
 await page.evaluate(() => { window.print = () => {}; });
+ok('quarter size offered and chosen by default (10 items)', await page.$eval('#omr-size-p', s => s.value) === 'quarter');
 await page.click('#omr-print-p'); await page.waitForFunction(() => document.querySelectorAll('.omr-print svg').length === 5);
+const quad = await page.evaluate(() => ({ pages: document.querySelectorAll('.omr-print .omr-page').length, quads: document.querySelectorAll('.omr-print .omr-quad').length, layouts: [...document.querySelectorAll('.omr-print svg')].map(s => s.dataset.layout).join('') }));
+ok('5 students on 2 pages (4 per page), quarter personal template', quad.pages === 2 && quad.quads === 2 && quad.layouts === '33333', JSON.stringify(quad));
 // ترتيب الأوراق المطبوعة = ترتيب جدول الطلاب
 const order = await page.$$eval('[data-st]', xs => xs.map(x => x.dataset.st));
 await page.screenshot({ path: path.join(OUT, '1-sheets.png') });
@@ -194,11 +199,21 @@ await page.waitForFunction(() => document.querySelector('.omr-print .omr-codes')
 const codesText = await page.locator('.omr-print .omr-codes').innerText();
 ok('usernames list printed', /st80001/.test(codesText) && /st80005/.test(codesText), codesText.split('\n').slice(0, 3).join(' | '));
 const code3 = '80003'; // st80003
-await page.fill('#omr-copies', '1'); await page.click('#omr-print-u');
+// الموحدة بقالب A4 (الإصدار 2، 10 أسئلة في عمود) للتحقق من قراءة شبكة اسم المستخدم في القالب الكامل أيضًا
+await page.selectOption('#omr-size-u', 'a4'); await page.fill('#omr-copies', '1'); await page.click('#omr-print-u');
 await page.waitForFunction(() => document.querySelectorAll('.omr-print svg').length === 1);
+ok('unified A4 prints one page with template v2', await page.evaluate(() => document.querySelectorAll('.omr-print .omr-page').length === 1 && document.querySelector('.omr-print svg').dataset.layout === '2'));
 const ans3 = key(2).map((a, i) => (i === 3 ? [a, (a % 4) + 1] : a));
 const p3 = await page.evaluate(`(${PHOTO})(${JSON.stringify({ svgIndex: 0, fill: { answers: ans3, model: 2, code: code3 }, rot: -3 })})`);
 fs.writeFileSync(path.join(OUT, '3-photo-unified.jpg'), jpegBuf(p3.jpeg));
+// الموحدة ربع صفحة (الإصدار 4): تُطبع 4 في الصفحة، وتُقرأ الورقة المقصوصة المرسومة من SVG المطبوع فعلًا
+await page.selectOption('#omr-size-u', 'quarter'); await page.fill('#omr-copies', '6'); await page.click('#omr-print-u');
+await page.waitForFunction(() => document.querySelectorAll('.omr-print svg').length === 6);
+ok('unified quarter: 6 copies on 2 pages', await page.evaluate(() => document.querySelectorAll('.omr-print .omr-quad').length === 2 && document.querySelector('.omr-print svg').dataset.layout === '4'));
+const pq = await page.evaluate(`(${PHOTO})(${JSON.stringify({ svgIndex: 1, fill: { answers: key(1), model: 1, code: '80004' }, rot: 5, gray: true })})`);
+fs.writeFileSync(path.join(OUT, '3b-photo-unified-quarter.jpg'), jpegBuf(pq.jpeg));
+const rq = await page.evaluate(async g => { const E = await import('./omr-engine.js'); const r = E.readSheet({ gray: Uint8Array.from(g), width: 960, height: 1280 }, { items: 10 }); return { ok: r.ok, e: r.error, layout: r.layout, code: r.id?.code, model: r.model, answers: r.answers }; }, pq.gray);
+ok('unified quarter photo read: username digits, model, answers', rq.ok && rq.layout === 4 && rq.code === '80004' && rq.model === 1 && rq.answers.join() === key(1).join(), JSON.stringify(rq));
 
 // ---------- المسح بالرفع ----------
 await page.goto(BASE + `#/omr/${examId}/scan`); await page.waitForSelector('.omr-upload input', { timeout: 15000, state: 'attached' });

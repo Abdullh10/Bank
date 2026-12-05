@@ -17,8 +17,9 @@ export const REASONS = {
 };
 const ENGINE_ERRORS = {
   no_markers: 'لم تظهر المربعات السوداء الأربعة كاملة؛ أدخل الورقة كلها في الإطار',
-  no_strip: 'تعذر قراءة شريط الورقة السفلي؛ قرّب الكاميرا وحسّن الإضاءة',
+  no_strip: 'تعذر قراءة شريط الورقة السفلي؛ قرّب الكاميرا وحسّن الإضاءة (أوراق ربع الصفحة: قصّها أولًا وصوّر كل ورقة وحدها)',
   unknown_exam: 'هذه الورقة لاختبار آخر', out_of_frame: 'جزء من الورقة خارج الإطار',
+  template: 'قالب الورقة لا يتسع لعدد أسئلة هذا الاختبار',
 };
 export const answerText = v => (v >= 1 ? LETTERS[v - 1] : v === 0 ? '—' : v === DOUBLE ? 'مزدوج' : '؟');
 
@@ -121,8 +122,8 @@ export async function mountScanner(root, { api, esc, toast, state, exam }) {
     if (!m || r.answers.some(a => a < 0)) return null;
     return m.items.reduce((s, it, i) => s + (r.answers[i] === it.correct ? 1 : 0), 0) * pkg.mcqMark;
   }
-  function cropOf(img, H) {
-    const g = rectify(img, H, [4, 4, 206, 293], 2.2);
+  function cropOf(img, H, mm) { // mm: حدود الورقة في قالبها (A4 أو ربع صفحة)
+    const g = rectify(img, H, mm, mm[2] - mm[0] > 150 ? 2.2 : 3.2);
     const c = Object.assign(document.createElement('canvas'), { width: g.width, height: g.height });
     const ctx = c.getContext('2d'), id = ctx.createImageData(g.width, g.height);
     for (let i = 0; i < g.gray.length; i++) { const v = g.gray[i]; id.data[i * 4] = id.data[i * 4 + 1] = id.data[i * 4 + 2] = v; id.data[i * 4 + 3] = 255; }
@@ -147,7 +148,7 @@ export async function mountScanner(root, { api, esc, toast, state, exam }) {
       id: uuid(), exam: pkg.id, sheet: who.token || null, code: who.code || null,
       model: who.personal ? null : r.model, modelMarked: r.model, answers: r.answers, reasons,
       reading: { fills: r.fills, margins: r.margins, model: r.modelFills, thresholds: r.thresholds, paper: Math.round(r.paper), strip: r.strip, qr: !!qr, id: r.id?.raw ?? null, auto },
-      crop: needsReview ? cropOf(img, r.H) : null, scannedAt: new Date().toISOString(),
+      crop: needsReview ? cropOf(img, r.H, r.crop) : null, scannedAt: new Date().toISOString(),
     };
     return { r, who, payload, preview: preview(r, who) };
   }
