@@ -1952,3 +1952,6 @@ table.cmp td small { font-weight: 500; color: var(--ink-2); font-size: .8rem; }
   input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: max(16px, 1em); }
   .crumbs a { display: inline-block; padding-block: .3rem; }
 }
+
+/* بطاقة «حالة المقرر»: العنوان داخل البطاقة بلا هامش علوي */
+.course-status > .section-title { margin-top: 0; }
