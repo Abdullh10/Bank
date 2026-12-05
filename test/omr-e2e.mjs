@@ -372,6 +372,41 @@ await page.evaluate(() => document.querySelector('.omr-print')?.remove());
 const db = await q(`select p.display_name n, r.score::float s, r.method from omr_results r join profiles p on p.user_id = r.student_id where exam_id = $1 and status = 'final' order by 1`, [examId]);
 console.log(db.map(x => `${x.n}: ${x.s} (${x.method})`).join(' | '));
 
+// ---------- العرض على الجوال: كل تبويبات الاختبار وقائمة الاختبارات وعارض الورقة بلا تمرير أفقي ----------
+{
+  const mctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ar' });
+  await prepare(mctx);
+  const mp = await mctx.newPage();
+  await login(mp);
+  const wide = async () => mp.evaluate(() => {
+    const W = innerWidth, over = [];
+    // عنصر داخل حاوية لها تمرير خاص بها (مثل معاينة الورقة) أو حاوية قياس مخفية ليس فيضانًا للصفحة
+    const hiddenBy = el => { for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) { const cs = getComputedStyle(p); if (cs.visibility === 'hidden' || /auto|scroll|hidden/.test(cs.overflowX)) { const r = p.getBoundingClientRect(); if (r.right <= W + 1 && r.left >= -1) return true; } } return false; };
+    for (const el of document.querySelectorAll('main *')) {
+      const r = el.getBoundingClientRect();
+      if (r.width && (r.right > W + 1 || r.left < -1) && !el.closest('.table-scroll, dialog:not([open])') && !hiddenBy(el) && getComputedStyle(el).position !== 'fixed') over.push((el.className || el.tagName).toString().slice(0, 40));
+    }
+    return { scroll: document.documentElement.scrollWidth - W, over: [...new Set(over)].slice(0, 6) };
+  });
+  const views = [['list', '#/omr', 'table.omr-list, .empty'], ['paper', `#/omr/${examId}/paper`, '#x-output .paper'], ['sheets', `#/omr/${examId}/sheets`, '#omr-print-p'],
+    ['scan', `#/omr/${examId}/scan`, '.omr-upload'], ['review', `#/omr/${examId}/review`, '.omr-rev, .empty'], ['results', `#/omr/${examId}/results`, '.omr-ia, .empty']];
+  const bad = [];
+  for (const [name, hash, sel] of views) {
+    await mp.goto(BASE + hash); await mp.waitForSelector(sel, { timeout: 15000, state: 'attached' }); await mp.waitForTimeout(400);
+    const w = await wide(); if (w.scroll > 1 || w.over.length) bad.push(`${name}: ${w.scroll}px ${w.over.join(',')}`);
+    await mp.screenshot({ path: path.join(OUT, `m-${name}.png`), fullPage: true });
+  }
+  const rid = (await q(`select id from omr_results where exam_id = $1 and status = 'final' limit 1`, [examId]))[0]?.id;
+  if (rid) {
+    await mp.click(`[data-sheet="${rid}"]`); await mp.waitForSelector('dialog[open]', { timeout: 15000 }); await mp.waitForTimeout(300);
+    const dw = await mp.evaluate(() => { const d = document.querySelector('dialog[open]').getBoundingClientRect(); return d.right <= innerWidth + 1 && d.left >= -1; });
+    if (!dw) bad.push('sheet viewer dialog wider than screen');
+    await mp.screenshot({ path: path.join(OUT, 'm-viewer.png') });
+  }
+  ok('phone (390px): OMR pages fit the screen', !bad.length, bad.join(' | '));
+  await mctx.close();
+}
+
 // ---------- الإغلاق يحفظ، والحذف نهائي ----------
 await page.goto(BASE + '#/omr'); await page.waitForSelector(`[data-del="${examId}"]`);
 let dlgs = [];

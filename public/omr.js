@@ -85,12 +85,12 @@ export async function pageOmr(ctx, id, tab) {
     <div class="hero"><div class="hero-ic">${icon('check', 52)}<div><h1>التصحيح الآلي بالكاميرا</h1>
       <p class="muted">أنشئ الاختبار من «منشئ الاختبارات» ثم «حفظ للتصحيح الآلي»، واطبع أوراق الإجابة، وصوّرها بالجوال فتُرصد الدرجات تلقائيًا. الحالات الملتبسة تُحال إليك للمراجعة.</p></div></div></div>
     <div class="actions" style="margin-bottom:1rem"><a class="btn primary" href="#/exam">${icon('exam', 20)}منشئ الاختبارات</a></div>
-    ${list.length ? `<section class="card"><table class="list omr-list"><thead><tr><th>الاختبار</th><th>الأسئلة</th><th>النماذج</th><th>الأوراق</th><th>الدرجات</th><th>للمراجعة</th><th>الحالة</th><th></th></tr></thead><tbody>
-      ${list.map(e => `<tr><td><a href="#/omr/${e.id}">${esc(e.title)}</a><div class="small muted">${esc(new Date(e.createdAt).toLocaleDateString('ar-SA-u-ca-islamic-umalqura'))}${e.author ? ' · ' + esc(e.author) : ''}</div></td>
-        <td>${e.items}</td><td>${e.models}</td><td>${e.sheets}</td><td>${e.results}</td>
-        <td>${e.review ? `<a class="badge warn" href="#/omr/${e.id}/review">${e.review}</a>` : '0'}</td>
-        <td>${e.status === 'open' ? '<span class="badge ok">مفتوح</span>' : '<span class="badge">مغلق</span>'}</td>
-        <td><button type="button" class="danger" data-del="${e.id}">حذف</button></td></tr>`).join('')}
+    ${list.length ? `<section class="card"><table class="list omr-list omr-stack"><thead><tr><th>الاختبار</th><th>الأسئلة</th><th>النماذج</th><th>الأوراق</th><th>الدرجات</th><th>للمراجعة</th><th>الحالة</th><th></th></tr></thead><tbody>
+      ${list.map(e => `<tr><td data-head><a href="#/omr/${e.id}">${esc(e.title)}</a><div class="small muted">${esc(new Date(e.createdAt).toLocaleDateString('ar-SA-u-ca-islamic-umalqura'))}${e.author ? ' · ' + esc(e.author) : ''}</div></td>
+        <td data-label="الأسئلة">${e.items}</td><td data-label="النماذج">${e.models}</td><td data-label="الأوراق">${e.sheets}</td><td data-label="الدرجات">${e.results}</td>
+        <td data-label="للمراجعة">${e.review ? `<a class="badge warn" href="#/omr/${e.id}/review">${e.review}</a>` : '0'}</td>
+        <td data-label="الحالة">${e.status === 'open' ? '<span class="badge ok">مفتوح</span>' : '<span class="badge">مغلق</span>'}</td>
+        <td data-act><button type="button" class="danger" data-del="${e.id}">حذف</button></td></tr>`).join('')}
       </tbody></table></section>` : '<div class="empty">لا توجد اختبارات محفوظة للتصحيح الآلي في هذا المقرر بعد.</div>'}`;
   $app.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
     const e = list.find(x => x.id === Number(b.dataset.del));
@@ -180,11 +180,11 @@ function tabSheets(c) {
         <span><button type="button" id="omr-keys">طباعة مفاتيح النماذج</button>
         ${exam.status === 'open' ? '<button type="button" id="omr-close">إغلاق الاختبار</button>' : '<button type="button" id="omr-open">إعادة فتح الاختبار</button>'}
         <button type="button" class="danger" id="omr-del">حذف الاختبار</button></span></div>
-      ${roster.length ? `<table class="list"><thead><tr><th><input type="checkbox" id="omr-all" aria-label="تحديد الكل" checked></th><th>الطالب</th><th>الشعبة</th><th>اسم المستخدم</th><th>الورقة الشخصية</th><th>الدرجة</th></tr></thead><tbody>
-        ${roster.map(s => `<tr><td><input type="checkbox" data-st="${s.id}" checked aria-label="${esc(s.name)}"></td><td>${esc(s.name)}</td><td>${esc(s.section || '')}</td>
-          <td class="omr-code" dir="ltr">${esc(s.username || '—')}${s.code ? '' : ' <span class="badge warn">ورقة شخصية فقط</span>'}</td>
-          <td>${s.sheet ? `النموذج (${esc(label(s.sheet.model))}) · ورقة ${s.sheet.id} <button type="button" class="link small" data-void="${s.sheet.id}">إلغاء</button>` : '<span class="muted">—</span>'}</td>
-          <td>${s.result ? fmt(s.result.score) : '<span class="muted">—</span>'}</td></tr>`).join('')}</tbody></table>`
+      ${roster.length ? `<table class="list omr-stack"><thead><tr><th><input type="checkbox" id="omr-all" aria-label="تحديد الكل" checked></th><th>الطالب</th><th>الشعبة</th><th>اسم المستخدم</th><th>الورقة الشخصية</th><th>الدرجة</th></tr></thead><tbody>
+        ${roster.map(s => `<tr><td data-check><input type="checkbox" data-st="${s.id}" checked aria-label="${esc(s.name)}"></td><td data-head>${esc(s.name)}</td><td data-label="الشعبة">${esc(s.section || '')}</td>
+          <td data-label="اسم المستخدم"><span><span class="omr-code">${esc(s.username || '—')}</span>${s.code ? '' : ' <span class="badge warn">ورقة شخصية فقط</span>'}</span></td>
+          <td data-label="الورقة الشخصية">${s.sheet ? `<span>النموذج (${esc(label(s.sheet.model))}) · ورقة ${s.sheet.id} <button type="button" class="link small" data-void="${s.sheet.id}">إلغاء</button></span>` : '<span class="muted">—</span>'}</td>
+          <td data-label="الدرجة">${s.result ? fmt(s.result.score) : '<span class="muted">—</span>'}</td></tr>`).join('')}</tbody></table>`
         : '<div class="empty">لا يوجد طلاب في هذا الاختبار: يلزم أن يكونوا من طلابك المسندين، ومسجلين في المقرر، ومن الشعب المحددة.</div>'}
       <p class="small muted">القالب ${TEMPLATE}. اطبع على ورق A4. في iPhone وiPad تُصغَّر الورقة قليلًا لتتسع لهوامش Safari، ولا يؤثر ذلك على القراءة.</p>
     </section>`;
@@ -337,12 +337,12 @@ async function tabResults(c, pre = null) {
     <section class="card"><div class="actions" style="justify-content:space-between"><h3 style="margin:0">درجات الطلاب${sec ? ` — الشعبة ${esc(sec)}` : ''}</h3>
       <span class="actions">${secs.length > 1 ? `<select id="omr-sec" aria-label="الشعبة"><option value="">كل الشعب</option>${secs.map(x => `<option value="${esc(x)}"${x === sec ? ' selected' : ''}>الشعبة ${esc(x)}</option>`).join('')}</select>` : ''}
         <button type="button" id="omr-xlsx">تصدير Excel</button><button type="button" id="omr-print-res">طباعة الدرجات</button></span></div>
-      ${res.length ? `<table class="list"><thead><tr><th>الطالب</th><th>الشعبة</th><th>النموذج</th><th>الاختيار (من ${fmt(max)})</th>${exam.essayMax ? `<th>المقالي (من ${fmt(exam.essayMax)})</th><th>المجموع</th>` : ''}<th>الرصد</th><th>ملاحظات</th><th></th></tr></thead><tbody>
-        ${res.map(r => `<tr><td>${esc(r.name)}</td><td>${esc(r.section || '')}</td><td>(${esc(label(r.model))})</td><td><b>${fmt(r.score)}</b> <span class="small muted">${r.nCorrect}/${exam.items}</span></td>
-          ${exam.essayMax ? `<td><input type="number" class="omr-essay" data-essay="${r.id}" min="0" max="${exam.essayMax}" step="0.25" value="${r.essay ?? ''}" aria-label="درجة المقالي"></td><td>${r.essay == null ? '—' : fmt(Number(r.score) + Number(r.essay))}</td>` : ''}
-          <td>${r.method === 'auto' ? '<span class="badge ok">آلي</span>' : '<span class="badge info">بعد المراجعة</span>'}</td>
-          <td class="small">${sheetNotes(r.answers).map(esc).join('<br>') || '<span class="muted">—</span>'}</td>
-          <td class="nowrap"><button type="button" class="link small" data-sheet="${r.id}">${r.image ? 'عرض الورقة' : 'الإجابات'}</button> · <button type="button" class="link small" data-voidr="${r.id}">إلغاء</button></td></tr>`).join('')}</tbody></table>` : '<div class="empty">لا توجد درجات مرصودة بعد.</div>'}
+      ${res.length ? `<table class="list omr-stack"><thead><tr><th>الطالب</th><th>الشعبة</th><th>النموذج</th><th>الاختيار (من ${fmt(max)})</th>${exam.essayMax ? `<th>المقالي (من ${fmt(exam.essayMax)})</th><th>المجموع</th>` : ''}<th>الرصد</th><th>ملاحظات</th><th></th></tr></thead><tbody>
+        ${res.map(r => `<tr><td data-head>${esc(r.name)}</td><td data-label="الشعبة">${esc(r.section || '')}</td><td data-label="النموذج">(${esc(label(r.model))})</td><td data-label="الاختيار من ${fmt(max)}"><span><b>${fmt(r.score)}</b> <span class="small muted">${r.nCorrect}/${exam.items}</span></span></td>
+          ${exam.essayMax ? `<td data-label="المقالي من ${fmt(exam.essayMax)}"><input type="number" class="omr-essay" data-essay="${r.id}" min="0" max="${exam.essayMax}" step="0.25" value="${r.essay ?? ''}" aria-label="درجة المقالي"></td><td data-label="المجموع">${r.essay == null ? '—' : fmt(Number(r.score) + Number(r.essay))}</td>` : ''}
+          <td data-label="الرصد">${r.method === 'auto' ? '<span class="badge ok">آلي</span>' : '<span class="badge info">بعد المراجعة</span>'}</td>
+          <td class="small" data-label="ملاحظات"><span>${sheetNotes(r.answers).map(esc).join('<br>') || '<span class="muted">—</span>'}</span></td>
+          <td class="nowrap" data-act><button type="button" class="link small" data-sheet="${r.id}">${r.image ? 'عرض الورقة' : 'الإجابات'}</button><span class="omr-sep"> · </span><button type="button" class="link small" data-voidr="${r.id}">إلغاء</button></td></tr>`).join('')}</tbody></table>` : '<div class="empty">لا توجد درجات مرصودة بعد.</div>'}
       ${missing.length ? `<p class="small muted">لم تُرصد درجة: ${missing.map(esc).join('، ')}</p>` : ''}
     </section>
     ${res.length ? `<section class="card" style="margin-top:1rem">${ttl('chart', 'تحليل الأسئلة', 'h3', 24)}
