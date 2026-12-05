@@ -62,15 +62,18 @@ function buildPage(paper, atoms) {
 }
 
 /** يبني من أوراق out نسخة الطباعة مقسمة إلى صفحات، ويعيد عنصرها. */
-export function paginatePapers(out) {
+export async function paginatePapers(out) {
   document.querySelector('.papers-paged')?.remove();
   const src = out.querySelector('.papers');
   if (!src) return null;
   // القياس بتنسيق الطباعة لا بتنسيق الشاشة الصغيرة
   const meas = Object.assign(document.createElement('div'), { className: 'pp-measure' });
   meas.append(src.cloneNode(true));
-  document.body.classList.add('pp-measuring');
   document.body.append(meas);
+  // صور الأسئلة: يُنتظر تحميلها (بحد أقصى 3 ثوانٍ) حتى يُحسب ارتفاعها الفعلي
+  const imgs = [...meas.querySelectorAll('img')].filter(i => !i.complete);
+  if (imgs.length) await Promise.race([Promise.all(imgs.map(i => i.decode().catch(() => {}))), new Promise(r => setTimeout(r, 3000))]);
+  document.body.classList.add('pp-measuring');
   const paged = Object.assign(document.createElement('div'), { className: 'papers-paged' });
   for (const set of meas.querySelectorAll('.set-student, .set-key')) {
     const box = Object.assign(document.createElement('div'), { className: set.className });
@@ -100,9 +103,11 @@ export const isWebKit = () => {
 
 // قاعدة الصفحة بهامش صفر أثناء طباعة الاختبار فقط، عبر CSSOM (تسمح به سياسة أمان المحتوى بخلاف عنصر <style>)
 let pageSheet = null;
+/** يعيد false إن تعذّر (متصفح قديم): تبقى هوامش الطباعة العامة، فتُصغَّر الصفحات لتتسع داخلها. */
 export function setPageRule(on) {
-  if (!('adoptedStyleSheets' in document)) return;
+  if (!('adoptedStyleSheets' in document) || typeof CSSStyleSheet?.prototype?.replaceSync !== 'function') return false;
   if (!pageSheet) { pageSheet = new CSSStyleSheet(); pageSheet.replaceSync('@page { size: A4 portrait; margin: 0; }'); }
   const rest = document.adoptedStyleSheets.filter(x => x !== pageSheet);
   document.adoptedStyleSheets = on ? [...rest, pageSheet] : rest;
+  return true;
 }

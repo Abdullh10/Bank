@@ -601,14 +601,19 @@ export function mountPapers(out, { exam: ex, header: h, opts: o, hasAnswers, esc
         <div class="set-student">${ex.models.map(studentPaper).join('')}</div>
         ${hasAnswers ? `<div class="set-key">${ex.models.map(keyPaper).join('')}</div>` : ''}
       </div>`;
-  out.querySelectorAll('[data-xprint]').forEach(b => b.onclick = () => {
-    document.body.classList.remove('xprint-student', 'xprint-key', 'xprint-all');
-    document.body.classList.add('exam-printing', 'xprint-' + b.dataset.xprint);
-    // صفحات بترقيم مستقل لكل نموذج، وهامش صفر فلا يضيف المتصفح الرابط والتاريخ وترقيمه
-    const paged = paginatePapers(out);
-    paged?.classList.toggle('pp-webkit', isWebKit());
-    setPageRule(true);
-    window.print();
+  out.querySelectorAll('[data-xprint]').forEach(b => b.onclick = async () => {
+    if (b.disabled) return;
+    b.disabled = true;
+    try {
+      // صفحات بترقيم مستقل لكل نموذج، وهامش صفر فلا يضيف المتصفح الرابط والتاريخ وترقيمه
+      const paged = await paginatePapers(out);
+      if (!paged) return;
+      const zero = setPageRule(true);
+      paged.classList.toggle('pp-webkit', isWebKit() || !zero);
+      document.body.classList.remove('xprint-student', 'xprint-key', 'xprint-all');
+      document.body.classList.add('exam-printing', 'xprint-' + b.dataset.xprint);
+      window.print();
+    } catch (e) { fail(e); } finally { b.disabled = false; }
   });
   if (onSwap) out.querySelectorAll('.set-student .paper:first-child [data-swap]').forEach(li => li.onclick = () => onSwap(li.dataset.swap));
   fitPapers(out);
