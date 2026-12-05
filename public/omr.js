@@ -61,7 +61,15 @@ async function deleteExam(api, toast, e) {
     await api('/omr/delete', { method: 'POST', body: { exam: e.id, confirm: 'حذف' } });
   } else {
     if (!confirm(`حذف «${e.title}» وأوراقه نهائيًا؟ لا يمكن التراجع.`)) return false;
-    await api('/omr/delete', { method: 'POST', body: { exam: e.id } });
+    try { await api('/omr/delete', { method: 'POST', body: { exam: e.id } }); }
+    catch (err) {
+      // القائمة تعدّ الدرجات المعتمدة فقط، والخادم يطلب كلمة «حذف» إن بقيت أي نتيجة (ولو ملغاة): يُطلب التأكيد هنا بدل رسالة بلا خانة
+      if (!/حذف/.test(err?.message || '') || /أغلقه/.test(err?.message || '')) throw err;
+      const w = prompt(`في «${e.title}» نتائج سابقة (ملغاة أو غير معتمدة) ستُحذف معه.\nللتأكيد اكتب: حذف`);
+      if (w === null) return false;
+      if (w.trim() !== 'حذف') { toast('لم يُحذف: لم تُكتب كلمة «حذف»', true); return false; }
+      await api('/omr/delete', { method: 'POST', body: { exam: e.id, confirm: 'حذف' } });
+    }
   }
   toast('حُذف الاختبار نهائيًا');
   return true;
