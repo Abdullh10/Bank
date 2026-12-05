@@ -4,26 +4,29 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readSheet, homography, project, BLANK, DOUBLE, AMBIGUOUS, rectify } from '../public/omr-engine.js';
-import { MARKERS, MARKER_SIZE, encodeStrip, decodeStrip, stripCell, STRIP, itemGeom, BUBBLE_R, ID, idBubble, modelBubble, MODEL, validCode, usernameOf, parseQr, qrText } from '../public/omr-template.js';
+import { A4_V1, A4_V2, QUARTER, QUARTER_U, encodeStrip, decodeStrip, validCode, usernameOf, parseQr, qrText } from '../public/omr-template.js';
 
 // ---------- مولّد صورة ورقة ----------
 // marks: Map(موضع السؤال → [[رقم الدائرة من 1, شدة الرمادي], ...])
-function sheetShapes({ examId, sheetId, nItems, nOpts = 4, marks = new Map(), model = 1, modelLevel = 40, code = null }) {
-  const S = [];
-  for (const [cx, cy] of MARKERS) S.push({ rect: [cx - MARKER_SIZE / 2, cy - MARKER_SIZE / 2, cx + MARKER_SIZE / 2, cy + MARKER_SIZE / 2], v: 15 });
-  encodeStrip({ examId, sheetId }).forEach((b, i) => { if (b) { const [x, y] = stripCell(i); S.push({ rect: [x - STRIP.cellW / 2, y - STRIP.cellH / 2, x + STRIP.cellW / 2, y + STRIP.cellH / 2], v: 15 }); } });
+// L: قالب الورقة (الافتراضي A4 الإصدار 2، القالب المطبوع حاليًا)
+function sheetShapes({ examId, sheetId, nItems, nOpts = 4, marks = new Map(), model = 1, modelLevel = 40, code = null, L = A4_V2 }) {
+  const S = [], ms = L.markerSize, ST = L.strip;
+  for (const [cx, cy] of L.markers) S.push({ rect: [cx - ms / 2, cy - ms / 2, cx + ms / 2, cy + ms / 2], v: 15 });
+  encodeStrip({ version: L.version, examId, sheetId }).forEach((b, i) => { if (b) { const [x, y] = L.stripCell(i); S.push({ rect: [x - ST.cellW / 2, y - ST.cellH / 2, x + ST.cellW / 2, y + ST.cellH / 2], v: 15 }); } });
   const circle = (cx, cy, r, level) => { S.push({ ring: [cx, cy, r], v: 80 }); if (level != null) S.push({ disk: [cx, cy, r * 0.92], v: level }); };
   for (let i = 1; i <= nItems; i++) {
-    const g = itemGeom(i), m = new Map(marks.get(i) || []);
-    g.bubbles.slice(0, nOpts).forEach(([x, y], j) => circle(x, y, BUBBLE_R, m.get(j + 1)));
+    const g = L.itemGeom(i, nItems), m = new Map(marks.get(i) || []);
+    g.bubbles.slice(0, nOpts).forEach(([x, y], j) => circle(x, y, L.bubbleR, m.get(j + 1)));
     // تظليل في موضع غير مطبوع
-    for (const [k, lv] of m) if (k > nOpts) S.push({ disk: [g.bubbles[k - 1][0], g.bubbles[k - 1][1], BUBBLE_R * 0.9], v: lv });
+    for (const [k, lv] of m) if (k > nOpts) S.push({ disk: [g.bubbles[k - 1][0], g.bubbles[k - 1][1], L.bubbleR * 0.9], v: lv });
     S.push({ rect: [g.numX - 2, g.y - 1.2, g.numX, g.y + 1.2], v: 60 }); // رقم السؤال (تقريب)
   }
-  [1, 2, 3, 4].forEach(k => circle(...modelBubble(k), MODEL.r, k === model ? modelLevel : null));
-  if (!sheetId) for (let c = 0; c < ID.digits; c++) for (let d = 0; d < 10; d++) circle(...idBubble(c, d), ID.r, code && Number(code[c]) === d ? 50 : null);
+  [1, 2, 3, 4].forEach(k => circle(...L.modelBubble(k), L.model.r, k === model ? modelLevel : null));
+  if (!sheetId && L.id) for (let c = 0; c < L.id.digits; c++) for (let d = 0; d < 10; d++) circle(...L.idBubble(c, d), L.id.r, code && Number(code[c]) === d ? 50 : null);
   // نص في الترويسة: خطوط رفيعة لا يجب أن تُحسب علامات
-  for (let k = 0; k < 6; k++) S.push({ rect: [120, 30 + k * 7, 190, 31.2 + k * 7], v: 30 });
+  const k0 = L.page.w / 210;
+  for (let k = 0; k < (k0 < 1 ? 3 : 6); k++) S.push({ rect: [120 * k0 * 0.75 + 30 * k0, 14 * (k0 < 1 ? 1 : 2) + k * 5 * k0, 190 * k0, 14 * (k0 < 1 ? 1 : 2) + 1.2 * k0 + k * 5 * k0], v: 30 });
+  S.L = L;
   return S;
 }
 function paperAt(S, x, y) {
@@ -36,8 +39,8 @@ function paperAt(S, x, y) {
   return v;
 }
 // تصوير: corners = مواضع العلامات الأربع في الصورة (بكسل)؛ light(x,y) عامل إضاءة؛ noise شدة الضوضاء
-function shoot(S, { w = 900, h = 1250, corners, light = () => 1, noise = 6, seed = 1 }) {
-  const H = homography(corners, MARKERS); // صورة ← مم
+function shoot(S, { w = 900, h = 1250, corners, light = () => 1, noise = 6, seed = 1, L = S.L || A4_V2 }) {
+  const H = homography(corners, L.markers); // صورة ← مم
   // تقسيم الأشكال إلى خلايا 5 مم لتسريع التوليد
   const grid = new Map(), key = (i, j) => i * 1000 + j;
   for (const s of S) {
@@ -53,7 +56,7 @@ function shoot(S, { w = 900, h = 1250, corners, light = () => 1, noise = 6, seed
     for (const [ox, oy] of [[0.25, 0.25], [0.75, 0.25], [0.25, 0.75], [0.75, 0.75]]) {
       const [x, y] = project(H, px + ox, py + oy);
       // خارج الورقة: خلفية طاولة داكنة متوسطة
-      if (x < 0 || y < 0 || x > 210 || y > 297) { acc += 90; continue; }
+      if (x < 0 || y < 0 || x > L.page.w || y > L.page.h) { acc += 90; continue; }
       acc += paperAt(grid.get(key(Math.floor(x / 5), Math.floor(y / 5))) || [], x, y);
     }
     gray[py * w + px] = Math.max(0, Math.min(255, (acc / 4) * light(px / w, py / h) + (rand() - 0.5) * 2 * noise));
@@ -73,9 +76,10 @@ const PEN = 40, PENCIL = 110, LIGHT = 175, ERASED = 212;
 const keyMarks = (answers, level = PENCIL) => new Map(answers.map((a, i) => [i + 1, a ? [[a, level]] : []]));
 
 test('القالب: شريط الرمز ورقم التحقق ورمز QR', () => {
-  const bits = encodeStrip({ examId: 1234, sheetId: 98765 });
-  assert.equal(bits.length, STRIP.n);
-  assert.deepEqual(decodeStrip(bits), { version: 1, examId: 1234, sheetId: 98765 });
+  const bits = encodeStrip({ version: 2, examId: 1234, sheetId: 98765 });
+  assert.equal(bits.length, A4_V2.strip.n);
+  assert.deepEqual(decodeStrip(bits), { version: 2, examId: 1234, sheetId: 98765 });
+  assert.throws(() => encodeStrip({ examId: 1 }), 'الإصدار إلزامي');
   const bad = bits.slice(); bad[20] ^= 1;
   assert.equal(decodeStrip(bad), null, 'بت واحد خاطئ يرفضه CRC');
   assert.ok(validCode('12345'));
@@ -84,7 +88,22 @@ test('القالب: شريط الرمز ورقم التحقق ورمز QR', () =
   assert.deepEqual(parseQr(qrText(5, 9, 'Ab12')), { examId: 5, sheetId: 9, token: 'Ab12' });
   assert.equal(parseQr('https://x.com'), null);
   // المواضع داخل الورقة ولا تتداخل الدوائر
-  for (let i = 1; i <= 100; i++) for (const [x, y] of itemGeom(i).bubbles) assert.ok(x - BUBBLE_R > 12 && x + BUBBLE_R < 198 && y < 275, `item ${i}`);
+  for (const n of [5, 20, 30, 64, 100]) for (let i = 1; i <= n; i++) for (const [x, y] of A4_V2.itemGeom(i, n).bubbles) assert.ok(x - A4_V2.bubbleR > 12 && x + A4_V2.bubbleR < 198 && y < 275, `A4 ${n}/${i}`);
+  // الأرباع: الأسئلة داخل الورقة وفوق الشريط، ولا تتداخل مع شبكة الرقم أو النموذج
+  const clear = (L, n) => {
+    const top = Math.min(...L.strip.rows) - L.strip.cellH / 2 - 1;
+    for (let i = 1; i <= n; i++) for (const [x, y] of L.itemGeom(i, n).bubbles.slice(0, 5)) {
+      assert.ok(x - L.bubbleR > 2 && x + L.bubbleR < L.page.w - 2 && y + L.bubbleR < top, `${L.name} ${n}/${i}`);
+      if (L.id) assert.ok(y + L.bubbleR < L.id.boxY, `${L.name} ${n}/${i} فوق شبكة الرقم`);
+      if (!L.id) assert.ok(y - L.bubbleR > L.model.y + L.model.r, `${L.name} ${n}/${i} تحت النموذج`);
+    }
+  };
+  for (const n of [1, 10, 13, 26]) clear(QUARTER, n);
+  for (const n of [1, 10, 20]) clear(QUARTER_U, n);
+  assert.ok(QUARTER_U.idBubble(4, 9)[1] + QUARTER_U.id.r < Math.min(...QUARTER_U.strip.rows) - 2, 'شبكة الرقم فوق الشريط');
+  // 20 سؤالًا: عمودان × 10 في كل قالب حالي
+  for (const L of [A4_V2, QUARTER, QUARTER_U]) assert.deepEqual([L.rowsFor(20), L.columnsFor(20)], [10, 2], L.name);
+  assert.equal(A4_V1.rowsFor(20), 25, 'الإصدار 1 القديم: عمود من 25');
 });
 
 test('ورقة شخصية مائلة بمنظور: القراءة مطابقة', () => {
@@ -186,4 +205,59 @@ test('100 سؤال بأعمدة أربعة', () => {
   const r = readSheet(shoot(S, { w: 1100, h: 1500, corners: cornersFor({ w: 1100, h: 1500, rot: 2, persp: 0.04 }) }), { items: 100 });
   assert.ok(r.ok, r.error);
   assert.deepEqual(r.answers, ans);
+});
+
+test('الإصدار 2: 20 سؤالًا في عمودين × 10', () => {
+  const ans = Array.from({ length: 20 }, (_, i) => ((i * 3) % 4) + 1);
+  const S = sheetShapes({ examId: 21, sheetId: 8, nItems: 20, marks: keyMarks(ans), model: 2 });
+  const r = readSheet(shoot(S, { corners: cornersFor({ rot: 4, persp: 0.05 }) }), { items: 20 });
+  assert.ok(r.ok, r.error);
+  assert.equal(r.layout, 2);
+  assert.deepEqual(r.answers, ans);
+});
+
+test('أوراق الإصدار 1 القديمة تبقى مقروءة بترتيبها (25 صفًا)', () => {
+  const ans = Array.from({ length: 30 }, (_, i) => (i % 4) + 1);
+  const S = sheetShapes({ examId: 22, sheetId: 9, nItems: 30, marks: keyMarks(ans), model: 1, L: A4_V1 });
+  const r = readSheet(shoot(S, { corners: cornersFor({ rot: -3 }) }), { items: 30 });
+  assert.ok(r.ok, r.error);
+  assert.equal(r.layout, 1);
+  assert.deepEqual(r.answers, ans);
+});
+
+test('ربع صفحة شخصي: 26 سؤالًا بمنظور ودوران', () => {
+  const ans = Array.from({ length: 26 }, (_, i) => ((i * 5) % 4) + 1);
+  const S = sheetShapes({ examId: 31, sheetId: 4021, nItems: 26, marks: keyMarks(ans), model: 3, L: QUARTER });
+  const r = readSheet(shoot(S, { corners: cornersFor({ rot: 6, persp: 0.06 }), light: (x, y) => 0.75 + 0.25 * x }), { items: 26 });
+  assert.ok(r.ok, r.error);
+  assert.equal(r.layout, 3);
+  assert.equal(r.strip.sheetId, 4021);
+  assert.deepEqual(r.answers, ans);
+  assert.equal(r.model, 3);
+});
+
+test('ربع صفحة شخصي مقلوب', () => {
+  const ans = [2, 4, 1, 3, 2, 0, 1];
+  const S = sheetShapes({ examId: 31, sheetId: 7, nItems: 7, marks: keyMarks(ans, PEN), model: 1, L: QUARTER });
+  const r = readSheet(shoot(S, { corners: cornersFor({ rot: 3, flip: true }) }), { items: 7 });
+  assert.ok(r.ok, r.error);
+  assert.deepEqual(r.answers, ans);
+});
+
+test('ربع صفحة موحد: اسم المستخدم والنموذج و20 سؤالًا', () => {
+  const ans = Array.from({ length: 20 }, (_, i) => (i === 6 ? 0 : ((i * 7) % 4) + 1));
+  const S = sheetShapes({ examId: 32, sheetId: 0, nItems: 20, marks: keyMarks(ans), model: 4, code: '70319', L: QUARTER_U });
+  const r = readSheet(shoot(S, { corners: cornersFor({ rot: -5, persp: 0.05 }) }), { items: 20 });
+  assert.ok(r.ok, r.error);
+  assert.equal(r.layout, 4);
+  assert.equal(r.id.code, '70319');
+  assert.equal(r.model, 4);
+  assert.deepEqual(r.answers, ans);
+});
+
+test('اختبار أكبر من سعة الربع يُرفض ولا يُخمَّن', () => {
+  const S = sheetShapes({ examId: 33, sheetId: 0, nItems: 20, marks: keyMarks([1, 2, 3]), code: '12345', L: QUARTER_U });
+  const r = readSheet(shoot(S, { corners: cornersFor({}) }), { items: 30 });
+  assert.equal(r.ok, false);
+  assert.equal(r.error, 'template');
 });

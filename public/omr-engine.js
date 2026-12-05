@@ -3,7 +3,7 @@
 //   ← فك شريط الرمز مع التحقق CRC (يحسم الاتجاه وصحة الهندسة معًا) ← قياس تظليل كل دائرة نسبةً إلى بياض الورق حولها
 //   ← معايرة العتبات لكل ورقة ← تصنيف كل سؤال: إجابة واحدة / فارغ / مزدوج / ملتبس.
 // المبدأ: الشك لا يتحول إلى إجابة. كل ما ليس واضحًا يُعلَّم ملتبسًا فتُحال الورقة للمراجعة البشرية.
-import { MARKERS, MARKER_SIZE, STRIP, stripCell, decodeStrip, itemGeom, MAX_OPTIONS, BUBBLE_R, ID, idBubble, MODEL, modelBubble, validCode, PAGE } from './omr-template.js';
+import { GROUPS, LAYOUTS, decodeStrip, validCode } from './omr-template.js';
 
 export const BLANK = 0, DOUBLE = -1, AMBIGUOUS = -2;
 
@@ -80,7 +80,11 @@ function components(s) {
 const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const polyArea = p => Math.abs(p.reduce((s, a, i) => { const b = p[(i + 1) % p.length]; return s + a[0] * b[1] - b[0] * a[1]; }, 0)) / 2;
-const RECT_ASPECT = (MARKERS[1][0] - MARKERS[0][0]) / (MARKERS[3][1] - MARKERS[0][1]);
+// نسبة أبعاد مستطيل العلامات ونسبة مساحة العلامة إليه لكل قالب (A4 والربع متقاربان في النسبة)
+const SHAPES = GROUPS.map(L => {
+  const w = L.markers[1][0] - L.markers[0][0], h = L.markers[3][1] - L.markers[0][1];
+  return { aspect: w / h, area: (L.markerSize * L.markerSize) / (w * h) };
+});
 
 // أفضل أربعة مرشحين يكوّنون رباعيًا محدبًا بنسبة أبعاد قريبة من مستطيل العلامات، والأكبر مساحةً
 export function findMarkers(g) {
@@ -97,13 +101,11 @@ export function findMarkers(g) {
     if (![0, 1, 2, 3].every(i => cross(pts[i], pts[(i + 1) % 4], pts[(i + 2) % 4]) > 0)) continue;
     const s01 = dist(pts[0], pts[1]), s12 = dist(pts[1], pts[2]), s23 = dist(pts[2], pts[3]), s30 = dist(pts[3], pts[0]);
     if (Math.max(s01, s23) / Math.min(s01, s23) > 1.9 || Math.max(s12, s30) / Math.min(s12, s30) > 1.9) continue;
-    const ar = (s01 + s23) / (s12 + s30), ok = [RECT_ASPECT, 1 / RECT_ASPECT].some(t => ar / t > 0.65 && ar / t < 1.5);
-    if (!ok) continue;
-    const area = polyArea(pts);
-    // العلامة نحو 8×8 مم من مستطيل 182×269 مم: نسبة مساحتها متوقعة؛ نستبعد الرباعيات الصغيرة من دوائر مظللة متجاورة
+    const ar = (s01 + s23) / (s12 + s30), area = polyArea(pts);
+    // نسبة مساحة العلامة إلى المستطيل متوقعة لكل قالب؛ نستبعد الرباعيات الصغيرة من دوائر مظللة متجاورة
     const ratio = (areas.reduce((x, y) => x + y, 0) / 4) / area;
-    const expect = (MARKER_SIZE * MARKER_SIZE) / ((MARKERS[1][0] - MARKERS[0][0]) * (MARKERS[3][1] - MARKERS[0][1]));
-    if (ratio / expect > 3.5 || ratio / expect < 0.2) continue;
+    const ok = SHAPES.some(S => [S.aspect, 1 / S.aspect].some(t => ar / t > 0.65 && ar / t < 1.5) && ratio / S.area <= 3.5 && ratio / S.area >= 0.2);
+    if (!ok) continue;
     if (!best || area > best.area) best = { area, pts };
   }
   if (!best) return null;
@@ -154,12 +156,12 @@ function bubbleFill(g, H, cx, cy, r) {
 }
 
 // ---------- شريط الرمز ----------
-function readStrip(g, H) {
-  const vals = [];
-  for (let i = 0; i < STRIP.n; i++) {
-    const [cx, cy] = stripCell(i);
+function readStrip(g, H, L) {
+  const vals = [], S = L.strip, ax = S.cellW / 3, by = S.cellH * 0.3;
+  for (let i = 0; i < S.n; i++) {
+    const [cx, cy] = L.stripCell(i);
     let s = 0;
-    for (const [a, b] of INNER) { const [x, y] = project(H, cx + a * 0.6, cy + b * 1.2); const v = sampleAt(g, x, y); if (Number.isNaN(v)) return null; s += v; }
+    for (const [a, b] of INNER) { const [x, y] = project(H, cx + a * ax, cy + b * by); const v = sampleAt(g, x, y); if (Number.isNaN(v)) return null; s += v; }
     vals.push(s / INNER.length);
   }
   // العتبة من خلايا البداية والنهاية المعروفة (داكن: 0،1،60،61 — فاتح: 2،59)
@@ -196,28 +198,31 @@ export function readSheet(img, opts = {}) {
   const g = toGray(img);
   const corners = findMarkers(g);
   if (!corners) return { ok: false, error: 'no_markers' };
-  let H = null, strip = null;
-  for (let rot = 0; rot < 4 && !strip; rot++) {
+  // كل قالب له مواضع علامات وشريط؛ الشريط المقروء (مع CRC) يحسم القالب والاتجاه معًا
+  let H = null, strip = null, L = null;
+  for (const G of GROUPS) for (let rot = 0; rot < 4 && !strip; rot++) {
     const dst = [0, 1, 2, 3].map(i => corners[(i + rot) % 4]);
-    const h = homography(MARKERS, dst);
+    const h = homography(G.markers, dst);
     if (!h) continue;
-    const s = readStrip(g, h);
-    if (s) { H = h; strip = s; }
+    const s = readStrip(g, h, G);
+    if (s && LAYOUTS[s.version]?.group === G.group) { H = h; strip = s; L = LAYOUTS[s.version]; }
   }
   if (!strip) return { ok: false, error: 'no_strip', corners };
   const nItems = typeof opts.items === 'function' ? opts.items(strip) : (opts.items ?? 0);
   if (!nItems) return { ok: false, error: 'unknown_exam', strip, corners };
-  const n = Math.min(100, nItems);
+  if (nItems > L.maxItems) return { ok: false, error: 'template', strip, corners };
+  const n = nItems;
 
   const reasons = new Set();
   const items = [];
   for (let i = 1; i <= n; i++) {
     const fills = [], whites = [];
-    for (const [x, y] of itemGeom(i).bubbles) { const m = bubbleFill(g, H, x, y, BUBBLE_R); if (!m) return { ok: false, error: 'out_of_frame', strip, corners }; fills.push(m.fill); whites.push(m.white); }
+    for (const [x, y] of L.itemGeom(i, n).bubbles) { const m = bubbleFill(g, H, x, y, L.bubbleR); if (!m) return { ok: false, error: 'out_of_frame', strip, corners }; fills.push(m.fill); whites.push(m.white); }
     items.push({ fills, whites });
   }
-  const modelM = [1, 2, 3, 4].map(k => bubbleFill(g, H, ...modelBubble(k), MODEL.r));
-  const idM = strip.sheetId ? null : Array.from({ length: ID.digits }, (_, c) => Array.from({ length: 10 }, (_, d) => bubbleFill(g, H, ...idBubble(c, d), ID.r)));
+  const modelM = [1, 2, 3, 4].map(k => bubbleFill(g, H, ...L.modelBubble(k), L.model.r));
+  // الربع لا يُطبع إلا شخصيًا (بلا شبكة رقم طالب)؛ ورقة موحدة فيه تبقى بلا هوية فتُحال للمراجعة على الخادم (no_identity)
+  const idM = strip.sheetId || !L.id ? null : Array.from({ length: L.id.digits }, (_, c) => Array.from({ length: 10 }, (_, d) => bubbleFill(g, H, ...L.idBubble(c, d), L.id.r)));
   if (modelM.some(m => !m) || (idM && idM.flat().some(m => !m))) return { ok: false, error: 'out_of_frame', strip, corners };
 
   // بياض الورق العام، والإضاءة غير المتجانسة (انعكاس ضوء أو ظل) على مستوى الدائرة
@@ -247,7 +252,7 @@ export function readSheet(img, opts = {}) {
   if (strip.contrast < 0.25) reasons.add('quality');
 
   return {
-    ok: true, strip, corners, H, thresholds: T, paper,
+    ok: true, strip, layout: L.version, crop: L.crop, corners, H, thresholds: T, paper,
     answers: answers.map(a => a.value),
     margins: answers.map(a => +a.margin.toFixed(3)),
     fills: items.map(it => it.fills.map(f => +f.toFixed(3))),
@@ -268,4 +273,3 @@ export function rectify(img, H, mm = [10, 100, 200, 275], pxPerMm = 3) {
   return { gray: out, width: w, height: h };
 }
 
-export const PAGE_MM = PAGE;

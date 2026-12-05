@@ -1,6 +1,6 @@
-// رسم أوراق الإجابة (القالب ITQ-OMR-A4-v1) بصيغة SVG بوحدة المليمتر، فتُطبع بأبعادها الحقيقية على A4 بالأبيض والأسود.
+// رسم أوراق الإجابة بصيغة SVG بوحدة المليمتر بالأبيض والأسود: ورقة A4 (القالب v2) أو ربع صفحة (v3، أربعة طلاب في الصفحة).
 // الهندسة كلها من omr-template.js (المرجع نفسه الذي يقرأ به المحرك).
-import { MARKERS, MARKER_SIZE, STRIP, stripCell, encodeStrip, itemGeom, columnsFor, ANS, BUBBLE_R, LETTERS, ID, idBubble, USER_PREFIX, usernameOf, MODEL, modelBubble, QR, TEMPLATE, qrText } from './omr-template.js';
+import { A4_V2, QUARTER, QUARTER_U, encodeStrip, LETTERS, USER_PREFIX, usernameOf, qrText } from './omr-template.js';
 import { qrPath } from './omr-qr.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -16,18 +16,101 @@ const circle = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" st
  * exam: {id, title, header:{school, subject, ...}, models:[{index, label, items:[{n}]}]}
  * kind: 'personal' (sheet: {id, token, model}, student: {name, section, code}) أو 'unified'
  */
-export function sheetSvg({ exam, kind, sheet = null, student = null, qrcode = null }) {
+// يتسع ربع الصفحة للاختبار؟ الشخصية حتى 26 سؤالًا، والموحدة حتى 20
+export const quarterFits = (exam, kind) => exam.models[0].items.length <= (kind === 'unified' ? QUARTER_U : QUARTER).maxItems;
+
+// العلامات المرجعية وشريط الرمز (يحمل إصدار القالب)
+function frame(L, examId, sheetId) {
+  const parts = L.markers.map(([x, y]) => `<rect x="${x - L.markerSize / 2}" y="${y - L.markerSize / 2}" width="${L.markerSize}" height="${L.markerSize}" fill="#000"/>`);
+  const S = L.strip;
+  encodeStrip({ version: L.version, examId, sheetId }).forEach((b, i) => {
+    if (b) { const [x, y] = L.stripCell(i); parts.push(`<rect x="${(x - S.cellW / 2).toFixed(2)}" y="${(y - S.cellH / 2).toFixed(2)}" width="${S.cellW}" height="${S.cellH}" fill="#000"/>`); }
+  });
+  return parts;
+}
+
+// شبكة الإجابات: رؤوس البدائل فوق كل عمود، ثم رقم السؤال ودوائره
+function answersGrid(L, exam, nOpts, sizes) {
+  const nItems = exam.models[0].items.length, rows = L.rowsFor(nItems), parts = [];
+  for (let c = 0; c < L.columnsFor(nItems); c++) {
+    const first = c * rows + 1, last = Math.min(nItems, first + rows - 1);
+    const maxOpts = Math.max(...Array.from({ length: last - first + 1 }, (_, k) => nOpts(first + k)));
+    const g = L.itemGeom(first, nItems);
+    for (let j = 0; j < maxOpts; j++) parts.push(ct(g.bubbles[j][0], L.grid.headY, LETTERS[j], sizes.head, 'font-weight="700"'));
+  }
+  for (let i = 1; i <= nItems; i++) {
+    const g = L.itemGeom(i, nItems);
+    parts.push(t(g.numX, g.y + 1.1, String(i), sizes.num, `text-anchor="end" font-weight="${i % 5 === 0 ? 800 : 500}"`));
+    for (let j = 0; j < nOpts(i); j++) parts.push(circle(...g.bubbles[j], L.bubbleR));
+  }
+  return parts;
+}
+
+const svgWrap = (L, parts) => `<svg class="omr-sheet" data-layout="${L.version}" xmlns="http://www.w3.org/2000/svg" width="${L.page.w}mm" height="${L.page.h}mm" viewBox="0 0 ${L.page.w} ${L.page.h}"
+    preserveAspectRatio="xMidYMid meet" font-family="'IBM Plex Sans Arabic', 'Noto Naskh Arabic', sans-serif" fill="#000">${parts.join('')}</svg>`;
+
+// ورقة ربع صفحة شخصية (105 × 148.5 مم)
+function quarterSvg({ exam, sheet, student, qrcode, nOpts, model }) {
+  const L = QUARTER, h = exam.header || {}, parts = frame(L, exam.id, sheet.id);
+  const R = 97; // الحافة اليمنى للنصوص
+  let y = 14;
+  if (h.school) { parts.push(rt(R, y, h.school, 2.3, 'fill="#333"')); y += 4.2; }
+  parts.push(rt(R, y, exam.title, fit(exam.title, 3.1, 60), 'font-weight="700"')); y += 5.2;
+  parts.push(rt(R, y, `الطالب: ${student.name}`, fit(student.name + 'الطالب: ', 3.1, 60), 'font-weight="700"')); y += 4.6;
+  parts.push(rt(R, y, `${student.section ? 'الشعبة: ' + student.section + '   ' : ''}${usernameOf(student.code) || student.username || ''}`, 2.6)); y += 4.6;
+  parts.push(rt(R, y, 'ظلّل الدائرة كاملةً؛ دائرة واحدة لكل سؤال.', 2.25, 'fill="#333"'));
+
+  parts.push(`<rect x="${L.qr.x - 1.5}" y="${L.qr.y - 1.5}" width="${L.qr.size + 3}" height="${L.qr.size + 3}" fill="#fff"/>`);
+  if (qrcode) parts.push(qrPath(qrcode, qrText(exam.id, sheet.id, sheet.token), L.qr.x, L.qr.y, L.qr.size));
+  parts.push(ct(L.qr.x + L.qr.size / 2, L.qr.y + L.qr.size + 5, `النموذج (${model.label})`, 3.6, 'font-weight="800"'));
+  parts.push(ct(L.qr.x + L.qr.size / 2, L.qr.y + L.qr.size + 8.6, `ورقة ${sheet.id}`, 2.1, 'fill="#444"'));
+
+  parts.push(rt(R, L.model.y + 1.1, `ظلّل نموذجك (${model.label}):`, 2.7, 'font-weight="700"'));
+  exam.models.forEach(m => { const [x, yy] = L.modelBubble(m.index); parts.push(circle(x, yy, L.model.r), ct(x, yy - 3.4, m.label, 2.5)); });
+  parts.push(...answersGrid(L, exam, nOpts, { head: 2.9, num: 2.8 }));
+  return svgWrap(L, parts);
+}
+
+// شبكة اسم المستخدم: خانة «st» ثابتة ثم أعمدة الأرقام، وأرقام 0–9 في العمود الأيمن من الخانة
+// title: عنوان فوق الشبكة؛ يُترك فارغًا حين يضيق المكان فوقها (الربع: العنوان يسارها)
+function idGrid(L, { title, titleSize, digitSize }) {
+  const ID = L.id, parts = [], box = Math.min(5.2, ID.dx - 0.6), bh = box + 0.4;
+  if (title) parts.push(ct(ID.x0 + ((ID.digits - 2) * ID.dx) / 2, ID.boxY - 5.5, title, titleSize, 'font-weight="700"'));
+  parts.push(`<rect x="${ID.x0 - ID.dx - box / 2}" y="${ID.boxY - bh / 2}" width="${box}" height="${bh}" fill="#e6e6e6" stroke="#000" stroke-width="0.25"/>`);
+  parts.push(`<text x="${ID.x0 - ID.dx}" y="${ID.boxY + titleSize * 0.33}" font-size="${titleSize}" font-weight="700" text-anchor="middle" direction="ltr">${USER_PREFIX}</text>`);
+  for (let c = 0; c < ID.digits; c++) {
+    const [x] = L.idBubble(c, 0);
+    parts.push(`<rect x="${x - box / 2}" y="${ID.boxY - bh / 2}" width="${box}" height="${bh}" fill="none" stroke="#000" stroke-width="0.25"/>`);
+    for (let d = 0; d < 10; d++) parts.push(circle(...L.idBubble(c, d), ID.r));
+  }
+  for (let d = 0; d < 10; d++) parts.push(ct(ID.x0 - ID.dx, L.idBubble(0, d)[1] + digitSize * 0.38, String(d), digitSize));
+  return parts;
+}
+
+// ورقة ربع صفحة موحدة (105 × 148.5 مم): الاسم والشعبة كتابةً، والأسئلة أعلاها، وشبكة اسم المستخدم أسفلها، والنموذج يسارًا
+function quarterUnifiedSvg({ exam, nOpts }) {
+  const L = QUARTER_U, parts = frame(L, exam.id, 0), R = 97;
+  parts.push(ct(52.5, 9, exam.title, fit(exam.title, 2.6, 70), 'font-weight="700"'));
+  parts.push(rt(R, 16, 'الاسم: ...................................... الشعبة: ..........', 2.7));
+  parts.push(...answersGrid(L, exam, nOpts, { head: 2.6, num: 2.6 }));
+  // لا عنوان فوق الشبكة: يلاصق السؤال العاشر؛ العنوان يسارها بمحاذاة خانة st
+  parts.push(...idGrid(L, { title: '', titleSize: 2.7, digitSize: 2.3 }));
+  parts.push(rt(L.id.x0 - L.id.dx - 4.5, L.id.boxY + 1, 'اسم المستخدم:', 2.8, 'font-weight="700"'));
+  // يسار الشبكة: تعليمات قصيرة ثم رمز النموذج
+  ['اكتب أرقام اسم المستخدم', 'بعد st في المربعات،', 'وظلّل تحت كل رقم.', 'دائرة واحدة لكل سؤال.'].forEach((line, i) => parts.push(rt(54, 92 + i * 4.4, line, 2.3, 'fill="#333"')));
+  parts.push(rt(54, L.model.y - 9, 'ظلّل رمز النموذج:', 2.6, 'font-weight="700"'));
+  exam.models.forEach(m => { const [x, yy] = L.modelBubble(m.index); parts.push(circle(x, yy, L.model.r), ct(x, yy - 3.2, m.label, 2.4)); });
+  return svgWrap(L, parts);
+}
+
+export function sheetSvg({ exam, kind, sheet = null, student = null, qrcode = null, size = 'a4' }) {
   const nItems = exam.models[0].items.length;
   const nOpts = i => Math.max(...exam.models.map(m => m.items[i - 1].n)); // البدائل المطبوعة لكل موضع (أكبرها بين النماذج)
   const personal = kind === 'personal';
   const model = personal ? exam.models.find(m => m.index === sheet.model) : null;
-  const parts = [];
-
-  // العلامات المرجعية وشريط الرمز
-  for (const [x, y] of MARKERS) parts.push(`<rect x="${x - MARKER_SIZE / 2}" y="${y - MARKER_SIZE / 2}" width="${MARKER_SIZE}" height="${MARKER_SIZE}" fill="#000"/>`);
-  encodeStrip({ examId: exam.id, sheetId: personal ? sheet.id : 0 }).forEach((b, i) => {
-    if (b) { const [x, y] = stripCell(i); parts.push(`<rect x="${(x - STRIP.cellW / 2).toFixed(2)}" y="${y - STRIP.cellH / 2}" width="${STRIP.cellW}" height="${STRIP.cellH}" fill="#000"/>`); }
-  });
+  if (size === 'quarter' && quarterFits(exam, kind)) return personal ? quarterSvg({ exam, sheet, student, qrcode, nOpts, model }) : quarterUnifiedSvg({ exam, nOpts });
+  const L = A4_V2, QR = L.qr, ID = L.id, MODEL = L.model;
+  const parts = frame(L, exam.id, personal ? sheet.id : 0);
 
   // الترويسة (يمين)
   const h = exam.header || {};
@@ -58,43 +141,22 @@ export function sheetSvg({ exam, kind, sheet = null, student = null, qrcode = nu
     parts.push(ct(QR.x + QR.size / 2, QR.y + QR.size + 6, `النموذج (${model.label})`, 5.2, 'font-weight="800"'));
     parts.push(ct(QR.x + QR.size / 2, QR.y + QR.size + 11, `ورقة رقم ${sheet.id}`, 2.6, 'fill="#444"'));
   } else {
-    parts.push(ct(ID.x0 + ((ID.digits - 2) * ID.dx) / 2, 27, 'اسم المستخدم', 3.4, 'font-weight="700"'));
-    // خانة «st» ثابتة مطبوعة (لا تُظلَّل) فوق عمود أرقام 0–9
-    parts.push(`<rect x="${ID.x0 - ID.dx - 2.6}" y="${ID.boxY - 3}" width="5.2" height="5.6" fill="#e6e6e6" stroke="#000" stroke-width="0.25"/>`);
-    parts.push(`<text x="${ID.x0 - ID.dx}" y="${ID.boxY + 1.1}" font-size="3.4" font-weight="700" text-anchor="middle" direction="ltr">${USER_PREFIX}</text>`);
-    for (let c = 0; c < ID.digits; c++) {
-      const [x] = idBubble(c, 0);
-      parts.push(`<rect x="${x - 2.6}" y="${ID.boxY - 3}" width="5.2" height="5.6" fill="none" stroke="#000" stroke-width="0.25"/>`);
-      for (let d = 0; d < 10; d++) parts.push(circle(...idBubble(c, d), ID.r));
-    }
-    for (let d = 0; d < 10; d++) parts.push(ct(ID.x0 - 5.2, idBubble(0, d)[1] + 1.1, String(d), 2.8));
+    parts.push(...idGrid(L, { title: 'اسم المستخدم', titleSize: 3.4, digitSize: 2.8 }));
   }
 
   // رمز النموذج
   parts.push(rt(190, MODEL.y + 1.2, personal ? `ظلّل نموذجك (${model.label}):` : 'ظلّل رمز النموذج:', 3.2, 'font-weight="700"'));
   exam.models.forEach(m => {
-    const [x, yy] = modelBubble(m.index);
+    const [x, yy] = L.modelBubble(m.index);
     parts.push(circle(x, yy, MODEL.r), ct(x, yy - 3.6, m.label, 2.9));
   });
 
   // الإجابات
-  const cols = columnsFor(nItems);
-  for (let c = 0; c < cols; c++) {
-    const first = c * ANS.rows + 1, last = Math.min(nItems, first + ANS.rows - 1);
-    const maxOpts = Math.max(...Array.from({ length: last - first + 1 }, (_, k) => nOpts(first + k)));
-    const g = itemGeom(first);
-    for (let j = 0; j < maxOpts; j++) parts.push(ct(g.bubbles[j][0], ANS.headY, LETTERS[j], 3.2, 'font-weight="700"'));
-  }
-  for (let i = 1; i <= nItems; i++) {
-    const g = itemGeom(i);
-    parts.push(t(g.numX, g.y + 1.15, String(i), 3.1, `text-anchor="end" font-weight="${i % 5 === 0 ? 800 : 500}"`));
-    for (let j = 0; j < nOpts(i); j++) parts.push(circle(...g.bubbles[j], BUBBLE_R));
-  }
-  parts.push(t(30, 277.5, `${TEMPLATE} · اختبار ${exam.id}${personal ? ' · ورقة ' + sheet.id : ' · موحّدة'}`, 2.4, 'fill="#444"'));
+  parts.push(...answersGrid(L, exam, nOpts, { head: 3.2, num: 3.1 }));
+  parts.push(t(30, 277.5, `${L.name} · اختبار ${exam.id}${personal ? ' · ورقة ' + sheet.id : ' · موحّدة'}`, 2.4, 'fill="#444"'));
   parts.push(rt(180, 277.5, 'لا تكتب في هذا الشريط', 2.4, 'fill="#444"'));
 
-  return `<svg class="omr-sheet" xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297"
-    font-family="'IBM Plex Sans Arabic', 'Noto Naskh Arabic', sans-serif" fill="#000">${parts.join('')}</svg>`;
+  return svgWrap(L, parts);
 }
 
 // قائمة أرقام الطلاب للورقة الموحدة (يوزعها المعلم قبل الاختبار)
@@ -104,15 +166,39 @@ export function codesListHtml(exam, roster) {
     <table><thead><tr><th>م</th><th>الطالب</th><th>الشعبة</th><th>اسم المستخدم</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
-// طباعة: صفحات A4 بلا هوامش (الحجم الفعلي)؛ تُحذف بعد الطباعة
-export async function printPages(pagesHtml) {
+// متصفحات WebKit (Safari وكل متصفحات iPhone/iPad) تضيف هوامش وترويسة وتذييلًا للطباعة ولا تلتزم بهوامش @page:
+// الورقة بطول A4 كاملًا تتجاوز المساحة القابلة للطباعة فتنقسم على صفحتين (الثانية فارغة). لذلك تُصغَّر فيها لتتسع دائمًا.
+// التصغير لا يضر القراءة: المحرك يقيس من العلامات الأربع مهما كان الحجم.
+const isWebKitPrint = () => {
+  const ua = navigator.userAgent || '';
+  return /AppleWebKit/.test(ua) && !/(Chrome|Chromium|Edg|OPR)\//.test(ua);
+};
+
+/**
+ * طباعة أوراق أو مستندات، كل عنصر في صفحة A4 مستقلة، ثم تُحذف بعد الطباعة.
+ * mode: 'sheet' ورقة A4 لكل صفحة | 'quad' أربع أوراق ربع صفحة في كل صفحة مع خطوط القص | 'doc' مستند نصي متدفق (قوائم ومفاتيح)
+ */
+export async function printPages(items, { mode = 'doc' } = {}) {
   document.querySelector('.omr-print')?.remove();
-  const box = Object.assign(document.createElement('div'), { className: 'omr-print' });
-  box.innerHTML = pagesHtml.map(p => `<div class="omr-page">${p}</div>`).join('');
+  document.getElementById('omr-page-rule')?.remove();
+  let pages;
+  if (mode === 'quad') {
+    pages = [];
+    for (let i = 0; i < items.length; i += 4) {
+      const four = items.slice(i, i + 4);
+      pages.push(`<div class="omr-a4 omr-quad">${four.map(x => `<div class="omr-cell">${x}</div>`).join('')}${'<div class="omr-cell"></div>'.repeat(4 - four.length)}</div>`);
+    }
+  } else if (mode === 'sheet') pages = items.map(x => `<div class="omr-a4">${x}</div>`);
+  else pages = items.map(x => `<div class="omr-doc">${x}</div>`);
+  const box = Object.assign(document.createElement('div'), { className: 'omr-print' + (isWebKitPrint() ? ' omr-fit' : '') });
+  box.innerHTML = pages.map(p => `<div class="omr-page">${p}</div>`).join('');
+  // قاعدة الصفحة عامة (لا صفحة مسماة) لأن Safari لا يدعم الصفحات المسماة؛ تُضاف أثناء الطباعة فقط فلا تمس طباعة بقية المنصة
+  const rule = Object.assign(document.createElement('style'), { id: 'omr-page-rule', textContent: `@page { size: A4 portrait; margin: ${mode === 'doc' ? '12mm' : '0'}; }` });
+  document.head.append(rule);
   document.body.append(box);
   document.body.classList.add('omr-printing');
   if (document.fonts?.ready) await document.fonts.ready.catch(() => {});
-  const done = () => { document.body.classList.remove('omr-printing'); box.remove(); window.removeEventListener('afterprint', done); };
+  const done = () => { document.body.classList.remove('omr-printing'); box.remove(); rule.remove(); window.removeEventListener('afterprint', done); };
   window.addEventListener('afterprint', done);
   window.print();
 }

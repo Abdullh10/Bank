@@ -2,7 +2,7 @@
 // يعمل على قاعدة Supabase فقط (مثل حسابات الطلاب). الصلاحيات تفرضها دوال omr_* في قاعدة البيانات.
 import { icon } from './icons.js';
 import { LETTERS, TEMPLATE, usernameOf } from './omr-template.js';
-import { sheetSvg, codesListHtml, printPages } from './omr-sheets.js';
+import { sheetSvg, codesListHtml, printPages, quarterFits } from './omr-sheets.js';
 import { loadQrGenerator } from './omr-qr.js';
 import { mountScanner, stopScanner, REASONS, answerText } from './omr-scan.js';
 import { loadXlsx } from './staff.js';
@@ -96,17 +96,25 @@ function tabSheets(c) {
   const roster = exam.roster;
   const noCode = roster.filter(s => !s.code).length;
   const label = i => exam.models.find(m => m.index === i)?.label || '?';
+  // حجم الورقة: A4 كاملة، أو ربع صفحة (أربعة طلاب في الصفحة) إن اتسع لعدد الأسئلة
+  const sizeSelect = (id, kind) => {
+    const ok = quarterFits(exam, kind), max = kind === 'unified' ? 20 : 26;
+    return `<div><label for="${id}">حجم الورقة</label><select id="${id}">
+      <option value="a4">صفحة A4 كاملة لكل طالب</option>
+      <option value="quarter" ${ok ? 'selected' : 'disabled'}>ربع صفحة: 4 طلاب في الصفحة${ok ? '' : ` (حتى ${max} سؤالًا)`}</option></select></div>`;
+  };
   body.innerHTML = `
     <div class="grid2">
       <section class="card">${ttl('user', 'ورقة شخصية لكل طالب', 'h3', 24)}
         <p class="small muted">باسم الطالب ونموذجه ورمز QR؛ لا يحتاج الطالب إلى تظليل رقمه. يُوزَّع النموذج على الطالب بحسب ورقته.</p>
         <div class="form-grid"><div><label for="omr-dist">توزيع النماذج</label><select id="omr-dist"><option value="0">بالتناوب حسب الترتيب</option>
-          ${exam.models.map(m => `<option value="${m.index}">النموذج (${esc(m.label)}) للجميع</option>`).join('')}</select></div></div>
-        <div class="actions"><button type="button" class="primary" id="omr-issue">إصدار أوراق للمحددين</button><button type="button" id="omr-print-p">طباعة أوراق المحددين</button></div>
+          ${exam.models.map(m => `<option value="${m.index}">النموذج (${esc(m.label)}) للجميع</option>`).join('')}</select></div>${sizeSelect('omr-size-p', 'personal')}</div>
+        <div class="actions"><button type="button" class="primary" id="omr-print-p">طباعة أوراق المحددين</button><button type="button" id="omr-issue">إصدار دون طباعة</button></div>
+        <p class="small muted">الطباعة تُصدر تلقائيًا أوراقًا لمن ليست له ورقة. أوراق ربع الصفحة تُقص على الخطوط المتقطعة قبل التوزيع، وتُصوَّر كل ورقة وحدها.</p>
       </section>
       <section class="card">${ttl('print', 'ورقة موحدة', 'h3', 24)}
-        <p class="small muted">ورقة واحدة للجميع: ورقة واحدة للجميع: يظلل الطالب أرقام اسم المستخدم بعد st (مثل st12345 ← 12345) ورمز نموذجه.${noCode ? ` <b>${noCode} طالب اسمه لا يطابق هذا النمط: اطبع لهم ورقة شخصية.</b>` : ''}</p>
-        <div class="form-grid"><div><label for="omr-copies">عدد النسخ</label><input id="omr-copies" type="number" min="1" max="300" value="${Math.max(1, roster.length)}"></div></div>
+        <p class="small muted">ورقة واحدة للجميع: يظلل الطالب أرقام اسم المستخدم بعد st (مثل st12345 ← 12345) ورمز نموذجه.${noCode ? ` <b>${noCode} طالب اسمه لا يطابق هذا النمط: اطبع لهم ورقة شخصية.</b>` : ''}</p>
+        <div class="form-grid"><div><label for="omr-copies">عدد النسخ</label><input id="omr-copies" type="number" min="1" max="300" value="${Math.max(1, roster.length)}"></div>${sizeSelect('omr-size-u', 'unified')}</div>
         <div class="actions"><button type="button" id="omr-print-u">طباعة الورقة الموحدة</button><button type="button" id="omr-print-codes">طباعة أسماء المستخدمين</button></div>
       </section>
     </div>
@@ -121,7 +129,7 @@ function tabSheets(c) {
           <td>${s.sheet ? `النموذج (${esc(label(s.sheet.model))}) · ورقة ${s.sheet.id} <button type="button" class="link small" data-void="${s.sheet.id}">إلغاء</button>` : '<span class="muted">—</span>'}</td>
           <td>${s.result ? fmt(s.result.score) : '<span class="muted">—</span>'}</td></tr>`).join('')}</tbody></table>`
         : '<div class="empty">لا يوجد طلاب في هذا الاختبار: يلزم أن يكونوا من طلابك المسندين، ومسجلين في المقرر، ومن الشعب المحددة.</div>'}
-      <p class="small muted">القالب ${TEMPLATE}. اطبع بـ«الحجم الفعلي» (100%) على ورق A4 دون «ملاءمة الصفحة».</p>
+      <p class="small muted">القالب ${TEMPLATE}. اطبع على ورق A4. في iPhone وiPad تُصغَّر الورقة قليلًا لتتسع لهوامش Safari، ولا يؤثر ذلك على القراءة.</p>
     </section>`;
   const $ = s => body.querySelector(s);
   const selected = () => [...body.querySelectorAll('[data-st]:checked')].map(i => i.dataset.st);
@@ -136,15 +144,22 @@ function tabSheets(c) {
   });
   $('#omr-print-p').onclick = e => busy(e.currentTarget, async () => {
     const ids = new Set(selected());
-    const list = roster.filter(s => ids.has(s.id) && s.sheet);
-    if (!list.length) return toast('أصدر أوراقًا للطلاب المحددين أولًا', true);
-    const qrcode = await loadQrGenerator();
-    await printPages(list.map(s => sheetSvg({ exam, kind: 'personal', sheet: s.sheet, student: s, qrcode })));
+    if (!ids.size) return toast('حدد طالبًا واحدًا على الأقل', true);
+    let list = roster.filter(s => ids.has(s.id));
+    // من ليست له ورقة سارية تُصدر له الآن (الصادرة سابقًا تبقى كما هي)
+    if (list.some(s => !s.sheet)) {
+      if (exam.status !== 'open') return toast('الاختبار مغلق: أعد فتحه لإصدار أوراق جديدة', true);
+      const fresh = await api('/omr/issue', { method: 'POST', body: { exam: exam.id, students: [...ids], model: Number($('#omr-dist').value) } });
+      list = fresh.filter(s => ids.has(s.id) && s.sheet);
+    }
+    const size = $('#omr-size-p').value, qrcode = await loadQrGenerator();
+    await printPages(list.map(s => sheetSvg({ exam, kind: 'personal', sheet: s.sheet, student: s, qrcode, size })), { mode: size === 'quarter' ? 'quad' : 'sheet' });
+    if (list.length !== roster.filter(s => ids.has(s.id) && s.sheet).length) reload();
   });
   $('#omr-print-u').onclick = e => busy(e.currentTarget, async () => {
     const n = Math.min(300, Math.max(1, Number($('#omr-copies').value) || 1));
-    const one = sheetSvg({ exam, kind: 'unified' });
-    await printPages(Array.from({ length: n }, () => one));
+    const size = $('#omr-size-u').value, one = sheetSvg({ exam, kind: 'unified', size });
+    await printPages(Array.from({ length: n }, () => one), { mode: size === 'quarter' ? 'quad' : 'sheet' });
   });
   $('#omr-print-codes').onclick = e => busy(e.currentTarget, async () => {
     await printPages([codesListHtml(exam, roster)]);
