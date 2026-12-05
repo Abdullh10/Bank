@@ -2,6 +2,7 @@
 // المعالجة كلها على الجهاز (omr-engine.js)؛ يُرسل إلى قاعدة البيانات القراءة فقط، والدرجة تُحسب هناك من المفتاح المجمّد.
 // انقطاع الإنترنت: تُحفظ القراءة في طابور الجهاز (omr-queue.js) وتُرسل عند عودته دون تكرار.
 import { readSheet, rectify, AMBIGUOUS, DOUBLE } from './omr-engine.js';
+import { countPages, pages, quadrants, imageOf } from './omr-pdf.js';
 import { LETTERS, parseQr } from './omr-template.js';
 import { decodeQr } from './omr-qr.js';
 import * as queue from './omr-queue.js';
@@ -55,8 +56,10 @@ export async function mountScanner(root, { api, esc, toast, state, exam }) {
         </div>
         <button type="button" class="primary omr-shot">التقاط وتصحيح</button>
         <button type="button" class="omr-torch" hidden>الإضاءة</button>
-        <label class="btn omr-upload">رفع صورة<input type="file" accept="image/*" hidden></label>
+        <label class="btn omr-upload">رفع صور أو PDF<input type="file" accept="image/*,application/pdf,.pdf" multiple hidden></label>
       </div>
+      <p class="small muted omr-upload-help">لتصحيح شعبة كاملة مرة واحدة: صوّر أوراق الطلاب كلها في ملف PDF واحد (ورقة في كل صفحة، أو أربع أوراق ربعية في الصفحة) وارفعه هنا؛ تُقرأ الصفحات وتُرصد الدرجات تباعًا.</p>
+      <div class="omr-batch" hidden></div>
       <div class="omr-counters small"></div>
       <div class="omr-last"></div>
       <div class="omr-log"></div>
@@ -74,7 +77,7 @@ export async function mountScanner(root, { api, esc, toast, state, exam }) {
 
   // ---------- الكاميرا ----------
   async function startCamera() {
-    if (!navigator.mediaDevices?.getUserMedia) { hint.textContent = 'المتصفح لا يتيح الكاميرا هنا؛ استخدم «رفع صورة» أو افتح الموقع عبر https'; return; }
+    if (!navigator.mediaDevices?.getUserMedia) { hint.textContent = 'المتصفح لا يتيح الكاميرا هنا؛ استخدم «رفع صور أو PDF» أو افتح الموقع عبر https'; return; }
     try {
       stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } });
       if (stopped) { stream.getTracks().forEach(t => t.stop()); return; }
@@ -89,7 +92,7 @@ export async function mountScanner(root, { api, esc, toast, state, exam }) {
         b.onclick = async () => { on = !on; try { await track.applyConstraints({ advanced: [{ torch: on }] }); b.classList.toggle('on', on); } catch { b.hidden = true; } };
       }
     } catch (e) {
-      hint.textContent = e?.name === 'NotAllowedError' ? 'لم يُسمح باستخدام الكاميرا؛ اسمح بها من إعدادات المتصفح أو استخدم «رفع صورة»' : 'تعذر تشغيل الكاميرا؛ استخدم «رفع صورة»';
+      hint.textContent = e?.name === 'NotAllowedError' ? 'لم يُسمح باستخدام الكاميرا؛ اسمح بها من إعدادات المتصفح أو استخدم «رفع صور أو PDF»' : 'تعذر تشغيل الكاميرا؛ استخدم «رفع صور أو PDF»';
     }
   }
   function grab() {
@@ -333,17 +336,55 @@ export async function mountScanner(root, { api, esc, toast, state, exam }) {
   };
   root.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => setMode(b.dataset.mode));
   $('.omr-shot').onclick = single;
+  // ---------- رفع ملفات: صورة واحدة أو صور متعددة أو PDF لشعبة كاملة ----------
+  // تُقرأ الصفحة كاملة؛ وإن كانت ربعية أو لم تُقرأ تُجرَّب أرباعها (أربع أوراق ربعية في صفحة واحدة)
+  async function readPage(canvas) {
+    const img = imageOf(canvas), full = read(img);
+    let found = [];
+    if (!full.ok || full.layout === 3 || full.layout === 4) {
+      for (const q of quadrants(canvas)) { const qi = imageOf(q), r = read(qi); if (r.ok) found.push({ r, img: qi, canvas: q }); }
+    }
+    if (!found.length && full.ok) found = [{ r: full, img, canvas }];
+    const seen = new Set();
+    found = found.filter(({ r }) => { const k = r.strip.sheetId ? 's' + r.strip.sheetId : 'c' + (r.id?.code ?? Math.random()); if (seen.has(k)) return false; seen.add(k); return true; });
+    return found.length ? { found } : { error: full.error };
+  }
+  const STATUS = out => out.status === 'auto_accepted' ? `<span class="badge ok">اعتُمدت ${esc(String(out.score))} / ${esc(String(out.max))}</span>`
+    : out.status === 'needs_review' ? '<span class="badge warn">للمراجعة</span>' : out.status === 'duplicate' ? '<span class="badge">مكررة (سبق رصدها)</span>'
+    : out.status === 'queued' ? '<span class="badge info">بانتظار الإرسال</span>' : `<span class="badge bad">لم تُرسل: ${esc(out.error || '')}</span>`;
   $('.omr-upload input').onchange = async e => {
-    const f = e.target.files?.[0]; e.target.value = '';
-    if (!f) return;
+    const files = [...(e.target.files || [])]; e.target.value = '';
+    if (!files.length || busy) return;
     busy = true;
+    if (mode === 'auto') setMode('single');
+    const panel = $('.omr-batch'), rows = [];
+    const draw = (head) => {
+      panel.innerHTML = `<div class="notice">${head}</div>${rows.length ? `<table class="list"><thead><tr><th>الصفحة</th><th>الطالب</th><th>النتيجة</th></tr></thead><tbody>
+        ${rows.map(r => `<tr><td>${esc(r.where)}</td><td>${esc(r.name || '—')}</td><td>${r.html}</td></tr>`).join('')}</tbody></table>` : ''}`;
+    };
+    panel.hidden = false;
     try {
-      const bmp = await createImageBitmap(f);
-      const c = Object.assign(document.createElement('canvas'), { width: bmp.width, height: bmp.height });
-      const ctx = c.getContext('2d', { willReadFrequently: true }); ctx.drawImage(bmp, 0, 0);
-      const res = await processImage(ctx.getImageData(0, 0, c.width, c.height), c);
-      if (res.error) showResult(res); else await submit(res);
-    } catch (err) { toast(err.message || 'تعذرت قراءة الصورة', true); } finally { busy = false; }
+      draw('جارٍ فتح الملف…');
+      const total = await countPages(files), multi = files.length > 1;
+      let n = 0, sheets = 0, failed = 0;
+      for await (const pg of pages(files)) {
+        n++;
+        const where = (multi ? pg.file + ' · ' : '') + 'صفحة ' + pg.page;
+        draw(`جارٍ قراءة الصفحة ${n} من ${total}…`);
+        const got = await readPage(pg.canvas);
+        if (got.error) { failed++; rows.push({ where, html: `<span class="badge bad">لم تُقرأ: ${esc(ENGINE_ERRORS[got.error] || 'تعذرت القراءة')}</span>` }); continue; }
+        for (const f of got.found) {
+          const res = await processImage(f.img, f.canvas, { pre: f.r });
+          if (res.error) { failed++; rows.push({ where, html: `<span class="badge bad">${esc(ENGINE_ERRORS[res.error] || 'تعذرت القراءة')}</span>` }); continue; }
+          const out = await submit(res);
+          sheets++;
+          rows.push({ where, name: res.who.student?.name || out.name || 'غير محدد', html: STATUS(out) });
+        }
+      }
+      const acc = rows.filter(r => /badge ok/.test(r.html)).length, rev = rows.filter(r => /badge warn/.test(r.html)).length;
+      draw(`انتهت القراءة — الصفحات: ${total} · الأوراق: ${sheets} · اعتُمدت: ${acc} · للمراجعة: ${rev}${failed ? ` · لم تُقرأ: ${failed} (أعد تصويرها)` : ''}<br>
+        <a href="#/omr/${pkg.id}/results">النتائج وتصدير Excel والطباعة</a>${rev ? ` · <a href="#/omr/${pkg.id}/review">المراجعة</a>` : ''}`);
+    } catch (err) { draw(esc(err.message || 'تعذرت قراءة الملف')); toast(err.message || 'تعذرت قراءة الملف', true); } finally { busy = false; }
   };
 
   active = {
