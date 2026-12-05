@@ -19,6 +19,7 @@ const ENGINE_ERRORS = {
   no_markers: 'لم تظهر المربعات السوداء الأربعة كاملة؛ أدخل الورقة كلها في الإطار',
   no_strip: 'تعذر قراءة شريط الورقة السفلي؛ قرّب الكاميرا وحسّن الإضاءة (أوراق ربع الصفحة: قصّها أولًا وصوّر كل ورقة وحدها)',
   unknown_exam: 'هذه الورقة لاختبار آخر', out_of_frame: 'جزء من الورقة خارج الإطار',
+  alignment: 'الورقة منحنية أو مطوية؛ ضعها مستوية على الطاولة',
   template: 'قالب الورقة لا يتسع لعدد أسئلة هذا الاختبار',
 };
 export const answerText = v => (v >= 1 ? LETTERS[v - 1] : v === 0 ? '—' : v === DOUBLE ? 'مزدوج' : '؟');
@@ -62,7 +63,7 @@ export async function mountScanner(root, { api, esc, toast, state, exam }) {
   const $ = s => root.querySelector(s);
   const video = $('.omr-video'), overlay = $('.omr-overlay'), hint = $('.omr-hint');
   const frame = document.createElement('canvas');
-  let stream = null, mode = 'single', timer = null, busy = false, stable = null, stopped = false;
+  let stream = null, mode = 'single', timer = null, busy = false, stopped = false;
 
   const counters = () => {
     $('.omr-counters').innerHTML = `<span class="badge ok">معتمدة ${session.accepted}</span> <span class="badge warn">للمراجعة ${session.review}</span>
@@ -80,6 +81,8 @@ export async function mountScanner(root, { api, esc, toast, state, exam }) {
       await video.play().catch(() => {});
       hint.textContent = 'ضع الورقة كاملة داخل الإطار بإضاءة جيدة';
       const track = stream.getVideoTracks()[0];
+      // تركيز تلقائي مستمر حيث يدعمه الجهاز (أندرويد غالبًا): الورقة قريبة من العدسة
+      try { if (track?.getCapabilities?.().focusMode?.includes('continuous')) await track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }); } catch { /* غير مدعوم */ }
       if (track?.getCapabilities?.().torch) {
         const b = $('.omr-torch'); b.hidden = false; let on = false;
         b.onclick = async () => { on = !on; try { await track.applyConstraints({ advanced: [{ torch: on }] }); b.classList.toggle('on', on); } catch { b.hidden = true; } };
@@ -108,6 +111,13 @@ export async function mountScanner(root, { api, esc, toast, state, exam }) {
 
   // ---------- القراءة ----------
   const itemsFor = strip => (strip.examId === pkg.id ? pkg.items : null);
+  // رموز الشريط المتوقعة لأوراق هذا الاختبار: الأوراق الشخصية الصادرة (قوالب 1–3) والموحدة (رقم 0، قوالب 1، 2، 4).
+  // تتيح قراءة الشريط حتى لو غمضت خلايا قليلة منه، ولا تُقبل بها ورقة لا تطابق أحد هذه الرموز.
+  const candidates = [
+    ...[1, 2, 4].map(version => ({ version, examId: pkg.id, sheetId: 0 })),
+    ...[...sheetsById.keys()].flatMap(sheetId => [1, 2, 3].map(version => ({ version, examId: pkg.id, sheetId }))),
+  ];
+  const read = img => readSheet(img, { items: itemsFor, candidates });
   function identify(r) {
     if (r.strip.sheetId) {
       const st = sheetsById.get(r.strip.sheetId);
@@ -131,8 +141,8 @@ export async function mountScanner(root, { api, esc, toast, state, exam }) {
     return c.toDataURL('image/jpeg', 0.6);
   }
 
-  async function processImage(img, canvasForQr, { auto = false } = {}) {
-    const r = readSheet(img, { items: itemsFor });
+  async function processImage(img, canvasForQr, { auto = false, pre = null } = {}) {
+    const r = pre || read(img);
     if (!r.ok) return { error: r.error, corners: r.corners, strip: r.strip };
     const who = identify(r);
     const reasons = [...r.reasons];
@@ -236,35 +246,46 @@ export async function mountScanner(root, { api, esc, toast, state, exam }) {
   flush();
 
   // ---------- الوضعان ----------
+  // فردي: يجرّب لقطات متتالية حتى ثانيتين ونصف ويأخذ أول قراءة ناجحة (اهتزاز اليد أو تركيز الكاميرا في لقطة واحدة لا يُفشل المسح)
   async function single() {
     if (busy) return; busy = true;
     try {
-      const img = grab();
-      if (!img) { toast('الكاميرا غير جاهزة', true); return; }
+      if (!grab()) { toast('الكاميرا غير جاهزة', true); return; }
       hint.textContent = 'جارٍ القراءة…';
-      const res = await processImage(img, frame);
+      let img = null, r = null;
+      const until = performance.now() + 2500;
+      do {
+        img = grab(); r = read(img);
+        drawCorners(r.corners, r.ok);
+        if (r.ok) break;
+        await new Promise(res => setTimeout(res, 60));
+      } while (performance.now() < until && !stopped);
+      const res = await processImage(img, frame, { pre: r });
       drawCorners(res.corners || res.r?.corners, !res.error);
       if (res.error) { showResult(res); hint.textContent = ENGINE_ERRORS[res.error] || 'تعذرت القراءة'; return; }
       await submit(res);
       hint.textContent = 'جاهز للورقة التالية';
     } finally { busy = false; }
   }
-  // المتتابع: قراءتان متطابقتان متتاليتان لورقة جديدة قبل الإرسال؛ والورقة المرسلة لا تُرسل ثانية في الجلسة
+  // المتتابع: تُقرأ اللقطات تباعًا دون انتظار؛ تُرسل الورقة حين تتطابق قراءتان من آخر ثلاث (تأكيد دون بطء)،
+  // والورقة المرسلة لا تُرسل ثانية في الجلسة. لقطة فاشلة بين قراءتين لا تُلغي التأكيد.
+  let recent = [];
   async function tick() {
     if (busy || stopped || mode !== 'auto') return;
     busy = true;
     try {
       const img = grab();
       if (!img) return;
-      const r = readSheet(img, { items: itemsFor });
+      const r = read(img);
       drawCorners(r.corners, r.ok);
-      if (!r.ok) { stable = null; hint.textContent = ENGINE_ERRORS[r.error] || 'ضع الورقة داخل الإطار'; return; }
+      if (!r.ok) { recent = recent.slice(-2); hint.textContent = ENGINE_ERRORS[r.error] || 'ضع الورقة داخل الإطار'; return; }
       const who = identify(r), sig = `${who.key}|${r.model}|${r.answers.join(',')}`;
-      if (who.key && session.done.has(who.key)) { hint.textContent = `تم مسح ورقة ${who.student?.name || ''}؛ ضع الورقة التالية`; return; }
-      if (stable !== sig) { stable = sig; hint.textContent = 'ثبّت الورقة…'; return; }
-      stable = null;
+      if (who.key && session.done.has(who.key)) { hint.textContent = `تم مسح ورقة ${who.student?.name || ''}؛ ضع الورقة التالية`; recent = []; return; }
+      recent = [...recent.slice(-2), sig];
+      if (recent.filter(x => x === sig).length < 2) { hint.textContent = 'ثبّت الورقة…'; return; }
+      recent = [];
       hint.textContent = 'جارٍ التصحيح…';
-      const res = await processImage(img, frame, { auto: true });
+      const res = await processImage(img, frame, { auto: true, pre: r });
       if (res.error) return;
       if (who.key) session.done.add(who.key);
       await submit(res);
@@ -275,8 +296,8 @@ export async function mountScanner(root, { api, esc, toast, state, exam }) {
     mode = m;
     root.querySelectorAll('[data-mode]').forEach(b => { b.classList.toggle('on', b.dataset.mode === m); b.setAttribute('aria-pressed', String(b.dataset.mode === m)); });
     $('.omr-shot').hidden = m === 'auto';
-    clearInterval(timer); timer = null; stable = null;
-    if (m === 'auto') timer = setInterval(tick, 350);
+    clearInterval(timer); timer = null; recent = [];
+    if (m === 'auto') timer = setInterval(tick, 90); // tick يتجاهل الاستدعاء أثناء معالجة لقطة سابقة
   };
   root.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => setMode(b.dataset.mode));
   $('.omr-shot').onclick = single;

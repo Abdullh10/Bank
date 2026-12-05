@@ -261,3 +261,38 @@ test('اختبار أكبر من سعة الربع يُرفض ولا يُخمَ�
   assert.equal(r.ok, false);
   assert.equal(r.error, 'template');
 });
+
+test('رصاص خفيف جدًا في الورقة كلها يُقرأ (معايرة لكل ورقة)', () => {
+  const ans = Array.from({ length: 20 }, (_, i) => (i % 6 === 5 ? 0 : ((i * 3) % 4) + 1));
+  const S = sheetShapes({ examId: 41, sheetId: 6, nItems: 20, marks: keyMarks(ans, 200), model: 2, modelLevel: 200 });
+  const r = readSheet(shoot(S, { corners: cornersFor({ rot: 4, persp: 0.05 }), light: (x, y) => 0.75 + 0.2 * x }), { items: 20 });
+  assert.ok(r.ok, r.error);
+  assert.deepEqual(r.answers, ans);
+  assert.equal(r.model, 2);
+});
+
+test('تظليل رصاص خفيف بين إجابات بالقلم لا يُترك فارغًا بصمت', () => {
+  const marks = keyMarks(Array.from({ length: 20 }, (_, i) => (i % 4) + 1), PEN);
+  marks.set(5, [[2, 200]]); // خفيف جدًا مقارنةً بالقلم
+  const S = sheetShapes({ examId: 42, sheetId: 7, nItems: 20, marks, model: 1 });
+  const r = readSheet(shoot(S, { corners: cornersFor({ rot: -3 }) }), { items: 20 });
+  assert.ok(r.ok, r.error);
+  assert.ok([2, AMBIGUOUS].includes(r.answers[4]), `السؤال 5: ${r.answers[4]}`);
+});
+
+test('رباعي مربعات داكنة في الخلفية أكبر من الورقة لا يمنع القراءة', () => {
+  const ans = Array.from({ length: 10 }, (_, i) => (i % 4) + 1);
+  const S = sheetShapes({ examId: 43, sheetId: 8, nItems: 10, marks: keyMarks(ans), model: 1 });
+  const img = shoot(S, { w: 1000, h: 1400, corners: cornersFor({ w: 1000, h: 1400, scale: 0.6, rot: 5 }) });
+  // أربعة مربعات داكنة على الطاولة حول الورقة (رزمة أوراق أو أغراض)
+  for (const [cx, cy] of [[60, 60], [940, 70], [930, 1330], [70, 1320]]) for (let y = cy - 22; y < cy + 22; y++) for (let x = cx - 22; x < cx + 22; x++) img.gray[y * 1000 + x] = 20;
+  const r = readSheet(img, { items: 10, candidates: [{ version: 2, examId: 43, sheetId: 8 }, { version: 2, examId: 43, sheetId: 0 }] });
+  assert.ok(r.ok, r.error);
+  assert.deepEqual(r.answers, ans);
+});
+
+test('مطابقة الشريط بالرموز المتوقعة: ورقة اختبار آخر لا تُقبل', () => {
+  const S = sheetShapes({ examId: 44, sheetId: 9, nItems: 5, marks: keyMarks([1, 2, 3, 4, 1]) });
+  const r = readSheet(shoot(S, { corners: cornersFor({}) }), { items: s => (s.examId === 45 ? 5 : null), candidates: [{ version: 2, examId: 45, sheetId: 9 }, { version: 2, examId: 45, sheetId: 0 }] });
+  assert.equal(r.ok, false);
+});
