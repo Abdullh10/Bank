@@ -197,10 +197,13 @@ const sheetShot = await page.evaluate(async () => { const svg = document.querySe
 ok('printed sheet SVG has content', sheetShot > 5000);
 const qrOk = await page.$$eval('.omr-print svg', ss => ss.every(s => s.querySelector('path[d^="M"]')));
 ok('QR drawn on every personal sheet', qrOk);
+// النموذج الموزَّع مظلل مسبقًا في كل ورقة شخصية (دائرة واحدة فقط)، فلا يظلله الطالب
+const pre = await page.$$eval('.omr-print svg', ss => ss.map(s => s.querySelectorAll('[data-prefilled]').length));
+ok('distributed model pre-shaded on every personal sheet', pre.length === 5 && pre.every(n => n === 1), pre.join());
 
 // صور الأوراق: الأولى صحيحة كلها، والثانية بثلاثة أخطاء، والرابعة صحيحة (للانقطاع)، والخامسة للكاميرا
 const wrong = (k, n) => k.map((a, i) => (i < n ? (a % 3) + 1 : a));
-const photo = (sid, answers, extra = {}) => page.evaluate(`(${PHOTO})(${JSON.stringify({ svgIndex: svgOf(sid), fill: { answers, model: modelOf(sid) }, ...extra })})`);
+const photo = (sid, answers, extra = {}) => page.evaluate(`(${PHOTO})(${JSON.stringify({ svgIndex: svgOf(sid), fill: { answers }, ...extra })})`);
 const p1 = await photo(S[0], key(modelOf(S[0])));
 const p2 = await photo(S[1], wrong(key(modelOf(S[1])), 3), { rot: -5 });
 const p1b = await photo(S[0], wrong(key(modelOf(S[0])), 1), { rot: 2 });
