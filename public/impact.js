@@ -27,7 +27,7 @@ async function pageList(ctx) {
   const { api, esc, $app, state } = ctx;
   const list = await api('/impact');
   const canManage = ['admin', 'viewer'].includes(state.user.role);
-  $app.innerHTML = `<div class="crumbs"><a href="#/course">الرئيسية</a> ‹ قياس الأثر</div>
+  $app.innerHTML = `<div class="crumbs"><a href="#/course">المقرر</a> ‹ قياس الأثر</div>
     <div class="hero"><div class="hero-ic">${icon('trophy', 52)}<div><h1>قياس الأثر</h1>
       <p class="muted">هل استفاد الطلاب من المنصة؟ أدخل درجات اختبار قبلي واختبار بعدي، فتربطها المنصة بتدريب كل طالب بين الاختبارين وتحللها تحليلًا إحصائيًا منهجيًا.</p></div></div>
       ${canManage ? `<div class="actions no-print"><a class="btn primary" href="#/impact/new">${line('plus', 17)}دراسة أثر جديدة</a></div>` : ''}</div>
@@ -59,7 +59,7 @@ async function pageForm(ctx, id) {
   const codes = chapters.flatMap(c => c.lessons.flatMap(l => l.objectives.map(o => ({ code: o.code, text: o.approvedText || o.originalText }))));
   const itemRow = (it, i) => `<tr><td>س${i + 1}</td><td><input type="number" min="0.5" step="0.5" class="imp-imax" value="${esc(it.max ?? 1)}" aria-label="درجة السؤال ${i + 1}"></td>
     <td><input list="imp-codes" class="imp-iobj" dir="ltr" value="${esc(it.objective || '')}" placeholder="مثل C1-L2-O03" aria-label="هدف السؤال ${i + 1}"></td></tr>`;
-  $app.innerHTML = `<div class="crumbs"><a href="#/course">الرئيسية</a> ‹ <a href="#/impact">قياس الأثر</a> ‹ ${id ? 'تعديل الدراسة' : 'دراسة جديدة'}</div>
+  $app.innerHTML = `<div class="crumbs"><a href="#/course">المقرر</a> ‹ <a href="#/impact">قياس الأثر</a> ‹ ${id ? 'تعديل الدراسة' : 'دراسة جديدة'}</div>
     <div class="hero"><div class="hero-ic">${icon('trophy', 52)}<div><h1>${id ? 'تعديل دراسة الأثر' : 'دراسة أثر جديدة'}</h1>
       <p class="muted">البيانات الأساسية للاختبارين. يمكنك تعديلها لاحقًا.</p></div></div></div>
     <form id="imp-form" class="card">
@@ -158,7 +158,7 @@ async function pageStudy(ctx, id, tab) {
   const s = data.study, k = s.items.length;
   const tabs = [['results', 'النتائج'], ...(s.canImport ? [['data', 'إدخال الدرجات']] : [])];
   if (!tabs.some(t => t[0] === tab)) tab = 'results';
-  $app.innerHTML = `<div class="crumbs"><a href="#/course">الرئيسية</a> ‹ <a href="#/impact">قياس الأثر</a> ‹ ${esc(s.title)}</div>
+  $app.innerHTML = `<div class="crumbs"><a href="#/course">المقرر</a> ‹ <a href="#/impact">قياس الأثر</a> ‹ ${esc(s.title)}</div>
     <div class="hero"><div class="hero-ic">${icon('trophy', 52)}<div><h1>${esc(s.title)}</h1>
       <p class="muted">القبلي ${esc(hijri(s.preDate))} (من ${esc(String(s.preMax))}) ← ${s.postDate ? `البعدي ${esc(hijri(s.postDate))} (من ${esc(String(s.postMax))})` : 'البعدي لم يُحدد بعد'}${k ? ` · ${num(k)} سؤالًا` : ''}</p>
       ${s.note ? `<p class="small muted">${esc(s.note)}</p>` : ''}</div></div>

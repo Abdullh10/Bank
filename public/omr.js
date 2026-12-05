@@ -57,7 +57,7 @@ export async function pageOmr(ctx, id, tab) {
   const { api, esc, $app } = ctx;
   const list = await api('/omr/list');
   $app.innerHTML = `
-    <div class="crumbs"><a href="#/course">الرئيسية</a> ‹ التصحيح الآلي</div>
+    <div class="crumbs"><a href="#/course">المقرر</a> ‹ التصحيح الآلي</div>
     <div class="hero"><div class="hero-ic">${icon('check', 52)}<div><h1>التصحيح الآلي بالكاميرا</h1>
       <p class="muted">أنشئ الاختبار من «منشئ الاختبارات» ثم «حفظ للتصحيح الآلي»، واطبع أوراق الإجابة، وصوّرها بالجوال فتُرصد الدرجات تلقائيًا. الحالات الملتبسة تُحال إليك للمراجعة.</p></div></div></div>
     <div class="actions" style="margin-bottom:1rem"><a class="btn primary" href="#/exam">${icon('exam', 20)}منشئ الاختبارات</a></div>
@@ -75,7 +75,7 @@ async function pageOmrExam(ctx, id, tab) {
   const exam = await api('/omr/exam?id=' + id);
   const tabs = [['paper', 'ورقة الأسئلة'], ['sheets', 'أوراق الإجابة'], ['scan', 'المسح'], ['review', `المراجعة${exam.review ? ` (${exam.review})` : ''}`], ['results', `النتائج (${exam.results})`]];
   $app.innerHTML = `
-    <div class="crumbs no-print"><a href="#/course">الرئيسية</a> ‹ <a href="#/omr">التصحيح الآلي</a> ‹ ${esc(exam.title)}</div>
+    <div class="crumbs no-print"><a href="#/course">المقرر</a> ‹ <a href="#/omr">التصحيح الآلي</a> ‹ ${esc(exam.title)}</div>
     <div class="omr-head"><h1>${esc(exam.title)}</h1>
       <div class="small muted">${exam.items} سؤال اختيار · ${exam.models.length === 1 ? 'نموذج واحد' : exam.models.length + ' نماذج (' + exam.models.map(m => m.label).join('، ') + ')'}
         · درجة السؤال ${fmt(exam.mcqMark)}${exam.essayMax ? ` · المقالي من ${fmt(exam.essayMax)}` : ''}${exam.sections.length ? ' · الشعب: ' + exam.sections.map(esc).join('، ') : ''}

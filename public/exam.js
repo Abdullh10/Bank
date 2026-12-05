@@ -217,7 +217,7 @@ export async function pageExam(ctx) {
   const chk = (name, val, on, label) => `<label class="chk"><input type="checkbox" data-${name}="${esc(val)}" ${on ? 'checked' : ''}> ${esc(label)}</label>`;
 
   $app.innerHTML = `
-    <div class="crumbs no-print"><a href="#/course">الرئيسية</a> ‹ منشئ الاختبارات</div>
+    <div class="crumbs no-print"><a href="#/course">المقرر</a> ‹ منشئ الاختبارات</div>
     <div class="hero no-print"><div class="hero-ic">${icon('exam', 52)}<div><h1>منشئ نماذج الاختبارات</h1>
       <p class="muted">اختر الفصول وعدد الأسئلة ومستواها ونوعها، ثم صدّر الاختبار PDF جاهزًا للطباعة بكليشة المدرسة.</p></div></div></div>
     <div class="grid exam-setup no-print">

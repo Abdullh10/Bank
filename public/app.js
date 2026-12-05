@@ -324,14 +324,14 @@ function chapterCard(c) {
 
 async function pageChapters() {
   const chapters = await api('/chapters');
-  $app.innerHTML = `<div class="crumbs"><a href="#/course">الرئيسية</a> ‹ الفصول</div>
+  $app.innerHTML = `<div class="crumbs"><a href="#/course">المقرر</a> ‹ الفصول</div>
     <div class="hero"><div class="hero-ic">${icon('chapters', 52)}<div><h1>${state.course?.kind === 'tahsili' ? 'مواد الاختبار ووحداتها' : 'فصول المقرر'}</h1><p class="muted">مرتبة وفق ملف أهداف المقرر المعتمد في المشروع.</p></div></div></div>
     <div class="grid cards">${chapters.map(chapterCard).join('')}</div>`;
 }
 
 async function pageChapter(n) {
   const ch = await api('/chapters/' + n);
-  $app.innerHTML = `<div class="crumbs"><a href="#/course">الرئيسية</a> ‹ <a href="#/chapters">الفصول</a> ‹ ${chWord()} ${ch.number}</div>
+  $app.innerHTML = `<div class="crumbs"><a href="#/course">المقرر</a> ‹ <a href="#/chapters">الفصول</a> ‹ ${chWord()} ${ch.number}</div>
     <div class="hero"><div class="hero-ic">${icon(CHAPTER_ICONS[ch.number] || 'chapters', 52)}<div><h1>${chWord()} ${ch.number}: ${esc(ch.title)}</h1></div></div></div>
     ${ch.lessons.map(l => `
       <section class="card lesson" id="lesson-${l.number}">
@@ -379,7 +379,7 @@ async function pageObjective(code) {
   const active = q => !q.excluded;
   const idx = data.lessonNav.indexOf(o.code);
   $app.innerHTML = `
-    <div class="crumbs"><a href="#/course">الرئيسية</a> ‹ <a href="#/chapter/${o.chapter.number}">${chWord()} ${o.chapter.number}: ${esc(o.chapter.title)}</a>
+    <div class="crumbs"><a href="#/course">المقرر</a> ‹ <a href="#/chapter/${o.chapter.number}">${chWord()} ${o.chapter.number}: ${esc(o.chapter.title)}</a>
       ‹ <a href="#/chapter/${o.chapter.number}">الدرس ${o.chapter.number}-${o.lesson.number}: ${esc(o.lesson.title)}</a></div>
     <div class="print-only"><h2>${esc(o.chapter.title)} — ${esc(o.lesson.title)}</h2></div>
     <div class="hero">
@@ -821,7 +821,7 @@ async function pageBank() {
   const f = (k, label, opts) => `<div><label for="f-${k}">${label}</label><select id="f-${k}" data-f="${k}"><option value="">الكل</option>
     ${opts.map(([v, t]) => `<option value="${esc(v)}" ${String(bankFilter[k] || '') === String(v) ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></div>`;
   const countText = () => `${res.questions.length} سؤالًا ${state.selection.size ? `· المحدد للاختبار: ${state.selection.size}` : ''}`;
-  $app.innerHTML = `<div class="crumbs no-print"><a href="#/course">الرئيسية</a> ‹ بنك الأسئلة</div>
+  $app.innerHTML = `<div class="crumbs no-print"><a href="#/course">المقرر</a> ‹ بنك الأسئلة</div>
     <div class="hero no-print"><div class="hero-ic">${icon('bank', 52)}<div><h1>بنك الأسئلة</h1><p class="muted">بحث وتصفية وإنشاء أوراق أسئلة لهدف أو درس أو فصل أو اختبار شامل.</p></div></div>
       <div class="actions">${isReviewer() ? (state.supabase
         ? `<button class="btn" data-export="questions">تصدير الأسئلة CSV</button><button class="btn" data-export="objectives">تصدير الأهداف CSV</button>`
@@ -941,7 +941,7 @@ async function pageReports() {
   const o = s.objectives, q = s.questions;
   const maxLevel = Math.max(1, ...s.levels.map(l => l.n));
   const maxCh = Math.max(1, ...s.byChapter.map(c => c.questions));
-  $app.innerHTML = `<div class="crumbs"><a href="#/course">الرئيسية</a> ‹ التقارير</div>
+  $app.innerHTML = `<div class="crumbs"><a href="#/course">المقرر</a> ‹ التقارير</div>
     <div class="hero"><div class="hero-ic">${icon('reports', 52)}<div><h1>التقارير والمؤشرات</h1>
     <p class="muted">تُحسب كل الأرقام لحظيًا من قاعدة البيانات.</p></div></div></div>
     <div class="grid kpi">${kpi(o.n, 'إجمالي الأهداف', 'objectives')}${kpi(o.reviewed || 0, 'أهداف روجعت', 'shield', 'navy')}${kpi(o.approved || 0, 'أهداف معتمدة', 'check')}
@@ -1047,9 +1047,9 @@ async function route() {
   setDrawer(false);
   const hash = location.hash.replace(/^#/, '') || '/';
   const [, page, arg] = hash.split('/');
-  document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('active',
-    a.dataset.nav === (page || 'home') || (a.dataset.nav === 'chapters' && ['chapter', 'objective'].includes(page))
-    || (a.dataset.nav === 'students' && page === 'team') || (a.dataset.nav === 'home' && ['course', 'subject', 'compare'].includes(page))));
+  subtabsFor = null;
+  const navKey = NAV_OF[page] || page || 'home';
+  document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === navKey));
   document.body.classList.remove('print-student', 'print-teacher', 'exam-printing', 'xprint-student', 'xprint-key', 'xprint-all');
   // المنصة مغلقة: بلا دخول تظهر صفحة الدخول فقط، والحساب غير المفعّل يرى رسالة الانتظار.
   const locked = !state.user || state.user.role === 'pending';
@@ -1063,8 +1063,9 @@ async function route() {
     a.hidden = !(p === 'student' ? isStudent && (!['rank', 'balance', 'inbox'].includes(a.dataset.nav) || state.supabase)
       && (a.dataset.nav !== 'tahsili' || (state.user.courses || []).some(c => c.kind === 'tahsili'))
       && (a.dataset.nav !== 'prep' || (state.supabase && prepOpen))
-      : p === 'staff' ? !isStudent : can(p) && (state.supabase || !(SUPABASE_ONLY.includes(p) || ['grades', 'comms', 'prep'].includes(a.dataset.nav))) && (!['comms', 'prep'].includes(a.dataset.nav) || ['admin', 'viewer'].includes(role)));
+      : p === 'staff' ? !isStudent : staffAllowed(a.dataset.nav, p));
   });
+  subtabsFor = isStudent ? null : page;
   const ctx = { api, esc, fail, toast, $app, state, done: () => route() };
   if (isStudent) {
     if (state.supabase && page !== 'inbox') refreshInboxBadge();
@@ -1163,6 +1164,39 @@ function homeTop(withTotals) {
 
 // صفحات تعمل على قاعدة Supabase فقط (لا يوفرها الخادم المحلي القديم)
 const SUPABASE_ONLY = ['notes', 'impact', 'omr'];
+// هل يفتح حساب الفريق هذا القسم؟ (نفس شروط الموجّه؛ تُستعمل للقائمة وللتبويبات)
+function staffAllowed(nav, perm) {
+  return can(perm) && (state.supabase || !(SUPABASE_ONLY.includes(perm) || ['grades', 'comms', 'prep'].includes(nav)))
+    && (!['comms', 'prep'].includes(nav) || ['admin', 'viewer'].includes(state.user?.role));
+}
+
+// ---------- أقسام مدمجة: صفحات متقاربة تظهر تبويبات داخل قسم واحد في القائمة ----------
+// كل تبويب يبقى بمساره القديم (#/notes، #/grades، #/prep...) فلا تنكسر الروابط المحفوظة.
+const SECTIONS = {
+  bank: { label: 'أقسام بنك الأسئلة', tabs: [['bank', 'الأسئلة', 'bank', 'bank'], ['notes', 'ملاحظات المراجعة', 'notes', 'notes']] },
+  progress: { label: 'أقسام متابعة الطلاب', tabs: [['progress', 'تقدم الطلاب', 'progress', 'progress'], ['grades', 'رصيد الدرجات', 'coin', 'progress']] },
+  comms: { label: 'أقسام التواصل والمهام', tabs: [['comms', 'الرسائل والمهام', 'mail', 'progress'], ['prep', 'الاستعداد للاختبار', 'objectives', 'progress']] },
+};
+// الصفحة ← عنصر القائمة الذي يضيء لها
+const NAV_OF = { notes: 'bank', grades: 'progress', prep: 'comms', chapters: 'course', chapter: 'course', objective: 'course',
+  team: 'students', subject: 'home', compare: 'home' };
+let subtabsFor = null;
+function subtabsHtml(page) {
+  const sec = SECTIONS[NAV_OF[page] || page];
+  if (!sec || !sec.tabs.some(t => t[0] === page)) return '';
+  const tabs = sec.tabs.filter(([nav, , , perm]) => staffAllowed(nav, perm));
+  if (tabs.length < 2) return '';
+  return `<div class="seg subtabs no-print" role="tablist" aria-label="${sec.label}">${tabs.map(([nav, t, ic]) =>
+    `<a class="btn ${nav === page ? 'on' : ''}" href="#/${nav}" role="tab" aria-selected="${nav === page}">${icon(ic, 22)}${t}</a>`).join('')}</div>`;
+}
+// الصفحات تعيد رسم نفسها بعد الحفظ والتصفية؛ فيُعاد وضع التبويبات أعلاها كلما استُبدل محتواها
+new MutationObserver(() => {
+  if (!subtabsFor || $app.querySelector(':scope > .subtabs')) return;
+  const html = subtabsHtml(subtabsFor);
+  if (!html) return;
+  const crumbs = $app.querySelector(':scope > .crumbs');
+  if (crumbs) crumbs.insertAdjacentHTML('afterend', html); else $app.insertAdjacentHTML('afterbegin', html);
+}).observe($app, { childList: true });
 window.addEventListener('hashchange', route);
 
 // القائمة الجانبية: تُفتح بزر الثلاث شرطات، وتُغلق بالاختيار أو بالخلفية أو بزر الإغلاق أو بـ Esc.

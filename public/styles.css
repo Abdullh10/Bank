@@ -1927,3 +1927,8 @@ table.cmp td small { font-weight: 500; color: var(--ink-2); font-size: .8rem; }
 }
 @media (prefers-reduced-motion: reduce) { .qa-card:hover { transform: none; } }
 @media (max-width: 640px) { .brand em { display: none; } }
+
+/* ---------- تبويبات الأقسام المدمجة (البنك | الملاحظات، المتابعة | الرصيد، التواصل | الاستعداد) ---------- */
+.subtabs { display: flex; width: fit-content; max-width: 100%; overflow-x: auto; margin: 0 0 1rem; scrollbar-width: none; }
+.subtabs::-webkit-scrollbar { display: none; }
+.subtabs a.btn { white-space: nowrap; flex: none; }
