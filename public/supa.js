@@ -279,6 +279,8 @@ export async function supaApi(path, { method = 'GET', body = {} } = {}) {
       p_coupon_max: body.couponMax ? Number(body.couponMax) : null, p_coupon_quota: body.couponQuota !== undefined && body.couponQuota !== '' ? Number(body.couponQuota) : null });
   if (p === '/teacher/progress') return rpc('teacher_progress', { p_section: f.section || null, p_course: course });
   if (p === '/teacher/quality') return rpc('teacher_training_quality', { p_course: course });
+  // رئيسية المعلم: كل الأرقام في استدعاء واحد (supabase/staff-home-2026-12-05.sql)
+  if (p === '/staff/home') return rpc('staff_home_summary', { p_course: course });
   if (p === '/admin/rank/term') return method === 'GET' ? rpc('admin_get_rank_term') : rpc('admin_start_new_term', { p_note: body.note ?? null });
   if (p === '/admin/students') return rpc('admin_list_students');
   if (p === '/admin/students/update') {
