@@ -1932,3 +1932,23 @@ table.cmp td small { font-weight: 500; color: var(--ink-2); font-size: .8rem; }
 .subtabs { display: flex; width: fit-content; max-width: 100%; overflow-x: auto; margin: 0 0 1rem; scrollbar-width: none; }
 .subtabs::-webkit-scrollbar { display: none; }
 .subtabs a.btn { white-space: nowrap; flex: none; }
+
+/* ---------- ملاءمة الأجهزة: لابتوب، آيباد، جوال ---------- */
+/* بطاقات الأرقام: الصف الأخير يتمدد بدل بطاقة يتيمة صغيرة (5 بطاقات على الآيباد = 4 + 1 بعرض الصف) */
+@media (min-width: 641px) {
+  .grid.kpi { display: flex; flex-wrap: wrap; }
+  .grid.kpi > * { flex: 1 1 170px; min-width: 0; }
+}
+@media (max-width: 640px) {
+  /* عمودان، والبطاقة الأخيرة المفردة بعرض الصف */
+  .grid.kpi > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  /* تصفية البنك: الفصل والدرس والبحث بعرض كامل، وبقية القوائم عمودان */
+  .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filters > :has(#f-chapter), .filters > :has(#f-lesson), .filters > :has(#f-q), .filters > .actions { grid-column: 1 / -1; }
+}
+/* اللمس (آيباد وجوال): مربعات الاختيار وأزرار الاختيار أكبر لتُصاب بالإصبع، والخط لا يقل عن 16px فلا يكبّر iOS الصفحة عند الكتابة */
+@media (pointer: coarse) {
+  input[type="checkbox"], input[type="radio"] { width: 1.45rem; height: 1.45rem; flex: none; }
+  input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: max(16px, 1em); }
+  .crumbs a { display: inline-block; padding-block: .3rem; }
+}
