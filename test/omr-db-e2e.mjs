@@ -1,6 +1,7 @@
 // اختبار طبقة قاعدة بيانات التصحيح الآلي (OMR) على PostgreSQL محلية عليها مخطط auth مبسّط ثم schema.sql وملفات البيانات.
 // التشغيل: PGURL=postgres://postgres@localhost:54329/sbtest PG_MODULE=<مجلد فيه حزمة pg> node test/omr-db-e2e.mjs
 // كل الاستدعاءات بدور authenticated كما في Supabase، فتُختبر الصلاحيات والقيود فعليًا. ينظّف بياناته التجريبية في البداية.
+import { isDeepStrictEqual } from 'node:util';
 import { createRequire } from 'node:module';
 const pg = createRequire(process.env.PG_MODULE + '/')('pg');
 const pool = new pg.Pool({ connectionString: process.env.PGURL });
@@ -65,8 +66,14 @@ ok('bad permutation rejected', await fails(() => call(T, 'omr_save_exam', { p: {
 ok('models must share questions', await fails(() => call(T, 'omr_save_exam', { p: { title: 'اختبار', models: [models[0], { label: 'ب', items: models[1].items.slice(1).concat(models[1].items[1]) }] }, p_course: 1 })));
 const other = (await q1(`select q.id from questions q join objectives o on o.id=q.objective_id join lessons l on l.id=o.lesson_id join chapters c on c.id=l.chapter_id where c.course_id <> 1 and q.type='mcq' limit 1`))[0];
 if (other) ok('question from another course rejected', await fails(() => call(T, 'omr_save_exam', { p: { title: 'اختبار', models: [{ items: [{ q: other.id }] }] }, p_course: 1 })));
-const examId = await call(T, 'omr_save_exam', { p: { title: 'اختبار OMR تجريبي', mcqMark: 2, essayMax: 10, models, seed: 42 }, p_course: 1 });
+const paper = { v: 1, total: 20, header: { school: 'مدرسة تجريبية' }, models: [{ name: 'أ', mcq: [], essay: [] }] };
+const examId = await call(T, 'omr_save_exam', { p: { title: 'اختبار OMR تجريبي', mcqMark: 2, essayMax: 10, models, seed: 42, paper }, p_course: 1 });
 ok('exam saved', Number(examId) > 0, 'id ' + examId);
+ok('question paper saved with exam and returned to owner', isDeepStrictEqual(await call(T, 'omr_get_paper', { p_exam: examId }), paper));
+ok('admin can read the paper', (await call(OWNER, 'omr_get_paper', { p_exam: examId }))?.header?.school === 'مدرسة تجريبية');
+ok('other teacher cannot read the paper', await fails(() => call(T2, 'omr_get_paper', { p_exam: examId }), /لمعلم آخر/));
+ok('student cannot read the paper', await fails(() => call(S[0], 'omr_get_paper', { p_exam: examId })));
+ok('paper table closed to direct access', await fails(async () => { const c = await pool.connect(); try { await c.query('begin'); await c.query('set local role authenticated'); await c.query('select * from public.omr_exam_papers'); } finally { await c.query('rollback'); c.release(); } }, /permission denied/));
 const snap = await q1(`select model_index, position, correct_position from omr_model_items where exam_id = $1 order by 1, 2`, [examId]);
 ok('frozen key model A', JSON.stringify(snap.filter(r => r.model_index === 1).map(r => r.correct_position)) === JSON.stringify(keyA));
 ok('frozen key model B', JSON.stringify(snap.filter(r => r.model_index === 2).map(r => r.correct_position)) === JSON.stringify(keyB));

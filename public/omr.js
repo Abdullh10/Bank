@@ -5,6 +5,7 @@ import { LETTERS, TEMPLATE, usernameOf } from './omr-template.js';
 import { sheetSvg, codesListHtml, printPages, quarterFits } from './omr-sheets.js';
 import { loadQrGenerator } from './omr-qr.js';
 import { mountScanner, stopScanner, REASONS, answerText } from './omr-scan.js';
+import { mountPapers, paperSnapshot, examFromSnapshot, optsFromSnapshot } from './exam.js';
 import { loadXlsx } from './staff.js';
 
 const ttl = (ic, html, tag = 'h2', size = 30) => `<${tag} class="ttl">${icon(ic, size)}<span>${html}</span></${tag}>`;
@@ -30,7 +31,7 @@ export async function openSaveDialog(ctx, { exam, header, opts }) {
     <label for="omr-title">عنوان الاختبار</label><input id="omr-title" value="${esc(title)}" maxlength="160">
     ${sections.length ? `<h3 style="margin-top:.8rem">الشعب <span class="small muted">(بلا تحديد = كل طلابك في المقرر)</span></h3>
       <div class="chk-grid">${sections.map(s => `<label class="chk"><input type="checkbox" data-sec="${esc(s)}"> ${esc(s)}</label>`).join('')}</div>` : ''}
-    <p class="small muted" style="margin-top:.8rem">اطبع نسخ الأسئلة كالمعتاد؛ وأوراق الإجابة تُطبع من صفحة الاختبار بعد الحفظ.</p>`,
+    <p class="small muted" style="margin-top:.8rem">تُحفظ معه ورقة الأسئلة نفسها (نسخة الطالب ومفتاح الإجابة)، فتطبعها أو تحملها لاحقًا من تبويب «ورقة الأسئلة» في صفحة الاختبار. وأوراق الإجابة تُطبع من الصفحة نفسها.</p>`,
   '<button type="button" class="primary" id="omr-save">حفظ</button>');
   dlg.querySelector('#omr-save').onclick = async e => {
     const b = e.currentTarget; if (b.disabled) return; b.disabled = true;
@@ -40,6 +41,8 @@ export async function openSaveDialog(ctx, { exam, header, opts }) {
         sections: [...dlg.querySelectorAll('[data-sec]:checked')].map(i => i.dataset.sec),
         header: { school: header.school, subject: header.subject, grade: header.grade, year: header.year, date: header.date },
         models: exam.models.map(m => ({ label: m.name, items: m.mcq.map(x => ({ q: x.q.id, order: x.order })) })),
+        // نسخة ورقة الأسئلة (الطالب والمفتاح) لإعادة طباعتها من صفحة الاختبار
+        paper: paperSnapshot({ exam, header, opts }),
       };
       const r = await api('/omr/save', { method: 'POST', body, keep: true });
       dlg.close(); toast('حُفظ الاختبار للتصحيح الآلي');
@@ -70,7 +73,7 @@ export async function pageOmr(ctx, id, tab) {
 async function pageOmrExam(ctx, id, tab) {
   const { api, esc, $app } = ctx;
   const exam = await api('/omr/exam?id=' + id);
-  const tabs = [['sheets', 'أوراق الإجابة'], ['scan', 'المسح'], ['review', `المراجعة${exam.review ? ` (${exam.review})` : ''}`], ['results', `النتائج (${exam.results})`]];
+  const tabs = [['paper', 'ورقة الأسئلة'], ['sheets', 'أوراق الإجابة'], ['scan', 'المسح'], ['review', `المراجعة${exam.review ? ` (${exam.review})` : ''}`], ['results', `النتائج (${exam.results})`]];
   $app.innerHTML = `
     <div class="crumbs no-print"><a href="#/course">الرئيسية</a> ‹ <a href="#/omr">التصحيح الآلي</a> ‹ ${esc(exam.title)}</div>
     <div class="omr-head"><h1>${esc(exam.title)}</h1>
@@ -87,7 +90,25 @@ async function pageOmrExam(ctx, id, tab) {
   }
   if (tab === 'review') return tabReview(c);
   if (tab === 'results') return tabResults(c);
+  if (tab === 'paper') return tabPaper(c);
   return tabSheets(c);
+}
+
+// ---------- ورقة الأسئلة المحفوظة مع الاختبار ----------
+async function tabPaper(c) {
+  const { api, esc, exam, body, toast, fail, $app } = c;
+  const snap = await api('/omr/paper?id=' + exam.id);
+  if (!snap) {
+    body.innerHTML = `<div class="notice">هذا الاختبار حُفظ قبل إتاحة حفظ ورقة الأسئلة معه، فلا توجد نسخة منها هنا.
+      لإعادة إنشائها بالأسئلة نفسها: افتح «منشئ الاختبارات» بالإعدادات نفسها و«رقم الاختيار» نفسه${exam.seed ? ` (${esc(String(exam.seed))})` : ''}.</div>`;
+    return;
+  }
+  body.innerHTML = `<p class="small muted no-print">ورقة الأسئلة كما حُفظت مع الاختبار (${exam.models.length === 1 ? 'نموذج واحد' : exam.models.length + ' نماذج'})، بالترتيب والبدائل والمفتاح الذي يُصحَّح به آليًا.</p>`;
+  // حاوية الطباعة مباشرة تحت main لتعمل قواعد طباعة الاختبار نفسها
+  $app.querySelector('#x-output')?.remove();
+  const out = Object.assign(document.createElement('div'), { id: 'x-output' });
+  $app.append(out);
+  mountPapers(out, { exam: examFromSnapshot(snap), header: snap.header || {}, opts: optsFromSnapshot(snap), hasAnswers: true, esc, toast, fail });
 }
 
 // ---------- أوراق الإجابة ----------
