@@ -1042,6 +1042,7 @@ async function route() {
   const navKey = NAV_OF[page] || page || 'home';
   document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === navKey));
   document.body.classList.remove('print-student', 'print-teacher', 'exam-printing', 'xprint-student', 'xprint-key', 'xprint-all');
+  document.querySelector('.papers-paged')?.remove();
   // المنصة مغلقة: بلا دخول تظهر صفحة الدخول فقط، والحساب غير المفعّل يرى رسالة الانتظار.
   const locked = !state.user || state.user.role === 'pending';
   document.body.classList.toggle('locked', locked);

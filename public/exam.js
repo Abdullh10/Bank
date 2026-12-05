@@ -1,4 +1,5 @@
 // منشئ نماذج الاختبارات: اختيار الفصول والعدد والمستوى والنوع، ونماذج متعددة، وكليشة المدرسة، وتصدير PDF عبر الطباعة.
+import { paginatePapers, isWebKit, setPageRule } from './paginate.js';
 import { icon } from './icons.js';
 import { qImages, okImage } from './media.js';
 const ttl = (ic, html, tag = 'h2', size = 30) => `<${tag} class="ttl">${icon(ic, size)}<span>${html}</span></${tag}>`;
@@ -603,6 +604,10 @@ export function mountPapers(out, { exam: ex, header: h, opts: o, hasAnswers, esc
   out.querySelectorAll('[data-xprint]').forEach(b => b.onclick = () => {
     document.body.classList.remove('xprint-student', 'xprint-key', 'xprint-all');
     document.body.classList.add('exam-printing', 'xprint-' + b.dataset.xprint);
+    // صفحات بترقيم مستقل لكل نموذج، وهامش صفر فلا يضيف المتصفح الرابط والتاريخ وترقيمه
+    const paged = paginatePapers(out);
+    paged?.classList.toggle('pp-webkit', isWebKit());
+    setPageRule(true);
     window.print();
   });
   if (onSwap) out.querySelectorAll('.set-student .paper:first-child [data-swap]').forEach(li => li.onclick = () => onSwap(li.dataset.swap));
@@ -615,4 +620,8 @@ export function mountPapers(out, { exam: ex, header: h, opts: o, hasAnswers, esc
   });
 }
 
-window.addEventListener('afterprint', () => document.body.classList.remove('exam-printing', 'xprint-student', 'xprint-key', 'xprint-all'));
+window.addEventListener('afterprint', () => {
+  document.body.classList.remove('exam-printing', 'xprint-student', 'xprint-key', 'xprint-all');
+  setPageRule(false);
+  document.querySelector('.papers-paged')?.remove();
+});
