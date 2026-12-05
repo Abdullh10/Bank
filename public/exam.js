@@ -1,5 +1,5 @@
 // منشئ نماذج الاختبارات: اختيار الفصول والعدد والمستوى والنوع، ونماذج متعددة، وكليشة المدرسة، وتصدير PDF عبر الطباعة.
-import { paginatePapers, printMode, setPageRule } from './paginate.js';
+import { paginatePapers, printMode, setPageRule, studentPages } from './paginate.js';
 import { icon } from './icons.js';
 import { qImages, okImage } from './media.js';
 const ttl = (ic, html, tag = 'h2', size = 30) => `<${tag} class="ttl">${icon(ic, size)}<span>${html}</span></${tag}>`;
@@ -529,13 +529,7 @@ export function mountPapers(out, { exam: ex, header: h, opts: o, hasAnswers, esc
     </article>`;
 
   // ---------- ملاءمة صفحات A4 ----------
-  // ارتفاع محتوى صفحة A4 بعد الهوامش (297 − 10 − 14 مم) بالبكسل، مع هامش أمان لأن الأسئلة لا تنقسم بين الصفحات
-  const PAGE_PX = (273 * 96) / 25.4 * 0.95;
   const DENSITIES = ['', 'dense-1', 'dense-2'];
-  const pagesOf = paper => {
-    const cs = getComputedStyle(paper);
-    return (paper.scrollHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) / PAGE_PX;
-  };
   // سطر واحد: يصغّر الخط تدريجيًا حتى يتسع النص في عرضه (لا يقل عن min نقطة). يعيد true إن اتسع.
   const fitLine = (el, min = 8) => {
     el.style.fontSize = ''; el.style.whiteSpace = 'nowrap';
@@ -554,18 +548,19 @@ export function mountPapers(out, { exam: ex, header: h, opts: o, hasAnswers, esc
     if (document.fonts?.ready) await document.fonts.ready.catch(() => {});
     const papers = [...out.querySelectorAll('.paper')];
     const setLevel = lv => papers.forEach(p => { p.classList.remove('dense-1', 'dense-2'); if (DENSITIES[lv]) p.classList.add(DENSITIES[lv]); });
-    const maxPages = () => Math.max(...papers.filter(p => p.closest('.set-student')).map(pagesOf));
+    // عدد الصفحات بالتقسيم الفعلي للطباعة (الأسئلة لا تنقسم بين صفحتين)، لا بتقدير الارتفاع الكلي
+    const maxPages = async () => { fitLines(papers); return studentPages(out); };
     let level = 0;
     if (o.density === 'compact') level = 2;
     else if (o.density === 'auto') {
       // أخف تنسيق يجعل الورقة صفحتين أو أقل؛ وإن تعذّر يبقى التنسيق الذي يقلل عدد الصفحات أكثر
-      const tries = [0, 1, 2].map(lv => { setLevel(lv); return { lv, pages: Math.ceil(maxPages()) }; });
+      const tries = [];
+      for (const lv of [0, 1, 2]) { setLevel(lv); tries.push({ lv, pages: await maxPages() }); if (tries[tries.length - 1].pages <= 2) break; }
       const fit = tries.find(t => t.pages <= 2);
       level = fit ? fit.lv : tries.reduce((a, b) => (b.pages < a.pages ? b : a)).lv;
     }
     setLevel(level);
-    fitLines(papers);
-    const n = Math.max(1, Math.ceil(maxPages()));
+    const n = Math.max(1, await maxPages());
     const st = status;
     if (st && !st.textContent.includes('الطباعة:')) st.textContent += ` · الطباعة: ${n === 1 ? 'صفحة واحدة' : n === 2 ? 'صفحتان' : n + ' صفحات'} لكل نموذج${level ? ' (تنسيق مضغوط)' : ''}`;
   };

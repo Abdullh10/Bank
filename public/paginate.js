@@ -9,7 +9,9 @@ const MM = 96 / 25.4;
 // fixed: هامش الطباعة صفر (Chrome وEdge وFirefox)، فالصفحة A4 كاملة بحشوة 10 مم ورقمها في أسفلها؛ المحتوى حتى 273 مم بعرض 190 مم.
 // flow: Safari وكل متصفحات iPhone/iPad تتجاهل الهامش الصفري وتضيف هوامشها وترويستها، فلا تُثبَّت الصفحة بارتفاع
 //       (كان يفيض فتظهر صفحات فارغة)؛ يُترك للمتصفح هامشه، ويُقلَّل المحتوى (235 مم بعرض 180 مم) ليتسع دائمًا، والرقم تحته.
-const MODES = { fixed: { h: 273, w: 190 }, flow: { h: 235, w: 180 } };
+// التقسيم واحد في الوضعين (273 × 190 مم) فتكون صفحات النموذج نفسها في كل متصفح، وتطابق تقدير «صفحتان قدر الإمكان»؛
+// وفي flow تُصغَّر الصفحة كلها بنسبة 235/273 (zoom) لتتسع داخل هوامش Safari بدل تقصير الصفحة (كان يزيد عدد الصفحات).
+const MODES = { fixed: { h: 273, w: 190, zoom: 1 }, flow: { h: 273, w: 190, zoom: 235 / 273 } };
 let CONTENT_H = MODES.fixed.h * MM;
 
 // وحدات الورقة بالترتيب: كل ابن مباشر للورقة، إلا القوائم والأقسام فتُفتح إلى عناصرها
@@ -82,6 +84,7 @@ export async function paginatePapers(out, mode = 'fixed') {
   if (imgs.length) await Promise.race([Promise.all(imgs.map(i => i.decode().catch(() => {}))), new Promise(r => setTimeout(r, 3000))]);
   document.body.classList.add('pp-measuring');
   const paged = Object.assign(document.createElement('div'), { className: 'papers-paged pp-' + mode });
+  if (MODES[mode].zoom !== 1) paged.style.setProperty('--pp-zoom', MODES[mode].zoom.toFixed(3));
   for (const set of meas.querySelectorAll('.set-student, .set-key')) {
     const box = Object.assign(document.createElement('div'), { className: set.className });
     for (const paper of set.querySelectorAll(':scope > .paper')) {
@@ -128,3 +131,20 @@ export function setPageRule(mode) {
 
 /** وضع الصفحة المناسب لهذا المتصفح */
 export const printMode = () => (isWebKit() || !('adoptedStyleSheets' in document) ? 'flow' : 'fixed');
+
+/** عدد صفحات الطباعة لأطول نسخة طالب في out (بالتقسيم نفسه المستخدم عند الطباعة)؛ لاختيار التنسيق «صفحتان قدر الإمكان». */
+export async function studentPages(out) {
+  const papers = [...out.querySelectorAll('.set-student > .paper')];
+  if (!papers.length) return 0;
+  CONTENT_H = MODES.fixed.h * MM;
+  const meas = Object.assign(document.createElement('div'), { className: 'pp-measure' });
+  meas.style.width = MODES.fixed.w + 'mm';
+  const box = Object.assign(document.createElement('div'), { className: 'papers' }), set = Object.assign(document.createElement('div'), { className: 'set-student' });
+  papers.forEach(p => set.append(p.cloneNode(true)));
+  box.append(set); meas.append(box); document.body.append(meas);
+  const imgs = [...meas.querySelectorAll('img')].filter(i => !i.complete);
+  if (imgs.length) await Promise.race([Promise.all(imgs.map(i => i.decode().catch(() => {}))), new Promise(r => setTimeout(r, 3000))]);
+  document.body.classList.add('pp-measuring');
+  try { return Math.max(...[...set.children].map(p => pagesOf(p).length)); }
+  finally { meas.remove(); document.body.classList.remove('pp-measuring'); }
+}
