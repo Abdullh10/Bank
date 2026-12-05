@@ -5,9 +5,11 @@ import { similarPairs } from './validate.js';
 import { pageStudentHome, pageStudentHistory, pageStudentRank, pageStudentBalance, pageStudentInbox, pageStudentPrep, pageStudentConfirm, resetStudentSession } from './student.js';
 import { pageTeacherProgress, pageTeacherGrades, pageTeacherComms, pageTeacherPrep, pageAdminStudents, pageAdminTeam, pageAdminSettings, resetStaffState } from './staff.js';
 import { pageDashboard } from './dashboard.js';
+import { pageTeacherHome, resetTeacherHome } from './teacher-home.js';
 import { pageImpact } from './impact.js';
 import { pageNotes, notesCard, noteDialog, resetNotesState } from './notes.js';
-import { PERMS, ROLE_NAMES } from './roles.js';
+import { PERMS, ROLE_NAMES, shortName, staffName } from './roles.js';
+import { dailyLine } from './daily.js';
 import { pageCourses, pickCourse, rememberCourse, courseLine } from './courses.js';
 import { pageSubjects, pageSubject, pageCompare, renderContext, pushRecent } from './subjects.js';
 import { icon, line, hydrateIcons, CHAPTER_ICONS } from './icons.js';
@@ -249,8 +251,10 @@ function renderUserbox() {
   showCourseLine();
   const box = document.getElementById('userbox');
   if (state.user) {
-    box.innerHTML = `<span class="avatar" aria-hidden="true">${esc((state.user.displayName || '؟').trim().charAt(0))}</span>
-      <span class="who"><b>${esc(state.user.displayName)}</b><span>${ROLE_NAMES[state.user.role] || ''}</span></span>
+    const u = state.user, short = shortName(u.displayName) || u.displayName || '؟';
+    const shown = ['student', 'pending'].includes(u.role) ? u.displayName : staffName(u.displayName) || u.displayName;
+    box.innerHTML = `<span class="avatar" aria-hidden="true">${esc(short.trim().charAt(0))}</span>
+      <span class="who"><b title="${esc(u.displayName)}">${esc(shown)}</b><span>${ROLE_NAMES[state.user.role] || ''}</span></span>
       <button type="button" id="logout" title="تسجيل الخروج">${line('logout', 17)}<span>خروج</span></button>`;
     box.querySelector('#logout').onclick = async () => { state.user = null; await apiRaw('/logout', { method: 'POST' }).catch(() => {}); signedOut(); };
   } else {
@@ -285,27 +289,14 @@ async function pageHome() {
       ${kpi(s.chapters, 'فصول', 'chapters')}${kpi(s.lessons, 'دروس', 'lessons')}${kpi(o.n, 'هدفًا تعليميًا', 'objectives')}
       ${kpi(q.mcq || 0, 'سؤال اختيار من متعدد', 'mcq')}${noEssay() ? '' : kpi(q.essay || 0, 'سؤالًا مقاليًا', 'essay')}
     </div>
-    <div class="grid cards" style="margin-top:1rem">
-      <div class="card">
-        ${ttl('shield', 'مؤشرات المراجعة')}
-        <div class="levels">
-          ${progress('الأهداف التي روجعت', o.reviewed, o.n)}
-          ${progress('الأهداف المعتمدة', o.approved, o.n, 'ok')}
-          ${progress('الأسئلة التي روجعت', q.reviewed, q.n)}
-          ${progress('الأسئلة المعتمدة', q.approved, q.n, 'ok')}
-        </div>
-        <p class="small muted" style="margin-top:.6rem">تُحسب المؤشرات مباشرة من قاعدة البيانات، ولا يدخل في مؤشرات الاعتماد إلا ما اعتمده ${internalView() ? 'مراجع بشري' : 'مالك المشروع'}.</p>
+    <section class="card course-status" style="margin-top:1rem">
+      <div class="section-title">${ttl('shield', 'حالة المقرر')}${can('dashboard') ? `<a class="see-all" href="#/reports">كل المؤشرات ${line('next', 16)}</a>` : ''}</div>
+      <div class="levels">
+        ${progress('الأهداف المعتمدة', o.approved, o.n, 'ok')}
+        ${progress('الأسئلة المعتمدة', q.approved, q.n, 'ok')}
+        ${progress('أهداف اكتملت أسئلتها المعتمدة', s.coverage.approved_complete, o.n, 'ok')}
       </div>
-      <div class="card">
-        ${ttl('pie', 'التغطية التقويمية')}
-        <div class="levels">
-          ${progress('أهداف بلغت العدد المطلوب من الأسئلة (7 + 3)', s.coverage.complete, o.n)}
-          ${progress('أهداف اكتملت أسئلتها المعتمدة', s.coverage.approved_complete, o.n, 'ok')}
-          ${progress('محتوى مكمّل للكتاب المدرسي معتمد', s.supplements.approved, s.supplements.n, 'ok')}
-        </div>
-        <p class="small muted" style="margin-top:.6rem">اكتمل بنك الأسئلة لجميع الأهداف. اعتُمدت الأسئلة بقرار مالك المشروع دون مراجعة تفصيلية لكل سؤال، والتفاصيل في سجل كل سؤال.</p>
-      </div>
-    </div>
+    </section>
     <div class="section-title">${ttl('chapters', 'الفصول')}<a class="see-all" href="#/chapters">عرض الكل ${line('next', 16)}</a></div>
     <div class="grid cards">${chapters.map(chapterCard).join('')}</div>`;
 }
@@ -360,7 +351,7 @@ const objState = { mode: 'test', answers: {} };
 
 // الخروج (أو انتهاء الجلسة): تُمسح كل حالة المستخدم السابق من الجهاز قبل عرض صفحة الدخول.
 function signedOut() {
-  resetStudentSession(); prepOpen = false; prepAt = 0; resetExam(); resetStaffState(); resetNotesState(); bankCache = null;
+  resetStudentSession(); prepOpen = false; prepAt = 0; resetExam(); resetStaffState(); resetTeacherHome(); resetNotesState(); bankCache = null;
   for (const k in bankFilter) delete bankFilter[k];
   state.selection.clear();
   Object.assign(objState, { mode: 'test', answers: {} });
@@ -1101,6 +1092,9 @@ async function route() {
     // رئيسية مالك المشروع: «المواد» (تبقى صفحة المقررات لغيره، وللقاعدة التي لم تُرقَّ بعد إلى المواد)
     const sctx = { esc, $app, state, api, fail, toast, select: setCourse, refresh: refreshCourses };
     if (!page && can('edit') && state.subjects?.length) { await pageSubjects(sctx); homeTop(); }
+    // المعلم: رئيسية «يومي» (ما ينتظره، وإجراءات سريعة، وطلابه، ومقرراته)
+    else if (!page && role === 'viewer') pageTeacherHome({ esc, $app, api, state, select: setCourse, head: homeHead(),
+      allowed: nav => staffAllowed(nav, NAV_PERM[nav] || nav) });
     else if (!page) { pageCourses({ esc, $app, courses: state.courses, current: state.course, isOwner: can('edit'), select: setCourse }); homeTop(true); }
     else if (page === 'subject' && can('edit') && state.subjects?.length) await pageSubject(sctx, decodeURIComponent(arg || ''));
     else if (page === 'compare' && can('edit') && state.subjects?.length) await pageCompare(sctx);
@@ -1148,8 +1142,15 @@ function quickAccess(skip = []) {
 const qaCols = n => (n <= 4 ? Math.max(n, 2) : n <= 6 || n === 9 ? 3 : 4);
 const dayFmt = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn', { weekday: 'long' });
 // withTotals: أرقام مختصرة من قائمة المقررات المحمّلة أصلًا (لا استعلام إضافي)؛ رئيسية المالك تعرض أرقامها بنفسها
+// الصلاحية التي يتبعها كل قسم (لأقسام يُستدل عليها بالاسم في رئيسية المعلم)
+const NAV_PERM = { comms: 'progress', prep: 'progress', grades: 'progress' };
+function homeHead() {
+  const u = state.user, name = staffName(u.displayName) || u.displayName || '';
+  const msg = ['viewer', 'admin'].includes(u.role) ? `<p class="daily-line">${esc(dailyLine('teacher'))}</p>` : '';
+  return `<header class="home-head"><h1>مرحبًا، ${esc(name)}</h1>${msg}
+    <p><span>${esc(ROLE_NAMES[u.role] || '')}</span><span>${dayFmt.format(new Date())}، ${hijri(new Date())}</span></p></header>`;
+}
 function homeTop(withTotals) {
-  const u = state.user, first = String(u.displayName || '').trim().split(/\s+/)[0];
   const ready = (state.courses || []).filter(c => c.status === 'ready');
   const sum = k => ready.reduce((a, c) => a + (Number(c[k]) || 0), 0);
   const n = v => Number(v || 0).toLocaleString('ar-SA-u-nu-latn');
@@ -1158,15 +1159,14 @@ function homeTop(withTotals) {
       <div class="total"><b>${n(sum('objectives'))}</b><span>هدفًا تعليميًا</span></div>
       <div class="total"><b>${n(sum('questions'))}</b><span>سؤالًا · ${pct(sum('approved'), sum('questions'))}% معتمدة</span></div>
       <div class="total"><b>${n(sum('students'))}</b><span>طالبًا</span></div></div>` : '';
-  $app.insertAdjacentHTML('afterbegin', `<header class="home-head"><h1>مرحبًا، ${esc(first)}</h1>
-    <p><span>${esc(ROLE_NAMES[u.role] || '')}</span><span>${dayFmt.format(new Date())}، ${hijri(new Date())}</span></p></header>
-    ${quickAccess(['home'])}${totals}`);
+  $app.insertAdjacentHTML('afterbegin', `${homeHead()}${quickAccess(['home'])}${totals}`);
 }
 
 // صفحات تعمل على قاعدة Supabase فقط (لا يوفرها الخادم المحلي القديم)
 const SUPABASE_ONLY = ['notes', 'impact', 'omr'];
 // هل يفتح حساب الفريق هذا القسم؟ (نفس شروط الموجّه؛ تُستعمل للقائمة وللتبويبات)
 function staffAllowed(nav, perm) {
+  if (nav === 'compare') return can('edit') && !!state.subjects?.length;
   return can(perm) && (state.supabase || !(SUPABASE_ONLY.includes(perm) || ['grades', 'comms', 'prep'].includes(nav)))
     && (!['comms', 'prep'].includes(nav) || ['admin', 'viewer'].includes(state.user?.role));
 }
@@ -1176,12 +1176,13 @@ function staffAllowed(nav, perm) {
 const SECTIONS = {
   bank: { label: 'أقسام بنك الأسئلة', tabs: [['bank', 'الأسئلة', 'bank', 'bank'], ['notes', 'ملاحظات المراجعة', 'notes', 'notes']] },
   progress: { label: 'أقسام متابعة الطلاب', tabs: [['progress', 'تقدم الطلاب', 'progress', 'progress'], ['grades', 'رصيد الدرجات', 'coin', 'progress']] },
+  reports: { label: 'أقسام المؤشرات', tabs: [['reports', 'مؤشرات المقرر', 'reports', 'dashboard'], ['compare', 'مقارنة المواد', 'pie', 'edit']] },
   exam: { label: 'أقسام الاختبارات', tabs: [['exam', 'إنشاء اختبار', 'exam', 'exam'], ['omr', 'التصحيح الآلي', 'check', 'omr']] },
   comms: { label: 'أقسام التواصل والمهام', tabs: [['comms', 'الرسائل والمهام', 'mail', 'progress'], ['prep', 'الاستعداد للاختبار', 'objectives', 'progress']] },
 };
 // الصفحة ← عنصر القائمة الذي يضيء لها
 const NAV_OF = { notes: 'bank', grades: 'progress', prep: 'comms', chapters: 'course', chapter: 'course', objective: 'course',
-  omr: 'exam', team: 'students', settings: 'students', subject: 'home', compare: 'home' };
+  omr: 'exam', team: 'students', settings: 'students', subject: 'home', compare: 'reports' };
 let subtabsFor = null;
 function subtabsHtml(page) {
   const sec = SECTIONS[NAV_OF[page] || page];

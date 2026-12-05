@@ -2,6 +2,7 @@
 // التصميم مبني على توصيات الوكيل التربوي: جلسات قصيرة (10 أسئلة افتراضيًا)، مستويات بثلاث مجموعات، تدرّج من السهل،
 // تغذية راجعة فورية تبدأ بسبب خطأ البديل المختار، ومؤقت اختياري لا يقفل الجلسة، ثم «أعد الأخطاء» بأسئلة من الهدف نفسه.
 
+import { dailyLine } from './daily.js';
 import { qImages } from './media.js';
 import { icon, line, CHAPTER_ICONS } from './icons.js';
 import { hijri } from './dates.js';
@@ -124,6 +125,7 @@ export async function pageStudentHome(ctx, kind = 'course') {
   if (!catalog.length) {
     $app.innerHTML = `<section class="hero banner"><div class="hero-ic">${icon('practice', 64)}<div>
       <h1>مرحبًا ${esc(state.user.displayName.split(' ')[0])}</h1>
+      <p class="daily-line">${esc(dailyLine('student'))}</p>
       <p class="muted">لم يُسند لك مقرر بعد؛ راجع معلمك ليسند لك مقررك، ثم أعد تحميل الصفحة.</p></div></div></section>`;
     return;
   }
@@ -134,10 +136,12 @@ export async function pageStudentHome(ctx, kind = 'course') {
     ${tahsili ? `<section class="hero banner"><div class="hero-ic">${icon('exam', 64)}<div>
       <span class="eyebrow">${icon('spark', 18)} أسئلة تدريبية على نمط اختبار التحصيل الدراسي</span>
       <h1>الاستعداد للتحصيلي</h1>
+      <p class="daily-line">${esc(dailyLine('student'))}</p>
       <p class="muted">الأحياء والكيمياء والفيزياء والرياضيات، لكل مادة 25% من الاختبار. اختر المادة ووحداتها ثم ابدأ؛ التصحيح والتفسير بعد كل سؤال.</p></div></div></section>`
     : `<section class="hero banner"><div class="hero-ic">${icon('practice', 64)}<div>
       <span class="eyebrow">${icon('spark', 18)} تدريب ذاتي لا يدخل في الدرجات</span>
       <h1>تدرّب يا ${esc(state.user.displayName.split(' ')[0])}</h1>
+      <p class="daily-line">${esc(dailyLine('student'))}</p>
       <p class="muted">اختر الدروس وعدد الأسئلة والمستوى، ثم ابدأ. التصحيح والتفسير يظهران بعد كل سؤال.</p></div></div></section>`}
     <section class="card st-bal" id="st-bal" hidden></section>
     <section class="card st-task" id="st-task" hidden></section>
