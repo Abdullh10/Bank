@@ -1,6 +1,6 @@
 // منشئ نماذج الاختبارات: اختيار الفصول والعدد والمستوى والنوع، ونماذج متعددة، وكليشة المدرسة، وتصدير PDF عبر الطباعة.
 import { icon } from './icons.js';
-import { qImages } from './media.js';
+import { qImages, okImage } from './media.js';
 const ttl = (ic, html, tag = 'h2', size = 30) => `<${tag} class="ttl">${icon(ic, size)}<span>${html}</span></${tag}>`;
 const LEVELS = ['تذكر', 'فهم', 'تطبيق', 'تحليل', 'تقويم', 'إبداع'];
 const DIFFS = ['سهل', 'متوسط', 'صعب'];
@@ -327,178 +327,18 @@ export async function pageExam(ctx) {
     render();
   };
 
-  const header = (m, kind) => `
-    <header class="paper-head">
-      <div class="ph-right">
-        <div>${esc(h.country)}</div><div>${esc(h.org)}</div><div>${esc(h.dept)}</div><div class="ph-school">${esc(h.school)}</div>
-      </div>
-      <div class="ph-logo"><img src="assets/org-logo.png" alt="شعار ${esc(h.org)}"></div>
-      <div class="ph-left">
-        <div class="ph-title">${esc(h.title)}</div>
-        <div>العام الدراسي ${esc(h.year)}</div>
-        <div>المادة: <b>${esc(h.subject)}</b></div>
-        <div>الزمن: ${esc(h.duration)}</div>
-      </div>
-    </header>
-    <table class="paper-info">
-      <tr><th>اسم الطالب</th><td colspan="3"></td><th>رقم الجلوس</th><td class="w-num"></td></tr>
-      <tr><th>الصف</th><td>${esc(h.grade)}</td><th>الشعبة</th><td class="w-num"></td><th>التاريخ</th><td>${esc(h.date)}</td></tr>
-    </table>
-    <div class="paper-meta">
-      <div class="model-badge">النموذج <b>(${m.name})</b>${kind === 'key' ? ' — مفتاح الإجابة' : ''}</div>
-      <table class="paper-score"><tr><th>الدرجة المستحقة</th><td class="score-box"></td><th>من</th><td class="score-total">${fmt(state.exam.total)}</td></tr>
-        <tr><th>كتابةً</th><td colspan="3"></td></tr></table>
-      <table class="paper-score"><tr><th>المصحح</th><td class="sig"></td></tr><tr><th>المراجع</th><td class="sig"></td></tr></table>
-    </div>
-    ${kind === 'student' && h.instructions ? `<p class="paper-instr"><b>تعليمات:</b> ${esc(h.instructions)}</p>` : ''}`;
-
-  const fmt = n => (Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/\.?0+$/, ''));
-  const stim = s => s ? `<table class="paper-table"><thead><tr>${s.headers.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${s.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '';
-  // البدائل في صف واحد إن قصرت؛ وأربعة بدائل متوسطة الطول في صفين (2×2)؛ والطويلة تحت بعضها
-  const longOpts = opts => opts.some(x => x.length > 28);
-  const optsCls = opts => (longOpts(opts) ? 'stack' : opts.length === 4 ? (opts.some(x => x.length > 14) ? 'n4 two' : 'n4') : '');
-
-  const studentPaper = m => {
-    let qn = 0;
-    const parts = [];
-    if (m.mcq.length) parts.push(`
-      <section class="paper-q">
-        <h3 class="q-title">السؤال ${ORDINALS[qn++]}: اختر الإجابة الصحيحة لكل مما يأتي <span>(${fmt(m.mcq.length * o.mcqMark)} درجة)</span></h3>
-        ${o.answerGrid ? answerGrid(m) : ''}
-        <ol class="paper-mcq">${m.mcq.map(({ q, options }, i) => `
-          <li class="pq" data-swap="mcq:${q.id}">
-            <div class="pq-stem"><span class="pq-n">${i + 1}</span>${esc(q.stem)}</div>${stim(q.stimulus)}${qImages(q.images, 'q-figs pq-figs')}
-            <div class="pq-opts ${optsCls(options)}">${options.map((x, k) => `<span><b>${LETTERS[k]})</b> ${esc(x)}</span>`).join('')}</div>
-          </li>`).join('')}</ol>
-      </section>`);
-    if (m.essay.length) parts.push(`
-      <section class="paper-q">
-        <h3 class="q-title">السؤال ${ORDINALS[qn++]}: أجب عن الأسئلة الآتية <span>(${fmt(m.essay.reduce((s, q) => s + state.exam.essayMarks(q), 0))} درجة)</span></h3>
-        <ol class="paper-essay">${m.essay.map((q, i) => `
-          <li class="pq" data-swap="essay:${q.id}">
-            <div class="pq-stem"><span class="pq-n">${i + 1}</span>${esc(q.stem)} <span class="pq-mark">(${fmt(state.exam.essayMarks(q))} درجات)</span></div>${stim(q.stimulus)}${qImages(q.images, 'q-figs pq-figs')}
-            <div class="answer-lines">${'<div></div>'.repeat(Math.min(8, 3 + Math.round(state.exam.essayMarks(q))))}</div>
-          </li>`).join('')}</ol>
-      </section>`);
-    return `<article class="paper">${header(m, 'student')}${parts.join('')}
-      <footer class="paper-end">انتهت الأسئلة — مع تمنياتنا لكم بالتوفيق والنجاح${h.teacher ? `<span>معلم المادة: ${esc(h.teacher)}</span>` : ''}</footer></article>`;
-  };
-
-  const answerGrid = m => {
-    const rows = [];
-    for (let i = 0; i < m.mcq.length; i += 10) {
-      const slice = m.mcq.slice(i, i + 10);
-      rows.push(`<tr><th>رقم السؤال</th>${slice.map((_, k) => `<th>${i + k + 1}</th>`).join('')}</tr><tr><th>الإجابة</th>${slice.map(() => '<td></td>').join('')}</tr>`);
-    }
-    return `<table class="answer-grid">${rows.join('')}</table>`;
-  };
-
-  const keyPaper = m => `
-    <article class="paper">${header(m, 'key')}
-      ${m.mcq.length ? `<h3 class="q-title">مفتاح أسئلة الاختيار من متعدد</h3>
-        <table class="answer-grid key">${(() => { const r = []; for (let i = 0; i < m.mcq.length; i += 10) { const s = m.mcq.slice(i, i + 10); r.push(`<tr><th>السؤال</th>${s.map((_, k) => `<th>${i + k + 1}</th>`).join('')}</tr><tr><th>الإجابة</th>${s.map(x => `<td>${x.correct >= 0 ? LETTERS[x.correct] : '؟'}</td>`).join('')}</tr>`); } return r.join(''); })()}</table>
-        <ol class="key-list">${m.mcq.map(x => `<li><b>${x.correct >= 0 ? LETTERS[x.correct] + ') ' + esc(x.options[x.correct]) : ''}</b> — ${esc(x.q.explanation || '')}</li>`).join('')}</ol>` : ''}
-      ${m.essay.length ? `<h3 class="q-title">الإجابات النموذجية للأسئلة المقالية</h3>
-        <ol class="key-list">${m.essay.map(q => `<li><div class="pq-stem">${esc(q.stem)}</div>
-          <div><b>الإجابة النموذجية:</b> ${esc(q.modelAnswer || 'غير متاحة (سجّل الدخول لعرض الإجابات)')}</div>
-          ${q.marks?.length ? `<div><b>توزيع الدرجات:</b> ${q.marks.map(x => `${esc(x.element)} (${fmt(Number(x.marks))})`).join('، ')}</div>` : ''}</li>`).join('')}</ol>` : ''}
-    </article>`;
-
   const render = () => {
     const ex = state.exam;
     const out = $app.querySelector('#x-output');
-    $app.querySelector('#x-status').textContent = `${ex.models[0].mcq.length} اختيار + ${ex.models[0].essay.length} مقالي · الدرجة الكلية ${fmt(ex.total)}${ex.notes.length ? ' · ' + ex.notes.join('، ') : ''}`;
-    out.innerHTML = `
-      <div class="actions no-print exam-actions">
-        <button type="button" class="primary" data-xprint="student">تصدير PDF — نسخة الطالب</button>
-        ${hasAnswers ? `<button type="button" data-xprint="key">تصدير PDF — مفتاح الإجابة</button><button type="button" data-xprint="all">تصدير الكل</button>` : '<span class="small muted">مفتاح الإجابة يتطلب تسجيل الدخول</span>'}
-        <span class="small muted">في نافذة الطباعة اختر «حفظ بصيغة PDF» والحجم A4.</span>
-      </div>
-      <div class="actions no-print exam-actions">
-        <button type="button" data-xword="student">تحميل Word — نسخة الطالب</button>
-        ${hasAnswers ? `<button type="button" data-xword="key">Word — مفتاح الإجابة</button><button type="button" data-xword="all">Word — الكل</button>` : ''}
-        <span class="small muted">ملف Word قابل للتعديل والتنسيق، وكل سؤال فيه لا ينقسم بين صفحتين.</span>
-      </div>
-      ${saveOmr && hasAnswers && ex.models[0].mcq.length ? `<div class="actions no-print exam-actions">
+    $app.querySelector('#x-status').textContent = `${ex.models[0].mcq.length} اختيار + ${ex.models[0].essay.length} مقالي · الدرجة الكلية ${fmtN(ex.total)}${ex.notes.length ? ' · ' + ex.notes.join('، ') : ''}`;
+    mountPapers(out, { exam: ex, header: h, opts: o, hasAnswers, esc, toast, fail, status: $app.querySelector('#x-status'), onSwap: swap,
+      extra: `${saveOmr && hasAnswers && ex.models[0].mcq.length ? `<div class="actions no-print exam-actions">
         <button type="button" id="x-omr">حفظ للتصحيح الآلي بالكاميرا</button>
         <span class="small muted">يحفظ نماذج الاختبار ومفاتيحها كما هي، لطباعة أوراق الإجابة وتصحيحها بالجوال.</span>
       </div>` : ''}
-      <p class="small muted no-print">لاستبدال سؤال في النموذج (أ): اضغط عليه في المعاينة.</p>
-      <div class="papers">
-        <div class="set-student">${ex.models.map(studentPaper).join('')}</div>
-        ${hasAnswers ? `<div class="set-key">${ex.models.map(keyPaper).join('')}</div>` : ''}
-      </div>`;
-    out.querySelectorAll('[data-xprint]').forEach(b => b.onclick = () => {
-      document.body.classList.remove('xprint-student', 'xprint-key', 'xprint-all');
-      document.body.classList.add('exam-printing', 'xprint-' + b.dataset.xprint);
-      window.print();
-    });
-    out.querySelectorAll('.set-student .paper:first-child [data-swap]').forEach(li => li.onclick = () => swap(li.dataset.swap));
+      <p class="small muted no-print">لاستبدال سؤال في النموذج (أ): اضغط عليه في المعاينة.</p>` });
     const omrBtn = out.querySelector('#x-omr');
     if (omrBtn) omrBtn.onclick = () => saveOmr({ exam: state.exam, header: h, opts: o });
-    fitPapers(out);
-    out.querySelectorAll('[data-xword]').forEach(b => b.onclick = async () => {
-      if (b.disabled) return;
-      const label = b.textContent; b.disabled = true; b.textContent = 'جارٍ إنشاء ملف Word…';
-      try { await exportWord(b.dataset.xword); toast('تم تحميل ملف Word'); }
-      catch (e) { fail(e); } finally { b.disabled = false; b.textContent = label; }
-    });
-  };
-
-  // ---------- ملاءمة صفحات A4 ----------
-  // ارتفاع محتوى صفحة A4 بعد الهوامش (297 − 10 − 14 مم) بالبكسل، مع هامش أمان لأن الأسئلة لا تنقسم بين الصفحات
-  const PAGE_PX = (273 * 96) / 25.4 * 0.95;
-  const DENSITIES = ['', 'dense-1', 'dense-2'];
-  const pagesOf = paper => {
-    const cs = getComputedStyle(paper);
-    return (paper.scrollHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) / PAGE_PX;
-  };
-  // سطر واحد: يصغّر الخط تدريجيًا حتى يتسع النص في عرضه (لا يقل عن min نقطة). يعيد true إن اتسع.
-  const fitLine = (el, min = 8) => {
-    el.style.fontSize = ''; el.style.whiteSpace = 'nowrap';
-    if (!el.clientWidth) return true; // مخفي (نسخة غير مطبوعة الآن)
-    let px = parseFloat(getComputedStyle(el).fontSize); const floor = (min * 96) / 72;
-    while (el.scrollWidth > el.clientWidth + 0.5 && px > floor) { px -= 0.5; el.style.fontSize = px + 'px'; }
-    return el.scrollWidth <= el.clientWidth + 0.5;
-  };
-  // الترويسة وتعليمات الاختبار في سطر واحد قدر الإمكان (بدل ترحيل «اختبار الفصل الدراسي الأول» إلى سطر ثانٍ وترك فراغ فوق «المملكة العربية السعودية»)
-  const fitLines = papers => papers.forEach(p => {
-    p.querySelectorAll('.ph-right > div, .ph-left > div').forEach(el => fitLine(el, 8));
-    const ins = p.querySelector('.paper-instr');
-    if (ins && !fitLine(ins, 9)) { ins.style.whiteSpace = ''; ins.style.fontSize = '10pt'; }
-  });
-  const fitPapers = async out => {
-    if (document.fonts?.ready) await document.fonts.ready.catch(() => {});
-    const papers = [...out.querySelectorAll('.paper')];
-    const setLevel = lv => papers.forEach(p => { p.classList.remove('dense-1', 'dense-2'); if (DENSITIES[lv]) p.classList.add(DENSITIES[lv]); });
-    const maxPages = () => Math.max(...papers.filter(p => p.closest('.set-student')).map(pagesOf));
-    let level = 0;
-    if (o.density === 'compact') level = 2;
-    else if (o.density === 'auto') {
-      // أخف تنسيق يجعل الورقة صفحتين أو أقل؛ وإن تعذّر يبقى التنسيق الذي يقلل عدد الصفحات أكثر
-      const tries = [0, 1, 2].map(lv => { setLevel(lv); return { lv, pages: Math.ceil(maxPages()) }; });
-      const fit = tries.find(t => t.pages <= 2);
-      level = fit ? fit.lv : tries.reduce((a, b) => (b.pages < a.pages ? b : a)).lv;
-    }
-    setLevel(level);
-    fitLines(papers);
-    const n = Math.max(1, Math.ceil(maxPages()));
-    const st = $app.querySelector('#x-status');
-    if (st && !st.textContent.includes('الطباعة:')) st.textContent += ` · الطباعة: ${n === 1 ? 'صفحة واحدة' : n === 2 ? 'صفحتان' : n + ' صفحات'} لكل نموذج${level ? ' (تنسيق مضغوط)' : ''}`;
-  };
-
-  // ---------- تصدير Word ----------
-  const exportWord = async kind => {
-    const [D, { buildExamDocx }, logo] = await Promise.all([loadDocx(), import('./exam-docx.js'),
-      fetch('assets/org-logo.png').then(r => (r.ok ? r.arrayBuffer() : null)).catch(() => null)]);
-    const doc = buildExamDocx(D, { exam: state.exam, header: h, opts: o, kind, logo, letters: LETTERS, ordinals: ORDINALS, fmt, images: await fetchImages(state.exam) });
-    const blob = await D.Packer.toBlob(doc);
-    // أسماء ملفات إنجليزية: بعض المتصفحات تتجاهل الأسماء العربية فيُحفظ الملف دون امتداد
-    const names = { student: 'student', key: 'answer-key', all: 'full' };
-    const stamp = new Date().toISOString().slice(0, 10);
-    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `itqan-exam-${names[kind]}-${stamp}.docx` });
-    document.body.append(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   };
 
   const swap = async key => {
@@ -572,6 +412,207 @@ export async function pageExam(ctx) {
   $app.querySelector('#x-build').onclick = () => build().catch(fail);
   $app.querySelector('#x-reroll').onclick = () => { $app.querySelector('#x-seed').value = Math.floor(Math.random() * 1e6); build().catch(fail); };
   if (state.exam) render();
+}
+
+// نسخة الاختبار التي تُحفظ مع التصحيح الآلي: الأسئلة كما ظهرت في كل نموذج (البدائل بترتيبها والمفتاح) والكليشة والإعدادات،
+// فتُعاد طباعته أو تحميله لاحقًا من صفحة الاختبار حتى لو أُغلقت صفحة الإنشاء أو عُدّل البنك.
+const QKEYS = ['id', 'stem', 'stimulus', 'images', 'explanation', 'modelAnswer', 'marks', 'options'];
+const slimQ = q => Object.fromEntries(QKEYS.filter(k => q[k] != null).map(k => [k, q[k]]));
+export function paperSnapshot({ exam, header, opts }) {
+  return {
+    v: 1, header: { ...header }, total: exam.total,
+    opts: { mcqMark: opts.mcqMark, essayMark: opts.essayMark, answerGrid: opts.answerGrid, density: opts.density },
+    models: exam.models.map(m => ({
+      name: m.name,
+      mcq: m.mcq.map(x => ({ q: slimQ(x.q), options: x.options, correct: x.correct, order: x.order })),
+      essay: m.essay.map(q => ({ ...slimQ(q), mark: exam.essayMarks(q) })),
+    })),
+  };
+}
+// الاستعادة تُنقّي ما يُدرج في الصفحة دون تهريب (اسم النموذج ورقم السؤال والأرقام)؛ النصوص تُهرَّب عند العرض
+const num = (v, d = 0) => (Number.isFinite(Number(v)) ? Number(v) : d);
+const strs = a => (Array.isArray(a) ? a.map(x => String(x ?? '')) : []);
+export function examFromSnapshot(s) {
+  const q0 = q => ({ ...q, id: Math.trunc(num(q?.id)), stem: String(q?.stem ?? ''), options: strs(q?.options), images: (Array.isArray(q?.images) ? q.images : []).filter(okImage) });
+  const models = (Array.isArray(s?.models) ? s.models : []).slice(0, 4).map((m, i) => ({
+    name: MODEL_NAMES[i],
+    mcq: (m.mcq || []).map(x => ({ q: q0(x.q), options: strs(x.options), correct: Math.trunc(num(x.correct, -1)) })),
+    essay: (m.essay || []).map(q => ({ ...q0(q), mark: num(q.mark) })),
+  }));
+  return { models, total: num(s?.total), notes: [], essayMarks: q => num(q.mark) };
+}
+export const optsFromSnapshot = s => ({ mcqMark: num(s?.opts?.mcqMark, 1), essayMark: num(s?.opts?.essayMark), answerGrid: !!s?.opts?.answerGrid,
+  density: ['auto', 'normal', 'compact'].includes(s?.opts?.density) ? s.opts.density : 'auto' });
+
+const fmtN = n => (Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/\.?0+$/, ''));
+
+// أوراق الاختبار (نسخة الطالب ومفتاح الإجابة) مع أزرار PDF وWord. مشتركة بين منشئ الاختبارات وصفحة التصحيح الآلي
+// (التي تعرض النسخة المحفوظة مع الاختبار، فلا تضيع إن أُغلقت صفحة الإنشاء).
+// exam = {models:[{name, mcq:[{q, options, correct}], essay:[q]}], total, essayMarks(q)}؛ status: عنصر يُلحق به عدد الصفحات
+export function mountPapers(out, { exam: ex, header: h, opts: o, hasAnswers, esc, toast, fail, status = null, onSwap = null, extra = '' }) {
+  const header = (m, kind) => `
+    <header class="paper-head">
+      <div class="ph-right">
+        <div>${esc(h.country)}</div><div>${esc(h.org)}</div><div>${esc(h.dept)}</div><div class="ph-school">${esc(h.school)}</div>
+      </div>
+      <div class="ph-logo"><img src="assets/org-logo.png" alt="شعار ${esc(h.org)}"></div>
+      <div class="ph-left">
+        <div class="ph-title">${esc(h.title)}</div>
+        <div>العام الدراسي ${esc(h.year)}</div>
+        <div>المادة: <b>${esc(h.subject)}</b></div>
+        <div>الزمن: ${esc(h.duration)}</div>
+      </div>
+    </header>
+    <table class="paper-info">
+      <tr><th>اسم الطالب</th><td colspan="3"></td><th>رقم الجلوس</th><td class="w-num"></td></tr>
+      <tr><th>الصف</th><td>${esc(h.grade)}</td><th>الشعبة</th><td class="w-num"></td><th>التاريخ</th><td>${esc(h.date)}</td></tr>
+    </table>
+    <div class="paper-meta">
+      <div class="model-badge">النموذج <b>(${m.name})</b>${kind === 'key' ? ' — مفتاح الإجابة' : ''}</div>
+      <table class="paper-score"><tr><th>الدرجة المستحقة</th><td class="score-box"></td><th>من</th><td class="score-total">${fmt(ex.total)}</td></tr>
+        <tr><th>كتابةً</th><td colspan="3"></td></tr></table>
+      <table class="paper-score"><tr><th>المصحح</th><td class="sig"></td></tr><tr><th>المراجع</th><td class="sig"></td></tr></table>
+    </div>
+    ${kind === 'student' && h.instructions ? `<p class="paper-instr"><b>تعليمات:</b> ${esc(h.instructions)}</p>` : ''}`;
+
+  const fmt = n => (Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/\.?0+$/, ''));
+  const stim = s => s ? `<table class="paper-table"><thead><tr>${s.headers.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${s.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '';
+  // البدائل في صف واحد إن قصرت؛ وأربعة بدائل متوسطة الطول في صفين (2×2)؛ والطويلة تحت بعضها
+  const longOpts = opts => opts.some(x => x.length > 28);
+  const optsCls = opts => (longOpts(opts) ? 'stack' : opts.length === 4 ? (opts.some(x => x.length > 14) ? 'n4 two' : 'n4') : '');
+
+  const studentPaper = m => {
+    let qn = 0;
+    const parts = [];
+    if (m.mcq.length) parts.push(`
+      <section class="paper-q">
+        <h3 class="q-title">السؤال ${ORDINALS[qn++]}: اختر الإجابة الصحيحة لكل مما يأتي <span>(${fmt(m.mcq.length * o.mcqMark)} درجة)</span></h3>
+        ${o.answerGrid ? answerGrid(m) : ''}
+        <ol class="paper-mcq">${m.mcq.map(({ q, options }, i) => `
+          <li class="pq" data-swap="mcq:${q.id}">
+            <div class="pq-stem"><span class="pq-n">${i + 1}</span>${esc(q.stem)}</div>${stim(q.stimulus)}${qImages(q.images, 'q-figs pq-figs')}
+            <div class="pq-opts ${optsCls(options)}">${options.map((x, k) => `<span><b>${LETTERS[k]})</b> ${esc(x)}</span>`).join('')}</div>
+          </li>`).join('')}</ol>
+      </section>`);
+    if (m.essay.length) parts.push(`
+      <section class="paper-q">
+        <h3 class="q-title">السؤال ${ORDINALS[qn++]}: أجب عن الأسئلة الآتية <span>(${fmt(m.essay.reduce((s, q) => s + ex.essayMarks(q), 0))} درجة)</span></h3>
+        <ol class="paper-essay">${m.essay.map((q, i) => `
+          <li class="pq" data-swap="essay:${q.id}">
+            <div class="pq-stem"><span class="pq-n">${i + 1}</span>${esc(q.stem)} <span class="pq-mark">(${fmt(ex.essayMarks(q))} درجات)</span></div>${stim(q.stimulus)}${qImages(q.images, 'q-figs pq-figs')}
+            <div class="answer-lines">${'<div></div>'.repeat(Math.min(8, 3 + Math.round(ex.essayMarks(q))))}</div>
+          </li>`).join('')}</ol>
+      </section>`);
+    return `<article class="paper">${header(m, 'student')}${parts.join('')}
+      <footer class="paper-end">انتهت الأسئلة — مع تمنياتنا لكم بالتوفيق والنجاح${h.teacher ? `<span>معلم المادة: ${esc(h.teacher)}</span>` : ''}</footer></article>`;
+  };
+
+  const answerGrid = m => {
+    const rows = [];
+    for (let i = 0; i < m.mcq.length; i += 10) {
+      const slice = m.mcq.slice(i, i + 10);
+      rows.push(`<tr><th>رقم السؤال</th>${slice.map((_, k) => `<th>${i + k + 1}</th>`).join('')}</tr><tr><th>الإجابة</th>${slice.map(() => '<td></td>').join('')}</tr>`);
+    }
+    return `<table class="answer-grid">${rows.join('')}</table>`;
+  };
+
+  const keyPaper = m => `
+    <article class="paper">${header(m, 'key')}
+      ${m.mcq.length ? `<h3 class="q-title">مفتاح أسئلة الاختيار من متعدد</h3>
+        <table class="answer-grid key">${(() => { const r = []; for (let i = 0; i < m.mcq.length; i += 10) { const s = m.mcq.slice(i, i + 10); r.push(`<tr><th>السؤال</th>${s.map((_, k) => `<th>${i + k + 1}</th>`).join('')}</tr><tr><th>الإجابة</th>${s.map(x => `<td>${x.correct >= 0 ? LETTERS[x.correct] : '؟'}</td>`).join('')}</tr>`); } return r.join(''); })()}</table>
+        <ol class="key-list">${m.mcq.map(x => `<li><b>${x.correct >= 0 ? LETTERS[x.correct] + ') ' + esc(x.options[x.correct]) : ''}</b> — ${esc(x.q.explanation || '')}</li>`).join('')}</ol>` : ''}
+      ${m.essay.length ? `<h3 class="q-title">الإجابات النموذجية للأسئلة المقالية</h3>
+        <ol class="key-list">${m.essay.map(q => `<li><div class="pq-stem">${esc(q.stem)}</div>
+          <div><b>الإجابة النموذجية:</b> ${esc(q.modelAnswer || 'غير متاحة (سجّل الدخول لعرض الإجابات)')}</div>
+          ${q.marks?.length ? `<div><b>توزيع الدرجات:</b> ${q.marks.map(x => `${esc(x.element)} (${fmt(Number(x.marks))})`).join('، ')}</div>` : ''}</li>`).join('')}</ol>` : ''}
+    </article>`;
+
+  // ---------- ملاءمة صفحات A4 ----------
+  // ارتفاع محتوى صفحة A4 بعد الهوامش (297 − 10 − 14 مم) بالبكسل، مع هامش أمان لأن الأسئلة لا تنقسم بين الصفحات
+  const PAGE_PX = (273 * 96) / 25.4 * 0.95;
+  const DENSITIES = ['', 'dense-1', 'dense-2'];
+  const pagesOf = paper => {
+    const cs = getComputedStyle(paper);
+    return (paper.scrollHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) / PAGE_PX;
+  };
+  // سطر واحد: يصغّر الخط تدريجيًا حتى يتسع النص في عرضه (لا يقل عن min نقطة). يعيد true إن اتسع.
+  const fitLine = (el, min = 8) => {
+    el.style.fontSize = ''; el.style.whiteSpace = 'nowrap';
+    if (!el.clientWidth) return true; // مخفي (نسخة غير مطبوعة الآن)
+    let px = parseFloat(getComputedStyle(el).fontSize); const floor = (min * 96) / 72;
+    while (el.scrollWidth > el.clientWidth + 0.5 && px > floor) { px -= 0.5; el.style.fontSize = px + 'px'; }
+    return el.scrollWidth <= el.clientWidth + 0.5;
+  };
+  // الترويسة وتعليمات الاختبار في سطر واحد قدر الإمكان (بدل ترحيل «اختبار الفصل الدراسي الأول» إلى سطر ثانٍ وترك فراغ فوق «المملكة العربية السعودية»)
+  const fitLines = papers => papers.forEach(p => {
+    p.querySelectorAll('.ph-right > div, .ph-left > div').forEach(el => fitLine(el, 8));
+    const ins = p.querySelector('.paper-instr');
+    if (ins && !fitLine(ins, 9)) { ins.style.whiteSpace = ''; ins.style.fontSize = '10pt'; }
+  });
+  const fitPapers = async out => {
+    if (document.fonts?.ready) await document.fonts.ready.catch(() => {});
+    const papers = [...out.querySelectorAll('.paper')];
+    const setLevel = lv => papers.forEach(p => { p.classList.remove('dense-1', 'dense-2'); if (DENSITIES[lv]) p.classList.add(DENSITIES[lv]); });
+    const maxPages = () => Math.max(...papers.filter(p => p.closest('.set-student')).map(pagesOf));
+    let level = 0;
+    if (o.density === 'compact') level = 2;
+    else if (o.density === 'auto') {
+      // أخف تنسيق يجعل الورقة صفحتين أو أقل؛ وإن تعذّر يبقى التنسيق الذي يقلل عدد الصفحات أكثر
+      const tries = [0, 1, 2].map(lv => { setLevel(lv); return { lv, pages: Math.ceil(maxPages()) }; });
+      const fit = tries.find(t => t.pages <= 2);
+      level = fit ? fit.lv : tries.reduce((a, b) => (b.pages < a.pages ? b : a)).lv;
+    }
+    setLevel(level);
+    fitLines(papers);
+    const n = Math.max(1, Math.ceil(maxPages()));
+    const st = status;
+    if (st && !st.textContent.includes('الطباعة:')) st.textContent += ` · الطباعة: ${n === 1 ? 'صفحة واحدة' : n === 2 ? 'صفحتان' : n + ' صفحات'} لكل نموذج${level ? ' (تنسيق مضغوط)' : ''}`;
+  };
+
+  // ---------- تصدير Word ----------
+  const exportWord = async kind => {
+    const [D, { buildExamDocx }, logo] = await Promise.all([loadDocx(), import('./exam-docx.js'),
+      fetch('assets/org-logo.png').then(r => (r.ok ? r.arrayBuffer() : null)).catch(() => null)]);
+    const doc = buildExamDocx(D, { exam: ex, header: h, opts: o, kind, logo, letters: LETTERS, ordinals: ORDINALS, fmt, images: await fetchImages(ex) });
+    const blob = await D.Packer.toBlob(doc);
+    // أسماء ملفات إنجليزية: بعض المتصفحات تتجاهل الأسماء العربية فيُحفظ الملف دون امتداد
+    const names = { student: 'student', key: 'answer-key', all: 'full' };
+    const stamp = new Date().toISOString().slice(0, 10);
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `itqan-exam-${names[kind]}-${stamp}.docx` });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  };
+
+
+  out.innerHTML = `
+      <div class="actions no-print exam-actions">
+        <button type="button" class="primary" data-xprint="student">تصدير PDF — نسخة الطالب</button>
+        ${hasAnswers ? `<button type="button" data-xprint="key">تصدير PDF — مفتاح الإجابة</button><button type="button" data-xprint="all">تصدير الكل</button>` : '<span class="small muted">مفتاح الإجابة يتطلب تسجيل الدخول</span>'}
+        <span class="small muted">في نافذة الطباعة اختر «حفظ بصيغة PDF» والحجم A4.</span>
+      </div>
+      <div class="actions no-print exam-actions">
+        <button type="button" data-xword="student">تحميل Word — نسخة الطالب</button>
+        ${hasAnswers ? `<button type="button" data-xword="key">Word — مفتاح الإجابة</button><button type="button" data-xword="all">Word — الكل</button>` : ''}
+        <span class="small muted">ملف Word قابل للتعديل والتنسيق، وكل سؤال فيه لا ينقسم بين صفحتين.</span>
+      </div>
+      ${extra}
+      <div class="papers">
+        <div class="set-student">${ex.models.map(studentPaper).join('')}</div>
+        ${hasAnswers ? `<div class="set-key">${ex.models.map(keyPaper).join('')}</div>` : ''}
+      </div>`;
+  out.querySelectorAll('[data-xprint]').forEach(b => b.onclick = () => {
+    document.body.classList.remove('xprint-student', 'xprint-key', 'xprint-all');
+    document.body.classList.add('exam-printing', 'xprint-' + b.dataset.xprint);
+    window.print();
+  });
+  if (onSwap) out.querySelectorAll('.set-student .paper:first-child [data-swap]').forEach(li => li.onclick = () => onSwap(li.dataset.swap));
+  fitPapers(out);
+  out.querySelectorAll('[data-xword]').forEach(b => b.onclick = async () => {
+    if (b.disabled) return;
+    const label = b.textContent; b.disabled = true; b.textContent = 'جارٍ إنشاء ملف Word…';
+    try { await exportWord(b.dataset.xword); toast('تم تحميل ملف Word'); }
+    catch (e) { fail(e); } finally { b.disabled = false; b.textContent = label; }
+  });
 }
 
 window.addEventListener('afterprint', () => document.body.classList.remove('exam-printing', 'xprint-student', 'xprint-key', 'xprint-all'));

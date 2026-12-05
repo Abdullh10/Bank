@@ -164,6 +164,21 @@ const key = m => items.filter(r => r.model_index === m).map(r => r.correct_posit
 const L = ['أ', 'ب', 'ج', 'د'];
 ok('frozen keys equal printed answer keys (both models)', [1, 2].every(m => key(m).map(k => L[k - 1]).join() === printedKeys[m - 1].join()), JSON.stringify([key(1), key(2)]));
 
+// ورقة الأسئلة محفوظة مع الاختبار: تُعرض في تبويبها بالمفتاح نفسه، مع أزرار PDF وWord
+await page.goto(BASE + `#/omr/${examId}/paper`); await page.waitForSelector('#x-output .set-key .paper', { timeout: 15000 });
+const paperKeys = await page.$$eval('#x-output .set-key .paper', ps => ps.map(p => [...p.querySelectorAll('.answer-grid.key td')].map(td => td.textContent.trim())));
+const paperInfo = await page.evaluate(() => ({ students: document.querySelectorAll('#x-output .set-student .paper').length, q: document.querySelectorAll('#x-output .set-student .paper:first-child .paper-mcq .pq').length,
+  pdf: !!document.querySelector('#x-output [data-xprint="student"]'), word: !!document.querySelector('#x-output [data-xword="key"]') }));
+ok('question paper tab: both models, 10 questions, PDF/Word buttons', paperInfo.students === 2 && paperInfo.q === 10 && paperInfo.pdf && paperInfo.word, JSON.stringify(paperInfo));
+ok('saved paper keys equal printed keys and frozen grading keys', JSON.stringify(paperKeys) === JSON.stringify(printedKeys) && [1, 2].every(m => key(m).map(k => L[k - 1]).join() === paperKeys[m - 1].join()));
+await page.screenshot({ path: path.join(OUT, '0-paper-tab.png') });
+await page.evaluate(() => { window.print = () => {}; document.querySelector('#x-output [data-xprint="student"]').click(); });
+await page.emulateMedia({ media: 'print' });
+const paperPdf = await page.pdf({ format: 'A4' }); fs.writeFileSync(path.join(OUT, '0-paper-student.pdf'), paperPdf);
+const paperPages = (paperPdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
+await page.emulateMedia({ media: 'screen' }); await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+ok('print from paper tab: student copies only (1–3 pages per model)', paperPages >= 2 && paperPages <= 6, paperPages + ' pages');
+await page.goto(BASE + `#/omr/${examId}/sheets`);
 await page.waitForSelector('#omr-issue');
 await page.click('#omr-issue'); await page.waitForSelector('[data-void]', { timeout: 15000 });
 const sheets = await q(`select s.student_id, s.id, s.model_index from omr_sheets s where exam_id = $1 and status = 'issued'`, [examId]);
