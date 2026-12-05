@@ -89,10 +89,14 @@ export async function pageDashboard(ctx) {
         <p class="small muted">توزيع أسئلة البنك على مستويات التفكير.</p>${stack(esc, levels, lvTotal)}</section>
       <section class="card">${ttl('shield', 'اكتمال المراجعة والاعتماد', 'h3', 28)}
         ${hbars(esc, [
+          // نُقلت إلى هنا من صفحة المقرر: ما روجع، وما اكتملت أسئلته المعتمدة
+          ...(o.reviewed != null ? [{ l: 'الأهداف التي روجعت', a: o.reviewed, t: o.n }] : []),
           { l: 'الأهداف المعتمدة', a: o.approved, t: o.n },
+          ...(q.reviewed != null ? [{ l: 'الأسئلة التي روجعت', a: q.reviewed, t: q.n }] : []),
           { l: 'الأسئلة المعتمدة', a: q.approved, t: q.n },
           { l: 'المحتوى المكمّل المعتمد', a: b.supplements.approved, t: b.supplements.n },
-          { l: 'أهداف اكتملت أسئلتها', a: b.coverage.complete, t: o.n },
+          { l: 'أهداف بلغت العدد المطلوب من الأسئلة', a: b.coverage.complete, t: o.n },
+          ...(b.coverage.approved_complete != null ? [{ l: 'أهداف اكتملت أسئلتها المعتمدة', a: b.coverage.approved_complete, t: o.n }] : []),
         ], { label: r => r.l, value: r => pct(r.a, r.t), text: r => pct(r.a, r.t) + '%', tip: r => `${r.l}: ${num(r.a)} من ${num(r.t)}` })}
       </section>
     </div>

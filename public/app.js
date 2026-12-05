@@ -285,27 +285,14 @@ async function pageHome() {
       ${kpi(s.chapters, 'فصول', 'chapters')}${kpi(s.lessons, 'دروس', 'lessons')}${kpi(o.n, 'هدفًا تعليميًا', 'objectives')}
       ${kpi(q.mcq || 0, 'سؤال اختيار من متعدد', 'mcq')}${noEssay() ? '' : kpi(q.essay || 0, 'سؤالًا مقاليًا', 'essay')}
     </div>
-    <div class="grid cards" style="margin-top:1rem">
-      <div class="card">
-        ${ttl('shield', 'مؤشرات المراجعة')}
-        <div class="levels">
-          ${progress('الأهداف التي روجعت', o.reviewed, o.n)}
-          ${progress('الأهداف المعتمدة', o.approved, o.n, 'ok')}
-          ${progress('الأسئلة التي روجعت', q.reviewed, q.n)}
-          ${progress('الأسئلة المعتمدة', q.approved, q.n, 'ok')}
-        </div>
-        <p class="small muted" style="margin-top:.6rem">تُحسب المؤشرات مباشرة من قاعدة البيانات، ولا يدخل في مؤشرات الاعتماد إلا ما اعتمده ${internalView() ? 'مراجع بشري' : 'مالك المشروع'}.</p>
+    <section class="card course-status" style="margin-top:1rem">
+      <div class="section-title">${ttl('shield', 'حالة المقرر')}${can('dashboard') ? `<a class="see-all" href="#/reports">كل المؤشرات ${line('next', 16)}</a>` : ''}</div>
+      <div class="levels">
+        ${progress('الأهداف المعتمدة', o.approved, o.n, 'ok')}
+        ${progress('الأسئلة المعتمدة', q.approved, q.n, 'ok')}
+        ${progress('أهداف اكتملت أسئلتها المعتمدة', s.coverage.approved_complete, o.n, 'ok')}
       </div>
-      <div class="card">
-        ${ttl('pie', 'التغطية التقويمية')}
-        <div class="levels">
-          ${progress('أهداف بلغت العدد المطلوب من الأسئلة (7 + 3)', s.coverage.complete, o.n)}
-          ${progress('أهداف اكتملت أسئلتها المعتمدة', s.coverage.approved_complete, o.n, 'ok')}
-          ${progress('محتوى مكمّل للكتاب المدرسي معتمد', s.supplements.approved, s.supplements.n, 'ok')}
-        </div>
-        <p class="small muted" style="margin-top:.6rem">اكتمل بنك الأسئلة لجميع الأهداف. اعتُمدت الأسئلة بقرار مالك المشروع دون مراجعة تفصيلية لكل سؤال، والتفاصيل في سجل كل سؤال.</p>
-      </div>
-    </div>
+    </section>
     <div class="section-title">${ttl('chapters', 'الفصول')}<a class="see-all" href="#/chapters">عرض الكل ${line('next', 16)}</a></div>
     <div class="grid cards">${chapters.map(chapterCard).join('')}</div>`;
 }
@@ -1167,6 +1154,7 @@ function homeTop(withTotals) {
 const SUPABASE_ONLY = ['notes', 'impact', 'omr'];
 // هل يفتح حساب الفريق هذا القسم؟ (نفس شروط الموجّه؛ تُستعمل للقائمة وللتبويبات)
 function staffAllowed(nav, perm) {
+  if (nav === 'compare') return can('edit') && !!state.subjects?.length;
   return can(perm) && (state.supabase || !(SUPABASE_ONLY.includes(perm) || ['grades', 'comms', 'prep'].includes(nav)))
     && (!['comms', 'prep'].includes(nav) || ['admin', 'viewer'].includes(state.user?.role));
 }
@@ -1176,12 +1164,13 @@ function staffAllowed(nav, perm) {
 const SECTIONS = {
   bank: { label: 'أقسام بنك الأسئلة', tabs: [['bank', 'الأسئلة', 'bank', 'bank'], ['notes', 'ملاحظات المراجعة', 'notes', 'notes']] },
   progress: { label: 'أقسام متابعة الطلاب', tabs: [['progress', 'تقدم الطلاب', 'progress', 'progress'], ['grades', 'رصيد الدرجات', 'coin', 'progress']] },
+  reports: { label: 'أقسام المؤشرات', tabs: [['reports', 'مؤشرات المقرر', 'reports', 'dashboard'], ['compare', 'مقارنة المواد', 'pie', 'edit']] },
   exam: { label: 'أقسام الاختبارات', tabs: [['exam', 'إنشاء اختبار', 'exam', 'exam'], ['omr', 'التصحيح الآلي', 'check', 'omr']] },
   comms: { label: 'أقسام التواصل والمهام', tabs: [['comms', 'الرسائل والمهام', 'mail', 'progress'], ['prep', 'الاستعداد للاختبار', 'objectives', 'progress']] },
 };
 // الصفحة ← عنصر القائمة الذي يضيء لها
 const NAV_OF = { notes: 'bank', grades: 'progress', prep: 'comms', chapters: 'course', chapter: 'course', objective: 'course',
-  omr: 'exam', team: 'students', settings: 'students', subject: 'home', compare: 'home' };
+  omr: 'exam', team: 'students', settings: 'students', subject: 'home', compare: 'reports' };
 let subtabsFor = null;
 function subtabsHtml(page) {
   const sec = SECTIONS[NAV_OF[page] || page];
