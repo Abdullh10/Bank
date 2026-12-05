@@ -2,6 +2,7 @@
 // المعالجة كلها على الجهاز (omr-engine.js)؛ يُرسل إلى قاعدة البيانات القراءة فقط، والدرجة تُحسب هناك من المفتاح المجمّد.
 // انقطاع الإنترنت: تُحفظ القراءة في طابور الجهاز (omr-queue.js) وتُرسل عند عودته دون تكرار.
 import { readSheet, rectify, AMBIGUOUS, DOUBLE } from './omr-engine.js';
+import { countPages, pages, quadrants, imageOf } from './omr-pdf.js';
 import { LETTERS, parseQr } from './omr-template.js';
 import { decodeQr } from './omr-qr.js';
 import * as queue from './omr-queue.js';
@@ -21,6 +22,7 @@ const ENGINE_ERRORS = {
   unknown_exam: 'هذه الورقة لاختبار آخر', out_of_frame: 'جزء من الورقة خارج الإطار',
   alignment: 'الورقة منحنية أو مطوية؛ ضعها مستوية على الطاولة',
   template: 'قالب الورقة لا يتسع لعدد أسئلة هذا الاختبار',
+  blur: 'الصورة غير واضحة (اهتزاز أو تركيز)؛ ثبّت الجوال وأعد المحاولة',
 };
 export const answerText = v => (v >= 1 ? LETTERS[v - 1] : v === 0 ? '—' : v === DOUBLE ? 'مزدوج' : '؟');
 
@@ -54,8 +56,10 @@ export async function mountScanner(root, { api, esc, toast, state, exam }) {
         </div>
         <button type="button" class="primary omr-shot">التقاط وتصحيح</button>
         <button type="button" class="omr-torch" hidden>الإضاءة</button>
-        <label class="btn omr-upload">رفع صورة<input type="file" accept="image/*" hidden></label>
+        <label class="btn omr-upload">رفع صور أو PDF<input type="file" accept="image/*,application/pdf,.pdf" multiple hidden></label>
       </div>
+      <p class="small muted omr-upload-help">لتصحيح شعبة كاملة مرة واحدة: صوّر أوراق الطلاب كلها في ملف PDF واحد (ورقة في كل صفحة، أو أربع أوراق ربعية في الصفحة) وارفعه هنا؛ تُقرأ الصفحات وتُرصد الدرجات تباعًا.</p>
+      <div class="omr-batch" hidden></div>
       <div class="omr-counters small"></div>
       <div class="omr-last"></div>
       <div class="omr-log"></div>
@@ -73,7 +77,7 @@ export async function mountScanner(root, { api, esc, toast, state, exam }) {
 
   // ---------- الكاميرا ----------
   async function startCamera() {
-    if (!navigator.mediaDevices?.getUserMedia) { hint.textContent = 'المتصفح لا يتيح الكاميرا هنا؛ استخدم «رفع صورة» أو افتح الموقع عبر https'; return; }
+    if (!navigator.mediaDevices?.getUserMedia) { hint.textContent = 'المتصفح لا يتيح الكاميرا هنا؛ استخدم «رفع صور أو PDF» أو افتح الموقع عبر https'; return; }
     try {
       stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } });
       if (stopped) { stream.getTracks().forEach(t => t.stop()); return; }
@@ -88,7 +92,7 @@ export async function mountScanner(root, { api, esc, toast, state, exam }) {
         b.onclick = async () => { on = !on; try { await track.applyConstraints({ advanced: [{ torch: on }] }); b.classList.toggle('on', on); } catch { b.hidden = true; } };
       }
     } catch (e) {
-      hint.textContent = e?.name === 'NotAllowedError' ? 'لم يُسمح باستخدام الكاميرا؛ اسمح بها من إعدادات المتصفح أو استخدم «رفع صورة»' : 'تعذر تشغيل الكاميرا؛ استخدم «رفع صورة»';
+      hint.textContent = e?.name === 'NotAllowedError' ? 'لم يُسمح باستخدام الكاميرا؛ اسمح بها من إعدادات المتصفح أو استخدم «رفع صور أو PDF»' : 'تعذر تشغيل الكاميرا؛ استخدم «رفع صور أو PDF»';
     }
   }
   function grab() {
@@ -118,6 +122,17 @@ export async function mountScanner(root, { api, esc, toast, state, exam }) {
     ...[...sheetsById.keys()].flatMap(sheetId => [1, 2, 3].map(version => ({ version, examId: pkg.id, sheetId }))),
   ];
   const read = img => readSheet(img, { items: itemsFor, candidates });
+  // جودة اللقطة قبل الإرسال: لقطة مهتزة أو قبل ضبط التركيز (حدة منخفضة) لا تُرسل أبدًا،
+  // ولقطة فيها التباس (تظليل غير محسوم أو هوية أو نموذج غير مقروء) لا تُحال للمراجعة إلا إذا استمر الالتباس في لقطات واضحة.
+  const SHARP_MIN = 0.06, UNCLEAR_WAIT = 3000;
+  const blurry = r => r.ok && r.sharp < SHARP_MIN;
+  function clean(r) {
+    if (!r.ok || blurry(r) || r.answers.some(a => a < 0)) return false;
+    const who = identify(r);
+    return !!(who.student && who.model) && !r.reasons.some(k => k !== 'model_unreadable' || !who.personal);
+  }
+  const BLUR_HINT = 'الصورة غير واضحة: ثبّت الجوال وانتظر حتى يتضح التركيز';
+  const UNCLEAR_HINT = 'بعض الإجابات غير واضحة: ثبّت الجوال أو قرّبه قليلًا…';
   function identify(r) {
     if (r.strip.sheetId) {
       const st = sheetsById.get(r.strip.sheetId);
@@ -145,7 +160,8 @@ export async function mountScanner(root, { api, esc, toast, state, exam }) {
     const r = pre || read(img);
     if (!r.ok) return { error: r.error, corners: r.corners, strip: r.strip };
     const who = identify(r);
-    const reasons = [...r.reasons];
+    // الورقة الشخصية نموذجها معروف من التوزيع: عدم تظليله لا يستدعي المراجعة (ومخالفته يكشفها الخادم)
+    const reasons = r.reasons.filter(k => !(k === 'model_unreadable' && who.personal && who.student));
     // تأكيد رمز QR (إن قُرئ يجب أن يطابق الشريط)
     let qr = null;
     if (canvasForQr) {
@@ -252,14 +268,20 @@ export async function mountScanner(root, { api, esc, toast, state, exam }) {
     try {
       if (!grab()) { toast('الكاميرا غير جاهزة', true); return; }
       hint.textContent = 'جارٍ القراءة…';
-      let img = null, r = null;
-      const until = performance.now() + 2500;
+      // لقطات متتالية حتى 3 ثوانٍ: تتوقف عند أول لقطة واضحة بلا التباس؛ وإلا تؤخذ أوضح لقطة مقروءة (غير مهتزة)
+      let img = null, r = null, best = null, last = null;
+      const until = performance.now() + 3000;
       do {
-        img = grab(); r = read(img);
-        drawCorners(r.corners, r.ok);
-        if (r.ok) break;
+        const im = grab(), rr = read(im);
+        last = { img: im, r: rr };
+        drawCorners(rr.corners, rr.ok && !blurry(rr));
+        if (clean(rr)) { best = last; break; }
+        if (rr.ok && !blurry(rr) && (!best || rr.sharp > best.r.sharp)) best = last;
+        if (rr.ok) hint.textContent = blurry(rr) ? BLUR_HINT : UNCLEAR_HINT;
         await new Promise(res => setTimeout(res, 60));
       } while (performance.now() < until && !stopped);
+      if (!best && last?.r.ok) { showResult({ error: 'blur' }); hint.textContent = BLUR_HINT; return; }
+      ({ img, r } = best || last);
       const res = await processImage(img, frame, { pre: r });
       drawCorners(res.corners || res.r?.corners, !res.error);
       if (res.error) { showResult(res); hint.textContent = ENGINE_ERRORS[res.error] || 'تعذرت القراءة'; return; }
@@ -269,7 +291,7 @@ export async function mountScanner(root, { api, esc, toast, state, exam }) {
   }
   // المتتابع: تُقرأ اللقطات تباعًا دون انتظار؛ تُرسل الورقة حين تتطابق قراءتان من آخر ثلاث (تأكيد دون بطء)،
   // والورقة المرسلة لا تُرسل ثانية في الجلسة. لقطة فاشلة بين قراءتين لا تُلغي التأكيد.
-  let recent = [];
+  let recent = [], unclear = null;
   async function tick() {
     if (busy || stopped || mode !== 'auto') return;
     busy = true;
@@ -281,11 +303,24 @@ export async function mountScanner(root, { api, esc, toast, state, exam }) {
       if (!r.ok) { recent = recent.slice(-2); hint.textContent = ENGINE_ERRORS[r.error] || 'ضع الورقة داخل الإطار'; return; }
       const who = identify(r), sig = `${who.key}|${r.model}|${r.answers.join(',')}`;
       if (who.key && session.done.has(who.key)) { hint.textContent = `تم مسح ورقة ${who.student?.name || ''}؛ ضع الورقة التالية`; recent = []; return; }
-      recent = [...recent.slice(-2), sig];
-      if (recent.filter(x => x === sig).length < 2) { hint.textContent = 'ثبّت الورقة…'; return; }
+      // لقطة مهتزة: لا تُحسب إطلاقًا
+      if (blurry(r)) { drawCorners(r.corners, false); hint.textContent = BLUR_HINT; return; }
+      let pick = { img, r };
+      if (!clean(r)) {
+        // التباس في لقطة واضحة: ننتظر لقطة أوضح؛ وإن استمر 3 ثوانٍ على الورقة نفسها تُرسل أوضح لقطة للمراجعة
+        if (!unclear || unclear.key !== who.key) unclear = { key: who.key, since: performance.now(), best: pick };
+        else if (r.sharp > unclear.best.r.sharp) unclear.best = pick;
+        recent = [];
+        if (performance.now() - unclear.since < UNCLEAR_WAIT) { hint.textContent = UNCLEAR_HINT; return; }
+        pick = unclear.best; unclear = null;
+      } else {
+        recent = [...recent.slice(-2), sig];
+        if (recent.filter(x => x === sig).length < 2) { hint.textContent = 'ثبّت الورقة…'; return; }
+        unclear = null;
+      }
       recent = [];
       hint.textContent = 'جارٍ التصحيح…';
-      const res = await processImage(img, frame, { auto: true, pre: r });
+      const res = await processImage(pick.img, frame, { auto: true, pre: pick.r });
       if (res.error) return;
       if (who.key) session.done.add(who.key);
       await submit(res);
@@ -296,22 +331,60 @@ export async function mountScanner(root, { api, esc, toast, state, exam }) {
     mode = m;
     root.querySelectorAll('[data-mode]').forEach(b => { b.classList.toggle('on', b.dataset.mode === m); b.setAttribute('aria-pressed', String(b.dataset.mode === m)); });
     $('.omr-shot').hidden = m === 'auto';
-    clearInterval(timer); timer = null; recent = [];
+    clearInterval(timer); timer = null; recent = []; unclear = null;
     if (m === 'auto') timer = setInterval(tick, 90); // tick يتجاهل الاستدعاء أثناء معالجة لقطة سابقة
   };
   root.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => setMode(b.dataset.mode));
   $('.omr-shot').onclick = single;
+  // ---------- رفع ملفات: صورة واحدة أو صور متعددة أو PDF لشعبة كاملة ----------
+  // تُقرأ الصفحة كاملة؛ وإن كانت ربعية أو لم تُقرأ تُجرَّب أرباعها (أربع أوراق ربعية في صفحة واحدة)
+  async function readPage(canvas) {
+    const img = imageOf(canvas), full = read(img);
+    let found = [];
+    if (!full.ok || full.layout === 3 || full.layout === 4) {
+      for (const q of quadrants(canvas)) { const qi = imageOf(q), r = read(qi); if (r.ok) found.push({ r, img: qi, canvas: q }); }
+    }
+    if (!found.length && full.ok) found = [{ r: full, img, canvas }];
+    const seen = new Set();
+    found = found.filter(({ r }) => { const k = r.strip.sheetId ? 's' + r.strip.sheetId : 'c' + (r.id?.code ?? Math.random()); if (seen.has(k)) return false; seen.add(k); return true; });
+    return found.length ? { found } : { error: full.error };
+  }
+  const STATUS = out => out.status === 'auto_accepted' ? `<span class="badge ok">اعتُمدت ${esc(String(out.score))} / ${esc(String(out.max))}</span>`
+    : out.status === 'needs_review' ? '<span class="badge warn">للمراجعة</span>' : out.status === 'duplicate' ? '<span class="badge">مكررة (سبق رصدها)</span>'
+    : out.status === 'queued' ? '<span class="badge info">بانتظار الإرسال</span>' : `<span class="badge bad">لم تُرسل: ${esc(out.error || '')}</span>`;
   $('.omr-upload input').onchange = async e => {
-    const f = e.target.files?.[0]; e.target.value = '';
-    if (!f) return;
+    const files = [...(e.target.files || [])]; e.target.value = '';
+    if (!files.length || busy) return;
     busy = true;
+    if (mode === 'auto') setMode('single');
+    const panel = $('.omr-batch'), rows = [];
+    const draw = (head) => {
+      panel.innerHTML = `<div class="notice">${head}</div>${rows.length ? `<table class="list"><thead><tr><th>الصفحة</th><th>الطالب</th><th>النتيجة</th></tr></thead><tbody>
+        ${rows.map(r => `<tr><td>${esc(r.where)}</td><td>${esc(r.name || '—')}</td><td>${r.html}</td></tr>`).join('')}</tbody></table>` : ''}`;
+    };
+    panel.hidden = false;
     try {
-      const bmp = await createImageBitmap(f);
-      const c = Object.assign(document.createElement('canvas'), { width: bmp.width, height: bmp.height });
-      const ctx = c.getContext('2d', { willReadFrequently: true }); ctx.drawImage(bmp, 0, 0);
-      const res = await processImage(ctx.getImageData(0, 0, c.width, c.height), c);
-      if (res.error) showResult(res); else await submit(res);
-    } catch (err) { toast(err.message || 'تعذرت قراءة الصورة', true); } finally { busy = false; }
+      draw('جارٍ فتح الملف…');
+      const total = await countPages(files), multi = files.length > 1;
+      let n = 0, sheets = 0, failed = 0;
+      for await (const pg of pages(files)) {
+        n++;
+        const where = (multi ? pg.file + ' · ' : '') + 'صفحة ' + pg.page;
+        draw(`جارٍ قراءة الصفحة ${n} من ${total}…`);
+        const got = await readPage(pg.canvas);
+        if (got.error) { failed++; rows.push({ where, html: `<span class="badge bad">لم تُقرأ: ${esc(ENGINE_ERRORS[got.error] || 'تعذرت القراءة')}</span>` }); continue; }
+        for (const f of got.found) {
+          const res = await processImage(f.img, f.canvas, { pre: f.r });
+          if (res.error) { failed++; rows.push({ where, html: `<span class="badge bad">${esc(ENGINE_ERRORS[res.error] || 'تعذرت القراءة')}</span>` }); continue; }
+          const out = await submit(res);
+          sheets++;
+          rows.push({ where, name: res.who.student?.name || out.name || 'غير محدد', html: STATUS(out) });
+        }
+      }
+      const acc = rows.filter(r => /badge ok/.test(r.html)).length, rev = rows.filter(r => /badge warn/.test(r.html)).length;
+      draw(`انتهت القراءة — الصفحات: ${total} · الأوراق: ${sheets} · اعتُمدت: ${acc} · للمراجعة: ${rev}${failed ? ` · لم تُقرأ: ${failed} (أعد تصويرها)` : ''}<br>
+        <a href="#/omr/${pkg.id}/results">النتائج وتصدير Excel والطباعة</a>${rev ? ` · <a href="#/omr/${pkg.id}/review">المراجعة</a>` : ''}`);
+    } catch (err) { draw(esc(err.message || 'تعذرت قراءة الملف')); toast(err.message || 'تعذرت قراءة الملف', true); } finally { busy = false; }
   };
 
   active = {

@@ -77,12 +77,13 @@ const res = await p.evaluate(async (cfg) => {
     if (cfg.fills && r.ok && t < 2) console.log(kind, JSON.stringify(r.thresholds), r.fills.slice(0, 8).map((f, i) => (answers[i] || '-') + ':' + f.map(v => v.toFixed(2)).join('/')).join('  '));
     if (cfg.debug && !r.ok) console.log('FAIL', kind, t, r.error, JSON.stringify(globalThis.__omrDebug));
     if (cfg.debug && r.ok && wrong) console.log('WRONG', kind, t, JSON.stringify(r.strip), 'layout', r.layout, 'ans', answers.join(''), 'got', got.join(','));
-    out.push({ kind, ok: r.ok, err: r.error || '', ms: Math.round(ms), right, wrong, blankMiss, amb: got ? got.filter(v => v < 0).length : 0, model: r.ok ? r.model === sheet.model : false, id: k === 'unified' && r.ok ? r.id?.code === '12345' : null });
+    out.push({ sharp: r.sharp, kind, ok: r.ok, err: r.error || '', ms: Math.round(ms), right, wrong, blankMiss, amb: got ? got.filter(v => v < 0).length : 0, model: r.ok ? r.model === sheet.model : false, id: k === 'unified' && r.ok ? r.id?.code === '12345' : null });
   }
   return { out, shots: Object.keys(window).filter(k => k.startsWith('shot_')).map(k => [k, window[k]]) };
 }, JSON.parse(process.env.CFG || '{}'));
 for (const [k, v] of res.shots) fs.writeFileSync(`${process.env.OUT || '.'}/${k.replace(/[^a-z0-9_]/gi, '_')}.jpg`, Buffer.from(v.split(',')[1], 'base64'));
 const by = {};
 for (const o of res.out) { const g = (by[o.kind] ||= { n: 0, ok: 0, errs: {}, ms: [], right: 0, wrong: 0, blankMiss: 0, amb: 0, model: 0, id: 0 }); g.n++; if (o.ok) g.ok++; else g.errs[o.err] = (g.errs[o.err] || 0) + 1; g.ms.push(o.ms); g.right += o.right; g.wrong += o.wrong; g.blankMiss += o.blankMiss; g.amb += o.amb; g.model += o.model ? 1 : 0; g.id += o.id ? 1 : 0; }
+if (process.env.SHARP) for (const [k] of Object.entries(by)) { const v = res.out.filter(o => o.kind === k && o.ok); console.log(k, 'sharp', v.map(o => o.sharp).sort((a, b) => a - b).join(' '), '| wrong/amb by trial', v.map(o => o.wrong + '/' + o.amb).join(' ')); }
 for (const [k, g] of Object.entries(by)) console.log(k.padEnd(16), `read ${g.ok}/${g.n}`, JSON.stringify(g.errs), `answers right ${g.right}/${g.ok * 20} wrong ${g.wrong} pencil-missed ${g.blankMiss} ambiguous ${g.amb}`, `model ${g.model}/${g.ok}`, k.startsWith('unified') ? `id ${g.id}/${g.ok}` : '', `ms~${Math.round(g.ms.reduce((a, b) => a + b, 0) / g.ms.length)}`);
 await b.close(); server.close();

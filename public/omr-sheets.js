@@ -10,6 +10,8 @@ const ct = (x, y, s, size = 3.2, extra = '') => t(x, y, s, size, `direction="rtl
 // نص طويل: يصغر خطه حتى لا يتجاوز عرضه (بالتقريب) فيدخل منطقة الرمز
 const fit = (s, size, maxMm) => Math.max(2.4, Math.min(size, maxMm / Math.max(1, String(s).length * 0.5)));
 const circle = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#000" stroke-width="0.3"/>`;
+// دائرة مظللة مطبوعة: نموذج الورقة الشخصية يُظلَّل تلقائيًا حسب التوزيع، فلا يحتاج الطالب إلى تظليله
+const dot = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#000" stroke="#000" stroke-width="0.3" data-prefilled="1"/>`;
 
 /**
  * ورقة واحدة.
@@ -65,8 +67,8 @@ function quarterSvg({ exam, sheet, student, qrcode, nOpts, model }) {
   parts.push(ct(L.qr.x + L.qr.size / 2, L.qr.y + L.qr.size + 5, `النموذج (${model.label})`, 3.6, 'font-weight="800"'));
   parts.push(ct(L.qr.x + L.qr.size / 2, L.qr.y + L.qr.size + 8.6, `ورقة ${sheet.id}`, 2.1, 'fill="#444"'));
 
-  parts.push(rt(R, L.model.y + 1.1, `ظلّل نموذجك (${model.label}):`, 2.7, 'font-weight="700"'));
-  exam.models.forEach(m => { const [x, yy] = L.modelBubble(m.index); parts.push(circle(x, yy, L.model.r), ct(x, yy - 3.4, m.label, 2.5)); });
+  parts.push(rt(R, L.model.y + 1.1, `نموذجك (${model.label}) مظلل:`, 2.7, 'font-weight="700"'));
+  exam.models.forEach(m => { const [x, yy] = L.modelBubble(m.index); parts.push((m.index === model.index ? dot : circle)(x, yy, L.model.r), ct(x, yy - 3.4, m.label, 2.5)); });
   parts.push(...answersGrid(L, exam, nOpts, { head: 2.9, num: 2.8 }));
   return svgWrap(L, parts);
 }
@@ -145,10 +147,10 @@ export function sheetSvg({ exam, kind, sheet = null, student = null, qrcode = nu
   }
 
   // رمز النموذج
-  parts.push(rt(190, MODEL.y + 1.2, personal ? `ظلّل نموذجك (${model.label}):` : 'ظلّل رمز النموذج:', 3.2, 'font-weight="700"'));
+  parts.push(rt(190, MODEL.y + 1.2, personal ? `نموذجك (${model.label}) مظلل مسبقًا:` : 'ظلّل رمز النموذج:', 3.2, 'font-weight="700"'));
   exam.models.forEach(m => {
     const [x, yy] = L.modelBubble(m.index);
-    parts.push(circle(x, yy, MODEL.r), ct(x, yy - 3.6, m.label, 2.9));
+    parts.push((personal && m.index === model.index ? dot : circle)(x, yy, MODEL.r), ct(x, yy - 3.6, m.label, 2.9));
   });
 
   // الإجابات

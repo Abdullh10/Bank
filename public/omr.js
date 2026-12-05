@@ -305,10 +305,14 @@ export function itemAnalysis(data) {
   });
 }
 
-async function tabResults(c) {
+async function tabResults(c, pre = null) {
   const { api, esc, exam, body, toast, fail, reload } = c;
-  const data = await api('/omr/results?id=' + exam.id);
-  const res = data.results, max = exam.items * exam.mcqMark;
+  const data = pre || await api('/omr/results?id=' + exam.id);
+  // تصفية بالشعبة: الجدول والإحصاءات والتصدير والطباعة كلها للشعبة المختارة
+  const secs = [...new Set([...data.results.map(r => r.section || ''), ...(exam.roster || []).map(s => s.section || '')])].filter(Boolean).sort((a, b) => a.localeCompare(b, 'ar', { numeric: true }));
+  const sec = secs.includes(c.sec) ? c.sec : '';
+  const res = sec ? data.results.filter(r => (r.section || '') === sec) : data.results, max = exam.items * exam.mcqMark;
+  const missing = exam.roster ? exam.roster.filter(s => !data.results.some(r => r.student === s.id) && (!sec || (s.section || '') === sec)).map(s => s.name) : data.missing;
   const label = i => data.models.find(m => m.index === i)?.label || '?';
   const scores = res.map(r => Number(r.score));
   const mean = scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : 0;
@@ -316,17 +320,19 @@ async function tabResults(c) {
   body.innerHTML = `
     <div class="omr-stats">
       <div class="card"><b>${res.length}</b><span>درجة مرصودة</span></div>
-      <div class="card"><b>${data.missing.length}</b><span>لم تُرصد</span></div>
+      <div class="card"><b>${missing.length}</b><span>لم تُرصد</span></div>
       <div class="card"><b>${fmt(mean)}</b><span>المتوسط من ${fmt(max)}</span></div>
       <div class="card"><b>${scores.length ? fmt(Math.max(...scores)) + ' / ' + fmt(Math.min(...scores)) : '—'}</b><span>الأعلى / الأدنى</span></div>
     </div>
-    <section class="card"><div class="actions" style="justify-content:space-between"><h3 style="margin:0">درجات الطلاب</h3><button type="button" id="omr-xlsx">تصدير Excel</button></div>
+    <section class="card"><div class="actions" style="justify-content:space-between"><h3 style="margin:0">درجات الطلاب${sec ? ` — الشعبة ${esc(sec)}` : ''}</h3>
+      <span class="actions">${secs.length > 1 ? `<select id="omr-sec" aria-label="الشعبة"><option value="">كل الشعب</option>${secs.map(x => `<option value="${esc(x)}"${x === sec ? ' selected' : ''}>الشعبة ${esc(x)}</option>`).join('')}</select>` : ''}
+        <button type="button" id="omr-xlsx">تصدير Excel</button><button type="button" id="omr-print-res">طباعة الدرجات</button></span></div>
       ${res.length ? `<table class="list"><thead><tr><th>الطالب</th><th>الشعبة</th><th>النموذج</th><th>الاختيار (من ${fmt(max)})</th>${exam.essayMax ? `<th>المقالي (من ${fmt(exam.essayMax)})</th><th>المجموع</th>` : ''}<th>الرصد</th><th></th></tr></thead><tbody>
         ${res.map(r => `<tr><td>${esc(r.name)}</td><td>${esc(r.section || '')}</td><td>(${esc(label(r.model))})</td><td><b>${fmt(r.score)}</b> <span class="small muted">${r.nCorrect}/${exam.items}</span></td>
           ${exam.essayMax ? `<td><input type="number" class="omr-essay" data-essay="${r.id}" min="0" max="${exam.essayMax}" step="0.25" value="${r.essay ?? ''}" aria-label="درجة المقالي"></td><td>${r.essay == null ? '—' : fmt(Number(r.score) + Number(r.essay))}</td>` : ''}
           <td>${r.method === 'auto' ? '<span class="badge ok">آلي</span>' : '<span class="badge info">بعد المراجعة</span>'}</td>
           <td><button type="button" class="link small" data-voidr="${r.id}">إلغاء</button></td></tr>`).join('')}</tbody></table>` : '<div class="empty">لا توجد درجات مرصودة بعد.</div>'}
-      ${data.missing.length ? `<p class="small muted">لم تُرصد درجة: ${data.missing.map(esc).join('، ')}</p>` : ''}
+      ${missing.length ? `<p class="small muted">لم تُرصد درجة: ${missing.map(esc).join('، ')}</p>` : ''}
     </section>
     ${res.length ? `<section class="card" style="margin-top:1rem">${ttl('chart', 'تحليل الأسئلة', 'h3', 24)}
       <p class="small muted">يجمع النماذج كلها على السؤال الأصلي في البنك. السهولة = نسبة الإجابة الصحيحة. التمييز = الفرق بين أعلى 27% وأدنى 27% (يظهر من 10 طلاب فأكثر). البدائل بترتيبها الأصلي في البنك، والصحيح بخط عريض.</p>
@@ -346,6 +352,17 @@ async function tabResults(c) {
     try { await api('/omr/void-result', { method: 'POST', body: { id: Number(b.dataset.voidr), reason } }); toast('أُلغيت الدرجة؛ يمكن مسح الورقة من جديد'); reload(); }
     catch (e) { fail(e); }
   });
+  body.querySelector('#omr-sec')?.addEventListener('change', e => tabResults({ ...c, sec: e.target.value }, data));
+  body.querySelector('#omr-print-res').onclick = () => {
+    const h = exam.header || {}, total = r => (exam.essayMax && r.essay != null ? Number(r.score) + Number(r.essay) : null);
+    const list = [...res].sort((a, b) => (a.section || '').localeCompare(b.section || '', 'ar', { numeric: true }) || a.name.localeCompare(b.name, 'ar'));
+    printPages([`<div class="omr-keypage omr-respage"><h2>${esc(exam.title)} — كشف الدرجات${sec ? ` — الشعبة ${esc(sec)}` : ''}</h2>
+      <p>${[h.school, h.subject, h.grade].filter(Boolean).map(esc).join(' · ')}</p>
+      <table><thead><tr><th>م</th><th>الطالب</th><th>الشعبة</th><th>النموذج</th><th>الاختيار (من ${fmt(max)})</th>${exam.essayMax ? `<th>المقالي (من ${fmt(exam.essayMax)})</th><th>المجموع</th>` : ''}</tr></thead><tbody>
+      ${list.map((r, i) => `<tr><td>${i + 1}</td><td style="text-align:right">${esc(r.name)}</td><td>${esc(r.section || '')}</td><td>${esc(label(r.model))}</td><td>${fmt(r.score)}</td>
+        ${exam.essayMax ? `<td>${r.essay == null ? '' : fmt(r.essay)}</td><td>${total(r) == null ? '' : fmt(total(r))}</td>` : ''}</tr>`).join('')}</tbody></table>
+      <p>عدد الطلاب ${list.length} · المتوسط ${fmt(mean)} من ${fmt(max)}${missing.length ? ` · لم تُرصد: ${missing.map(esc).join('، ')}` : ''}</p></div>`]);
+  };
   body.querySelector('#omr-xlsx').onclick = async () => {
     try {
       const XLSX = await loadXlsx();
@@ -357,7 +374,7 @@ async function tabResults(c) {
       const wb = XLSX.utils.book_new(); wb.Workbook = { Views: [{ RTL: true }] };
       XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([head, ...rows]), 'الدرجات');
       XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(items), 'تحليل الأسئلة');
-      XLSX.writeFile(wb, `itqan-omr-${exam.id}.xlsx`);
+      XLSX.writeFile(wb, `itqan-omr-${exam.id}${sec ? '-section-' + sec.replace(/[^\w-]/g, '') : ''}.xlsx`);
     } catch (e) { fail(e); }
   };
 }

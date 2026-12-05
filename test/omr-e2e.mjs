@@ -99,6 +99,8 @@ async function prepare(ctx) {
   await ctx.route('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js', r => r.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(mods + '/node_modules/qrcode-generator/qrcode.js'), headers: { 'access-control-allow-origin': '*' } }));
   await ctx.route('https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js', r => r.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(mods + '/node_modules/jsqr/dist/jsQR.js'), headers: { 'access-control-allow-origin': '*' } }));
   await ctx.route(/fonts\.(googleapis|gstatic)\.com/, r => r.fulfill({ status: 200, body: '' }));
+  await ctx.route(/cdn\.jsdelivr\.net\/npm\/pdfjs-dist@4\.10\.38\/legacy\/build\/(pdf(\.worker)?\.min\.mjs)/, r => r.fulfill({ contentType: 'text/javascript',
+    body: fs.readFileSync(mods + '/node_modules/pdfjs-dist/legacy/build/' + r.request().url().split('/').pop()), headers: { 'access-control-allow-origin': '*' } }));
 }
 async function login(page) {
   page.on('pageerror', e => errors.push(e.message));
@@ -197,10 +199,13 @@ const sheetShot = await page.evaluate(async () => { const svg = document.querySe
 ok('printed sheet SVG has content', sheetShot > 5000);
 const qrOk = await page.$$eval('.omr-print svg', ss => ss.every(s => s.querySelector('path[d^="M"]')));
 ok('QR drawn on every personal sheet', qrOk);
+// النموذج الموزَّع مظلل مسبقًا في كل ورقة شخصية (دائرة واحدة فقط)، فلا يظلله الطالب
+const pre = await page.$$eval('.omr-print svg', ss => ss.map(s => s.querySelectorAll('[data-prefilled]').length));
+ok('distributed model pre-shaded on every personal sheet', pre.length === 5 && pre.every(n => n === 1), pre.join());
 
 // صور الأوراق: الأولى صحيحة كلها، والثانية بثلاثة أخطاء، والرابعة صحيحة (للانقطاع)، والخامسة للكاميرا
 const wrong = (k, n) => k.map((a, i) => (i < n ? (a % 3) + 1 : a));
-const photo = (sid, answers, extra = {}) => page.evaluate(`(${PHOTO})(${JSON.stringify({ svgIndex: svgOf(sid), fill: { answers, model: modelOf(sid) }, ...extra })})`);
+const photo = (sid, answers, extra = {}) => page.evaluate(`(${PHOTO})(${JSON.stringify({ svgIndex: svgOf(sid), fill: { answers }, ...extra })})`);
 const p1 = await photo(S[0], key(modelOf(S[0])));
 const p2 = await photo(S[1], wrong(key(modelOf(S[1])), 3), { rot: -5 });
 const p1b = await photo(S[0], wrong(key(modelOf(S[0])), 1), { rot: 2 });
@@ -269,6 +274,31 @@ const W = 960, H = 1280, y4m = path.join(OUT, 'sheet5.y4m');
   const Y = Buffer.from(p5.gray), U = Buffer.alloc((W / 2) * (H / 2), 128);
   fs.writeFileSync(y4m, Buffer.concat([Buffer.from(`YUV4MPEG2 W${W} H${H} F10:1 Ip A1:1 C420jpeg\nFRAME\n`), Y, U, U]));
 }
+// كاميرا مهتزة/غير مركّزة: لا تُرسل الورقة إطلاقًا، ويُطلب تثبيت الجوال
+{
+  const box = (src, r) => { // تمويه صندوقي أفقي ثم رأسي
+    const a = new Float32Array(src.length), b = new Uint8Array(src.length);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let s = 0, c = 0; for (let k = -r; k <= r; k++) { const xx = x + k; if (xx >= 0 && xx < W) { s += src[y * W + xx]; c++; } } a[y * W + x] = s / c; }
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let s = 0, c = 0; for (let k = -r; k <= r; k++) { const yy = y + k; if (yy >= 0 && yy < H) { s += a[yy * W + x]; c++; } } b[y * W + x] = s / c; }
+    return b;
+  };
+  let g = Uint8Array.from(p5.gray); for (let i = 0; i < 3; i++) g = box(g, 6);
+  const y4b = path.join(OUT, 'sheet5-blur.y4m'), U = Buffer.alloc((W / 2) * (H / 2), 128);
+  fs.writeFileSync(y4b, Buffer.concat([Buffer.from(`YUV4MPEG2 W${W} H${H} F10:1 Ip A1:1 C420jpeg\nFRAME\n`), Buffer.from(g), U, U]));
+  const bb = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', `--use-file-for-fake-video-capture=${y4b}`] });
+  const bctx = await bb.newContext({ viewport: { width: 420, height: 900 }, locale: 'ar', permissions: ['camera'] });
+  await prepare(bctx);
+  const bp = await bctx.newPage();
+  await login(bp);
+  await bp.goto(BASE + `#/omr/${examId}/scan`); await bp.waitForSelector('[data-mode="auto"]', { timeout: 15000 });
+  await bp.waitForFunction(() => document.querySelector('.omr-video')?.videoWidth > 0, null, { timeout: 15000 });
+  await bp.click('[data-mode="auto"]');
+  await new Promise(res => setTimeout(res, 5000));
+  const bh = await bp.locator('.omr-hint').innerText();
+  await bp.click('[data-mode="single"]').catch(() => {});
+  ok('blurry camera: nothing submitted, asks to hold steady', /غير واضحة/.test(bh) && (await q(`select count(*)::int n from omr_scans where exam_id = $1 and student_id = $2`, [examId, S[4]]))[0].n === 0, bh);
+  await bb.close();
+}
 const camBrowser = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', `--use-file-for-fake-video-capture=${y4m}`] });
 const camCtx = await camBrowser.newContext({ viewport: { width: 420, height: 900 }, locale: 'ar', permissions: ['camera'] });
 await prepare(camCtx);
@@ -300,6 +330,37 @@ const rows = await page.locator('#omr-body table.list').first().locator('tbody t
 ok('results table lists 5 students', rows === 5, rows);
 ok('item analysis 10 questions', (await page.locator('.omr-ia tbody tr').count()) === 10);
 await page.screenshot({ path: path.join(OUT, '7-results.png'), fullPage: true });
+
+// ---------- تصحيح شعبة كاملة من ملف PDF واحد ----------
+// الصفحة الأولى: أربع أوراق ربعية غير مقصوصة؛ الثانية: ورقة واحدة. تُلغى الدرجات أولًا لتُرصد من جديد من الملف.
+await q(`update omr_results set status = 'void', voided_at = now(), void_reason = 'اختبار PDF' where exam_id = $1 and status = 'final'`, [examId]);
+await page.goto(BASE + `#/omr/${examId}/sheets`); await page.waitForSelector('#omr-print-p', { timeout: 15000 });
+await page.evaluate(() => { window.print = () => {}; });
+await page.click('#omr-print-p'); await page.waitForFunction(() => document.querySelectorAll('.omr-print svg').length === 5 && document.querySelector('.omr-print svg').dataset.layout === '3');
+const ph = [];
+for (const [i, sid] of S.entries()) ph.push(await photo(sid, i === 1 ? wrong(key(modelOf(sid)), 2) : key(modelOf(sid)), { rot: [2, -3, 1, 3, -2][i] }));
+const pdfPage = await ctx.newPage();
+await pdfPage.setContent(`<style>@page{size:A4;margin:0}body{margin:0}.pg{width:210mm;height:297mm;display:grid;grid-template:1fr 1fr/1fr 1fr;break-after:page}
+  .pg img{width:100%;height:100%;object-fit:contain}.one{grid-template:1fr/1fr}</style>
+  <div class="pg">${ph.slice(0, 4).map(x => `<img src="${x.jpeg}">`).join('')}</div><div class="pg one"><img src="${ph[4].jpeg}"></div>`);
+const pdfBuf = await pdfPage.pdf({ format: 'A4', printBackground: true }); await pdfPage.close();
+fs.writeFileSync(path.join(OUT, 'section.pdf'), pdfBuf);
+await page.goto(BASE + `#/omr/${examId}/scan`); await page.waitForSelector('.omr-upload input', { timeout: 15000, state: 'attached' });
+const tPdf = Date.now();
+await page.setInputFiles('.omr-upload input', { name: 'section-2.pdf', mimeType: 'application/pdf', buffer: pdfBuf });
+await page.waitForFunction(() => /انتهت القراءة|تعذر/.test(document.querySelector('.omr-batch')?.innerText || ''), null, { timeout: 90000 }).catch(() => {});
+const batchText = (await page.locator('.omr-batch').innerText().catch(() => '')).replace(/[\u2066-\u2069]/g, '');
+await page.screenshot({ path: path.join(OUT, '8-pdf-batch.png'), fullPage: true });
+const pdfDb = await q(`select student_id, score::float s from omr_results where exam_id = $1 and status = 'final'`, [examId]);
+ok('PDF of a section: 2 pages, 5 sheets (4 uncut quarters on one page) all graded', pdfDb.length === 5 && /الأوراق: 5/.test(batchText),
+  `${pdfDb.length} graded in ${Date.now() - tPdf}ms · ` + batchText.split('\n')[0]);
+ok('PDF grades correct (one student with 2 wrong)', pdfDb.find(r => r.student_id === S[1])?.s === 8 && pdfDb.filter(r => r.s === 10).length === 4, JSON.stringify(pdfDb.map(r => r.s)));
+// كشف الدرجات المطبوع
+await page.goto(BASE + `#/omr/${examId}/results`); await page.waitForSelector('#omr-print-res', { timeout: 15000 });
+await page.click('#omr-print-res'); await page.waitForSelector('.omr-print .omr-respage', { timeout: 10000, state: 'attached' });
+ok('printed grade sheet lists 5 students', await page.locator('.omr-print .omr-respage tbody tr').count() === 5);
+await page.evaluate(() => document.querySelector('.omr-print')?.remove());
+
 const db = await q(`select p.display_name n, r.score::float s, r.method from omr_results r join profiles p on p.user_id = r.student_id where exam_id = $1 and status = 'final' order by 1`, [examId]);
 console.log(db.map(x => `${x.n}: ${x.s} (${x.method})`).join(' | '));
 
