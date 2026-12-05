@@ -51,28 +51,53 @@ export async function openSaveDialog(ctx, { exam, header, opts }) {
   };
 }
 
+// حذف نهائي: بلا درجات يكفي تأكيد واحد؛ وإن وُجدت درجات يلزم إغلاق الاختبار ثم كتابة «حذف»
+async function deleteExam(api, toast, e) {
+  if (e.results) {
+    if (e.status === 'open') { toast('في الاختبار درجات مرصودة: أغلقه أولًا ثم احذفه', true); return false; }
+    const w = prompt(`حذف «${e.title}» نهائيًا مع كل أوراقه ودرجاته (${e.results} درجة)؟ لا يمكن التراجع.\nللتأكيد اكتب: حذف`);
+    if (w === null) return false;
+    if (w.trim() !== 'حذف') { toast('لم يُحذف: لم تُكتب كلمة «حذف»', true); return false; }
+    await api('/omr/delete', { method: 'POST', body: { exam: e.id, confirm: 'حذف' } });
+  } else {
+    if (!confirm(`حذف «${e.title}» وأوراقه نهائيًا؟ لا يمكن التراجع.`)) return false;
+    await api('/omr/delete', { method: 'POST', body: { exam: e.id } });
+  }
+  toast('حُذف الاختبار نهائيًا');
+  return true;
+}
+
 // ---------- قائمة الاختبارات ----------
 export async function pageOmr(ctx, id, tab) {
   if (id) return pageOmrExam(ctx, Number(id), tab || 'sheets');
-  const { api, esc, $app } = ctx;
+  const { api, esc, $app, toast, fail } = ctx;
   const list = await api('/omr/list');
   $app.innerHTML = `
     <div class="crumbs"><a href="#/course">المقرر</a> ‹ التصحيح الآلي</div>
     <div class="hero"><div class="hero-ic">${icon('check', 52)}<div><h1>التصحيح الآلي بالكاميرا</h1>
       <p class="muted">أنشئ الاختبار من «منشئ الاختبارات» ثم «حفظ للتصحيح الآلي»، واطبع أوراق الإجابة، وصوّرها بالجوال فتُرصد الدرجات تلقائيًا. الحالات الملتبسة تُحال إليك للمراجعة.</p></div></div></div>
     <div class="actions" style="margin-bottom:1rem"><a class="btn primary" href="#/exam">${icon('exam', 20)}منشئ الاختبارات</a></div>
-    ${list.length ? `<section class="card"><table class="list omr-list"><thead><tr><th>الاختبار</th><th>الأسئلة</th><th>النماذج</th><th>الأوراق</th><th>الدرجات</th><th>للمراجعة</th><th>الحالة</th></tr></thead><tbody>
+    ${list.length ? `<section class="card"><table class="list omr-list"><thead><tr><th>الاختبار</th><th>الأسئلة</th><th>النماذج</th><th>الأوراق</th><th>الدرجات</th><th>للمراجعة</th><th>الحالة</th><th></th></tr></thead><tbody>
       ${list.map(e => `<tr><td><a href="#/omr/${e.id}">${esc(e.title)}</a><div class="small muted">${esc(new Date(e.createdAt).toLocaleDateString('ar-SA-u-ca-islamic-umalqura'))}${e.author ? ' · ' + esc(e.author) : ''}</div></td>
         <td>${e.items}</td><td>${e.models}</td><td>${e.sheets}</td><td>${e.results}</td>
         <td>${e.review ? `<a class="badge warn" href="#/omr/${e.id}/review">${e.review}</a>` : '0'}</td>
-        <td>${e.status === 'open' ? '<span class="badge ok">مفتوح</span>' : '<span class="badge">مغلق</span>'}</td></tr>`).join('')}
+        <td>${e.status === 'open' ? '<span class="badge ok">مفتوح</span>' : '<span class="badge">مغلق</span>'}</td>
+        <td><button type="button" class="danger" data-del="${e.id}">حذف</button></td></tr>`).join('')}
       </tbody></table></section>` : '<div class="empty">لا توجد اختبارات محفوظة للتصحيح الآلي في هذا المقرر بعد.</div>'}`;
+  $app.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
+    const e = list.find(x => x.id === Number(b.dataset.del));
+    b.disabled = true;
+    try { if (await deleteExam(api, toast, e)) pageOmr(ctx); } catch (err) { fail(err); } finally { b.disabled = false; }
+  });
 }
 
 // ---------- صفحة الاختبار ----------
 async function pageOmrExam(ctx, id, tab) {
   const { api, esc, $app } = ctx;
+  const want = location.hash;
   const exam = await api('/omr/exam?id=' + id);
+  // انتقل المستخدم إلى صفحة أخرى أثناء التحميل: لا يُكتب فوقها عرض قديم
+  if (location.hash !== want) return;
   const tabs = [['paper', 'ورقة الأسئلة'], ['sheets', 'أوراق الإجابة'], ['scan', 'المسح'], ['review', `المراجعة${exam.review ? ` (${exam.review})` : ''}`], ['results', `النتائج (${exam.results})`]];
   $app.innerHTML = `
     <div class="crumbs no-print"><a href="#/course">المقرر</a> ‹ <a href="#/omr">التصحيح الآلي</a> ‹ ${esc(exam.title)}</div>
@@ -98,6 +123,7 @@ async function pageOmrExam(ctx, id, tab) {
 async function tabPaper(c) {
   const { api, esc, exam, body, toast, fail, $app } = c;
   const snap = await api('/omr/paper?id=' + exam.id);
+  if (!body.isConnected) return;
   if (!snap) {
     body.innerHTML = `<div class="notice">هذا الاختبار حُفظ قبل إتاحة حفظ ورقة الأسئلة معه، فلا توجد نسخة منها هنا.
       لإعادة إنشائها بالأسئلة نفسها: افتح «منشئ الاختبارات» بالإعدادات نفسها و«رقم الاختيار» نفسه${exam.seed ? ` (${esc(String(exam.seed))})` : ''}.</div>`;
@@ -143,7 +169,7 @@ function tabSheets(c) {
       <div class="actions" style="justify-content:space-between"><h3 style="margin:0">طلاب الاختبار (${roster.length})</h3>
         <span><button type="button" id="omr-keys">طباعة مفاتيح النماذج</button>
         ${exam.status === 'open' ? '<button type="button" id="omr-close">إغلاق الاختبار</button>' : '<button type="button" id="omr-open">إعادة فتح الاختبار</button>'}
-        ${exam.results ? '' : '<button type="button" class="danger" id="omr-del">حذف الاختبار</button>'}</span></div>
+        <button type="button" class="danger" id="omr-del">حذف الاختبار</button></span></div>
       ${roster.length ? `<table class="list"><thead><tr><th><input type="checkbox" id="omr-all" aria-label="تحديد الكل" checked></th><th>الطالب</th><th>الشعبة</th><th>اسم المستخدم</th><th>الورقة الشخصية</th><th>الدرجة</th></tr></thead><tbody>
         ${roster.map(s => `<tr><td><input type="checkbox" data-st="${s.id}" checked aria-label="${esc(s.name)}"></td><td>${esc(s.name)}</td><td>${esc(s.section || '')}</td>
           <td class="omr-code" dir="ltr">${esc(s.username || '—')}${s.code ? '' : ' <span class="badge warn">ورقة شخصية فقط</span>'}</td>
@@ -197,8 +223,7 @@ function tabSheets(c) {
   $('#omr-close')?.addEventListener('click', e => busy(e.currentTarget, async () => { await api('/omr/status', { method: 'POST', body: { exam: exam.id, status: 'closed' } }); reload(); }));
   $('#omr-open')?.addEventListener('click', e => busy(e.currentTarget, async () => { await api('/omr/status', { method: 'POST', body: { exam: exam.id, status: 'open' } }); reload(); }));
   $('#omr-del')?.addEventListener('click', e => busy(e.currentTarget, async () => {
-    if (!confirm('حذف الاختبار وأوراقه؟ لا يمكن التراجع.')) return;
-    await api('/omr/delete', { method: 'POST', body: { exam: exam.id } }); location.hash = '#/omr';
+    if (await deleteExam(api, toast, exam)) location.hash = '#/omr';
   }));
 }
 

@@ -202,6 +202,20 @@ ok('bank key edit does not change frozen grade', await (async () => {
   return before === after;
 })());
 
+// ---------- الحذف النهائي ----------
+await call(T, 'omr_set_status', { p_exam: examId, p_status: 'open' });
+ok('delete of open exam with results refused', await fails(() => call(T, 'omr_delete_exam', { p_exam: examId, p_confirm: 'حذف' }), /أغلقه/));
+await call(T, 'omr_set_status', { p_exam: examId, p_status: 'closed' });
+ok('closed exam kept', (await q1(`select count(*)::int n from omr_exams where id = $1`, [examId]))[0].n === 1);
+ok('delete without confirm refused', await fails(() => call(T, 'omr_delete_exam', { p_exam: examId }), /حذف/));
+ok('other teacher cannot delete', await fails(() => call(T2, 'omr_delete_exam', { p_exam: examId, p_confirm: 'حذف' })));
+await call(T, 'omr_delete_exam', { p_exam: examId, p_confirm: 'حذف' });
+ok('delete is permanent (all rows gone)', (await q1(`select (select count(*) from omr_exams where id = $1) + (select count(*) from omr_results where exam_id = $1)
+  + (select count(*) from omr_sheets where exam_id = $1) + (select count(*) from omr_scans where exam_id = $1) + (select count(*) from omr_exam_papers where exam_id = $1)
+  + (select count(*) from omr_exam_models where exam_id = $1) n`, [examId]))[0].n == 0);
+ok('delete logged with counts', (await q1(`select before_json from revisions where entity = 'omr_exam' and entity_id = $1 and action = 'delete'`, [examId]))
+  .some(r => Number((r.before_json || {}).results) > 0));
+
 console.log(res.join('\n'));
 const nf = res.filter(r => r.startsWith('FAIL')).length;
 console.log(`\n${res.length - nf}/${res.length} passed`);
