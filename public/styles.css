@@ -1780,6 +1780,10 @@ table.cmp td small { font-weight: 500; color: var(--ink-2); font-size: .8rem; }
 .omr-edit select { width: auto; min-height: 30px; padding: .1rem .3rem; }
 .omr-ans .q-flag, .omr-edit .q-flag { border-color: var(--bad); background: var(--bad-soft); }
 .omr-rev { margin-bottom: 1rem; }
+.omr-cmp { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: center; margin: .6rem 0; padding: .55rem .8rem; border: 1px solid var(--line, #ddd); border-radius: var(--radius-sm); background: var(--surface, #fff); color: var(--ink, inherit); }
+.omr-cmp > div:not(.actions):not(.small) { display: flex; flex-direction: column; }
+.omr-cmp b { font-size: 1.15rem; }
+.omr-cmp .actions { margin: 0; }
 .omr-rev-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1rem; }
 @media screen and (max-width: 860px) { .omr-rev-grid { grid-template-columns: minmax(0, 1fr); } }
 .omr-crop { width: 100%; border: 1px solid var(--line); border-radius: 6px; background: #fff; }

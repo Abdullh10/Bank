@@ -100,8 +100,17 @@ s = await scan({ id: id1, sheet: r1.sheet.token, answers: keyA });
 ok('same scan id replayed (offline resend)', s.replayed && s.status === 'auto_accepted');
 s = await scan({ id: uuid(), sheet: r1.sheet.token, answers: keyA });
 ok('same sheet again = duplicate, no new grade', s.status === 'duplicate');
-s = await scan({ id: uuid(), sheet: r1.sheet.token, answers: keyA.map(() => 0) });
+const conflictId = uuid();
+s = await scan({ id: conflictId, sheet: r1.sheet.token, answers: keyA.map(() => 0) });
 ok('different reading for graded student -> review', s.status === 'needs_review' && s.reasons.includes('already_graded'));
+ok('review scan shows both grades, not linked to old grade', s.resultId == null && Number(s.existing?.score) === 10 && Number(s.newScore) === 0 && s.replaceable === true, JSON.stringify(s));
+ok('scan row not linked to old result', (await q1(`select result_id from omr_scans where id = $1`, [conflictId]))[0].result_id === null);
+s = await scan({ id: conflictId, sheet: r1.sheet.token, answers: keyA.map(() => 0) });
+ok('replay of review scan returns comparison', s.replayed && Number(s.existing?.score) === 10 && s.replaceable === true);
+const dblId = uuid(), dblAns = keyA.slice(); dblAns[0] = -1;
+s = await scan({ id: dblId, sheet: r1.sheet.token, answers: dblAns });
+ok('graded student + double mark: comparison shown, direct replace not offered', s.replaceable === false && Number(s.existing?.score) === 10 && Number(s.newScore) === 8, JSON.stringify(s));
+ok('keep previous grade (reject)', (await call(T, 'omr_resolve_scan', { p_scan: dblId, p_action: 'reject', p: { note: 'الاحتفاظ بالدرجة السابقة' } })).status === 'rejected');
 const nFinal = (await q1(`select count(*)::int n from omr_results where exam_id = $1 and status = 'final'`, [examId]))[0].n;
 ok('still one final grade', nFinal === 1);
 
@@ -138,6 +147,7 @@ ok('invalid answer length rejected', await fails(() => scan({ id: uuid(), code: 
 // ---------- المراجعة ----------
 const list = await call(T, 'omr_review_list', { p_exam: examId });
 ok('review list', list.length >= 6, list.length);
+ok('review list carries new score beside existing', list.some(x => x.existing && Number(x.existing.score) === 10 && Number(x.newScore) === 0));
 ok('approve with unresolved double refused', await fails(() => call(T, 'omr_resolve_scan', { p_scan: reviewId, p_action: 'approve', p: {} })));
 const fixed = dbl.slice(); fixed[2] = keyB[2];
 let rr = await call(T, 'omr_resolve_scan', { p_scan: reviewId, p_action: 'approve', p: { answers: fixed, note: 'التظليل الثاني ممسوح' } });

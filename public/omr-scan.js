@@ -168,7 +168,39 @@ export async function mountScanner(root, { api, esc, toast, state, exam }) {
       ${res.who.model ? ` · النموذج (${esc(models.get(res.who.model)?.label || '?')})` : ''} — ${esc(title)}
       ${res.preview != null && st === 'queued' ? ` · الدرجة المبدئية ${res.preview} من ${pkg.items * pkg.mcqMark}` : ''}
       ${out?.error ? `<div class="small">${esc(out.error)}</div>` : ''}<div>${reasons}</div>
+      ${out?.existing ? compareHtml(out) : ''}
       <div class="omr-ans">${res.r.answers.map((a, i) => `<span class="${a < 0 ? 'q-flag' : ''}"><i>${i + 1}</i>${esc(answerText(a))}</span>`).join('')}</div></div>`;
+    if (out?.existing) bindDecision(box, out);
+  }
+  // للطالب درجة معتمدة: تُعرض الدرجتان، ويختار المعلم فورًا الاستبدال أو الاحتفاظ (كل قرار يُسجَّل باسمه)
+  function compareHtml(out) {
+    const max = out.max ?? pkg.items * pkg.mcqMark;
+    return `<div class="omr-cmp">
+      <div><span class="small muted">الدرجة المعتمدة</span><b>${esc(String(out.existing.score))} / ${esc(String(max))}</b></div>
+      <div><span class="small muted">القراءة الجديدة</span><b>${out.newScore == null ? '—' : esc(String(out.newScore))} / ${esc(String(max))}</b></div>
+      ${out.replaceable
+        ? `<div class="actions"><button type="button" class="primary" data-decide="replace">استبدال بالجديدة</button><button type="button" data-decide="keep">الاحتفاظ بالسابقة</button></div>`
+        : `<div class="small">في القراءة الجديدة تظليل يحتاج تصحيحًا (والمزدوج أو الملتبس لا يُحسب)؛ أكمل في صفحة المراجعة ثم اختر الاستبدال أو الاحتفاظ.<div class="actions"><button type="button" data-decide="keep">الاحتفاظ بالسابقة</button></div></div>`}
+    </div>`;
+  }
+  function bindDecision(box, out) {
+    box.querySelectorAll('[data-decide]').forEach(b => b.onclick = async () => {
+      if (b.disabled) return;
+      box.querySelectorAll('[data-decide]').forEach(x => { x.disabled = true; });
+      const replace = b.dataset.decide === 'replace';
+      try {
+        const r = await api('/omr/resolve', { method: 'POST', body: { scan: out.id, action: replace ? 'approve' : 'reject',
+          p: replace ? { replace: true, note: 'استبدال من شاشة المسح' } : { note: 'الاحتفاظ بالدرجة السابقة' } } });
+        session.review = Math.max(0, session.review - 1);
+        if (replace) session.accepted++;
+        counters();
+        box.querySelector('.omr-cmp').innerHTML = `<b>${replace ? `استُبدلت الدرجة: ${esc(String(r.score))} من ${esc(String(r.max))}` : `بقيت الدرجة السابقة ${esc(String(out.existing.score))}`}</b>`;
+        toast(replace ? 'استُبدلت الدرجة' : 'احتُفظ بالدرجة السابقة');
+      } catch (e) {
+        toast(e.message || 'تعذر الحفظ', true);
+        box.querySelectorAll('[data-decide]').forEach(x => { x.disabled = false; });
+      }
+    });
   }
 
   const send = p => api('/omr/scan', { method: 'POST', body: p, keep: true });
