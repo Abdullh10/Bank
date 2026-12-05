@@ -3,7 +3,7 @@
 //   ← فك شريط الرمز مع التحقق CRC (يحسم الاتجاه وصحة الهندسة معًا) ← قياس تظليل كل دائرة نسبةً إلى بياض الورق حولها
 //   ← معايرة العتبات لكل ورقة ← تصنيف كل سؤال: إجابة واحدة / فارغ / مزدوج / ملتبس.
 // المبدأ: الشك لا يتحول إلى إجابة. كل ما ليس واضحًا يُعلَّم ملتبسًا فتُحال الورقة للمراجعة البشرية.
-import { GROUPS, LAYOUTS, decodeStrip, validCode } from './omr-template.js';
+import { GROUPS, LAYOUTS, decodeStrip, encodeStrip, validCode } from './omr-template.js';
 
 export const BLANK = 0, DOUBLE = -1, AMBIGUOUS = -2;
 
@@ -86,32 +86,76 @@ const SHAPES = GROUPS.map(L => {
   return { aspect: w / h, area: (L.markerSize * L.markerSize) / (w * h) };
 });
 
-// أفضل أربعة مرشحين يكوّنون رباعيًا محدبًا بنسبة أبعاد قريبة من مستطيل العلامات، والأكبر مساحةً
-export function findMarkers(g) {
+// الرباعيات المحتملة للعلامات الأربع (محدبة، بنسبة أبعاد قريبة من مستطيل العلامات)، الأكبر مساحةً أولًا.
+// لا نكتفي بالأكبر: مربعات داكنة في الخلفية (طاولة أو رزمة أوراق تحت الورقة) قد تكوّن رباعيًا أكبر،
+// فيجرّب القارئ عدة رباعيات ويحسم الصحيح شريطُ الرمز.
+export function findMarkerSets(g, max = 6) {
   const s = downsample(g, 900);
-  const cands = components(s).sort((a, b) => b.a - a.a).slice(0, 14);
-  let best = null;
+  const cands = components(s).sort((a, b) => b.a - a.a).slice(0, 18);
+  const found = [];
   const k = cands.length;
   for (let a = 0; a < k; a++) for (let b = a + 1; b < k; b++) for (let c = b + 1; c < k; c++) for (let d = c + 1; d < k; d++) {
     const set = [cands[a], cands[b], cands[c], cands[d]];
     const areas = set.map(p => p.a);
-    if (Math.max(...areas) / Math.min(...areas) > 3.2) continue;
+    if (Math.max(...areas) / Math.min(...areas) > 14) continue;
     const mx = set.reduce((t, p) => t + p.x, 0) / 4, my = set.reduce((t, p) => t + p.y, 0) / 4;
-    const pts = set.map(p => [p.x, p.y]).sort((p, q) => Math.atan2(p[1] - my, p[0] - mx) - Math.atan2(q[1] - my, q[0] - mx));
+    const ord = set.slice().sort((p, q) => Math.atan2(p.y - my, p.x - mx) - Math.atan2(q.y - my, q.x - mx));
+    const pts = ord.map(p => [p.x, p.y]);
     if (![0, 1, 2, 3].every(i => cross(pts[i], pts[(i + 1) % 4], pts[(i + 2) % 4]) > 0)) continue;
     const s01 = dist(pts[0], pts[1]), s12 = dist(pts[1], pts[2]), s23 = dist(pts[2], pts[3]), s30 = dist(pts[3], pts[0]);
+    // المنظور (جوال مائل) يكبّر العلامتين القريبتين؛ نقارن مساحة كل علامة بمقياس الورقة عندها (ضلعاها المجاوران)
+    const sideAt = [(s30 + s01) / 2, (s01 + s12) / 2, (s12 + s23) / 2, (s23 + s30) / 2];
+    const norm = ord.map((p, i) => p.a / (sideAt[i] * sideAt[i]));
+    if (Math.max(...norm) / Math.min(...norm) > 2.6) continue;
     if (Math.max(s01, s23) / Math.min(s01, s23) > 1.9 || Math.max(s12, s30) / Math.min(s12, s30) > 1.9) continue;
     const ar = (s01 + s23) / (s12 + s30), area = polyArea(pts);
     // نسبة مساحة العلامة إلى المستطيل متوقعة لكل قالب؛ نستبعد الرباعيات الصغيرة من دوائر مظللة متجاورة
     const ratio = (areas.reduce((x, y) => x + y, 0) / 4) / area;
     const ok = SHAPES.some(S => [S.aspect, 1 / S.aspect].some(t => ar / t > 0.65 && ar / t < 1.5) && ratio / S.area <= 3.5 && ratio / S.area >= 0.2);
     if (!ok) continue;
-    if (!best || area > best.area) best = { area, pts };
+    found.push({ area, pts, side: Math.sqrt(areas.reduce((x, y) => x + y, 0) / 4), even: Math.max(...norm) / Math.min(...norm) <= 1.6 });
   }
-  if (!best) return null;
-  // ترتيب ابتداءً من الأقرب لأعلى يسار الصورة، باتجاه عقارب الساعة (الاتجاه الحقيقي يحسمه شريط الرمز)
-  const p = best.pts, start = p.reduce((bi, q, i) => (q[0] + q[1] < p[bi][0] + p[bi][1] ? i : bi), 0);
-  return [0, 1, 2, 3].map(i => p[(start + i) % 4]).map(([x, y]) => [x * s.f + (s.f - 1) / 2, y * s.f + (s.f - 1) / 2]);
+  // الأكبر مساحةً أولًا (العلامات في أطراف الورقة)، ومعها أكبر الرباعيات المتسقة الحجم بعد احتساب المنظور:
+  // مربعات داكنة في الخلفية تكوّن مع العلامات رباعيات مختلطة أكبر لكنها غير متسقة، فلا تحجب الرباعي الحقيقي.
+  found.sort((a, b) => b.area - a.area);
+  const pick = [...new Set([...found.slice(0, max), ...found.filter(f => f.even).slice(0, Math.ceil(max / 2))])].sort((a, b) => b.area - a.area);
+  return pick.map(({ pts: p, side }) => {
+    // ترتيب ابتداءً من الأقرب لأعلى يسار الصورة، باتجاه عقارب الساعة (الاتجاه الحقيقي يحسمه شريط الرمز)
+    const start = p.reduce((bi, q, i) => (q[0] + q[1] < p[bi][0] + p[bi][1] ? i : bi), 0);
+    return [0, 1, 2, 3].map(i => p[(start + i) % 4]).map(([x, y]) => refineCorner(g, [x * s.f + (s.f - 1) / 2, y * s.f + (s.f - 1) / 2], side * s.f));
+  });
+}
+export const findMarkers = g => findMarkerSets(g, 1)[0] || null;
+
+// مركز العلامة بدقة أجزاء البكسل على الصورة الكاملة (الكشف يجري على صورة مصغّرة): عتبة Otsu في نافذة حول العلامة
+// ثم مركز المكوّن الداكن الذي يحوي الموضع المقدَّر. خطأ مليمتر واحد في العلامة يزيح الدوائر والشريط.
+function refineCorner(g, [x0, y0], side) {
+  const R = Math.max(4, Math.round(side * 0.85)), xa = Math.max(0, Math.round(x0 - R)), xb = Math.min(g.width - 1, Math.round(x0 + R));
+  const ya = Math.max(0, Math.round(y0 - R)), yb = Math.min(g.height - 1, Math.round(y0 + R)), w = xb - xa + 1, h = yb - ya + 1;
+  if (w < 5 || h < 5) return [x0, y0];
+  const hist = new Float64Array(256);
+  for (let y = ya; y <= yb; y++) for (let x = xa; x <= xb; x++) hist[g.gray[y * g.width + x]]++;
+  let tot = w * h, sum = 0; for (let i = 0; i < 256; i++) sum += i * hist[i];
+  let wb = 0, sb = 0, best = -1, thr = 128;
+  for (let t = 0; t < 256; t++) { wb += hist[t]; if (!wb || wb === tot) continue; sb += t * hist[t]; const mb = sb / wb, mf = (sum - sb) / (tot - wb), v = wb * (tot - wb) * (mb - mf) ** 2; if (v > best) { best = v; thr = t; } }
+  const dark = (x, y) => g.gray[y * g.width + x] <= thr;
+  // أقرب بكسل داكن إلى الموضع المقدَّر
+  let sx = -1, sy = -1, bd = Infinity;
+  for (let y = ya; y <= yb; y++) for (let x = xa; x <= xb; x++) if (dark(x, y)) { const d = (x - x0) ** 2 + (y - y0) ** 2; if (d < bd) { bd = d; sx = x; sy = y; } }
+  if (sx < 0 || bd > (side * 0.5) ** 2) return [x0, y0];
+  const seen = new Uint8Array(w * h), st = [[sx, sy]]; seen[(sy - ya) * w + sx - xa] = 1;
+  let n = 0, cx = 0, cy = 0, touches = false;
+  while (st.length) {
+    const [x, y] = st.pop(); n++; cx += x; cy += y;
+    if (x === xa || x === xb || y === ya || y === yb) touches = true;
+    for (const [u, v] of [[x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]]) {
+      if (u < xa || u > xb || v < ya || v > yb) continue;
+      const k = (v - ya) * w + u - xa; if (seen[k] || !dark(u, v)) continue; seen[k] = 1; st.push([u, v]);
+    }
+  }
+  // مكوّن يلامس حافة النافذة ليس علامة منفصلة (ظل أو حافة ورقة): نُبقي التقدير الأول
+  if (touches || n < side * side * 0.3) return [x0, y0];
+  return [cx / n + 0.5 - 0.5, cy / n];
 }
 
 // ---------- تصحيح المنظور ----------
@@ -155,57 +199,161 @@ function bubbleFill(g, H, cx, cy, r) {
   return { fill: Math.max(0, 1 - inner / n / white), white };
 }
 
+// ---------- المحاذاة المحلية ----------
+// الهوموغرافيا تفترض ورقة مستوية؛ الورقة المنحنية أو الملتوية تزيح الدوائر عن مواضعها المحسوبة.
+// لكل مجموعة دوائر (صف سؤال، عمود رقم، رموز النموذج) نبحث عن إزاحة صغيرة تطابق الحلقات المطبوعة نفسها:
+// حلقة داكنة عند نصف القطر وورق فاتح خارجها مباشرة (يصح للدائرة الفارغة والمظللة معًا).
+const RING24 = Array.from({ length: 24 }, (_, i) => [Math.cos((i * Math.PI) / 12), Math.sin((i * Math.PI) / 12)]);
+function ringContrast(g, H, cx, cy, r) {
+  let on = 0, out = 0;
+  for (const [a, b] of RING24) {
+    const p1 = project(H, cx + a * r, cy + b * r), p2 = project(H, cx + a * (r + 0.8), cy + b * (r + 0.8));
+    const v1 = sampleAt(g, p1[0], p1[1]), v2 = sampleAt(g, p2[0], p2[1]);
+    if (Number.isNaN(v1) || Number.isNaN(v2)) return NaN;
+    on += v1; out += v2;
+  }
+  return (out - on) / RING24.length;
+}
+const SHIFTS = (() => { const a = []; for (let y = -1.5; y <= 1.501; y += 0.25) for (let x = -1.5; x <= 1.501; x += 0.25) a.push([+x.toFixed(2), +y.toFixed(2)]); return a; })();
+// أفضل إزاحة لمجموعة مراكز، وقوة الحلقات عندها (بدرجات الرمادي) مقارنةً بالموضع المحسوب
+function alignGroup(g, H, pts, r) {
+  let best = { dx: 0, dy: 0, c: -Infinity }, c0 = NaN;
+  for (const [dx, dy] of SHIFTS) {
+    let s = 0, n = 0;
+    for (const [x, y] of pts) { const v = ringContrast(g, H, x + dx, y + dy, r); if (!Number.isNaN(v)) { s += v; n++; } }
+    if (!n) continue;
+    const c = s / n;
+    if (!dx && !dy) c0 = c;
+    if (c > best.c) best = { dx, dy, c };
+  }
+  return { ...best, c0 };
+}
+// تنعيم إزاحات الصفوف في العمود الواحد (وسيط 5 صفوف): صف مظلل كثيفًا لا يشذ عن جيرانه
+function smoothShifts(list) {
+  return list.map((_, i) => {
+    const w = list.slice(Math.max(0, i - 2), i + 3);
+    return { dx: median(w.map(v => v.dx)), dy: median(w.map(v => v.dy)) };
+  });
+}
+
 // ---------- شريط الرمز ----------
-function readStrip(g, H, L) {
+// قيم الخلايا الـ62 بإزاحة صغيرة (dx, dy بالمليمتر) تعوّض خطأ المنظور أو انحناء الورقة عند الشريط
+function stripValues(g, H, L, dx, dy) {
   const vals = [], S = L.strip, ax = S.cellW / 3, by = S.cellH * 0.3;
   for (let i = 0; i < S.n; i++) {
     const [cx, cy] = L.stripCell(i);
     let s = 0;
-    for (const [a, b] of INNER) { const [x, y] = project(H, cx + a * ax, cy + b * by); const v = sampleAt(g, x, y); if (Number.isNaN(v)) return null; s += v; }
+    for (const [a, b] of INNER) { const [x, y] = project(H, cx + dx + a * ax, cy + dy + b * by); const v = sampleAt(g, x, y); if (Number.isNaN(v)) return null; s += v; }
     vals.push(s / INNER.length);
   }
-  // العتبة من خلايا البداية والنهاية المعروفة (داكن: 0،1،60،61 — فاتح: 2،59)
-  const darkRef = (vals[0] + vals[1] + vals[60] + vals[61]) / 4, lightRef = (vals[2] + vals[59]) / 2;
-  if (lightRef - darkRef < 25) return null;
-  const t = (darkRef + lightRef) / 2, margin = (lightRef - darkRef) * 0.2;
-  if (vals.some(v => Math.abs(v - t) < margin)) return null; // خلية غير حاسمة: لا نخمّن
-  const info = decodeStrip(vals.map(v => (v < t ? 1 : 0)));
-  return info && { ...info, contrast: (lightRef - darkRef) / lightRef };
+  return vals;
 }
+// قراءة ليّنة: درجة سواد كل خلية بين 0 و1، بمرجعين للداكن والفاتح من خلايا البداية والنهاية المعروفة،
+// يتدرجان على طول الشريط (ظل على أحد طرفيه). يعيد null إن لم يظهر شريط بتباين كافٍ.
+function softStrip(vals) {
+  const n = vals.length, dL = (vals[0] + vals[1]) / 2, dR = (vals[n - 1] + vals[n - 2]) / 2, lL = vals[2], lR = vals[n - 3];
+  if (lL - dL < 20 || lR - dR < 20) return null;
+  const d = vals.map((v, i) => { const t = i / (n - 1), dk = dL + (dR - dL) * t, lt = lL + (lR - lL) * t; return Math.min(1, Math.max(0, (lt - v) / (lt - dk))); });
+  return { d, contrast: ((lL - dL) / lL + (lR - dR) / lR) / 2, sharp: d.reduce((s, x) => s + Math.abs(x - 0.5), 0) / n };
+}
+// قراءات الشريط في هذه الهندسة بإزاحات صغيرة. الإزاحة الأفقية أقل من ربع خطوة الخلايا (2.4 مم):
+// نصف خطوة يضع العينات في الفراغات البيضاء بين الخلايا فتبدو «واضحة» وهي خاطئة.
+const STRIP_SHIFTS = [[0, 0], [0, -0.6], [0, 0.6], [-0.5, 0], [0.5, 0], [-0.5, -0.6], [0.5, -0.6], [-0.5, 0.6], [0.5, 0.6], [0, -1.2], [0, 1.2], [-0.5, -1.2], [0.5, -1.2], [-0.5, 1.2], [0.5, 1.2]];
+function readStrip(g, H, L) {
+  const reads = [];
+  for (const [dx, dy] of STRIP_SHIFTS) {
+    const vals = stripValues(g, H, L, dx, dy); if (!vals) continue;
+    const s = softStrip(vals); if (!s) continue;
+    // فك صارم (CRC) حين تكون كل خلية حاسمة: لمعرفة ورقة اختبار آخر أو العمل دون قائمة متوقعة
+    const info = s.d.every(x => Math.abs(x - 0.5) > 0.15) ? decodeStrip(s.d.map(x => (x > 0.5 ? 1 : 0))) : null;
+    reads.push({ ...s, dx, dy, info });
+  }
+  if (!reads.length) return null;
+  return { reads, info: reads.find(r => r.info)?.info || null, contrast: reads[0].contrast };
+}
+const CODES = new Map();
+const codeOf = c => { const k = `${c.version}.${c.examId}.${c.sheetId}`; if (!CODES.has(k)) CODES.set(k, encodeStrip(c)); return CODES.get(k); };
+// مطابقة القراءة الليّنة مع الرموز المتوقعة (أوراق هذا الاختبار): مجموع اتفاق الخلايا (من 62)
+const stripScore = (d, bits) => bits.reduce((s, b, i) => s + (b ? d[i] : 1 - d[i]), 0);
 
 // ---------- التصنيف ----------
-export function thresholds(allFills, itemTops) {
+// معايرة لكل ورقة (كما تفعل تطبيقات التصحيح المتخصصة): مستوى الدائرة الفارغة وتذبذبه من الدوائر غير الأغمق في صفوفها،
+// ومستوى التظليل الفعلي في هذه الورقة من أغمق دائرة في الصفوف المظللة. العتبتان نسبيتان بينهما:
+// رصاص خفيف في ورقة كلها خفيفة يُقرأ، وبقايا مسح أفتح بوضوح من تظليل الورقة لا تُحسب إجابة.
+// others: الدوائر غير الأغمق في كل صف (فارغة غالبًا)؛ itemTops: أغمق دائرة في كل صف
+export function thresholds(allFills, itemTops, others = allFills) {
   const base = median(allFills);
-  const low = allFills.filter(f => f <= base), mad = median(low.map(f => base - f)) || 0;
-  const lo = base + Math.max(0.12, 5 * mad);
-  const marks = itemTops.filter(t => t >= lo), strong = marks.length ? median(marks) : 0.5;
-  const hi = Math.max(base + 0.18, Math.min(base + 0.35, 0.55 * strong));
-  return { base, lo, hi };
+  const emptyHi = quantile(others, 0.98); // أعلى مستوى للفارغ (ضوضاء، حلقة مطبوعة، ظل)
+  const floor = Math.max(base + 0.06, emptyHi + 0.04);
+  const marks = itemTops.filter(t => t >= floor + 0.02), strong = marks.length >= 2 ? median(marks) : Math.max(0.5, floor + 0.2);
+  const span = Math.max(0, strong - base);
+  const lo = Math.max(floor, base + 0.3 * span);
+  const hi = Math.max(lo + 0.03, base + 0.55 * span);
+  return { base, lo, hi, floor, emptyHi, strong };
 }
 // fills: تظليل المواضع؛ يعيد الموضع (من 1) أو فارغ/مزدوج/ملتبس، مع هامش الثقة
 export function classify(fills, T) {
   const order = fills.map((f, i) => [f, i]).sort((a, b) => b[0] - a[0]);
   const [top, ti] = order[0], second = order[1] ? order[1][0] : 0;
-  if (top < T.lo) return { value: BLANK, margin: T.lo - top };
+  // أفتح من تظليل الورقة لكنه أغمق بوضوح من الفارغ (رصاص خفيف بين إجابات بالقلم، أو بقايا مسح): مراجعة لا «فارغ»
+  if (top < T.lo) return T.floor != null && top >= T.floor + 0.03 ? { value: AMBIGUOUS, margin: 0 } : { value: BLANK, margin: T.lo - top };
   if (second >= T.hi) return { value: DOUBLE, margin: second - T.hi };
-  if (top >= T.hi && second < T.lo && top - second >= 0.12) return { value: ti + 1, margin: Math.min(top - T.hi, T.lo - second) };
+  if (top >= T.hi && second < T.lo && top - second >= Math.max(0.06, 0.5 * (top - T.base))) return { value: ti + 1, margin: Math.min(top - T.hi, T.lo - second) };
   return { value: AMBIGUOUS, margin: 0 };
 }
 
 // ---------- القراءة الكاملة ----------
 // opts.items: عدد أسئلة الاختبار، أو دالة تأخذ معلومات الشريط {examId, sheetId} وتعيد العدد (أو null لورقة غير معروفة)
+// opts.candidates: الرموز المتوقعة [{version, examId, sheetId}] (أوراق الاختبار المفتوح في الماسح). معها يُقبل الشريط
+//   بمطابقة أقرب رمز متوقع حتى لو كانت خلايا قليلة غير واضحة، بشرط اتفاق عالٍ وفارق واضح عن ثاني أقرب رمز.
+//   (لا يمكن أن تُقبل ورقة غريبة: الرمز يجب أن يطابق ورقة من أوراق هذا الاختبار نفسه.)
 export function readSheet(img, opts = {}) {
   const g = toGray(img);
-  const corners = findMarkers(g);
-  if (!corners) return { ok: false, error: 'no_markers' };
-  // كل قالب له مواضع علامات وشريط؛ الشريط المقروء (مع CRC) يحسم القالب والاتجاه معًا
-  let H = null, strip = null, L = null;
-  for (const G of GROUPS) for (let rot = 0; rot < 4 && !strip; rot++) {
-    const dst = [0, 1, 2, 3].map(i => corners[(i + rot) % 4]);
-    const h = homography(G.markers, dst);
-    if (!h) continue;
-    const s = readStrip(g, h, G);
-    if (s && LAYOUTS[s.version]?.group === G.group) { H = h; strip = s; L = LAYOUTS[s.version]; }
+  const sets = findMarkerSets(g);
+  if (!sets.length) return { ok: false, error: 'no_markers' };
+  const cands = (opts.candidates || []).filter(c => LAYOUTS[c.version]);
+  // كل قالب له مواضع علامات وشريط؛ الشريط المقروء يحسم الرباعي الصحيح والقالب والاتجاه معًا
+  let H = null, strip = null, L = null, corners = sets[0], foreign = null;
+  const scores = new Map(); // أعلى اتفاق لكل رمز متوقع، مع الهندسة التي أعطته
+  const ranked = () => [...scores.values()].sort((a, b) => b.score - a.score);
+  for (const set of sets) {
+    for (const G of GROUPS) for (let rot = 0; rot < 4; rot++) {
+      const dst = [0, 1, 2, 3].map(i => set[(i + rot) % 4]);
+      const h = homography(G.markers, dst);
+      if (!h) continue;
+      const s = readStrip(g, h, G);
+      if (!s) continue;
+      if (cands.length) {
+        for (const c of cands) {
+          if (LAYOUTS[c.version].group !== G.group) continue;
+          const bits = codeOf(c), k = `${c.version}.${c.sheetId}`;
+          for (const rd of s.reads) {
+            const sc = stripScore(rd.d, bits);
+            if (!scores.has(k) || sc > scores.get(k).score) scores.set(k, { score: sc, c, h, s: rd, set });
+          }
+        }
+      }
+      if (s.info && LAYOUTS[s.info.version]?.group === G.group) {
+        if (!cands.length || cands.some(c => c.version === s.info.version && c.examId === s.info.examId && c.sheetId === s.info.sheetId)) {
+          if (!strip) { H = h; strip = { ...s.info, contrast: s.contrast }; L = LAYOUTS[s.info.version]; corners = set; }
+        } else foreign = foreign || { info: s.info, set, h, contrast: s.contrast };
+      }
+    }
+    const [b1, b2] = ranked();
+    if (strip || (b1 && b1.score >= 56 && b1.score - (b2?.score ?? 0) >= 6)) break;
+  }
+  // المطابقة الليّنة: 52 من 62 على الأقل، وتفوق واضح (5 خلايا) على أي رمز متوقع آخر
+  const [best, next] = ranked();
+  if (!strip && best && best.score >= 52 && best.score - (next?.score ?? 0) >= 5) {
+    H = best.h; L = LAYOUTS[best.c.version]; corners = best.set;
+    strip = { version: best.c.version, examId: best.c.examId, sheetId: best.c.sheetId, contrast: best.s.contrast, soft: +best.score.toFixed(1) };
+  }
+  if (!strip && foreign) {
+    // شريط سليم لكنه ليس من الرموز المتوقعة: ورقة اختبار آخر (رسالة واضحة)، أو ورقة من هذا الاختبار ملغاة
+    // أو صدرت بعد فتح الماسح (تُقرأ ويحسم الخادم حالتها)
+    const nI = typeof opts.items === 'function' ? opts.items(foreign.info) : opts.items;
+    if (!nI) return { ok: false, error: 'unknown_exam', strip: foreign.info, corners: foreign.set };
+    H = foreign.h; L = LAYOUTS[foreign.info.version]; corners = foreign.set; strip = { ...foreign.info, contrast: foreign.contrast };
   }
   if (!strip) return { ok: false, error: 'no_strip', corners };
   const nItems = typeof opts.items === 'function' ? opts.items(strip) : (opts.items ?? 0);
@@ -214,22 +362,39 @@ export function readSheet(img, opts = {}) {
   const n = nItems;
 
   const reasons = new Set();
+  // المحاذاة: إزاحة كل صف سؤال (منعّمة داخل عمودها)، وعمود كل رقم، ورموز النموذج
+  const geoms = Array.from({ length: n }, (_, k) => L.itemGeom(k + 1, n));
+  const rowAl = geoms.map(gm => alignGroup(g, H, gm.bubbles.slice(0, 4), L.bubbleR));
+  if (rowAl.some(a => Number.isNaN(a.c0) && a.c === -Infinity)) return { ok: false, error: 'out_of_frame', strip, corners };
+  const byCol = new Map();
+  geoms.forEach((gm, k) => { if (!byCol.has(gm.col)) byCol.set(gm.col, []); byCol.get(gm.col).push(k); });
+  const rowShift = new Array(n);
+  for (const ks of byCol.values()) smoothShifts(ks.map(k => rowAl[k])).forEach((v, j) => { rowShift[ks[j]] = v; });
+  // الحلقات المطبوعة يجب أن تظهر حيث نقرأ؛ وإلا فالهندسة خاطئة (ورقة منحنية بشدة أو علامة مغطاة): لا نقرأ إطلاقًا
+  const ringAt = geoms.map((gm, k) => { let s = 0, m = 0; for (const [x, y] of gm.bubbles.slice(0, 2)) { const v = ringContrast(g, H, x + rowShift[k].dx, y + rowShift[k].dy, L.bubbleR); if (!Number.isNaN(v)) { s += v; m++; } } return m ? s / m : 0; });
+  const ringLevel = median(ringAt);
+  if (!(ringLevel >= 6) || ringAt.filter(v => v < Math.max(4, ringLevel * 0.35)).length > Math.max(1, n * 0.1)) return { ok: false, error: 'alignment', strip, corners };
   const items = [];
-  for (let i = 1; i <= n; i++) {
-    const fills = [], whites = [];
-    for (const [x, y] of L.itemGeom(i, n).bubbles) { const m = bubbleFill(g, H, x, y, L.bubbleR); if (!m) return { ok: false, error: 'out_of_frame', strip, corners }; fills.push(m.fill); whites.push(m.white); }
+  for (let k = 0; k < n; k++) {
+    const fills = [], whites = [], { dx, dy } = rowShift[k];
+    for (const [x, y] of geoms[k].bubbles) { const m = bubbleFill(g, H, x + dx, y + dy, L.bubbleR); if (!m) return { ok: false, error: 'out_of_frame', strip, corners }; fills.push(m.fill); whites.push(m.white); }
     items.push({ fills, whites });
   }
-  const modelM = [1, 2, 3, 4].map(k => bubbleFill(g, H, ...L.modelBubble(k), L.model.r));
+  const mPts = [1, 2, 3, 4].map(k => L.modelBubble(k)), mAl = alignGroup(g, H, mPts.slice(0, 2), L.model.r);
+  const modelM = mPts.map(([x, y]) => bubbleFill(g, H, x + mAl.dx, y + mAl.dy, L.model.r));
   // الربع لا يُطبع إلا شخصيًا (بلا شبكة رقم طالب)؛ ورقة موحدة فيه تبقى بلا هوية فتُحال للمراجعة على الخادم (no_identity)
-  const idM = strip.sheetId || !L.id ? null : Array.from({ length: L.id.digits }, (_, c) => Array.from({ length: 10 }, (_, d) => bubbleFill(g, H, ...L.idBubble(c, d), L.id.r)));
+  const idM = strip.sheetId || !L.id ? null : Array.from({ length: L.id.digits }, (_, c) => {
+    const pts = Array.from({ length: 10 }, (_, d) => L.idBubble(c, d)), a = alignGroup(g, H, pts, L.id.r);
+    return pts.map(([x, y]) => bubbleFill(g, H, x + a.dx, y + a.dy, L.id.r));
+  });
   if (modelM.some(m => !m) || (idM && idM.flat().some(m => !m))) return { ok: false, error: 'out_of_frame', strip, corners };
 
   // بياض الورق العام، والإضاءة غير المتجانسة (انعكاس ضوء أو ظل) على مستوى الدائرة
   const allWhite = items.flatMap(it => it.whites), paper = median(allWhite);
   if (paper < 70) reasons.add('dark');
   const allFills = items.flatMap(it => it.fills).concat(modelM.map(m => m.fill));
-  const T = thresholds(allFills, items.map(it => Math.max(...it.fills)));
+  const others = items.flatMap(it => { const s = [...it.fills].sort((a, b) => b - a); return s.slice(1); });
+  const T = thresholds(allFills, items.map(it => Math.max(...it.fills)), others);
   const answers = items.map(it => {
     const c = classify(it.fills, T);
     // انعكاس (أبيض من الورق بوضوح) أو ظل شديد حول الدائرة: لا نثق بالقراءة
