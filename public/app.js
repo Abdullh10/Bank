@@ -9,6 +9,7 @@ import { pageTeacherHome, resetTeacherHome } from './teacher-home.js';
 import { pageImpact } from './impact.js';
 import { pageNotes, notesCard, noteDialog, resetNotesState } from './notes.js';
 import { PERMS, ROLE_NAMES, shortName, staffName } from './roles.js';
+import { dailyLine } from './daily.js';
 import { pageCourses, pickCourse, rememberCourse, courseLine } from './courses.js';
 import { pageSubjects, pageSubject, pageCompare, renderContext, pushRecent } from './subjects.js';
 import { icon, line, hydrateIcons, CHAPTER_ICONS } from './icons.js';
@@ -1145,7 +1146,8 @@ const dayFmt = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn', { 
 const NAV_PERM = { comms: 'progress', prep: 'progress', grades: 'progress' };
 function homeHead() {
   const u = state.user, name = staffName(u.displayName) || u.displayName || '';
-  return `<header class="home-head"><h1>مرحبًا، ${esc(name)}</h1>
+  const msg = ['viewer', 'admin'].includes(u.role) ? `<p class="daily-line">${esc(dailyLine('teacher'))}</p>` : '';
+  return `<header class="home-head"><h1>مرحبًا، ${esc(name)}</h1>${msg}
     <p><span>${esc(ROLE_NAMES[u.role] || '')}</span><span>${dayFmt.format(new Date())}، ${hijri(new Date())}</span></p></header>`;
 }
 function homeTop(withTotals) {
