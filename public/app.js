@@ -5,6 +5,7 @@ import { similarPairs } from './validate.js';
 import { pageStudentHome, pageStudentHistory, pageStudentRank, pageStudentBalance, pageStudentInbox, pageStudentPrep, pageStudentConfirm, resetStudentSession } from './student.js';
 import { pageTeacherProgress, pageTeacherGrades, pageTeacherComms, pageTeacherPrep, pageAdminStudents, pageAdminTeam, pageAdminSettings, resetStaffState } from './staff.js';
 import { pageDashboard } from './dashboard.js';
+import { pageTeacherHome, resetTeacherHome } from './teacher-home.js';
 import { pageImpact } from './impact.js';
 import { pageNotes, notesCard, noteDialog, resetNotesState } from './notes.js';
 import { PERMS, ROLE_NAMES } from './roles.js';
@@ -347,7 +348,7 @@ const objState = { mode: 'test', answers: {} };
 
 // الخروج (أو انتهاء الجلسة): تُمسح كل حالة المستخدم السابق من الجهاز قبل عرض صفحة الدخول.
 function signedOut() {
-  resetStudentSession(); prepOpen = false; prepAt = 0; resetExam(); resetStaffState(); resetNotesState(); bankCache = null;
+  resetStudentSession(); prepOpen = false; prepAt = 0; resetExam(); resetStaffState(); resetTeacherHome(); resetNotesState(); bankCache = null;
   for (const k in bankFilter) delete bankFilter[k];
   state.selection.clear();
   Object.assign(objState, { mode: 'test', answers: {} });
@@ -1088,6 +1089,9 @@ async function route() {
     // رئيسية مالك المشروع: «المواد» (تبقى صفحة المقررات لغيره، وللقاعدة التي لم تُرقَّ بعد إلى المواد)
     const sctx = { esc, $app, state, api, fail, toast, select: setCourse, refresh: refreshCourses };
     if (!page && can('edit') && state.subjects?.length) { await pageSubjects(sctx); homeTop(); }
+    // المعلم: رئيسية «يومي» (ما ينتظره، وإجراءات سريعة، وطلابه، ومقرراته)
+    else if (!page && role === 'viewer') pageTeacherHome({ esc, $app, api, state, select: setCourse, head: homeHead(),
+      allowed: nav => staffAllowed(nav, NAV_PERM[nav] || nav) });
     else if (!page) { pageCourses({ esc, $app, courses: state.courses, current: state.course, isOwner: can('edit'), select: setCourse }); homeTop(true); }
     else if (page === 'subject' && can('edit') && state.subjects?.length) await pageSubject(sctx, decodeURIComponent(arg || ''));
     else if (page === 'compare' && can('edit') && state.subjects?.length) await pageCompare(sctx);
@@ -1135,8 +1139,14 @@ function quickAccess(skip = []) {
 const qaCols = n => (n <= 4 ? Math.max(n, 2) : n <= 6 || n === 9 ? 3 : 4);
 const dayFmt = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn', { weekday: 'long' });
 // withTotals: أرقام مختصرة من قائمة المقررات المحمّلة أصلًا (لا استعلام إضافي)؛ رئيسية المالك تعرض أرقامها بنفسها
-function homeTop(withTotals) {
+// الصلاحية التي يتبعها كل قسم (لأقسام يُستدل عليها بالاسم في رئيسية المعلم)
+const NAV_PERM = { comms: 'progress', prep: 'progress', grades: 'progress' };
+function homeHead() {
   const u = state.user, first = String(u.displayName || '').trim().split(/\s+/)[0];
+  return `<header class="home-head"><h1>مرحبًا، ${esc(first)}</h1>
+    <p><span>${esc(ROLE_NAMES[u.role] || '')}</span><span>${dayFmt.format(new Date())}، ${hijri(new Date())}</span></p></header>`;
+}
+function homeTop(withTotals) {
   const ready = (state.courses || []).filter(c => c.status === 'ready');
   const sum = k => ready.reduce((a, c) => a + (Number(c[k]) || 0), 0);
   const n = v => Number(v || 0).toLocaleString('ar-SA-u-nu-latn');
@@ -1145,9 +1155,7 @@ function homeTop(withTotals) {
       <div class="total"><b>${n(sum('objectives'))}</b><span>هدفًا تعليميًا</span></div>
       <div class="total"><b>${n(sum('questions'))}</b><span>سؤالًا · ${pct(sum('approved'), sum('questions'))}% معتمدة</span></div>
       <div class="total"><b>${n(sum('students'))}</b><span>طالبًا</span></div></div>` : '';
-  $app.insertAdjacentHTML('afterbegin', `<header class="home-head"><h1>مرحبًا، ${esc(first)}</h1>
-    <p><span>${esc(ROLE_NAMES[u.role] || '')}</span><span>${dayFmt.format(new Date())}، ${hijri(new Date())}</span></p></header>
-    ${quickAccess(['home'])}${totals}`);
+  $app.insertAdjacentHTML('afterbegin', `${homeHead()}${quickAccess(['home'])}${totals}`);
 }
 
 // صفحات تعمل على قاعدة Supabase فقط (لا يوفرها الخادم المحلي القديم)
