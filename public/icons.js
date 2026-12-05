@@ -139,6 +139,22 @@ const LINES = {
   prev: '<path d="m9.5 6 6 6-6 6"/>',
   flag: '<path d="M6 21V4M6 5h11l-2.2 3.6L17 12H6"/>',
   download: '<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/>',
+  // رموز القائمة الجانبية والوصول السريع (خطية رمادية بأسلوب واحد)
+  panel: '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M15 4.5v15"/><path d="m8.5 9.5 2.5 2.5-2.5 2.5"/>',
+  home: '<path d="M4 11 12 4.5l8 6.5"/><path d="M6 9.5V19.5h12V9.5"/><path d="M10 19.5V15h4v4.5"/>',
+  layers: '<path d="M12 4 3.5 8.5 12 13l8.5-4.5z"/><path d="m3.5 12.5 8.5 4.5 8.5-4.5"/><path d="m3.5 16.5 8.5 4.5 8.5-4.5"/>',
+  bank: '<rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4"/><path d="M12 16.6h.01"/>',
+  exam: '<rect x="5" y="4.5" width="14" height="16" rx="2.5"/><path d="M9 4.5V3h6v1.5"/><path d="m9 13 2.2 2.2L15.5 11"/>',
+  scan: '<path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+  target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
+  trophy: '<path d="M7.5 4h9v5a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 5.5H4.5v1a3 3 0 0 0 3 3M16.5 5.5h3v1a3 3 0 0 1-3 3"/><path d="M12 13.5v3.5M8.5 20h7M9.5 17h5"/>',
+  trend: '<path d="m4 17 5.5-5.5 4 3.5L20 8"/><path d="M15 8h5v5"/>',
+  mail: '<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7.5 7.5 5.5 7.5-5.5"/>',
+  coin: '<circle cx="12" cy="12" r="8.5"/><path d="M14.6 9.4c-.5-.9-1.5-1.4-2.6-1.4-1.5 0-2.7.8-2.7 2s1.1 1.6 2.7 2 2.7.8 2.7 2-1.2 2-2.7 2c-1.2 0-2.2-.6-2.7-1.5M12 6.5v11"/>',
+  notes: '<path d="M5.5 4.5h13a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2H11L7 20.5V17H5.5a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2z"/><path d="M8 9h8M8 12.5h5"/>',
+  users: '<circle cx="9.5" cy="8.5" r="3.5"/><path d="M3 19.5c.4-3.6 3-6 6.5-6s6.1 2.4 6.5 6"/><path d="M15.5 5.3a3.3 3.3 0 0 1 0 6.4M18 13.8c1.7.8 2.8 2.6 3 5.2"/>',
+  practice: '<path d="M9 3.5h6M10 3.5v6L4.8 18.3A1.6 1.6 0 0 0 6.2 20.5h11.6a1.6 1.6 0 0 0 1.4-2.2L14 9.5v-6"/><path d="M7.4 15h9.2"/>',
+  history: '<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/><path d="M12 8v4.5l3 2"/>',
 };
 export function line(name, size = 18, cls = '') {
   return `<svg class="li${cls ? ' ' + cls : ''}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${LINES[name] || ''}</svg>`;
@@ -149,4 +165,6 @@ export function hydrateIcons(root = document) {
   root.querySelectorAll('i[data-icon]').forEach(el => {
     el.outerHTML = icon(el.dataset.icon, Number(el.dataset.size) || 22, el.dataset.tone || undefined);
   });
+  // <i data-line="home"></i>: أيقونة خطية بلون النص (القائمة الجانبية)
+  root.querySelectorAll('i[data-line]').forEach(el => { el.outerHTML = line(el.dataset.line, Number(el.dataset.size) || 20); });
 }

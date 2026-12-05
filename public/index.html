@@ -15,10 +15,10 @@
   <meta name="theme-color" content="#12305a" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#081322" media="(prefers-color-scheme: dark)">
   <!-- version:start (يُولَّد بـ scripts/stamp-version.js؛ لا تعدّله يدويًا) -->
-  <meta name="itqan-version" content="d294462807">
-  <script type="importmap">{"imports":{"./app.js":"./app.js?v=d294462807","./bidi.js":"./bidi.js?v=d294462807","./config.js":"./config.js?v=d294462807","./courses.js":"./courses.js?v=d294462807","./dashboard.js":"./dashboard.js?v=d294462807","./dates.js":"./dates.js?v=d294462807","./exam-docx.js":"./exam-docx.js?v=d294462807","./exam.js":"./exam.js?v=d294462807","./icons.js":"./icons.js?v=d294462807","./impact-stats.js":"./impact-stats.js?v=d294462807","./impact.js":"./impact.js?v=d294462807","./math.js":"./math.js?v=d294462807","./media.js":"./media.js?v=d294462807","./notes.js":"./notes.js?v=d294462807","./omr-engine.js":"./omr-engine.js?v=d294462807","./omr-qr.js":"./omr-qr.js?v=d294462807","./omr-queue.js":"./omr-queue.js?v=d294462807","./omr-scan.js":"./omr-scan.js?v=d294462807","./omr-sheets.js":"./omr-sheets.js?v=d294462807","./omr-template.js":"./omr-template.js?v=d294462807","./omr.js":"./omr.js?v=d294462807","./roles.js":"./roles.js?v=d294462807","./staff.js":"./staff.js?v=d294462807","./student.js":"./student.js?v=d294462807","./subjects.js":"./subjects.js?v=d294462807","./supa.js":"./supa.js?v=d294462807","./survey.js":"./survey.js?v=d294462807","./validate.js":"./validate.js?v=d294462807"}}</script>
-  <link rel="stylesheet" href="styles.css?v=d294462807">
-  <script type="module" src="app.js?v=d294462807"></script>
+  <meta name="itqan-version" content="19e67b59b2">
+  <script type="importmap">{"imports":{"./app.js":"./app.js?v=19e67b59b2","./bidi.js":"./bidi.js?v=19e67b59b2","./config.js":"./config.js?v=19e67b59b2","./courses.js":"./courses.js?v=19e67b59b2","./dashboard.js":"./dashboard.js?v=19e67b59b2","./dates.js":"./dates.js?v=19e67b59b2","./exam-docx.js":"./exam-docx.js?v=19e67b59b2","./exam.js":"./exam.js?v=19e67b59b2","./icons.js":"./icons.js?v=19e67b59b2","./impact-stats.js":"./impact-stats.js?v=19e67b59b2","./impact.js":"./impact.js?v=19e67b59b2","./math.js":"./math.js?v=19e67b59b2","./media.js":"./media.js?v=19e67b59b2","./notes.js":"./notes.js?v=19e67b59b2","./omr-engine.js":"./omr-engine.js?v=19e67b59b2","./omr-qr.js":"./omr-qr.js?v=19e67b59b2","./omr-queue.js":"./omr-queue.js?v=19e67b59b2","./omr-scan.js":"./omr-scan.js?v=19e67b59b2","./omr-sheets.js":"./omr-sheets.js?v=19e67b59b2","./omr-template.js":"./omr-template.js?v=19e67b59b2","./omr.js":"./omr.js?v=19e67b59b2","./roles.js":"./roles.js?v=19e67b59b2","./staff.js":"./staff.js?v=19e67b59b2","./student.js":"./student.js?v=19e67b59b2","./subjects.js":"./subjects.js?v=19e67b59b2","./supa.js":"./supa.js?v=19e67b59b2","./survey.js":"./survey.js?v=19e67b59b2","./validate.js":"./validate.js?v=19e67b59b2"}}</script>
+  <link rel="stylesheet" href="styles.css?v=19e67b59b2">
+  <script type="module" src="app.js?v=19e67b59b2"></script>
   <!-- version:end -->
   <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm" crossorigin>
 </head>
@@ -40,40 +40,38 @@
       <a class="drawer-brand" href="#/"><img class="logo-light" src="assets/itqan-mark.svg" alt="" width="40" height="40"><img class="logo-dark" src="assets/itqan-mark-dark.svg" alt="" width="40" height="40"><span>إتقان</span></a>
       <button type="button" class="drawer-x" id="drawer-x" aria-label="إغلاق القائمة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
     </div>
+    <button type="button" class="side-toggle" id="side-toggle" aria-expanded="true" aria-controls="drawer" title="طي القائمة"><i data-line="panel"></i><span>طي القائمة</span></button>
     <nav class="nav" aria-label="أقسام المنصة">
       <div class="nav-group"><h6>المحتوى</h6>
-        <a href="#/" data-nav="home" data-perm="staff"><i data-icon="home"></i><span>المقررات</span></a>
-        <a href="#/chapters" data-nav="chapters" data-perm="staff"><i data-icon="chapters"></i><span>الفصول</span></a>
-        <a href="#/bank" data-nav="bank" data-perm="bank"><i data-icon="bank"></i><span>بنك الأسئلة</span></a>
-        <a href="#/exam" data-nav="exam" data-perm="exam"><i data-icon="exam"></i><span>منشئ الاختبارات</span></a>
-        <a href="#/omr" data-nav="omr" data-perm="omr"><i data-icon="check"></i><span>التصحيح الآلي</span></a>
-        <a href="#/prep" data-nav="prep" data-perm="progress"><i data-icon="objectives"></i><span>الاستعداد للاختبار</span></a>
+        <a href="#/" data-nav="home" data-perm="staff"><i data-line="home"></i><span>الرئيسية</span></a>
+        <a href="#/course" data-nav="course" data-perm="staff"><i data-line="layers"></i><span>المقرر</span></a>
+        <a href="#/bank" data-nav="bank" data-perm="bank"><i data-line="bank"></i><span>بنك الأسئلة</span></a>
+        <a href="#/exam" data-nav="exam" data-perm="exam"><i data-line="exam"></i><span>الاختبارات</span></a>
       </div>
-      <div class="nav-group"><h6>المتابعة والتحليل</h6>
-        <a href="#/reports" data-nav="reports" data-perm="dashboard"><i data-icon="reports"></i><span>لوحة المؤشرات</span></a>
-        <a href="#/impact" data-nav="impact" data-perm="impact"><i data-icon="trophy"></i><span>قياس الأثر</span></a>
-        <a href="#/progress" data-nav="progress" data-perm="progress"><i data-icon="progress"></i><span>تقدم الطلاب</span></a>
+      <div class="nav-group"><h6>الطلاب</h6>
+        <a href="#/progress" data-nav="progress" data-perm="progress"><i data-line="trend"></i><span>متابعة الطلاب</span></a>
+        <a href="#/comms" data-nav="comms" data-perm="progress"><i data-line="mail"></i><span>التواصل والمهام</span></a>
       </div>
-      <div class="nav-group"><h6>التواصل</h6>
-        <a href="#/comms" data-nav="comms" data-perm="progress"><i data-icon="mail"></i><span>رسائل ومهام</span></a>
-        <a href="#/grades" data-nav="grades" data-perm="progress"><i data-icon="coin"></i><span>رصيد الدرجات</span></a>
-        <a href="#/notes" data-nav="notes" data-perm="notes"><i data-icon="notes"></i><span>الملاحظات</span></a>
+      <div class="nav-group"><h6>التحليل</h6>
+        <a href="#/reports" data-nav="reports" data-perm="dashboard"><i data-line="chart"></i><span>لوحة المؤشرات</span></a>
+        <a href="#/impact" data-nav="impact" data-perm="impact"><i data-line="trophy"></i><span>قياس الأثر</span></a>
       </div>
       <div class="nav-group"><h6>الإدارة</h6>
-        <a href="#/students" data-nav="students" data-perm="accounts"><i data-icon="students"></i><span>الحسابات</span></a>
+        <a href="#/students" data-nav="students" data-perm="accounts"><i data-line="users"></i><span>الحسابات والإعدادات</span></a>
       </div>
       <div class="nav-group"><h6>تعلّمي</h6>
-        <a href="#/" data-nav="home" data-perm="student"><i data-icon="practice"></i><span>تدرّب</span></a>
-        <a href="#/tahsili" data-nav="tahsili" data-perm="student"><i data-icon="exam"></i><span>التحصيلي</span></a>
-        <a href="#/prep" data-nav="prep" data-perm="student" hidden><i data-icon="objectives"></i><span>الاستعداد للاختبار</span></a>
-        <a href="#/history" data-nav="history" data-perm="student"><i data-icon="history"></i><span>سجلي</span></a>
+        <a href="#/" data-nav="home" data-perm="student"><i data-line="practice"></i><span>تدرّب</span></a>
+        <a href="#/tahsili" data-nav="tahsili" data-perm="student"><i data-line="exam"></i><span>التحصيلي</span></a>
+        <a href="#/prep" data-nav="prep" data-perm="student" hidden><i data-line="target"></i><span>الاستعداد للاختبار</span></a>
+        <a href="#/history" data-nav="history" data-perm="student"><i data-line="history"></i><span>سجلي</span></a>
       </div>
       <div class="nav-group"><h6>إنجازي</h6>
-        <a href="#/rank" data-nav="rank" data-perm="student"><i data-icon="trophy"></i><span>التميّز</span></a>
-        <a href="#/balance" data-nav="balance" data-perm="student"><i data-icon="coin"></i><span>الرصيد</span></a>
-        <a href="#/inbox" data-nav="inbox" data-perm="student"><i data-icon="mail"></i><span>رسائل معلمي</span><b class="nav-badge" id="nav-unread" hidden></b></a>
+        <a href="#/rank" data-nav="rank" data-perm="student"><i data-line="trophy"></i><span>التميّز</span></a>
+        <a href="#/balance" data-nav="balance" data-perm="student"><i data-line="coin"></i><span>الرصيد</span></a>
+        <a href="#/inbox" data-nav="inbox" data-perm="student"><i data-line="mail"></i><span>رسائل معلمي</span><b class="nav-badge" id="nav-unread" hidden></b></a>
       </div>
     </nav>
+    <div class="side-foot"><b>إتقان · منصة بنك الأسئلة والتدريب</b><span>مقررات المرحلة الثانوية</span></div>
   </aside>
   <div class="boot-splash" role="status" aria-label="جارٍ التحميل"><img class="logo-fixed" src="assets/itqan-mark.svg" alt="" width="72" height="72"><span class="boot-spin" aria-hidden="true"></span></div>
   <main id="app" tabindex="-1"></main>
