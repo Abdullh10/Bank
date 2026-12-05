@@ -165,7 +165,7 @@ const L = ['أ', 'ب', 'ج', 'د'];
 ok('frozen keys equal printed answer keys (both models)', [1, 2].every(m => key(m).map(k => L[k - 1]).join() === printedKeys[m - 1].join()), JSON.stringify([key(1), key(2)]));
 
 // ورقة الأسئلة محفوظة مع الاختبار: تُعرض في تبويبها بالمفتاح نفسه، مع أزرار PDF وWord
-await page.goto(BASE + `#/omr/${examId}/paper`); await page.waitForSelector('#x-output .set-key .paper', { timeout: 15000 });
+await page.goto(BASE + `#/omr/${examId}/paper`); await page.waitForFunction(() => document.querySelectorAll('#x-output .set-key .paper .answer-grid.key td').length >= 20 && document.querySelectorAll('#x-output .set-student .paper').length === 2 && document.querySelector('#x-output [data-xword="key"]'), null, { timeout: 15000 });
 const paperKeys = await page.$$eval('#x-output .set-key .paper', ps => ps.map(p => [...p.querySelectorAll('.answer-grid.key td')].map(td => td.textContent.trim())));
 const paperInfo = await page.evaluate(() => ({ students: document.querySelectorAll('#x-output .set-student .paper').length, q: document.querySelectorAll('#x-output .set-student .paper:first-child .paper-mcq .pq').length,
   pdf: !!document.querySelector('#x-output [data-xprint="student"]'), word: !!document.querySelector('#x-output [data-xword="key"]') }));
@@ -302,6 +302,21 @@ ok('item analysis 10 questions', (await page.locator('.omr-ia tbody tr').count()
 await page.screenshot({ path: path.join(OUT, '7-results.png'), fullPage: true });
 const db = await q(`select p.display_name n, r.score::float s, r.method from omr_results r join profiles p on p.user_id = r.student_id where exam_id = $1 and status = 'final' order by 1`, [examId]);
 console.log(db.map(x => `${x.n}: ${x.s} (${x.method})`).join(' | '));
+
+// ---------- الإغلاق يحفظ، والحذف نهائي ----------
+await page.goto(BASE + '#/omr'); await page.waitForSelector(`[data-del="${examId}"]`);
+let dlgs = [];
+const onDlg = d => { dlgs.push(d.type()); d.type() === 'prompt' ? d.accept('حذف') : d.accept(); };
+page.on('dialog', onDlg);
+await page.click(`[data-del="${examId}"]`); await page.waitForTimeout(800);
+ok('open exam with results: delete asks to close first', dlgs.length === 0 && (await q(`select count(*)::int n from omr_exams where id = $1`, [examId]))[0].n === 1);
+await q(`update omr_exams set status = 'closed' where id = $1`, [examId]);
+await page.reload(); await page.waitForSelector(`[data-del="${examId}"]`);
+ok('closed exam still listed', /مغلق/.test(await page.locator('table.omr-list').innerText()));
+await page.click(`[data-del="${examId}"]`);
+await page.waitForFunction(id => !document.querySelector(`[data-del="${id}"]`), examId, { timeout: 10000 }).catch(() => {});
+page.off('dialog', onDlg);
+ok('closed exam deleted permanently after typing حذف', dlgs.join() === 'prompt' && (await q(`select (select count(*) from omr_exams where id = $1) + (select count(*) from omr_results where exam_id = $1) n`, [examId]))[0].n == 0, dlgs.join());
 ok('no page errors', !errors.length, errors.slice(0, 3).join(' | '));
 
 console.log(results.join('\n'));
