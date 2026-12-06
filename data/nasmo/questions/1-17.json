@@ -318,6 +318,61 @@
    "difficulty": "صعب",
    "question_kind": "حساب",
    "source_ref": "How to Get an A in Chemistry? (Villányi) · 17.124-B"
+  },
+  {
+   "stem": "في مختبر لتنقية المواد الكيميائية في أحد مصانع الأسمدة، أراد فني تنقية عينة خام من نترات البوتاسيوم KNO₃ بإعادة التبلور. أذاب العينة في أقل كتلة من الماء تكفي لإذابتها كلها عند 80 °C، ثم برّد المحلول إلى 20 °C ورشّح البلورات. يبيّن الجدول سجل التجربة، ويبيّن الشكل منحنيات الذائبية. بافتراض أن الشوائب تبقى ذائبة كلها، وإهمال تبخر الماء: ما كتلة KNO₃ النقي المتبلور، وما النسبة المئوية لاسترجاعه؟\n\nIn a chemical purification lab of a fertilizer plant, a technician wanted to purify a crude sample of potassium nitrate (KNO₃) by recrystallization. The technician dissolved the sample in the minimum mass of water that dissolves it completely at 80 °C, then cooled the solution to 20 °C and filtered the crystals. The table shows the experiment record and the figure shows the solubility curves. Assuming all impurities stay dissolved and neglecting evaporation: What mass of pure KNO₃ crystallizes, and what is its percent recovery?",
+   "options": [
+    "89.6 g · 62.2%",
+    "117 g · 81.3%",
+    "117 g · 78.0%",
+    "122 g · 81.3%"
+   ],
+   "correct_index": 1,
+   "explanation": "① KNO₃ النقي $= 0.960\\times150.0 = 144.0\\ \\text{g}$ (كثافة المحلول في الجدول معلومة زائدة لا تلزم). ② من المنحنى: ذائبية KNO₃ عند 80 °C هي 169 g لكل 100 g ماء، فأقل ماء $= 144.0/1.69 = 85.2\\ \\text{g}$. ③ عند 20 °C الذائبية 31.6 g، فيبقى ذائبًا $0.316\\times85.2 = 26.9\\ \\text{g}$. ④ المتبلور $= 144.0 - 26.9 = 117\\ \\text{g}$، والاسترجاع $= 117/144.0\\times100 = 81.3\\%$ (ولا يتعلق بكتلة الماء: $137.4/169 = 81.3\\%$).",
+   "distractor_notes": [
+    "قُرئت ذائبية KNO₃ عند 40 °C (63.9 g) بدل 20 °C.",
+    "",
+    "نُسب الاسترجاع إلى كتلة العينة الخام لا إلى KNO₃ النقي فيها.",
+    "أُهملت النقاوة: حُسب الماء والبلورات من 150.0 g كاملة."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل بيانات",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · تطوير على المسألة 119 (سؤال مطوَّر)",
+   "images": [
+    {
+     "src": "qimg/nasmo/1-17-solubility-kno3-nacl.png",
+     "alt": "منحنيا الذائبية (g لكل 100 g ماء) مقابل درجة الحرارة من 0 إلى 100 °C: نترات البوتاسيوم يرتفع بشدة من 13.3 عند 0 °C إلى 31.6 عند 20 °C و169 عند 80 °C و246 عند 100 °C، وكلوريد الصوديوم شبه ثابت حول 36–40"
+    }
+   ],
+   "stimulus": {
+    "headers": [
+     "البيان · Item",
+     "القيمة · Value"
+    ],
+    "rows": [
+     [
+      "كتلة العينة الخام · Crude sample mass",
+      "150.0 g"
+     ],
+     [
+      "نقاوة العينة · Purity",
+      "96.0%"
+     ],
+     [
+      "درجة الإذابة · Dissolving temperature",
+      "80 °C"
+     ],
+     [
+      "درجة التبريد · Cooling temperature",
+      "20 °C"
+     ],
+     [
+      "كثافة المحلول عند 80 °C · Solution density at 80 °C",
+      "1.52 g/cm³"
+     ]
+    ]
+   }
   }
  ]
 }

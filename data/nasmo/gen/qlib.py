@@ -1,8 +1,9 @@
 # أدوات توليد أسئلة «نسمو»: تنسيق الأرقام والوحدات، وبناء سؤال اختيار من متعدد ثنائي اللغة.
 # كل قيمة رقمية تُحسب هنا (لا تُكتب يدويًا)، والبدائل الخاطئة مبنية على أخطاء شائعة لكل منها سبب.
-import json, math, os, random
+import json, math, os, random, re
 
 SUP = str.maketrans('0123456789-+', '⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺')
+SUB_BACK = str.maketrans('⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺', '0123456789-+')
 NA = 6e23
 # الكتل المولية التقريبية المستعملة في المرجع
 M = dict(H=1, He=4, Li=7, C=12, N=14, O=16, Na=23, Mg=24, Al=27, S=32, Cl=35.5, Ar=40, Ca=40, Fe=56, Cu=63.5, Br=80, Ba=137.3, Hg=200.6)
@@ -29,14 +30,18 @@ def u(x, unit, n=3, force_sci=False):
     v = sci(x, n) if (force_sci or not (0.01 <= abs(x) < 1e4)) else sig(x, n)
     return f'{v} {unit}'.strip()
 
-def Q(ar, en, correct, wrong, expl, level='تطبيق', diff='متوسط', ref='', kind='حساب', shuffle_seed=None, images=None):
+def Q(ar, en, correct, wrong, expl, level='تطبيق', diff='متوسط', ref='', kind='حساب', shuffle_seed=None, images=None, stimulus=None, order='shuffle'):
     """correct: نص البديل الصحيح؛ wrong: [(نص، سبب الخطأ)] ثلاثة."""
     assert len(wrong) == 3, ar
     opts = [(correct, '')] + list(wrong)
     texts = [o[0] for o in opts]
     assert len(set(texts)) == 4, ('بدائل متطابقة', texts, ar)
-    rnd = random.Random(shuffle_seed if shuffle_seed is not None else ar)
-    rnd.shuffle(opts)
+    if order == 'asc':  # بدائل رقمية مرتبة تصاعديًا حسب أول رقم فيها
+        num = lambda t: float(re.search(r'-?\d+(?:\.\d+)?', t.replace('×10', 'e').translate(SUB_BACK)).group())
+        opts.sort(key=lambda o: num(o[0]))
+    else:
+        rnd = random.Random(shuffle_seed if shuffle_seed is not None else ar)
+        rnd.shuffle(opts)
     q = {
         'stem': f'{ar}\n\n{en}',
         'options': [o[0] for o in opts],
@@ -49,6 +54,7 @@ def Q(ar, en, correct, wrong, expl, level='تطبيق', diff='متوسط', ref='
         'source_ref': f'{BOOK} · {ref}' if ref else BOOK,
     }
     if images: q['images'] = images
+    if stimulus: q['stimulus'] = stimulus
     return q
 
 def write(path, lesson_ar, questions, source=BOOK):
@@ -73,3 +79,12 @@ def NQ(ref, ar, en, ans, unit, wrong, expl, level='تطبيق', diff='متوسط
 
 def choice(ref, ar, en, correct, wrong, expl, level='تحليل', diff='متوسط', kind='استنتاج', images=None):
     return Q(ar, en, correct, wrong, expl, level=level, diff=diff, ref=ref, kind=kind, images=images)
+
+
+# ---- السؤال المطوَّر (الدفعة 3 فصاعدًا): قصة + مطلوب + خطوات حل مرقمة ----
+STEP = '①②③④⑤⑥⑦⑧⑨'
+def XQ(ref, story, ask, correct, wrong, steps, level='تحليل', diff='صعب', kind='حساب', images=None, stimulus=None, order='shuffle', note=''):
+    """story/ask: (عربي، إنجليزي). steps: خطوات الحل بالعربية (مع $…$). stimulus: {'headers': [...], 'rows': [[...]]}."""
+    ar = f'{story[0]} {ask[0]}'.strip(); en = f'{story[1]} {ask[1]}'.strip()
+    expl = ' '.join(f'{STEP[i]} {s}' for i, s in enumerate(steps)) + (f' {note}' if note else '')
+    return Q(ar, en, correct, wrong, expl, level=level, diff=diff, ref=ref, kind=kind, images=images, stimulus=stimulus, order=order)
