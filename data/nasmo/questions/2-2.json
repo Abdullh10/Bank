@@ -1,0 +1,348 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "مسائل مخاليط الغازات 1"
+ },
+ "questions": [
+  {
+   "stem": "يقارن مهندس في مصنع وقودين صلبين لفرن صناعي يُغذّى بهواء الغرفة (الهواء: 21% O₂ و79% N₂ بالحجم). يحرق الكربون في الفرن الأول بمتر مكعب واحد (1.000 m³) من الهواء مقيسًا في الظروف القياسية (25 °C)، ويحرق الكبريت (إلى SO₂) في الفرن الثاني بـ 1.000 m³ من الهواء مقيسًا في الظروف العادية (0 °C). ما أكبر كتلة من الكربون ومن الكبريت يمكن أن تحترق احتراقًا تامًا في كل فرن؟\n\nAn engineer in a factory compares two solid fuels for an industrial furnace fed with room air (Air: 21% O₂, 79% N₂ by volume). In the first furnace carbon is burned with 1.000 m³ of air measured in standard state (25 °C); in the second, sulfur is burned (to SO₂) with 1.000 m³ of air measured in normal state (0 °C). What is the greatest mass of carbon and of sulfur that can burn completely in each furnace?",
+   "options": [
+    "C: 102.9 g · S: 299.9 g",
+    "C: 102.9 g · S: 199.9 g",
+    "C: 112.4 g · S: 274.3 g",
+    "C: 489.8 g · S: 1428 g"
+   ],
+   "correct_index": 0,
+   "explanation": "① حجم الأكسجين في $1.000\\ \\text{m}^3 = 1000\\ \\text{dm}^3$ من الهواء: $0.21\\times1000 = 210\\ \\text{dm}^3$. ② الفرن الأول: $n(\\text{O}_2) = 210/24.5 = 8.571\\ \\text{mol}$، و C + O₂ → CO₂ بنسبة 1 : 1، فـ $m(\\text{C}) = 8.571\\times12 = 102.9\\ \\text{g}$. ③ الفرن الثاني: $n(\\text{O}_2) = 210/22.41 = 9.371\\ \\text{mol}$، و S + O₂ → SO₂ بنسبة 1 : 1، فـ $m(\\text{S}) = 9.371\\times32 = 299.9\\ \\text{g}$.",
+   "distractor_notes": [
+    "",
+    "افتُرض أن الكبريت يتأكسد إلى SO₃ (1.5 mol O₂ لكل mol S).",
+    "بُدّل الحجمان المولاريان بين الظروف القياسية والعادية.",
+    "عومل الهواء كله كأنه أكسجين (نُسي أن O₂ نسبته 21% فقط)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 195"
+  },
+  {
+   "stem": "في تجربة صفية لتوضيح الاحتراق، أُحرقت 0.50 g من مسحوق الفحم (كربون نقي) احتراقًا تامًا داخل دورق مغلق يحتوي 10.0 dm³ من الهواء في الظروف العادية (الهواء: 21% O₂ و79% N₂ بالحجم)، ثم أُعيد الغاز إلى الظروف نفسها. ما حجم الغاز الناتج وتركيبه بالنسبة المئوية الحجمية؟\n\nIn a class demonstration of combustion, 0.50 g of charcoal powder (pure carbon) was burned completely in a closed flask containing 10.0 dm³ of air in normal state (Air: 21% O₂, 79% N₂ by volume); the gas was then brought back to the same state. What is the volume of the gas formed and its percentage by volume composition?",
+   "options": [
+    "9.07 dm³ · CO₂ 0% · O₂ 12.9% · N₂ 87.1%",
+    "10.9 dm³ · CO₂ 8.54% · O₂ 19.2% · N₂ 72.3%",
+    "10.0 dm³ · CO₂ 9.34% · O₂ 11.7% · N₂ 79.0%",
+    "10.0 dm³ · CO₂ 10.2% · O₂ 10.8% · N₂ 79.0%"
+   ],
+   "correct_index": 2,
+   "explanation": "① $n(\\text{C}) = 0.50/12 = 0.0417\\ \\text{mol}$، و C + O₂ → CO₂: يُستهلك $0.934\\ \\text{dm}^3$ من O₂ ($n\\times22.41$) وينتج الحجم نفسه من CO₂. ② عدد مولات الغاز لا يتغير (1 mol O₂ → 1 mol CO₂)، فالحجم يبقى $10.0\\ \\text{dm}^3$. ③ O₂ المتبقي $= 2.10 - 0.934 = 1.17\\ \\text{dm}^3$، فالتركيب: CO₂ $9.34\\%$، O₂ $11.7\\%$، N₂ $79.0\\%$.",
+   "distractor_notes": [
+    "عومل CO₂ كأنه يُزال من الغاز، مع أن كل حجم O₂ مستهلك يقابله حجم مساوٍ من CO₂.",
+    "أُضيف حجم CO₂ إلى حجم الهواء دون طرح الأكسجين المستهلك.",
+    "",
+    "استُعمل الحجم المولاري القياسي 24.5 dm³/mol والتجربة في الظروف العادية."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 196-A"
+  },
+  {
+   "stem": "لتعقيم برميل خشبي قبل تخزين العصير، يُحرق فيه شريط كبريت كتلته 1.00 g احتراقًا تامًا إلى SO₂. حجم الهواء داخل البرميل 10.0 dm³ في الظروف القياسية (الهواء: 21% O₂ و79% N₂ بالحجم). بعد عودة الغاز إلى الظروف نفسها، ما نسبة الأكسجين المتبقي بالحجم، وهل يكفي الأكسجين لحرق 2.00 g من الكبريت في البرميل نفسه؟\n\nTo sterilise a wooden barrel before storing juice, a sulfur strip of mass 1.00 g is burned completely to SO₂ inside it. The air inside the barrel is 10.0 dm³ in standard state (Air: 21% O₂, 79% N₂ by volume). After the gas returns to the same state, what is the percentage by volume of the remaining oxygen, and is the oxygen enough to burn 2.00 g of sulfur in the same barrel?",
+   "options": [
+    "O₂ 13.3% · لا يكفي · not enough",
+    "O₂ 14.0% · يكفي · enough",
+    "O₂ 13.3% · يكفي · enough",
+    "O₂ 7.66% · يكفي · enough"
+   ],
+   "correct_index": 2,
+   "explanation": "① $n(\\text{S}) = 1.00/32 = 0.03125\\ \\text{mol}$، و S + O₂ → SO₂، فيُستهلك $0.03125\\times24.5 = 0.766\\ \\text{dm}^3$ من O₂ وينتج الحجم نفسه من SO₂. ② الحجم الكلي يبقى $10.0\\ \\text{dm}^3$، وO₂ المتبقي $2.10 - 0.766 = 1.33\\ \\text{dm}^3$ أي $13.3\\%$. ③ حرق 2.00 g يحتاج $1.53\\ \\text{dm}^3$ من O₂ < $2.10\\ \\text{dm}^3$ المتاحة، فالأكسجين يكفي.",
+   "distractor_notes": [
+    "ظُن أن مضاعفة الكتلة تتجاوز الأكسجين المتاح دون حساب؛ يلزم $2\\times0.766 = 1.53\\ \\text{dm}^3$ وهو أقل من $2.10\\ \\text{dm}^3$.",
+    "استُعمل الحجم المولاري للظروف العادية 22.41 dm³/mol.",
+    "",
+    "هذه نسبة SO₂ الناتج لا الأكسجين المتبقي."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 196-B"
+  },
+  {
+   "stem": "في تجربة لتعيين نسبة الأكسجين في الهواء، أُحرق شريط مغنيسيوم كتلته 1.20 g احتراقًا تامًا (2 Mg + O₂ → 2 MgO) داخل 10.0 dm³ من الهواء في الظروف العادية (الهواء: 21% O₂ و79% N₂ بالحجم)، والناتج MgO صلب. ما حجم الغاز المتبقي في الظروف نفسها، وما تركيبه بالنسبة المئوية الحجمية؟\n\nIn an experiment to determine the oxygen content of air, a magnesium ribbon of mass 1.20 g was burned completely (2 Mg + O₂ → 2 MgO) in 10.0 dm³ of air in normal state (Air: 21% O₂, 79% N₂ by volume); the product MgO is a solid. What is the volume of the remaining gas in the same state and its percentage by volume composition?",
+   "options": [
+    "8.88 dm³ · O₂ 11.0% · N₂ 89.0%",
+    "9.39 dm³ · O₂ 15.8% · N₂ 84.2%",
+    "9.44 dm³ · O₂ 16.3% · N₂ 83.7%",
+    "10.0 dm³ · O₂ 15.4% · N₂ 79.0%"
+   ],
+   "correct_index": 2,
+   "explanation": "① $n(\\text{Mg}) = 1.20/24 = 0.0500\\ \\text{mol}$، فيلزم $n(\\text{O}_2) = 0.0250\\ \\text{mol} = 0.560\\ \\text{dm}^3$ (الأكسجين المتاح 2.10 dm³ يكفي). ② MgO صلب، فالغاز المتبقي $10.0 - 0.560 = 9.44\\ \\text{dm}^3$. ③ O₂: $2.10 - 0.560 = 1.54\\ \\text{dm}^3$ أي $16.3\\%$، وN₂: $7.90/9.44 = 83.7\\%$.",
+   "distractor_notes": [
+    "أُخذت نسبة Mg : O₂ = 1 : 1 بدل 2 : 1.",
+    "استُعمل الحجم المولاري القياسي 24.5 dm³/mol.",
+    "",
+    "افتُرض أن الحجم لا يتغير، مع أن الناتج صلب فيختفي الأكسجين المستهلك من الغاز."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 197-A"
+  },
+  {
+   "stem": "يُحرق فني 3.00 g من الصوديوم في 10.0 dm³ من الهواء في الظروف القياسية (الهواء: 21% O₂ و79% N₂ بالحجم). الناتج الصلب فوق أكسيد الصوديوم Na₂O₂. ما حجم الغاز المتبقي في الظروف نفسها، وما النسبة المئوية الحجمية للأكسجين فيه؟\n\nA technician burns 3.00 g of sodium in 10.0 dm³ of air in standard state (Air: 21% O₂, 79% N₂ by volume). The solid product is sodium peroxide, Na₂O₂. What is the volume of the remaining gas in the same state, and its percentage by volume of oxygen?",
+   "options": [
+    "8.40 dm³ · O₂ 5.98%",
+    "8.40 dm³ · O₂ 5.02%",
+    "8.54 dm³ · O₂ 7.48%",
+    "9.20 dm³ · O₂ 14.1%"
+   ],
+   "correct_index": 0,
+   "explanation": "① 2 Na + O₂ → Na₂O₂: $n(\\text{Na}) = 3.00/23 = 0.130\\ \\text{mol}$، فـ $n(\\text{O}_2) = 0.0652\\ \\text{mol} = 1.60\\ \\text{dm}^3$ (المتاح 2.10 dm³ يكفي). ② الغاز المتبقي $10.0 - 1.60 = 8.40\\ \\text{dm}^3$. ③ O₂ المتبقي $2.10 - 1.60 = 0.502\\ \\text{dm}^3$، أي $5.98\\%$ (والباقي N₂ $94.0\\%$).",
+   "distractor_notes": [
+    "",
+    "نُسبت كمية الأكسجين المتبقي إلى 10.0 dm³ بدل الحجم المتبقي.",
+    "استُعمل الحجم المولاري للظروف العادية 22.41 dm³/mol.",
+    "افتُرض أن الناتج أكسيد الصوديوم Na₂O (4 Na + O₂) لا فوق الأكسيد."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 197-B"
+  },
+  {
+   "stem": "يحلّل مختبر بيئي غاز مدخنتين. في الأولى أُحرق 1.00 g من الكبريت في الهواء (ظروف قياسية)، وفي الثانية أُحرق 1.00 g من الكربون في الهواء (ظروف عادية). يبيّن الجدول تركيب الغاز الناتج في كل منهما. ما حجم الهواء المستعمل في كل مدخنة؟\n\nAn environmental laboratory analyses the flue gas of two stacks. In the first, 1.00 g of sulfur was burned in air (standard state); in the second, 1.00 g of carbon was burned in air (normal state). The table shows the composition of the gas formed in each. What volume of air was used in each stack?",
+   "options": [
+    "S: 7.66 dm³ · C: 37.3 dm³",
+    "S: 3.65 dm³ · C: 8.89 dm³",
+    "S: 6.96 dm³ · C: 11.7 dm³",
+    "S: 7.00 dm³ · C: 40.8 dm³"
+   ],
+   "correct_index": 0,
+   "explanation": "① في المدخنة الأولى: $V(\\text{SO}_2) = (1.00/32)\\times24.5 = 0.766\\ \\text{dm}^3$، وفي الثانية: $V(\\text{CO}_2) = (1.00/12)\\times22.41 = 1.87\\ \\text{dm}^3$. ② في الاحتراقين لا يتغير حجم الغاز (1 mol O₂ → 1 mol من الناتج)، فحجم الغاز الناتج = حجم الهواء الأصلي. ويؤكد ذلك أن O₂ + الناتج = 21%. ③ $V_\\text{هواء} = 0.766/0.100 = 7.66\\ \\text{dm}^3$، و$V_\\text{هواء} = 1.87/0.050 = 37.3\\ \\text{dm}^3$.",
+   "distractor_notes": [
+    "",
+    "قُسم حجم الغاز الناتج على 0.21 (نسبة O₂ في الهواء) فحُسب الهواء الذي يحتوي الأكسجين المستهلك فقط، دون الفائض.",
+    "قُسم الحجم على نسبة الأكسجين المتبقي بدل نسبة الغاز الناتج.",
+    "بُدّل الحجمان المولاريان بين المدخنتين."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 198",
+   "stimulus": {
+    "headers": [
+     "المدخنة · Stack",
+     "الناتج · Product (V/V%)",
+     "O₂ (V/V%)",
+     "N₂ (V/V%)"
+    ],
+    "rows": [
+     [
+      "1 (S, 25 °C)",
+      "SO₂ 10.0",
+      "11.0",
+      "79.0"
+     ],
+     [
+      "2 (C, 0 °C)",
+      "CO₂ 5.0",
+      "16.0",
+      "79.0"
+     ]
+    ]
+   }
+  },
+  {
+   "stem": "في محطة تجريبية أُحرق 3.0000 g من الكربون في كمية من الهواء في الظروف القياسية. قيس الغاز الناتج فوجدت كثافته النسبية إلى الهواء ($M_\\text{air} = 29$ g/mol) 1.0566. يبيّن الشكل كيف تتغير الكتلة المولية المتوسطة لغاز الاحتراق بنسبة الناتج فيه. ما حجم الهواء المستعمل؟\n\nIn a pilot plant 3.0000 g of carbon was burned in some air in standard state. The relative density of the product gas referred to air ($M_\\text{air} = 29$ g/mol) was 1.0566. The figure shows how the average molar mass of the combustion gas changes with its product content. What was the volume of air used?",
+   "options": [
+    "29.2 dm³",
+    "37.3 dm³",
+    "40.8 dm³",
+    "150 dm³"
+   ],
+   "correct_index": 2,
+   "explanation": "① $\\bar{M} = 1.0566\\times29 = 30.64\\ \\text{g/mol}$. ② الكتلة المولية للغاز الناتج: $\\bar{M} = 44x + 32(0.21 - x) + 28\\times0.79 = 28.84 + 12x$ للكربون، و$28.84 + 32x$ للكبريت ($x$ نسبة الناتج)، فـ $x(\\text{CO}_2) = (30.64 - 28.84)/12 = 0.150$ (15% كما يُقرأ من الخط الأزرق). ③ $V(\\text{CO}_2) = (3.0000/12)\\times24.5 = 6.13\\ \\text{dm}^3$، والحجم لا يتغير بالاحتراق. ④ $V_\\text{هواء} = 6.13/0.150 = 40.8\\ \\text{dm}^3$.",
+   "distractor_notes": [
+    "حُسب الهواء اللازم نظريًا فقط ($V(\\text{CO}_2)/0.21$) وأُهمل الفائض الذي تكشفه الكثافة.",
+    "استُعمل الحجم المولاري للظروف العادية 22.41 dm³/mol.",
+    "",
+    "قُسم فرق الكتلة المولية على 44 بدل الزيادة الفعلية (44 − 32 = 12) لكل mol من الأكسجين يتحول إلى CO₂."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 199-A",
+   "images": [
+    {
+     "src": "qimg/nasmo/2-02-flue-gas-molar-mass.png",
+     "alt": "خطان مستقيمان يبيّنان الكتلة المولية المتوسطة لغاز احتراق الكربون (الخط الأزرق CO₂) والكبريت (الخط الأحمر SO₂) في الهواء مقابل النسبة المئوية الحجمية للناتج من 0 إلى 21%؛ يبدأ الخطان من 28.84 g/mol (الهواء) ويصل خط CO₂ إلى 31.36 وخط SO₂ إلى 35.56 g/mol عند 21%"
+    }
+   ]
+  },
+  {
+   "stem": "في مصنع لحمض الكبريتيك أُحرق 3.0000 g من الكبريت في الهواء في الظروف القياسية، فكانت كثافة الغاز الناتج 1.2555 g/dm³ في الظروف نفسها. استعن بالشكل. ما نسبة SO₂ في الغاز الناتج، وما حجم الهواء المستعمل؟\n\nIn a sulfuric acid plant 3.0000 g of sulfur was burned in air in standard state; the density of the gas formed was 1.2555 g/dm³ in the same state. Use the figure. What is the percentage of SO₂ in the gas formed, and what volume of air was used?",
+   "options": [
+    "SO₂ 3.00% · 76.6 dm³",
+    "SO₂ 6.00% · 38.3 dm³",
+    "SO₂ 6.00% · 35.0 dm³",
+    "SO₂ 6.00% · 10.9 dm³"
+   ],
+   "correct_index": 1,
+   "explanation": "① $\\bar{M} = \\rho\\,V_m = 1.2555\\times24.5 = 30.76\\ \\text{g/mol}$. ② الكتلة المولية للغاز الناتج: $\\bar{M} = 44x + 32(0.21 - x) + 28\\times0.79 = 28.84 + 12x$ للكربون، و$28.84 + 32x$ للكبريت ($x$ نسبة الناتج)، فـ $x(\\text{SO}_2) = (30.76 - 28.84)/32 = 0.0600$ (يُقرأ 6% من الخط الأحمر). ③ $V(\\text{SO}_2) = (3.0000/32)\\times24.5 = 2.30\\ \\text{dm}^3$، والحجم لا يتغير. ④ $V_\\text{هواء} = 2.30/0.0600 = 38.3\\ \\text{dm}^3$.",
+   "distractor_notes": [
+    "قُسم فرق الكتلة المولية على 64 بدل 64 − 32 = 32.",
+    "",
+    "حُسب حجم SO₂ بالحجم المولاري العادي 22.41 dm³/mol والتجربة في الظروف القياسية.",
+    "حُسب الهواء اللازم نظريًا فقط وأُهمل الفائض."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 199-B",
+   "images": [
+    {
+     "src": "qimg/nasmo/2-02-flue-gas-molar-mass.png",
+     "alt": "خطان مستقيمان يبيّنان الكتلة المولية المتوسطة لغاز احتراق الكربون (الخط الأزرق CO₂) والكبريت (الخط الأحمر SO₂) في الهواء مقابل النسبة المئوية الحجمية للناتج من 0 إلى 21%؛ يبدأ الخطان من 28.84 g/mol (الهواء) ويصل خط CO₂ إلى 31.36 وخط SO₂ إلى 35.56 g/mol عند 21%"
+    }
+   ]
+  },
+  {
+   "stem": "في تجربة لمعايرة جهاز قياس CO₂، أُحرقت كمية صغيرة من الكربون في 2.000 dm³ من الهواء في الظروف العادية. كثافة الغاز الناتج 1.3137 g/dm³ في الظروف العادية. ما كتلة الكربون المحترق؟\n\nIn an experiment to calibrate a CO₂ meter, a small amount of carbon was burned in 2.000 dm³ of air in normal state. The density of the gas formed is 1.3137 g/dm³ in normal state. What mass of carbon was burned?",
+   "options": [
+    "0.0490 g",
+    "0.0535 g",
+    "0.225 g",
+    "0.273 g"
+   ],
+   "correct_index": 1,
+   "explanation": "① $\\bar{M} = 1.3137\\times22.41 = 29.44\\ \\text{g/mol}$. ② الكتلة المولية للغاز الناتج: $\\bar{M} = 44x + 32(0.21 - x) + 28\\times0.79 = 28.84 + 12x$ للكربون، و$28.84 + 32x$ للكبريت ($x$ نسبة الناتج)، فـ $x(\\text{CO}_2) = (29.44 - 28.84)/12 = 0.0500$. ③ $V(\\text{CO}_2) = 0.0500\\times2.000 = 0.100\\ \\text{dm}^3$ و$n = 0.100/22.41 = 0.00446\\ \\text{mol}$. ④ $m(\\text{C}) = 0.00446\\times12 = 0.0535\\ \\text{g}$.",
+   "distractor_notes": [
+    "حُوّل حجم CO₂ إلى مولات بالحجم المولاري القياسي 24.5 dm³/mol.",
+    "",
+    "افتُرض أن الأكسجين كله احترق (الكثافة تدل على 5% CO₂ فقط).",
+    "حُسبت الكتلة المولية بالحجم المولاري القياسي (1.3137 × 24.5)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 200-A",
+   "images": [
+    {
+     "src": "qimg/nasmo/2-02-flue-gas-molar-mass.png",
+     "alt": "خطان مستقيمان يبيّنان الكتلة المولية المتوسطة لغاز احتراق الكربون (الخط الأزرق CO₂) والكبريت (الخط الأحمر SO₂) في الهواء مقابل النسبة المئوية الحجمية للناتج من 0 إلى 21%؛ يبدأ الخطان من 28.84 g/mol (الهواء) ويصل خط CO₂ إلى 31.36 وخط SO₂ إلى 35.56 g/mol عند 21%"
+    }
+   ]
+  },
+  {
+   "stem": "حُرقت عينة صغيرة من الكبريت في دورق يحتوي 350.0 cm³ من الهواء في الظروف القياسية. الكثافة النسبية للغاز الناتج إلى الهواء ($M_\\text{air} = 29$ g/mol) تساوي 1.1931. ما كتلة الكبريت المحترق، وما نسبة الأكسجين المتبقي في الغاز الناتج؟\n\nA small sample of sulfur was burned in a flask containing 350.0 cm³ of air in standard state. The relative density of the gas formed referred to air ($M_\\text{air} = 29$ g/mol) is 1.1931. What mass of sulfur was burned, and what is the percentage of oxygen remaining in the gas formed?",
+   "options": [
+    "0.0411 g · O₂ 12.0%",
+    "0.0823 g · O₂ 3.00%",
+    "0.0823 g · O₂ 18.0%",
+    "82.3 g · O₂ 3.00%"
+   ],
+   "correct_index": 1,
+   "explanation": "① $\\bar{M} = 1.1931\\times29 = 34.60\\ \\text{g/mol}$. ② الكتلة المولية للغاز الناتج: $\\bar{M} = 44x + 32(0.21 - x) + 28\\times0.79 = 28.84 + 12x$ للكربون، و$28.84 + 32x$ للكبريت ($x$ نسبة الناتج)، فـ $x(\\text{SO}_2) = (34.60 - 28.84)/32 = 0.180$، والأكسجين المتبقي $21 - 18.0 = 3.00\\%$. ③ $V(\\text{SO}_2) = 0.180\\times350.0 = 63.0\\ \\text{cm}^3 = 0.0630\\ \\text{dm}^3$، و$n = 0.0630/24.5 = 0.00257\\ \\text{mol}$. ④ $m(\\text{S}) = 0.00257\\times32 = 0.0823\\ \\text{g}$.",
+   "distractor_notes": [
+    "قُسم فرق الكتلة المولية على 64 بدل 64 − 32 = 32.",
+    "",
+    "هذه نسبة SO₂ لا الأكسجين المتبقي.",
+    "لم يُحوَّل الحجم من cm³ إلى dm³ (خطأ بمعامل 1000)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 200-B",
+   "images": [
+    {
+     "src": "qimg/nasmo/2-02-flue-gas-molar-mass.png",
+     "alt": "خطان مستقيمان يبيّنان الكتلة المولية المتوسطة لغاز احتراق الكربون (الخط الأزرق CO₂) والكبريت (الخط الأحمر SO₂) في الهواء مقابل النسبة المئوية الحجمية للناتج من 0 إلى 21%؛ يبدأ الخطان من 28.84 g/mol (الهواء) ويصل خط CO₂ إلى 31.36 وخط SO₂ إلى 35.56 g/mol عند 21%"
+    }
+   ]
+  },
+  {
+   "stem": "في مختبر لصناعة الألعاب النارية أُحرق 1.00 g من المغنيسيوم في الهواء في الظروف القياسية (الهواء: 21% O₂ و79% N₂ بالحجم). الناتج MgO صلب، وتركيب الغاز المتبقي: 10.0% O₂ و90.0% N₂ بالحجم. ما حجم الهواء المستعمل، وما النسبة المئوية لفائض الأكسجين؟\n\nIn a fireworks laboratory 1.00 g of magnesium was burned in air in standard state (Air: 21% O₂, 79% N₂ by volume). The product MgO is a solid, and the remaining gas is 10.0% O₂ and 90.0% N₂ by volume. What volume of air was used, and what was the percentage of oxygen excess?",
+   "options": [
+    "2.43 dm³ · 0%",
+    "4.18 dm³ · 71.8%",
+    "4.18 dm³ · 41.8%",
+    "4.64 dm³ · 90.9%"
+   ],
+   "correct_index": 1,
+   "explanation": "① $n(\\text{O}_2) = \\tfrac12\\times1.00/24 = 0.0208\\ \\text{mol} = 0.510\\ \\text{dm}^3$ (مستهلك). ② إذا كان حجم الهواء $V$: الغاز المتبقي $V - 0.510$ وفيه O₂ $0.21V - 0.510$؛ و$\\dfrac{0.21V - 0.510}{V - 0.510} = 0.100$. ③ $0.11V = 0.9\\times0.510$ ⇒ $V = 4.18\\ \\text{dm}^3$. ④ الأكسجين المتاح $0.21V = 0.877$ واللازم $0.510\\ \\text{dm}^3$، فالفائض $(0.877 - 0.510)/0.510 = 71.8\\%$.",
+   "distractor_notes": [
+    "حُسب الهواء اللازم نظريًا ($V(\\text{O}_2)/0.21$) وأُهمل أن الغاز المتبقي فيه أكسجين.",
+    "",
+    "نُسب الأكسجين الفائض إلى الأكسجين الكلي بدل الأكسجين اللازم.",
+    "افترض أن الحجم الكلي لا يتغير بعد الاحتراق (نُسي أن الأكسجين المستهلك يختفي من الغاز)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 201-A"
+  },
+  {
+   "stem": "أُحرق 1.00 g من الكالسيوم في الهواء في الظروف القياسية (2 Ca + O₂ → 2 CaO). تركيب الغاز المتبقي: 5.0% O₂ و95.0% N₂ بالحجم. ما حجم الهواء المستعمل، وما النسبة المئوية لفائض الهواء؟\n\nIn standard state, 1.00 g of calcium was burned in air (2 Ca + O₂ → 2 CaO). The remaining gas is 5.0% O₂ and 95.0% N₂ by volume. What volume of air was used, and what was the percentage of air excess?",
+   "options": [
+    "1.82 dm³ · 24.7%",
+    "1.82 dm³ · 19.8%",
+    "1.91 dm³ · 31.2%",
+    "3.64 dm³ · 24.7%"
+   ],
+   "correct_index": 0,
+   "explanation": "① $n(\\text{O}_2) = \\tfrac12\\times1.00/40 = 0.0125\\ \\text{mol} = 0.306\\ \\text{dm}^3$. ② $\\dfrac{0.21V - 0.306}{V - 0.306} = 0.050$ ⇒ $0.16V = 0.95\\times0.306$ ⇒ $V = 1.82\\ \\text{dm}^3$. ③ الهواء اللازم نظريًا $= 0.306/0.21 = 1.46\\ \\text{dm}^3$. ④ فائض الهواء $= (1.82 - 1.46)/1.46\\times100 = 24.7\\%$ (وهو نفسه فائض الأكسجين).",
+   "distractor_notes": [
+    "",
+    "نُسب الفائض إلى الهواء المستعمل بدل الهواء اللازم نظريًا.",
+    "افترض أن حجم الغاز لا يتغير بعد الاحتراق.",
+    "أُخذت نسبة Ca : O₂ = 1 : 1 بدل 2 : 1."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 201-B"
+  },
+  {
+   "stem": "سُخّنت عينة كالسيوم في أنبوب مغلق يحتوي 1.500 dm³ من الهواء في الظروف القياسية حتى توقف التفاعل (2 Ca + O₂ → 2 CaO). الكثافة النسبية للغاز المتبقي إلى الهيدروجين 14.30. ما كتلة الكالسيوم الذي احترق؟\n\nA calcium sample was heated in a closed tube containing 1.500 dm³ of air in standard state until reaction stopped (2 Ca + O₂ → 2 CaO). The relative density of the remaining gas referred to hydrogen is 14.30. What mass of calcium was burned?",
+   "options": [
+    "0.173 g",
+    "0.294 g",
+    "0.346 g",
+    "0.378 g"
+   ],
+   "correct_index": 2,
+   "explanation": "① $\\bar{M} = 14.30\\times2 = 28.60\\ \\text{g/mol}$، والغاز المتبقي O₂ وN₂ فقط: $32y + 28(1 - y) = 28.60$ ⇒ $y(\\text{O}_2) = 0.150$. ② N₂ لا يتغير: $0.79\\times1.500 = 1.19\\ \\text{dm}^3$ وهو 85.0% من الغاز المتبقي، فـ O₂ المتبقي $= 0.209\\ \\text{dm}^3$. ③ O₂ المستهلك $= 0.315 - 0.209 = 0.106\\ \\text{dm}^3 = 0.00432\\ \\text{mol}$. ④ $n(\\text{Ca}) = 2\\times0.00432 = 0.00864\\ \\text{mol}$، و$m = 0.346\\ \\text{g}$.",
+   "distractor_notes": [
+    "أُخذت نسبة Ca : O₂ = 1 : 1 بدل 2 : 1.",
+    "افترض أن حجم الغاز بقي 1.500 dm³ فحُسب O₂ المتبقي $0.15\\times1.500$.",
+    "",
+    "حُوّل حجم الأكسجين المستهلك إلى مولات بالحجم المولاري العادي 22.41 dm³/mol."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 202-A"
+  },
+  {
+   "stem": "في مختبر جامعي أُحرق شريط مغنيسيوم في دورق يحتوي 850.0 cm³ من الهواء في الظروف القياسية. بعد التفاعل كانت كثافة الغاز المتبقي 1.1494 g/dm³ في الظروف القياسية. ما النسبة الحجمية للأكسجين في الغاز المتبقي، وما كتلة المغنيسيوم الذي احترق؟\n\nIn a university laboratory a magnesium ribbon was burned in a flask containing 850.0 cm³ of air in standard state. After the reaction the density of the remaining gas was 1.1494 g/dm³ in standard state. What is the percentage by volume of oxygen in the remaining gas, and what mass of magnesium was burned?",
+   "options": [
+    "O₂ 4.01% · 0.295 g",
+    "O₂ 4.01% · 0.147 g",
+    "O₂ 4.01% · 0.283 g",
+    "O₂ 4.01% · 0.350 g"
+   ],
+   "correct_index": 0,
+   "explanation": "① $\\bar{M} = 1.1494\\times24.5 = 28.16\\ \\text{g/mol}$ ⇒ $32y + 28(1 - y) = 28.16$ ⇒ $y(\\text{O}_2) = 0.0401$. ② N₂: $0.79\\times850.0 = 671.5\\ \\text{cm}^3$ وهو $96.0\\%$ من الغاز المتبقي، فـ O₂ المتبقي $= 28.0\\ \\text{cm}^3$. ③ O₂ المستهلك $= 178.5 - 28.0 = 150\\ \\text{cm}^3$، أي $0.00614\\ \\text{mol}$. ④ $n(\\text{Mg}) = 2\\times0.00614 = 0.0123\\ \\text{mol}$، و$m = 0.295\\ \\text{g}$.",
+   "distractor_notes": [
+    "",
+    "أُخذت نسبة Mg : O₂ = 1 : 1 بدل 2 : 1.",
+    "افترض أن حجم الغاز بقي 850.0 cm³ بعد الاحتراق.",
+    "اعتُبر أكسجين الهواء كله مستهلكًا، مع أن الغاز المتبقي ما زال فيه أكسجين."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 202-B"
+  }
+ ]
+}

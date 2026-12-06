@@ -1,0 +1,302 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "الصيغة الجزيئية"
+ },
+ "questions": [
+  {
+   "stem": "مركب يحتوي 85.71% كربونًا و14.29% هيدروجين بالكتلة، وكتلته المولية 42 g/mol. ما صيغته الجزيئية؟\n\nA compound contains 85.71% carbon and 14.29% hydrogen by mass. What is the molecular formula if its molar mass is 42 g/mol?",
+   "options": [
+    "C₂H₄",
+    "C₃H₈",
+    "C₃H₆",
+    "CH₂"
+   ],
+   "correct_index": 2,
+   "explanation": "في 100 g: $n(\\text{C}) = 85.71/12 = 7.14$، و$n(\\text{H}) = 14.29$؛ النسبة $1 : 2$ فالصيغة الأولية CH₂ ($M = 14$)، و$42/14 = 3$؛ فالصيغة الجزيئية C₃H₆.",
+   "distractor_notes": [
+    "كتلته المولية 28 لا 42.",
+    "نسبة الكربون فيه 81.8% وكتلته 44.",
+    "",
+    "هذه الصيغة الأولية؛ كتلتها 14 وكتلة المركب 42 = 3 × 14."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 7.51-A"
+  },
+  {
+   "stem": "ما الصيغة الجزيئية لهيدروكربون كتلته المولية 536 g/mol ويحتوي 89.55% كربونًا؟\n\nWhat is the molecular formula of the hydrocarbon whose molar mass is 536 g/mol and contains 89.55% carbon?",
+   "options": [
+    "C₄₄H₈",
+    "C₄₀H₅₆",
+    "C₄₀H₈₂",
+    "C₂₀H₂₈"
+   ],
+   "correct_index": 1,
+   "explanation": "كتلة الكربون في 1 mol $= 0.8955\\times536 = 480\\ \\text{g}$، أي $480/12 = 40$ ذرة؛ والهيدروجين $536 - 480 = 56$ ذرة: C₄₀H₅₆ (الكاروتين).",
+   "distractor_notes": [
+    "كتلة الهيدروجين 56 g لا 8 g.",
+    "",
+    "هذه صيغة ألكان مشبع؛ كتلتها 562.",
+    "كتلتها 268، نصف الكتلة المولية المعطاة."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 7.51-B"
+  },
+  {
+   "stem": "مركب كربوني يحتوي أكسجينًا كتلته المولية 74 g/mol، وفيه 48.65% كربون، والباقي أكسجين وهيدروجين. ما صيغته الجزيئية؟\n\nThe molar mass of a carbon compound containing oxygen is 74 g/mol; it contains 48.65% carbon, and oxygen and hydrogen. What is the molecular formula?",
+   "options": [
+    "C₄H₁₀O",
+    "C₂H₂O₃",
+    "C₃H₆O",
+    "C₃H₆O₂"
+   ],
+   "correct_index": 3,
+   "explanation": "الكربون $= 0.4865\\times74 = 36\\ \\text{g}$، أي 3 ذرات؛ والباقي $74 - 36 = 38\\ \\text{g}$ للأكسجين والهيدروجين: بذرتي أكسجين (32) يبقى 6 للهيدروجين؛ فالصيغة C₃H₆O₂.",
+   "distractor_notes": [
+    "نسبة الكربون فيه 64.9%.",
+    "نسبة الكربون فيه 32.4%.",
+    "كتلته المولية 58 لا 74.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 7.51-C"
+  },
+  {
+   "stem": "مركب من الهيدروجين والكربون، كتلة 100.0 cm³ منه في الظروف القياسية 0.2290 g. ما صيغته الجزيئية؟\n\nWhat is the molecular formula of the compound that contains hydrogen and carbon, if 100.0 cm³ of it weighs 0.2290 g in standard state?",
+   "options": [
+    "C₂H₄",
+    "C₄H₁₀",
+    "C₄H₈",
+    "C₃H₆"
+   ],
+   "correct_index": 2,
+   "explanation": "$n = 0.1000/24.5 = 4.08\\times10^{-3}\\ \\text{mol}$، فـ $M = 0.2290/4.08\\times10^{-3} = 56.1\\ \\text{g/mol}$؛ والهيدروكربون الذي كتلته 56 هو C₄H₈.",
+   "distractor_notes": [
+    "كتلته المولية 28.",
+    "كتلته المولية 58 لا 56.",
+    "",
+    "كتلته المولية 42."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 7.52-A"
+  },
+  {
+   "stem": "ما الصيغة الجزيئية لمركب يحتوي 18.18% هيدروجين و81.82% كربونًا، وكثافته النسبية بالنسبة إلى ثاني أكسيد الكربون 1.000؟\n\nWhat is the molecular formula of the compound that contains 18.18% hydrogen and 81.82% carbon, and its relative density referred to carbon dioxide is 1.000?",
+   "options": [
+    "C₃H₆",
+    "C₂H₆",
+    "C₃H₈",
+    "CO₂"
+   ],
+   "correct_index": 2,
+   "explanation": "$M = 1.000\\times44 = 44\\ \\text{g/mol}$؛ الكربون $= 0.8182\\times44 = 36$ (3 ذرات)، والهيدروجين $= 8$؛ فالصيغة C₃H₈.",
+   "distractor_notes": [
+    "كتلته المولية 42 لا 44.",
+    "كتلته المولية 30.",
+    "",
+    "المركب هيدروكربون لا يحتوي أكسجينًا، وإن تساوت الكتلتان."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 7.53-A"
+  },
+  {
+   "stem": "ما الصيغة الجزيئية لغاز هيدروكربوني يحتوي 7.7% هيدروجين و92.3% كربونًا، وكثافته النسبية بالنسبة إلى الأكسجين 0.8125؟\n\nWhat is the molecular formula of the hydrocarbon gas that contains 7.7% hydrogen and 92.3% carbon, and its relative density referred to oxygen is 0.8125?",
+   "options": [
+    "C₂H₂",
+    "C₆H₆",
+    "CH",
+    "C₂H₄"
+   ],
+   "correct_index": 0,
+   "explanation": "الصيغة الأولية CH ($M = 13$)، والكتلة المولية $= 0.8125\\times32 = 26$؛ $26/13 = 2$، فالصيغة C₂H₂ (الإيثاين).",
+   "distractor_notes": [
+    "",
+    "صيغته الأولية CH أيضًا، لكن كتلته المولية 78 لا 26.",
+    "هذه الصيغة الأولية (13 g/mol).",
+    "كتلته المولية 28 ونسبة الكربون 85.7%."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 7.53-B"
+  },
+  {
+   "stem": "مركب غازي النسبة فيه بين كتلتي النيتروجين والأكسجين 7 : 16، وكثافته النسبية بالنسبة إلى الهواء 3.17. ما صيغته؟\n\nIn a gaseous compound the mass ratio of nitrogen and oxygen is 7 : 16; its relative density referred to air is 3.17 at the given temperature and pressure. What is the formula?",
+   "options": [
+    "N₇O₁₆",
+    "N₂O₄",
+    "N₂O₅",
+    "NO₂"
+   ],
+   "correct_index": 1,
+   "explanation": "$n(\\text{N}) : n(\\text{O}) = 7/14 : 16/16 = 1 : 2$ فالصيغة الأولية NO₂ (46)، و$M = 3.17\\times29 = 92$؛ فالصيغة N₂O₄.",
+   "distractor_notes": [
+    "عوملت نسبة الكتل على أنها نسبة ذرات.",
+    "",
+    "النسبة الكتلية فيه 28 : 80 = 7 : 20.",
+    "هذه الصيغة الأولية (46)، والكتلة المولية 92."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 7.53-C"
+  },
+  {
+   "stem": "كتلة هيدروكربون مشبع مفتوح السلسلة المولية 170 g/mol. ما صيغته الجزيئية؟\n\nThe molar mass of a saturated, open-chain hydrocarbon is 170 g/mol. What is the molecular formula?",
+   "options": [
+    "C₁₂H₂₆",
+    "C₁₂H₂₄",
+    "C₁₄H₂",
+    "C₁₁H₃₈"
+   ],
+   "correct_index": 0,
+   "explanation": "الألكانات CₙH₂ₙ₊₂: $14n + 2 = 170$ فـ $n = 12$؛ والصيغة C₁₂H₂₆.",
+   "distractor_notes": [
+    "",
+    "هذه صيغة ألكين أو ألكان حلقي (168)، لا مشبع مفتوح.",
+    "لا تمثل هيدروكربونًا مشبعًا.",
+    "عدد الهيدروجين أكبر من 2n + 2."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "سهل",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 7.54-A"
+  },
+  {
+   "stem": "الكثافة النسبية لبخار حمض كربوكسيلي بالنسبة إلى الأكسجين 2.8750 (عند درجة حرارة تتحد فيها الجزيئات كلها تقريبًا في ثنائيات). ما صيغة الحمض؟\n\nThe relative density of a carboxylic acid vapor referred to oxygen is 2.8750 (at a temperature where practically all molecules form dimers). What is the formula of the acid?",
+   "options": [
+    "C₃H₇COOH",
+    "(COOH)₂",
+    "HCOOH",
+    "CH₃COOH"
+   ],
+   "correct_index": 2,
+   "explanation": "كتلة الثنائي $= 2.8750\\times32 = 92\\ \\text{g/mol}$، فكتلة الجزيء المفرد 46: حمض الفورميك HCOOH.",
+   "distractor_notes": [
+    "هذه كتلة 88 قريبة من 92، لكن البخار ثنائيات فيُقسم على 2.",
+    "حمض ثنائي الكربوكسيل كتلته 90، والمطلوب أحادي كتلته 46.",
+    "",
+    "كتلته المولية 60؛ والكتلة المحسوبة للثنائي 92 فللأحادي 46."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 7.54-B"
+  },
+  {
+   "stem": "الكتلة المولية لكحول أحادي الهيدروكسيل مشبع 88 g/mol. ما الكحول؟\n\nThe molar mass of a monohydric, saturated alcohol is 88 g/mol. Which is the alcohol?",
+   "options": [
+    "C₅H₁₀(OH)₂",
+    "C₅H₁₁OH",
+    "C₄H₉OH",
+    "C₆H₁₃OH"
+   ],
+   "correct_index": 1,
+   "explanation": "CₙH₂ₙ₊₁OH: $14n + 18 = 88$ فـ $n = 5$: البنتانول C₅H₁₁OH.",
+   "distractor_notes": [
+    "هذا كحول ثنائي الهيدروكسيل (104).",
+    "",
+    "كتلته المولية 74.",
+    "كتلته المولية 102."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "سهل",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 7.54-C"
+  },
+  {
+   "stem": "كم ذرة كلور في مشتق الميثان الكلوري الذي يحتوي 89.1% كلورًا بالكتلة؟\n\nHow many chlorine atoms does the chlorine derivative of methane contain whose halogen content is 89.1%?",
+   "options": [
+    "3 (CHCl₃)",
+    "1 (CH₃Cl)",
+    "4 (CCl₄)",
+    "2 (CH₂Cl₂)"
+   ],
+   "correct_index": 0,
+   "explanation": "CH₄₋ₓClₓ: $\\dfrac{35.5x}{16 + 34.5x} = 0.891$، فـ $x = 3$: CHCl₃ (35.5×3/119.5 = 89.1%).",
+   "distractor_notes": [
+    "",
+    "نسبة الكلور فيه 70.3%.",
+    "نسبة الكلور فيه 92.2%.",
+    "نسبة الكلور فيه 83.5%."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 7.55-A"
+  },
+  {
+   "stem": "كم ذرة كلور في مشتق الميثان الكلوري الذي كثافة بخاره النسبية بالنسبة إلى النيتروجين 1.80؟\n\nHow many chlorine atoms does the chlorine derivative of methane contain whose vapor’s relative density referred to nitrogen is 1.80?",
+   "options": [
+    "1 (CH₃Cl)",
+    "2 (CH₂Cl₂)",
+    "3 (CHCl₃)",
+    "4 (CCl₄)"
+   ],
+   "correct_index": 0,
+   "explanation": "$M = 1.80\\times28 = 50.4\\ \\text{g/mol}$، وهي كتلة CH₃Cl (50.5)؛ فيه ذرة كلور واحدة.",
+   "distractor_notes": [
+    "",
+    "كتلته المولية 85.",
+    "كتلته المولية 119.5.",
+    "كتلته المولية 154."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "سهل",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 7.55-B"
+  },
+  {
+   "stem": "كحول أحادي الهيدروكسيل مشبع يحتوي 26.7% أكسجينًا بالكتلة. ما الكحول؟\n\nA monohydric, saturated alcohol contains 26.7% oxygen. Which is the alcohol?",
+   "options": [
+    "C₄H₉OH",
+    "C₃H₇OH",
+    "C₂H₅OH",
+    "CH₃OH"
+   ],
+   "correct_index": 1,
+   "explanation": "في الجزيء ذرة أكسجين واحدة: $M = 16/0.267 = 60\\ \\text{g/mol}$، و$14n + 18 = 60$ فـ $n = 3$: البروبانول C₃H₇OH.",
+   "distractor_notes": [
+    "نسبة الأكسجين فيه 21.6%.",
+    "",
+    "نسبة الأكسجين فيه 34.8%.",
+    "نسبة الأكسجين فيه 50.0%."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 7.56-A"
+  },
+  {
+   "stem": "حمض كربوكسيلي ثنائي البروتون مشبع يحتوي 61.5% أكسجينًا بالكتلة. ما المركب؟\n\nA diprotic, saturated carboxylic acid contains 61.5% oxygen. Which is the compound?",
+   "options": [
+    "CH₃COOH",
+    "HOOC–(CH₂)₂–COOH",
+    "HOOC–CH₂–COOH",
+    "HOOC–COOH"
+   ],
+   "correct_index": 2,
+   "explanation": "في الحمض أربع ذرات أكسجين (مجموعتا COOH): $M = 64/0.615 = 104\\ \\text{g/mol}$؛ وCₙH₂ₙ(COOH)₂: $14n + 90 = 104$ فـ $n = 1$: حمض المالونيك HOOC–CH₂–COOH.",
+   "distractor_notes": [
+    "حمض أحادي البروتون، ونسبة الأكسجين فيه 53.3%.",
+    "نسبة الأكسجين فيه 54.2%.",
+    "",
+    "نسبة الأكسجين في حمض الأكساليك 71.1%."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 7.56-B"
+  }
+ ]
+}

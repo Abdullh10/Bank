@@ -1,0 +1,554 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "الحجم المولاري للغازات"
+ },
+ "questions": [
+  {
+   "stem": "ما حجم 0.5 mol من الميثان في الظروف العادية؟\n\nWhat is the volume of 0.5 mol methane in normal state?",
+   "options": [
+    "22.4 dm³",
+    "11.2 dm³",
+    "0.0223 dm³",
+    "12.3 dm³"
+   ],
+   "correct_index": 1,
+   "explanation": "$V = n\\times V_m = 0.5000\\ \\text{mol}\\times22.41\\ \\text{dm}^3\\text{/mol} = 11.2\\ \\text{dm}^3$. (الظروف العادية: 0.101 MPa و0 °C، والحجم المولاري 22.41 dm³/mol؛ والظروف القياسية: 0.101 MPa و25 °C، والحجم المولاري 24.5 dm³/mol.)",
+   "distractor_notes": [
+    "كُتب الحجم المولاري (حجم 1 mol) دون الضرب في كمية المادة.",
+    "",
+    "قُسمت كمية المادة على الحجم المولاري بدل الضرب.",
+    "استُعمل الحجم المولاري للظروف الأخرى (القياسية 24.5 dm³/mol)."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 4.25-A"
+  },
+  {
+   "stem": "ما حجم 0.5 mol من غاز الكلور في الظروف العادية؟\n\nWhat is the volume of 0.5 mol chlorine gas in normal state?",
+   "options": [
+    "11.2 dm³",
+    "35.5 dm³",
+    "12.3 dm³",
+    "5.60 dm³"
+   ],
+   "correct_index": 0,
+   "explanation": "الحجم المولاري لا يعتمد على نوع الغاز: $V = 0.5\\times22.41 = 11.2\\ \\text{dm}^3$، وهو حجم 0.5 mol من الميثان نفسه. (الظروف العادية: 0.101 MPa و0 °C، والحجم المولاري 22.41 dm³/mol؛ والظروف القياسية: 0.101 MPa و25 °C، والحجم المولاري 24.5 dm³/mol.)",
+   "distractor_notes": [
+    "",
+    "كُتبت كتلة 0.5 mol من الكلور بالجرام على أنها حجم.",
+    "استُعمل الحجم المولاري للظروف القياسية (24.5 dm³/mol).",
+    "قُسم على عدد ذرات الجزيء؛ الحجم المولاري للجزيئات لا يعتمد على عدد ذراتها."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 4.25-B"
+  },
+  {
+   "stem": "ما حجم 0.5 mol من غاز الكلور في الظروف القياسية؟\n\nWhat is the volume of 0.5 mol chlorine gas in standard state?",
+   "options": [
+    "24.5 dm³",
+    "12.3 dm³",
+    "0.0204 dm³",
+    "11.2 dm³"
+   ],
+   "correct_index": 1,
+   "explanation": "$V = n\\times V_m = 0.5000\\ \\text{mol}\\times24.5\\ \\text{dm}^3\\text{/mol} = 12.3\\ \\text{dm}^3$. (الظروف العادية: 0.101 MPa و0 °C، والحجم المولاري 22.41 dm³/mol؛ والظروف القياسية: 0.101 MPa و25 °C، والحجم المولاري 24.5 dm³/mol.)",
+   "distractor_notes": [
+    "كُتب الحجم المولاري (حجم 1 mol) دون الضرب في كمية المادة.",
+    "",
+    "قُسمت كمية المادة على الحجم المولاري بدل الضرب.",
+    "استُعمل الحجم المولاري للظروف الأخرى (العادية 22.41 dm³/mol)."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 4.25-C"
+  },
+  {
+   "stem": "ما حجم 0.5 kmol من غاز الكلور في الظروف القياسية؟\n\nWhat is the volume of 0.5 kmol chlorine gas in standard state?",
+   "options": [
+    "0.0245 m³",
+    "11.2 m³",
+    "12.3 m³",
+    "0.0204 m³"
+   ],
+   "correct_index": 2,
+   "explanation": "نحوّل 0.5 kmol إلى 500 mol: $V = n\\times V_m = 500.0\\ \\text{mol}\\times24.5\\ \\text{dm}^3\\text{/mol} = 12300\\ \\text{dm}^3$ $= 12.3\\ \\text{m³}$. (الظروف العادية: 0.101 MPa و0 °C، والحجم المولاري 22.41 dm³/mol؛ والظروف القياسية: 0.101 MPa و25 °C، والحجم المولاري 24.5 dm³/mol.)",
+   "distractor_notes": [
+    "كُتب الحجم المولاري (حجم 1 mol) دون الضرب في كمية المادة.",
+    "استُعمل الحجم المولاري للظروف الأخرى (العادية 22.41 dm³/mol).",
+    "",
+    "قُسمت كمية المادة على الحجم المولاري بدل الضرب."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 4.25-D"
+  },
+  {
+   "stem": "ما حجم 6×10²² جزيء ميثان في الظروف العادية؟\n\nWhat is the volume of 6×10²² methane molecules in normal state?",
+   "options": [
+    "22.4 dm³",
+    "4.46×10⁻³ dm³",
+    "2.45 dm³",
+    "2.24 dm³"
+   ],
+   "correct_index": 3,
+   "explanation": "$n = 6\\times10^{22}/6\\times10^{23} = 0.100\\ \\text{mol}$؛ $V = n\\times V_m = 0.1000\\ \\text{mol}\\times22.41\\ \\text{dm}^3\\text{/mol} = 2.24\\ \\text{dm}^3$. (الظروف العادية: 0.101 MPa و0 °C، والحجم المولاري 22.41 dm³/mol؛ والظروف القياسية: 0.101 MPa و25 °C، والحجم المولاري 24.5 dm³/mol.)",
+   "distractor_notes": [
+    "كُتب الحجم المولاري (حجم 1 mol) دون الضرب في كمية المادة.",
+    "قُسمت كمية المادة على الحجم المولاري بدل الضرب.",
+    "استُعمل الحجم المولاري للظروف الأخرى (القياسية 24.5 dm³/mol).",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 4.26-A"
+  },
+  {
+   "stem": "ما حجم 6×10²² جزيء كلور في الظروف القياسية؟\n\nWhat is the volume of 6×10²² chlorine molecules in standard state?",
+   "options": [
+    "24.5 dm³",
+    "2.45 dm³",
+    "4.08×10⁻³ dm³",
+    "2.24 dm³"
+   ],
+   "correct_index": 1,
+   "explanation": "$n = 6\\times10^{22}/6\\times10^{23} = 0.100\\ \\text{mol}$؛ $V = n\\times V_m = 0.1000\\ \\text{mol}\\times24.5\\ \\text{dm}^3\\text{/mol} = 2.45\\ \\text{dm}^3$. (الظروف العادية: 0.101 MPa و0 °C، والحجم المولاري 22.41 dm³/mol؛ والظروف القياسية: 0.101 MPa و25 °C، والحجم المولاري 24.5 dm³/mol.)",
+   "distractor_notes": [
+    "كُتب الحجم المولاري (حجم 1 mol) دون الضرب في كمية المادة.",
+    "",
+    "قُسمت كمية المادة على الحجم المولاري بدل الضرب.",
+    "استُعمل الحجم المولاري للظروف الأخرى (العادية 22.41 dm³/mol)."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 4.26-C"
+  },
+  {
+   "stem": "ما حجم 3.6×10²⁴ جزيء ميثان في الظروف القياسية؟\n\nWhat is the volume of 3.6×10²⁴ methane molecules in standard state?",
+   "options": [
+    "134 dm³",
+    "147 dm³",
+    "0.245 dm³",
+    "24.5 dm³"
+   ],
+   "correct_index": 1,
+   "explanation": "$n = 3.6\\times10^{24}/6\\times10^{23} = 6.00\\ \\text{mol}$؛ $V = n\\times V_m = 6.000\\ \\text{mol}\\times24.5\\ \\text{dm}^3\\text{/mol} = 147\\ \\text{dm}^3$. (الظروف العادية: 0.101 MPa و0 °C، والحجم المولاري 22.41 dm³/mol؛ والظروف القياسية: 0.101 MPa و25 °C، والحجم المولاري 24.5 dm³/mol.)",
+   "distractor_notes": [
+    "استُعمل الحجم المولاري للظروف الأخرى (العادية 22.41 dm³/mol).",
+    "",
+    "قُسمت كمية المادة على الحجم المولاري بدل الضرب.",
+    "كُتب الحجم المولاري (حجم 1 mol) دون الضرب في كمية المادة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 4.26-D"
+  },
+  {
+   "stem": "ما حجم 5.00 g من الهيدروجين في الظروف القياسية؟\n\nWhat is the volume of 5.00 g hydrogen in standard state?",
+   "options": [
+    "0.102 dm³",
+    "56.0 dm³",
+    "24.5 dm³",
+    "61.3 dm³"
+   ],
+   "correct_index": 3,
+   "explanation": "$n = 5.00/2 = 2.50\\ \\text{mol}$ (الهيدروجين جزيئات H₂)؛ $V = n\\times V_m = 2.500\\ \\text{mol}\\times24.5\\ \\text{dm}^3\\text{/mol} = 61.3\\ \\text{dm}^3$. (الظروف العادية: 0.101 MPa و0 °C، والحجم المولاري 22.41 dm³/mol؛ والظروف القياسية: 0.101 MPa و25 °C، والحجم المولاري 24.5 dm³/mol.)",
+   "distractor_notes": [
+    "قُسمت كمية المادة على الحجم المولاري بدل الضرب.",
+    "استُعمل الحجم المولاري للظروف الأخرى (العادية 22.41 dm³/mol).",
+    "كُتب الحجم المولاري (حجم 1 mol) دون الضرب في كمية المادة.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 4.27-A"
+  },
+  {
+   "stem": "ما حجم 5.00 g من الميثان في الظروف القياسية؟\n\nWhat is the volume of 5.00 g methane in standard state?",
+   "options": [
+    "7.00 dm³",
+    "24.5 dm³",
+    "0.0128 dm³",
+    "7.66 dm³"
+   ],
+   "correct_index": 3,
+   "explanation": "$n = 5.00/16 = 0.3125\\ \\text{mol}$؛ $V = n\\times V_m = 0.3125\\ \\text{mol}\\times24.5\\ \\text{dm}^3\\text{/mol} = 7.66\\ \\text{dm}^3$. (الظروف العادية: 0.101 MPa و0 °C، والحجم المولاري 22.41 dm³/mol؛ والظروف القياسية: 0.101 MPa و25 °C، والحجم المولاري 24.5 dm³/mol.)",
+   "distractor_notes": [
+    "استُعمل الحجم المولاري للظروف الأخرى (العادية 22.41 dm³/mol).",
+    "كُتب الحجم المولاري (حجم 1 mol) دون الضرب في كمية المادة.",
+    "قُسمت كمية المادة على الحجم المولاري بدل الضرب.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 4.27-B"
+  },
+  {
+   "stem": "ما كمية المادة في 6.00 dm³ من الميثان في الظروف العادية؟\n\nWhat is the amount of substance of 6.00 dm³ methane in normal state?",
+   "options": [
+    "134 mol",
+    "2.68×10⁻⁴ mol",
+    "0.268 mol",
+    "0.245 mol"
+   ],
+   "correct_index": 2,
+   "explanation": "$n = \\dfrac{V}{V_m} = \\dfrac{6\\ \\text{dm}^3}{22.41\\ \\text{dm}^3\\text{/mol}} = 0.268\\ \\text{mol}$. (الظروف العادية: 0.101 MPa و0 °C، والحجم المولاري 22.41 dm³/mol؛ والظروف القياسية: 0.101 MPa و25 °C، والحجم المولاري 24.5 dm³/mol.)",
+   "distractor_notes": [
+    "ضُرب الحجم في الحجم المولاري بدل القسمة.",
+    "حُوّل الحجم إلى m³ دون حاجة.",
+    "",
+    "استُعمل الحجم المولاري للظروف الأخرى."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 4.28-A"
+  },
+  {
+   "stem": "ما كمية المادة في 6.00 dm³ من الكلور في الظروف القياسية؟\n\nWhat is the amount of substance of 6.00 dm³ chlorine in standard state?",
+   "options": [
+    "147 mol",
+    "0.268 mol",
+    "0.245 mol",
+    "2.45×10⁻⁴ mol"
+   ],
+   "correct_index": 2,
+   "explanation": "$n = \\dfrac{V}{V_m} = \\dfrac{6\\ \\text{dm}^3}{24.5\\ \\text{dm}^3\\text{/mol}} = 0.245\\ \\text{mol}$. (الظروف العادية: 0.101 MPa و0 °C، والحجم المولاري 22.41 dm³/mol؛ والظروف القياسية: 0.101 MPa و25 °C، والحجم المولاري 24.5 dm³/mol.)",
+   "distractor_notes": [
+    "ضُرب الحجم في الحجم المولاري بدل القسمة.",
+    "استُعمل الحجم المولاري للظروف الأخرى.",
+    "",
+    "حُوّل الحجم إلى m³ دون حاجة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 4.28-C"
+  },
+  {
+   "stem": "ما كمية المادة في 3.5 m³ من الميثان في الظروف القياسية؟\n\nWhat is the amount of substance of 3.5 m³ methane in standard state?",
+   "options": [
+    "143 mol",
+    "1.43×10⁵ mol",
+    "156 mol",
+    "8.58×10⁴ mol"
+   ],
+   "correct_index": 0,
+   "explanation": "$n = \\dfrac{V}{V_m} = \\dfrac{3500\\ \\text{dm}^3}{24.5\\ \\text{dm}^3\\text{/mol}} = 143\\ \\text{mol}$. (حُوّل 3.5 m³ إلى 3500 dm³.) (الظروف العادية: 0.101 MPa و0 °C، والحجم المولاري 22.41 dm³/mol؛ والظروف القياسية: 0.101 MPa و25 °C، والحجم المولاري 24.5 dm³/mol.)",
+   "distractor_notes": [
+    "",
+    "خطأ في تحويل m³ إلى dm³.",
+    "استُعمل الحجم المولاري للظروف الأخرى.",
+    "ضُرب الحجم في الحجم المولاري بدل القسمة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 4.28-D"
+  },
+  {
+   "stem": "كم جزيئًا في 6.00 dm³ من الميثان في الظروف القياسية؟\n\nHow many molecules does 6.00 dm³ methane contain in standard state?",
+   "options": [
+    "1.47×10²⁰",
+    "0.245",
+    "1.61×10²³",
+    "1.47×10²³"
+   ],
+   "correct_index": 3,
+   "explanation": "$V = 6.00\\ \\text{dm}^3$؛ $n = V/V_m = 6.00/24.5 = 0.245\\ \\text{mol}$؛ $N = n\\times N_A = 1.47\\times10^{23}$. (الظروف العادية: 0.101 MPa و0 °C، والحجم المولاري 22.41 dm³/mol؛ والظروف القياسية: 0.101 MPa و25 °C، والحجم المولاري 24.5 dm³/mol.)",
+   "distractor_notes": [
+    "حُوّل الحجم إلى m³ دون حاجة.",
+    "توقف الحل عند كمية المادة.",
+    "استُعمل الحجم المولاري للظروف العادية (22.41 dm³/mol).",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 4.29-A"
+  },
+  {
+   "stem": "كم جزيئًا في 6.00 m³ من الهيدروجين في الظروف القياسية؟\n\nHow many molecules does 6.00 m³ hydrogen contain in standard state?",
+   "options": [
+    "1.61×10²⁶",
+    "1.47×10²⁶",
+    "1.47×10²⁹",
+    "245"
+   ],
+   "correct_index": 1,
+   "explanation": "$V = 6000\\ \\text{dm}^3$؛ $n = V/V_m = 6000/24.5 = 245\\ \\text{mol}$؛ $N = n\\times N_A = 1.47\\times10^{26}$. (الظروف العادية: 0.101 MPa و0 °C، والحجم المولاري 22.41 dm³/mol؛ والظروف القياسية: 0.101 MPa و25 °C، والحجم المولاري 24.5 dm³/mol.)",
+   "distractor_notes": [
+    "استُعمل الحجم المولاري للظروف العادية (22.41 dm³/mol).",
+    "",
+    "خطأ في تحويل وحدة الحجم إلى dm³.",
+    "توقف الحل عند كمية المادة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 4.29-B"
+  },
+  {
+   "stem": "كم جزيئًا في 5.00 cm³ من الكلور في الظروف القياسية؟\n\nHow many molecules does 5.00 cm³ chlorine contain in standard state?",
+   "options": [
+    "1.22×10²³",
+    "1.34×10²⁰",
+    "1.22×10²⁰",
+    "2.04×10⁻⁴"
+   ],
+   "correct_index": 2,
+   "explanation": "$V = 0.00500\\ \\text{dm}^3$؛ $n = V/V_m = 0.00500/24.5 = 2.04\\times10^{-4}\\ \\text{mol}$؛ $N = n\\times N_A = 1.22\\times10^{20}$. (الظروف العادية: 0.101 MPa و0 °C، والحجم المولاري 22.41 dm³/mol؛ والظروف القياسية: 0.101 MPa و25 °C، والحجم المولاري 24.5 dm³/mol.)",
+   "distractor_notes": [
+    "خطأ في تحويل وحدة الحجم إلى dm³.",
+    "استُعمل الحجم المولاري للظروف العادية (22.41 dm³/mol).",
+    "",
+    "توقف الحل عند كمية المادة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 4.29-C"
+  },
+  {
+   "stem": "ما كتلة 4.00 dm³ من الميثان في الظروف القياسية؟\n\nWhat is the mass of 4.00 dm³ methane in standard state?",
+   "options": [
+    "2.61 g",
+    "1.96 g",
+    "64.0 g",
+    "2.86 g"
+   ],
+   "correct_index": 0,
+   "explanation": "$n = 4.00/24.5 = 0.163\\ \\text{mol}$؛ $m = n\\times M = 0.163\\times16 = 2.61\\ \\text{g}$. (الظروف العادية: 0.101 MPa و0 °C، والحجم المولاري 22.41 dm³/mol؛ والظروف القياسية: 0.101 MPa و25 °C، والحجم المولاري 24.5 dm³/mol.)",
+   "distractor_notes": [
+    "",
+    "استُعملت كتلة الكربون وحده (12) بدل CH₄ (16).",
+    "ضُرب الحجم في الكتلة المولية دون القسمة على الحجم المولاري.",
+    "استُعمل الحجم المولاري للظروف العادية."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 4.30-A"
+  },
+  {
+   "stem": "ما كتلة 4.00 cm³ من الهيدروجين في الظروف القياسية؟\n\nWhat is the mass of 4.00 cm³ hydrogen in standard state?",
+   "options": [
+    "327 mg",
+    "0.327 mg",
+    "0.357 mg",
+    "0.163 mg"
+   ],
+   "correct_index": 1,
+   "explanation": "$n = 0.00400/24.5 = 1.63\\times10^{-4}\\ \\text{mol}$؛ $m = n\\times M = 1.63\\times10^{-4}\\times2 = 3.27\\times10^{-4}\\ \\text{g}$ $= 0.327\\ \\text{mg}$. (الظروف العادية: 0.101 MPa و0 °C، والحجم المولاري 22.41 dm³/mol؛ والظروف القياسية: 0.101 MPa و25 °C، والحجم المولاري 24.5 dm³/mol.)",
+   "distractor_notes": [
+    "خطأ في تحويل الوحدات بمقدار 1000 مرة.",
+    "",
+    "استُعمل الحجم المولاري للظروف العادية.",
+    "استُعملت كتلة الذرة بدل الجزيء الثنائي."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 4.30-B"
+  },
+  {
+   "stem": "ما كتلة 6.5 m³ من النيتروجين في الظروف القياسية؟\n\nWhat is the mass of 6.5 m³ nitrogen in standard state?",
+   "options": [
+    "7.43 kg",
+    "3.71 kg",
+    "8.12 kg",
+    "7430 kg"
+   ],
+   "correct_index": 0,
+   "explanation": "$n = 6500/24.5 = 265\\ \\text{mol}$؛ $m = n\\times M = 265\\times28 = 7430\\ \\text{g}$ $= 7.43\\ \\text{kg}$. (الظروف العادية: 0.101 MPa و0 °C، والحجم المولاري 22.41 dm³/mol؛ والظروف القياسية: 0.101 MPa و25 °C، والحجم المولاري 24.5 dm³/mol.)",
+   "distractor_notes": [
+    "",
+    "استُعملت كتلة الذرة بدل الجزيء الثنائي.",
+    "استُعمل الحجم المولاري للظروف العادية.",
+    "خطأ في تحويل الوحدات بمقدار 1000 مرة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 4.30-C"
+  },
+  {
+   "stem": "أيهما يشغل حجمًا أكبر في الظروف نفسها: 1.0 g ميثان أم 1.0 g غاز كلور؟\n\nWhich has the greater volume in the same state: 1.0 g methane or 1.0 g chlorine gas?",
+   "options": [
+    "لا يمكن التحديد (Cannot be determined)",
+    "1.0 g Cl₂",
+    "متساويان (Equal)",
+    "1.0 g CH₄"
+   ],
+   "correct_index": 3,
+   "explanation": "في الظروف نفسها يتناسب الحجم مع كمية المادة: $n(\\text{CH}_4) = 1.0/16 = 0.0625\\ \\text{mol}$ أكبر من $n(\\text{Cl}_2) = 1.0/71 = 0.0141\\ \\text{mol}$؛ فالميثان يشغل حجمًا أكبر.",
+   "distractor_notes": [
+    "الغازان في الظروف نفسها، فالمقارنة ممكنة بقانون أفوجادرو دون معرفة الظروف بالضبط.",
+    "كمية المادة: 0.0625 mol مقابل 0.0141 mol.",
+    "القيمتان غير متساويتين (كمية المادة: 0.0625 mol مقابل 0.0141 mol).",
+    ""
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "متوسط",
+   "question_kind": "مقارنة",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 4.31-A"
+  },
+  {
+   "stem": "أيهما يشغل حجمًا أكبر في الظروف نفسها: 5.0 g ثاني أكسيد الكربون أم 5.0 g ثاني أكسيد الكبريت؟\n\nWhich has the greater volume in the same state: 5.0 g carbon dioxide or 5.0 g sulfur dioxide gas?",
+   "options": [
+    "5.0 g SO₂",
+    "متساويان (Equal)",
+    "5.0 g CO₂",
+    "لا يمكن التحديد (Cannot be determined)"
+   ],
+   "correct_index": 2,
+   "explanation": "عند تساوي الكتلة يكون الحجم أكبر للغاز ذي الكتلة المولية الأصغر: $M(\\text{CO}_2) = 44$ و$M(\\text{SO}_2) = 64\\ \\text{g/mol}$، فـ CO₂ أكبر حجمًا.",
+   "distractor_notes": [
+    "كمية المادة: 0.114 mol مقابل 0.0781 mol.",
+    "القيمتان غير متساويتين (كمية المادة: 0.114 mol مقابل 0.0781 mol).",
+    "",
+    "الغازان في الظروف نفسها، فالمقارنة ممكنة بقانون أفوجادرو دون معرفة الظروف بالضبط."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "متوسط",
+   "question_kind": "مقارنة",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 4.31-B"
+  },
+  {
+   "stem": "أيهما يشغل حجمًا أكبر في الظروف نفسها: 1.0 kg هيليوم أم 0.5 kg هيدروجين؟\n\nWhich has the greater volume in the same state: 1.0 kg helium or 0.5 kg hydrogen gas?",
+   "options": [
+    "1.0 kg He",
+    "لا يمكن التحديد (Cannot be determined)",
+    "0.5 kg H₂",
+    "متساويان (Equal)"
+   ],
+   "correct_index": 3,
+   "explanation": "$n(\\text{He}) = 1000/4 = 250\\ \\text{mol}$، و$n(\\text{H}_2) = 500/2 = 250\\ \\text{mol}$؛ كميتا المادة متساويتان فالحجمان متساويان.",
+   "distractor_notes": [
+    "كمية المادة: 250 mol مقابل 250 mol؛ فهما متساويان.",
+    "الغازان في الظروف نفسها، فالمقارنة ممكنة بقانون أفوجادرو دون معرفة الظروف بالضبط.",
+    "كمية المادة: 250 mol مقابل 250 mol؛ فهما متساويان.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "مقارنة",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 4.31-C"
+  },
+  {
+   "stem": "أيهما أكبر كتلة في الظروف نفسها: 1.0 dm³ ميثان أم 1.0 dm³ غاز كلور؟\n\nWhich has the greater mass in the same state: 1.0 dm³ methane or 1.0 dm³ chlorine gas?",
+   "options": [
+    "متساويان (Equal)",
+    "1.0 dm³ CH₄",
+    "1.0 dm³ Cl₂",
+    "لا يمكن التحديد (Cannot be determined)"
+   ],
+   "correct_index": 2,
+   "explanation": "الحجمان المتساويان في الظروف نفسها فيهما كمية المادة نفسها (أفوجادرو)، فالأثقل صاحب الكتلة المولية الأكبر: الكلور (71 g/mol) أثقل من الميثان (16 g/mol).",
+   "distractor_notes": [
+    "القيمتان غير متساويتين (الكتلة المولية: 16.0 g/mol مقابل 71.0 g/mol).",
+    "الكتلة المولية: 16.0 g/mol مقابل 71.0 g/mol.",
+    "",
+    "الغازان في الظروف نفسها، فالمقارنة ممكنة بقانون أفوجادرو دون معرفة الظروف بالضبط."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "متوسط",
+   "question_kind": "مقارنة",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 4.32-A"
+  },
+  {
+   "stem": "أيهما أكبر كتلة في الظروف نفسها: 15.0 cm³ أرجون أم 35.0 cm³ هيدروجين؟\n\nWhich has the greater mass in the same state: 15.0 cm³ argon or 35.0 cm³ hydrogen gas?",
+   "options": [
+    "35.0 cm³ H₂",
+    "متساويان (Equal)",
+    "15.0 cm³ Ar",
+    "لا يمكن التحديد (Cannot be determined)"
+   ],
+   "correct_index": 2,
+   "explanation": "في الظروف نفسها تتناسب الكتلة مع (الحجم × الكتلة المولية): الأرجون $15.0\\times40 = 600$ والهيدروجين $35.0\\times2 = 70$؛ فالأرجون أثقل رغم صغر حجمه.",
+   "distractor_notes": [
+    "الكتلة النسبية (الحجم × الكتلة المولية): 600 مقابل 70.0.",
+    "القيمتان غير متساويتين (الكتلة النسبية (الحجم × الكتلة المولية): 600 مقابل 70.0).",
+    "",
+    "الغازان في الظروف نفسها، فالمقارنة ممكنة بقانون أفوجادرو دون معرفة الظروف بالضبط."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "مقارنة",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 4.32-C"
+  },
+  {
+   "stem": "كم جرامًا من الميثان يشغل الحجم نفسه الذي يشغله 17.75 g من غاز الكلور في الظروف نفسها؟\n\nHow many grams of methane have the same volume as 17.75 g chlorine gas in the same state?",
+   "options": [
+    "17.8 g",
+    "78.8 g",
+    "4.00 g",
+    "8.00 g"
+   ],
+   "correct_index": 2,
+   "explanation": "الحجم نفسه في الظروف نفسها ← كمية المادة نفسها: $n(\\text{Cl}_2) = 17.75/71 = 0.250\\ \\text{mol}$، فكتلة الميثان $= 0.250\\times16 = 4.00\\ \\text{g}$.",
+   "distractor_notes": [
+    "تساوي الحجم لا يعني تساوي الكتلة.",
+    "عُكست النسبة بين الكتلتين الموليتين.",
+    "",
+    "استُعملت الكتلة المولية لذرة Cl (35.5) بدل Cl₂ (71)."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 4.33-B"
+  },
+  {
+   "stem": "بخار عنصر يتكون من جزيئات ثنائية الذرة. كتلة 100.0 cm³ من هذا الغاز في الظروف القياسية 0.653 g. ما العنصر؟\n\nThe vapor of an element consists of diatomic molecules. The mass of 100.0 cm³ of the gas in standard state is 0.653 g. Which element is this?",
+   "options": [
+    "البروم (Br₂) · Bromine",
+    "اليود (I₂) · Iodine",
+    "الكلور (Cl₂) · Chlorine",
+    "الأكسجين (O₂) · Oxygen"
+   ],
+   "correct_index": 0,
+   "explanation": "$n = 0.1000/24.5 = 4.08\\times10^{-3}\\ \\text{mol}$، فـ $M = 0.653/4.08\\times10^{-3} = 160\\ \\text{g/mol}$ للجزيء الثنائي، فالكتلة الذرية $= 80$: إنه البروم Br₂.",
+   "distractor_notes": [
+    "",
+    "الكتلة المولية لـ I₂ نحو 254 g/mol لا 160 g/mol.",
+    "الكتلة المولية لـ Cl₂ هي 71 g/mol لا 160 g/mol.",
+    "الكتلة المولية لـ O₂ هي 32 g/mol لا 160 g/mol."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 4.34-A"
+  },
+  {
+   "stem": "كتلة 1.00 dm³ من غاز الهيليوم في الظروف القياسية 0.1630 g. كم ذرة يتكون منها جزيء الهيليوم؟\n\nThe mass of 1.00 dm³ helium gas in standard state is 0.1630 g. How many atoms build up a helium molecule?",
+   "options": [
+    "4",
+    "3",
+    "2",
+    "1"
+   ],
+   "correct_index": 3,
+   "explanation": "$M = \\rho\\times V_m = 0.1630\\times24.5 = 3.99 \\approx 4\\ \\text{g/mol}$، وهي الكتلة المولية لذرة He؛ فجزيء الهيليوم ذرة واحدة (غاز نبيل أحادي الذرة).",
+   "distractor_notes": [
+    "كُتبت الكتلة المولية (4 g/mol) على أنها عدد الذرات.",
+    "لا يتفق مع الكتلة المولية المحسوبة.",
+    "لو كان ثنائي الذرة لكانت كتلته المولية 8 g/mol، والمحسوب 4 g/mol.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 4.34-B"
+  }
+ ]
+}

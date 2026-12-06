@@ -11,10 +11,10 @@ import { pageNotes, notesCard, noteDialog, resetNotesState } from './notes.js';
 import { PERMS, ROLE_NAMES, shortName, staffName } from './roles.js';
 import { dailyLine } from './daily.js';
 import { setPageRule } from './paginate.js';
-import { pageCourses, pickCourse, rememberCourse, courseLine } from './courses.js';
+import { pageCourses, pickCourse, rememberCourse, courseLine, isProgram } from './courses.js';
 import { pageSubjects, pageSubject, pageCompare, renderContext, pushRecent } from './subjects.js';
 import { icon, line, hydrateIcons, CHAPTER_ICONS } from './icons.js';
-import { startBidi } from './bidi.js';
+import { startBidi, stemHtml } from './bidi.js';
 import { startMath } from './math.js';
 import { qImages, okImage, MAX_IMAGES } from './media.js';
 import { hijri } from './dates.js';
@@ -160,7 +160,7 @@ function showCourseLine() {
 function studentHeaderCourse() {
   const cs = state.user.courses || [];
   let sid = null; try { sid = localStorage.getItem('itqan.student.subject.v1'); } catch { /* التخزين غير متاح */ }
-  return (sid && cs.find(c => c.kind !== 'tahsili' && c.subjectId === sid)) || cs[0];
+  return (sid && cs.find(c => !isProgram(c) && c.subjectId === sid)) || cs[0];
 }
 window.addEventListener('itqan-subject', () => showCourseLine());
 // قائمة المقررات (مرة بعد الدخول). الخادم المحلي القديم لا يعرف المقررات: مقرر واحد من /stats.
@@ -236,9 +236,9 @@ function bar(value, total, cls = '') {
 // سنة ورود السؤال في اختبار التحصيل الدراسي (أسئلة التجميعات)
 const yearBadge = q => (q.examYear ? ` <span class="badge year" title="سنة ورود السؤال في اختبار التحصيل الدراسي">ورد في تحصيلي ${q.examYear}</span>` : '');
 // في قسم «الاستعداد للتحصيلي» الفصل مادة (الأحياء، الكيمياء، …)
-const chWord = () => (state.course?.kind === 'tahsili' ? 'المادة' : 'الفصل');
+const chWord = () => (state.course?.kind === 'tahsili' ? 'المادة' : state.course?.kind === 'nasmo' ? 'الجزء' : 'الفصل');
 // أسئلة التحصيلي اختيار من متعدد فقط (لا مقالي فيه)
-const noEssay = () => state.course?.kind === 'tahsili';
+const noEssay = () => isProgram(state.course);
 
 function stimulusTable(s) {
   if (!s) return '';
@@ -317,7 +317,7 @@ function chapterCard(c) {
 async function pageChapters() {
   const chapters = await api('/chapters');
   $app.innerHTML = `<div class="crumbs"><a href="#/course">المقرر</a> ‹ الفصول</div>
-    <div class="hero"><div class="hero-ic">${icon('chapters', 52)}<div><h1>${state.course?.kind === 'tahsili' ? 'مواد الاختبار ووحداتها' : 'فصول المقرر'}</h1><p class="muted">مرتبة وفق ملف أهداف المقرر المعتمد في المشروع.</p></div></div></div>
+    <div class="hero"><div class="hero-ic">${icon('chapters', 52)}<div><h1>${state.course?.kind === 'tahsili' ? 'مواد الاختبار ووحداتها' : state.course?.kind === 'nasmo' ? 'أجزاء «نسمو» ودروسها' : 'فصول المقرر'}</h1><p class="muted">مرتبة وفق ملف أهداف المقرر المعتمد في المشروع.</p></div></div></div>
     <div class="grid cards">${chapters.map(chapterCard).join('')}</div>`;
 }
 
@@ -328,7 +328,7 @@ async function pageChapter(n) {
     ${ch.lessons.map(l => `
       <section class="card lesson" id="lesson-${l.number}">
         <div class="lesson-head">
-          ${ttl('lessons', `${state.course?.kind === 'tahsili' ? `الوحدة ${l.number}` : `الدرس ${ch.number}-${l.number}`}: ${esc(l.title)}`, 'h2', 32)}
+          ${ttl('lessons', `${state.course?.kind === 'tahsili' ? `الوحدة ${l.number}` : state.course?.kind === 'nasmo' ? `الدرس ${l.number}` : `الدرس ${ch.number}-${l.number}`}: ${esc(l.title)}`, 'h2', 32)}
           <span class="meta-row">${badge(`${l.objectives.length} هدفًا`)}
             ${badge(`${l.objectives.filter(o => o.reviewStatus === 'approved').length} معتمد`, 'ok')}</span>
         </div>
@@ -516,7 +516,7 @@ function mcqCard(q, answers) {
       ${!chosen.correct && chosen.distractorNote ? `<div class="small">${esc(chosen.distractorNote)}</div>` : ''}</div>` : '';
   return `<article class="q ${q.excluded ? 'excluded' : ''}" id="q-${q.id}">
     <div class="q-head"><span class="q-num">سؤال ${q.number}</span>${yearBadge(q)}${mode === 'review' ? qMeta(q) : ''}</div>
-    <div class="q-stem">${esc(q.stem)}</div>${stimulusTable(q.stimulus)}${qImages(q.images)}
+    <div class="q-stem">${stemHtml(q.stem, esc)}</div>${stimulusTable(q.stimulus)}${qImages(q.images)}
     <ol class="opts">${opts}</ol>${feedback}${key}
     ${showKey ? reviewTools(q) : ''}
   </article>`;
@@ -537,7 +537,7 @@ function essayCard(q, answers) {
     </div></details>` : '';
   return `<article class="q ${q.excluded ? 'excluded' : ''}" id="q-${q.id}">
     <div class="q-head"><span class="q-num">سؤال مقالي ${q.number}</span>${yearBadge(q)}${answers ? qMeta(q) : ''}</div>
-    <div class="q-stem">${esc(q.stem)}</div>${stimulusTable(q.stimulus)}${qImages(q.images)}${body}
+    <div class="q-stem">${stemHtml(q.stem, esc)}</div>${stimulusTable(q.stimulus)}${qImages(q.images)}${body}
     ${objState.mode === 'review' && answers ? reviewTools(q) : ''}
   </article>`;
 }
@@ -899,7 +899,7 @@ function bankRow(q) {
     <div class="q-head"><label class="actions" style="margin:0;color:var(--ink)">${protectedBank() ? '' : `<input type="checkbox" style="width:auto" data-pick="${q.id}" ${state.selection.has(q.id) ? 'checked' : ''}>`}
       <span class="q-num">#${q.id} · ${q.type === 'mcq' ? 'اختيار' : 'مقالي'}</span>${yearBadge(q)}</label>${qMeta(q)}</div>
     <div class="small muted">${chWord()} ${q.chapter.number} ‹ ${esc(q.lesson.title)} ‹ <a href="#/objective/${encodeURIComponent(q.objectiveCode)}">${esc(q.objectiveCode)}</a>: ${esc(q.objectiveText)}</div>
-    <div class="q-stem">${esc(q.stem)}</div>${stimulusTable(q.stimulus)}${qImages(q.images)}
+    <div class="q-stem">${stemHtml(q.stem, esc)}</div>${stimulusTable(q.stimulus)}${qImages(q.images)}
     ${q.type === 'mcq' ? `<ol class="opts">${q.options.map((o, i) => `<li class="opt ${state.user && i === q.correctIndex ? 'correct' : ''}"><span class="letter">${LETTERS[i]})</span><span>${esc(o)}</span></li>`).join('')}</ol>` : ''}
   </article>`;
 }
@@ -913,10 +913,10 @@ function buildSheet(kind, current) {
   const defTitle = `اختبار ${state.course?.title || state.course?.code || ''}`.trim();
   const title = prompt('عنوان الورقة:', defTitle) ?? defTitle;
   const w = `<div class="card"><h1>${esc(title)}</h1><p>${teacher ? 'نسخة المعلم — مع الإجابات ومفتاح التصحيح' : 'الاسم: ........................ الصف: ........'}</p></div>
-    ${mcq.length ? `<h2 style="margin-top:1rem">أولًا: اختر الإجابة الصحيحة</h2>${mcq.map((q, n) => `<div class="q"><div class="q-stem">${n + 1}. ${esc(q.stem)}</div>${stimulusTable(q.stimulus)}${qImages(q.images)}
+    ${mcq.length ? `<h2 style="margin-top:1rem">أولًا: اختر الإجابة الصحيحة</h2>${mcq.map((q, n) => `<div class="q"><div class="q-stem">${n + 1}. ${stemHtml(q.stem, esc)}</div>${stimulusTable(q.stimulus)}${qImages(q.images)}
       <ol class="opts">${q.options.map((o, i) => `<li class="opt ${teacher && i === q.correctIndex ? 'correct' : ''}"><span class="letter">${LETTERS[i]})</span><span>${esc(o)}</span></li>`).join('')}</ol>
       ${teacher ? `<div class="answer"><strong>الإجابة: ${LETTERS[q.correctIndex]}</strong> — ${esc(q.explanation)}</div>` : ''}</div>`).join('')}` : ''}
-    ${essay.length ? `<h2 style="margin-top:1rem">ثانيًا: الأسئلة المقالية</h2>${essay.map((q, n) => `<div class="q"><div class="q-stem">${n + 1}. ${esc(q.stem)}</div>${stimulusTable(q.stimulus)}${qImages(q.images)}
+    ${essay.length ? `<h2 style="margin-top:1rem">ثانيًا: الأسئلة المقالية</h2>${essay.map((q, n) => `<div class="q"><div class="q-stem">${n + 1}. ${stemHtml(q.stem, esc)}</div>${stimulusTable(q.stimulus)}${qImages(q.images)}
       ${teacher ? `<div class="answer"><h4>الإجابة النموذجية</h4>${esc(q.modelAnswer)}
         ${q.marks?.length ? `<h4>توزيع الدرجات</h4><ul>${q.marks.map(m => `<li>${esc(m.element)}: ${esc(m.marks)}</li>`).join('')}</ul>` : ''}</div>`
         : '<div style="height:7rem;border-bottom:1px dashed var(--line)"></div>'}</div>`).join('')}` : ''}
@@ -1054,7 +1054,7 @@ async function route() {
   document.querySelectorAll('[data-perm]').forEach(a => {
     const p = a.dataset.perm;
     a.hidden = !(p === 'student' ? isStudent && (!['rank', 'balance', 'inbox'].includes(a.dataset.nav) || state.supabase)
-      && (a.dataset.nav !== 'tahsili' || (state.user.courses || []).some(c => c.kind === 'tahsili'))
+      && (!['tahsili', 'nasmo'].includes(a.dataset.nav) || (state.user.courses || []).some(c => c.kind === a.dataset.nav))
       && (a.dataset.nav !== 'prep' || (state.supabase && prepOpen))
       : p === 'staff' ? !isStudent : staffAllowed(a.dataset.nav, p));
   });
@@ -1069,7 +1069,7 @@ async function route() {
       else if (page === 'rank' && state.supabase) await pageStudentRank(ctx);
       else if (page === 'balance' && state.supabase) await pageStudentBalance(ctx);
       else if (page === 'inbox' && state.supabase) { await pageStudentInbox(ctx); setInboxBadge(0); inboxAt = Date.now(); }
-      else if (page === 'tahsili') await pageStudentHome(ctx, 'tahsili');
+      else if (page === 'tahsili' || page === 'nasmo') await pageStudentHome(ctx, page);
       else if (page === 'prep' && state.supabase) await pageStudentPrep(ctx);
       else {
         if (page) location.replace('#/');

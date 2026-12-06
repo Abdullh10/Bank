@@ -1,4 +1,5 @@
 // منشئ نماذج الاختبارات: اختيار الفصول والعدد والمستوى والنوع، ونماذج متعددة، وكليشة المدرسة، وتصدير PDF عبر الطباعة.
+import { stemHtml } from './bidi.js';
 import { paginatePapers, printMode, setPageRule, studentPages } from './paginate.js';
 import { icon } from './icons.js';
 import { qImages, okImage } from './media.js';
@@ -491,7 +492,7 @@ export function mountPapers(out, { exam: ex, header: h, opts: o, hasAnswers, esc
         ${o.answerGrid ? answerGrid(m) : ''}
         <ol class="paper-mcq">${m.mcq.map(({ q, options }, i) => `
           <li class="pq" data-swap="mcq:${q.id}">
-            <div class="pq-stem"><span class="pq-n">${i + 1}</span>${esc(q.stem)}</div>${stim(q.stimulus)}${qImages(q.images, 'q-figs pq-figs')}
+            <div class="pq-stem"><span class="pq-n">${i + 1}</span>${stemHtml(q.stem, esc)}</div>${stim(q.stimulus)}${qImages(q.images, 'q-figs pq-figs')}
             <div class="pq-opts ${optsCls(options)}">${options.map((x, k) => `<span><b>${LETTERS[k]})</b> ${esc(x)}</span>`).join('')}</div>
           </li>`).join('')}</ol>
       </section>`);
@@ -500,7 +501,7 @@ export function mountPapers(out, { exam: ex, header: h, opts: o, hasAnswers, esc
         <h3 class="q-title">السؤال ${ORDINALS[qn++]}: أجب عن الأسئلة الآتية <span>(${fmt(m.essay.reduce((s, q) => s + ex.essayMarks(q), 0))} درجة)</span></h3>
         <ol class="paper-essay">${m.essay.map((q, i) => `
           <li class="pq" data-swap="essay:${q.id}">
-            <div class="pq-stem"><span class="pq-n">${i + 1}</span>${esc(q.stem)} <span class="pq-mark">(${fmt(ex.essayMarks(q))} درجات)</span></div>${stim(q.stimulus)}${qImages(q.images, 'q-figs pq-figs')}
+            <div class="pq-stem"><span class="pq-n">${i + 1}</span>${stemHtml(q.stem, esc)} <span class="pq-mark">(${fmt(ex.essayMarks(q))} درجات)</span></div>${stim(q.stimulus)}${qImages(q.images, 'q-figs pq-figs')}
             <div class="answer-lines">${'<div></div>'.repeat(Math.min(8, 3 + Math.round(ex.essayMarks(q))))}</div>
           </li>`).join('')}</ol>
       </section>`);
@@ -523,7 +524,7 @@ export function mountPapers(out, { exam: ex, header: h, opts: o, hasAnswers, esc
         <table class="answer-grid key">${(() => { const r = []; for (let i = 0; i < m.mcq.length; i += 10) { const s = m.mcq.slice(i, i + 10); r.push(`<tr><th>السؤال</th>${s.map((_, k) => `<th>${i + k + 1}</th>`).join('')}</tr><tr><th>الإجابة</th>${s.map(x => `<td>${x.correct >= 0 ? LETTERS[x.correct] : '؟'}</td>`).join('')}</tr>`); } return r.join(''); })()}</table>
         <ol class="key-list">${m.mcq.map(x => `<li><b>${x.correct >= 0 ? LETTERS[x.correct] + ') ' + esc(x.options[x.correct]) : ''}</b> — ${esc(x.q.explanation || '')}</li>`).join('')}</ol>` : ''}
       ${m.essay.length ? `<h3 class="q-title">الإجابات النموذجية للأسئلة المقالية</h3>
-        <ol class="key-list">${m.essay.map(q => `<li><div class="pq-stem">${esc(q.stem)}</div>
+        <ol class="key-list">${m.essay.map(q => `<li><div class="pq-stem">${stemHtml(q.stem, esc)}</div>
           <div><b>الإجابة النموذجية:</b> ${esc(q.modelAnswer || 'غير متاحة (سجّل الدخول لعرض الإجابات)')}</div>
           ${q.marks?.length ? `<div><b>توزيع الدرجات:</b> ${q.marks.map(x => `${esc(x.element)} (${fmt(Number(x.marks))})`).join('، ')}</div>` : ''}</li>`).join('')}</ol>` : ''}
     </article>`;

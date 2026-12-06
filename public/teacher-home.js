@@ -95,7 +95,7 @@ export function pageTeacherHome(ctx) {
     <section class="th-sec" id="th-students" hidden><h2 class="sec-h">طلابي${cur ? ` <span class="muted small">في ${esc(cur.code || cur.title || '')}</span>` : ''}</h2><div></div></section>
     <section class="th-sec" aria-labelledby="th-courses-h"><h2 class="sec-h" id="th-courses-h">${ready.length === 1 ? 'مقرري' : 'مقرراتي'}</h2>
       ${ready.length ? `<ul class="th-courses">${ready.map(c => `<li class="${cur?.id === c.id ? 'current' : ''}">
-        <div><b>${esc(c.kind === 'tahsili' ? c.title : c.code)}</b><span class="small muted">${c.kind === 'tahsili' ? 'التحصيلي' : `الصف ${esc(c.grade)} · الفصل الدراسي ${esc(c.term)}`}</span></div>
+        <div><b>${esc(c.kind === 'tahsili' ? c.title : c.code)}</b><span class="small muted">${c.kind === 'tahsili' ? 'التحصيلي' : c.kind === 'nasmo' ? 'المسابقات الدولية' : `الصف ${esc(c.grade)} · الفصل الدراسي ${esc(c.term)}`}</span></div>
         <span class="small muted th-cnum">${num(c.students)} طالبًا · ${num(c.questions)} سؤالًا</span>
         ${cur?.id === c.id ? '<span class="badge brand">الحالي</span>' : ''}
         <button type="button" class="${cur?.id === c.id ? 'primary' : ''}" data-course="${c.id}">${cur?.id === c.id ? 'فتح المقرر' : 'الانتقال إليه'}</button></li>`).join('')}</ul>`

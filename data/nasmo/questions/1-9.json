@@ -1,0 +1,155 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "النسبة المئوية بكمية المادة"
+ },
+ "questions": [
+  {
+   "stem": "ما كمية حمض الكبريتيك وكمية الماء في 100 mol من محلول حمض الكبريتيك نسبته المئوية بكمية المادة 2.0%؟\n\nWhat is the amount of substance of sulfuric acid and water in 100 mol of 2.0 n/n% sulfuric acid solution?",
+   "options": [
+    "H₂SO₄: 2.0 mol · H₂O: 98.0 mol",
+    "H₂SO₄: 2.0 mol · H₂O: 100 mol",
+    "H₂SO₄: 0.020 mol · H₂O: 99.98 mol",
+    "H₂SO₄: 98.0 mol · H₂O: 2.0 mol"
+   ],
+   "correct_index": 0,
+   "explanation": "النسبة المئوية بكمية المادة $x\\% = \\dfrac{n_B}{n_\\text{كلي}}\\times100$: $n(\\text{H}_2\\text{SO}_4) = 0.020\\times100 = 2.0\\ \\text{mol}$، والماء $= 98.0\\ \\text{mol}$.",
+   "distractor_notes": [
+    "",
+    "الـ 100 mol تشمل الحمض والماء معًا.",
+    "عومل 2.0% كأنه 0.02 دون الضرب في 100 mol.",
+    "بُدّلت الكميتان."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 9.68"
+  },
+  {
+   "stem": "ما كتلة 100 mol من محلول هيدروكسيد الصوديوم نسبته بكمية المادة 2.5%؟\n\nWhat is the mass of 100 mol of 2.5 n/n% sodium hydroxide solution?",
+   "options": [
+    "1900 g",
+    "4000 g",
+    "1860 g",
+    "1800 g"
+   ],
+   "correct_index": 2,
+   "explanation": "$n(\\text{NaOH}) = 2.5\\ \\text{mol}$ (100 g)، و$n(\\text{H}_2\\text{O}) = 97.5\\ \\text{mol}$ (1755 g)؛ فالكتلة $= 100 + 1755 = 1855\\ \\text{g}$.",
+   "distractor_notes": [
+    "حُسب 100 mol ماء إضافة إلى NaOH.",
+    "عومل المحلول كله كأنه NaOH.",
+    "",
+    "عومل المحلول كله كأنه ماء."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 9.69-A"
+  },
+  {
+   "stem": "أُذيب 80 g من هيدروكسيد الصوديوم في 180 g ماء. ما النسبة المئوية بكمية المادة لهيدروكسيد الصوديوم في المحلول؟\n\n80 g sodium hydroxide is dissolved in 180 g water. What will be the percentage by amount of substance of sodium hydroxide in the solution?",
+   "options": [
+    "20.0 %",
+    "16.7 %",
+    "30.8 %",
+    "44.4 %"
+   ],
+   "correct_index": 1,
+   "explanation": "$n(\\text{NaOH}) = 80/40 = 2.0\\ \\text{mol}$، و$n(\\text{H}_2\\text{O}) = 180/18 = 10.0\\ \\text{mol}$؛ $x\\% = 2.0/12.0\\times100 = 16.7\\%$.",
+   "distractor_notes": [
+    "قُسمت كمية NaOH على كمية الماء وحدها.",
+    "",
+    "هذه النسبة بالكتلة لا بكمية المادة.",
+    "قُسمت الكتلة على كتلة الماء."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 9.70-A"
+  },
+  {
+   "stem": "أُذيب 2.54 g من اليود I₂ في 14.50 g من رابع كلوريد الكربون CCl₄. ما النسبة المئوية بكمية المادة لليود في المحلول؟\n\n2.54 g iodine is dissolved in 14.50 g carbon tetrachloride. What will be the n/n% of iodine in the solution?",
+   "options": [
+    "9.60 %",
+    "17.5 %",
+    "10.6 %",
+    "14.9 %"
+   ],
+   "correct_index": 0,
+   "explanation": "$n(\\text{I}_2) = 2.54/254 = 0.0100\\ \\text{mol}$، و$n(\\text{CCl}_4) = 14.50/154 = 0.0942\\ \\text{mol}$؛ $x\\% = \\dfrac{0.0100}{0.104}\\times100 = 9.60\\%$.",
+   "distractor_notes": [
+    "",
+    "استُعملت الكتلة المولية لذرة اليود (127) بدل I₂ (254).",
+    "قُسمت كمية اليود على كمية المذيب وحدها.",
+    "هذه النسبة بالكتلة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 9.70-B"
+  },
+  {
+   "stem": "أُذيب 367.5 dm³ من غاز كلوريد الهيدروجين (في الظروف القياسية) في 1.00 dm³ من الماء. ما النسبة المئوية بكمية المادة لكلوريد الهيدروجين في المحلول؟\n\n367.5 dm³ hydrogen chloride gas in standard state is dissolved in 1.00 dm³ water. What will be the n/n% of hydrogen chloride in the solution?",
+   "options": [
+    "35.4 %",
+    "27.0 %",
+    "21.3 %",
+    "26.9 %"
+   ],
+   "correct_index": 2,
+   "explanation": "$n(\\text{HCl}) = 367.5/24.5 = 15.0\\ \\text{mol}$، و$n(\\text{H}_2\\text{O}) = 1000/18 = 55.6\\ \\text{mol}$؛ $x\\% = 15.0/70.6\\times100 = 21.3\\%$.",
+   "distractor_notes": [
+    "هذه النسبة بالكتلة.",
+    "قُسمت كمية HCl على كمية الماء وحدها.",
+    "",
+    "قُسمت الحجوم مباشرة كأن الماء غاز."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 9.71-A"
+  },
+  {
+   "stem": "ما كتلة المحلول الذي نسبته بكمية المادة 2.00% ويمكن تحضيره من 200.0 g من كلوريد الصوديوم؟\n\nWhat mass of 2.00 n/n% solution can be prepared from 200.0 g sodium chloride?",
+   "options": [
+    "1.00×10⁴ g",
+    "3020 g",
+    "3080 g",
+    "3220 g"
+   ],
+   "correct_index": 3,
+   "explanation": "$n(\\text{NaCl}) = 200.0/58.5 = 3.42\\ \\text{mol}$، والكمية الكلية $= 3.42/0.0200 = 171\\ \\text{mol}$، فالماء $= 168\\ \\text{mol} = 3020\\ \\text{g}$، وكتلة المحلول $= 3220\\ \\text{g}$.",
+   "distractor_notes": [
+    "عوملت النسبة كأنها بالكتلة.",
+    "هذه كتلة الماء وحده.",
+    "عوملت الكمية الكلية كلها كأنها ماء وأُهملت كتلة الملح.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 9.72-A"
+  },
+  {
+   "stem": "كم جرامًا من هيدروكسيد الصوديوم تلزم لتحضير 200.0 g من محلوله الذي نسبته بكمية المادة 1.00%؟\n\nHow many grams of sodium hydroxide are needed for the preparation of 200.0 g of 1.00 n/n% sodium hydroxide solution?",
+   "options": [
+    "2.00 g",
+    "4.39 g",
+    "0.110 g",
+    "4.44 g"
+   ],
+   "correct_index": 1,
+   "explanation": "إذا كانت كمية NaOH هي $x$ فكمية الماء $99x$: $40x + 99\\times18x = 1822x = 200.0$، فـ $x = 0.110\\ \\text{mol}$، والكتلة $= 40x = 4.39\\ \\text{g}$.",
+   "distractor_notes": [
+    "عوملت النسبة كأنها بالكتلة.",
+    "",
+    "هذه كمية المادة (mol) لا الكتلة.",
+    "أُهملت كتلة NaOH نفسها في كتلة المحلول."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 9.73-A"
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "اختبر نفسك V"
+ },
+ "questions": [
+  {
+   "stem": "في مختبر لصناعة حمض الهيدروكلوريك، كثافة خليط من الهيدروجين والكلور 0.758 g/dm³ في الظروف القياسية. فُجّر الخليط (H₂ + Cl₂ → 2 HCl) ثم أُعيد إلى الظروف نفسها. ما تركيب الخليط الناتج، وما كثافته؟\n\nIn a hydrochloric acid laboratory a hydrogen–chlorine mixture has a density of 0.758 g/dm³ in standard state. The mixture was exploded (H₂ + Cl₂ → 2 HCl) and returned to the same state. What is the composition of the mixture formed, and its density?",
+   "options": [
+    "HCl 48.0% · H₂ 52.0% · 0.758 g/dm³",
+    "HCl 31.6% · H₂ 68.4% · 0.998 g/dm³",
+    "HCl 48.0% · H₂ 52.0% · 1.49 g/dm³",
+    "HCl 24.0% · H₂ 76.0% · 0.758 g/dm³"
+   ],
+   "correct_index": 0,
+   "explanation": "① $\\bar{M} = 0.758\\times24.5 = 18.57$ ⇒ $2(1 - x) + 71x = 18.57$ ⇒ $x(\\text{Cl}_2) = 0.240$ (والهيدروجين فائض). ② H₂ + Cl₂ → 2 HCl: لكل 1 mol: HCl $2x = 0.480$ وH₂ $1 - 2x = 0.520$، والمجموع 1 mol (لا يتغير العدد). ③ الكتلة وعدد المولات لم يتغيرا، فالكثافة تبقى 0.758 g/dm³.",
+   "distractor_notes": [
+    "",
+    "افتُرض أن عدد المولات ينقص (كُتب H₂ + Cl₂ → HCl).",
+    "عُدّ الناتج HCl نقيًا، وفيه هيدروجين فائض.",
+    "عُدّت نسبة الكلور الأصلية نسبةَ HCl الناتج، وكل Cl₂ يعطي جزيئين من HCl."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY V-1"
+  },
+  {
+   "stem": "في وحدة لإنتاج الهيدروجين بإصلاح الميثان بالبخار: CH₄(g) + H₂O(g) ⇌ CO(g) + 3 H₂(g). (أ) في تجربة كان عند الاتزان [CH₄] = [CO] و[H₂O] = [H₂]. (ب) في تجربة أخرى احتوى مزيج الاتزان على 30% H₂ بالحجم وكتلته المولية المتوسطة 13.20 g/mol. بأي نسبة (CH₄ : H₂O) خُلط الغازان في كل تجربة؟\n\nIn a steam-methane reforming unit: CH₄(g) + H₂O(g) ⇌ CO(g) + 3 H₂(g). (a) In one run at equilibrium [CH₄] = [CO] and [H₂O] = [H₂]. (b) In another run the equilibrium mixture contained 30% H₂ by volume with an average molar mass of 13.20 g/mol. In what ratio (CH₄ : H₂O) were the gases mixed in each run?",
+   "options": [
+    "(أ) 2 : 1 · (ب) 1 : 3",
+    "(أ) 1 : 2 · (ب) 5 : 1",
+    "(أ) 1 : 2 · (ب) 3 : 1",
+    "(أ) 1 : 1 · (ب) 3 : 1"
+   ],
+   "correct_index": 2,
+   "explanation": "① (أ) إذا تفاعل $\\xi$: $m - \\xi = \\xi$ ⇒ $m = 2\\xi$، و$w - \\xi = 3\\xi$ ⇒ $w = 4\\xi$ ⇒ CH₄ : H₂O = 1 : 2. ② (ب) لكل 1 mol: H₂ 0.30 ⇒ CO 0.10؛ CH₄ $c$ وH₂O $0.60 - c$: $16c + 18(0.60 - c) + 2.8 + 0.6 = 13.20$ ⇒ $c = 0.50$ وH₂O 0.10. ③ الابتدائي: CH₄ $0.50 + 0.10 = 0.60$ وH₂O $0.10 + 0.10 = 0.20$ ⇒ 3 : 1.",
+   "distractor_notes": [
+    "قُلبت النسبتان (H₂O : CH₄).",
+    "في (ب) استُعملت كميات الاتزان (CH₄ 0.50 وH₂O 0.10) كأنها الابتدائية.",
+    "",
+    "في (أ) أُهمل أن تكوّن 3 H₂ يستهلك جزيء H₂O واحدًا فقط."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY V-2"
+  },
+  {
+   "stem": "خُلط 20 cm³ من غاز يحتوي الميثان والفورمالدهيد (HCHO) والبروبان مع 80 cm³ من الأكسجين وأُشعل. بعد تكثيف الماء والعودة إلى الظروف الأصلية بقي 54 cm³، ونقص بمقدار 36 cm³ عند تمريره في KOH. ما التركيب الحجمي للغاز، وما فائض الأكسجين؟\n\n20 cm³ of a gas containing methane, formaldehyde (HCHO) and propane was mixed with 80 cm³ oxygen and ignited. After condensing the water and returning to the original state 54 cm³ remained, decreasing by 36 cm³ when passed through KOH. What is the percentage by volume composition of the gas, and the oxygen excess?",
+   "options": [
+    "CH₄ 10% · HCHO 50% · C₃H₈ 40% · 29%",
+    "CH₄ 50% · HCHO 10% · C₃H₈ 40% · 29%",
+    "CH₄ 40% · HCHO 20% · C₃H₈ 40% · 29%",
+    "CH₄ 50% · HCHO 10% · C₃H₈ 40% · 23%"
+   ],
+   "correct_index": 1,
+   "explanation": "① $V(\\text{CO}_2) = 36$، والأكسجين المتبقي $54 - 36 = 18$، فالمستهلك 62 cm³. ② الحجم: $m + f + p = 20$؛ الكربون: $m + f + 3p = 36$ ⇒ $p(\\text{C}_3\\text{H}_8) = 8$ و$m + f = 12$. ③ O₂: CH₄ + 2 O₂، HCHO + O₂ → CO₂ + H₂O، C₃H₈ + 5 O₂: $2m + f + 40 = 62$ ⇒ $m = 10$ و$f = 2$. ④ الفائض $= 18/62 = 29\\%$.",
+   "distractor_notes": [
+    "بُدّل الميثان والفورمالدهيد.",
+    "",
+    "أُهمل أن جزيء الفورمالدهيد فيه أكسجين، فحُسب له 1.5 O₂ بدل 1.",
+    "نُسب الفائض إلى الأكسجين المُدخل."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY V-3"
+  },
+  {
+   "stem": "خليط غازي يحتوي كتلًا متساوية من الهيدروجين والأكسجين ومركّب غازي مجهول. كثافة الخليط 0.2239 g/dm³ في الظروف القياسية. ما الكتلة المولية للمركّب المجهول، وما هو على الأرجح، وما نسبته الحجمية في الخليط؟\n\nA gas mixture contains equal masses of hydrogen, oxygen and an unknown gaseous compound. The density of the mixture is 0.2239 g/dm³ in standard state. What is the molar mass of the unknown compound, what is it likely to be, and what is its percentage by volume in the mixture?",
+   "options": [
+    "64 g/mol · SO₂ · 33.3%",
+    "64 g/mol · SO₂ · 2.94%",
+    "64 g/mol · SO₂ · 2.86%",
+    "70.4 g/mol · Cl₂ · 2.58%"
+   ],
+   "correct_index": 2,
+   "explanation": "① $\\bar{M} = 0.2239\\times24.5 = 5.486\\ \\text{g/mol}$. ② لكتلة $m$ من كل غاز: $\\bar{M} = \\dfrac{3m}{m/2 + m/32 + m/M}$ ⇒ $1/M = 3/5.486 - 0.5 - 0.03125 = 0.0156$ ⇒ $M = 63.9 \\approx 64\\ \\text{g/mol}$: SO₂ على الأرجح. ③ كميات المادة بنسبة $1/2 : 1/32 : 1/64$ ⇒ H₂ $91.4\\%$، O₂ $5.71\\%$، SO₂ $2.86\\%$.",
+   "distractor_notes": [
+    "تساوي الكتل لا يعني تساوي كميات المادة.",
+    "قُسمت كمية SO₂ على كميتي H₂ وO₂ فقط دون إدخالها في المجموع.",
+    "",
+    "قُرّبت الكتلة المولية المتوسطة إلى 5.5 قبل الطرح، والفرق بين عددين متقاربين حساس جدًا للتقريب."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY V-4"
+  },
+  {
+   "stem": "في مختبر للغازات الطبية، كثافة خليط من الأكسجين وCO₂ تساوي 1.649 g/dm³ في الظروف القياسية. أُضيفت إليه كتلة مساوية لكتلته من غاز عنصري آخر، فصارت الكثافة النسبية للخليط الجديد إلى الهيدروجين 3.64. ما تركيب الخليط الأصلي، وما الغاز المضاف؟\n\nIn a medical-gas laboratory a mixture of oxygen and CO₂ has a density of 1.649 g/dm³ in standard state. An equal mass of another elementary gas was added, and the relative density of the new mixture referred to hydrogen became 3.64. What is the composition of the original mixture, and which gas was added?",
+   "options": [
+    "CO₂ 70.0% · O₂ 30.0% · He · He في الخليط الجديد · in new mixture 91.0%",
+    "CO₂ 70.0% · O₂ 30.0% · He · He في الخليط الجديد · in new mixture 50.0%",
+    "CO₂ 30.0% · O₂ 70.0% · He · He في الخليط الجديد · in new mixture 91.0%",
+    "CO₂ 70.0% · O₂ 30.0% · H₂ · H₂ في الخليط الجديد · in new mixture 95.3%"
+   ],
+   "correct_index": 0,
+   "explanation": "① $\\bar{M} = 1.649\\times24.5 = 40.40$ ⇒ $44y + 32(1 - y) = 40.40$ ⇒ $y(\\text{CO}_2) = 0.700$. ② لكل 1 mol من الخليط (كتلته 40.40 g) أُضيفت 40.40 g من الغاز: $\\bar{M}_\\text{جديد} = 2\\times40.40/(1 + 40.40/M) = 3.64\\times2 = 7.28$. ③ $1 + 40.40/M = 11.10$ ⇒ $M = 4.00 \\approx 4\\ \\text{g/mol}$: الهيليوم. ④ الخليط الجديد: He $10.1$، CO₂ 0.700، O₂ 0.300 mol ⇒ He $91.0\\%$، CO₂ $6.31\\%$، O₂ $2.70\\%$.",
+   "distractor_notes": [
+    "",
+    "تساوي الكتل لا يعني تساوي كميات المادة.",
+    "بُدّلت نسبتا CO₂ وO₂.",
+    "أُخذت الكتلة المولية للخليط الجديد 3.64 دون ضربها في 2، فخرجت الكتلة المولية ≈ 1.9 وظُن الغاز H₂."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY V-5"
+  }
+ ]
+}

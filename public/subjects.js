@@ -47,7 +47,7 @@ export async function pageSubjects(ctx) {
   const { esc, $app, state, api, select } = ctx;
   const subjects = state.subjects || [], courses = state.courses || [], cur = state.course;
   const totals = await api('/admin/totals').catch(soft(null));
-  const programs = courses.filter(c => c.kind === 'tahsili');
+  const programs = courses.filter(c => c.kind === 'tahsili' || c.kind === 'nasmo');
   const sum = k => subjects.reduce((a, s) => a + (s[k] || 0), 0);
   const subjCourses = courses.filter(c => c.subjectId);
   const ready = subjects.filter(s => s.ready > 0).length, q = sum('questions'), ap = sum('approved');
@@ -86,7 +86,7 @@ export async function pageSubjects(ctx) {
     </div>
     ${programs.length ? `<div class="section-sub"><h2>برامج مشتركة بين المواد</h2><span>ليست تحت مادة واحدة</span></div>
       ${programs.map(c => `<div class="program"><span class="dots" aria-hidden="true"><i class="s-green"></i><i class="s-teal"></i><i class="s-indigo"></i><i class="s-amber"></i></span>
-        <div class="grow"><h3>${esc(c.title || c.code)}</h3><p>الأحياء والكيمياء والفيزياء والرياضيات · 25% لكل مادة</p></div>
+        <div class="grow"><h3>${esc(c.title || c.code)}</h3><p>${c.kind === 'nasmo' ? 'التدريب على المسابقات الدولية · أسئلة ثنائية اللغة' : 'الأحياء والكيمياء والفيزياء والرياضيات · 25% لكل مادة'}</p></div>
         ${statusBadge(c)}<button type="button" data-course="${c.id}">${c.status === 'ready' ? 'دخول' : 'متابعة الإعداد'}</button></div>`).join('')}` : ''}`;
   $app.querySelectorAll('[data-course]').forEach(b => b.onclick = () => select(Number(b.dataset.course), true));
   $app.querySelectorAll('#sj-add, #sj-add2').forEach(b => b.onclick = () => subjectDialog(ctx));
@@ -506,7 +506,7 @@ export function renderContext(ctx) {
   if (!show) { $ctx.innerHTML = ''; return; }
   const subjects = state.subjects || [];
   const s = subjectOf(c, subjects);
-  const seg = c.kind === 'tahsili' ? `<span class="seg subj s-amber">${sIcon({ icon: 'sigma', color: 'amber' }, 'sm')}برنامج مشترك</span><span class="sep">‹</span>`
+  const seg = c.kind === 'tahsili' || c.kind === 'nasmo' ? `<span class="seg subj s-amber">${sIcon({ icon: 'sigma', color: 'amber' }, 'sm')}برنامج مشترك</span><span class="sep">‹</span>`
     : s ? `<span class="seg subj s-${escA(s.color)}">${sIcon(s, 'sm')}${esc(s.name)}</span><span class="sep">‹</span>` : '';
   const open = $ctx.querySelector('.ctx-pop:not([hidden])');
   $ctx.innerHTML = `<button type="button" class="ctx-btn" id="ctx-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="ctx-pop" title="تبديل المقرر">
@@ -517,9 +517,9 @@ export function renderContext(ctx) {
   const usedSubjects = subjects.filter(x => courses.some(k => k.subjectId === x.id));
   const programs = courses.filter(k => !k.subjectId);
   const showCol = isOwner || usedSubjects.length + (programs.length ? 1 : 0) > 1;
-  let pick = c.subjectId || (c.kind === 'tahsili' ? '_prog' : usedSubjects[0]?.id || '_prog'), query = '';
+  let pick = c.subjectId || (c.kind === 'tahsili' || c.kind === 'nasmo' ? '_prog' : usedSubjects[0]?.id || '_prog'), query = '';
   const item = k => `<button type="button" class="c ${k.id === c.id ? 'on' : ''}" data-pick="${k.id}" role="option" aria-selected="${k.id === c.id}">
-      <span class="t1">${esc(k.code)}</span><span class="t">${k.kind === 'tahsili' ? 'للمرحلة الثانوية' : 'الفصل ' + esc(k.term)}</span>
+      <span class="t1">${esc(k.code)}</span><span class="t">${k.kind === 'tahsili' ? 'للمرحلة الثانوية' : k.kind === 'nasmo' ? 'المسابقات الدولية' : 'الفصل ' + esc(k.term)}</span>
       ${k.status === 'ready' ? '' : '<span class="badge warn">قيد الإعداد</span>'}${k.id === c.id ? `<span class="ok-mark">${line('check', 15)}</span>` : ''}</button>`;
   const drawPop = () => {
     const q = query.trim();

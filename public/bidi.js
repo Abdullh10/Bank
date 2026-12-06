@@ -61,3 +61,15 @@ export function startBidi(root = document.body) {
   const obs = new MutationObserver(() => { if (!pending) { pending = true; requestAnimationFrame(run); } });
   run();
 }
+
+// نص سؤال ثنائي اللغة (برنامج «نسمو»): فقرات يفصلها سطر فارغ؛ الفقرة التي لا حرف عربيًا فيها (خارج الصيغ $…$)
+// تُعرض من اليسار لليمين بلغة إنجليزية. النص بفقرة واحدة يبقى كما هو تمامًا (esc فقط)، فلا يتغير شيء في بقية المقررات.
+const AR_CHAR = /[؀-ۿ]/;
+const noMath = s => s.replace(/\$\$[\s\S]+?\$\$|\$[^$\n]+?\$/g, ' ');
+export function stemHtml(s, esc) {
+  const text = String(s ?? '');
+  const ps = text.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+  if (ps.length < 2) return esc(text);
+  return ps.map(p => (!AR_CHAR.test(noMath(p)) && /[A-Za-z]/.test(p)
+    ? `<span class="stem-p stem-en" dir="ltr" lang="en">${esc(p)}</span>` : `<span class="stem-p">${esc(p)}</span>`)).join('');
+}

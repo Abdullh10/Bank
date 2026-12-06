@@ -1,0 +1,44 @@
+# الجزء 1، الدرس 19: الحسابات بالمعادلات II (131–136): Na₂CO₃ + 2 HCl → 2 NaCl + CO₂ + H₂O
+from qlib import *
+VS = 24.5
+L = []
+two = lambda a, la, b, lb: f'{la}: {a} · {lb}: {b}'
+g = sig
+EQ = ' (Na₂CO₃ + 2 HCl → 2 NaCl + CO₂ + H₂O)'
+def sq(ref, ar, en, ans, unit, wrong, expl, **k):
+    L.append(NQ(ref, ar + EQ, en + EQ, ans, unit, wrong, 'من المعادلة: ' + expl, **k))
+def sc(ref, ar, en, c, w, expl, **k):
+    L.append(choice(ref, ar + EQ, en + EQ, c, w, 'من المعادلة: ' + expl, **{'level': 'تطبيق', 'kind': 'حساب', **k}))
+sq('19.131-A', 'كم مولًا من ثاني أكسيد الكربون تتكون من 0.200 mol من كربونات الصوديوم؟', 'How many mol carbon dioxide is formed from 0.200 mol sodium carbonate?', 0.2, 'mol',
+  [(0.4, 'استُعملت نسبة HCl (1 : 2).'), (0.1, 'قُسم على 2 بلا مبرر.'), (0.6, 'جُمعت المعاملات.')], '$n(\\text{CO}_2) = n(\\text{Na}_2\\text{CO}_3) = 0.200\\ \\text{mol}$ (النسبة 1 : 1).', diff='سهل')
+sq('19.131-B', 'كم مولًا من كلوريد الهيدروجين المذاب يلزم لتكوين 0.200 mol من ثاني أكسيد الكربون؟', 'How many mol dissolved hydrogen chloride is needed to form 0.200 mol carbon dioxide?', 0.4, 'mol',
+  [(0.2, 'عُدّت النسبة 1 : 1.'), (0.1, 'عُكست النسبة.'), (0.8, 'ضُرب في 4.')], '$n(\\text{HCl}) = 2\\,n(\\text{CO}_2) = 0.400\\ \\text{mol}$.', diff='سهل')
+sq('19.132-A', 'كم dm³ من ثاني أكسيد الكربون في الظروف القياسية يتكون من 4.24 g من كربونات الصوديوم؟', 'How many dm³ standard-state carbon dioxide is formed from 4.24 g sodium carbonate?', 0.04*VS, 'dm³',
+  [(0.04*22.41, 'استُعمل الحجم المولاري للظروف العادية.'), (0.08*VS, 'ضُرب في 2 بلا مبرر.'), (4.24/44*VS, 'قُسمت الكتلة على الكتلة المولية لـ CO₂.')], '$n(\\text{Na}_2\\text{CO}_3) = 4.24/106 = 0.0400\\ \\text{mol} = n(\\text{CO}_2)$، وحجمه $= 0.0400\\times24.5 = 0.980\\ \\text{dm}^3$.')
+sq('19.132-B', 'كم مولًا من كلوريد الهيدروجين المذاب يلزم لتكوين 5.00 dm³ من ثاني أكسيد الكربون في الظروف القياسية؟', 'How many mol dissolved hydrogen chloride is needed to form 5.00 dm³ standard-state carbon dioxide?', 5/VS*2, 'mol',
+  [(5/VS, 'عُدّت النسبة 1 : 1.'), (5/22.41*2, 'استُعمل الحجم المولاري للظروف العادية.'), (5/VS/2, 'عُكست النسبة.')], f'$n(\\text{{CO}}_2) = 5.00/24.5 = {g(5/VS)}\\ \\text{{mol}}$، و$n(\\text{{HCl}}) = 2\\times{g(5/VS)} = {g(10/VS)}\\ \\text{{mol}}$.')
+n = 3.53/106
+sq('19.133-A', 'كم cm³ من حمض الهيدروكلوريك تركيزه 2.00 mol/dm³ يلزم لإذابة 3.53 g من كربونات الصوديوم كليًا؟', 'How many cm³ 2.00 mol/dm³ hydrochloric acid is needed to dissolve 3.53 g sodium carbonate completely?', n*2/2*1000, 'cm³',
+  [(n/2*1000, 'عُدّت النسبة 1 : 1.'), (n*4*1000, 'ضُرب في التركيز بدل القسمة.'), (n*2/2, 'لم يُحوّل الحجم إلى cm³.')], f'$n(\\text{{Na}}_2\\text{{CO}}_3) = 3.53/106 = {g(n)}\\ \\text{{mol}}$، و$n(\\text{{HCl}}) = {g(2*n)}\\ \\text{{mol}}$، و$V = {g(2*n)}/2.00 = {g(n, 3)}\\ \\text{{dm}}^3 = {g(n*1000)}\\ \\text{{cm}}^3$.')
+sc('19.133-B', 'كم جرامًا من كربونات الصوديوم تتفاعل كليًا مع 250.0 cm³ من حمض الهيدروكلوريك تركيزه 2.00 mol/dm³، وما حجم الغاز المنطلق في الظروف القياسية؟', 'How many g sodium carbonate reacts entirely with 250.0 cm³ 2.00 mol/dm³ hydrochloric acid in principle and what is the volume of the evolved gas in standard state?',
+  two('26.5 g', 'Na₂CO₃', '6.13 dm³', 'CO₂'), [(two('53.0 g', 'Na₂CO₃', '12.3 dm³', 'CO₂'), 'عُدّت نسبة HCl إلى Na₂CO₃ 1 : 1.'), (two('26.5 g', 'Na₂CO₃', '12.3 dm³', 'CO₂'), 'عُدّت نسبة HCl إلى CO₂ 1 : 1.'), (two('26.5 g', 'Na₂CO₃', '5.60 dm³', 'CO₂'), 'استُعمل الحجم المولاري للظروف العادية.')],
+  '$n(\\text{HCl}) = 0.500\\ \\text{mol}$، فـ $n(\\text{Na}_2\\text{CO}_3) = n(\\text{CO}_2) = 0.250\\ \\text{mol}$؛ الكتلة $26.5\\ \\text{g}$ والحجم $0.250\\times24.5 = 6.13\\ \\text{dm}^3$.')
+sc('19.134-A', 'أُذيب 4.24 g من كربونات الصوديوم في 200.0 cm³ من حمض الهيدروكلوريك تركيزه 2.00 mol/dm³. بإهمال تغير الحجم، ما مولارية كل مذاب في المحلول؟', '4.24 g sodium carbonate is dissolved in 200.0 cm³ 2.00 mol/dm³ hydrochloric acid. If the change in volume is neglected what are the molarities of the solutes in the solution?',
+  two('1.60 mol/dm³', 'HCl', '0.400 mol/dm³', 'NaCl'), [(two('1.80 mol/dm³', 'HCl', '0.200 mol/dm³', 'NaCl'), 'عُدّت النسب 1 : 1 (لكل مول كربونات مولا HCl ومولا NaCl).'), (two('2.00 mol/dm³', 'HCl', '0.400 mol/dm³', 'NaCl'), 'لم يُطرح الحمض المستهلك.'), (two('0.320 mol/dm³', 'HCl', '0.0800 mol/dm³', 'NaCl'), 'هذه كميات المادة (mol) لا التراكيز.')],
+  '$n(\\text{Na}_2\\text{CO}_3) = 0.0400\\ \\text{mol}$ يستهلك $0.0800\\ \\text{mol}$ HCl من $0.400\\ \\text{mol}$ فيبقى $0.320\\ \\text{mol}$، ويتكون $0.0800\\ \\text{mol}$ NaCl؛ وفي $0.2000\\ \\text{dm}^3$: $1.60$ و$0.400\\ \\text{mol/dm}^3$.', level='تحليل', diff='صعب')
+sc('19.134-B', 'أُذيب 5.30 g من كربونات الصوديوم في 500.0 cm³ من حمض الهيدروكلوريك تركيزه 4.00 mol/dm³. بإهمال تغير الحجم وخروج CO₂ كله، ما مولارية كل مذاب في المحلول؟', '5.30 g sodium carbonate is dissolved in 500.0 cm³ 4.00 mol/dm³ hydrochloric acid. If the change in volume is neglected, what are the molarities of the solutes? (All CO₂ has left.)',
+  two('3.80 mol/dm³', 'HCl', '0.200 mol/dm³', 'NaCl'), [(two('3.90 mol/dm³', 'HCl', '0.100 mol/dm³', 'NaCl'), 'عُدّت النسب 1 : 1.'), (two('4.00 mol/dm³', 'HCl', '0.200 mol/dm³', 'NaCl'), 'لم يُطرح الحمض المستهلك.'), (two('1.90 mol/dm³', 'HCl', '0.100 mol/dm³', 'NaCl'), 'هذه كميات المادة (mol) لا التراكيز.')],
+  '$n(\\text{Na}_2\\text{CO}_3) = 0.0500\\ \\text{mol}$ يستهلك $0.100\\ \\text{mol}$ HCl من $2.00\\ \\text{mol}$ فيبقى $1.90\\ \\text{mol}$، ويتكون $0.100\\ \\text{mol}$ NaCl؛ وفي $0.5000\\ \\text{dm}^3$: $3.80$ و$0.200\\ \\text{mol/dm}^3$.', level='تحليل', diff='صعب')
+nH = 44/36.5; nC = 55/106; mS = 220 + 55 - nC*44
+sc('19.136-A-a', 'أُذيب 55.00 g من كربونات الصوديوم في 200.0 cm³ من حمض الهيدروكلوريك تركيزه 20% بالكتلة وكثافته 1.10 g/cm³. ما حجم الغاز المنطلق في الظروف القياسية؟', '55.00 g sodium carbonate is dissolved in 200.0 cm³ 20 w/w% hydrochloric acid with the density of 1.10 g/cm³. What is the volume of the gas evolved in standard state?',
+  f'{g(nC*VS)} dm³', [(f'{g(nH/2*VS)} dm³', 'حُسب من الحمض، لكن الحمض فائض والكربونات هي المحدِّدة.'), (f'{g(nC*22.41)} dm³', 'استُعمل الحجم المولاري للظروف العادية.'), (f'{g(40/36.5/2*VS)} dm³', 'أُهملت الكثافة وحُسب الحمض من 200 g.')],
+  f'$m(\\text{{HCl}}) = 200.0\\times1.10\\times0.20 = 44.0\\ \\text{{g}} = {g(nH)}\\ \\text{{mol}}$، و$n(\\text{{Na}}_2\\text{{CO}}_3) = {g(nC)}\\ \\text{{mol}}$ يحتاج ${g(2*nC)}\\ \\text{{mol}}$ فقط، فالكربونات محدِّدة: $V(\\text{{CO}}_2) = {g(nC)}\\times24.5 = {g(nC*VS)}\\ \\text{{dm}}^3$.', level='تحليل', diff='صعب')
+sc('19.136-A-b', 'أُذيب 55.00 g من كربونات الصوديوم في 200.0 cm³ من حمض الهيدروكلوريك تركيزه 20% بالكتلة وكثافته 1.10 g/cm³. ما النسبة المئوية بالكتلة للحمض وللملح في المحلول الباقي؟', '55.00 g sodium carbonate is dissolved in 200.0 cm³ 20 w/w% hydrochloric acid with the density of 1.10 g/cm³. What is the w/w% acid and salt content of the remaining solution?',
+  two(f'{g((nH - 2*nC)*36.5/mS*100)}%', 'HCl', f'{g(2*nC*58.5/mS*100)}%', 'NaCl'), [(two(f'{g((nH - 2*nC)*36.5/275*100)}%', 'HCl', f'{g(2*nC*58.5/275*100)}%', 'NaCl'), 'لم تُطرح كتلة CO₂ المنطلق من كتلة المحلول.'), (two(f'{g((nH - nC)*36.5/mS*100)}%', 'HCl', f'{g(nC*58.5/mS*100)}%', 'NaCl'), 'عُدّت نسبة HCl وNaCl إلى الكربونات 1 : 1.'), (two(f'{g((nH - 2*nC)*36.5/220*100)}%', 'HCl', f'{g(2*nC*58.5/220*100)}%', 'NaCl'), 'قُسم على كتلة الحمض الأصلية وحدها.')],
+  f'كتلة المحلول $= 220 + 55.00 - {g(nC*44)}\\ (\\text{{CO}}_2) = {g(mS, 4)}\\ \\text{{g}}$. يبقى ${g(nH - 2*nC)}\\ \\text{{mol}}$ HCl (${g((nH - 2*nC)*36.5)}\\ \\text{{g}}$) ويتكون ${g(2*nC)}\\ \\text{{mol}}$ NaCl (${g(2*nC*58.5)}\\ \\text{{g}}$).', level='تحليل', diff='صعب')
+nr = nH/2; m2 = nr/2*106; mS2 = 220 + m2 - nr/2*44
+sc('19.136-B', 'أُذيبت كمية من كربونات الصوديوم في 200.0 cm³ من حمض الهيدروكلوريك تركيزه 20% بالكتلة وكثافته 1.10 g/cm³ بحيث تفاعل نصف كلوريد الهيدروجين فقط. ما كتلة كربونات الصوديوم وحجم CO₂ المنطلق في الظروف القياسية؟', 'A certain amount of sodium carbonate was dissolved in 200.0 cm³ 20 w/w% hydrochloric acid with the density of 1.10 g/cm³ so that only half of the hydrogen chloride reacted. Determine the mass of sodium carbonate and the volume of CO₂ evolved in standard state.',
+  two(f'{g(m2)} g', 'Na₂CO₃', f'{g(nr/2*VS)} dm³', 'CO₂'), [(two(f'{g(nr*106)} g', 'Na₂CO₃', f'{g(nr*VS)} dm³', 'CO₂'), 'عُدّت نسبة الكربونات إلى HCl 1 : 1.'), (two(f'{g(40/36.5/4*106)} g', 'Na₂CO₃', f'{g(40/36.5/4*VS)} dm³', 'CO₂'), 'أُهملت الكثافة وحُسب الحمض من 200 g محلول.'), (two(f'{g(m2)} g', 'Na₂CO₃', f'{g(nr/2*22.41)} dm³', 'CO₂'), 'استُعمل الحجم المولاري للظروف العادية.')],
+  f'تفاعل نصف ${g(nH)}\\ \\text{{mol}}$ أي ${g(nr)}\\ \\text{{mol}}$ HCl، فـ $n(\\text{{Na}}_2\\text{{CO}}_3) = n(\\text{{CO}}_2) = {g(nr/2)}\\ \\text{{mol}}$؛ الكتلة ${g(m2)}\\ \\text{{g}}$ والحجم ${g(nr/2*VS)}\\ \\text{{dm}}^3$ (ويبقى في المحلول ${g(nr*36.5/mS2*100)}\\%$ HCl و${g(nr*58.5/mS2*100)}\\%$ NaCl).', level='تحليل', diff='صعب')
+exec(open("p1_l19b.py").read())
+write('../questions/1-19.json', 'الحسابات الكيميائية بالمعادلات II', L)

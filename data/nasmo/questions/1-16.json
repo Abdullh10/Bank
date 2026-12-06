@@ -1,0 +1,260 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "تحضير المحاليل المخففة من المركزة"
+ },
+ "questions": [
+  {
+   "stem": "خُفّف 10.0 cm³ من محلول حمض الكبريتيك تركيزه 98.0% بالكتلة وكثافته 1.83 g/cm³ بالماء إلى 1.000 dm³. ما مولارية المحلول الجديد؟\n\n10.0 cm³ 98.0 w/w% sulfuric acid solution with the density of 1.83 g/cm³ is diluted to 1.000 dm³ with water. Calculate the molarity of the new solution.",
+   "options": [
+    "0.181 mol/dm³",
+    "0.183 mol/dm³",
+    "0.187 mol/dm³",
+    "0.100 mol/dm³"
+   ],
+   "correct_index": 1,
+   "explanation": "كمية المذاب لا تتغير بالتخفيف: كتلة المحلول $= 10.0\\times1.83 = 18.3\\ \\text{g}$، والحمض $= 0.980\\times18.3 = 17.9\\ \\text{g} = 0.183\\ \\text{mol}$ في $1.000\\ \\text{dm}^3$، فـ $c = 0.183\\ \\text{mol/dm}^3$.",
+   "distractor_notes": [
+    "أُضيف 1.000 dm³ ماء إلى الحجم.",
+    "",
+    "أُهملت النسبة المئوية (عومل المحلول كأنه حمض نقي).",
+    "أُهملت الكثافة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 16.111-A"
+  },
+  {
+   "stem": "خُفّف 25.0 cm³ من محلول حمض الإيثانويك تركيزه 96.0% بالكتلة وكثافته 1.059 g/cm³ بالماء إلى 500.0 cm³. ما مولارية المحلول الجديد؟\n\n25.0 cm³ 96.0 w/w% acetic acid solution with the density of 1.059 g/cm³ is diluted to 500.0 cm³ with water. Calculate the molarity of the new solution.",
+   "options": [
+    "0.800 mol/dm³",
+    "0.847 mol/dm³",
+    "0.424 mol/dm³",
+    "0.807 mol/dm³"
+   ],
+   "correct_index": 1,
+   "explanation": "كمية المذاب لا تتغير بالتخفيف: الحمض $= 25.0\\times1.059\\times0.960 = 25.4\\ \\text{g} = 0.424\\ \\text{mol}$، و$c = 0.424/0.5000 = 0.847\\ \\text{mol/dm}^3$.",
+   "distractor_notes": [
+    "أُهملت الكثافة.",
+    "",
+    "لم يُقسم على الحجم (0.5000 dm³).",
+    "أُضيف 25.0 cm³ إلى الحجم النهائي."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 16.111-B"
+  },
+  {
+   "stem": "كم cm³ من حمض الكبريتيك تركيزه 98.0% بالكتلة وكثافته 1.83 g/cm³ يجب تخفيفها إلى 5.00 dm³ للحصول على محلول تركيزه 1.00 mol/dm³؟\n\nHow many cm³ 98.0 w/w% sulfuric acid with the density of 1.83 g/cm³ should be diluted to 5.00 dm³ to have a 1.00 mol/dm³ solution?",
+   "options": [
+    "915 cm³",
+    "273 cm³",
+    "268 cm³",
+    "500 cm³"
+   ],
+   "correct_index": 1,
+   "explanation": "كمية المذاب لا تتغير بالتخفيف: $n = 5.00\\ \\text{mol}$ أي $490\\ \\text{g}$ حمض، توجد في $490/0.980 = 500\\ \\text{g}$ محلول، حجمها $500/1.83 = 273\\ \\text{cm}^3$.",
+   "distractor_notes": [
+    "ضُربت الكتلة في الكثافة بدل القسمة.",
+    "",
+    "أُهملت النسبة 98.0%.",
+    "هذه كتلة المحلول المركز (g)."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 16.112-A"
+  },
+  {
+   "stem": "كم cm³ من حمض النيتريك تركيزه 68.1% بالكتلة وكثافته 1.405 g/cm³ يجب تخفيفها للحصول على 250.0 cm³ من محلول تركيزه 2.00 mol/dm³؟\n\nHow many cm³ 68.1 w/w% nitric acid solution with the density of 1.405 g/cm³ should be diluted to get 250.0 cm³ 2.00 mol/dm³ solution?",
+   "options": [
+    "22.4 cm³",
+    "15.3 cm³",
+    "32.9 cm³",
+    "46.3 cm³"
+   ],
+   "correct_index": 2,
+   "explanation": "كمية المذاب لا تتغير بالتخفيف: $n = 2.00\\times0.2500 = 0.500\\ \\text{mol}$ أي $31.5\\ \\text{g}$، في $31.5/0.681 = 46.3\\ \\text{g}$ محلول، حجمها $46.3/1.405 = 32.9\\ \\text{cm}^3$.",
+   "distractor_notes": [
+    "أُهملت النسبة 68.1%.",
+    "ضُربت في النسبة بدل القسمة عليها.",
+    "",
+    "هذه كتلة المحلول المركز (g)."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 16.112-B"
+  },
+  {
+   "stem": "لدينا 100.0 cm³ من حمض النيتريك تركيزه 68.1% بالكتلة وكثافته 1.405 g/cm³. ما أكبر حجم من محلول تركيزه 0.500 mol/dm³ يمكن تحضيره منه؟\n\n100.0 cm³ 68.1 w/w% nitric acid solution with the density of 1.405 g/cm³ is at our disposal. What is the maximum volume of a 0.500 mol/dm³ solution that can be prepared from it?",
+   "options": [
+    "1.52 dm³",
+    "2.16 dm³",
+    "0.759 dm³",
+    "3.04 dm³"
+   ],
+   "correct_index": 3,
+   "explanation": "كمية المذاب لا تتغير بالتخفيف: الحمض $= 100.0\\times1.405\\times0.681 = 95.7\\ \\text{g} = 1.52\\ \\text{mol}$، و$V = 1.52/0.500 = 3.04\\ \\text{dm}^3$.",
+   "distractor_notes": [
+    "لم يُقسم على التركيز.",
+    "أُهملت الكثافة.",
+    "ضُربت كمية المادة في التركيز بدل القسمة.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 16.113-A"
+  },
+  {
+   "stem": "لدينا 150.0 cm³ من حمض الهيدروكلوريك تركيزه 37.0% بالكتلة وكثافته 1.185 g/cm³. ما أكبر حجم من محلول تركيزه 2.00 mol/dm³ يمكن تحضيره منه؟\n\n150.0 cm³ 37.0 w/w% hydrochloric acid solution with the density of 1.185 g/cm³ is at our disposal. What is the maximum volume of a 2.00 mol/dm³ solution that can be prepared from it?",
+   "options": [
+    "0.333 dm³",
+    "3.60 dm³",
+    "0.760 dm³",
+    "0.901 dm³"
+   ],
+   "correct_index": 3,
+   "explanation": "كمية المذاب لا تتغير بالتخفيف: الحمض $= 150.0\\times1.185\\times0.370 = 65.8\\ \\text{g} = 1.80\\ \\text{mol}$، و$V = 1.80/2.00 = 0.901\\ \\text{dm}^3$.",
+   "distractor_notes": [
+    "ضُربت في النسبة مرتين.",
+    "ضُربت في التركيز بدل القسمة.",
+    "أُهملت الكثافة.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 16.113-B"
+  },
+  {
+   "stem": "خُفّف محلول حمض النيتريك إلى أربعة أضعاف حجمه الأصلي، فكان تركيز المحلول الجديد 3.60% بالكتلة وكثافته 1.02 g/cm³. ما مولارية المحلول الأصلي؟\n\nA nitric acid solution was diluted to four times its original volume. The new solution contains 3.60 w/w% solute and its density is 1.02 g/cm³. Determine the molarity of the original solution.",
+   "options": [
+    "2.33 mol/dm³",
+    "0.146 mol/dm³",
+    "0.583 mol/dm³",
+    "2.29 mol/dm³"
+   ],
+   "correct_index": 0,
+   "explanation": "كمية المذاب لا تتغير بالتخفيف: المحلول الجديد: $1020\\times0.0360/63 = 0.583\\ \\text{mol/dm}^3$، والأصلي أربعة أضعافه: $2.33\\ \\text{mol/dm}^3$.",
+   "distractor_notes": [
+    "",
+    "قُسم على 4 بدل الضرب.",
+    "هذه مولارية المحلول الجديد.",
+    "أُهملت الكثافة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 16.114-A"
+  },
+  {
+   "stem": "خُفّف محلول حمض الكبريتيك إلى أربعة أضعاف حجمه الأصلي، فكان تركيز المحلول الجديد 10.51% بالكتلة وكثافته 1.07 g/cm³. ما مولارية المحلول الأصلي؟\n\nA sulfuric acid solution was diluted to four times its original volume. The new solution contains 10.51 w/w% solute and its density is 1.07 g/cm³. Determine the molarity of the original solution.",
+   "options": [
+    "1.15 mol/dm³",
+    "0.287 mol/dm³",
+    "4.59 mol/dm³",
+    "4.29 mol/dm³"
+   ],
+   "correct_index": 2,
+   "explanation": "كمية المذاب لا تتغير بالتخفيف: الجديد: $1070\\times0.1051/98 = 1.15\\ \\text{mol/dm}^3$، والأصلي $= 4\\times1.15 = 4.59\\ \\text{mol/dm}^3$.",
+   "distractor_notes": [
+    "هذه مولارية المحلول الجديد.",
+    "قُسم على 4 بدل الضرب.",
+    "",
+    "أُهملت الكثافة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 16.114-B"
+  },
+  {
+   "stem": "خُلط حجمان متساويان من الماء المقطر ومحلول هيدروكسيد الصوديوم المركز، فكان حجم المحلول الجديد أقل بـ 5% من المجموع المتوقع، وتركيزه 30.0% بالكتلة وكثافته 1.33 g/cm³. ما النسبة المئوية بالكتلة للمحلول الأصلي؟\n\nBy mixing equal volumes of distilled water and concentrated sodium hydroxide solution the volume of the new solution was 5% less than mathematically expected. Its NaOH content is 30.0 w/w% and its density is 1.33 g/cm³. What was the w/w% base content of the original solution?",
+   "options": [
+    "49.6 %",
+    "60.0 %",
+    "48.1 %",
+    "30.0 %"
+   ],
+   "correct_index": 0,
+   "explanation": "لكل $V = 1\\ \\text{cm}^3$ من كل منهما: حجم الناتج $1.90\\ \\text{cm}^3$ وكتلته $1.90\\times1.33 = 2.527\\ \\text{g}$، منها $1.000\\ \\text{g}$ ماء، فالمحلول الأصلي $1.527\\ \\text{g}$ ويحوي $0.300\\times2.527 = 0.758\\ \\text{g}$ NaOH: $w = 0.758/1.527\\times100 = 49.6\\%$.",
+   "distractor_notes": [
+    "",
+    "افتُرض أن التخفيف بحجم مساوٍ يُنصّف النسبة بالكتلة.",
+    "أُهمل نقص الحجم 5%.",
+    "لم تُطرح كتلة الماء المضاف."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 16.115-A"
+  },
+  {
+   "stem": "خُلط حجمان متساويان من الماء المقطر ومحلول حمض الكبريتيك، فكان حجم المحلول الجديد أقل بـ 2.06% من المجموع المتوقع، وكثافته 1.335 g/cm³ أي 43.2% بالكتلة. ما النسبة المئوية بالكتلة للمحلول الأصلي؟\n\nBy mixing equal volumes of distilled water and a sulfuric acid solution the volume of the new solution was 2.06% less than mathematically expected. Its density is 1.335 g/cm³, which corresponds to 43.2 w/w% sulfuric acid. What was the w/w% acid content of the original solution?",
+   "options": [
+    "69.9 %",
+    "57.7 %",
+    "86.4 %",
+    "69.1 %"
+   ],
+   "correct_index": 0,
+   "explanation": "لكل $1\\ \\text{cm}^3$ من كل منهما: حجم الناتج $2\\times0.9794 = 1.959\\ \\text{cm}^3$ وكتلته $1.959\\times1.335 = 2.615\\ \\text{g}$؛ المحلول الأصلي $1.615\\ \\text{g}$ وفيه $0.432\\times2.615 = 1.130\\ \\text{g}$ حمض: $w = 69.9\\%$.",
+   "distractor_notes": [
+    "",
+    "قُسمت كتلة الحمض على حجم الناتج.",
+    "افتُرض أن النسبة بالكتلة تتضاعف.",
+    "أُهمل نقص الحجم."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 16.115-B"
+  },
+  {
+   "stem": "كم cm³ من حمض الهيدروكلوريك تركيزه 40.0% بالكتلة وكثافته 1.18 g/cm³ يجب إضافتها إلى 1.000 dm³ من الماء المقطر للحصول على محلول تركيزه 10.0 mol/dm³ وكثافته 1.16 g/cm³؟\n\nHow many cm³ 40.0 w/w% hydrochloric acid solution with the density of 1.18 g/cm³ should be added to 1.000 dm³ distilled water to have a solution whose concentration is 10.0 mol/dm³ and density 1.16 g/cm³?",
+   "options": [
+    "8840 cm³",
+    "3120 cm³",
+    "4350 cm³",
+    "3690 cm³"
+   ],
+   "correct_index": 1,
+   "explanation": "المحلول المطلوب: في اللتر $365\\ \\text{g}$ HCl وكتلته $1160\\ \\text{g}$، فـ $w = 31.5\\%$. نستعمل علاقة الخلط $m_1w_1 + m_2w_2 = (m_1 + m_2)w_3$ (للماء $w = 0$، وللمذاب النقي $w = 100$): $40.0x + 1000\\times0 = (x + 1000)\\times31.5$، فـ $x = 3687\\ \\text{g}$، وحجمه $= 3687/1.18 = 3120\\ \\text{cm}^3$.",
+   "distractor_notes": [
+    "أُهملت كثافة المحلول الناتج (أُخذ 365 g في 1000 g).",
+    "",
+    "ضُربت الكتلة في الكثافة بدل القسمة.",
+    "هذه كتلة الحمض المركز (g) لا حجمه."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 16.116-A"
+  },
+  {
+   "stem": "كم cm³ من حمض الكبريتيك تركيزه 2.186 mol/dm³ وكثافته 1.126 g/cm³ يجب إضافتها إلى 1000 cm³ من الماء للحصول على محلول تركيزه 4.80% بالكتلة وكثافته 1.030 g/cm³؟\n\nHow many cm³ 2.186 mol/dm³ sulfuric acid solution with the density of 1.126 g/cm³ should be added to 1000 cm³ water to have a solution whose sulfuric acid content is 4.80 w/w% and its density is 1.030 g/cm³?",
+   "options": [
+    "300 cm³",
+    "289 cm³",
+    "380 cm³",
+    "337 cm³"
+   ],
+   "correct_index": 0,
+   "explanation": "نسبة الحمض المستعمل: $2.186\\times98/1126 = 19.0\\%$. نستعمل علاقة الخلط $m_1w_1 + m_2w_2 = (m_1 + m_2)w_3$ (للماء $w = 0$، وللمذاب النقي $w = 100$): $19.0y = (y + 1000)\\times4.80$، فـ $y = 337.4\\ \\text{g}$، وحجمه $= 300\\ \\text{cm}^3$ (كثافة الناتج لا تلزم).",
+   "distractor_notes": [
+    "",
+    "أُهملت كثافة الحمض المستعمل في حساب نسبته.",
+    "ضُربت الكتلة في الكثافة.",
+    "هذه كتلة الحمض المستعمل (g) لا حجمه."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 16.116-B"
+  }
+ ]
+}

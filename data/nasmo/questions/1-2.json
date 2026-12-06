@@ -1,0 +1,407 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "الكثافة"
+ },
+ "questions": [
+  {
+   "stem": "ما كثافة البروم السائل عند 25 °C و0.101 MPa إذا كانت كتلة 2.50 cm³ منه 7.80 g؟\n\nWhat is the density of liquid bromine at 25 °C and 0.101 MPa if 2.50 cm³ of it weighs 7.80 g?",
+   "options": [
+    "0.321 g/cm³",
+    "0.312 g/cm³",
+    "3.12 g/cm³",
+    "19.5 g/cm³"
+   ],
+   "correct_index": 2,
+   "explanation": "الكثافة = الكتلة ÷ الحجم: $\\rho = \\dfrac{m}{V} = \\dfrac{7.8\\ \\text{g}}{2.5\\ \\text{cm}^3} = 3.12\\ \\text{g/cm}^3$.",
+   "distractor_notes": [
+    "قُسم الحجم على الكتلة؛ الكثافة = الكتلة ÷ الحجم.",
+    "خطأ في موضع الفاصلة العشرية.",
+    "",
+    "ضُربت الكتلة في الحجم بدل القسمة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 2.15-A"
+  },
+  {
+   "stem": "ما كثافة المغنيسيوم عند 25 °C و0.101 MPa إذا كانت كتلة 3.50 cm³ منه 6.1250 g؟\n\nWhat is the density of magnesium at 25 °C and 0.101 MPa if 3.50 cm³ of it weighs 6.1250 g?",
+   "options": [
+    "0.571 g/cm³",
+    "0.175 g/cm³",
+    "1.75 g/cm³",
+    "21.4 g/cm³"
+   ],
+   "correct_index": 2,
+   "explanation": "الكثافة = الكتلة ÷ الحجم: $\\rho = \\dfrac{m}{V} = \\dfrac{6.125\\ \\text{g}}{3.5\\ \\text{cm}^3} = 1.75\\ \\text{g/cm}^3$.",
+   "distractor_notes": [
+    "قُسم الحجم على الكتلة؛ الكثافة = الكتلة ÷ الحجم.",
+    "خطأ في موضع الفاصلة العشرية.",
+    "",
+    "ضُربت الكتلة في الحجم بدل القسمة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 2.15-B"
+  },
+  {
+   "stem": "ما كثافة محلول مجهول إذا كانت كتلة 300.0 cm³ منه 375.0 g؟\n\nWhat is the density of an unknown solution if 300.0 cm³ of it weighs 375.0 g?",
+   "options": [
+    "1.25 g/cm³",
+    "1.13×10⁵ g/cm³",
+    "0.800 g/cm³",
+    "0.125 g/cm³"
+   ],
+   "correct_index": 0,
+   "explanation": "الكثافة = الكتلة ÷ الحجم: $\\rho = \\dfrac{m}{V} = \\dfrac{375\\ \\text{g}}{300\\ \\text{cm}^3} = 1.25\\ \\text{g/cm}^3$.",
+   "distractor_notes": [
+    "",
+    "ضُربت الكتلة في الحجم بدل القسمة.",
+    "قُسم الحجم على الكتلة؛ الكثافة = الكتلة ÷ الحجم.",
+    "خطأ في موضع الفاصلة العشرية."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 2.15-C"
+  },
+  {
+   "stem": "ما كتلة 5.00 cm³ من الزئبق إذا كانت كثافته 13.6 g/cm³؟\n\nWhat is the mass of 5.00 cm³ mercury if its density is 13.6 g/cm³?",
+   "options": [
+    "0.368 g",
+    "0.0680 g",
+    "68.0 g",
+    "2.72 g"
+   ],
+   "correct_index": 2,
+   "explanation": "الكتلة = الكثافة × الحجم: $m = \\rho\\times V = 13.6\\ \\text{g/cm}^3\\times5.00\\ \\text{cm}^3 = 68.0\\ \\text{g}$.",
+   "distractor_notes": [
+    "قُسم الحجم على الكثافة؛ الكتلة = الكثافة × الحجم.",
+    "حُوّلت الوحدة دون حاجة؛ الكثافة بوحدة g/cm³ والحجم بوحدة cm³.",
+    "",
+    "قُسمت الكثافة على الحجم."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 2.16-A"
+  },
+  {
+   "stem": "ما كتلة 500.0 cm³ من محلول كثافته 1.05 kg/dm³؟\n\nWhat is the mass of 500.0 cm³ of a solution if its density is 1.05 kg/dm³?",
+   "options": [
+    "525 g",
+    "5.25×10⁵ g",
+    "0.525 g",
+    "476 g"
+   ],
+   "correct_index": 0,
+   "explanation": "الكثافة $1.05\\ \\text{kg/dm}^3 = 1.05\\ \\text{g/cm}^3$ (لأن 1 kg = 1000 g و1 dm³ = 1000 cm³)، فـ $m = 1.05\\times500.0 = 525\\ \\text{g}$.",
+   "distractor_notes": [
+    "",
+    "لم يُنتبه إلى أن 1 kg/dm³ = 1 g/cm³، فضُرب في 1000.",
+    "حُسبت الكتلة بالكيلوجرام وكُتبت بالجرام.",
+    "قُسم الحجم على الكثافة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 2.16-B"
+  },
+  {
+   "stem": "ما كتلة 8.00 dm³ من الألومنيوم إذا كانت كثافته 2.70 kg/dm³؟\n\nWhat is the mass of 8.00 dm³ aluminum if its density is 2.70 kg/dm³?",
+   "options": [
+    "2.96 kg",
+    "2.16×10⁴ kg",
+    "2.70 kg",
+    "21.6 kg"
+   ],
+   "correct_index": 3,
+   "explanation": "الكتلة = الكثافة × الحجم: $m = \\rho\\times V = 2.70\\ \\text{kg/dm}^3\\times8.00\\ \\text{dm}^3 = 21.6\\ \\text{kg}$.",
+   "distractor_notes": [
+    "قُسم الحجم على الكثافة.",
+    "كُتب الناتج بالجرام مع وحدة kg.",
+    "كُتبت كتلة 1 dm³ فقط.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 2.16-C"
+  },
+  {
+   "stem": "ما حجم 5.00 g من الزئبق إذا كانت كثافته 13.6 kg/dm³؟\n\nWhat is the volume of 5.00 g mercury if its density is 13.6 kg/dm³?",
+   "options": [
+    "3.68×10⁻⁴ cm³",
+    "0.368 cm³",
+    "2.72 cm³",
+    "68.0 cm³"
+   ],
+   "correct_index": 1,
+   "explanation": "الحجم = الكتلة ÷ الكثافة: $13.6\\ \\text{kg/dm}^3 = 13.6\\ \\text{g/cm}^3$، فـ $V = \\dfrac{m}{\\rho} = \\dfrac{5.00}{13.6} = 0.368\\ \\text{cm}^3$.",
+   "distractor_notes": [
+    "حُوّلت الوحدة مرة زائدة؛ 13.6 kg/dm³ = 13.6 g/cm³.",
+    "",
+    "قُسمت الكثافة على الكتلة.",
+    "ضُربت الكتلة في الكثافة؛ الحجم = الكتلة ÷ الكثافة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 2.17-A"
+  },
+  {
+   "stem": "ما حجم 1.0000 g من غاز الهيدروجين إذا كانت كثافته 0.082 g/dm³؟\n\nWhat is the volume of 1.0000 g hydrogen gas if its density is 0.082 g/dm³?",
+   "options": [
+    "1.22 dm³",
+    "0.0820 dm³",
+    "1.22×10⁴ dm³",
+    "12.2 dm³"
+   ],
+   "correct_index": 3,
+   "explanation": "الحجم = الكتلة ÷ الكثافة: $V = \\dfrac{m}{\\rho} = \\dfrac{1.0000\\ \\text{g}}{0.082\\ \\text{g/dm}^3} = 12.2\\ \\text{dm}^3$. كثافة الغازات صغيرة جدًا، فكتلة صغيرة تشغل حجمًا كبيرًا.",
+   "distractor_notes": [
+    "خطأ في موضع الفاصلة العشرية للكثافة.",
+    "ضُربت الكتلة في الكثافة.",
+    "حُوّل الحجم إلى cm³ وكُتب بوحدة dm³.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 2.17-B"
+  },
+  {
+   "stem": "ما حجم 4.00 kg من محلول كثافته 1.36 kg/dm³؟\n\nWhat is the volume of 4.00 kg of a solution if its density is 1.36 kg/dm³?",
+   "options": [
+    "0.340 dm³",
+    "2.94 dm³",
+    "5.44 dm³",
+    "2940 dm³"
+   ],
+   "correct_index": 1,
+   "explanation": "الحجم = الكتلة ÷ الكثافة: $V = \\dfrac{m}{\\rho} = \\dfrac{4.00\\ \\text{kg}}{1.36\\ \\text{kg/dm}^3} = 2.94\\ \\text{dm}^3$.",
+   "distractor_notes": [
+    "قُسمت الكثافة على الكتلة.",
+    "",
+    "ضُربت الكتلة في الكثافة.",
+    "حُوّل الحجم إلى cm³ وكُتب بوحدة dm³."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 2.17-C"
+  },
+  {
+   "stem": "ما كتلة مكعب من الجرافيت طول ضلعه 1.00 cm؟ (كثافة الجرافيت 2.26 g/cm³)\n\nWhat is the mass of a graphite cube whose side length is 1.00 cm? ρ(graphite) = 2.26 g/cm³",
+   "options": [
+    "6.78 g",
+    "2.26 g",
+    "13.6 g",
+    "0.442 g"
+   ],
+   "correct_index": 1,
+   "explanation": "حجم المكعب $= (1.00\\ \\text{cm})^3 = 1.00\\ \\text{cm}^3$، فالكتلة $= 2.26\\times1.00 = 2.26\\ \\text{g}$.",
+   "distractor_notes": [
+    "استُعمل 3 × طول الضلع بدل مكعبه.",
+    "",
+    "حُسبت مساحة الأوجه الستة بدل الحجم.",
+    "قُسم الحجم على الكثافة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 2.18-A"
+  },
+  {
+   "stem": "ما كتلة كرة من الحديد قطرها 1.00 cm؟ (كثافة الحديد 7.80 g/cm³)\n\nWhat is the mass of an iron ball if its diameter is 1.00 cm? ρ(iron) = 7.80 g/cm³",
+   "options": [
+    "32.7 g",
+    "6.13 g",
+    "7.80 g",
+    "4.08 g"
+   ],
+   "correct_index": 3,
+   "explanation": "نصف القطر $r = 0.500\\ \\text{cm}$، فحجم الكرة $V = \\tfrac{4}{3}\\pi r^3 = 0.524\\ \\text{cm}^3$، والكتلة $= 7.80\\times0.524 = 4.08\\ \\text{g}$.",
+   "distractor_notes": [
+    "عومل القطر على أنه نصف القطر في قانون حجم الكرة.",
+    "استُعملت مساحة الدائرة $\\pi r^2$ بدل حجم الكرة.",
+    "عوملت الكرة كأن حجمها 1 cm³.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 2.18-B"
+  },
+  {
+   "stem": "هل يتسع دورق حجمه 100 cm³ لـ 100.0 g من محلول كثافته 1.25 kg/dm³؟\n\nIs there enough room for 100.0 g of a solution with a density of 1.25 kg/dm³ in a 100 cm³ flask?",
+   "options": [
+    "نعم، حجم المحلول 80.0 cm³ · Yes (80.0 cm³)",
+    "يتسع تمامًا، حجمه 100 cm³ · Exactly 100 cm³",
+    "لا يمكن الحكم دون معرفة درجة الحرارة · Cannot be decided",
+    "لا، حجم المحلول 125 cm³ · No (125 cm³)"
+   ],
+   "correct_index": 0,
+   "explanation": "$1.25\\ \\text{kg/dm}^3 = 1.25\\ \\text{g/cm}^3$، فـ $V = 100.0/1.25 = 80.0\\ \\text{cm}^3 < 100\\ \\text{cm}^3$؛ فالدورق يتسع.",
+   "distractor_notes": [
+    "",
+    "عوملت كثافة المحلول كأنها 1 g/cm³ مثل الماء.",
+    "الكثافة معطاة، فالحجم يُحسب مباشرة.",
+    "ضُربت الكتلة في الكثافة بدل القسمة عليها."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "مقارنة",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 2.19-A"
+  },
+  {
+   "stem": "هل يتسع أنبوب اختبار حجمه 20 cm³ لـ 0.25 kg من الزئبق عند 25 °C؟ (ρ(Hg) = 13.6 g/cm³)\n\nIs there enough room for 0.25 kg mercury at 25 °C in a 20 cm³ test tube? ρ(Hg) = 13.6 g/cm³",
+   "options": [
+    "نعم، حجم الزئبق 18.4 cm³ · Yes (18.4 cm³)",
+    "نعم، حجم الزئبق 0.0184 cm³ · Yes (0.0184 cm³)",
+    "لا، حجم الزئبق 250 cm³ · No (250 cm³)",
+    "لا، حجم الزئبق 34.0 cm³ · No (34.0 cm³)"
+   ],
+   "correct_index": 0,
+   "explanation": "$V = \\dfrac{250\\ \\text{g}}{13.6\\ \\text{g/cm}^3} = 18.4\\ \\text{cm}^3 < 20\\ \\text{cm}^3$؛ فالأنبوب يتسع.",
+   "distractor_notes": [
+    "",
+    "لم تُحوَّل 0.25 kg إلى 250 g.",
+    "عومل الزئبق كأن كثافته 1 g/cm³.",
+    "ضُربت الكتلة بالكيلوجرام في الكثافة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "مقارنة",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 2.19-B"
+  },
+  {
+   "stem": "كم جزيء هيدروجين في 5.00 cm³ من غاز الهيدروجين عند 25 °C و0.101 MPa إذا كانت كثافته في هذه الحالة 0.082 g/dm³؟\n\nHow many hydrogen molecules does 5.00 cm³ hydrogen gas contain at 25 °C, 0.101 MPa if in this state its density is 0.082 g/dm³?",
+   "options": [
+    "1.23×10²³",
+    "2.46×10²⁰",
+    "2.05×10⁻⁴",
+    "1.23×10²⁰"
+   ],
+   "correct_index": 3,
+   "explanation": "$V = 5.00\\ \\text{cm}^3 = 0.00500\\ \\text{dm}^3$؛ $m = 0.082\\times0.00500 = 4.1\\times10^{-4}\\ \\text{g}$؛ $n = m/2 = 2.05\\times10^{-4}\\ \\text{mol}$؛ $N = n\\times N_A = 1.23\\times10^{20}$.",
+   "distractor_notes": [
+    "لم يُحوَّل الحجم من cm³ إلى dm³.",
+    "استُعملت الكتلة المولية 1 g/mol (ذرة H) بدل 2 g/mol لجزيء H₂.",
+    "توقف الحل عند كمية المادة.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 2.20-A"
+  },
+  {
+   "stem": "كم جزيئًا في 4.00 cm³ من البروم Br₂؟ (ρ(Br₂) = 3.12 g/cm³)\n\nHow many molecules does 4.00 cm³ bromine contain? ρ(Br₂) = 3.12 g/cm³",
+   "options": [
+    "4.68×10²²",
+    "9.36×10²²",
+    "4.81×10²¹",
+    "0.0780"
+   ],
+   "correct_index": 0,
+   "explanation": "$m = \\rho V = 3.12\\times4 = 12.5\\ \\text{g}$ (لأن 3.12 kg/dm³ = 3.12 g/cm³)؛ $n = m/M = 12.5/160 = 0.0780\\ \\text{mol}$؛ $N = n\\times N_A = 4.68\\times10^{22}$.",
+   "distractor_notes": [
+    "",
+    "استُعملت الكتلة المولية لذرة Br (80 g/mol) بدل جزيء Br₂ (160 g/mol).",
+    "قُسم الحجم على الكثافة لحساب الكتلة بدل الضرب.",
+    "توقف الحل عند كمية المادة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 2.20-B"
+  },
+  {
+   "stem": "كم جزيء بروم في 5.00 cm³ من البروم إذا كانت كثافته 3.12 kg/dm³؟\n\nHow many bromine molecules does 5.00 cm³ bromine contain if its density is 3.12 kg/dm³?",
+   "options": [
+    "1.17×10²³",
+    "6.01×10²¹",
+    "0.0975",
+    "5.85×10²²"
+   ],
+   "correct_index": 3,
+   "explanation": "$m = \\rho V = 3.12\\times5 = 15.6\\ \\text{g}$ (لأن 3.12 kg/dm³ = 3.12 g/cm³)؛ $n = m/M = 15.6/160 = 0.0975\\ \\text{mol}$؛ $N = n\\times N_A = 5.85\\times10^{22}$.",
+   "distractor_notes": [
+    "استُعملت الكتلة المولية لذرة Br (80 g/mol) بدل جزيء Br₂ (160 g/mol).",
+    "قُسم الحجم على الكثافة لحساب الكتلة بدل الضرب.",
+    "توقف الحل عند كمية المادة.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 2.21-A"
+  },
+  {
+   "stem": "كم ذرة مغنيسيوم في 5.00 cm³ من المغنيسيوم إذا كانت كثافته 1.75 kg/dm³؟\n\nHow many magnesium atoms does 5.00 cm³ magnesium contain if its density is 1.75 kg/dm³?",
+   "options": [
+    "0.365",
+    "2.19×10²³",
+    "1.09×10²³",
+    "7.14×10²²"
+   ],
+   "correct_index": 1,
+   "explanation": "$m = \\rho V = 1.75\\times5 = 8.75\\ \\text{g}$ (لأن 1.75 kg/dm³ = 1.75 g/cm³)؛ $n = m/M = 8.75/24 = 0.365\\ \\text{mol}$؛ $N = n\\times N_A = 2.19\\times10^{23}$.",
+   "distractor_notes": [
+    "توقف الحل عند كمية المادة.",
+    "",
+    "عومل المغنيسيوم كأنه جزيء ثنائي الذرة Mg₂؛ الفلز يتكون من ذرات مفردة.",
+    "قُسم الحجم على الكثافة لحساب الكتلة بدل الضرب."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 2.21-B"
+  },
+  {
+   "stem": "أيهما يحتوي ذرات فلز أكثر: 10.0 cm³ مغنيسيوم أم 10.0 cm³ ألومنيوم؟ (ρ(Al) = 2.70 g/cm³، ρ(Mg) = 1.75 g/cm³)\n\nWhich contains more metal atoms: 10.0 cm³ magnesium or 10.0 cm³ aluminum? ρ(Al) = 2.70 g/cm³; ρ(Mg) = 1.75 g/cm³",
+   "options": [
+    "10.0 cm³ Al",
+    "لا يمكن التحديد (Cannot be determined)",
+    "10.0 cm³ Mg",
+    "متساويان (Equal)"
+   ],
+   "correct_index": 0,
+   "explanation": "$n(\\text{Mg}) = \\dfrac{1.75\\times10.0}{24} = 0.729\\ \\text{mol}$، و$n(\\text{Al}) = \\dfrac{2.70\\times10.0}{27} = 1.00\\ \\text{mol}$؛ فالألومنيوم يحتوي ذرات أكثر.",
+   "distractor_notes": [
+    "",
+    "الكثافة والكتلة المولية معلومتان، فالمقارنة ممكنة بالحساب.",
+    "كمية Mg $= 17.5/24 = 0.729\\ \\text{mol}$ أقل من كمية Al $= 27.0/27 = 1.00\\ \\text{mol}$.",
+    "تساوي الحجم لا يعني تساوي عدد الذرات؛ الكثافة والكتلة المولية مختلفتان."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "مقارنة",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 2.22-A"
+  },
+  {
+   "stem": "أيهما يحتوي وحدات بنائية (جسيمات) أكثر: 4.0 cm³ بروم أم 4.0 cm³ زئبق؟ (ρ(Br₂) = 3.12 g/cm³، ρ(Hg) = 13.6 g/cm³)\n\nWhich contains more elementary entities: 4.0 cm³ bromine or 4.0 cm³ mercury? ρ(Br₂) = 3.12 g/cm³; ρ(Hg) = 13.6 g/cm³",
+   "options": [
+    "متساويان (Equal)",
+    "لا يمكن التحديد (Cannot be determined)",
+    "4.0 cm³ Hg",
+    "4.0 cm³ Br₂"
+   ],
+   "correct_index": 2,
+   "explanation": "الوحدة البنائية للبروم جزيء Br₂ (160 g/mol) وللزئبق ذرة Hg (200.6 g/mol): $n(\\text{Br}_2) = \\dfrac{3.12\\times4.0}{160} = 0.078\\ \\text{mol}$، و$n(\\text{Hg}) = \\dfrac{13.6\\times4.0}{200.6} = 0.271\\ \\text{mol}$؛ فالزئبق أكثر.",
+   "distractor_notes": [
+    "تساوي الحجم لا يعني تساوي عدد الجسيمات.",
+    "الكثافة والكتلة المولية معلومتان، فالمقارنة ممكنة.",
+    "",
+    "جزيئات Br₂: $12.5/160 = 0.078\\ \\text{mol}$، أقل من ذرات Hg: $54.4/200.6 = 0.271\\ \\text{mol}$."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "مقارنة",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 2.22-B"
+  }
+ ]
+}

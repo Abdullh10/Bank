@@ -1,0 +1,387 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "تركيب مخاليط الغازات"
+ },
+ "questions": [
+  {
+   "stem": "يجهّز فني في مركز للغوص خليطًا تجريبيًا بخلط 5.0 dm³ من النيتروجين مع 7.0 dm³ من الأكسجين، وكلاهما في الظروف القياسية (25 °C، 24.5 dm³/mol). ما النسبة المئوية بالكتلة للأكسجين في الخليط، وما كتلته المولية المتوسطة؟\n\nA technician in a diving centre prepares a test mixture by mixing 5.0 dm³ nitrogen with 7.0 dm³ oxygen, both in standard state (25 °C, 24.5 dm³/mol). What is the percentage by mass of oxygen in the mixture and its average molar mass?",
+   "options": [
+    "38.5% · 30.3 g/mol",
+    "58.3% · 30.3 g/mol",
+    "61.5% · 30.3 g/mol",
+    "61.5% · 30.0 g/mol"
+   ],
+   "correct_index": 2,
+   "explanation": "① الحجم الكلي $12.0\\ \\text{dm}^3$، والنسبة بالحجم: N₂ $41.7\\%$ وO₂ $58.3\\%$ (وهي نفسها النسبة بكمية المادة). ② $n(\\text{N}_2) = 5.0/24.5 = 0.204\\ \\text{mol}$ ($m = 5.71\\ \\text{g}$)، و$n(\\text{O}_2) = 0.286\\ \\text{mol}$ ($m = 9.14\\ \\text{g}$). ③ $w(\\text{O}_2) = 9.14/14.9\\times100 = 61.5\\%$. ④ $\\bar{M} = 0.417\\times28 + 0.583\\times32 = 30.3\\ \\text{g/mol}$.",
+   "distractor_notes": [
+    "هذه النسبة بالكتلة للنيتروجين لا الأكسجين.",
+    "عوملت النسبة بالحجم (58.3%) كأنها النسبة بالكتلة.",
+    "",
+    "أُخذ المتوسط البسيط (28 + 32)/2 دون مراعاة نسب الغازين."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 185"
+  },
+  {
+   "stem": "في وحدة لتخليق الأمونيا يُغذّى المفاعل بخليط من النيتروجين والهيدروجين بنسبة حجمية 1 : 3 (في الظروف نفسها)، وهي النسبة الحسابية للتفاعل N₂ + 3 H₂ → 2 NH₃. ما النسبة المئوية بالكتلة للهيدروجين في غاز التغذية، وما كتلته المولية المتوسطة؟\n\nIn an ammonia synthesis unit the reactor is fed with a nitrogen–hydrogen mixture in the volume ratio 1 : 3 (same state), the stoichiometric ratio of N₂ + 3 H₂ → 2 NH₃. What is the percentage by mass of hydrogen in the feed gas and its average molar mass?",
+   "options": [
+    "6.67% · 8.50 g/mol",
+    "17.6% · 8.50 g/mol",
+    "17.6% · 15.0 g/mol",
+    "75.0% · 8.50 g/mol"
+   ],
+   "correct_index": 1,
+   "explanation": "① في 4 mol من الخليط: 1 mol N₂ ($28\\ \\text{g}$) و3 mol H₂ ($6\\ \\text{g}$). ② $w(\\text{H}_2) = 6/34\\times100 = 17.6\\%$. ③ الكتلة المولية المتوسطة $\\bar{M} = \\sum x_i M_i$ (و$x_i$ هي النسبة بالحجم = النسبة بكمية المادة للغازات): $0.25\\times28 + 0.75\\times2 = 8.50\\ \\text{g/mol}$.",
+   "distractor_notes": [
+    "حُسبت كتلة الهيدروجين بـ 1 g/mol (ذرة H لا جزيء H₂).",
+    "",
+    "أُخذ المتوسط البسيط (28 + 2)/2.",
+    "عوملت النسبة بالحجم كأنها بالكتلة."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 186-A"
+  },
+  {
+   "stem": "في مختبر لمعالجة المياه حُضّر خليط من الأكسجين والكلور يحتوي كتلتين متساويتين من الغازين. ما النسبة المئوية بالحجم للكلور في الخليط، وما كتلته المولية المتوسطة؟\n\nIn a water-treatment laboratory a gas mixture is prepared containing equal masses of oxygen and chlorine. What is the percentage by volume of chlorine in the mixture and its average molar mass?",
+   "options": [
+    "31.1% · 44.1 g/mol",
+    "31.1% · 51.5 g/mol",
+    "50.0% · 51.5 g/mol",
+    "68.9% · 44.1 g/mol"
+   ],
+   "correct_index": 0,
+   "explanation": "① نأخذ $m = 1\\ \\text{g}$ من كل غاز: $n(\\text{O}_2) = 1/32 = 0.03125$ و$n(\\text{Cl}_2) = 1/71 = 0.01408\\ \\text{mol}$. ② $x(\\text{Cl}_2) = 0.01408/0.04533 = 0.311$ أي $31.1\\%$ بالحجم. ③ $\\bar{M} = m_\\text{كلية}/n_\\text{كلية} = 2/0.04533 = 44.1\\ \\text{g/mol}$.",
+   "distractor_notes": [
+    "",
+    "أُخذ المتوسط البسيط للكتلتين الموليتين.",
+    "تساوي الكتلتين لا يعني تساوي الحجمين.",
+    "هذه نسبة الأكسجين بالحجم."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 187-A"
+  },
+  {
+   "stem": "عينة غاز أُخذت من مخرج مفاعل تحتوي النيتروجين والأمونيا فقط بنسبة كتلية 2 : 3. ما النسبة المئوية بالحجم للأمونيا، وما الكتلة المولية المتوسطة للعينة؟\n\nA gas sample taken from a reactor outlet contains only nitrogen and ammonia in the mass ratio 2 : 3. What is the percentage by volume of ammonia and the average molar mass of the sample?",
+   "options": [
+    "28.8% · 20.2 g/mol",
+    "60.0% · 20.2 g/mol",
+    "71.2% · 20.2 g/mol",
+    "71.2% · 22.5 g/mol"
+   ],
+   "correct_index": 2,
+   "explanation": "① في 5 g: $n(\\text{N}_2) = 2/28 = 0.0714$ و$n(\\text{NH}_3) = 3/17 = 0.176\\ \\text{mol}$. ② $x(\\text{NH}_3) = 0.176/0.248 = 71.2\\%$. ③ $\\bar{M} = 5/0.248 = 20.2\\ \\text{g/mol}$.",
+   "distractor_notes": [
+    "هذه نسبة النيتروجين.",
+    "عوملت النسبة الكتلية كأنها حجمية.",
+    "",
+    "أُخذ المتوسط البسيط للكتلتين الموليتين."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 187-B"
+  },
+  {
+   "stem": "سُحب غازان من أسطوانتين في مختبر وخُلطا، ثم تُرك الخليط حتى صارت درجة حرارته واحدة. يبيّن الجدول بيانات القياس. ما النسبة المئوية بالحجم وبالكتلة للنيتروجين في الخليط؟\n\nTwo gases were drawn from two cylinders in a laboratory and mixed, then left until a common temperature set in. The table shows the measured data. What is the percentage by volume and by mass of nitrogen in the mixture?",
+   "options": [
+    "47.8% V/V · 92.8% w/w",
+    "47.8% V/V · 7.24% w/w",
+    "50.0% V/V · 93.3% w/w",
+    "52.2% V/V · 93.9% w/w"
+   ],
+   "correct_index": 0,
+   "explanation": "① الظروف مختلفة، فنحسب كمية المادة: $n(\\text{N}_2) = 5.0/24.5 = 0.204$، و$n(\\text{H}_2) = 5.0/22.41 = 0.223\\ \\text{mol}$. ② $x(\\text{N}_2) = 0.204/0.427 = 47.8\\%$ (وهي النسبة بالحجم في الخليط). ③ الكتلتان $5.71\\ \\text{g}$ و$0.446\\ \\text{g}$، فـ $w(\\text{N}_2) = 92.8\\%$.",
+   "distractor_notes": [
+    "",
+    "هذه النسبة بالكتلة للهيدروجين.",
+    "افتُرض أن الحجمين المتساويين فيهما كميتا مادة متساويتان مع اختلاف الظروف.",
+    "بُدّل الحجمان المولاريان (22.41 للقياسية و24.5 للعادية)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 188-A",
+   "stimulus": {
+    "headers": [
+     "الغاز · Gas",
+     "الحجم · Volume",
+     "الظروف · State"
+    ],
+    "rows": [
+     [
+      "N₂",
+      "5.0 dm³",
+      "قياسية 25 °C (24.5 dm³/mol) · standard"
+     ],
+     [
+      "H₂",
+      "5.0 dm³",
+      "عادية 0 °C (22.41 dm³/mol) · normal"
+     ]
+    ]
+   }
+  },
+  {
+   "stem": "في تجربة لقياس الكتلة المولية لخليط من النيتروجين والهيدروجين وُجد أن كتلته المولية المتوسطة 10.0 g/mol. يبيّن الشكل العلاقة بين نسبة النيتروجين بالحجم والكتلة المولية المتوسطة لهذا الخليط. ما النسبة المئوية بالحجم وبالكتلة للنيتروجين في الخليط؟\n\nIn an experiment the average molar mass of a nitrogen–hydrogen mixture was found to be 10.0 g/mol. The figure shows how the average molar mass of this mixture depends on the volume percentage of nitrogen. What is the percentage by volume and by mass of nitrogen in the mixture?",
+   "options": [
+    "30.8% V/V · 86.2% w/w",
+    "30.8% V/V · 93.3% w/w",
+    "30.8% V/V · 30.8% w/w",
+    "69.2% V/V · 13.8% w/w"
+   ],
+   "correct_index": 0,
+   "explanation": "① المنحنى خط مستقيم من 2 (هيدروجين نقي) إلى 28 (نيتروجين نقي): $\\bar{M} = 28x + 2(1 - x)$. ② $28x + 2(1 - x) = 10.0$ فـ $26x = 8.0$ و$x = 0.308$ أي $30.8\\%$ بالحجم (يطابق قراءة الشكل عند 10). ③ في 1 mol: النيتروجين $8.62\\ \\text{g}$ من $10.0\\ \\text{g}$، فـ $w = 86.2\\%$.",
+   "distractor_notes": [
+    "",
+    "حُسبت النسبة بالكتلة من الكتلتين الموليتين وحدهما (28/30) دون نسب الغازين.",
+    "عوملت النسبة بالحجم كأنها بالكتلة.",
+    "هذه نسبتا الهيدروجين."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 189-A",
+   "images": [
+    {
+     "src": "qimg/nasmo/2-01-avg-molar-mass-n2-h2.png",
+     "alt": "خط مستقيم يبيّن الكتلة المولية المتوسطة لخليط N₂ وH₂ (من 2 g/mol عند 0% نيتروجين إلى 28 g/mol عند 100%) مقابل نسبة النيتروجين بالحجم"
+    }
+   ]
+  },
+  {
+   "stem": "حلّل مهندس بيئي غاز العادم الخارج من فرن صناعي بعد إزالة بخار الماء والنيتروجين منه، فوجد أنه خليط من أول أكسيد الكربون وثاني أكسيد الكربون كتلته المولية المتوسطة 40.0 g/mol. ما النسبة المئوية بالحجم وبالكتلة لأول أكسيد الكربون؟\n\nAn environmental engineer analysed the flue gas of an industrial furnace after removing water vapour and nitrogen and found a CO–CO₂ mixture with an average molar mass of 40.0 g/mol. What is the percentage by volume and by mass of carbon monoxide?",
+   "options": [
+    "25.0% V/V · 17.5% w/w",
+    "25.0% V/V · 25.0% w/w",
+    "50.0% V/V · 38.9% w/w",
+    "75.0% V/V · 82.5% w/w"
+   ],
+   "correct_index": 0,
+   "explanation": "① $28x + 44(1 - x) = 40.0$ فـ $16x = 4.0$ و$x(\\text{CO}) = 0.250$ أي $25.0\\%$ بالحجم. ② في 1 mol: CO $0.25\\times28 = 7.0\\ \\text{g}$ من $40.0\\ \\text{g}$، فـ $w = 17.5\\%$.",
+   "distractor_notes": [
+    "",
+    "عوملت النسبة بالحجم كأنها بالكتلة.",
+    "افتُرض تساوي الغازين لأن 40 قريبة من المتوسط.",
+    "هاتان نسبتا CO₂."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 189-B"
+  },
+  {
+   "stem": "في محطة لإنتاج الغاز المصنّع قيست الكثافة النسبية لخليط من أول أكسيد الكربون وثاني أكسيد الكربون بالنسبة إلى الهواء (كتلته المولية المتوسطة 29 g/mol) فكانت 1.1034. ما النسبة المئوية بالكتلة لأول أكسيد الكربون في الخليط؟\n\nIn a producer-gas plant the relative density of a CO–CO₂ mixture referred to air (average molar mass 29 g/mol) was measured as 1.1034. What is the percentage by mass of carbon monoxide in the mixture?",
+   "options": [
+    "34.4%",
+    "46.7%",
+    "65.6%",
+    "75.0%"
+   ],
+   "correct_index": 2,
+   "explanation": "① $\\bar{M} = 1.1034\\times29 = 32.0\\ \\text{g/mol}$. ② $28x + 44(1 - x) = 32.0$ فـ $x(\\text{CO}) = 0.750$. ③ في 1 mol: $0.75\\times28 = 21.0\\ \\text{g}$ من $32.0\\ \\text{g}$، فـ $w(\\text{CO}) = 65.6\\%$.",
+   "distractor_notes": [
+    "هذه النسبة بالكتلة لـ CO₂.",
+    "استُعملت الكتلة المولية للهواء 32 بدل 29 ($\\bar{M} = 35.3$).",
+    "",
+    "هذه النسبة بالحجم لا بالكتلة."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 191-B"
+  },
+  {
+   "stem": "يُدرس خلط الهيدروجين بالغاز الطبيعي (الميثان) لخفض انبعاثات الكربون. عينة من هذا الخليط كتلتها 15.0 g وحجمها 76.56 dm³ في الظروف القياسية. ما النسبة المئوية بالحجم وبالكتلة للميثان في العينة؟\n\nBlending hydrogen into natural gas (methane) is studied to reduce carbon emissions. A sample of such a methane–hydrogen mixture has a mass of 15.0 g and a volume of 76.56 dm³ in standard state. What is the percentage by volume and by mass of methane in the sample?",
+   "options": [
+    "17.1% V/V · 62.2% w/w",
+    "20.0% V/V · 66.7% w/w",
+    "20.0% V/V · 20.0% w/w",
+    "80.0% V/V · 33.3% w/w"
+   ],
+   "correct_index": 1,
+   "explanation": "① $n_\\text{كلية} = 76.56/24.5 = 3.125\\ \\text{mol}$. ② إذا كان الميثان $a$ mol: $16a + 2(3.125 - a) = 15.0$ فـ $14a = 8.75$ و$a = 0.625\\ \\text{mol}$. ③ $x(\\text{CH}_4) = 0.625/3.125 = 20.0\\%$، وكتلته $10.0\\ \\text{g}$ أي $66.7\\%$ من الكتلة.",
+   "distractor_notes": [
+    "استُعمل الحجم المولاري للظروف العادية (22.41).",
+    "",
+    "عوملت النسبة بالحجم كأنها بالكتلة.",
+    "هاتان نسبتا الهيدروجين."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 190-A"
+  },
+  {
+   "stem": "أسطوانة غاز طبخ منزلي (غاز البترول المسال) تحتوي خليطًا من البروبان C₃H₈ والبيوتان C₄H₁₀. قاس طالب في مختبر المدرسة الكثافة النسبية لبخار الخليط بالنسبة إلى الهيدروجين فكانت 23.75، كما سجّل ضغط الأسطوانة 7.5 bar ودرجة حرارة المختبر 25 °C. ما النسبة المئوية بالحجم وبالكتلة للبروبان في البخار؟\n\nA household cooking-gas cylinder (LPG) contains a propane (C₃H₈)–butane (C₄H₁₀) mixture. A student measured the relative density of its vapour referred to hydrogen as 23.75, and also recorded the cylinder pressure (7.5 bar) and the lab temperature (25 °C). What is the percentage by volume and by mass of propane in the vapour?",
+   "options": [
+    "25.0% V/V · 30.5% w/w",
+    "49.6% V/V · 42.8% w/w",
+    "75.0% V/V · 69.5% w/w",
+    "75.0% V/V · 75.0% w/w"
+   ],
+   "correct_index": 2,
+   "explanation": "① $\\bar{M} = 23.75\\times2 = 47.5\\ \\text{g/mol}$ (الضغط ودرجة الحرارة معطيات زائدة). ② $44x + 58(1 - x) = 47.5$ فـ $14x = 10.5$ و$x(\\text{C}_3\\text{H}_8) = 0.750$. ③ في 1 mol: البروبان $33.0\\ \\text{g}$ من $47.5\\ \\text{g}$، فـ $w = 69.5\\%$.",
+   "distractor_notes": [
+    "هاتان نسبتا البيوتان.",
+    "ضُربت الكثافة النسبية في 1 (كتلة ذرة H) بدل 2 ($\\bar{M} = 23.75$).",
+    "",
+    "عوملت النسبة بالحجم كأنها بالكتلة."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 191-A"
+  },
+  {
+   "stem": "خليط الغازات الخارج من مفاعل الأمونيا يحتوي النيتروجين والهيدروجين والأمونيا، وكثافته في الظروف القياسية (25 °C، 24.5 dm³/mol) 0.540 g/dm³، وفيه من الهيدروجين ثلاثة أضعاف ما فيه من النيتروجين (بكمية المادة). ما النسبة المئوية بالحجم لكل من N₂ وH₂ وNH₃؟\n\nThe gas leaving an ammonia reactor contains nitrogen, hydrogen and ammonia; its density in standard state (25 °C, 24.5 dm³/mol) is 0.540 g/dm³, and it contains three times as much hydrogen as nitrogen (by amount). What is the V/V% of N₂, H₂ and NH₃?",
+   "options": [
+    "N₂ 14.4% · H₂ 43.2% · NH₃ 42.4%",
+    "N₂ 11.1% · H₂ 33.3% · NH₃ 55.6%",
+    "N₂ 33.3% · H₂ 11.1% · NH₃ 55.6%",
+    "N₂ 25.0% · H₂ 75.0% · NH₃ 0%"
+   ],
+   "correct_index": 1,
+   "explanation": "① $\\bar{M} = \\rho V_m = 0.540\\times24.5 = 13.2\\ \\text{g/mol}$. ② نفرض $x(\\text{N}_2) = a$، $x(\\text{H}_2) = 3a$، $x(\\text{NH}_3) = 1 - 4a$. ③ $28a + 2(3a) + 17(1 - 4a) = 13.2$ فـ $34a = 3.77$ و$a = 0.111$: N₂ $11.1\\%$، H₂ $33.3\\%$، NH₃ $55.6\\%$.",
+   "distractor_notes": [
+    "استُعمل الحجم المولاري للظروف العادية (22.41).",
+    "",
+    "بُدّلت نسبتا النيتروجين والهيدروجين.",
+    "أُهملت الأمونيا وطُبّقت النسبة 1 : 3 وحدها."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 192-A"
+  },
+  {
+   "stem": "غاز وقود صناعي يتكون من الميثان والهيدروجين وأول أكسيد الكربون، وكثافته النسبية بالنسبة إلى الهواء (29 g/mol) هي 0.4039، وكمية الميثان فيه تساوي كمية الهيدروجين. ما النسبة المئوية بالحجم وبالكتلة لأول أكسيد الكربون؟\n\nAn industrial fuel gas consists of methane, hydrogen and carbon monoxide; its relative density referred to air (29 g/mol) is 0.4039, and it contains equal amounts of methane and hydrogen. What is the V/V% and w/w% of carbon monoxide?",
+   "options": [
+    "14.3% V/V · 34.1% w/w",
+    "14.3% V/V · 14.3% w/w",
+    "33.3% V/V · 79.7% w/w",
+    "42.9% V/V · 58.5% w/w"
+   ],
+   "correct_index": 0,
+   "explanation": "① $\\bar{M} = 0.4039\\times29 = 11.7\\ \\text{g/mol}$. ② $16a + 2a + 28(1 - 2a) = 11.7$ فـ $38a = 16.3$ و$a = 0.429$. ③ $x(\\text{CO}) = 1 - 2a = 0.143$، وكتلته في 1 mol $4.00\\ \\text{g}$ من $11.7$: $w = 34.1\\%$.",
+   "distractor_notes": [
+    "",
+    "عوملت النسبة بالحجم كأنها بالكتلة.",
+    "افتُرض أن الغازات الثلاثة متساوية.",
+    "هاتان نسبتا الميثان."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 192-B"
+  },
+  {
+   "stem": "مصباح إضاءة خاص يُملأ بخليط من غازين نبيلين يقع أحدهما تحت الآخر مباشرة في الجدول الدوري، والكثافة النسبية للخليط بالنسبة إلى الهواء (29 g/mol) هي 1.103. يبيّن الجدول الكتل المولية للغازات النبيلة. ما الغازان، وما النسبة المئوية بالكتلة للأثقل منهما؟\n\nA special lamp is filled with a mixture of two noble gases situated directly below one another in the periodic table; the relative density of the mixture referred to air (29 g/mol) is 1.103. The table gives the molar masses of the noble gases. Which two gases are they, and what is the w/w% of the heavier one?",
+   "options": [
+    "Ne و Ar · Ar 60.0% w/w",
+    "Ar و Kr · Kr 75.0% w/w",
+    "Ne و Ar · Ar 75.0% w/w",
+    "He و Ne · Ne 75.0% w/w"
+   ],
+   "correct_index": 2,
+   "explanation": "① $\\bar{M} = 1.103\\times29 = 32.0\\ \\text{g/mol}$، وهي بين Ne (20) وAr (40) المتتاليين في المجموعة. ② $20(1 - x) + 40x = 32.0$ فـ $x(\\text{Ar}) = 0.600$. ③ في 1 mol: الأرغون $24.0\\ \\text{g}$ من $32.0\\ \\text{g}$، فـ $w = 75.0\\%$.",
+   "distractor_notes": [
+    "60% هي النسبة بالحجم لا بالكتلة.",
+    "متوسط Ar وKr لا يقل عن 40، والمطلوب 32.",
+    "",
+    "متوسط He وNe لا يزيد على 20."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 193-A",
+   "stimulus": {
+    "headers": [
+     "He",
+     "Ne",
+     "Ar",
+     "Kr",
+     "Xe"
+    ],
+    "rows": [
+     [
+      "4",
+      "20",
+      "40",
+      "84",
+      "131"
+     ]
+    ]
+   }
+  },
+  {
+   "stem": "في مختبر لتحليل غازات الآبار، كتلة 1.000 dm³ من خليط كبريتيد الهيدروجين وغاز نبيل في الظروف القياسية 0.2450 g. ما الغاز النبيل، وما النسبة المئوية بالحجم لكبريتيد الهيدروجين؟\n\nIn a well-gas analysis laboratory, 1.000 dm³ of a mixture of dihydrogen sulfide and a noble gas in standard state has a mass of 0.2450 g. Which noble gas is it, and what is the V/V% of dihydrogen sulfide?",
+   "options": [
+    "Ne · H₂S 6.67%",
+    "He · H₂S 4.97%",
+    "He · H₂S 93.3%",
+    "He · H₂S 6.67%"
+   ],
+   "correct_index": 3,
+   "explanation": "① $\\bar{M} = 0.2450\\times24.5 = 6.00\\ \\text{g/mol}$؛ وH₂S كتلته 34، فالغاز الآخر أخف من 6.00: الهيليوم (4). ② $4(1 - x) + 34x = 6.00$ فـ $30x = 2.00$ و$x = 0.0667$ أي $6.67\\%$.",
+   "distractor_notes": [
+    "Ne (20) أثقل من المتوسط 6.00، فلا يمكن أن يكون الخليط.",
+    "استُعمل الحجم المولاري للظروف العادية.",
+    "هذه نسبة الهيليوم.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 193-C"
+  },
+  {
+   "stem": "عينة من غاز ناتج عن تكسير نفطي تحتوي ألكينين متتاليين في السلسلة المتجانسة، حجمها 61.25 dm³ في الظروف القياسية وكتلتها 112.0 g. ما الألكينان، وما النسبة المئوية بالحجم للأخف منهما؟\n\nA sample of cracking gas contains two olefins following one another in the homologous series; its volume is 61.25 dm³ in standard state and its mass 112.0 g. Which olefins are they, and what is the V/V% of the lighter one?",
+   "options": [
+    "C₄H₈ و C₅H₁₀ · C₄H₈ 80.0%",
+    "C₃H₆ و C₄H₈ · C₃H₆ 20.0%",
+    "C₂H₄ و C₃H₆ · C₂H₄ 20.0%",
+    "C₃H₆ و C₄H₈ · C₃H₆ 80.0%"
+   ],
+   "correct_index": 3,
+   "explanation": "① $n = 61.25/24.5 = 2.50\\ \\text{mol}$، و$\\bar{M} = 112.0/2.50 = 44.8\\ \\text{g/mol}$. ② الألكينات $\\text{C}_n\\text{H}_{2n}$ بكتل 28، 42، 56…، و44.8 بين 42 (C₃H₆) و56 (C₄H₈). ③ $42(1 - x) + 56x = 44.8$ فـ $x(\\text{C}_4\\text{H}_8) = 0.200$، فالبروبين $80.0\\%$.",
+   "distractor_notes": [
+    "أصغر كتلة في هذا الزوج 56، والمتوسط 44.8.",
+    "هذه نسبة البيوتين.",
+    "أكبر كتلة في هذا الزوج 42، والمتوسط 44.8.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 194-A"
+  },
+  {
+   "stem": "في مختبر لتحليل الوقود، الكثافة النسبية لبخار خليط من ألكانين مفتوحي السلسلة عدد ذرات الكربون فيهما n وn+2 بالنسبة إلى الهواء (29 g/mol) هي 3.000. ما الألكانان، وما النسبة المئوية بالحجم للأثقل منهما؟\n\nIn a fuel-analysis laboratory, the relative density referred to air (29 g/mol) of the vapour of a mixture of two saturated open-chain hydrocarbons with n and n+2 carbon atoms is 3.000. Which compounds are they, and what is the V/V% of the heavier one?",
+   "options": [
+    "C₆H₁₄ وC₈H₁₈ فقط (C₈H₁₈ 3.57%)",
+    "C₄H₁₀ وC₆H₁₄ (C₆H₁₄ 100%)",
+    "C₅H₁₂ وC₇H₁₆ (C₇H₁₆ 53.6%) أو C₆H₁₄ وC₈H₁₈ (C₈H₁₈ 3.57%)",
+    "C₅H₁₂ وC₇H₁₆ فقط (C₇H₁₆ 53.6%)"
+   ],
+   "correct_index": 2,
+   "explanation": "① $\\bar{M} = 3.000\\times29 = 87.0\\ \\text{g/mol}$؛ الألكانات $\\text{C}_n\\text{H}_{2n+2}$ كتلتها $14n + 2$. ② يجب أن تقع 87 بين $14n + 2$ و$14n + 30$، فيصح $n = 5$ (72 و100) و$n = 6$ (86 و114). ③ $n = 5$: $72(1 - x) + 100x = 87$ فـ $x(\\text{C}_7\\text{H}_{16}) = 53.6\\%$؛ $n = 6$: $86(1 - x) + 114x = 87$ فـ $x(\\text{C}_8\\text{H}_{18}) = 3.57\\%$. فالمسألة لها حلان.",
+   "distractor_notes": [
+    "الزوج C₅H₁₂/C₇H₁₆ (72 و100) حل صحيح أيضًا.",
+    "أكبر كتلة في هذا الزوج 86 أقل من 87، فلا يصح.",
+    "",
+    "الزوج C₆H₁₄/C₈H₁₈ (86 و114) يحيط بالمتوسط 87 أيضًا ويعطي 3.57%."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 194-B"
+  }
+ ]
+}

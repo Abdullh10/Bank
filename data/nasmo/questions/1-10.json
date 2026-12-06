@@ -1,0 +1,197 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "تركيب المحاليل: النسبة المئوية بالحجم"
+ },
+ "questions": [
+  {
+   "stem": "كم cm³ من الكحول المطلق تلزم لتحضير 100.0 cm³ من كحول تركيزه 80% بالحجم؟\n\nHow many cm³ absolute alcohol are needed to prepare 100.0 cm³ of 80 V/V% alcohol?",
+   "options": [
+    "20.0 cm³",
+    "80.0 cm³",
+    "63.1 cm³",
+    "101 cm³"
+   ],
+   "correct_index": 1,
+   "explanation": "النسبة بالحجم $\\varphi\\% = \\dfrac{V_\\text{مذاب}}{V_\\text{محلول}}\\times100$، فحجم الكحول $= 0.80\\times100.0 = 80.0\\ \\text{cm}^3$.",
+   "distractor_notes": [
+    "هذا حجم الماء التقريبي لا حجم الكحول.",
+    "",
+    "هذه كتلة الكحول (g) لا حجمه.",
+    "قُسم الحجم على الكثافة بلا داعٍ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 10.74"
+  },
+  {
+   "stem": "كم cm³ من الكحول المطلق في 580 cm³ من كحول تركيزه 70% بالحجم؟\n\nHow many cm³ absolute alcohol does 580 cm³ of 70 V/V% alcohol contain?",
+   "options": [
+    "174 cm³",
+    "406 cm³",
+    "320 cm³",
+    "829 cm³"
+   ],
+   "correct_index": 1,
+   "explanation": "حجم الكحول $= 0.70\\times580 = 406\\ \\text{cm}^3$.",
+   "distractor_notes": [
+    "هذا الجزء الباقي (30%) لا حجم الكحول.",
+    "",
+    "هذه كتلة الكحول (g).",
+    "قُسم على النسبة بدل الضرب فيها."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 10.75-A"
+  },
+  {
+   "stem": "حُضّر 750 cm³ من محلول كحولي باستعمال 200 cm³ من الكحول المطلق. ما النسبة المئوية بالحجم للكحول؟\n\nWhat is the V/V% composition of 750 cm³ alcohol solution prepared from 200 cm³ absolute alcohol?",
+   "options": [
+    "21.0 %",
+    "26.7 %",
+    "73.3 %",
+    "36.4 %"
+   ],
+   "correct_index": 1,
+   "explanation": "نقسم حجم الكحول على حجم المحلول: $\\varphi\\% = \\dfrac{200}{750}\\times100 = 26.7\\%$.",
+   "distractor_notes": [
+    "استُعملت كتلة الكحول بدل حجمه.",
+    "",
+    "هذه نسبة الباقي لا الكحول.",
+    "قُسم على حجم الماء (750 − 200) بدل حجم المحلول."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 10.76-A"
+  },
+  {
+   "stem": "كيف نحضّر 500 cm³ من كحول تركيزه 70% بالحجم من الكحول المطلق والماء؟\n\nHow could we prepare 500 cm³ of 70 V/V% alcohol from absolute alcohol and water?",
+   "options": [
+    "نخلط 350 cm³ كحولًا مع 150 cm³ ماء · Mix 350 cm³ alcohol with 150 cm³ water",
+    "نأخذ 443 cm³ كحولًا ونكمل بالماء حتى 500 cm³ · Take 443 cm³ alcohol and add water up to 500 cm³",
+    "نأخذ 276 cm³ كحولًا ونكمل بالماء حتى 500 cm³ · Take 276 cm³ alcohol and add water up to 500 cm³",
+    "نأخذ 350 cm³ كحولًا ونكمل بالماء حتى 500 cm³ · Take 350 cm³ alcohol and add water up to 500 cm³"
+   ],
+   "correct_index": 3,
+   "explanation": "حجم الكحول $= 0.70\\times500 = 350\\ \\text{cm}^3$. ولأن الحجوم لا تُجمع عند خلط الكحول بالماء، نضع الكحول في دورق حجمي ونضيف الماء حتى العلامة 500 cm³ بدل إضافة 150 cm³ ماء.",
+   "distractor_notes": [
+    "الحجوم لا تُجمع (يحدث انكماش)، فيقل الحجم الناتج عن 500 cm³ ويرتفع التركيز.",
+    "قُسم حجم الكحول على كثافته بلا داعٍ.",
+    "ضُرب حجم الكحول في كثافته؛ 276 هي كتلته بالجرام.",
+    ""
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "متوسط",
+   "question_kind": "مفهوم",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 10.77-A"
+  },
+  {
+   "stem": "خُلط 90.0 cm³ من الكحول المطلق مع 10.0 cm³ من الماء، فكانت كثافة المحلول 0.825 g/cm³. ما حجم المحلول الناتج؟ (كثافة الكحول المطلق 0.789 g/cm³ وكثافة الماء 1.000 g/cm³، والحجوم لا تُجمع عند الخلط)\n\nWe mix 90.0 cm³ absolute alcohol with 10.0 cm³ water. The density of the resulting solution is 0.825 g/cm³. What will be the volume of the solution? (ρ(absolute alcohol) = 0.789 g/cm³, ρ(water) = 1.000 g/cm³; volumes are not additive on mixing)",
+   "options": [
+    "66.8 cm³",
+    "121 cm³",
+    "98.2 cm³",
+    "100 cm³"
+   ],
+   "correct_index": 2,
+   "explanation": "كتلة الكحول $= 90.0\\times0.789 = 71.0\\ \\text{g}$، وكتلة المحلول $= 71.0 + 10.0 = 81.0\\ \\text{g}$، وحجمه $= 81.0/0.825 = 98.2\\ \\text{cm}^3$ (أقل من 100 cm³ بسبب الانكماش).",
+   "distractor_notes": [
+    "ضُربت الكتلة في الكثافة بدل القسمة.",
+    "قُسم مجموع الحجوم على الكثافة بدل الكتلة.",
+    "",
+    "افتُرض أن الحجوم تُجمع."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 10.78-A"
+  },
+  {
+   "stem": "ما النسبة المئوية بالحجم للكحول في المحلول الناتج من خلط 90.0 cm³ كحولًا مطلقًا مع 10.0 cm³ ماء، إذا كانت كثافة المحلول 0.825 g/cm³؟ (كثافة الكحول المطلق 0.789 g/cm³ وكثافة الماء 1.000 g/cm³، والحجوم لا تُجمع عند الخلط)\n\nWhat is the V/V% of alcohol in the solution made by mixing 90.0 cm³ absolute alcohol with 10.0 cm³ water if its density is 0.825 g/cm³? (ρ(absolute alcohol) = 0.789 g/cm³, ρ(water) = 1.000 g/cm³; volumes are not additive on mixing)",
+   "options": [
+    "90.0 %",
+    "91.7 %",
+    "72.3 %",
+    "87.7 %"
+   ],
+   "correct_index": 1,
+   "explanation": "حجم المحلول $= 98.2\\ \\text{cm}^3$ (من كتلته $81.0\\ \\text{g}$ وكثافته)، فـ $\\varphi\\% = 90.0/98.2\\times100 = 91.7\\%$.",
+   "distractor_notes": [
+    "افتُرض أن حجم المحلول 100 cm³ (الحجوم لا تُجمع).",
+    "",
+    "قُسمت كتلة الكحول على حجم المحلول.",
+    "هذه النسبة بالكتلة لا بالحجم."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 10.79-A"
+  },
+  {
+   "stem": "خُلط 50.0 cm³ من الكحول المطلق مع 50.0 cm³ من الماء، فكانت كثافة المحلول 0.924 g/cm³. ما حجم المحلول الناتج؟ (كثافة الكحول المطلق 0.789 g/cm³ وكثافة الماء 1.000 g/cm³، والحجوم لا تُجمع عند الخلط)\n\nWe mix 50.0 cm³ absolute alcohol with 50.0 cm³ water. The density of the resulting solution is 0.924 g/cm³. What will be the volume of the solution? (ρ(absolute alcohol) = 0.789 g/cm³, ρ(water) = 1.000 g/cm³; volumes are not additive on mixing)",
+   "options": [
+    "108 cm³",
+    "89.5 cm³",
+    "100 cm³",
+    "96.8 cm³"
+   ],
+   "correct_index": 3,
+   "explanation": "كتلة المحلول $= 50.0\\times0.789 + 50.0 = 89.5\\ \\text{g}$، وحجمه $= 89.5/0.924 = 96.8\\ \\text{cm}^3$.",
+   "distractor_notes": [
+    "قُسم مجموع الحجوم على الكثافة بدل الكتلة.",
+    "عوملت كتلة المحلول كأنها حجمه.",
+    "افتُرض أن الحجوم تُجمع.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 10.78-B"
+  },
+  {
+   "stem": "ما النسبة المئوية بالحجم للكحول في المحلول الناتج من خلط 50.0 cm³ كحولًا مطلقًا مع 50.0 cm³ ماء، إذا كانت كثافة المحلول 0.924 g/cm³؟ (كثافة الكحول المطلق 0.789 g/cm³ وكثافة الماء 1.000 g/cm³، والحجوم لا تُجمع عند الخلط)\n\nWhat is the V/V% of alcohol in the solution made by mixing 50.0 cm³ absolute alcohol with 50.0 cm³ water if its density is 0.924 g/cm³? (ρ(absolute alcohol) = 0.789 g/cm³, ρ(water) = 1.000 g/cm³; volumes are not additive on mixing)",
+   "options": [
+    "51.6 %",
+    "55.9 %",
+    "44.1 %",
+    "50.0 %"
+   ],
+   "correct_index": 0,
+   "explanation": "حجم المحلول $= 96.8\\ \\text{cm}^3$، فـ $\\varphi\\% = 50.0/96.8\\times100 = 51.6\\%$.",
+   "distractor_notes": [
+    "",
+    "قُسم حجم الكحول على كتلة المحلول.",
+    "هذه النسبة بالكتلة.",
+    "افتُرض أن الحجوم تُجمع."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 10.79-B"
+  },
+  {
+   "stem": "كم cm³ من الكحول المطلق ومن الماء في 100 cm³ من كحول تركيزه 70% بالحجم وكثافته 0.880 g/cm³؟ (كثافة الكحول المطلق 0.789 g/cm³ وكثافة الماء 1.000 g/cm³، والحجوم لا تُجمع عند الخلط)\n\nHow many cm³ absolute alcohol and water does 100 cm³ of 70 V/V% alcohol of density 0.880 g/cm³ contain? (ρ(absolute alcohol) = 0.789 g/cm³, ρ(water) = 1.000 g/cm³; volumes are not additive on mixing)",
+   "options": [
+    "الكحول: 70.0 cm³ · الماء: 18.0 cm³",
+    "الكحول: 55.2 cm³ · الماء: 44.8 cm³",
+    "الكحول: 70.0 cm³ · الماء: 30.0 cm³",
+    "الكحول: 70.0 cm³ · الماء: 32.8 cm³"
+   ],
+   "correct_index": 3,
+   "explanation": "كتلة المحلول $= 100\\times0.880 = 88.0\\ \\text{g}$، والكحول $70.0\\ \\text{cm}^3$ كتلته $70.0\\times0.789 = 55.2\\ \\text{g}$، فالماء $= 88.0 - 55.2 = 32.8\\ \\text{g} = 32.8\\ \\text{cm}^3$.",
+   "distractor_notes": [
+    "طُرح حجم الكحول من كتلة المحلول.",
+    "عوملت كتلة الكحول (55.2 g) كأنها حجمه.",
+    "افتُرض أن الحجوم تُجمع.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 10.80-A"
+  }
+ ]
+}
