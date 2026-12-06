@@ -506,18 +506,20 @@ export function renderContext(ctx) {
   if (!show) { $ctx.innerHTML = ''; return; }
   const subjects = state.subjects || [];
   const s = subjectOf(c, subjects);
-  const seg = c.kind === 'tahsili' || c.kind === 'nasmo' ? `<span class="seg subj s-amber">${sIcon({ icon: 'sigma', color: 'amber' }, 'sm')}برنامج مشترك</span><span class="sep">‹</span>`
+  const admin = state.adminView, adminSubj = admin?.subjectId ? subjects.find(x => x.id === admin.subjectId) : null;
+  const seg = admin ? `<span class="seg adm">${line('sliders', 15)}الإدارة</span>${adminSubj ? `<span class="sep">‹</span><span class="seg subj s-${escA(adminSubj.color)}">${sIcon(adminSubj, 'sm')}${esc(adminSubj.name)}</span>` : ''}<span class="sep">‹</span>`
+    : c.kind === 'tahsili' || c.kind === 'nasmo' ? `<span class="seg subj s-amber">${sIcon({ icon: 'sigma', color: 'amber' }, 'sm')}برنامج مشترك</span><span class="sep">‹</span>`
     : s ? `<span class="seg subj s-${escA(s.color)}">${sIcon(s, 'sm')}${esc(s.name)}</span><span class="sep">‹</span>` : '';
   const open = $ctx.querySelector('.ctx-pop:not([hidden])');
-  $ctx.innerHTML = `<button type="button" class="ctx-btn" id="ctx-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="ctx-pop" title="تبديل المقرر">
-      ${seg}<span class="seg crs">${esc(c.code)}</span><span class="chev">${line('chev', 16)}</span></button>
+  $ctx.innerHTML = `<button type="button" class="ctx-btn" id="ctx-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="ctx-pop" title="${admin ? 'الدخول إلى مقرر' : 'تبديل المقرر'}">
+      ${seg}<span class="seg crs ${admin ? 'pick' : ''}">${admin ? 'ادخل مقررًا' : esc(c.code)}</span><span class="chev">${line('chev', 16)}</span></button>
     <div class="ctx-pop" id="ctx-pop" role="dialog" aria-label="تبديل المقرر" hidden></div>`;
   const btn = $ctx.querySelector('#ctx-btn'), pop = $ctx.querySelector('#ctx-pop');
   // عمود المواد: للمالك، أو لمن تتوزع مقرراته على أكثر من مادة
   const usedSubjects = subjects.filter(x => courses.some(k => k.subjectId === x.id));
   const programs = courses.filter(k => !k.subjectId);
   const showCol = isOwner || usedSubjects.length + (programs.length ? 1 : 0) > 1;
-  let pick = c.subjectId || (c.kind === 'tahsili' || c.kind === 'nasmo' ? '_prog' : usedSubjects[0]?.id || '_prog'), query = '';
+  let pick = adminSubj?.id || c.subjectId || (c.kind === 'tahsili' || c.kind === 'nasmo' ? '_prog' : usedSubjects[0]?.id || '_prog'), query = '';
   const item = k => `<button type="button" class="c ${k.id === c.id ? 'on' : ''}" data-pick="${k.id}" role="option" aria-selected="${k.id === c.id}">
       <span class="t1">${esc(k.code)}</span><span class="t">${k.kind === 'tahsili' ? 'للمرحلة الثانوية' : k.kind === 'nasmo' ? 'المسابقات الدولية' : 'الفصل ' + esc(k.term)}</span>
       ${k.status === 'ready' ? '' : '<span class="badge warn">قيد الإعداد</span>'}${k.id === c.id ? `<span class="ok-mark">${line('check', 15)}</span>` : ''}</button>`;

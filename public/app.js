@@ -154,7 +154,11 @@ const BRAND_DEFAULT = $brandSub?.textContent || '';
 function showCourseLine() {
   const c = state.user?.role === 'student' ? studentHeaderCourse() : state.course;
   if ($brandSub) $brandSub.textContent = c ? courseLine(c) : BRAND_DEFAULT;
-  renderContext({ esc, state, isOwner: can('edit'), choose: switchCourse });
+  // من صفحات الإدارة (المواد) يُدخل اختيار المقرر إليه؛ ومن داخل مقرر يبدّله وتبقى الصفحة نفسها
+  renderContext({ esc, state, isOwner: can('edit'), choose: id => (state.adminView ? setCourse(id, true) : switchCourse(id)) });
+  // عنوان أدوات المقرر في القائمة الجانبية يسمّي المقرر الذي تعمل عليه
+  const h = document.querySelector('.nav .nav-group h6');
+  if (h) h.textContent = state.course && state.user && state.user.role !== 'student' ? `المقرر: ${state.course.code}` : 'المحتوى';
 }
 // الطالب: مقرر المادة المختارة في تبويبات المواد (student.js)، وإلا مقرره الأول
 function studentHeaderCourse() {
@@ -1032,6 +1036,7 @@ async function refreshPrepNav(force) {
   try { prepOpen = (await supa.supaApi('/student/prep')).length > 0; } catch { return; }
   document.querySelectorAll('.nav a[data-nav="prep"][data-perm="student"]').forEach(a => { a.hidden = !prepOpen; });
 }
+const COURSE_NAV = new Set(['course', 'bank', 'exam', 'progress', 'comms', 'reports', 'impact']);
 async function route() {
   const seq = ++routeSeq;
   // نافذة تحرير مفتوحة لا تبقى بعد الانتقال (مثل السحب للرجوع على الآيباد)
@@ -1087,6 +1092,15 @@ async function route() {
   try {
     await ensureCourses();
     if (seq !== routeSeq) return;
+    // مستوى الإدارة (للمالك): المواد ومقارنتها والحسابات؛ الترويسة تتبع الصفحة لا آخر مقرر مختار
+    state.adminView = can('edit') && state.subjects?.length && (!page || page === 'subject' || page === 'compare' || page === 'students')
+      ? { subjectId: page === 'subject' ? decodeURIComponent(arg || '') : null } : null;
+    document.body.classList.toggle('admin-level', !!state.adminView);
+    // أدوات المقرر تختفي من القائمة الجانبية في صفحات الإدارة، وتعود عند الدخول إلى مقرر
+    document.querySelectorAll('.nav [data-nav]').forEach(a => {
+      if (COURSE_NAV.has(a.dataset.nav) && a.dataset.perm !== 'student') a.classList.toggle('adm-off', !!state.adminView);
+    });
+    showCourseLine();
     if (!state.course && state.supabase && page !== 'login') {
       $app.innerHTML = `<div class="empty"><h2>لا يوجد مقرر مسند لحسابك بعد</h2><p>يسند مالك المشروع المقررات والطلاب للمعلم من «حسابات الفريق»؛ تواصل معه ثم أعد فتح الصفحة.</p></div>`;
       return;
