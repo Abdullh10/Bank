@@ -1,0 +1,269 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "صيغ الهيدروكربونات من تفاعلات الإضافة والاستبدال"
+ },
+ "questions": [
+  {
+   "stem": "في مختبر للبوليمرات: (1) مُرّر 250 cm³ من البيوت-1-ين (C₄H₈) في ظروف قياسية في محلول البروم، (2) أُضيف الكلور إلى 2.72 g من الأيزوبرين (C₅H₈، ثنائي الرابطة الثنائية) حتى التشبع. ما كتلة البروم المضاف في (1)، وما حجم الكلور (ظروف قياسية) في (2)؟\n\nIn a polymer laboratory: (1) 250 cm³ of but-1-ene (C₄H₈) in standard state was passed into bromine solution; (2) chlorine was added to 2.72 g isoprene (C₅H₈, a diene) until saturation. What mass of bromine is attached in (1), and what volume of chlorine (standard state) in (2)?",
+   "options": [
+    "0.816 g Br₂ · 980 cm³ Cl₂",
+    "1.63 g Br₂ · 1960 cm³ Cl₂",
+    "1.63 g Br₂ · 980 cm³ Cl₂",
+    "1.78 g Br₂ · 1790 cm³ Cl₂"
+   ],
+   "correct_index": 1,
+   "explanation": "① (1) $n = 0.250/24.5 = 0.0102$ mol؛ C₄H₈ + Br₂ ⇒ $m = 0.0102\\times160 = 1.63\\ \\text{g}$. ② (2) $n(\\text{C}_5\\text{H}_8) = 2.72/68 = 0.0400$؛ رابطتان ثنائيتان ⇒ $n(\\text{Cl}_2) = 0.0800$ ⇒ $V = 0.0800\\times24.5 = 1.96\\ \\text{dm}^3$. (تكييف: في المرجع «البيوتان»، وهو مشبع لا يضيف البروم، فاستُعمل البيوتين.)",
+   "distractor_notes": [
+    "استُعملت كتلة ذرة البروم (80) بدل Br₂، وعُدّ الأيزوبرين برابطة ثنائية واحدة.",
+    "",
+    "عُدّ الأيزوبرين برابطة ثنائية واحدة، وهو ثنائي الرابطة.",
+    "استُعمل الحجم المولاري العادي 22.41 بدل 24.5."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 272"
+  },
+  {
+   "stem": "في خط لإنتاج المطاط الصناعي يتفاعل 20 cm³ من البيوتا-1,3-دايين مع الكلور حتى التشبع، وفي خط آخر يتفاعل 20 cm³ من الإيثين مع كلوريد الهيدروجين (كل الغازات في ظروف قياسية). ما حجم الكلور وحجم HCl المستهلكين، وما كتلة كلوروإيثان الناتج؟\n\nIn a synthetic-rubber line 20 cm³ buta-1,3-diene reacts with chlorine until saturated; in another line 20 cm³ ethylene reacts with hydrogen chloride (all gases in standard state). What volumes of chlorine and HCl are used, and what is the mass of chloroethane formed?",
+   "options": [
+    "Cl₂ 20 cm³ · HCl 20 cm³ · 52.7 mg",
+    "Cl₂ 40 cm³ · HCl 20 cm³ · 52.7 mg",
+    "Cl₂ 40 cm³ · HCl 40 cm³ · 105 mg",
+    "Cl₂ 40 cm³ · HCl 20 cm³ · 57.6 mg"
+   ],
+   "correct_index": 1,
+   "explanation": "① الحجوم بنسبة المعاملات: C₄H₆ + 2 Cl₂ ⇒ 40 cm³؛ C₂H₄ + HCl ⇒ 20 cm³. ② $n(\\text{C}_2\\text{H}_5\\text{Cl}) = 0.020/24.5 = 0.000816$ mol ⇒ $m = 0.000816\\times64.5 = 0.0527\\ \\text{g} = 52.7\\ \\text{mg}$.",
+   "distractor_notes": [
+    "عُدّ البيوتاديين برابطة ثنائية واحدة.",
+    "",
+    "أُخذ الإيثين يضيف جزيئي HCl.",
+    "استُعمل الحجم المولاري العادي 22.41."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 273"
+  },
+  {
+   "stem": "في مصنع لمذيبات التنظيف الجاف يُكلور الميثان تمامًا إلى رابع كلوريد الكربون: CH₄ + 4 Cl₂ → CCl₄ + 4 HCl. الدفعة 1.00 dm³ من الميثان في الظروف القياسية. ما حجم الكلور اللازم (ظروف قياسية)، وما كتلة CCl₄ الناتج؟\n\nIn a dry-cleaning solvent plant methane is fully chlorinated to carbon tetrachloride: CH₄ + 4 Cl₂ → CCl₄ + 4 HCl. The batch is 1.00 dm³ methane in standard state. What volume of chlorine (standard state) is needed, and what mass of CCl₄ is formed?",
+   "options": [
+    "4.00 dm³ · 6.29 g",
+    "4.00 dm³ · 6.87 g",
+    "2.00 dm³ · 6.29 g",
+    "4.00 dm³ · 25.1 g"
+   ],
+   "correct_index": 0,
+   "explanation": "① الاستبدال: كل ذرة H تحتاج جزيء Cl₂ (ويخرج HCl) ⇒ $V(\\text{Cl}_2) = 4\\times1.00 = 4.00\\ \\text{dm}^3$. ② $n(\\text{CCl}_4) = n(\\text{CH}_4) = 1.00/24.5 = 0.0408$ ⇒ $m = 0.0408\\times154 = 6.29\\ \\text{g}$.",
+   "distractor_notes": [
+    "",
+    "استُعمل الحجم المولاري العادي 22.41.",
+    "عُدّ كل جزيء Cl₂ يستبدل ذرتي هيدروجين.",
+    "ضُربت كمية CCl₄ في 4 كأنها تتبع الكلور."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 274-A"
+  },
+  {
+   "stem": "لإنتاج 1.00 kg من ثلاثي كلوروبنزين (C₆H₃Cl₃) يُكلور البنزين (كثافته 0.879 g/cm³) بوجود عامل حفاز: C₆H₆ + 3 Cl₂ → C₆H₃Cl₃ + 3 HCl. ما حجم البنزين، وما حجم الكلور (ظروف قياسية)؟\n\nTo produce 1.00 kg trichlorobenzene (C₆H₃Cl₃) benzene (density 0.879 g/cm³) is chlorinated with a catalyst: C₆H₆ + 3 Cl₂ → C₆H₃Cl₃ + 3 HCl. What volume of benzene and what volume of chlorine (standard state) are needed?",
+   "options": [
+    "489 cm³ · 202 dm³",
+    "1140 cm³ · 405 dm³",
+    "378 cm³ · 405 dm³",
+    "489 cm³ · 405 dm³"
+   ],
+   "correct_index": 3,
+   "explanation": "① $M(\\text{C}_6\\text{H}_3\\text{Cl}_3) = 181.5$ ⇒ $n = 1000/181.5 = 5.51$ mol. ② البنزين: $m = 5.51\\times78 = 430$ g ⇒ $V = 430/0.879 = 489\\ \\text{cm}^3$. ③ الكلور: $3\\times5.51 = 16.5$ mol ⇒ $V = 405\\ \\text{dm}^3$.",
+   "distractor_notes": [
+    "عُدّ كل جزيء Cl₂ يستبدل ذرتي هيدروجين.",
+    "أُخذت كتلة البنزين 1.00 kg مثل كتلة الناتج.",
+    "ضُربت الكتلة في الكثافة بدل القسمة عليها.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 274-B"
+  },
+  {
+   "stem": "في مختبر لمراقبة الجودة: (1) 0.2400 g من ألكادايين أضافت 1.422 g من البروم، (2) 0.8680 g من ألكين أضافت 2.4800 g من البروم (في الظروف القياسية من الضغط والحرارة). ما صيغتا الهيدروكربونين؟\n\nIn a quality-control laboratory: (1) 0.2400 g of a diolefin attached 1.422 g bromine; (2) 0.8680 g of an olefin attached 2.4800 g bromine (at standard temperature and pressure). What are the formulae of the two hydrocarbons?",
+   "options": [
+    "(1) C₄H₆ · (2) C₂H₄",
+    "(1) C₂H₂ · (2) C₄H₈",
+    "(1) C₄H₆ · (2) C₄H₁₀",
+    "(1) C₄H₆ · (2) C₄H₈"
+   ],
+   "correct_index": 3,
+   "explanation": "① (1) كمية البروم: $n(\\text{Br}_2) = 1.422/160 = 0.008888$ ⇒ $n(\\text{diene}) = 0.004444$ ⇒ $M = 0.2400/0.004444 = 54.0$ ⇒ بالصيغة العامة للدايين CₙH₂ₙ₋₂: $14n - 2 = 54$ ⇒ C₄H₆. ② (2) الألكين يضيف جزيء بروم واحدًا: $n = 2.4800/160 = 0.01550$ ⇒ $M = 0.8680/0.01550 = 56.0$ ⇒ $14n = 56$ ⇒ C₄H₈.",
+   "distractor_notes": [
+    "في (2) قُسمت كتلة البروم على 80 (ذرة) بدل 160، فنقصت الكتلة المولية إلى النصف (28).",
+    "نُسي أن الدايين يضيف جزيئي Br₂، فخرجت $M = 27.0$ وقُرّبت إلى 26.",
+    "الكتلة 56 تُطابق CₙH₂ₙ لا الألكان.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 275"
+  },
+  {
+   "stem": "(1) 1.00 g من ألكين أضاف 350.0 cm³ من كلوريد الهيدروجين في الظروف القياسية. (2) 3.00 g من ألكادايين أضاف 1.64 dm³ من HCl في الظروف العادية. ما الهيدروكربونان؟\n\n(1) 1.00 g of an olefin attached 350.0 cm³ hydrogen chloride in standard state. (2) 3.00 g of a diolefin attached 1.64 dm³ HCl in normal state. Which are the hydrocarbons?",
+   "options": [
+    "(1) C₅H₁₂ · (2) C₆H₁₀",
+    "(1) C₅H₁₀ · (2) C₆H₁₀",
+    "(1) C₅H₁₀ · (2) C₃H₄",
+    "(1) C₅H₁₀ · (2) C₇H₁₂"
+   ],
+   "correct_index": 1,
+   "explanation": "① (1) الألكين يضيف جزيء HCl واحدًا: $n = 0.3500/24.5 = 0.01429$ ⇒ $M = 1.00/0.01429 = 70.0$ ⇒ $14n = 70$ ⇒ C₅H₁₀. ② (2) في الظروف العادية: $n(\\text{HCl}) = 1.64/22.41 = 0.07318$ ⇒ $n(\\text{diene}) = 0.03659$ ⇒ $M = 3.00/0.03659 = 82.0$ ⇒ الدايين: $14n - 2 = 82$ ⇒ C₆H₁₀.",
+   "distractor_notes": [
+    "الألكين صيغته CₙH₂ₙ؛ C₅H₁₂ ألكان كتلته 72.",
+    "",
+    "نُسي أن الدايين يضيف جزيئي HCl، فخرجت $M = 41$ وقُرّبت إلى 40.",
+    "استُعمل الحجم المولاري القياسي 24.5 لغاز في الظروف العادية ($M = 89.6$) ثم قُرّب إلى أقرب دايين (96)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 276"
+  },
+  {
+   "stem": "(1) كُلور 9.188 dm³ من الميثان (ظروف قياسية) فتكوّن 31.875 g من مشتق واحد. (2) بُرّم 3.90 g من البنزين فتكوّن 15.75 g من مشتق بروميّ واحد. (افترض في الحالتين نوعًا واحدًا من المشتقات.) ما المشتقان، وما حجم الكلور المتفاعل في (1) وحجم الناتج الثانوي في (2) (ظروف قياسية)؟\n\n(1) 9.188 dm³ methane (standard state) was chlorinated, giving 31.875 g of a single derivative. (2) 3.90 g benzene was brominated, giving 15.75 g of a single bromine derivative. (Assume only one kind of derivative in each case.) What are the derivatives, what volume of chlorine reacted in (1), and what volume of by-product formed in (2) (standard state)?",
+   "options": [
+    "CH₂Cl₂ · Cl₂ 18.4 dm³ · C₆H₃Br₃ · HBr 3.36 dm³",
+    "CH₂Cl₂ · Cl₂ 9.19 dm³ · C₆H₃Br₃ · HBr 1.23 dm³",
+    "CH₂Cl₂ · Cl₂ 18.4 dm³ · C₆H₃Br₃ · HBr 0 dm³",
+    "CH₂Cl₂ · Cl₂ 18.4 dm³ · C₆H₃Br₃ · HBr 3.68 dm³"
+   ],
+   "correct_index": 3,
+   "explanation": "① (1) $n = 9.188/24.5 = 0.3750$ ⇒ $M = 31.875/0.3750 = 85.0$ ⇒ $16 + 34.5x = 85$ ⇒ $x = 2$: CH₂Cl₂؛ Cl₂ $= 2n$ ⇒ $18.38\\ \\text{dm}^3$. ② (2) $n(\\text{C}_6\\text{H}_6) = 3.90/78 = 0.0500$ ⇒ $M = 15.75/0.0500 = 315$ ⇒ $78 + 79x = 315$ ⇒ $x = 3$: C₆H₃Br₃. ③ HBr $= 3\\times0.0500 = 0.150$ mol ⇒ $V = 3.68\\ \\text{dm}^3$.",
+   "distractor_notes": [
+    "استُعمل الحجم المولاري العادي 22.41 والمطلوب ظروف قياسية.",
+    "عُدّ جزيء هالوجين واحد لكل جزيء ناتج مهما كان عدد ذرات الهالوجين فيه.",
+    "أُهمل HBr الناتج: كل استبدال يُخرج جزيء HBr.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 277"
+  },
+  {
+   "stem": "ثلاثة هيدروكربونات سائلة في مختبر تحليلي، ومع كل منها نتيجة تجربة إضافة كما في الجدول. ما صيغة كل منها، وكم رابطة ثنائية (غير عطرية) في جزيئه؟\n\nThree liquid hydrocarbons in an analytical laboratory, each with the result of an addition experiment as in the table. What is the formula of each, and how many (non-aromatic) double bonds does its molecule contain?",
+   "options": [
+    "(1) C₆H₁₀، 2 · (2) C₇H₁₄، 1 · (3) C₈H₈، 1",
+    "(1) C₆H₁₀، 1 · (2) C₇H₁₆، 0 · (3) C₈H₈، 1",
+    "(1) C₆H₁₀، 1 · (2) C₇H₁₄، 1 · (3) C₈H₈، 1",
+    "(1) C₆H₁₀، 1 · (2) C₇H₁₄، 1 · (3) C₆H₆، 0"
+   ],
+   "correct_index": 2,
+   "explanation": "① (1) C : H $= 7.32 : 12.2 = 3 : 5$ ⇒ C₆H₁₀ ($M = 82$)؛ $1.00/82 = 0.0122$ و$1.95/160 = 0.0122$ ⇒ رابطة واحدة (هكسين حلقي). ② (2) 85.7% ⇒ CₙH₂ₙ؛ $n(\\text{H}_2) = 0.2500/24.5 = 0.01020$ ⇒ $M = 98.0$ ⇒ C₇H₁₄، رابطة واحدة. ③ (3) 92.3% ⇒ CₙHₙ؛ $n(\\text{Br}_2) = 7.69/160 = 0.0481$؛ C₈H₈ ($M = 104$): $5.00/104 = 0.0481$ ⇒ رابطة واحدة خارج الحلقة (ستايرين).",
+   "distractor_notes": [
+    "C₆H₁₀ تحتمل رابطتين، لكن كمية البروم تعطي رابطة واحدة فقط ⇒ حلقة ورابطة (هكسين حلقي).",
+    "نسبة 85.7% تطابق CₙH₂ₙ لا الألكان، والألكان لا يضيف الهيدروجين.",
+    "",
+    "C₆H₆ (البنزين) لا يضيف البروم في الظروف العادية؛ الكمية المضافة تقابل C₈H₈ (الستايرين)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 278",
+   "stimulus": {
+    "headers": [
+     "العينة · Sample",
+     "C (w/w%)",
+     "التجربة · Experiment"
+    ],
+    "rows": [
+     [
+      "(1)",
+      "87.8",
+      "1.00 g + 1.95 g Br₂"
+     ],
+     [
+      "(2)",
+      "85.7",
+      "1.00 g + 250.0 cm³ H₂ (25 °C, 101.3 kPa)"
+     ],
+     [
+      "(3)",
+      "92.3",
+      "5.00 g + 7.69 g Br₂"
+     ]
+    ]
+   }
+  },
+  {
+   "stem": "(1) عند إضافة يوديد الهيدروجين إلى ألكين زادت الكتلة بنسبة 130.5%. (2) أُضيف الكلور إلى ألكادايين حتى التشبع، فكانت كتلة الدايين 22% من كتلة الناتج. ما الهيدروكربونان؟\n\n(1) During hydrogen iodide addition to an olefin the mass increased by 130.5%. (2) Chlorine was added to a diene until saturation; the mass of the diene was 22% of the mass of the product. Which hydrocarbons are they?",
+   "options": [
+    "(1) C₃₀H₆₀ · (2) C₃H₄",
+    "(1) C₇H₁₆ · (2) C₃H₄",
+    "(1) C₇H₁₄ · (2) C₃H₄",
+    "(1) C₇H₁₄ · (2) C₃H₆"
+   ],
+   "correct_index": 2,
+   "explanation": "① (1) الزيادة = كتلة HI: $128/M = 1.305$ ⇒ $M = 98.1$ ⇒ $14n = 98$ ⇒ C₇H₁₄. ② (2) $M/(M + 142) = 0.22$ ⇒ $0.78M = 31.24$ ⇒ $M = 40.1$ ⇒ $14n - 2 = 40$ ⇒ C₃H₄ (بروبادايين).",
+   "distractor_notes": [
+    "عُدّت 130.5% كتلةَ الناتج لا الزيادة: $(M + 128)/M = 1.305$ ⇒ $M = 420$.",
+    "استُعملت للألكين صيغة الألكان CₙH₂ₙ₊₂ وقُرّب $n = 6.86$ إلى 7.",
+    "",
+    "استُعملت للدايين الصيغة CₙH₂ₙ ($M = 40$ لا تطابقها، فقُرّبت إلى 42)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 279"
+  },
+  {
+   "stem": "(1) هيدروكربون مجهول فيه 14.3% هيدروجينًا بالكتلة، وعند إضافة يوديد الهيدروجين إليه زادت الكتلة بنسبة 130.4%. (2) بعد إضافة البروم إلى ألكين أحادي كانت كتلة الناتج 328.6% من كتلة الهيدروكربون، وفي جزيء الناتج مركزان كيراليان. ما الهيدروكربون في (1)، وما الألكين في (2)، وهل له متصاوغ cis/trans؟\n\n(1) An unknown hydrocarbon contains 14.3 w/w% hydrogen; during hydrogen iodide addition its mass increased by 130.4%. (2) After bromine addition to a mono-olefin the mass of the product was 328.6% of the original hydrocarbon, and the product molecule has two chirality centres. What is the hydrocarbon in (1), which olefin is in (2), and does it have a cis–trans isomer?",
+   "options": [
+    "(1) C₇H₁₆ · (2) pent-2-ene · بنت-2-ين · نعم · yes",
+    "(1) C₇H₁₄ · (2) pent-2-ene · بنت-2-ين · نعم · yes",
+    "(1) C₇H₁₄ · (2) pent-2-ene · بنت-2-ين · لا · no",
+    "(1) C₇H₁₄ · (2) pent-1-ene · بنت-1-ين · لا · no"
+   ],
+   "correct_index": 1,
+   "explanation": "① (1) 14.3% H ⇒ CₙH₂ₙ؛ $128/M = 1.304$ ⇒ $M = 98.2$ ⇒ C₇H₁₄. ② (2) $(M + 160)/M = 3.286$ ⇒ $M = 160/2.286 = 70.0$ ⇒ C₅H₁₀. ③ مركزان كيراليان في الناتج ⇒ CH₃–C*HBr–C*HBr–CH₂–CH₃ ⇒ بنت-2-ين، وله متصاوغا cis وtrans.",
+   "distractor_notes": [
+    "نسبة 14.3% H تطابق CₙH₂ₙ؛ في C₇H₁₆ ‏16.0% هيدروجين، والألكان لا يضيف HI.",
+    "",
+    "لكل من ذرتي الرابطة الثنائية مجموعتان مختلفتان (H وألكيل)، فله cis/trans.",
+    "ناتج بنت-1-ين (1,2-ثنائي بروموبنتان) فيه مركز كيرالي واحد."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 280"
+  },
+  {
+   "stem": "اللون الأحمر في الطماطم سببه اللايكوبين (C₄₀H₅₆، مفتوح السلسلة)، و1.00 g منه يضيف 3.88 g من البروم. ورائحة ورق الغار والليمون من الأوسيمين والليمونين، وكلاهما C₁₀H₁₆ (وحدتا أيزوبرين). 1.00 g من الأوسيمين يضيف 3.53 g من البروم، و1.00 g من الليمونين يضيف 2.35 g. يبيّن الشكل كتلة البروم التي يضيفها 1.00 g من C₁₀H₁₆ بدلالة عدد الروابط الثنائية. كم رابطة ثنائية في كل من اللايكوبين والأوسيمين والليمونين، ولماذا يختلف الأخيران؟\n\nThe red colour of tomato is due to lycopene (C₄₀H₅₆, open-chained); 1.00 g of it attaches 3.88 g bromine. The scents of bay leaf and lemon come from ocimene and limonene, both C₁₀H₁₆ (two isoprene units). 1.00 g ocimene attaches 3.53 g bromine and 1.00 g limonene 2.35 g. The figure shows the mass of bromine attached by 1.00 g C₁₀H₁₆ versus the number of double bonds. How many double bonds are in lycopene, ocimene and limonene, and why do the last two differ?",
+   "options": [
+    "13 · 3 · 2 · الليمونين متصاوغ فراغي · stereoisomer",
+    "13 · 3 · 2 · في الليمونين حلقة · limonene has a ring",
+    "13 · 2 · 3 · في الأوسيمين حلقة · ocimene has a ring",
+    "26 · 6 · 4 · في الليمونين حلقة · limonene has a ring"
+   ],
+   "correct_index": 1,
+   "explanation": "① اللايكوبين: $n = 1.00/536 = 0.00187$؛ $n(\\text{Br}_2) = 3.88/160 = 0.0243$ ⇒ $13.0 \\approx 13$ رابطة. ② C₁₀H₁₆: $n = 1.00/136 = 0.00735$؛ الأوسيمين $3.53/160 = 0.0221$ ⇒ 3؛ الليمونين $2.35/160 = 0.0147$ ⇒ 2 (أو من الشكل: 3.53 g عند 3، و2.35 g عند 2). ③ درجة عدم التشبع لـ C₁₀H₁₆ = 3 في الاثنين: الأوسيمين مفتوح (3 روابط)، والليمونين حلقي (حلقة + رابطتان).",
+   "distractor_notes": [
+    "المتصاوغان الفراغيان لهما عدد الروابط نفسه؛ الفرق أن درجة عدم التشبع 3 في الاثنين، وفي الليمونين واحدة منها حلقة.",
+    "",
+    "بُدّل المركّبان: الأقل إضافةً للبروم (2.35 g) هو الحلقي، أي الليمونين.",
+    "قُسمت كتلة البروم على 80 (ذرة Br) بدل 160."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 281",
+   "images": [
+    {
+     "src": "qimg/nasmo/3-02-terpene-bromine.png",
+     "alt": "خط مستقيم يبيّن كتلة البروم التي يضيفها 1.00 g من C10H16 بدلالة عدد الروابط الثنائية: نحو 1.18 g لكل رابطة، و3.53 g عند ثلاث روابط"
+    }
+   ]
+  }
+ ]
+}
