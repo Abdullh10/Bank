@@ -1,6 +1,6 @@
 {
  "meta": {
-  "source": "سؤال نموذجي من مالك المشروع — ترجمة وتكييف",
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
   "lesson": "النقاوة والمردود"
  },
  "questions": [
@@ -30,6 +30,300 @@
      "alt": "جهاز جمع غاز الهيدروجين: حمض HCl يُصب على الألومنيوم في دورق، والغاز يُجمع بإزاحة الماء في مخبار مقلوب"
     }
    ]
+  },
+  {
+   "stem": "يتفاعل 8.50 g من الكالسيوم يحتوي 5.00% بالكتلة من شائبة أكسيد مع حمض الهيدروكلوريك. كم cm³ من الهيدروجين ينطلق في الظروف القياسية؟ (Ca + 2 HCl → CaCl₂ + H₂، والأكسيد لا يطلق غازًا)\n\n8.50 g calcium containing 5.00 w/w% oxide impurity reacts with hydrochloric acid. How many cm³ hydrogen gas in standard state evolves?",
+   "options": [
+    "5210 cm³",
+    "4950 cm³",
+    "4520 cm³",
+    "260 cm³"
+   ],
+   "correct_index": 1,
+   "explanation": "الكالسيوم الفعلي $= 0.950\\times8.50 = 8.08\\ \\text{g} = 0.202\\ \\text{mol} = n(\\text{H}_2)$، وحجمه $= 0.202\\times24.5 = 4.95\\ \\text{dm}^3 = 4950\\ \\text{cm}^3$.",
+   "distractor_notes": [
+    "أُهملت الشائبة (عومل الكالسيوم كأنه نقي).",
+    "",
+    "استُعمل الحجم المولاري للظروف العادية.",
+    "استُعملت نسبة الشائبة بدل نسبة الفلز."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 21.152-A"
+  },
+  {
+   "stem": "ما حجم الغاز المنطلق في الظروف العادية (0 °C) من 15.0 g من كربيد الكالسيوم نقاوته 80% بالكتلة؟ (CaC₂ + 2 H₂O → Ca(OH)₂ + C₂H₂)\n\nWhat volume of gas in normal state evolves from 15.0 g calcium carbide of 80 w/w% purity?",
+   "options": [
+    "4.20 dm³",
+    "5.25 dm³",
+    "4.59 dm³",
+    "1.05 dm³"
+   ],
+   "correct_index": 0,
+   "explanation": "الكربيد النقي $= 0.80\\times15.0 = 12.0\\ \\text{g} = 0.188\\ \\text{mol} = n(\\text{C}_2\\text{H}_2)$، وحجمه $= 0.188\\times22.41 = 4.20\\ \\text{dm}^3$.",
+   "distractor_notes": [
+    "",
+    "أُهملت النقاوة.",
+    "استُعمل الحجم المولاري للظروف القياسية بدل العادية.",
+    "استُعملت نسبة الشوائب."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 21.152-B"
+  },
+  {
+   "stem": "ما حجم غاز ثاني أكسيد الكبريت الناتج في الظروف القياسية من 1.00 kg من البيريت FeS₂ نقاوته 85% بالكتلة؟ (4 FeS₂ + 11 O₂ → 2 Fe₂O₃ + 8 SO₂)\n\nWhat volume of sulfur dioxide gas in standard state evolves from 1.00 kg pyrite of 85 w/w% purity? (4 FeS₂ + 11 O₂ → 2 Fe₂O₃ + 8 SO₂)",
+   "options": [
+    "408 dm³",
+    "317 dm³",
+    "347 dm³",
+    "174 dm³"
+   ],
+   "correct_index": 2,
+   "explanation": "FeS₂ النقي $850\\ \\text{g} = 7.08\\ \\text{mol}$، و$n(\\text{SO}_2) = 2\\times7.08 = 14.2\\ \\text{mol}$، وحجمه $= 347\\ \\text{dm}^3$.",
+   "distractor_notes": [
+    "أُهملت النقاوة.",
+    "استُعمل الحجم المولاري للظروف العادية.",
+    "",
+    "عُدّت نسبة SO₂ إلى FeS₂ 1 : 1."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 21.152-C"
+  },
+  {
+   "stem": "ما حجم الهيدروجين الذي يُخلط مع 1 m³ من النيتروجين في الظروف نفسها، وما حجم الأمونيا المتكونة، إذا كانت المتفاعلات بالنسب الحسابية والمردود 95%؟ (N₂ + 3 H₂ → 2 NH₃)\n\nWhat volume of hydrogen gas should be mixed with 1 m³ nitrogen gas in the same state and what is the volume of ammonia formed if the reactants are in stoichiometric proportion and the yield is 95%? (N₂ + 3 H₂ → 2 NH₃)",
+   "options": [
+    "H₂: 3 m³ · NH₃: 0.95 m³",
+    "H₂: 3 m³ · NH₃: 2 m³",
+    "H₂: 2.85 m³ · NH₃: 1.9 m³",
+    "H₂: 3 m³ · NH₃: 1.9 m³"
+   ],
+   "correct_index": 3,
+   "explanation": "حسب قانون أفوجادرو: $V(\\text{H}_2) = 3\\ \\text{m}^3$، و$V(\\text{NH}_3)$ النظري $2\\ \\text{m}^3$، والفعلي $= 0.95\\times2 = 1.9\\ \\text{m}^3$.",
+   "distractor_notes": [
+    "عُدّت نسبة NH₃ إلى N₂ 1 : 1.",
+    "هذا الحجم النظري؛ لم يُضرب في المردود.",
+    "ضُرب حجم المتفاعل في المردود؛ المتفاعلات تُخلط بالنسب الكاملة.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 21.153-A"
+  },
+  {
+   "stem": "ما حجم الأسيتيلين والهيدروجين الناتجين من التحلل الحراري لـ 800 dm³ من الميثان إذا كانت نسبة التحول 70%؟ (2 CH₄ → C₂H₂ + 3 H₂)\n\nWhat volume of acetylene and hydrogen do we get if the conversion of the pyrolysis of 800 dm³ methane is 70%? (2 CH₄ → C₂H₂ + 3 H₂)",
+   "options": [
+    "C₂H₂: 280 dm³ · H₂: 840 dm³",
+    "C₂H₂: 560 dm³ · H₂: 1680 dm³",
+    "C₂H₂: 280 dm³ · H₂: 420 dm³",
+    "C₂H₂: 400 dm³ · H₂: 1200 dm³"
+   ],
+   "correct_index": 0,
+   "explanation": "يتحول $0.70\\times800 = 560\\ \\text{dm}^3$ من الميثان، فيعطي $560/2 = 280\\ \\text{dm}^3$ C₂H₂ و$560\\times3/2 = 840\\ \\text{dm}^3$ H₂.",
+   "distractor_notes": [
+    "",
+    "لم يُقسم على 2 (كل 2 CH₄ تعطي C₂H₂ واحدًا).",
+    "عُدّت نسبة H₂ إلى CH₄ 3 : 4.",
+    "لم يُضرب في نسبة التحول."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 21.153-B"
+  },
+  {
+   "stem": "ما كتلة حمض الإيثانويك التي تُخلط مع 1.00 kg من الإيثانول (بالنسب الحسابية)، وما كتلة إيثانوات الإيثيل المتكونة إذا كانت نسبة التحول 66.7%؟ (CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O)\n\nWhat mass of acetic acid should be mixed with 1.00 kg ethanol (in stoichiometric proportion) and what mass of ethyl acetate is formed if the conversion is 66.7%?",
+   "options": [
+    "CH₃COOH: 1.30 kg · الإستر: 1.91 kg",
+    "CH₃COOH: 1.30 kg · الإستر: 1.28 kg",
+    "CH₃COOH: 0.870 kg · الإستر: 1.28 kg",
+    "CH₃COOH: 1.00 kg · الإستر: 0.667 kg"
+   ],
+   "correct_index": 1,
+   "explanation": "$n(\\text{C}_2\\text{H}_5\\text{OH}) = 1000/46 = 21.7\\ \\text{mol}$: الحمض $21.7\\times60 = 1300\\ \\text{g}$، والإستر $0.667\\times21.7\\times88 = 1280\\ \\text{g}$.",
+   "distractor_notes": [
+    "لم يُضرب الإستر في نسبة التحول.",
+    "",
+    "ضُرب الحمض في نسبة التحول؛ يُخلط بالنسبة الكاملة.",
+    "عُدّت الكتل متساوية بدل كميات المادة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 21.154-A"
+  },
+  {
+   "stem": "أُذيب 0.500 kg من الفضة في حمض النيتريك المركز، ثم بُخّر المحلول ورُشّحت نترات الفضة المترسبة. ما كتلة الملح إذا كان المردود 93%؟\n\n0.500 kg silver is dissolved in concentrated nitric acid, then by evaporating the solution the deposited silver nitrate is filtered. What is the mass of the salt if the yield is 93%?",
+   "options": [
+    "732 g",
+    "465 g",
+    "846 g",
+    "787 g"
+   ],
+   "correct_index": 0,
+   "explanation": "$n(\\text{Ag}) = 500/108 = 4.63\\ \\text{mol} = n(\\text{AgNO}_3)$ نظريًا، والكتلة الفعلية $= 0.93\\times4.63\\times170 = 732\\ \\text{g}$.",
+   "distractor_notes": [
+    "",
+    "عُدّت كتلة الملح مساوية لكتلة الفضة.",
+    "قُسم على المردود بدل الضرب.",
+    "لم يُضرب في المردود."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 21.154-B"
+  },
+  {
+   "stem": "ما كتلة كربيد الكالسيوم نقاوته 90% التي تتفاعل مع الماء إذا احتجنا 2.000 dm³ من الأسيتيلين في الظروف العادية؟ (CaC₂ + 2 H₂O → Ca(OH)₂ + C₂H₂)\n\nWhat mass of calcium carbide of 90% purity should be reacted with water if we need 2.000 dm³ acetylene in normal state?",
+   "options": [
+    "5.71 g",
+    "6.35 g",
+    "5.14 g",
+    "5.80 g"
+   ],
+   "correct_index": 1,
+   "explanation": "$n(\\text{C}_2\\text{H}_2) = 2.000/22.41 = 0.0892\\ \\text{mol}$ أي $5.71\\ \\text{g}$ CaC₂ نقي، والعينة $= 5.71/0.90 = 6.35\\ \\text{g}$.",
+   "distractor_notes": [
+    "هذه كتلة الكربيد النقي.",
+    "",
+    "ضُرب في النقاوة بدل القسمة عليها.",
+    "استُعمل الحجم المولاري للظروف القياسية."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 21.155-A"
+  },
+  {
+   "stem": "ما حجم الكحول المطلق الذي نسبة الإيثانول فيه 96% بالحجم اللازم لإنتاج 250 cm³ من الإيثيلين في الظروف القياسية؟ (C₂H₅OH → C₂H₄ + H₂O، وكثافة الإيثانول 0.789 g/cm³)\n\nWhat volume of 96 V/V% absolute alcohol is needed to produce 250 cm³ ethylene in standard state? (ρ(ethanol) = 0.789 g/cm³)",
+   "options": [
+    "0.620 cm³",
+    "0.571 cm³",
+    "0.595 cm³",
+    "0.489 cm³"
+   ],
+   "correct_index": 0,
+   "explanation": "$n(\\text{C}_2\\text{H}_4) = 0.250/24.5 = 0.0102\\ \\text{mol}$ = الإيثانول، كتلته $0.469\\ \\text{g}$ وحجمه $0.595\\ \\text{cm}^3$، ومن الكحول 96%: $0.620\\ \\text{cm}^3$.",
+   "distractor_notes": [
+    "",
+    "ضُرب في 0.96 بدل القسمة.",
+    "هذا حجم الإيثانول النقي.",
+    "أُهملت الكثافة (عوملت الكتلة كأنها حجم)."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 21.155-B"
+  },
+  {
+   "stem": "أُذيب 2.00 g من سبيكة خارصين–نحاس في حمض الهيدروكلوريك، فانطلق 375.0 cm³ من الهيدروجين في الظروف القياسية. ما النسبة المئوية بالكتلة للنحاس في السبيكة؟ (Zn + 2 HCl → ZnCl₂ + H₂، والنحاس لا يتفاعل، Zn = 65.4)\n\n2.00 g zinc–copper alloy is dissolved in hydrochloric acid. What is the w/w% of copper in the alloy if 375.0 cm³ hydrogen gas evolves in standard state? (Zn = 65.4)",
+   "options": [
+    "45.3 %",
+    "49.9 %",
+    "51.4 %",
+    "50.1 %"
+   ],
+   "correct_index": 1,
+   "explanation": "$n(\\text{H}_2) = 0.3750/24.5 = 0.0153\\ \\text{mol} = n(\\text{Zn})$، فـ $m(\\text{Zn}) = 1.00\\ \\text{g}$ والنحاس $= 0.999\\ \\text{g}$ أي $49.9\\%$.",
+   "distractor_notes": [
+    "استُعمل الحجم المولاري للظروف العادية.",
+    "",
+    "حُسب الغاز من النحاس بدل الخارصين.",
+    "هذه نسبة الخارصين."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 21.156-A"
+  },
+  {
+   "stem": "أُذيب 1.00 g من مغنيسيوم مؤكسد جزئيًا في حمض الهيدروكلوريك، فانطلق 958.0 cm³ من الغاز في الظروف القياسية. ما النقاوة المئوية؟ (Mg + 2 HCl → MgCl₂ + H₂، وMgO لا يطلق غازًا)\n\n1.00 g partly oxidized magnesium is dissolved in hydrochloric acid. What is the purity in % if 958.0 cm³ gas evolves in standard state?",
+   "options": [
+    "93.8 %",
+    "103 %",
+    "156 %",
+    "6.16 %"
+   ],
+   "correct_index": 0,
+   "explanation": "$n(\\text{H}_2) = 0.9580/24.5 = 0.0391\\ \\text{mol} = n(\\text{Mg})$، فالكتلة $= 0.938\\ \\text{g}$ والنقاوة $93.8\\%$.",
+   "distractor_notes": [
+    "",
+    "استُعمل الحجم المولاري للظروف العادية.",
+    "استُعملت الكتلة المولية لـ MgO.",
+    "هذه نسبة الأكسيد."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 21.156-B"
+  },
+  {
+   "stem": "أُذيب 2.00 g من فضة ملوثة بالنحاس في حمض النيتريك المركز، ثم أُضيف حمض الهيدروكلوريك فترسب 2.52 g من كلوريد الفضة. ما النسبة المئوية بالكتلة للنحاس في العينة؟\n\n2.00 g silver contaminated with copper is dissolved in concentrated nitric acid, then by adding hydrochloric acid 2.52 g silver chloride precipitates. What is the w/w% of copper contamination in our sample?",
+   "options": [
+    "26.0 %",
+    "94.8 %",
+    "44.2 %",
+    "5.17 %"
+   ],
+   "correct_index": 3,
+   "explanation": "$n(\\text{AgCl}) = 2.52/143.5 = 0.0176\\ \\text{mol} = n(\\text{Ag})$، فالفضة $1.90\\ \\text{g}$ والنحاس $0.103\\ \\text{g}$ أي $5.17\\%$.",
+   "distractor_notes": [
+    "طُرحت كتلة العينة من كتلة الراسب مباشرة.",
+    "هذه نسبة الفضة.",
+    "حُسب الراسب كأنه يحوي النحاس.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 21.156-C"
+  },
+  {
+   "stem": "من التحلل الحراري لـ 1.000 m³ من الميثان في الظروف العادية تكوّن الأسيتيلين؛ حُوّل نصفه إلى إيثانول والنصف الآخر إلى حمض الإيثانويك، ثم تفاعل الناتجان فأعطيا 283.0 g من إيثانوات الإيثيل. ما المردود المئوي للعملية كلها؟\n\nBy the pyrolysis of 1.000 m³ methane in normal state acetylene was formed; from one half of it ethanol, from the other half acetic acid was produced. The reaction between these two products gave 283.0 g ethyl acetate. What is the yield percentage for the whole process series?",
+   "options": [
+    "42.3 %",
+    "28.8 %",
+    "31.5 %",
+    "14.4 %"
+   ],
+   "correct_index": 1,
+   "explanation": "$n(\\text{CH}_4) = 1000/22.41 = 44.6\\ \\text{mol}$ → C₂H₂ $22.3\\ \\text{mol}$؛ نصفه إيثانول ونصفه حمض ($11.2\\ \\text{mol}$ لكل منهما)، فالإستر النظري $11.2\\ \\text{mol}$ أي $982\\ \\text{g}$، والمردود $= 283.0/982\\times100 = 28.8\\%$.",
+   "distractor_notes": [
+    "استُعملت الكتلة المولية للحمض بدل الإستر.",
+    "",
+    "استُعمل الحجم المولاري للظروف القياسية.",
+    "أُهمل أن نصف الأسيتيلين فقط يعطي كل مكوّن."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 21.157-A"
+  },
+  {
+   "stem": "عند تكوين يوديد الألومنيوم من 1.00 g من الألومنيوم ويود فائض، تسامى اليود وجزء من الناتج، فحصلنا على 9.82 g من يوديد الألومنيوم. ما المردود المئوي؟ (2 Al + 3 I₂ → 2 AlI₃)\n\nDuring the formation of aluminium iodide from 1.00 g aluminium and excess iodine a certain part of the product and the iodine sublimated. We got 9.82 g aluminium iodide. What is the yield percentage? (2 Al + 3 I₂ → 2 AlI₃)",
+   "options": [
+    "10.2 %",
+    "172 %",
+    "65.0 %",
+    "43.3 %"
+   ],
+   "correct_index": 2,
+   "explanation": "$n(\\text{Al}) = 1.00/27 = 0.0370\\ \\text{mol} = n(\\text{AlI}_3)$، والكتلة النظرية $= 0.0370\\times408 = 15.1\\ \\text{g}$، فالمردود $= 9.82/15.1\\times100 = 65.0\\%$.",
+   "distractor_notes": [
+    "قُسمت كتلة الألومنيوم على كتلة الناتج.",
+    "حُسبت الكتلة المولية لـ AlI₃ بيود واحد (154).",
+    "",
+    "عُدّت نسبة AlI₃ إلى Al 3 : 2."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 21.157-C"
   }
  ]
 }
