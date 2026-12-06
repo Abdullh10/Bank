@@ -1,0 +1,71 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "اختبر نفسك X"
+ },
+ "questions": [
+  {
+   "stem": "(1) 2 WC(s) + 5 O₂ → 2 WO₃(s) + 2 CO₂ ‏(−2391.6)؛ WO₃ + 3 H₂ → W + 3 H₂O(l) ‏(−17.1)؛ C + O₂ → CO₂ ‏(−393.5)؛ 2 H₂ + O₂ → 2 H₂O(l) ‏(−571.6). (2) لأكسيد الكالسيوم: طاقة الشبكة 3524.0، حرارة التكوين −635.1، تسامي Ca ‏192.6، طاقة O=O ‏498.4، وCa(g) → Ca²⁺(g) + 2e⁻ ‏1741.5 kJ/mol. ما حرارة تكوين WO₃ وWC، وحرارة العملية O(g) + 2e⁻ → O²⁻(g)؟\n\n(1) 2 WC(s) + 5 O₂ → 2 WO₃(s) + 2 CO₂ (−2391.6); WO₃ + 3 H₂ → W + 3 H₂O(l) (−17.1); C + O₂ → CO₂ (−393.5); 2 H₂ + O₂ → 2 H₂O(l) (−571.6). (2) For calcium oxide: lattice energy 3524.0, heat of formation −635.1, sublimation of Ca 192.6, O=O bond 498.4, and Ca(g) → Ca²⁺(g) + 2e⁻ 1741.5 kJ/mol. What are ΔfH of WO₃ and WC, and ΔH of O(g) + 2e⁻ → O²⁻(g)?",
+   "options": [
+    "WO₃ −874.5 kJ/mol · WC −72.2 kJ/mol · O²⁻ +705.6 kJ/mol",
+    "WO₃ −1697.7 kJ/mol · WC −895.4 kJ/mol · O²⁻ +705.6 kJ/mol",
+    "WO₃ −840.3 kJ/mol · WC −38 kJ/mol · O²⁻ +705.6 kJ/mol",
+    "WO₃ −840.3 kJ/mol · WC −38 kJ/mol · O²⁻ +456.4 kJ/mol"
+   ],
+   "correct_index": 2,
+   "explanation": "① (1) $\\text{W} + 3\\text{H}_2\\text{O} \\to \\text{WO}_3 + 3\\text{H}_2$ ‏(+17.1) و$3\\text{H}_2 + 1.5\\text{O}_2 \\to 3\\text{H}_2\\text{O}$ ‏(−857.4) ⇒ WO₃ −840.3 kJ/mol. ② $-2391.6 = 2(-840.3) + 2(-393.5) - 2\\Delta_f H(\\text{WC})$ ⇒ WC −38 kJ/mol. ③ (2) $-635.1 = 192.6 + 1741.5 + 249.2 + X - 3524.0$ ⇒ $X = 705.6$ kJ/mol (ماص بشدة؛ ومع ذلك يستقر O²⁻ في الشبكة بفضل طاقتها).",
+   "distractor_notes": [
+    "لم تُعكس معادلة اختزال WO₃.",
+    "استُعملت حرارة 2 H₂O لكل مول ماء (3 × −571.6).",
+    "",
+    "في (2) أُخذت طاقة O=O كاملة بدل نصفها."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY X 1–2"
+  },
+  {
+   "stem": "(1) 2 H₂O₂(l) → 2 H₂O(l) + O₂ ‏(−196 kJ)؛ ΔfH[H₂O(l)] = −286؛ طاقات الروابط: H–H ‏436، O=O ‏500، O–H في H₂O₂ ‏377، O–O في H₂O₂ ‏314 kJ/mol. (2) الأرابينوز C₅H₁₀O₅ متصاوغ بنيوي للرايبوز: 0.5480 g منه تحترق في مسعر فيتحرّر 8.532 kJ بعد تكثف الماء (H₂O(l) ‏−285.8، CO₂ ‏−393.5 kJ/mol). ما حرارة تكوين H₂O₂ من معادلة التفكك ومن طاقات الروابط، وما حرارة تكوين الأرابينوز؟\n\n(1) 2 H₂O₂(l) → 2 H₂O(l) + O₂ (−196 kJ); ΔfH[H₂O(l)] = −286; bond energies: H–H 436, O=O 500, O–H in H₂O₂ 377, O–O in H₂O₂ 314 kJ/mol. (2) Arabinose C₅H₁₀O₅ is a constitution isomer of ribose: 0.5480 g burned in a calorimeter releases 8.532 kJ after the water condenses (H₂O(l) −285.8, CO₂ −393.5 kJ/mol). What is ΔfH of H₂O₂ from the decomposition equation and from bond energies, and what is ΔfH of arabinose?",
+   "options": [
+    "H₂O₂ −376 kJ/mol (تفكك) · −132 kJ/mol (روابط) · arabinose −1061.1 kJ/mol",
+    "H₂O₂ −188 kJ/mol (تفكك) · +245 kJ/mol (روابط) · arabinose −1061.1 kJ/mol",
+    "H₂O₂ −188 kJ/mol (تفكك) · −132 kJ/mol (روابط) · arabinose −1061.1 kJ/mol",
+    "H₂O₂ −188 kJ/mol (تفكك) · −132 kJ/mol (روابط) · arabinose −841.1 kJ/mol"
+   ],
+   "correct_index": 2,
+   "explanation": "① (1) $2\\Delta_f H(\\text{H}_2\\text{O}_2) = 2(-286) + 196$ ⇒ −188 kJ/mol. من الروابط: $\\text{H}_2 + \\text{O}_2 \\to \\text{H–O–O–H}$: $436 + 500 - (2 \\times 377 + 314) = -132$ kJ/mol. ② الفرق: طاقات الروابط تخص الغاز (H₂O₂(g))، والقيمة الأولى للسائل (يُضاف التكثّف)، وطاقات الروابط متوسطات تقريبية. ③ (2) $\\text{C}_5\\text{H}_{10}\\text{O}_5 + 5\\text{O}_2 \\to 5\\text{CO}_2 + 5\\text{H}_2\\text{O(l)}$: $n = 0.00365$ ⇒ $\\Delta_c H = -2335.4$ ⇒ $\\Delta_f H = -1967.5 - 1429 + 2335.4 = -1061.1$ kJ/mol.",
+   "distractor_notes": [
+    "لم تُقسم على 2: المعادلة لمولين من H₂O₂.",
+    "في حساب الروابط عُدّت رابطة O–H واحدة، وفي H₂O₂ رابطتان.",
+    "",
+    "في الأرابينوز استُعملت حرارة بخار الماء، والماء تكثّف."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY X 3–4"
+  },
+  {
+   "stem": "أُحرق تمامًا 1.00 dm³ (ضغط قياسي، 25 °C) من خليط ميثان–بروبان–أكسجين، وبعد إزالة النواتج كان الغاز المتبقي 10% من الحجم الأصلي (يُشعل عود ثقاب متوهجًا)، وتحرّر 11.81 kJ. (ΔfH: CH₄ ‏−75، C₃H₈ ‏−105، CO₂ ‏−394، H₂O(l) ‏−286 kJ/mol) ما التركيب الحجمي للخليط الأصلي، ونسبة فائض الأكسجين؟\n\n1.00 dm³ (standard pressure, 25 °C) of a methane–propane–oxygen mixture was burned completely; after removing the products the remaining gas was 10% of the original (it relights a glowing splint), and 11.81 kJ was liberated. (ΔfH: CH₄ −75, C₃H₈ −105, CO₂ −394, H₂O(l) −286 kJ/mol) What is the V/V% composition of the original mixture and the % oxygen excess?",
+   "options": [
+    "CH₄ 20.0 : C₃H₈ 5.0 : O₂ 75.0 · excess 10.0%",
+    "CH₄ 5.0 : C₃H₈ 20.0 : O₂ 75.0 · excess 15.4%",
+    "CH₄ 20.0 : C₃H₈ 5.0 : O₂ 75.0 · excess 15.4%",
+    "CH₄ 7.93 : C₃H₈ 11.0 : O₂ 81.0 · excess 14.1%"
+   ],
+   "correct_index": 2,
+   "explanation": "① CH₄ + 2 O₂ → CO₂ + 2 H₂O(l): $-394 - 572 + 75 = -891$؛ C₃H₈ + 5 O₂: $-1182 - 1144 + 105 = -2221$ kJ/mol. ② $n = 1.00/24.5 = 0.04082$: $a + b + c = 0.04082$، $c - 2a - 5b = 0.004082$ (المتبقي O₂)، $891a + 2221b = 11.81$ ⇒ 0.00815، 0.00205، 0.0306 mol. ③ الفائض: $0.004082/(2a + 5b) = 15.4\\%$ من الأكسجين المستهلك.",
+   "distractor_notes": [
+    "نُسب المتبقي إلى الحجم الكلي الأصلي، والفائض يُقاس نسبةً إلى الأكسجين المستهلك.",
+    "بُدّل الميثان والبروبان.",
+    "",
+    "استُعملت حرارة الاحتراق مع بخار الماء."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY X 5"
+  }
+ ]
+}

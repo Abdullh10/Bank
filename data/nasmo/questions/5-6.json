@@ -1,0 +1,71 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "اختبر نفسك XI"
+ },
+ "questions": [
+  {
+   "stem": "(1) جير محروق (CaO) خُزّن بعيدًا عن CO₂ لكنه امتص بعض رطوبة الهواء (تحوّل جزء منه إلى Ca(OH)₂)؛ 14.90 g منه تذوب في حمض الهيدروكلوريك فيتحرّر 45.0 kJ. (2) الاحتراق التام لـ 4.50 g من ميثانول–إيثانول يحرّر 121.2 kJ (ماء سائل). (ΔfH: CaO ‏−636، Ca(OH)₂ ‏−987، Ca²⁺(aq) ‏−543، H₂O(l) ‏−286، ميثانول −239، إيثانول −278، CO₂ ‏−394 kJ/mol) ما نسبة الجير المحروق التي تحوّلت إلى Ca(OH)₂ (بالمول)، والنسبة الكتلية للميثانول في (2)؟\n\n(1) Burnt lime (CaO) stored away from CO₂ has partly taken up moisture from the air (partly transformed into Ca(OH)₂); 14.90 g dissolves in hydrochloric acid releasing 45.0 kJ. (2) Complete combustion of 4.50 g methanol–ethanol releases 121.2 kJ (liquid water). (ΔfH: CaO −636, Ca(OH)₂ −987, Ca²⁺(aq) −543, H₂O(l) −286, methanol −239, ethanol −278, CO₂ −394 kJ/mol) What percent of the burnt lime became Ca(OH)₂ (by amount), and what is the w/w% of methanol in (2)?",
+   "options": [
+    "(1) 24.8% · (2) CH₃OH 40.0%",
+    "(1) 20.0% · (2) CH₃OH 48.9%",
+    "(1) 20.0% · (2) CH₃OH 40.0%",
+    "(1) 80.0% · (2) CH₃OH 60.0%"
+   ],
+   "correct_index": 2,
+   "explanation": "① (1) $\\text{CaO} + 2\\text{H}^+ \\to \\text{Ca}^{2+} + \\text{H}_2\\text{O}$: $-543 - 286 + 636 = -193$؛ $\\text{Ca(OH)}_2 + 2\\text{H}^+$: $-543 - 572 + 987 = -128$ kJ/mol. ② $56a + 74b = 14.90$، $193a + 128b = 45.0$ ⇒ CaO 0.200، Ca(OH)₂ 0.0500 mol ⇒ 20.0%. ③ (2) الميثانول: $-394 - 572 + 239 = -727$؛ الإيثانول: $-788 - 858 + 278 = -1368$؛ $32a + 46b = 4.50$، $727a + 1368b = 121.2$ ⇒ 0.0562 و0.0587 mol.",
+   "distractor_notes": [
+    "في (1) أُعطيت النسبة الكتلية لـ Ca(OH)₂ في العينة.",
+    "في (2) أُعطيت النسبة المولية.",
+    "",
+    "أُعطيت نسبة المكوّن الآخر في كلتا الحالتين."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY XI 1–2"
+  },
+  {
+   "stem": "(1) احترق 2.55 g من البيرول C₄H₅N السائل فتحرّر 90.56 kJ، دون سخام أو CO، والماء سائل في النهاية (ΔfH: C₄H₅N(l) ‏+88.4، CO₂ ‏−394.0، H₂O(l) ‏−286.0، NO ‏+90.4، NO₂ ‏+30.5 kJ/mol). (2) البيريت: 4 FeS₂ + 11 O₂ → 2 Fe₂O₃ + 8 SO₂ ‏(−3310)؛ 6 Fe₂O₃ → 4 Fe₃O₄ + O₂ ‏(+466)؛ Fe₃O₄ + 4 H₂ → 3 Fe + 4 H₂O(l) ‏(−26)؛ S + O₂ → SO₂ ‏(−297)؛ 2 H₂ + O₂ → 2 H₂O(l) ‏(−572) kJ/mol. ما ناتج النيتروجين في احتراق البيرول، وما حرارة تكوين FeS₂؟\n\n(1) 2.55 g liquid pyrrole C₄H₅N burned releasing 90.56 kJ, with no soot or CO, the water liquid at the end (ΔfH: C₄H₅N(l) +88.4, CO₂ −394.0, H₂O(l) −286.0, NO +90.4, NO₂ +30.5 kJ/mol). (2) Pyrite: 4 FeS₂ + 11 O₂ → 2 Fe₂O₃ + 8 SO₂ (−3310); 6 Fe₂O₃ → 4 Fe₃O₄ + O₂ (+466); Fe₃O₄ + 4 H₂ → 3 Fe + 4 H₂O(l) (−26); S + O₂ → SO₂ (−297); 2 H₂ + O₂ → 2 H₂O(l) (−572) kJ/mol. What nitrogen product forms when pyrrole burns, and what is ΔfH of FeS₂?",
+   "options": [
+    "N₂ (ΔcH = −2379.4 kJ/mol) · FeS₂ −100.3 kJ/mol",
+    "NO (ΔcH = −2289 kJ/mol) · FeS₂ −178 kJ/mol",
+    "N₂ (ΔcH = −2379.4 kJ/mol) · FeS₂ −178 kJ/mol",
+    "N₂ (ΔcH = −2379.4 kJ/mol) · FeS₂ −1833 kJ/mol"
+   ],
+   "correct_index": 2,
+   "explanation": "① (1) $n = 2.55/67 = 0.0381$ ⇒ $\\Delta_c H = -2379.4$ kJ/mol. مع N₂: $4(-394) + 2.5(-286) - 88.4 = -2379.4$ ✓؛ مع NO: $-2289$ ✗. ② $\\text{C}_4\\text{H}_5\\text{N} + \\tfrac{21}{4}\\text{O}_2 \\to 4\\text{CO}_2 + \\tfrac52\\text{H}_2\\text{O(l)} + \\tfrac12\\text{N}_2$. ③ (2) Fe₃O₄: $3\\text{Fe} + 2\\text{O}_2$ = عكس (3) + 2×(5): $+26 - 1144 = -1118$؛ Fe₂O₃: $6x = 4(-1118) - 466$ ⇒ $-823$؛ FeS₂: $4y = 2(-823) + 8(-297) + 3310$ ⇒ $-178$ kJ/mol.",
+   "distractor_notes": [
+    "في Fe₂O₃ أُضيفت حرارة المعادلة الثانية بدل طرحها.",
+    "افتُرض أن النيتروجين يتأكسد إلى NO؛ عندها تكون الحرارة 2289 لا 2379.4 المقيسة.",
+    "",
+    "لم تُعكس معادلة احتراق البيريت."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY XI 3–4"
+  },
+  {
+   "stem": "خُلط 0.01 mol من غاز هيدروكربوني مع تسعة أضعاف حجمه من الأكسجين (الظروف نفسها) وأُشعل. بعد التفاعل (في الظروف الأصلية): تحرّر 27.1 kJ، وحجم الخليط الغازي اللامائي 70% من حجم خليط الهيدروكربون والأكسجين، وقلّ إلى 3/7 منه بعد KOH. (H₂O(l) ‏−286، CO₂ ‏−394 kJ/mol) ما الهيدروكربون، وما حرارة تكوينه؟\n\n0.01 mol of a gaseous hydrocarbon was mixed with nine times its volume of oxygen (same conditions) and lit. After the reaction (original conditions): 27.1 kJ was liberated, the anhydrous gas volume was 70% of the hydrocarbon–oxygen mixture, and it fell to 3/7 of that after KOH. (H₂O(l) −286, CO₂ −394 kJ/mol) Which hydrocarbon was burned, and what is its heat of formation?",
+   "options": [
+    "C₄H₈ · +10 kJ/mol",
+    "C₄H₈ · −10 kJ/mol",
+    "C₄H₈ · −2710 kJ/mol",
+    "C₄H₁₀ · −296 kJ/mol"
+   ],
+   "correct_index": 1,
+   "explanation": "① الأصل 0.10 mol؛ بعد التفاعل 0.070 mol (CO₂ + O₂)؛ بعد KOH $\\tfrac37 \\times 0.070 = 0.030$ O₂ ⇒ CO₂ 0.040 ⇒ 4 C. ② O₂ المستهلك $0.090 - 0.030 = 0.060$ ⇒ لكل مول 6 = $4 + y/4$ ⇒ $y = 8$ ⇒ C₄H₈. ③ $\\Delta_c H = -27.1/0.01 = -2710$؛ $\\Delta_f H = 4(-394) + 4(-286) + 2710 = -10$ kJ/mol.",
+   "distractor_notes": [
+    "عُكست الإشارة: $\\Delta_f H = \\Sigma\\Delta_f H(\\text{نواتج}) - \\Delta_c H$.",
+    "",
+    "أُعطيت حرارة الاحتراق لكل مول بدل حرارة التكوين.",
+    "افتُرض أن الهيدروكربون مشبع (CₙH₂ₙ₊₂) دون حساب الهيدروجين من الأكسجين المستهلك."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY XI 5"
+  }
+ ]
+}
