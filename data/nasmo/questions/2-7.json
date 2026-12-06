@@ -1,0 +1,326 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "مخاليط الغازات العضوية 2"
+ },
+ "questions": [
+  {
+   "stem": "في مختبر لمراقبة جودة الغازات الصناعية تُعيَّن نسبة المركّبات غير المشبعة بحجم الهيدروجين اللازم لإشباعها (الحجوم في الظروف نفسها): (1) 10.0 cm³ من خليط الإيثان والإيثين تحتاج 3.0 cm³ من H₂، (2) 10.0 cm³ من خليط البروبان والبروبين تضيف 4.0 cm³ من H₂، (3) خليط الإيثان والإيثاين يحتاج حجمًا من H₂ يساوي حجمه. ما نسبة المركّب غير المشبع في كل خليط؟\n\nIn an industrial-gas quality laboratory the unsaturated content is found from the hydrogen needed for saturation (volumes in the same state): (1) 10.0 cm³ of ethane–ethene needs 3.0 cm³ H₂; (2) 10.0 cm³ of propane–propene adds 4.0 cm³ H₂; (3) an ethane–ethyne mixture needs a volume of H₂ equal to its own. What is the percentage of the unsaturated compound in each mixture?",
+   "options": [
+    "(1) C₂H₄ 70.0% · (2) C₃H₆ 60.0% · (3) C₂H₂ 50.0%",
+    "(1) C₂H₄ 15.0% · (2) C₃H₆ 20.0% · (3) C₂H₂ 25.0%",
+    "(1) C₂H₄ 30.0% · (2) C₃H₆ 40.0% · (3) C₂H₂ 100%",
+    "(1) C₂H₄ 30.0% · (2) C₃H₆ 40.0% · (3) C₂H₂ 50.0%"
+   ],
+   "correct_index": 3,
+   "explanation": "① الألكان لا يتفاعل مع H₂؛ الألكين يضيف H₂ واحدًا، والألكاين اثنين. ② (1) $V(\\text{C}_2\\text{H}_4) = 3.0$ ⇒ 30.0%؛ (2) $V(\\text{C}_3\\text{H}_6) = 4.0$ ⇒ 40.0%. ③ (3) $2y = 1$ لكل حجم من الخليط ⇒ $y(\\text{C}_2\\text{H}_2) = 0.50$.",
+   "distractor_notes": [
+    "حُسبت نسبة المركّب المشبع بدل غير المشبع.",
+    "افتُرض أن كل جزيء غير مشبع يضيف جزيئين من H₂ في الحالات كلها.",
+    "أُخذ الإيثاين يضيف جزيء H₂ واحدًا (والصحيح اثنان: C₂H₂ + 2 H₂ → C₂H₆).",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 236"
+  },
+  {
+   "stem": "في مصنع للمطاط الصناعي يُحلَّل غازان: (1) 10.0 cm³ من خليط الإيثين والبيوتاديين (C₄H₆) تحتاج 12.0 cm³ من H₂ للإشباع، (2) 15.0 cm³ من خليط البيوتين والبيوتاديين تضيف 16.0 cm³ من الكلور (الحجوم في الظروف نفسها). ما نسبة البيوتاديين في كل خليط؟\n\nIn a synthetic-rubber plant two gases are analysed: (1) 10.0 cm³ of an ethene–butadiene (C₄H₆) mixture needs 12.0 cm³ H₂ for saturation; (2) 15.0 cm³ of a butene–butadiene mixture adds 16.0 cm³ chlorine (volumes in the same state). What is the percentage of butadiene in each mixture?",
+   "options": [
+    "(1) 20.0% · (2) 6.67%",
+    "(1) 80.0% · (2) 93.3%",
+    "(1) 100% · (2) 100%",
+    "(1) 60.0% · (2) 53.3%"
+   ],
+   "correct_index": 0,
+   "explanation": "① الإيثين والبيوتين فيهما رابطة ثنائية واحدة؛ البيوتاديين CH₂=CH–CH=CH₂ فيه رابطتان فيضيف جزيئين. ② (1) $e + b = 10.0$ و$e + 2b = 12.0$ ⇒ $b = 2.0$ أي 20.0%. ③ (2) $x + y = 15.0$ و$x + 2y = 16.0$ ⇒ $y = 1.0$ أي $6.67\\%$.",
+   "distractor_notes": [
+    "",
+    "حُسبت نسبة المكوّن الآخر (الإيثين أو البيوتين).",
+    "أُخذ البيوتاديين يضيف جزيئًا واحدًا (وفيه رابطتان ثنائيتان).",
+    "قُسم حجم H₂ (أو Cl₂) على 2 دون طرح نصيب المكوّن الآخر."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 237"
+  },
+  {
+   "stem": "أُضيف محفّز بلاتين إلى خليطين: (1) خليط إيثين وهيدروجين فنقص حجمه إلى النصف (التفاعل تام)، (2) 20.0 cm³ من خليط البروبين والهيدروجين فصار حجمه 12.0 cm³ (الحجوم في الظروف نفسها). ما نسبة الألكين في كل خليط؟\n\nPlatinum catalyst was added to two mixtures: (1) an ethene–hydrogen mixture, whose volume fell to half (complete reaction); (2) 20.0 cm³ of a propene–hydrogen mixture, whose volume became 12.0 cm³ (volumes in the same state). What is the percentage of the alkene in each mixture?",
+   "options": [
+    "(1) 50.0% · (2) 60.0%",
+    "(1) 50.0% · (2) 40.0%",
+    "(1) 33.3% · (2) 26.7% أو · or 73.3%",
+    "(1) 50.0% · (2) 40.0% أو · or 60.0%"
+   ],
+   "correct_index": 3,
+   "explanation": "① في الهدرجة بالبلاتين يقل حجم الغاز بمقدار حجم H₂ المستهلك (C₂H₄ + H₂ → C₂H₆: حجمان ← حجم)، والكتلة محفوظة فـ $\\bar{M}_1 V_1 = \\bar{M}_2 V_2$. ② (1) النقص 0.50 = الإيثين المتفاعل = H₂ المتفاعل، ولا يبقى منهما شيء ⇒ 50.0% لكل منهما. ③ (2) النقص $20.0 - 12.0 = 8.0$ ⇒ تفاعل 8.0 من البروبين و8.0 من H₂، والباقي 4.0 فائض من أحدهما ⇒ البروبين 8.0 (40.0%) أو 12.0 (60.0%). ④ للمسألة حلّان: الفائض قد يكون الهيدروجين أو المركّب غير المشبع.",
+   "distractor_notes": [
+    "أُهمل الحل الذي يكون فيه الهيدروجين فائضًا.",
+    "أُهمل الحل الذي يكون فيه البروبين فائضًا.",
+    "عومل التفاعل كأن الحجم ينقص بمقدار حجمي المتفاعلين معًا.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 238"
+  },
+  {
+   "stem": "في مصفاة يُنقّى تيار من الإيثان والإيثين والهيدروجين بمروره على محفّز بلاتين. يبيّن الشكل نتيجة القياس (الحجوم في الظروف نفسها). ما التركيب الحجمي للتيار الأصلي؟\n\nIn a refinery a stream of ethane, ethene and hydrogen is purified by passing over a platinum catalyst. The figure shows the measured result (volumes in the same state). What is the percentage by volume composition of the original stream?",
+   "options": [
+    "C₂H₆ 40.0% · C₂H₄ 20.0% · H₂ 40.0%",
+    "C₂H₆ 40.0% · C₂H₄ 40.0% · H₂ 20.0%",
+    "C₂H₆ 55.0% · C₂H₄ 20.0% · H₂ 25.0%",
+    "C₂H₆ 60.0% · C₂H₄ 20.0% · H₂ 20.0%"
+   ],
+   "correct_index": 0,
+   "explanation": "① في الهدرجة بالبلاتين يقل حجم الغاز بمقدار حجم H₂ المستهلك (C₂H₄ + H₂ → C₂H₆: حجمان ← حجم)، والكتلة محفوظة فـ $\\bar{M}_1 V_1 = \\bar{M}_2 V_2$. ② النقص 0.20 ⇒ تفاعل 0.20 من C₂H₄ و0.20 من H₂ وتكوّن 0.20 من C₂H₆. ③ الغاز الباقي 0.80 و$\\bar{M}_2 = 0.7188\\times32 = 23.0$: لو بقي C₂H₄ لزاد $\\bar{M}$ على 28، فالباقي C₂H₆ وH₂: $30E + 2(0.80 - E) = 0.80\\times23.0$ ⇒ $E = 0.600$. ④ الأصلي: C₂H₆ $= 0.600 - 0.20 = 0.400$، C₂H₄ $= 0.20$، H₂ $= 0.200 + 0.20 = 0.400$.",
+   "distractor_notes": [
+    "",
+    "بُدّل الإيثين والهيدروجين.",
+    "افتُرض أن الكتلة المولية لا تتغير بالتفاعل، فطُبّقت 23.0 g/mol على الخليط الأصلي.",
+    "هذا تركيب الغاز بعد التفاعل (نُسي أن 0.20 من الإيثان تكوّن من الإيثين)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 239-A",
+   "images": [
+    {
+     "src": "qimg/nasmo/2-07-hydrogenation-pt.png",
+     "alt": "مخطط: خليط من C₂H₆ وC₂H₄ وH₂ حجمه 100% يمر على محفّز بلاتين فيتفاعل تفاعلًا تامًا، وبعده يصبح الحجم 80.0% والكثافة النسبية للغاز إلى الأكسجين 0.7188"
+    }
+   ]
+  },
+  {
+   "stem": "مُرّر خليط آخر من الإيثان والإيثين والهيدروجين على محفّز بلاتين، فصار حجمه 90% من الأصلي (في الظروف نفسها)، والكثافة النسبية للغاز الناتج إلى الأكسجين 0.9375. ما التركيب الحجمي للخليط الأصلي، وماذا يدل عليه الغاز الناتج؟\n\nAnother ethane–ethene–hydrogen mixture was passed over platinum catalyst; its volume became 90% of the original (same state), and the relative density of the gas formed referred to oxygen is 0.9375. What is the percentage by volume composition of the original mixture, and what does the product gas indicate?",
+   "options": [
+    "C₂H₆ 90.0% · C₂H₄ 10.0% · H₂ 0% · الناتج إيثان نقي · pure ethane",
+    "C₂H₆ 80.0% · C₂H₄ 10.0% · H₂ 10.0% · الناتج إيثان نقي · pure ethane",
+    "C₂H₆ 80.0% · C₂H₄ 10.0% · H₂ 10.0% · فيه H₂ فائض · contains excess H₂",
+    "C₂H₆ 70.0% · C₂H₄ 10.0% · H₂ 20.0% · الناتج إيثان نقي · pure ethane"
+   ],
+   "correct_index": 1,
+   "explanation": "① في الهدرجة بالبلاتين يقل حجم الغاز بمقدار حجم H₂ المستهلك (C₂H₄ + H₂ → C₂H₆: حجمان ← حجم)، والكتلة محفوظة فـ $\\bar{M}_1 V_1 = \\bar{M}_2 V_2$. ② $\\bar{M}_2 = 0.9375\\times32 = 30.0\\ \\text{g/mol}$ = كتلة C₂H₆، فالغاز الناتج إيثان نقي (التفاعل حسابي تمامًا). ③ النقص 0.10 ⇒ C₂H₄ $= 0.10$ وH₂ $= 0.10$، والإيثان الأصلي $0.90 - 0.10 = 0.80$.",
+   "distractor_notes": [
+    "هذا الغاز بعد التفاعل لا الخليط الأصلي، وفيه طُرح الهيدروجين المتفاعل من الإيثان.",
+    "",
+    "الكتلة المولية 30.0 g/mol تساوي كتلة الإيثان تمامًا، فلا فائض.",
+    "افتُرض أن النقص 10% هو مجموع الإيثين والهيدروجين المتفاعلين."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 239-B"
+  },
+  {
+   "stem": "خليط من الإيثان والإيثاين والهيدروجين كثافته النسبية إلى الهيدروجين 11.6، مُرّر على محفّز بلاتين فصار حجمه 80% من الأصلي (في الظروف نفسها)، ولم يبقَ فيه هيدروجين. ما تركيب الخليط الأصلي، وما الكتلة المولية المتوسطة للخليط الناتج؟\n\nA mixture of ethane, ethyne and hydrogen with a relative density referred to hydrogen of 11.6 was passed over platinum catalyst; its volume became 80% of the original (same state) and no hydrogen remained. What is the composition of the original mixture, and the average molar mass of the mixture formed?",
+   "options": [
+    "C₂H₆ 40.0% · C₂H₂ 40.0% · H₂ 20.0% · 29.0 g/mol",
+    "C₂H₆ 50.0% · C₂H₂ 30.0% · H₂ 20.0% · 29.0 g/mol",
+    "C₂H₆ 50.0% · C₂H₂ 30.0% · H₂ 20.0% · 23.2 g/mol",
+    "C₂H₆ 60.0% · C₂H₂ 20.0% · H₂ 0% · 29.0 g/mol"
+   ],
+   "correct_index": 1,
+   "explanation": "① في الهدرجة بالبلاتين يقل حجم الغاز بمقدار حجم H₂ المستهلك (C₂H₄ + H₂ → C₂H₆: حجمان ← حجم)، والكتلة محفوظة فـ $\\bar{M}_1 V_1 = \\bar{M}_2 V_2$. والإيثاين يضيف 2 H₂ (C₂H₂ + 2 H₂ → C₂H₆). ② $\\bar{M}_1 = 11.6\\times2 = 23.2$، و$\\bar{M}_2 = 23.2/0.80 = 29.0\\ \\text{g/mol}$. ③ النقص 0.20 = H₂ المستهلك (لم يبقَ H₂) ⇒ H₂ $= 0.20$ والإيثاين المتفاعل $0.10$. ④ الناتج 0.80 من C₂H₆ وC₂H₂ الفائض: $30E + 26(0.80 - E) = 0.80\\times29.0$ ⇒ $E = 0.600$؛ الأصلي: C₂H₆ $= 0.500$، C₂H₂ $= 0.300$.",
+   "distractor_notes": [
+    "أُخذ الإيثاين يضيف جزيء H₂ واحدًا، فعُدّ الإيثاين المتفاعل 0.20 بدل 0.10.",
+    "",
+    "افتُرض أن الكتلة المولية المتوسطة لا تتغير، مع أن عدد المولات نقص والكتلة محفوظة.",
+    "هذا تركيب الغاز الناتج لا الأصلي."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 240-A"
+  },
+  {
+   "stem": "كتلة 61.25 dm³ من خليط الإيثان والإيثاين والهيدروجين 32.00 g في الظروف القياسية. أُضيف محفّز بلاتين فصار الحجم 80% من الأصلي (في الظروف نفسها). ما تركيب الخليط الأصلي، وما الكتلة المولية المتوسطة للخليط الناتج؟\n\n61.25 dm³ of an ethane–ethyne–hydrogen mixture has a mass of 32.00 g in standard state. Platinum catalyst was added and the volume became 80% of the original (same state). What is the composition of the original mixture, and the average molar mass of the mixture formed?",
+   "options": [
+    "C₂H₆ 20.0% · C₂H₂ 20.0% · H₂ 60.0% · 16.0 g/mol",
+    "C₂H₆ 26.1% · C₂H₂ 10.0% · H₂ 63.9% · 14.6 g/mol",
+    "C₂H₆ 30.0% · C₂H₂ 10.0% · H₂ 60.0% · 16.0 g/mol",
+    "C₂H₆ 50.0% · C₂H₂ 0% · H₂ 50.0% · 16.0 g/mol"
+   ],
+   "correct_index": 2,
+   "explanation": "① $n = 61.25/24.5 = 2.500\\ \\text{mol}$، فـ $\\bar{M}_1 = 32.00/2.500 = 12.8$، و$\\bar{M}_2 = 12.8/0.80 = 16.0\\ \\text{g/mol}$. ② النقص 0.20 = H₂ المستهلك ⇒ C₂H₂ المتفاعل 0.10. لو بقي C₂H₂ لكان $\\bar{M}_2 > 26$، فالفائض H₂ والإيثاين تفاعل كله. ③ الناتج: $30E + 2(0.80 - E) = 0.80\\times16.0$ ⇒ $E = 0.400$ وH₂ $= 0.400$؛ الأصلي: C₂H₆ $0.300$، C₂H₂ 0.10، H₂ $0.600$.",
+   "distractor_notes": [
+    "أُخذ الإيثاين يضيف جزيء H₂ واحدًا.",
+    "حُسبت كمية المادة بالحجم المولاري العادي 22.41 dm³/mol.",
+    "",
+    "هذا تركيب الغاز الناتج لا الأصلي."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 240-B"
+  },
+  {
+   "stem": "مُرّر خليط من الإيثان والبروبين والهيدروجين على محفّز بلاتين، فصار حجمه 80% من الأصلي (في الظروف نفسها)، والكثافة النسبية للغاز الناتج إلى الهيدروجين 11.5. ما تركيب الخليط الأصلي، وما كتلته المولية المتوسطة؟\n\nA mixture of ethane, propene and hydrogen was passed over platinum catalyst; its volume became 80% of the original (same state), and the relative density of the gas formed referred to hydrogen is 11.5. What is the composition of the original mixture and its average molar mass?",
+   "options": [
+    "C₂H₆ 30.0% · C₃H₆ 20.0% · H₂ 50.0% · 23.0 g/mol",
+    "C₂H₆ 50.0% · C₃H₆ 20.0% · H₂ 30.0% · 18.4 g/mol",
+    "C₂H₆ 30.0% · C₃H₆ 20.0% · H₂ 30.0% · 18.4 g/mol",
+    "C₂H₆ 30.0% · C₃H₆ 20.0% · H₂ 50.0% · 18.4 g/mol"
+   ],
+   "correct_index": 3,
+   "explanation": "① في الهدرجة بالبلاتين يقل حجم الغاز بمقدار حجم H₂ المستهلك (C₂H₄ + H₂ → C₂H₆: حجمان ← حجم)، والكتلة محفوظة فـ $\\bar{M}_1 V_1 = \\bar{M}_2 V_2$. ② النقص 0.20 ⇒ تفاعل 0.20 من C₃H₆ و0.20 من H₂ وتكوّن 0.20 من C₃H₈. (افتراض بقاء C₃H₆ يعطي إيثانًا سالبًا، فالفائض H₂.) ③ $\\bar{M}_2 = 23.0$: $30e + 44\\times0.20 + 2h = 0.80\\times23.0 = 18.4$ مع $e + h = 0.60$ ⇒ $e = 0.300$ و$h = 0.300$. ④ الأصلي: C₂H₆ $30.0%$، C₃H₆ 20.0%، H₂ $50.0%$؛ و$\\bar{M}_1 = 0.80\\times23.0 = 18.4\\ \\text{g/mol}$.",
+   "distractor_notes": [
+    "افتُرض أن الكتلة المولية لا تتغير بالتفاعل.",
+    "بُدّل الإيثان والهيدروجين.",
+    "نُسي أن 0.20 من H₂ تفاعل (هذا H₂ الباقي فقط) فلا يكتمل المجموع 100%.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 241-A"
+  },
+  {
+   "stem": "أُضيف محفّز بلاتين إلى 25.0 cm³ من خليط الإيثان والبروبين والهيدروجين، فصار الحجم بعد التفاعل 15 cm³ (في الظروف الأصلية)، وكثافة الغاز الناتج 1.51 g/dm³ في الظروف القياسية. ما تركيب الخليط الأصلي، وما كتلته المولية المتوسطة؟\n\nPlatinum catalyst was added to 25.0 cm³ of an ethane–propene–hydrogen mixture; after reaction the volume was 15 cm³ (original state), and the density of the gas formed was 1.51 g/dm³ in standard state. What is the composition of the original mixture and its average molar mass?",
+   "options": [
+    "C₂H₆ 8.23% · C₃H₆ 40.0% · H₂ 51.8% · 20.3 g/mol",
+    "C₂H₆ 25.0% · C₃H₈ 66.7% · H₂ 8.35% · 37.0 g/mol",
+    "C₂H₆ 15.0% · C₃H₆ 40.0% · H₂ 45.0% · 22.2 g/mol",
+    "C₂H₆ 15.0% · C₃H₆ 40.0% · H₂ 45.0% · 37.0 g/mol"
+   ],
+   "correct_index": 2,
+   "explanation": "① في الهدرجة بالبلاتين يقل حجم الغاز بمقدار حجم H₂ المستهلك (C₂H₄ + H₂ → C₂H₆: حجمان ← حجم)، والكتلة محفوظة فـ $\\bar{M}_1 V_1 = \\bar{M}_2 V_2$. ② النقص $25.0 - 15 = 10$ ⇒ تفاعل 10 من C₃H₆ و10 من H₂ وتكوّن 10 من C₃H₈؛ و$\\bar{M}_2 = 1.51\\times24.5 = 37.0\\ \\text{g/mol}$. ③ الناتج: $30e + 44\\times10 + 2h = 15\\times37.0$ مع $e + h = 5$ ⇒ $e = 3.75$ و$h = 1.25\\ \\text{cm}^3$. ④ الأصلي: C₂H₆ $3.75$ ($15.0%$)، C₃H₆ 10 (40.0%)، H₂ $11.3$ ($45.0%$)، و$\\bar{M}_1 = 37.0\\times15/25 = 22.2$.",
+   "distractor_notes": [
+    "حُسبت الكتلة المولية بالحجم المولاري العادي 22.41 dm³/mol.",
+    "هذا تركيب الغاز الناتج.",
+    "",
+    "هذه الكتلة المولية للغاز الناتج لا الأصلي."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 241-B"
+  },
+  {
+   "stem": "مُرّر خليط من الإيثين والبيوتان والهيدروجين على محفّز بلاتين، فصار حجمه ثلاثة أرباع الأصلي (في الظروف نفسها)، والكثافة النسبية للغاز الناتج إلى الهواء ($M_\\text{air} = 29$ g/mol) 1.292. ما التركيب الممكن للخليط الأصلي؟\n\nAn ethene–butane–hydrogen mixture was passed over platinum catalyst; its volume became three-quarters of the original (same state), and the relative density of the gas formed referred to air ($M_\\text{air} = 29$ g/mol) is 1.292. What are the possible compositions of the original mixture?",
+   "options": [
+    "C₂H₄ 53.0% · C₄H₁₀ 22.0% · H₂ 25.0% · فقط · only",
+    "C₂H₄ 25.0% · C₄H₁₀ 35.0% · H₂ 40.0% · أو · or · C₂H₄ 53.0% · C₄H₁₀ 22.0% · H₂ 25.0%",
+    "C₂H₄ 25.0% · C₄H₁₀ 35.0% · H₂ 40.0% · فقط · only",
+    "C₂H₄ 25.0% · C₄H₁₀ 51.7% · H₂ 23.3% · أو · or · C₂H₄ 21.8% · C₄H₁₀ 53.2% · H₂ 25.0%"
+   ],
+   "correct_index": 1,
+   "explanation": "① في الهدرجة بالبلاتين يقل حجم الغاز بمقدار حجم H₂ المستهلك (C₂H₄ + H₂ → C₂H₆: حجمان ← حجم)، والكتلة محفوظة فـ $\\bar{M}_1 V_1 = \\bar{M}_2 V_2$. ② $\\bar{M}_2 = 1.292\\times29 = 37.47$، و$\\bar{M}_1 = 0.75\\times37.47 = 28.10$؛ النقص 0.25 ⇒ تكوّن 0.25 من C₂H₆. ③ H₂ فائض: $58b + 2h = 28.10 - 7.5$ و$b + h = 0.50$ ⇒ $b = 0.350$ ⇒ C₂H₄ 25.0%، C₄H₁₀ $35.0%$، H₂ $40.0%$. ④ C₂H₄ فائض: $58b + 28e = 20.60$ و$b + e = 0.50$ ⇒ $b = 0.220$ ⇒ C₂H₄ $53.0%$، C₄H₁₀ $22.0%$، H₂ 25.0%. ⑤ للمسألة حلّان: الفائض قد يكون الهيدروجين أو المركّب غير المشبع.",
+   "distractor_notes": [
+    "أُهمل الحل الذي يكون فيه الهيدروجين فائضًا.",
+    "",
+    "أُهمل الحل الذي يكون فيه الإيثين فائضًا.",
+    "افتُرض أن الكتلة المولية لا تتغير بالتفاعل (طُبّقت 37.5 g/mol على الخليط الأصلي)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 241-C"
+  },
+  {
+   "stem": "كتلة 61.25 dm³ من خليط البروبان والإيثين والهيدروجين 69.00 g في الظروف القياسية. أُضيف محفّز بلاتين إلى 150 cm³ من هذا الخليط فصار حجمه 120 cm³ (في الظروف الأصلية). ما التركيب الممكن للخليط الأصلي، وما الكتلة المولية المتوسطة للخليط الناتج؟\n\n61.25 dm³ of a propane–ethene–hydrogen mixture has a mass of 69.00 g in standard state. Platinum catalyst was added to 150 cm³ of this mixture and its volume became 120 cm³ (original state). What are the possible compositions of the original mixture, and the average molar mass of the mixture formed?",
+   "options": [
+    "C₃H₈ 30.0% · C₂H₄ 30.0% · H₂ 0% · أو · or · C₃H₈ 48.6% · C₂H₄ 0% · H₂ 11.4% · 34.5 g/mol",
+    "C₃H₈ 30.0% · C₂H₄ 50.0% · H₂ 20.0% · فقط · only · 34.5 g/mol",
+    "C₃H₈ 30.0% · C₂H₄ 50.0% · H₂ 20.0% · أو · or · C₃H₈ 48.6% · C₂H₄ 20.0% · H₂ 31.4% · 34.5 g/mol",
+    "C₃H₈ 30.0% · C₂H₄ 50.0% · H₂ 20.0% · أو · or · C₃H₈ 48.6% · C₂H₄ 20.0% · H₂ 31.4% · 27.6 g/mol"
+   ],
+   "correct_index": 2,
+   "explanation": "① $n = 61.25/24.5 = 2.500$ ⇒ $\\bar{M}_1 = 69.00/2.500 = 27.6$؛ النقص $30/150 = 0.20$ ⇒ $\\bar{M}_2 = 27.6/0.80 = 34.5\\ \\text{g/mol}$. ② تفاعل 0.20 من C₂H₄ و0.20 من H₂ وتكوّن 0.20 من C₂H₆؛ الباقي $44p + M_xy = 27.6 - 6.0 = 21.6$ مع $p + y = 0.60$. ③ C₂H₄ فائض ($M = 28$): $p = 0.300$ ⇒ C₃H₈ $30.0%$، C₂H₄ $50.0%$، H₂ 20.0%. ④ H₂ فائض ($M = 2$): $p = 0.486$ ⇒ C₃H₈ $48.6%$، C₂H₄ 20.0%، H₂ $31.4%$. ⑤ للمسألة حلّان: الفائض قد يكون الهيدروجين أو المركّب غير المشبع.",
+   "distractor_notes": [
+    "هذا تركيب الغاز الناتج دون الإيثان المتكوّن، لا الخليط الأصلي.",
+    "أُهمل الحل الذي يكون فيه الهيدروجين فائضًا.",
+    "",
+    "هذه الكتلة المولية للخليط الأصلي لا الناتج."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 242-A"
+  },
+  {
+   "stem": "حُلّلت عينة من غاز يحتوي الإيثاين والبروبين والهيدروجين. يبيّن الجدول القياسات (الحجوم في الظروف نفسها، والكتلة في الظروف القياسية). التفاعل على البلاتين تام. ما التركيب الحجمي للخليط الأصلي؟\n\nA gas sample containing ethyne, propene and hydrogen was analysed. The table gives the measurements (volumes in the same state, mass in standard state). The reaction on platinum is complete. What is the percentage by volume composition of the original mixture?",
+   "options": [
+    "C₂H₂ 10.0% · C₃H₆ 15.0% · H₂ 75.0%",
+    "C₂H₂ 0% · C₃H₆ 40.0% · H₂ 60.0%",
+    "C₂H₂ 15.0% · C₃H₆ 10.0% · H₂ 75.0%",
+    "C₂H₂ 25.0% · C₃H₆ 16.7% · H₂ 58.3%"
+   ],
+   "correct_index": 2,
+   "explanation": "① $n = 0.140/24.5 = 0.00571\\ \\text{mol}$ ⇒ $\\bar{M}_1 = 0.0549/0.00571 = 9.608\\ \\text{g/mol}$، وكتلة الخليط لكل 140 حجمًا $= 140\\times9.608 = 1345$. ② النقص $140 - 84 = 56$ = H₂ المستهلك. لو نفد H₂ (56) لزادت كتلة الألكينات على الممكن، فالفائض H₂: $2y + p = 56$. ③ الكتلة: $26y + 42p + 2(140 - y - p) = 1345$ ⇒ $24y + 40p = 1065$؛ مع $p = 56 - 2y$: $y = 21.0$ و$p = 14.0$ وH₂ $= 105$. ④ النسب: C₂H₂ $15.0%$، C₃H₆ $10.0%$، H₂ $75.0%$؛ والناتج: C₂H₆ 21.0، C₃H₈ 14.0، H₂ 49.0 cm³.",
+   "distractor_notes": [
+    "بُدّل الإيثاين والبروبين.",
+    "أُخذ النقص (56) كأن كل جزيء غير مشبع يضيف H₂ واحدًا، وأُهملت معادلة الكتلة.",
+    "",
+    "قُسمت الحجوم على حجم الغاز الناتج (84) بدل الأصلي (140)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 243-B",
+   "stimulus": {
+    "headers": [
+     "القياس · Measurement",
+     "القيمة · Value"
+    ],
+    "rows": [
+     [
+      "حجم الخليط · mixture volume",
+      "140 cm³"
+     ],
+     [
+      "كتلته (قياسية) · its mass (standard)",
+      "54.9 mg"
+     ],
+     [
+      "الحجم بعد Pt · volume after Pt",
+      "84 cm³"
+     ]
+    ]
+   }
+  },
+  {
+   "stem": "في وحدة هدرجة تجريبية يُمرَّر خليطان على محفّز بلاتين، ويقيس جهاز الكتلة المولية المتوسطة قبل التفاعل وبعده (الجدول). التفاعل تام. بأي نسبة نقص الحجم في كل حالة، وما نسبة الهيدروجين في كل خليط أصلي؟\n\nIn a pilot hydrogenation unit two mixtures are passed over platinum catalyst, and an instrument measures the average molar mass before and after reaction (table). The reaction is complete. By what percentage did the volume decrease in each case, and what is the percentage of hydrogen in each original mixture?",
+   "options": [
+    "(1) −42.9% · H₂ 70.0% · (2) −66.7% · H₂ 60.0%",
+    "(1) −30.0% · H₂ 70.0% · (2) −40.0% · H₂ 60.0%",
+    "(1) −30.0% · H₂ 30.0% · (2) −40.0% · H₂ 40.0%",
+    "(1) −30.0% · H₂ 70.0% · (2) −40.0% · H₂ 20.0%"
+   ],
+   "correct_index": 1,
+   "explanation": "① في الهدرجة بالبلاتين يقل حجم الغاز بمقدار حجم H₂ المستهلك (C₂H₄ + H₂ → C₂H₆: حجمان ← حجم)، والكتلة محفوظة فـ $\\bar{M}_1 V_1 = \\bar{M}_2 V_2$. فـ $V_2/V_1 = \\bar{M}_1/\\bar{M}_2$. ② (1) $15.4/22.0 = 0.700$ ⇒ نقص 30.0%؛ الألكينات المتفاعلة 0.30 (H₂ فائض لأن $\\bar{M}$ صغير)، فـ H₂ $= 0.70$. ومن $42p + 56b + 2\\times0.70 = 15.4$: C₃H₆ 20.0% وC₄H₈ 10.0%. ③ (2) $15.2/25.33 = 0.600$ ⇒ نقص 40.0%؛ الألكينات 0.40 وH₂ 0.60، ومن $42p + 28e + 1.2 = 15.2$: C₃H₆ 20.0% وC₂H₄ 20.0%.",
+   "distractor_notes": [
+    "حُسب النقص نسبةً إلى الحجم بعد التفاعل ($\\bar{M}_2/\\bar{M}_1 - 1$).",
+    "",
+    "عُدّ الهيدروجين كله متفاعلًا، مع أن النقص يساوي H₂ المتفاعل فقط والباقي فائض.",
+    "في الخليط الثاني حُسبت نسبة البروبين أو الإيثين بدل الهيدروجين."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 244",
+   "stimulus": {
+    "headers": [
+     "الخليط · Mixture",
+     "$\\bar{M}_1$ (g/mol)",
+     "$\\bar{M}_2$ (g/mol)"
+    ],
+    "rows": [
+     [
+      "1: C₃H₆ + C₄H₈ + H₂",
+      "15.4",
+      "22.0"
+     ],
+     [
+      "2: C₃H₆ + C₂H₄ + H₂",
+      "15.2",
+      "25.33"
+     ]
+    ]
+   }
+  }
+ ]
+}
