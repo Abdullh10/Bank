@@ -1,0 +1,239 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "الحسابات الكيميائية بالمعادلات II"
+ },
+ "questions": [
+  {
+   "stem": "كم مولًا من ثاني أكسيد الكربون تتكون من 0.200 mol من كربونات الصوديوم؟ (Na₂CO₃ + 2 HCl → 2 NaCl + CO₂ + H₂O)\n\nHow many mol carbon dioxide is formed from 0.200 mol sodium carbonate? (Na₂CO₃ + 2 HCl → 2 NaCl + CO₂ + H₂O)",
+   "options": [
+    "0.400 mol",
+    "0.600 mol",
+    "0.100 mol",
+    "0.200 mol"
+   ],
+   "correct_index": 3,
+   "explanation": "من المعادلة: $n(\\text{CO}_2) = n(\\text{Na}_2\\text{CO}_3) = 0.200\\ \\text{mol}$ (النسبة 1 : 1).",
+   "distractor_notes": [
+    "استُعملت نسبة HCl (1 : 2).",
+    "جُمعت المعاملات.",
+    "قُسم على 2 بلا مبرر.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 19.131-A"
+  },
+  {
+   "stem": "كم مولًا من كلوريد الهيدروجين المذاب يلزم لتكوين 0.200 mol من ثاني أكسيد الكربون؟ (Na₂CO₃ + 2 HCl → 2 NaCl + CO₂ + H₂O)\n\nHow many mol dissolved hydrogen chloride is needed to form 0.200 mol carbon dioxide? (Na₂CO₃ + 2 HCl → 2 NaCl + CO₂ + H₂O)",
+   "options": [
+    "0.400 mol",
+    "0.100 mol",
+    "0.200 mol",
+    "0.800 mol"
+   ],
+   "correct_index": 0,
+   "explanation": "من المعادلة: $n(\\text{HCl}) = 2\\,n(\\text{CO}_2) = 0.400\\ \\text{mol}$.",
+   "distractor_notes": [
+    "",
+    "عُكست النسبة.",
+    "عُدّت النسبة 1 : 1.",
+    "ضُرب في 4."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 19.131-B"
+  },
+  {
+   "stem": "كم dm³ من ثاني أكسيد الكربون في الظروف القياسية يتكون من 4.24 g من كربونات الصوديوم؟ (Na₂CO₃ + 2 HCl → 2 NaCl + CO₂ + H₂O)\n\nHow many dm³ standard-state carbon dioxide is formed from 4.24 g sodium carbonate? (Na₂CO₃ + 2 HCl → 2 NaCl + CO₂ + H₂O)",
+   "options": [
+    "2.36 dm³",
+    "0.980 dm³",
+    "1.96 dm³",
+    "0.896 dm³"
+   ],
+   "correct_index": 1,
+   "explanation": "من المعادلة: $n(\\text{Na}_2\\text{CO}_3) = 4.24/106 = 0.0400\\ \\text{mol} = n(\\text{CO}_2)$، وحجمه $= 0.0400\\times24.5 = 0.980\\ \\text{dm}^3$.",
+   "distractor_notes": [
+    "قُسمت الكتلة على الكتلة المولية لـ CO₂.",
+    "",
+    "ضُرب في 2 بلا مبرر.",
+    "استُعمل الحجم المولاري للظروف العادية."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 19.132-A"
+  },
+  {
+   "stem": "كم مولًا من كلوريد الهيدروجين المذاب يلزم لتكوين 5.00 dm³ من ثاني أكسيد الكربون في الظروف القياسية؟ (Na₂CO₃ + 2 HCl → 2 NaCl + CO₂ + H₂O)\n\nHow many mol dissolved hydrogen chloride is needed to form 5.00 dm³ standard-state carbon dioxide? (Na₂CO₃ + 2 HCl → 2 NaCl + CO₂ + H₂O)",
+   "options": [
+    "0.408 mol",
+    "0.102 mol",
+    "0.204 mol",
+    "0.446 mol"
+   ],
+   "correct_index": 0,
+   "explanation": "من المعادلة: $n(\\text{CO}_2) = 5.00/24.5 = 0.204\\ \\text{mol}$، و$n(\\text{HCl}) = 2\\times0.204 = 0.408\\ \\text{mol}$.",
+   "distractor_notes": [
+    "",
+    "عُكست النسبة.",
+    "عُدّت النسبة 1 : 1.",
+    "استُعمل الحجم المولاري للظروف العادية."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 19.132-B"
+  },
+  {
+   "stem": "كم cm³ من حمض الهيدروكلوريك تركيزه 2.00 mol/dm³ يلزم لإذابة 3.53 g من كربونات الصوديوم كليًا؟ (Na₂CO₃ + 2 HCl → 2 NaCl + CO₂ + H₂O)\n\nHow many cm³ 2.00 mol/dm³ hydrochloric acid is needed to dissolve 3.53 g sodium carbonate completely? (Na₂CO₃ + 2 HCl → 2 NaCl + CO₂ + H₂O)",
+   "options": [
+    "0.0333 cm³",
+    "133 cm³",
+    "33.3 cm³",
+    "16.7 cm³"
+   ],
+   "correct_index": 2,
+   "explanation": "من المعادلة: $n(\\text{Na}_2\\text{CO}_3) = 3.53/106 = 0.0333\\ \\text{mol}$، و$n(\\text{HCl}) = 0.0666\\ \\text{mol}$، و$V = 0.0666/2.00 = 0.0333\\ \\text{dm}^3 = 33.3\\ \\text{cm}^3$.",
+   "distractor_notes": [
+    "لم يُحوّل الحجم إلى cm³.",
+    "ضُرب في التركيز بدل القسمة.",
+    "",
+    "عُدّت النسبة 1 : 1."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 19.133-A"
+  },
+  {
+   "stem": "كم جرامًا من كربونات الصوديوم تتفاعل كليًا مع 250.0 cm³ من حمض الهيدروكلوريك تركيزه 2.00 mol/dm³، وما حجم الغاز المنطلق في الظروف القياسية؟ (Na₂CO₃ + 2 HCl → 2 NaCl + CO₂ + H₂O)\n\nHow many g sodium carbonate reacts entirely with 250.0 cm³ 2.00 mol/dm³ hydrochloric acid in principle and what is the volume of the evolved gas in standard state? (Na₂CO₃ + 2 HCl → 2 NaCl + CO₂ + H₂O)",
+   "options": [
+    "Na₂CO₃: 26.5 g · CO₂: 6.13 dm³",
+    "Na₂CO₃: 53.0 g · CO₂: 12.3 dm³",
+    "Na₂CO₃: 26.5 g · CO₂: 12.3 dm³",
+    "Na₂CO₃: 26.5 g · CO₂: 5.60 dm³"
+   ],
+   "correct_index": 0,
+   "explanation": "من المعادلة: $n(\\text{HCl}) = 0.500\\ \\text{mol}$، فـ $n(\\text{Na}_2\\text{CO}_3) = n(\\text{CO}_2) = 0.250\\ \\text{mol}$؛ الكتلة $26.5\\ \\text{g}$ والحجم $0.250\\times24.5 = 6.13\\ \\text{dm}^3$.",
+   "distractor_notes": [
+    "",
+    "عُدّت نسبة HCl إلى Na₂CO₃ 1 : 1.",
+    "عُدّت نسبة HCl إلى CO₂ 1 : 1.",
+    "استُعمل الحجم المولاري للظروف العادية."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 19.133-B"
+  },
+  {
+   "stem": "أُذيب 4.24 g من كربونات الصوديوم في 200.0 cm³ من حمض الهيدروكلوريك تركيزه 2.00 mol/dm³. بإهمال تغير الحجم، ما مولارية كل مذاب في المحلول؟ (Na₂CO₃ + 2 HCl → 2 NaCl + CO₂ + H₂O)\n\n4.24 g sodium carbonate is dissolved in 200.0 cm³ 2.00 mol/dm³ hydrochloric acid. If the change in volume is neglected what are the molarities of the solutes in the solution? (Na₂CO₃ + 2 HCl → 2 NaCl + CO₂ + H₂O)",
+   "options": [
+    "HCl: 1.80 mol/dm³ · NaCl: 0.200 mol/dm³",
+    "HCl: 1.60 mol/dm³ · NaCl: 0.400 mol/dm³",
+    "HCl: 0.320 mol/dm³ · NaCl: 0.0800 mol/dm³",
+    "HCl: 2.00 mol/dm³ · NaCl: 0.400 mol/dm³"
+   ],
+   "correct_index": 1,
+   "explanation": "من المعادلة: $n(\\text{Na}_2\\text{CO}_3) = 0.0400\\ \\text{mol}$ يستهلك $0.0800\\ \\text{mol}$ HCl من $0.400\\ \\text{mol}$ فيبقى $0.320\\ \\text{mol}$، ويتكون $0.0800\\ \\text{mol}$ NaCl؛ وفي $0.2000\\ \\text{dm}^3$: $1.60$ و$0.400\\ \\text{mol/dm}^3$.",
+   "distractor_notes": [
+    "عُدّت النسب 1 : 1 (لكل مول كربونات مولا HCl ومولا NaCl).",
+    "",
+    "هذه كميات المادة (mol) لا التراكيز.",
+    "لم يُطرح الحمض المستهلك."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 19.134-A"
+  },
+  {
+   "stem": "أُذيب 5.30 g من كربونات الصوديوم في 500.0 cm³ من حمض الهيدروكلوريك تركيزه 4.00 mol/dm³. بإهمال تغير الحجم وخروج CO₂ كله، ما مولارية كل مذاب في المحلول؟ (Na₂CO₃ + 2 HCl → 2 NaCl + CO₂ + H₂O)\n\n5.30 g sodium carbonate is dissolved in 500.0 cm³ 4.00 mol/dm³ hydrochloric acid. If the change in volume is neglected, what are the molarities of the solutes? (All CO₂ has left.) (Na₂CO₃ + 2 HCl → 2 NaCl + CO₂ + H₂O)",
+   "options": [
+    "HCl: 3.80 mol/dm³ · NaCl: 0.200 mol/dm³",
+    "HCl: 4.00 mol/dm³ · NaCl: 0.200 mol/dm³",
+    "HCl: 1.90 mol/dm³ · NaCl: 0.100 mol/dm³",
+    "HCl: 3.90 mol/dm³ · NaCl: 0.100 mol/dm³"
+   ],
+   "correct_index": 0,
+   "explanation": "من المعادلة: $n(\\text{Na}_2\\text{CO}_3) = 0.0500\\ \\text{mol}$ يستهلك $0.100\\ \\text{mol}$ HCl من $2.00\\ \\text{mol}$ فيبقى $1.90\\ \\text{mol}$، ويتكون $0.100\\ \\text{mol}$ NaCl؛ وفي $0.5000\\ \\text{dm}^3$: $3.80$ و$0.200\\ \\text{mol/dm}^3$.",
+   "distractor_notes": [
+    "",
+    "لم يُطرح الحمض المستهلك.",
+    "هذه كميات المادة (mol) لا التراكيز.",
+    "عُدّت النسب 1 : 1."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 19.134-B"
+  },
+  {
+   "stem": "أُذيب 55.00 g من كربونات الصوديوم في 200.0 cm³ من حمض الهيدروكلوريك تركيزه 20% بالكتلة وكثافته 1.10 g/cm³. ما حجم الغاز المنطلق في الظروف القياسية؟ (Na₂CO₃ + 2 HCl → 2 NaCl + CO₂ + H₂O)\n\n55.00 g sodium carbonate is dissolved in 200.0 cm³ 20 w/w% hydrochloric acid with the density of 1.10 g/cm³. What is the volume of the gas evolved in standard state? (Na₂CO₃ + 2 HCl → 2 NaCl + CO₂ + H₂O)",
+   "options": [
+    "14.8 dm³",
+    "13.4 dm³",
+    "12.7 dm³",
+    "11.6 dm³"
+   ],
+   "correct_index": 2,
+   "explanation": "من المعادلة: $m(\\text{HCl}) = 200.0\\times1.10\\times0.20 = 44.0\\ \\text{g} = 1.21\\ \\text{mol}$، و$n(\\text{Na}_2\\text{CO}_3) = 0.519\\ \\text{mol}$ يحتاج $1.04\\ \\text{mol}$ فقط، فالكربونات محدِّدة: $V(\\text{CO}_2) = 0.519\\times24.5 = 12.7\\ \\text{dm}^3$.",
+   "distractor_notes": [
+    "حُسب من الحمض، لكن الحمض فائض والكربونات هي المحدِّدة.",
+    "أُهملت الكثافة وحُسب الحمض من 200 g.",
+    "",
+    "استُعمل الحجم المولاري للظروف العادية."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 19.136-A-a"
+  },
+  {
+   "stem": "أُذيب 55.00 g من كربونات الصوديوم في 200.0 cm³ من حمض الهيدروكلوريك تركيزه 20% بالكتلة وكثافته 1.10 g/cm³. ما النسبة المئوية بالكتلة للحمض وللملح في المحلول الباقي؟ (Na₂CO₃ + 2 HCl → 2 NaCl + CO₂ + H₂O)\n\n55.00 g sodium carbonate is dissolved in 200.0 cm³ 20 w/w% hydrochloric acid with the density of 1.10 g/cm³. What is the w/w% acid and salt content of the remaining solution? (Na₂CO₃ + 2 HCl → 2 NaCl + CO₂ + H₂O)",
+   "options": [
+    "HCl: 9.94% · NaCl: 12.0%",
+    "HCl: 2.43% · NaCl: 24.1%",
+    "HCl: 2.78% · NaCl: 27.6%",
+    "HCl: 2.23% · NaCl: 22.1%"
+   ],
+   "correct_index": 1,
+   "explanation": "من المعادلة: كتلة المحلول $= 220 + 55.00 - 22.8\\ (\\text{CO}_2) = 252.2\\ \\text{g}$. يبقى $0.168\\ \\text{mol}$ HCl ($6.12\\ \\text{g}$) ويتكون $1.04\\ \\text{mol}$ NaCl ($60.7\\ \\text{g}$).",
+   "distractor_notes": [
+    "عُدّت نسبة HCl وNaCl إلى الكربونات 1 : 1.",
+    "",
+    "قُسم على كتلة الحمض الأصلية وحدها.",
+    "لم تُطرح كتلة CO₂ المنطلق من كتلة المحلول."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 19.136-A-b"
+  },
+  {
+   "stem": "أُذيبت كمية من كربونات الصوديوم في 200.0 cm³ من حمض الهيدروكلوريك تركيزه 20% بالكتلة وكثافته 1.10 g/cm³ بحيث تفاعل نصف كلوريد الهيدروجين فقط. ما كتلة كربونات الصوديوم وحجم CO₂ المنطلق في الظروف القياسية؟ (Na₂CO₃ + 2 HCl → 2 NaCl + CO₂ + H₂O)\n\nA certain amount of sodium carbonate was dissolved in 200.0 cm³ 20 w/w% hydrochloric acid with the density of 1.10 g/cm³ so that only half of the hydrogen chloride reacted. Determine the mass of sodium carbonate and the volume of CO₂ evolved in standard state. (Na₂CO₃ + 2 HCl → 2 NaCl + CO₂ + H₂O)",
+   "options": [
+    "Na₂CO₃: 63.9 g · CO₂: 14.8 dm³",
+    "Na₂CO₃: 29.0 g · CO₂: 6.71 dm³",
+    "Na₂CO₃: 31.9 g · CO₂: 7.38 dm³",
+    "Na₂CO₃: 31.9 g · CO₂: 6.75 dm³"
+   ],
+   "correct_index": 2,
+   "explanation": "من المعادلة: تفاعل نصف $1.21\\ \\text{mol}$ أي $0.603\\ \\text{mol}$ HCl، فـ $n(\\text{Na}_2\\text{CO}_3) = n(\\text{CO}_2) = 0.301\\ \\text{mol}$؛ الكتلة $31.9\\ \\text{g}$ والحجم $7.38\\ \\text{dm}^3$ (ويبقى في المحلول $9.22\\%$ HCl و$14.8\\%$ NaCl).",
+   "distractor_notes": [
+    "عُدّت نسبة الكربونات إلى HCl 1 : 1.",
+    "أُهملت الكثافة وحُسب الحمض من 200 g محلول.",
+    "",
+    "استُعمل الحجم المولاري للظروف العادية."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 19.136-B"
+  }
+ ]
+}
