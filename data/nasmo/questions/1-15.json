@@ -1,0 +1,659 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "خلط المحاليل"
+ },
+ "questions": [
+  {
+   "stem": "خُلط 250.0 g من محلول سكر تركيزه 10% بالكتلة مع 630.0 g من محلول سكر تركيزه 18%. ما النسبة المئوية بالكتلة للمحلول الجديد؟\n\n250.0 g 10 w/w% and 630.0 g 18 w/w% sugar solutions were mixed. Determine the new w/w% composition of the solution.",
+   "options": [
+    "28.0 %",
+    "15.7 %",
+    "14.0 %",
+    "12.3 %"
+   ],
+   "correct_index": 1,
+   "explanation": "نستعمل علاقة الخلط $m_1w_1 + m_2w_2 = (m_1 + m_2)w_3$ (للماء $w = 0$، وللمذاب النقي $w = 100$): $250.0\\times10 + 630.0\\times18 = 880.0\\,w_3$، فـ $w_3 = 13840/880.0 = 15.7\\%$.",
+   "distractor_notes": [
+    "جُمعت النسبتان.",
+    "",
+    "أُخذ المتوسط البسيط للنسبتين دون مراعاة الكتل.",
+    "بُدّلت الكتلتان."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 15.97-A"
+  },
+  {
+   "stem": "خُلط 0.250 kg من محلول ملح تركيزه 20.0% بالكتلة، و450.0 g من محلول تركيزه 30.0%، و500.0 g من محلول تركيزه 80.0%. ما النسبة المئوية بالكتلة للمحلول الجديد؟\n\n0.250 kg 20.0 w/w%, 450.0 g 30.0 w/w% and 500.0 g 80.0 w/w% salt solutions were mixed. Determine the new w/w% composition of the solution.",
+   "options": [
+    "58.5 %",
+    "48.8 %",
+    "56.3 %",
+    "43.3 %"
+   ],
+   "correct_index": 1,
+   "explanation": "نستعمل علاقة الخلط $m_1w_1 + m_2w_2 = (m_1 + m_2)w_3$ (للماء $w = 0$، وللمذاب النقي $w = 100$): $250\\times20.0 + 450.0\\times30.0 + 500.0\\times80.0 = 1200\\,w_3$، فـ $w_3 = 58500/1200 = 48.8\\%$.",
+   "distractor_notes": [
+    "قُسم مجموع كتل المذاب على 1000 بدل الكتلة الكلية 1200 g.",
+    "",
+    "لم تُحوّل 0.250 kg إلى 250 g.",
+    "أُخذ المتوسط البسيط للنسب الثلاث."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 15.97-B"
+  },
+  {
+   "stem": "خُفّف 22.5 kg من محلول تركيزه 48.0% بالكتلة بإضافة 12.5 kg من الماء. ما النسبة المئوية بالكتلة للمحلول الجديد؟\n\n22.5 kg 48.0 w/w% solution was diluted with 12.5 kg water. Determine the new w/w% composition of the solution.",
+   "options": [
+    "35.5 %",
+    "24.0 %",
+    "30.9 %",
+    "86.4 %"
+   ],
+   "correct_index": 2,
+   "explanation": "نستعمل علاقة الخلط $m_1w_1 + m_2w_2 = (m_1 + m_2)w_3$ (للماء $w = 0$، وللمذاب النقي $w = 100$): $22.5\\times48.0 + 12.5\\times0 = 35.0\\,w_3$، فـ $w_3 = 1080/35.0 = 30.9\\%$.",
+   "distractor_notes": [
+    "طُرحت كتلة الماء من النسبة.",
+    "افتُرض أن التركيز ينتصف.",
+    "",
+    "قُسم على كتلة الماء بدل الكتلة الكلية."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 15.98-A"
+  },
+  {
+   "stem": "خُفّف 50.0 kg من محلول تركيزه 92.0% بالكتلة بإضافة 10.0 kg من الماء. ما النسبة المئوية بالكتلة للمحلول الجديد؟\n\n50.0 kg 92.0 w/w% solution was diluted with 10.0 kg water. Determine the new w/w% composition of the solution.",
+   "options": [
+    "76.7 %",
+    "15.3 %",
+    "46.0 %",
+    "82.0 %"
+   ],
+   "correct_index": 0,
+   "explanation": "نستعمل علاقة الخلط $m_1w_1 + m_2w_2 = (m_1 + m_2)w_3$ (للماء $w = 0$، وللمذاب النقي $w = 100$): $50.0\\times92.0 = 60.0\\,w_3$، فـ $w_3 = 4600/60.0 = 76.7\\%$.",
+   "distractor_notes": [
+    "",
+    "استُعملت كتلة الماء بدل كتلة المحلول الأصلي.",
+    "افتُرض أن التركيز ينتصف.",
+    "طُرحت كتلة الماء من النسبة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 15.98-B"
+  },
+  {
+   "stem": "رُكّز 65.0 kg من محلول سكر تركيزه 42.0% بالكتلة بإضافة 55.0 kg من السكر. ما النسبة المئوية بالكتلة للسكر في المحلول الجديد؟\n\n65.0 kg 42.0 w/w% sugar solution was concentrated with 55.0 kg sugar. Determine the new w/w% sugar content of the solution.",
+   "options": [
+    "22.8 %",
+    "68.6 %",
+    "45.8 %",
+    "71.0 %"
+   ],
+   "correct_index": 1,
+   "explanation": "نستعمل علاقة الخلط $m_1w_1 + m_2w_2 = (m_1 + m_2)w_3$ (للماء $w = 0$، وللمذاب النقي $w = 100$): $65.0\\times42.0 + 55.0\\times100 = 120.0\\,w_3$، فـ $w_3 = 8230/120.0 = 68.6\\%$.",
+   "distractor_notes": [
+    "لم يُحسب السكر المضاف ضمن المذاب.",
+    "",
+    "حُسب السكر المضاف وحده.",
+    "أُخذ المتوسط البسيط بين 42% و100%."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 15.99-A"
+  },
+  {
+   "stem": "رُكّز 40.0 kg من محلول ملح الطعام تركيزه 5.0% بالكتلة بإضافة 1.0 kg من كلوريد الصوديوم. ما النسبة المئوية بالكتلة للمحلول الجديد؟\n\n40.0 kg 5.0 w/w% table salt solution was concentrated with 1.0 kg sodium chloride. Determine the new w/w% composition of the solution.",
+   "options": [
+    "6.00 %",
+    "7.32 %",
+    "7.50 %",
+    "4.88 %"
+   ],
+   "correct_index": 1,
+   "explanation": "نستعمل علاقة الخلط $m_1w_1 + m_2w_2 = (m_1 + m_2)w_3$ (للماء $w = 0$، وللمذاب النقي $w = 100$): $40.0\\times5.0 + 1.0\\times100 = 41.0\\,w_3$، فـ $w_3 = 300/41.0 = 7.32\\%$.",
+   "distractor_notes": [
+    "جُمعت النسبة مع كتلة الملح المضاف.",
+    "",
+    "لم تُضف كتلة الملح إلى كتلة المحلول.",
+    "لم يُحسب الملح المضاف ضمن المذاب."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 15.99-B"
+  },
+  {
+   "stem": "تبخّر ماء من 100.0 kg من محلول سكر تركيزه 35.0% بالكتلة فنقصت كتلته 6.0 kg. ما النسبة المئوية بالكتلة للسكر في المحلول الجديد؟\n\nWater evaporated from 100.0 kg 35.0 w/w% sugar solution, thus its mass decreased by 6.0 kg. Determine the new w/w% sugar content of the solution.",
+   "options": [
+    "37.2 %",
+    "33.0 %",
+    "35.0 %",
+    "41.0 %"
+   ],
+   "correct_index": 0,
+   "explanation": "نستعمل علاقة الخلط $m_1w_1 + m_2w_2 = (m_1 + m_2)w_3$ (للماء $w = 0$، وللمذاب النقي $w = 100$): التبخير يطرح ماءً: $100.0\\times35.0 - 6.0\\times0 = 94.0\\,w_3$، فـ $w_3 = 3500/94.0 = 37.2\\%$.",
+   "distractor_notes": [
+    "",
+    "أُضيفت كتلة الماء المتبخر بدل طرحها.",
+    "افتُرض أن التركيز لا يتغير.",
+    "أُضيفت كتلة الماء المتبخر إلى النسبة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 15.100-A"
+  },
+  {
+   "stem": "تبخّر 100.0 g من الماء من 450.0 g من محلول ملح الطعام تركيزه 5.0% بالكتلة. ما النسبة المئوية بالكتلة للمحلول الجديد؟\n\n100.0 g water evaporated from 450.0 g 5.0 w/w% table salt solution. Determine the new w/w% composition of the solution.",
+   "options": [
+    "10.0 %",
+    "5.00 %",
+    "4.09 %",
+    "6.43 %"
+   ],
+   "correct_index": 3,
+   "explanation": "نستعمل علاقة الخلط $m_1w_1 + m_2w_2 = (m_1 + m_2)w_3$ (للماء $w = 0$، وللمذاب النقي $w = 100$): $450.0\\times5.0 - 100.0\\times0 = 350.0\\,w_3$، فـ $w_3 = 2250/350.0 = 6.43\\%$.",
+   "distractor_notes": [
+    "افتُرض أن التركيز يتضاعف.",
+    "افتُرض أن التركيز لا يتغير.",
+    "أُضيفت كتلة الماء بدل طرحها.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 15.100-B"
+  },
+  {
+   "stem": "كم جرامًا من الماء يجب إضافتها إلى 300.0 g من محلول هيدروكسيد الصوديوم تركيزه 40.0% بالكتلة للحصول على محلول تركيزه 22.0%؟\n\nHow many g water should be added to 300.0 g 40.0 w/w% sodium hydroxide solution to get a 22.0 w/w% solution?",
+   "options": [
+    "545 g",
+    "165 g",
+    "245 g",
+    "54.0 g"
+   ],
+   "correct_index": 2,
+   "explanation": "نستعمل علاقة الخلط $m_1w_1 + m_2w_2 = (m_1 + m_2)w_3$ (للماء $w = 0$، وللمذاب النقي $w = 100$): $300.0\\times40.0 + x\\times0 = (300.0 + x)\\times22.0$، فـ $300.0 + x = 545.5$ و$x = 245\\ \\text{g}$.",
+   "distractor_notes": [
+    "هذه كتلة المحلول الناتج لا الماء المضاف.",
+    "عُكست النسبة.",
+    "",
+    "ضُربت الكتلة في فرق النسبتين."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 15.101-A"
+  },
+  {
+   "stem": "كم جرامًا من الماء يجب إضافتها إلى 200.0 g من محلول حمض الكبريتيك تركيزه 50.0% بالكتلة للحصول على محلول تركيزه 10.0%؟\n\nHow many g water should be added to 200.0 g 50.0 w/w% sulfuric acid solution to get a 10.0 w/w% solution?",
+   "options": [
+    "160 g",
+    "40.0 g",
+    "800 g",
+    "1000 g"
+   ],
+   "correct_index": 2,
+   "explanation": "نستعمل علاقة الخلط $m_1w_1 + m_2w_2 = (m_1 + m_2)w_3$ (للماء $w = 0$، وللمذاب النقي $w = 100$): $200.0\\times50.0 = (200.0 + x)\\times10.0$، فـ $200.0 + x = 1000$ و$x = 800\\ \\text{g}$.",
+   "distractor_notes": [
+    "ضُربت الكتلة في 0.80.",
+    "هذه كتلة الحمض في المحلول.",
+    "",
+    "هذه كتلة المحلول الناتج."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 15.101-B"
+  },
+  {
+   "stem": "كم جرامًا من محلول تركيزه 15.0% بالكتلة يجب إضافتها إلى 150.0 g من محلول تركيزه 30.0% للحصول على محلول تركيزه 22.0%؟\n\nHow many g 15.0 w/w% solution should be added to 150.0 g 30.0 w/w% solution to get a 22.0 w/w% solution?",
+   "options": [
+    "171 g",
+    "321 g",
+    "150 g",
+    "131 g"
+   ],
+   "correct_index": 0,
+   "explanation": "نستعمل علاقة الخلط $m_1w_1 + m_2w_2 = (m_1 + m_2)w_3$ (للماء $w = 0$، وللمذاب النقي $w = 100$): $15.0x + 150.0\\times30.0 = (x + 150.0)\\times22.0$، فـ $7.0x = 1200$ و$x = 171\\ \\text{g}$.",
+   "distractor_notes": [
+    "",
+    "هذه كتلة المحلول الناتج.",
+    "افتُرض أن الكتلتين متساويتان.",
+    "عُكست نسبة الفرقين (7 و8)."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 15.102-A"
+  },
+  {
+   "stem": "كم جرامًا من محلول تركيزه 50.0% بالكتلة يجب إضافتها إلى 300.0 g من محلول تركيزه 40.0% للحصول على محلول تركيزه 42.0%؟\n\nHow many g 50.0 w/w% solution should be added to 300.0 g 40.0 w/w% solution to get a 42.0 w/w% solution?",
+   "options": [
+    "375 g",
+    "60.0 g",
+    "600 g",
+    "75.0 g"
+   ],
+   "correct_index": 3,
+   "explanation": "نستعمل علاقة الخلط $m_1w_1 + m_2w_2 = (m_1 + m_2)w_3$ (للماء $w = 0$، وللمذاب النقي $w = 100$): $50.0x + 300.0\\times40.0 = (x + 300.0)\\times42.0$، فـ $8.0x = 600$ و$x = 75.0\\ \\text{g}$.",
+   "distractor_notes": [
+    "هذه كتلة المحلول الناتج.",
+    "قُسم على 10 بدل 8.",
+    "لم يُقسم على فرق النسبتين (8.0).",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 15.102-B"
+  },
+  {
+   "stem": "كم جرامًا من السكر يجب إضافتها إلى 300.0 g من محلول تركيزه 40.0% بالكتلة للحصول على محلول تركيزه 42.0%؟\n\nHow many g sugar should be added to 300.0 g 40.0 w/w% solution to get a 42.0 w/w% solution?",
+   "options": [
+    "14.3 g",
+    "6.00 g",
+    "10.3 g",
+    "2.00 g"
+   ],
+   "correct_index": 2,
+   "explanation": "نستعمل علاقة الخلط $m_1w_1 + m_2w_2 = (m_1 + m_2)w_3$ (للماء $w = 0$، وللمذاب النقي $w = 100$): $300.0\\times40.0 + x\\times100 = (300.0 + x)\\times42.0$، فـ $58x = 600$ و$x = 10.3\\ \\text{g}$.",
+   "distractor_notes": [
+    "قُسم على 42 بدل 58.",
+    "حُسب 2% من 300 g دون مراعاة زيادة الكتلة.",
+    "",
+    "عوملت زيادة النسبة كأنها كتلة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 15.102-C"
+  },
+  {
+   "stem": "كم جرامًا من محلول تركيزه 15.0% بالكتلة وكم جرامًا من محلول تركيزه 30.0% يجب خلطها للحصول على 500 g من محلول تركيزه 23.0%؟\n\nHow many g 15.0 w/w% solution and how many g 30.0 w/w% solution should be mixed to get 500 g 23.0 w/w% solution?",
+   "options": [
+    "15.0%: 117 g · 30.0%: 383 g",
+    "15.0%: 267 g · 30.0%: 233 g",
+    "15.0%: 233 g · 30.0%: 267 g",
+    "15.0%: 250 g · 30.0%: 250 g"
+   ],
+   "correct_index": 2,
+   "explanation": "نستعمل علاقة الخلط $m_1w_1 + m_2w_2 = (m_1 + m_2)w_3$ (للماء $w = 0$، وللمذاب النقي $w = 100$): $15.0x + 30.0(500 - x) = 500\\times23.0$، فـ $15.0x = 3500$ و$x = 233\\ \\text{g}$ من 15%، والباقي $267\\ \\text{g}$ من 30%.",
+   "distractor_notes": [
+    "حُسبت كتلة 30% من $500\\times23/30$ مباشرة.",
+    "بُدّلت الكتلتان؛ التركيز 23% أقرب إلى 30%.",
+    "",
+    "هذا يعطي 22.5% لا 23.0%."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 15.103-A"
+  },
+  {
+   "stem": "كم جرامًا من محلول تركيزه 25.0% بالكتلة يمكن تحضيرها من 150.0 cm³ من الماء المقطر ومحلول تركيزه 40.0%؟\n\nHow many g 25.0 w/w% solution can be prepared from 150.0 cm³ distilled water and a 40.0 w/w% solution?",
+   "options": [
+    "250 g",
+    "400 g",
+    "240 g",
+    "600 g"
+   ],
+   "correct_index": 1,
+   "explanation": "نستعمل علاقة الخلط $m_1w_1 + m_2w_2 = (m_1 + m_2)w_3$ (للماء $w = 0$، وللمذاب النقي $w = 100$): الماء 150.0 g: $150.0\\times0 + 40.0y = (150.0 + y)\\times25.0$، فـ $y = 250\\ \\text{g}$، والمحلول الناتج $= 400\\ \\text{g}$.",
+   "distractor_notes": [
+    "هذه كتلة محلول 40% المستعمل لا المحلول الناتج.",
+    "",
+    "حُسب $150\\times40/25$.",
+    "حُسب $150\\times100/25$."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 15.103-B"
+  },
+  {
+   "stem": "كم جرامًا من محلول تركيزه 40.0% بالكتلة يمكن تحضيرها من 200.0 g من السكر ومحلول تركيزه 15.0%؟\n\nHow many g 40.0 w/w% solution can be prepared from 200.0 g sugar and a 15.0 w/w% solution?",
+   "options": [
+    "333 g",
+    "480 g",
+    "500 g",
+    "680 g"
+   ],
+   "correct_index": 3,
+   "explanation": "نستعمل علاقة الخلط $m_1w_1 + m_2w_2 = (m_1 + m_2)w_3$ (للماء $w = 0$، وللمذاب النقي $w = 100$): $200.0\\times100 + 15.0y = (200.0 + y)\\times40.0$، فـ $25.0y = 12000$ و$y = 480\\ \\text{g}$، والمحلول $= 680\\ \\text{g}$.",
+   "distractor_notes": [
+    "قُسم على 0.60 بلا مبرر.",
+    "هذه كتلة محلول 15% المستعمل.",
+    "عومل السكر كأنه كل المذاب: $200/0.40$.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 15.103-C"
+  },
+  {
+   "stem": "كم كيلوجرامًا من الماء يجب تبخيرها من 200.0 kg من محلول سكر تركيزه 10.0% بالكتلة للحصول على محلول تركيزه 60.0%؟\n\nHow many kg water should be evaporated to get a 60.0 w/w% solution from 200.0 kg 10.0 w/w% sugar solution?",
+   "options": [
+    "33.3 kg",
+    "180 kg",
+    "167 kg",
+    "100 kg"
+   ],
+   "correct_index": 2,
+   "explanation": "نستعمل علاقة الخلط $m_1w_1 + m_2w_2 = (m_1 + m_2)w_3$ (للماء $w = 0$، وللمذاب النقي $w = 100$): السكر $= 20.0\\ \\text{kg}$ ثابت، والمحلول الجديد $= 20.0/0.600 = 33.3\\ \\text{kg}$، فالماء المتبخر $= 200.0 - 33.3 = 167\\ \\text{kg}$.",
+   "distractor_notes": [
+    "هذه كتلة المحلول المتبقي.",
+    "طُرحت كتلة السكر من المحلول.",
+    "",
+    "ضُربت الكتلة في فرق النسبتين."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 15.104-A"
+  },
+  {
+   "stem": "كم جرامًا من الماء يجب تبخيرها من 150.0 g من محلول كلوريد الصوديوم تركيزه 5.00% بالكتلة للحصول على محلول تركيزه 10.0%؟\n\nHow many g water should be evaporated to get a 10.0 w/w% solution from 150.0 g 5.00 w/w% sodium chloride solution?",
+   "options": [
+    "7.50 g",
+    "75.0 g",
+    "143 g",
+    "135 g"
+   ],
+   "correct_index": 1,
+   "explanation": "نستعمل علاقة الخلط $m_1w_1 + m_2w_2 = (m_1 + m_2)w_3$ (للماء $w = 0$، وللمذاب النقي $w = 100$): الملح $= 7.50\\ \\text{g}$، والمحلول الجديد $= 7.50/0.100 = 75.0\\ \\text{g}$، فالماء المتبخر $= 150.0 - 75.0 = 75.0\\ \\text{g}$.",
+   "distractor_notes": [
+    "هذه كتلة الملح.",
+    "",
+    "هذه كتلة الماء الأصلية.",
+    "طُرحت 10% من الكتلة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 15.104-B"
+  },
+  {
+   "stem": "لدينا محلول كلوريد الصوديوم تركيزه 10% بالكتلة، ولا يوجد ملح صلب. ما أسهل طريقة لتحضير 200 g من محلول تركيزه 20%؟\n\nWe found a 10 w/w% sodium chloride solution in the lab. What is the easiest way to prepare 200 g of 20 w/w% solution if we have no solid table salt?",
+   "options": [
+    "نبخّر 200 g ماءً من 400 g من المحلول · Evaporate 200 g water from 400 g solution",
+    "نبخّر 100 g ماءً من 200 g من المحلول · Evaporate 100 g water from 200 g solution",
+    "نبخّر نصف الماء من 200 g من المحلول · Evaporate half the water of 200 g solution",
+    "نضيف 200 g ماءً إلى المحلول · Add 200 g water"
+   ],
+   "correct_index": 0,
+   "explanation": "يلزم $0.20\\times200 = 40\\ \\text{g}$ ملح، وهي موجودة في $40/0.10 = 400\\ \\text{g}$ من محلول 10%؛ نبخّر منه $400 - 200 = 200\\ \\text{g}$ ماء.",
+   "distractor_notes": [
+    "",
+    "يبقى 100 g فقط بتركيز 20%.",
+    "يعطي محلولًا كتلته 110 g وتركيزه 18.2%.",
+    "الإضافة تخفف المحلول ولا تركزه."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 15.105-A-a"
+  },
+  {
+   "stem": "لدينا محلول كلوريد الصوديوم تركيزه 10% بالكتلة وملح صلب. كيف نحضّر 200 g من محلول تركيزه 20%؟\n\nWe have a 10 w/w% sodium chloride solution and solid table salt. How could we prepare 200 g of 20 w/w% solution?",
+   "options": [
+    "نذيب 20.0 g ملحًا في 180.0 g من المحلول · Dissolve 20.0 g salt in 180.0 g solution",
+    "نذيب 40.0 g ملحًا في 160.0 g من المحلول · Dissolve 40.0 g salt in 160.0 g solution",
+    "نذيب 11.1 g ملحًا في 188.9 g من المحلول · Dissolve 11.1 g salt in 188.9 g solution",
+    "نذيب 22.2 g ملحًا في 177.8 g من المحلول · Dissolve 22.2 g salt in 177.8 g solution"
+   ],
+   "correct_index": 3,
+   "explanation": "نستعمل علاقة الخلط $m_1w_1 + m_2w_2 = (m_1 + m_2)w_3$ (للماء $w = 0$، وللمذاب النقي $w = 100$): $10x + 100(200 - x) = 200\\times20$، فـ $90x = 16000$ و$x = 177.8\\ \\text{g}$ من المحلول، والملح $= 22.2\\ \\text{g}$.",
+   "distractor_notes": [
+    "يعطي 19.0% لأن المحلول نفسه يحوي ملحًا أقل من المفترض.",
+    "أُهمل الملح الموجود في المحلول؛ يعطي 28%.",
+    "قُسم الفرق على 1.8 بدل 0.9.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 15.105-A-b"
+  },
+  {
+   "stem": "لا يوجد ملح صلب، ولدينا 500 g من محلوله تركيزه 5.0% بالكتلة و500 g تركيزه 40.0%. كيف نحضّر محلولًا تركيزه 12.0% بأكبر كتلة ممكنة؟\n\nWe have no solid salt, only 500 g 5.0 w/w% and 500 g 40.0 w/w% solutions. How should we prepare a 12.0 w/w% solution with the greatest possible mass?",
+   "options": [
+    "نخلط 500 g من 5.0% مع 100 g من 40.0% · Mix 500 g of 5.0% with 100 g of 40.0%",
+    "نخلط 500 g من 40.0% مع 2000 g من 5.0% · Mix 500 g of 40.0% with 2000 g of 5.0%",
+    "نخلط المحلولين كاملين (1000 g) · Mix both completely",
+    "نخلط 500 g من 5.0% مع 125 g من 40.0% (625 g) · Mix all 500 g of 5.0% with 125 g of 40.0%"
+   ],
+   "correct_index": 3,
+   "explanation": "المحلول المخفف هو المحدِّد: نستعمله كله. $500\\times5.0 + 40.0y = (500 + y)\\times12.0$، فـ $28.0y = 3500$ و$y = 125\\ \\text{g}$، والكتلة القصوى $625\\ \\text{g}$.",
+   "distractor_notes": [
+    "يعطي 10.8% فقط.",
+    "لا يتوفر من محلول 5.0% إلا 500 g.",
+    "يعطي 22.5% لا 12.0%.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 15.105-B"
+  },
+  {
+   "stem": "كم جرامًا من الماء يمكن تبخيرها من 10.0 g من محلول كلوريد الصوديوم تركيزه 5.00% بالكتلة عند 20 °C دون أن يبدأ التبلور؟ (يذيب 100.0 g ماء عندها 36.0 g ملح)\n\nHow many g water can be evaporated from 10.0 g 5.00 w/w% sodium chloride solution at 20 °C so that crystallization does not yet begin? (At this temperature 100.0 g water dissolves 36.0 g salt.)",
+   "options": [
+    "8.11 g",
+    "8.61 g",
+    "1.39 g",
+    "9.50 g"
+   ],
+   "correct_index": 0,
+   "explanation": "الملح $0.500\\ \\text{g}$ والماء $9.50\\ \\text{g}$. يكفي لإذابة الملح $0.500\\times100.0/36.0 = 1.39\\ \\text{g}$ ماء، فيمكن تبخير $9.50 - 1.39 = 8.11\\ \\text{g}$.",
+   "distractor_notes": [
+    "",
+    "طُرح الماء اللازم من كتلة المحلول بدل كتلة الماء.",
+    "هذه كتلة الماء التي يجب أن تبقى.",
+    "هذا كل الماء؛ يتبلور الملح قبل ذلك."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 15.106-A"
+  },
+  {
+   "stem": "كم جرامًا من الماء يجب تبخيرها من 200.0 g من محلول كلوريد الكالسيوم تركيزه 25.0% بالكتلة عند 60 °C ليبدأ التبلور تمامًا؟ (يذيب 100.0 g ماء عندها 136.8 g ملح)\n\nHow many g water should be evaporated from 200.0 g 25.0 w/w% calcium chloride solution at 60 °C so that crystallization should just begin? (At this temperature 100.0 g water dissolves 136.8 g salt.)",
+   "options": [
+    "163 g",
+    "113 g",
+    "36.5 g",
+    "150 g"
+   ],
+   "correct_index": 1,
+   "explanation": "الملح $50.0\\ \\text{g}$ والماء $150.0\\ \\text{g}$؛ يُشبَع الملح في $50.0\\times100.0/136.8 = 36.5\\ \\text{g}$ ماء، فنبخّر $150.0 - 36.5 = 113\\ \\text{g}$.",
+   "distractor_notes": [
+    "طُرح من كتلة المحلول بدل كتلة الماء.",
+    "",
+    "هذه كتلة الماء الباقية.",
+    "هذا كل الماء."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 15.106-B"
+  },
+  {
+   "stem": "هل يبدأ التبلور إذا تبخّر 100.0 g من الماء من 250.0 g من محلول نترات الرصاص(II) تركيزه 16.0% بالكتلة؟ (يذيب 100.0 g ماء عند هذه الدرجة 56.5 g ملح)\n\nDoes crystallization begin if 100.0 g water is evaporated from 250.0 g 16.0 w/w% lead(II) nitrate solution? (At this temperature 100.0 g water dissolves 56.5 g salt.)",
+   "options": [
+    "نعم: يبقى 150 g ماء فقط · Yes: only 150 g water remains",
+    "نعم: يصبح تركيزه 26.7% · Yes: it becomes 26.7 w/w%",
+    "لا: لأن الماء المتبقي 150 g · No: 150 g water remains",
+    "لا: 110 g ماء تذيب 62.2 g والملح 40.0 g · No: 110 g water dissolves 62.2 g, salt is 40.0 g"
+   ],
+   "correct_index": 3,
+   "explanation": "الملح $0.160\\times250.0 = 40.0\\ \\text{g}$، والماء $210.0\\ \\text{g}$ يبقى منه $110.0\\ \\text{g}$ تذيب $110.0\\times0.565 = 62.2\\ \\text{g}$، وهي أكبر من 40.0 g، فلا يتبلور شيء.",
+   "distractor_notes": [
+    "الماء الأصلي 210 g فيبقى 110 g، وهي تكفي.",
+    "التركيز بعد التبخير 26.7% أقل من تركيز المشبع 36.1%، فلا يتبلور.",
+    "النتيجة صحيحة لكن الماء المتبقي 110 g لا 150 g.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 15.106-C"
+  },
+  {
+   "stem": "أُضيف 10.0 g من بروميد البوتاسيوم إلى 100.0 g من محلوله تركيزه 30.0% بالكتلة. هل يذوب كله عند 20 °C؟ (الذائبية 65.2 g KBr لكل 100.0 g ماء)\n\nWe add 10.0 g potassium bromide to 100.0 g 30.0 w/w% potassium bromide solution. Will all the potassium bromide be dissolved at 20 °C? (Solubility: 65.2 g KBr/100.0 g water)",
+   "options": [
+    "نعم: 70.0 g ماء تذيب 45.6 g والملح 40.0 g · Yes: 70.0 g water dissolves 45.6 g",
+    "لا: 40.0 g أكبر من 30.0 g · No",
+    "نعم: لأن 40.0% أقل من 65.2% · Yes: 40% < 65.2%",
+    "لا: 100.0 g ماء تذيب 65.2 g فقط · No"
+   ],
+   "correct_index": 0,
+   "explanation": "في المحلول $30.0\\ \\text{g}$ KBr و$70.0\\ \\text{g}$ ماء؛ بعد الإضافة $40.0\\ \\text{g}$ KBr، والماء يذيب حتى $70.0\\times0.652 = 45.6\\ \\text{g}$، فيذوب كله.",
+   "distractor_notes": [
+    "",
+    "المقارنة يجب أن تكون بقدرة الماء على الإذابة.",
+    "النتيجة صحيحة لكن الذائبية ليست نسبة مئوية بالكتلة.",
+    "الماء في المحلول 70.0 g لا 100.0 g، والمجموع ما زال أقل من الحد."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 15.107-A"
+  },
+  {
+   "stem": "تركيز محلول كبريتات الأمونيوم المشبع 43% بالكتلة عند 20 °C. هل يذوب الملح كله إذا أضفنا 200.0 g منه إلى 350.0 g من محلوله تركيزه 10%؟\n\nThe composition of saturated ammonium sulfate solution is 43 w/w% at 20 °C. Will all the salt dissolve if we add 200.0 g ammonium sulfate to 350.0 g 10 w/w% solution?",
+   "options": [
+    "نعم بالكاد: 315 g ماء تذيب 238 g والملح 235 g · Yes, barely: 315 g water dissolves 238 g",
+    "نعم: لأن 200.0 g أقل من 350.0 g · Yes",
+    "لا: 235 g أكبر من 43% من 550 g · No",
+    "لا: 315 g ماء تذيب 135 g فقط · No: only 135 g"
+   ],
+   "correct_index": 0,
+   "explanation": "الذائبية $= 43/57\\times100 = 75.4\\ \\text{g}$ لكل 100 g ماء. في المحلول $35.0\\ \\text{g}$ ملح و$315\\ \\text{g}$ ماء؛ المجموع بعد الإضافة $235\\ \\text{g}$، والماء يذيب حتى $315\\times0.754 = 238\\ \\text{g}$، فيذوب الملح كله.",
+   "distractor_notes": [
+    "",
+    "المقارنة بين الكتلتين لا معنى لها.",
+    "الحد الصحيح 75.4 g لكل 100 g ماء، و43% من الكتلة الكلية تقريب خاطئ (236.5 g).",
+    "استُعملت 43 g لكل 100 g ماء بدل 75.4 g."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 15.107-B"
+  },
+  {
+   "stem": "يُخفَّف 0.500 dm³ من محلول حمض النيتريك تركيزه 65.0% بالكتلة وكثافته 1.40 g/cm³ إلى 12.0%. كم cm³ من الماء يلزم؟\n\n0.500 dm³ 65.0 w/w% nitric acid solution with the density of 1.40 g/cm³ is diluted to 12.0 w/w%. How many cm³ water is needed?",
+   "options": [
+    "2210 cm³",
+    "3790 cm³",
+    "3090 cm³",
+    "4330 cm³"
+   ],
+   "correct_index": 2,
+   "explanation": "نستعمل علاقة الخلط $m_1w_1 + m_2w_2 = (m_1 + m_2)w_3$ (للماء $w = 0$، وللمذاب النقي $w = 100$): كتلة المحلول $= 500\\times1.40 = 700\\ \\text{g}$: $700\\times65.0 = (700 + x)\\times12.0$، فـ $x = 3092\\ \\text{g}$ أي $3.09\\times10^3\\ \\text{cm}^3$ ماء.",
+   "distractor_notes": [
+    "أُهملت الكثافة (عومل الحجم كأنه كتلة).",
+    "هذه كتلة المحلول الناتج كله.",
+    "",
+    "ضُربت كتلة الماء في الكثافة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 15.108-A"
+  },
+  {
+   "stem": "خُلط 100.0 cm³ من حمض الكبريتيك تركيزه 90.0% بالكتلة وكثافته 1.820 g/cm³ مع 100.0 cm³ تركيزه 48.0% وكثافته 1.380 g/cm³، فكانت كثافة المحلول الجديد 1.637 g/cm³. ما حجمه ونسبته المئوية بالكتلة؟\n\n100.0 cm³ 90.0 w/w% sulfuric acid (ρ = 1.820 g/cm³) is mixed with 100.0 cm³ 48.0 w/w% sulfuric acid (ρ = 1.380 g/cm³). The density of the new solution is 1.637 g/cm³. What will be its volume and w/w% acid content?",
+   "options": [
+    "V: 195.5 cm³ · w: 69.0%",
+    "V: 195.5 cm³ · w: 71.9%",
+    "V: 200.0 cm³ · w: 71.9%",
+    "V: 200.0 cm³ · w: 69.0%"
+   ],
+   "correct_index": 1,
+   "explanation": "الكتلتان $182.0\\ \\text{g}$ و$138.0\\ \\text{g}$ (المجموع $320.0\\ \\text{g}$)، والحمض $163.8 + 66.24 = 230.0\\ \\text{g}$، فـ $w = 71.9\\%$، والحجم $= 320.0/1.637 = 195.5\\ \\text{cm}^3$.",
+   "distractor_notes": [
+    "أُخذ المتوسط البسيط للنسبتين مع أن الكتلتين مختلفتان.",
+    "",
+    "الحجوم لا تُجمع؛ الحجم من الكتلة والكثافة.",
+    "افتُرض أن الحجوم تُجمع وأُخذ متوسط النسبتين."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 15.108-B"
+  },
+  {
+   "stem": "كم cm³ من حمض الكبريتيك تركيزه 98.0% بالكتلة وكثافته 1.83 g/cm³ وكم cm³ من الماء يجب خلطها للحصول على 2.0 dm³ من حمض تركيزه 20.0% وكثافته 1.14 g/cm³؟\n\nHow many cm³ 98.0 w/w% sulfuric acid (ρ = 1.83 g/cm³) and how many cm³ water should be mixed to get 2.0 dm³ 20.0 w/w% sulfuric acid with the density of 1.14 g/cm³?",
+   "options": [
+    "الحمض: 223 cm³ · الماء: 1777 cm³",
+    "الحمض: 254 cm³ · الماء: 1746 cm³",
+    "الحمض: 465 cm³ · الماء: 1815 cm³",
+    "الحمض: 254 cm³ · الماء: 1815 cm³"
+   ],
+   "correct_index": 3,
+   "explanation": "المحلول المطلوب $2000\\times1.14 = 2280\\ \\text{g}$ فيه $456\\ \\text{g}$ حمض، توجد في $456/0.980 = 465.3\\ \\text{g}$ من المركز أي $465.3/1.83 = 254\\ \\text{cm}^3$؛ والماء $= 2280 - 465.3 = 1815\\ \\text{g} = 1815\\ \\text{cm}^3$.",
+   "distractor_notes": [
+    "أُهملت كثافة المحلول المخفف (أُخذ 2000 g).",
+    "افتُرض أن الحجوم تُجمع إلى 2000 cm³.",
+    "هذه كتلة الحمض المركز (g) لا حجمه.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 15.108-C"
+  },
+  {
+   "stem": "كم cm³ من محلول هيدروكسيد الصوديوم تركيزه 11.0% بالكتلة (كثافته 1.12 g/cm³) وكم cm³ من محلول تركيزه 50.0% (كثافته 1.527 g/cm³) يجب خلطها للحصول على 100.0 cm³ من محلول تركيزه 36.0% وكثافته 1.390 g/cm³؟\n\nHow many cm³ 11.0 w/w% (ρ = 1.12 g/cm³) and how many cm³ 50.0 w/w% (ρ = 1.527 g/cm³) sodium hydroxide solution should be mixed to get 100.0 cm³ 36.0 w/w% solution with the density of 1.390 g/cm³?",
+   "options": [
+    "11.0%: 49.9 cm³ · 50.0%: 89.1 cm³",
+    "11.0%: 35.9 cm³ · 50.0%: 64.1 cm³",
+    "11.0%: 44.6 cm³ · 50.0%: 58.4 cm³",
+    "11.0%: 58.4 cm³ · 50.0%: 44.6 cm³"
+   ],
+   "correct_index": 2,
+   "explanation": "المطلوب $139.0\\ \\text{g}$ فيه $50.04\\ \\text{g}$ NaOH: $0.110(139.0 - y) + 0.500y = 50.04$، فـ $y = 89.1\\ \\text{g}$ من 50% و$49.9\\ \\text{g}$ من 11%؛ وحجماهما $89.1/1.527 = 58.4\\ \\text{cm}^3$ و$49.9/1.12 = 44.6\\ \\text{cm}^3$.",
+   "distractor_notes": [
+    "هذه الكتل (g) لا الحجوم.",
+    "أُهملت الكثافات وافتُرض أن الحجوم تُجمع إلى 100 cm³.",
+    "",
+    "بُدّل الحجمان."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 15.108-D"
+  },
+  {
+   "stem": "خُلط 100 g من محلول هيدروكسيد الصوديوم نسبته بكمية المادة 10% مع 100 g نسبته 20%. ما النسبة المئوية بالكتلة وبكمية المادة للمحلول الجديد؟\n\n100 g 10 n/n% and 100 g 20 n/n% sodium hydroxide solutions are mixed. Determine the w/w% and n/n% composition of the new solution.",
+   "options": [
+    "w: 27.8% · x: 15.0%",
+    "w: 13.9% · x: 14.7%",
+    "w: 27.8% · x: 14.7%",
+    "w: 15.0% · x: 15.0%"
+   ],
+   "correct_index": 2,
+   "explanation": "الكتلة المولية المتوسطة للمحلول الأول $0.1\\times40 + 0.9\\times18 = 20.2\\ \\text{g/mol}$ فـ 100 g = $4.95\\ \\text{mol}$ منها $0.495\\ \\text{mol}$ NaOH ($19.8\\ \\text{g}$)؛ وللثاني $22.4\\ \\text{g/mol}$ فـ $4.46\\ \\text{mol}$ منها $0.893\\ \\text{mol}$ ($35.7\\ \\text{g}$). المجموع: $w = 55.5/200 = 27.8\\%$ و$x = 1.388/9.41 = 14.7\\%$.",
+   "distractor_notes": [
+    "الكميتان الكليتان (mol) في المحلولين مختلفتان، فلا يصح المتوسط البسيط.",
+    "حُسبت كتلة NaOH بالقسمة على 2 بلا مبرر.",
+    "",
+    "أُخذ المتوسط البسيط، وعوملت النسبة بكمية المادة كأنها بالكتلة."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 15.109-A"
+  }
+ ]
+}
