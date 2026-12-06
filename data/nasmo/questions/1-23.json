@@ -1,0 +1,386 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "التفاعلات العكسية: الاتزان الكيميائي I"
+ },
+ "questions": [
+  {
+   "stem": "في الاتزان A + B ⇌ C كان التركيز الابتدائي لكل من A وB هو 3.0 mol/dm³، وتحوّل 10% من A. ما قيمة ثابت الاتزان؟\n\nThe initial concentration of both A and B is 3.0 mol/dm³ and 10% of A is transformed in the equilibrium A + B ⇌ C. What is the value of the equilibrium constant?",
+   "options": [
+    "0.0556",
+    "0.0412",
+    "0.0333",
+    "24.3"
+   ],
+   "correct_index": 1,
+   "explanation": "ثابت الاتزان $K = \\dfrac{[\\text{النواتج}]^{\\text{المعاملات}}}{[\\text{المتفاعلات}]^{\\text{المعاملات}}}$ بالتراكيز عند الاتزان. يتحول $0.30\\ \\text{mol/dm}^3$: $[A] = [B] = 2.7$، $[C] = 0.30$؛ $K = \\dfrac{0.30}{2.7\\times2.7} = 0.041$.",
+   "distractor_notes": [
+    "جُمع تركيزا المتفاعلين بدل ضربهما.",
+    "",
+    "استُعملت التراكيز الابتدائية بدل تراكيز الاتزان.",
+    "قُلب الكسر (المتفاعلات في البسط)."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 23.167-A"
+  },
+  {
+   "stem": "في الاتزان A + B ⇌ C كان التركيز الابتدائي لكل من A وB هو 2.0 mol/dm³، وتحوّل 20% من A. ما قيمة ثابت الاتزان؟\n\nThe initial concentration of both A and B is 2.0 mol/dm³ and 20% of A is transformed in A + B ⇌ C. What is the value of the equilibrium constant?",
+   "options": [
+    "0.156",
+    "0.100",
+    "0.312",
+    "6.40"
+   ],
+   "correct_index": 0,
+   "explanation": "ثابت الاتزان $K = \\dfrac{[\\text{النواتج}]^{\\text{المعاملات}}}{[\\text{المتفاعلات}]^{\\text{المعاملات}}}$ بالتراكيز عند الاتزان. $[A] = [B] = 1.6$، $[C] = 0.40$؛ $K = 0.40/1.6^2 = 0.16$.",
+   "distractor_notes": [
+    "",
+    "استُعملت التراكيز الابتدائية.",
+    "استُعملت النسبة 20% كأنها تركيز.",
+    "قُلب الكسر."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 23.167-B"
+  },
+  {
+   "stem": "في الاتزان A ⇌ B + C كان التركيز الابتدائي لـ A هو 0.50 mol/dm³ وتفكك نصفه. ما قيمة ثابت الاتزان؟\n\nThe initial concentration of A is 0.5 mol/dm³ and half of A is transformed in A ⇌ B + C. What is the value of the equilibrium constant?",
+   "options": [
+    "0.250",
+    "1.00",
+    "4.00",
+    "0.125"
+   ],
+   "correct_index": 0,
+   "explanation": "ثابت الاتزان $K = \\dfrac{[\\text{النواتج}]^{\\text{المعاملات}}}{[\\text{المتفاعلات}]^{\\text{المعاملات}}}$ بالتراكيز عند الاتزان. $[A] = [B] = [C] = 0.25$؛ $K = \\dfrac{0.25\\times0.25}{0.25} = 0.25$.",
+   "distractor_notes": [
+    "",
+    "افتُرض أن K = 1 لأن التحول 50%.",
+    "قُلب الكسر.",
+    "قُسم على التركيز الابتدائي 0.50."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 23.167-C"
+  },
+  {
+   "stem": "في الاتزان A + B ⇌ C كان التركيز الابتدائي لـ A هو 3.0 mol/dm³ ولـ B هو 2.0 mol/dm³، وتحوّل 20% من A. ما قيمة ثابت الاتزان؟\n\nThe initial concentration of A is 3.0 mol/dm³, that of B is 2.0 mol/dm³ and 20% of A is transformed in A + B ⇌ C. What is the value of the equilibrium constant?",
+   "options": [
+    "0.100",
+    "0.125",
+    "0.179",
+    "0.0962"
+   ],
+   "correct_index": 2,
+   "explanation": "ثابت الاتزان $K = \\dfrac{[\\text{النواتج}]^{\\text{المعاملات}}}{[\\text{المتفاعلات}]^{\\text{المعاملات}}}$ بالتراكيز عند الاتزان. يتحول $0.20\\times3.0 = 0.60$: $[A] = 2.4$، $[B] = 1.4$، $[C] = 0.60$؛ $K = 0.60/(2.4\\times1.4) = 0.18$.",
+   "distractor_notes": [
+    "استُعملت التراكيز الابتدائية.",
+    "لم يُطرح المتحول من B.",
+    "",
+    "حُسب التحول من B بدل A."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 23.168-B"
+  },
+  {
+   "stem": "في الاتزان A + 2 B ⇌ C كان التركيز الابتدائي لكل من A وB هو 3.0 mol/dm³، وتحوّل 10% من A. ما قيمة ثابت الاتزان؟\n\nThe initial concentration of both A and B is 3.0 mol/dm³ and 10% of A is transformed in A + 2 B ⇌ C. What is the value of the equilibrium constant?",
+   "options": [
+    "0.0463",
+    "0.0231",
+    "0.0193",
+    "0.0152"
+   ],
+   "correct_index": 2,
+   "explanation": "ثابت الاتزان $K = \\dfrac{[\\text{النواتج}]^{\\text{المعاملات}}}{[\\text{المتفاعلات}]^{\\text{المعاملات}}}$ بالتراكيز عند الاتزان. يتحول $0.30$ من A و$0.60$ من B: $[A] = 2.7$، $[B] = 2.4$، $[C] = 0.30$؛ $K = \\dfrac{0.30}{2.7\\times2.4^2} = 0.019$.",
+   "distractor_notes": [
+    "لم يُرفع [B] إلى الأس 2.",
+    "ضُرب [B] في 2 بدل تربيعه.",
+    "",
+    "لم يُضرب التحول في 2 عند طرحه من B."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 23.169-A"
+  },
+  {
+   "stem": "في الاتزان A + 3 B ⇌ C كان التركيز الابتدائي لكل من A وB هو 1.0 mol/dm³، وتحوّل 15% من A. ما قيمة ثابت الاتزان؟\n\nThe initial concentration of both A and B is 1.0 mol/dm³ and 15% of A is transformed in A + 3 B ⇌ C. What is the value of the equilibrium constant?",
+   "options": [
+    "1.06",
+    "0.107",
+    "0.321",
+    "0.287"
+   ],
+   "correct_index": 0,
+   "explanation": "ثابت الاتزان $K = \\dfrac{[\\text{النواتج}]^{\\text{المعاملات}}}{[\\text{المتفاعلات}]^{\\text{المعاملات}}}$ بالتراكيز عند الاتزان. $[A] = 0.85$، $[B] = 1.0 - 0.45 = 0.55$، $[C] = 0.15$؛ $K = \\dfrac{0.15}{0.85\\times0.55^3} = 1.06$.",
+   "distractor_notes": [
+    "",
+    "ضُرب [B] في 3 بدل رفعه للأس.",
+    "لم يُرفع [B] إلى الأس 3.",
+    "لم يُضرب التحول في 3 عند طرحه من B."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 23.169-B"
+  },
+  {
+   "stem": "في الاتزان A ⇌ B + 4 C كان التركيز الابتدائي لـ A هو 2.0 mol/dm³ وتفكك نصفه. ما قيمة ثابت الاتزان؟\n\nThe initial concentration of A is 2.0 mol/dm³ and half of A is transformed in A ⇌ B + 4 C. What is the value of the equilibrium constant?",
+   "options": [
+    "4.00",
+    "256",
+    "1.00",
+    "16.0"
+   ],
+   "correct_index": 1,
+   "explanation": "ثابت الاتزان $K = \\dfrac{[\\text{النواتج}]^{\\text{المعاملات}}}{[\\text{المتفاعلات}]^{\\text{المعاملات}}}$ بالتراكيز عند الاتزان. $[A] = 1.0$، $[B] = 1.0$، $[C] = 4\\times1.0 = 4.0$؛ $K = \\dfrac{1.0\\times4.0^4}{1.0} = 256$.",
+   "distractor_notes": [
+    "لم يُرفع [C] إلى الأس 4.",
+    "",
+    "افتُرض أن [C] = 1.0 (أُهمل المعامل 4).",
+    "رُفع [C] إلى الأس 2 بدل 4."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 23.169-C"
+  },
+  {
+   "stem": "في الاتزان A + 3 B ⇌ 2 C كانت تراكيز الاتزان: [A] = 0.5، [B] = 1.5، [C] = 3.0 mol/dm³. ما قيمة K والتركيزان الابتدائيان لـ A وB؟\n\nIn A + 3 B ⇌ 2 C the equilibrium concentrations are [A] = 0.5, [B] = 1.5, [C] = 3.0 mol/dm³. What is K and the initial concentrations?",
+   "options": [
+    "K = 5.33 · [A]₀ = 3.5 · [B]₀ = 10.5 mol/dm³",
+    "K = 5.33 · [A]₀ = 2.0 · [B]₀ = 6.0 mol/dm³",
+    "K = 0.188 · [A]₀ = 2.0 · [B]₀ = 6.0 mol/dm³",
+    "K = 4.00 · [A]₀ = 2.0 · [B]₀ = 6.0 mol/dm³"
+   ],
+   "correct_index": 1,
+   "explanation": "ثابت الاتزان $K = \\dfrac{[\\text{النواتج}]^{\\text{المعاملات}}}{[\\text{المتفاعلات}]^{\\text{المعاملات}}}$ بالتراكيز عند الاتزان. $K = \\dfrac{3.0^2}{0.5\\times1.5^3} = 5.33$. تكوّن $3.0$ من C فاستُهلك $1.5$ من A و$4.5$ من B: $[A]_0 = 2.0$ و$[B]_0 = 6.0$.",
+   "distractor_notes": [
+    "أُضيف تركيز C كاملًا بدل نصفه إلى A.",
+    "",
+    "قُلب الكسر.",
+    "لم يُرفع [C] للأس 2 أو [B] للأس 3 بالشكل الصحيح ($6/1.5$)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 23.170-B"
+  },
+  {
+   "stem": "في الاتزان A ⇌ B + 4 C كانت تراكيز الاتزان: [A] = 0.25، [B] = 0.75، [C] = 3.00 mol/dm³. ما قيمة K، وما النسبة المئوية لتفكك A؟\n\nIn A ⇌ B + 4 C the equilibrium concentrations are [A] = 0.25, [B] = 0.75, [C] = 3.00 mol/dm³. What is K and what percentage of A dissociated?",
+   "options": [
+    "K = 9.00 · 75%",
+    "K = 243 · 75%",
+    "K = 243 · 300%",
+    "K = 243 · 25%"
+   ],
+   "correct_index": 1,
+   "explanation": "ثابت الاتزان $K = \\dfrac{[\\text{النواتج}]^{\\text{المعاملات}}}{[\\text{المتفاعلات}]^{\\text{المعاملات}}}$ بالتراكيز عند الاتزان. $K = \\dfrac{0.75\\times3.00^4}{0.25} = 243$. تفكك $0.75$ من A فكان $[A]_0 = 1.00$، والنسبة $75\\%$.",
+   "distractor_notes": [
+    "لم يُرفع [C] إلى الأس 4.",
+    "",
+    "قُسم [C] على [A] بدل استعمال [B].",
+    "هذه نسبة A الباقية."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 23.170-C"
+  },
+  {
+   "stem": "في الاتزان A + 2 B ⇌ C كانت تراكيز الاتزان كلها 0.5 mol/dm³ (ولم يكن C موجودًا في البداية). ما قيمة K، وأيهما تحوّله أكبر: A أم B؟\n\nIn the equilibrium A + 2 B ⇌ C all the equilibrium concentrations are 0.5 mol/dm³. What is K? Is the conversion of A or B greater?",
+   "options": [
+    "K = 4.0 · تحوّل B أكبر (66.7% مقابل 50%) · B",
+    "K = 2.0 · تحوّل B أكبر · B",
+    "K = 4.0 · متساويان · Equal",
+    "K = 4.0 · تحوّل A أكبر · A"
+   ],
+   "correct_index": 0,
+   "explanation": "ثابت الاتزان $K = \\dfrac{[\\text{النواتج}]^{\\text{المعاملات}}}{[\\text{المتفاعلات}]^{\\text{المعاملات}}}$ بالتراكيز عند الاتزان. $K = \\dfrac{0.5}{0.5\\times0.5^2} = 4.0$. الابتدائي: $[A]_0 = 1.0$ (تحوّل 50%)، $[B]_0 = 0.5 + 1.0 = 1.5$ (تحوّل 66.7%).",
+   "distractor_notes": [
+    "",
+    "لم يُرفع [B] إلى الأس 2.",
+    "B يُستهلك بضعف A لكن تركيزه الابتدائي ليس ضعف تركيز A.",
+    "A تحوّل 50% وB تحوّل 1.0 من 1.5 أي 66.7%."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 23.171-A"
+  },
+  {
+   "stem": "يتحد النيتروجين والهيدروجين لتكوين الأمونيا في تفاعل متزن بإناء مغلق. بدأنا بتركيز 3.0 mol/dm³ نيتروجين و9.0 mol/dm³ هيدروجين، وكان التحول 10%. ما ثابت الاتزان؟ (N₂ + 3 H₂ ⇌ 2 NH₃)\n\nNitrogen and hydrogen combine to ammonia in an equilibrium reaction in a closed vessel. With 3.0 mol/dm³ initial nitrogen and 9.0 mol/dm³ initial hydrogen 10% conversion was measured. Calculate the equilibrium constant.",
+   "options": [
+    "0.0165",
+    "0.0274",
+    "2.51×10⁻⁴",
+    "6.27×10⁻⁵"
+   ],
+   "correct_index": 2,
+   "explanation": "ثابت الاتزان $K = \\dfrac{[\\text{النواتج}]^{\\text{المعاملات}}}{[\\text{المتفاعلات}]^{\\text{المعاملات}}}$ بالتراكيز عند الاتزان. $[\\text{N}_2] = 2.7$، $[\\text{H}_2] = 8.1$، $[\\text{NH}_3] = 0.60$؛ $K = \\dfrac{0.60^2}{2.7\\times8.1^3} = 2.51\\times10^{-4}$.",
+   "distractor_notes": [
+    "لم يُرفع [H₂] إلى الأس 3.",
+    "لم تُرفع التراكيز إلى أسس المعاملات.",
+    "",
+    "عُدّ تركيز NH₃ مساويًا للمتحول من N₂ (0.30) لا ضعفه."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 23.172"
+  },
+  {
+   "stem": "إناء مغلق فيه أول أكسيد الكربون وبخار الماء، تركيز كل منهما الابتدائي 5.0 mol/dm³. عند 830 °C يكون التحول 50% في التفاعل CO(g) + H₂O(g) ⇌ CO₂(g) + H₂(g). ما ثابت الاتزان؟\n\nA closed tank contains carbon monoxide and water vapour, both in 5.0 mol/dm³ initial concentration. At 830 °C the conversion is 50% in CO(g) + H₂O(g) ⇌ CO₂(g) + H₂(g). What is K at 830 °C?",
+   "options": [
+    "2.50",
+    "1.00",
+    "0.250",
+    "0.500"
+   ],
+   "correct_index": 1,
+   "explanation": "ثابت الاتزان $K = \\dfrac{[\\text{النواتج}]^{\\text{المعاملات}}}{[\\text{المتفاعلات}]^{\\text{المعاملات}}}$ بالتراكيز عند الاتزان. كل التراكيز $2.5$: $K = \\dfrac{2.5\\times2.5}{2.5\\times2.5} = 1.0$.",
+   "distractor_notes": [
+    "كُتب تركيز واحد فقط في البسط.",
+    "",
+    "استُعملت التراكيز الابتدائية في المقام.",
+    "عوملت نسبة التحول كأنها K."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 23.173"
+  },
+  {
+   "stem": "إناء مغلق حجمه 1.00 dm³ فيه 2.94 mol من بخار اليود و8.1 mol من الهيدروجين. عند 445 °C يتكون 5.64 mol من يوديد الهيدروجين عند الاتزان. ما نسبة تحول اليود والهيدروجين، وما ثابت الاتزان؟ (H₂ + I₂ ⇌ 2 HI)\n\nA closed tank of 1.00 dm³ contains 2.94 mol iodine vapour and 8.1 mol hydrogen gas. At 445 °C 5.64 mol hydrogen iodide is formed at equilibrium. What was the percentage conversion of iodine and hydrogen? Calculate K.",
+   "options": [
+    "I₂: 95.9% · H₂: 34.8% · K = 50.2",
+    "I₂: 95.9% · H₂: 34.8% · K = 8.90",
+    "I₂: 192% · H₂: 69.6% · K = 50.2",
+    "I₂: 95.9% · H₂: 34.8% · K = 1.34"
+   ],
+   "correct_index": 0,
+   "explanation": "ثابت الاتزان $K = \\dfrac{[\\text{النواتج}]^{\\text{المعاملات}}}{[\\text{المتفاعلات}]^{\\text{المعاملات}}}$ بالتراكيز عند الاتزان. تفاعل $2.82\\ \\text{mol}$ من كل منهما: I₂ $2.82/2.94 = 95.9\\%$ وH₂ $2.82/8.1 = 34.8\\%$. يبقى $0.12$ I₂ و$5.28$ H₂: $K = \\dfrac{5.64^2}{0.12\\times5.28} = 50.2$.",
+   "distractor_notes": [
+    "",
+    "لم يُرفع [HI] إلى الأس 2.",
+    "عُدّ المتحول مساويًا لـ HI المتكوّن (5.64) لا نصفه.",
+    "استُعملت التراكيز الابتدائية في المقام."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 23.174"
+  },
+  {
+   "stem": "في إنتاج ثالث أكسيد الكبريت قيست تراكيز الاتزان: [SO₂] = 0.10، [O₂] = 0.05، [SO₃] = 0.90 mol/dm³. ما نسبة التحول (لـ SO₂) وثابت الاتزان؟ (2 SO₂ + O₂ ⇌ 2 SO₃)\n\nIn producing sulfur trioxide the following equilibrium concentrations were measured: [SO₂] = 0.10, [O₂] = 0.05, [SO₃] = 0.90 mol/dm³. Calculate the percentage of conversion and K. (2 SO₂ + O₂ ⇌ 2 SO₃)",
+   "options": [
+    "90% · K = 180",
+    "9.0% · K = 1.62×10³",
+    "90% · K = 6.17×10⁻⁴",
+    "90% · K = 1.62×10³"
+   ],
+   "correct_index": 3,
+   "explanation": "ثابت الاتزان $K = \\dfrac{[\\text{النواتج}]^{\\text{المعاملات}}}{[\\text{المتفاعلات}]^{\\text{المعاملات}}}$ بالتراكيز عند الاتزان. $[\\text{SO}_2]_0 = 0.10 + 0.90 = 1.00$ فالتحول $90\\%$؛ $K = \\dfrac{0.90^2}{0.10^2\\times0.05} = 1.62\\times10^3$.",
+   "distractor_notes": [
+    "لم تُرفع التراكيز إلى الأس 2.",
+    "قُسم الباقي على المتحول.",
+    "قُلب الكسر.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 23.175"
+  },
+  {
+   "stem": "في محلول حمض الميثانويك HCOOH تركيزه 0.10 mol/dm³ يتأين 4.2% من الجزيئات عند 25 °C. ما ثابت تأين الحمض؟ (HCOOH + H₂O ⇌ HCOO⁻ + H₃O⁺)\n\nIn 0.10 mol/dm³ formic acid (HCOOH) solution 4.2% of the molecules dissociate to ions at 25 °C. Calculate the dissociation constant of formic acid.",
+   "options": [
+    "1.84×10⁻⁴",
+    "1.84×10⁻³",
+    "0.0438",
+    "1.76×10⁻⁴"
+   ],
+   "correct_index": 0,
+   "explanation": "ثابت الاتزان $K = \\dfrac{[\\text{النواتج}]^{\\text{المعاملات}}}{[\\text{المتفاعلات}]^{\\text{المعاملات}}}$ بالتراكيز عند الاتزان. $[\\text{H}_3\\text{O}^+] = [\\text{HCOO}^-] = 0.042\\times0.10 = 4.2\\times10^{-3}$، و$[\\text{HCOOH}] = 0.0958$؛ $K_a = \\dfrac{(4.2\\times10^{-3})^2}{0.0958} = 1.84\\times10^{-4}$.",
+   "distractor_notes": [
+    "",
+    "عوملت 4.2% كأنها 0.042 mol/dm³.",
+    "لم يُضرب تركيزا الأيونين.",
+    "أُهمل نقص تركيز الحمض (قيمة تقريبية لا الدقيقة)."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 23.176"
+  },
+  {
+   "stem": "في محلول حمض الميثانويك تركيزه 0.010 mol/dm³ كان تركيز أيون الأكسونيوم 1.24×10⁻³ mol/dm³. ما ثابت تأين الحمض؟\n\nIn 0.010 mol/dm³ formic acid solution the oxonium ion concentration is 1.24×10⁻³ mol/dm³. Calculate the dissociation constant of formic acid.",
+   "options": [
+    "0.142",
+    "5700",
+    "1.76×10⁻⁴",
+    "1.54×10⁻⁴"
+   ],
+   "correct_index": 2,
+   "explanation": "ثابت الاتزان $K = \\dfrac{[\\text{النواتج}]^{\\text{المعاملات}}}{[\\text{المتفاعلات}]^{\\text{المعاملات}}}$ بالتراكيز عند الاتزان. $[\\text{HCOO}^-] = 1.24\\times10^{-3}$، و$[\\text{HCOOH}] = 0.010 - 0.00124 = 8.76\\times10^{-3}$؛ $K_a = 1.76\\times10^{-4}$.",
+   "distractor_notes": [
+    "لم يُضرب تركيزا الأيونين.",
+    "قُلب الكسر.",
+    "",
+    "أُهمل نقص تركيز الحمض."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 23.177"
+  },
+  {
+   "stem": "إناء حجمه 13.0 dm³ فيه 16.9 mol من الهكسان الحلقي C₆H₁₂. عند 727 °C يحدث الاتزان C₆H₁₂ ⇌ 3 C₂H₄ ويتفكك 50% من الهكسان الحلقي. ما ثابت الاتزان؟\n\nA vessel of 13.0 dm³ contains 16.9 mol cyclohexane (C₆H₁₂). At 727 °C the equilibrium C₆H₁₂ ⇌ 3 C₂H₄ takes place and 50% of cyclohexane dissociates. What is K at 727 °C?",
+   "options": [
+    "0.423",
+    "1930",
+    "11.4",
+    "3.00"
+   ],
+   "correct_index": 2,
+   "explanation": "ثابت الاتزان $K = \\dfrac{[\\text{النواتج}]^{\\text{المعاملات}}}{[\\text{المتفاعلات}]^{\\text{المعاملات}}}$ بالتراكيز عند الاتزان. $c_0 = 16.9/13.0 = 1.30$؛ $[\\text{C}_6\\text{H}_{12}] = 0.65$ و$[\\text{C}_2\\text{H}_4] = 1.95$؛ $K = 1.95^3/0.65 = 11.4$.",
+   "distractor_notes": [
+    "لم يُضرب المتفكك في 3 لحساب [C₂H₄].",
+    "استُعملت كميات المادة (mol) بدل التراكيز.",
+    "",
+    "لم يُرفع [C₂H₄] إلى الأس 3."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 23.178"
+  },
+  {
+   "stem": "إناء حجمه 5.0 dm³ فيه 128.3 g من خماسي كلوريد الفوسفور، سُخّن إلى 250 °C فتفكك نصفه إلى ثلاثي كلوريد الفوسفور والكلور. ما ثابت الاتزان؟ (PCl₅ ⇌ PCl₃ + Cl₂)\n\nA 5.0 dm³ vessel containing 128.3 g phosphorus pentachloride is heated to 250 °C during which half of it dissociates to phosphorus trichloride and chlorine. What is K at this temperature?",
+   "options": [
+    "0.123",
+    "3.79×10⁻³",
+    "0.308",
+    "0.0615"
+   ],
+   "correct_index": 3,
+   "explanation": "ثابت الاتزان $K = \\dfrac{[\\text{النواتج}]^{\\text{المعاملات}}}{[\\text{المتفاعلات}]^{\\text{المعاملات}}}$ بالتراكيز عند الاتزان. $c_0 = (128.3/208.5)/5.0 = 0.123$؛ عند الاتزان كل التراكيز $0.0615$، فـ $K = \\dfrac{0.0615^2}{0.0615} = 0.0615$.",
+   "distractor_notes": [
+    "استُعمل التركيز الابتدائي.",
+    "لم يُقسم على [PCl₅].",
+    "استُعملت كمية المادة (mol) بدل التركيز.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 23.179"
+  }
+ ]
+}
