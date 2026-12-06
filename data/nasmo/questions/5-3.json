@@ -1,0 +1,195 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "حرارة التفاعل في المسائل الحسابية"
+ },
+ "questions": [
+  {
+   "stem": "(1) الاحتراق التام لـ 0.500 kg من الإيثان (يتكوّن بخار الماء)؛ طاقات الروابط: ΔU(O₂) = 500، E(C–H) = 337، E(C=O) = 725، E(O–H) = 463، E(C–C) = 344 kJ/mol. (2) انفجار «غاز الكلور المتفجّر» (H₂ وCl₂ بنسبة 1 : 1) في أنبوب سعته 200 cm³ (قياسية)؛ ΔU(H₂) = 436، ΔU(Cl₂) = 243، ΔU(HCl) = 432 kJ/mol. ما كمية الحرارة المتحرّرة في كل حالة؟\n\n(1) Complete combustion of 0.500 kg ethane (water vapour forms); bond energies: ΔU(O₂) = 500, E(C–H) = 337, E(C=O) = 725, E(O–H) = 463, E(C–C) = 344 kJ/mol. (2) Detonation of chlorine detonating gas (H₂ and Cl₂ 1 : 1) in a 200 cm³ test tube (standard); ΔU(H₂) = 436, ΔU(Cl₂) = 243, ΔU(HCl) = 432 kJ/mol. What amount of heat is liberated in each case?",
+   "options": [
+    "(1) 2.60×10⁴ kJ · (2) 0.755 kJ",
+    "(1) 1.30×10⁴ kJ · (2) 0.755 kJ",
+    "(1) 3.18×10⁴ kJ · (2) 0.755 kJ",
+    "(1) 2.60×10⁴ kJ · (2) 1.51 kJ"
+   ],
+   "correct_index": 0,
+   "explanation": "① (1) $\\text{C}_2\\text{H}_6 + 3.5\\text{O}_2 \\to 2\\text{CO}_2 + 3\\text{H}_2\\text{O}$: المكسورة $6(337) + 344 + 3.5(500) = 4116$؛ المتكوّنة $4(725) + 6(463) = 5678$ ⇒ $\\Delta H = -1562$ kJ/mol. ② الإيثان $500/30 = 16.67$ mol ⇒ الحرارة 2.60×10⁴ kJ. ③ (2) $\\text{H}_2 + \\text{Cl}_2 \\to 2\\text{HCl}$: $436 + 243 - 864 = -185$ kJ؛ H₂ $= 0.200/24.5/2 = 0.00408$ mol ⇒ 0.755 kJ.",
+   "distractor_notes": [
+    "",
+    "في (1) حُسبت الحرارة لمعادلة $2\\text{C}_2\\text{H}_6 + 7\\text{O}_2$ ثم قُسمت كمية الإيثان على 2 مرة أخرى.",
+    "في (1) نُسيت رابطة C–C في الإيثان.",
+    "في (2) عُدّ حجم الأنبوب كله هيدروجينًا، وهو نصف الخليط."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 437-A, 437-B"
+  },
+  {
+   "stem": "(1) الاحتراق التام لـ 5.0 cm³ من البنزين (الكثافة 0.866 g/cm³؛ ΔfH = +49 kJ/mol) ويتكوّن بخار الماء. (2) خلط 100 cm³ من AgNO₃ ‏0.100 mol/dm³ مع 100 cm³ من NaCl ‏0.100 mol/dm³ (ΔrH = −65 kJ/mol). (3) خليط بروبان–بيوتان كثافته النسبية إلى الهيدروجين 23.75: احتراق 1.000 m³ منه (قياسية). (4) خليط بروبان–بيوتان كثافته العادية 2.2133 g/dm³: احتراق 11.00 kg منه. (ΔfH: CO₂ ‏−394، H₂O(g) ‏−242، C₃H₈ ‏−105، C₄H₁₀ ‏−144 kJ/mol) ما الحرارة المتحرّرة في كل حالة؟\n\n(1) Complete combustion of 5.0 cm³ benzene (density 0.866 g/cm³; ΔfH = +49 kJ/mol), forming water vapour. (2) 100 cm³ 0.100 mol/dm³ AgNO₃ is mixed with 100 cm³ 0.100 mol/dm³ NaCl (ΔrH = −65 kJ/mol). (3) A propane–butane mixture with relative density to hydrogen 23.75: combustion of 1.000 m³ (standard). (4) A propane–butane mixture of normal density 2.2133 g/dm³: combustion of 11.00 kg. (ΔfH: CO₂ −394, H₂O(g) −242, C₃H₈ −105, C₄H₁₀ −144 kJ/mol) What amount of heat is liberated in each case?",
+   "options": [
+    "(1) 174 kJ · (2) 0.650 kJ · (3) 8.96×10⁴ kJ · (4) 5.06×10⁵ kJ",
+    "(1) 174 kJ · (2) 1.30 kJ · (3) 8.96×10⁴ kJ · (4) 5.06×10⁵ kJ",
+    "(1) 174 kJ · (2) 0.650 kJ · (3) 1.02×10⁵ kJ · (4) 5.33×10⁵ kJ",
+    "(1) 201 kJ · (2) 0.650 kJ · (3) 8.96×10⁴ kJ · (4) 5.06×10⁵ kJ"
+   ],
+   "correct_index": 0,
+   "explanation": "① (1) $\\text{C}_6\\text{H}_6 + 7.5\\text{O}_2 \\to 6\\text{CO}_2 + 3\\text{H}_2\\text{O}$: $6(-394) + 3(-242) - 49 = -3139$ kJ/mol؛ $4.33/78 = 0.0555$ mol ⇒ 174 kJ. (2) 0.0100 mol AgCl × 65 = 0.650 kJ. ② (3) $\\bar M = 47.5$ ⇒ البروبان 75.0%؛ للمول: البروبان 2045 kJ، البيوتان 2642 kJ؛ $1000/24.5 = 40.8$ mol ⇒ 8.96×10⁴ kJ. ③ (4) $\\bar M = 2.2133 \\times 22.41 = 49.6$ ⇒ البروبان 60.0%؛ $11000/49.6 = 221.8$ mol ⇒ 5.06×10⁵ kJ.",
+   "distractor_notes": [
+    "",
+    "في (2) جُمعت كميتا الأيونين (0.0200 mol) والمتفاعل فعليًا 0.0100 mol.",
+    "بُدّلت نسبتا البروبان والبيوتان.",
+    "في (1) أُخذ الحجم كتلةً ونُسيت الكثافة."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 438–439"
+  },
+  {
+   "stem": "(1) احتراق 1.000 g من الهكسان الحلقي يحرّر 43.54 kJ (بخار الماء). (2) احتراق 1.00 g من الإيثان يحرّر 52.0 kJ (ماء سائل). (3) ألكين مفتوح السلسلة أحادي الرابطة الثنائية: كتلة ناتج إضافة الكلور تزيد 37.3% على كتلة ناتج إضافة HCl، واحتراق 1.000 kg منه يحرّر 45250 kJ (بخار الماء). (4) احتراق 1.00 g من السكروز يحرّر 16.53 kJ (ماء سائل). (ΔfH: CO₂ ‏−394، H₂O(g) ‏−242، H₂O(l) ‏−286 kJ/mol) ما حرارة تكوين كل مركّب (وما الألكين في (3))؟\n\n(1) Burning 1.000 g cyclohexane releases 43.54 kJ (water vapour). (2) Burning 1.00 g ethane releases 52.0 kJ (liquid water). (3) An open-chain monoolefin: the chlorine adduct is 37.3% heavier than the HCl adduct; burning 1.000 kg releases 45250 kJ (water vapour). (4) Burning 1.00 g saccharose releases 16.53 kJ (liquid water). (ΔfH: CO₂ −394, H₂O(g) −242, H₂O(l) −286 kJ/mol) What is the heat of formation of each compound (and which olefin is (3))?",
+   "options": [
+    "(1) +158.6 kJ/mol · (2) +86 kJ/mol · (3) C₄H₈ +10 kJ/mol · (4) +2221 kJ/mol",
+    "(1) −158.6 kJ/mol · (2) −86 kJ/mol · (3) C₄H₈ −10 kJ/mol · (4) −2221 kJ/mol",
+    "(1) −158.6 kJ/mol · (2) −86 kJ/mol · (3) C₃H₆ −7.5 kJ/mol · (4) −2221 kJ/mol",
+    "(1) −158.6 kJ/mol · (2) +46 kJ/mol · (3) C₄H₈ −10 kJ/mol · (4) −1737 kJ/mol"
+   ],
+   "correct_index": 1,
+   "explanation": "① (1) $\\text{C}_6\\text{H}_{12} + 9\\text{O}_2 \\to 6\\text{CO}_2 + 6\\text{H}_2\\text{O}$؛ $\\Delta_c H = -43.54 \\times 84 = -3657$ ⇒ $\\Delta_f H = -2364 - 1452 + 3657 = -158.6$. (2) $-52.0 \\times 30 = -1560$ ⇒ $-788 - 858 + 1560 = -86.0$. ② (3) $M + 71 = 1.373(M + 36.5)$ ⇒ $M = 56.0$ ⇒ C₄H₈؛ $\\Delta_c H = -45.25 \\times 56 = -2534$ ⇒ $-1576 - 968 + 2534 = -10.0$. ③ (4) $\\text{C}_{12}\\text{H}_{22}\\text{O}_{11} + 12\\text{O}_2 \\to 12\\text{CO}_2 + 11\\text{H}_2\\text{O(l)}$: $-16.53 \\times 342 = -5653$ ⇒ $-4728 - 3146 + 5653 = -2221$ kJ/mol.",
+   "distractor_notes": [
+    "عُكست الإشارة.",
+    "",
+    "في (3) أُخذت النسبة $71/36.5$ مباشرة دون كتلة الألكين، فاختير البروبين.",
+    "في (2) و(4) استُعملت حرارة بخار الماء، والماء سائل."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 440–441"
+  },
+  {
+   "stem": "(1) لإزالة ماء التبلّر من 100 g من CuSO₄·5H₂O (يتكوّن بخار الماء) تُستعمل كل حرارة احتراق كربون. (2) 2 HgO(s) → 2 Hg(l) + O₂(g)، ΔfH[HgO] = −90.4 kJ/mol؛ لإنتاج 3.50 dm³ من O₂ (قياسية) تُحرق كمية من الغاز الطبيعي (ميثان، بخار الماء) لا يصل منها إلى التفاعل إلا 20%. (3) لإنتاج 1.000 dm³ من CO (عادية) بالتفاعل C + CO₂ → 2 CO تُقدَّم الحرارة بفائض 500% من احتراق الكربون. (ΔfH: CuSO₄ ‏−770، CuSO₄·5H₂O ‏−2280، H₂O(g) ‏−242، CO₂ ‏−394، CO ‏−111، CH₄ ‏−74.9 kJ/mol) ما كتلة الوقود المحترق في كل حالة؟\n\n(1) To remove the crystal water from 100 g CuSO₄·5H₂O (water vapour forms), all the heat of burning carbon is used. (2) 2 HgO(s) → 2 Hg(l) + O₂(g), ΔfH[HgO] = −90.4 kJ/mol; to produce 3.50 dm³ O₂ (standard), natural gas (methane, water vapour) is burned and only 20% of its energy reaches the reaction. (3) To produce 1.000 dm³ CO (normal) by C + CO₂ → 2 CO, the heat is supplied with a 500% excess by burning carbon. (ΔfH: CuSO₄ −770, CuSO₄·5H₂O −2280, H₂O(g) −242, CO₂ −394, CO −111, CH₄ −74.9 kJ/mol) What mass of fuel is burned in each case?",
+   "options": [
+    "(1) C 3.66 g · (2) CH₄ 0.515 g · (3) C 0.701 g",
+    "(1) C 3.66 g · (2) CH₄ 2.57 g · (3) C 0.701 g",
+    "(1) C 3.66 g · (2) CH₄ 2.57 g · (3) C 0.584 g",
+    "(1) C 0.976 g · (2) CH₄ 2.57 g · (3) C 0.701 g"
+   ],
+   "correct_index": 1,
+   "explanation": "① (1) $\\text{CuSO}_4\\cdot5\\text{H}_2\\text{O} \\to \\text{CuSO}_4 + 5\\text{H}_2\\text{O(g)}$: $-770 - 1210 + 2280 = +300$ kJ/mol؛ 100 g = 0.4006 mol ⇒ 120 kJ ⇒ C $= 120/394 \\times 12 = 3.66$ g. ② (2) لكل مول O₂: $+180.8$ kJ؛ O₂ 0.1429 mol ⇒ 25.8 kJ؛ مع 20%: 129 kJ؛ CH₄ يعطي 803.1 kJ/mol ⇒ 2.57 g. ③ (3) $+172$ kJ لكل 2 CO؛ CO $= 1/22.41 = 0.04462$ ⇒ 3.84 kJ؛ ×6 = 23.0 kJ ⇒ C 0.701 g. (في جدول المرجع «CuSO₄×H₂O»، والقيمة −2280 لخماسي الماء.)",
+   "distractor_notes": [
+    "في (2) أُخذت الحرارة اللازمة دون القسمة على 20%.",
+    "",
+    "في (3) فُسّر فائض 500% بأنه خمسة أضعاف، والصحيح ستة أضعاف (100% + 500%).",
+    "في (1) استُعملت حرارة الماء السائل."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 442, 443-A"
+  },
+  {
+   "stem": "(1) الغاز المائي: CH₄(g) + H₂O(g) → CO(g) + 3 H₂(g)؛ تُقدَّم الطاقة لتحضير 1.000 m³ منه (قياسية) باحتراق الميثان إلى CO₂ وماء سائل. (2) يُحضَّر الأسيتيلين بالتفكك الحراري للميثان (ويتكوّن الهيدروجين ناتجًا ثانويًا)، وتُقدَّم الطاقة بفائض 300% بحرق جزء من الميثان (بخار الماء). (ΔfH: CH₄ ‏−74.9، CO ‏−111، C₂H₂ ‏+226.9، CO₂ ‏−394، H₂O(g) ‏−242، H₂O(l) ‏−286 kJ/mol) ما حجم الميثان المحروق لتوفير الطاقة في (1)، وما النسبة الحجمية للميثان المحروق من الميثان الكلي في (2)؟\n\n(1) Gas water: CH₄(g) + H₂O(g) → CO(g) + 3 H₂(g); the energy to prepare 1.000 m³ of it (standard) comes from burning methane to CO₂ and liquid water. (2) Acetylene is made by thermal dissociation of methane (hydrogen is a by-product); the energy is supplied with a 300% excess by burning part of the methane (water vapour). (ΔfH: CH₄ −74.9, CO −111, C₂H₂ +226.9, CO₂ −394, H₂O(g) −242, H₂O(l) −286 kJ/mol) What volume of methane is burned for energy in (1), and what percent of the total methane volume is burned in (2)?",
+   "options": [
+    "(1) 57.8 dm³ · (2) 48.4%",
+    "(1) 231 dm³ · (2) 48.4%",
+    "(1) 57.8 dm³ · (2) 41.3%",
+    "(1) 64.1 dm³ · (2) 48.4%"
+   ],
+   "correct_index": 0,
+   "explanation": "① (1) $\\Delta H = -111 + 74.9 + 242 = +205.9$ kJ؛ 1.000 m³ = 40.8 mol (CO : H₂ = 1 : 3) ⇒ CO 10.20 mol ⇒ 2101 kJ. ② احتراق CH₄ إلى ماء سائل: $-394 - 572 + 74.9 = -891.1$ kJ/mol ⇒ 2.36 mol ⇒ 57.8 dm³. ③ (2) $2\\text{CH}_4 \\to \\text{C}_2\\text{H}_2 + 3\\text{H}_2$: $+376.7$ kJ؛ مع فائض 300% يلزم $4 \\times 376.7$ kJ ⇒ 1.88 mol CH₄ لكل 2 mol متفكك ⇒ 48.4%.",
+   "distractor_notes": [
+    "",
+    "في (1) عُدّ الغاز المائي كله CO، وهو ربع الكمية.",
+    "في (2) فُسّر فائض 300% بثلاثة أضعاف لا أربعة.",
+    "في (1) استُعملت حرارة الاحتراق مع بخار الماء (803.1)، والماء سائل."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 443-B, 443-C"
+  },
+  {
+   "stem": "(1) خليط ميثان–إيثان–نيتروجين كثافته 1.1122 g/dm³ (قياسية)، واحتراق 1.000 m³ منه يحرّر 25982 kJ (بخار الماء). (2) احتراق 1.225 m³ (قياسية) من ميثان–بروبان يحرّر 52584 kJ (بخار الماء). (3) خليط ميثان–أول أكسيد الكربون–هيدروجين، فيه كمية CO تساوي كمية H₂: احتراق 200.0 cm³ (قياسية) منه حتى يتكثف الماء يحرّر 6.284 kJ. (لكل مول: CH₄ ‏803.1 (بخار) أو 891.1 (سائل)، C₂H₆ ‏1429.4، C₃H₈ ‏2045، CO ‏283، H₂ ‏286 kJ) ما التركيب الحجمي لكل خليط (بترتيب ذكر المكوّنات)؟\n\n(1) A methane–ethane–nitrogen mixture of density 1.1122 g/dm³ (standard); burning 1.000 m³ releases 25982 kJ (water vapour). (2) Burning 1.225 m³ (standard) methane–propane releases 52584 kJ (water vapour). (3) A methane–carbon monoxide–hydrogen mixture with equal amounts of CO and H₂: burning 200.0 cm³ (standard) and letting the water condense releases 6.284 kJ. (Per mol: CH₄ 803.1 (vapour) or 891.1 (liquid), C₂H₆ 1429.4, C₃H₈ 2045, CO 283, H₂ 286 kJ) What is the V/V% composition of each mixture (in the order named)?",
+   "options": [
+    "(1) 37.5 : 12.5 : 50.0 · (2) 80.0 : 20.0 · (3) 80.0 : 10.0 : 10.0",
+    "(1) 12.5 : 37.5 : 50.0 · (2) 80.0 : 20.0 · (3) 93.6 : 3.21 : 3.21",
+    "(1) 12.5 : 37.5 : 50.0 · (2) 20.0 : 80.0 · (3) 80.0 : 10.0 : 10.0",
+    "(1) 12.5 : 37.5 : 50.0 · (2) 80.0 : 20.0 · (3) 80.0 : 10.0 : 10.0"
+   ],
+   "correct_index": 3,
+   "explanation": "① (1) $\\bar M = 1.1122 \\times 24.5 = 27.25$؛ $16a + 30b + 28c = 27.25$، $a + b + c = 1$، $803.1a + 1429.4b = 25982/40.82 = 636.6$ ⇒ 0.125، 0.375، 0.500. ② (2) 50.0 mol ⇒ 1051.7 kJ/mol: $803.1a + 2045(1 - a) = 1051.7$ ⇒ $a = 0.800$. ③ (3) $a + 2b = 0.2/24.5 = 0.008163$، $891.1a + (283 + 286)b = 6.284$ ⇒ CH₄ 0.00653، CO = H₂ = 0.000816 mol.",
+   "distractor_notes": [
+    "في (1) بُدّل الميثان والإيثان.",
+    "في (3) استُعملت حرارة الميثان مع بخار الماء (803.1)، والماء تكثّف.",
+    "في (2) بُدّل الميثان والبروبان.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 444-B, 444-C, 444-D"
+  },
+  {
+   "stem": "(1) يُذاب 39.23 g من MgO–Mg(OH)₂ في حمض الهيدروكلوريك فيتحرّر 104.9 kJ. (2) يُذاب 14.80 g من Al₂O₃·H₂O–Al(OH)₃ في حمض الهيدروكلوريك فيتحرّر 24.3 kJ. ما النسبة الكتلية للمكوّن الأول في كل خليط؟\n\n(1) 39.23 g MgO–Mg(OH)₂ dissolves in hydrochloric acid releasing 104.9 kJ. (2) 14.80 g Al₂O₃·H₂O–Al(OH)₃ dissolves in hydrochloric acid releasing 24.3 kJ. What is the w/w% of the first component in each mixture?",
+   "options": [
+    "(1) MgO 45.3% · (2) Al₂O₃·H₂O 35.1%",
+    "(1) MgO 54.5% · (2) Al₂O₃·H₂O 54.6%",
+    "(1) MgO 45.3% · (2) Al₂O₃·H₂O 64.9%",
+    "(1) MgO 54.7% · (2) Al₂O₃·H₂O 35.1%"
+   ],
+   "correct_index": 2,
+   "explanation": "① (1) $\\text{MgO} + 2\\text{H}^+ \\to \\text{Mg}^{2+} + \\text{H}_2\\text{O}$: $-462 - 286 + 602 = -146$؛ $\\text{Mg(OH)}_2 + 2\\text{H}^+$: $-462 - 572 + 924 = -110$ kJ/mol. ② $40.3a + 58.3b = 39.23$، $146a + 110b = 104.9$ ⇒ $a = 0.441$، $b = 0.368$. ③ (2) $\\text{Al}_2\\text{O}_3\\cdot\\text{H}_2\\text{O} + 6\\text{H}^+ \\to 2\\text{Al}^{3+} + 4\\text{H}_2\\text{O}$: $-1050 - 1144 + 1972 = -222$؛ $\\text{Al(OH)}_3 + 3\\text{H}^+$: $-525 - 858 + 1285 = -98$ ⇒ $a = 0.0801$، $b = 0.0665$.",
+   "distractor_notes": [
+    "في (2) أُعطيت نسبة Al(OH)₃.",
+    "هذه النسب المولية.",
+    "",
+    "أُعطيت نسبة المكوّن الثاني."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 445",
+   "stimulus": {
+    "headers": [
+     "المادة / Substance",
+     "ΔfH (kJ/mol)"
+    ],
+    "rows": [
+     [
+      "MgO(s)",
+      "−602"
+     ],
+     [
+      "Mg(OH)₂(s)",
+      "−924"
+     ],
+     [
+      "Mg²⁺(aq)",
+      "−462"
+     ],
+     [
+      "Al₂O₃·H₂O(s)",
+      "−1972"
+     ],
+     [
+      "Al(OH)₃(s)",
+      "−1285"
+     ],
+     [
+      "Al³⁺(aq)",
+      "−525"
+     ],
+     [
+      "H₂O(l)",
+      "−286"
+     ],
+     [
+      "H⁺(aq)",
+      "0"
+     ]
+    ]
+   }
+  }
+ ]
+}
