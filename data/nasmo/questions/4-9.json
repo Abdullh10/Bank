@@ -1,0 +1,71 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "اختبر نفسك IX"
+ },
+ "questions": [
+  {
+   "stem": "(1) 2.50 g من خليط بروب-2-إن-1-ول وحمض البروبينويك يضيف 6.25 g من البروم (Br = 80). (2) ثلاث عينات متساوية من إيثانول–إيثانال–حمض الأسيتيك: الأولى ترسّب 2.16 g من الفضة من محلول نترات الفضة الأمونياكي، والثانية تتعادل مع 36.7 cm³ من NaOH ‏0.50 mol/dm³، والثالثة تطلق 347.1 cm³ من H₂ (قياسية) مع فائض الصوديوم. ما النسبة المولية للكحول في (1)، وكتلة العينة والتركيب المولي في (2)؟\n\n(1) 2.50 g propenol (2-propene-1-ol) and propenoic acid attaches 6.25 g bromine (Br = 80). (2) Three identical samples of ethanol–ethanal–acetic acid: the first precipitates 2.16 g silver from ammoniacal silver nitrate, the second is neutralised by 36.7 cm³ 0.50 mol/dm³ NaOH, the third evolves 347.1 cm³ H₂ (standard) with excess sodium. What is the n/n% of the alcohol in (1), and the sample mass and n/n% composition in (2)?",
+   "options": [
+    "(1) 57.1% · (2) 2.39 g · 39.3 : 21.4 : 39.3",
+    "(1) 57.1% · (2) 2.00 g · 26.0 : 26.1 : 47.9",
+    "(1) 51.8% · (2) 2.00 g · 26.0 : 26.1 : 47.9",
+    "(1) 42.9% · (2) 2.00 g · 26.0 : 26.1 : 47.9"
+   ],
+   "correct_index": 1,
+   "explanation": "① (1) لكلٍّ رابطة C=C واحدة ⇒ $n = 6.25/160 = 0.03906$؛ $58a + 72b = 2.50$ ⇒ الكحول 0.0223، الحمض 0.0167 mol. ② (2) Ag 0.0200 ⇒ الإيثانال 0.0100؛ NaOH 0.01835 ⇒ الحمض. ③ H₂ $= 0.3471/24.5 = 0.01417$ ⇒ الكحول + الحمض 0.02834 ⇒ الإيثانول 0.00998 ⇒ الكتلة 2.00 g.",
+   "distractor_notes": [
+    "في (2) عُدّت الكحول كمية الحمض نفسها (0.01835) دون استعمال بيانات H₂.",
+    "",
+    "في (1) أُعطيت النسبة الكتلية.",
+    "في (1) أُعطيت نسبة الحمض."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY IX 1–2"
+  },
+  {
+   "stem": "(1) الكتلة المولية المتوسطة لخليط جلوكوز–مالتوز–سكروز 210 g/mol، وكتلة الفضة المترسّبة في تفاعل مرآة الفضة تساوي كتلة الخليط (Ag = 107.9). (2) كتلة خليط ميثانول–إيثانول بالغرام تساوي النسبة بين كميتي الماء وCO₂ الناتجين عن احتراقه، ومجموع كتلتي الماء وCO₂ ‏4.70 g. ما التركيب المولي في (1)، وكتلة الخليط (2) ونسبة الميثانول المولية؟\n\n(1) The average molar mass of a glucose–maltose–saccharose mixture is 210 g/mol, and the mass of silver precipitated in the silver mirror reaction equals the mass of the mixture (Ag = 107.9). (2) The mass (in grams) of a methanol–ethanol mixture equals the amount ratio of water to CO₂ formed in its combustion; the total mass of water and CO₂ is 4.70 g. What is the n/n% composition in (1), and the mass of mixture (2) and its n/n% methanol?",
+   "options": [
+    "(1) 81.5 : 15.8 : 2.69 · (2) 1.60 g · CH₃OH 34.6%",
+    "(1) 81.5 : 15.8 : 2.69 · (2) 1.60 g · CH₃OH 65.4%",
+    "(1) 81.5 : 2.69 : 15.8 · (2) 1.60 g · CH₃OH 34.6%",
+    "(1) 81.5 : 18.5 : 0 · (2) 1.60 g · CH₃OH 34.6%"
+   ],
+   "correct_index": 0,
+   "explanation": "① (1) لكل مول: $180a + 342(1 - a) = 210$ ⇒ الجلوكوز $a = 0.815$؛ الجلوكوز والمالتوز مختزلان (2 Ag): $215.8(a + b) = 210$ ⇒ $a + b = 0.973$. ② (2) CO₂ $a + 2b$، H₂O $2a + 3b$: $44(a + 2b) + 18(2a + 3b) = 4.70$ ⇒ $80a + 142b = 4.70$. ③ $32a + 46b = \\dfrac{2a + 3b}{a + 2b}$ ⇒ (بالتجريب العددي) $a = 0.0135$، $b = 0.0255$ ⇒ الكتلة 1.60 g.",
+   "distractor_notes": [
+    "",
+    "في (2) أُعطيت نسبة الإيثانول.",
+    "في (1) بُدّل المالتوز والسكروز: السكروز لا يرسّب الفضة.",
+    "في (1) استُعملت الكتلة المولية المتوسطة وحدها فأُهمل السكروز."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY IX 3–4"
+  },
+  {
+   "stem": "بُخّر 3.36 g من سائل إيزوبرين–هكسان حلقي–أسيتون في 10.0 dm³ من الأكسجين (قياسية) وأُحرق تمامًا. مُرّر الغاز الساخن في حمض كبريتيك مركّز فزادت كتلته 3.60 g، ثم في محلول KOH فزادت كتلته 9.68 g، وبقي 2.41 dm³ من الغاز في الظروف الأصلية. ما التركيب الكتلي والمولي للخليط؟\n\n3.36 g isoprene–cyclohexane–acetone liquid was vaporised in 10.0 dm³ oxygen (standard) and burned completely. The hot gas was taken through concentrated sulphuric acid, whose mass increased by 3.60 g, then through KOH, whose mass increased by 9.68 g; 2.41 dm³ gas remained in the original state. What is the w/w% and n/n% composition of the mixture?",
+   "options": [
+    "w/w 40.5 : 25.0 : 34.5 · n/n 20.0 : 40.0 : 40.0",
+    "w/w 40.5 : 25.0 : 34.5 · n/n 40.0 : 40.0 : 20.0",
+    "w/w 40.0 : 20.0 : 40.0 · n/n 40.5 : 25.0 : 34.5",
+    "w/w 40.5 : 25.0 : 34.5 · n/n 40.0 : 20.0 : 40.0"
+   ],
+   "correct_index": 3,
+   "explanation": "① H₂SO₄ يمتص الماء: $3.60/18 = 0.200$؛ KOH يمتص CO₂: $9.68/44 = 0.220$؛ الإيزوبرين C₅H₈ وحده يعطي CO₂ أكثر من الماء بمول لكل مول. ② $5a + 6b + 3c = 0.220$ و$4a + 6b + 3c = 0.200$ ⇒ $a = 0.0200$؛ $84b + 58c = 3.36 - 1.36 = 2.00$ و$6b + 3c = 0.120$ ⇒ $b = 0.0100$، $c = 0.0200$. ③ تحقّق: O₂ المستهلك $7a + 9b + 4c = 0.310$، والمتبقي $0.408 - 0.310 = 0.098$ mol $= 2.41$ dm³ ✓.",
+   "distractor_notes": [
+    "بُدّلت كميتا الإيزوبرين والهكسان الحلقي في النسبة المولية.",
+    "بُدّلت كميتا الهكسان الحلقي والأسيتون في النسبة المولية.",
+    "بُدّلت النسبتان الكتلية والمولية.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY IX 5"
+  }
+ ]
+}
