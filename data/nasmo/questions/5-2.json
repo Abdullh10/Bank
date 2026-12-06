@@ -1,0 +1,401 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "حرارة التفاعل"
+ },
+ "questions": [
+  {
+   "stem": "الشكل لتبخّر الماء: حرارة تكوين H₂O(l) ‏−286 وH₂O(g) ‏−242 kJ/mol. وحرارة تكوين الفوسفور الأبيض +17.7 kJ/mol (الأحمر هو الصورة المستقرة)، وحرارة تكوين الألماس +2.1 kJ/mol (الجرافيت هو المستقر)، وحرارة تكوين الكوارتز −854 والتريديميت −849 kJ/mol. ما حرارة التحوّلات: أحمر → أبيض، ألماس → جرافيت، تبخّر الماء، كوارتز → تريديميت؟\n\nThe figure is for water evaporation: ΔfH of H₂O(l) −286 and of H₂O(g) −242 kJ/mol. The heat of formation of white phosphorus is +17.7 kJ/mol (red is the stable form), of diamond +2.1 kJ/mol (graphite is stable), of quartz −854 and of tridymite −849 kJ/mol. What are the heats of: red → white P, diamond → graphite, evaporation of water, quartz → tridymite?",
+   "options": [
+    "+17.7 · +2.1 · +44 · +5 kJ/mol",
+    "+17.7 · −2.1 · +528 · +5 kJ/mol",
+    "−17.7 · +2.1 · −44 · −5 kJ/mol",
+    "+17.7 · −2.1 · +44 · +5 kJ/mol"
+   ],
+   "correct_index": 3,
+   "explanation": "① حرارة التفاعل = Σ(النواتج) − Σ(المتفاعلات)، وحرارة تكوين الصورة المستقرة للعنصر صفر. ② P(أحمر) → P(أبيض): $17.7 - 0 = +17.7$؛ C(ألماس) → C(جرافيت): $0 - 2.1 = -2.1$ kJ/mol. ③ H₂O(l) → H₂O(g): $-242 - (-286) = +44$؛ كوارتز → تريديميت: $-849 - (-854) = +5$ kJ/mol (ماصّان).",
+   "distractor_notes": [
+    "في الألماس → الجرافيت أُخذت حرارة تكوين الألماس نفسها؛ الجرافيت المستقر حرارته صفر فيكون التحوّل −2.1.",
+    "في التبخّر جُمعت حرارتا التكوين بدل طرحهما.",
+    "حُسبت المتفاعلات ناقص النواتج، والصحيح النواتج ناقص المتفاعلات.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 422–423",
+   "images": [
+    {
+     "src": "qimg/nasmo/5-02-water-evaporation.png",
+     "alt": "مخطط طاقة: الهيدروجين ونصف مول أكسجين عند الصفر، وبخار الماء عند -242، والماء السائل عند -286، وسهم من السائل إلى البخار"
+    }
+   ]
+  },
+  {
+   "stem": "استعمل حرارات التكوين في الجدول. ما حرارة التفاعلات: (1) C + H₂O(g) → CO + H₂ (الغاز المائي)، (2) الألومنيوم الحراري لأكسيد الحديد(III)، (3) C + CO₂ → 2 CO، (4) 2 Mg + CO₂ → 2 MgO + C؟\n\nUse the heats of formation in the table. What are the heats of reaction: (1) C + H₂O(g) → CO + H₂ (water gas), (2) the aluminothermic reaction of iron(III) oxide, (3) C + CO₂ → 2 CO, (4) 2 Mg + CO₂ → 2 MgO + C?",
+   "options": [
+    "(1) −131 kJ · (2) +848 kJ · (3) −172 kJ · (4) +810 kJ",
+    "(1) +131 kJ · (2) −848 kJ · (3) +172 kJ · (4) −810 kJ",
+    "(1) +131 kJ · (2) −848 kJ · (3) +283 kJ · (4) −208 kJ",
+    "(1) +131 kJ · (2) −2494 kJ · (3) +172 kJ · (4) −810 kJ"
+   ],
+   "correct_index": 1,
+   "explanation": "① (1) $-111 - (-242) = +131$ kJ. (2) $2\\text{Al} + \\text{Fe}_2\\text{O}_3 \\to \\text{Al}_2\\text{O}_3 + 2\\text{Fe}$: $-1671 - (-823) = -848$ kJ. ② (3) $2(-111) - (-394) = +172$ kJ (ماص). (4) $2(-602) - (-394) = -810$ kJ. ③ الكربون والهيدروجين والفلزات عناصر في صورها المستقرة: حرارة تكوينها صفر.",
+   "distractor_notes": [
+    "عُكست الإشارة (المتفاعلات − النواتج).",
+    "",
+    "في (3) و(4) أُهملت المعاملات الحسابية (2 CO و2 MgO).",
+    "في (2) جُمعت حرارتا التكوين بدل الطرح."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 424–425",
+   "stimulus": {
+    "headers": [
+     "المادة / Substance",
+     "ΔfH (kJ/mol)"
+    ],
+    "rows": [
+     [
+      "CO(g)",
+      "−111"
+     ],
+     [
+      "CO₂(g)",
+      "−394"
+     ],
+     [
+      "H₂O(g)",
+      "−242"
+     ],
+     [
+      "Al₂O₃(s)",
+      "−1671"
+     ],
+     [
+      "Fe₂O₃(s)",
+      "−823"
+     ],
+     [
+      "MgO(s)",
+      "−602"
+     ]
+    ]
+   }
+  },
+  {
+   "stem": "وازن المعادلات ثم احسب حرارة كل تفاعل من الجدول: (1) CH₄ + O₂ → CO₂ + H₂O(g). (2) NH₄NO₃(s) → N₂O(g) + H₂O(l). (3) Al₂(SO₄)₃·12H₂O(s) → Al₂(SO₄)₃(s) + H₂O(g). (4) Al(OH)₃(s) → Al₂O₃(s) + H₂O(g). (5) H₂S(g) + SO₂(g) → S(s) + H₂O(l). (6) NaHCO₃(s) → Na₂CO₃(s) + H₂O(g) + CO₂(g). ما حرارة كل تفاعل للمعادلة الموزونة بأصغر أعداد صحيحة؟\n\nBalance the equations, then calculate each heat of reaction from the table: (1) CH₄ + O₂ → CO₂ + H₂O(g). (2) NH₄NO₃(s) → N₂O(g) + H₂O(l). (3) Al₂(SO₄)₃·12H₂O(s) → Al₂(SO₄)₃(s) + H₂O(g). (4) Al(OH)₃(s) → Al₂O₃(s) + H₂O(g). (5) H₂S(g) + SO₂(g) → S(s) + H₂O(l). (6) NaHCO₃(s) → Na₂CO₃(s) + H₂O(g) + CO₂(g). What is the heat of each reaction for the equation balanced with the smallest integers?",
+   "options": [
+    "(1) −803.1 kJ · (2) −124.6 kJ · (3) −67 kJ · (4) +173 kJ · (5) −234.8 kJ · (6) +128 kJ",
+    "(1) +803.1 kJ · (2) +124.6 kJ · (3) +67 kJ · (4) −173 kJ · (5) +234.8 kJ · (6) −128 kJ",
+    "(1) −561.1 kJ · (2) −124.6 kJ · (3) −67 kJ · (4) −628 kJ · (5) +31.1 kJ · (6) −820 kJ",
+    "(1) −891.1 kJ · (2) −124.6 kJ · (3) −595 kJ · (4) +41 kJ · (5) −234.8 kJ · (6) +84 kJ"
+   ],
+   "correct_index": 0,
+   "explanation": "① (1) $\\text{CH}_4 + 2\\text{O}_2 \\to \\text{CO}_2 + 2\\text{H}_2\\text{O}$: $-394 + 2(-242) - (-74.9) = -803.1$. (2) $\\text{NH}_4\\text{NO}_3 \\to \\text{N}_2\\text{O} + 2\\text{H}_2\\text{O}$: $82.4 - 572 + 365 = -124.6$. ② (3) يخرج 12 H₂O(g): $-3222 + 12(-242) + 6059 = -67$. (4) $2\\text{Al(OH)}_3 \\to \\text{Al}_2\\text{O}_3 + 3\\text{H}_2\\text{O}$: $-1671 - 726 + 2570 = +173$. ③ (5) $2\\text{H}_2\\text{S} + \\text{SO}_2 \\to 3\\text{S} + 2\\text{H}_2\\text{O}$: $-572 + 40.2 + 297 = -234.8$. (6) $2\\text{NaHCO}_3 \\to \\text{Na}_2\\text{CO}_3 + \\text{H}_2\\text{O} + \\text{CO}_2$: $-1132 - 242 - 394 + 1896 = +128$ kJ.",
+   "distractor_notes": [
+    "",
+    "عُكست الإشارات (المتفاعلات − النواتج).",
+    "حُسبت الحرارة من المعادلات غير الموزونة.",
+    "استُعملت حرارة تكوين الماء السائل (−286) حيث الماء بخار."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 426–427",
+   "stimulus": {
+    "headers": [
+     "المادة / Substance",
+     "ΔfH (kJ/mol)"
+    ],
+    "rows": [
+     [
+      "CH₄(g)",
+      "−74.9"
+     ],
+     [
+      "CO₂(g)",
+      "−394"
+     ],
+     [
+      "H₂O(g)",
+      "−242"
+     ],
+     [
+      "H₂O(l)",
+      "−286"
+     ],
+     [
+      "NH₄NO₃(s)",
+      "−365"
+     ],
+     [
+      "N₂O(g)",
+      "82.4"
+     ],
+     [
+      "Al₂(SO₄)₃(s)",
+      "−3222"
+     ],
+     [
+      "Al₂(SO₄)₃·12H₂O(s)",
+      "−6059"
+     ],
+     [
+      "Al(OH)₃(s)",
+      "−1285"
+     ],
+     [
+      "Al₂O₃(s)",
+      "−1671"
+     ],
+     [
+      "H₂S(g)",
+      "−20.1"
+     ],
+     [
+      "SO₂(g)",
+      "−297"
+     ],
+     [
+      "NaHCO₃(s)",
+      "−948"
+     ],
+     [
+      "Na₂CO₃(s)",
+      "−1132"
+     ]
+    ]
+   }
+  },
+  {
+   "stem": "حرارة الذوبان = حرارة تكوين الأيونات المميهة (وماء التبلّر السائل) − حرارة تكوين الصلب. استعمل الجدول. ما حرارة ذوبان: Na₂CO₃ اللامائي، وAgNO₃، وCuSO₄·5H₂O، وNa₂CO₃·10H₂O؟\n\nHeat of solution = heats of formation of the hydrated ions (and the liquid crystal water) − heat of formation of the solid. Use the table. What is the heat of solution of anhydrous Na₂CO₃, AgNO₃, CuSO₄·5H₂O and Na₂CO₃·10H₂O?",
+   "options": [
+    "+25 kJ/mol · −22 kJ/mol · −17 kJ/mol · −65 kJ/mol",
+    "−25 kJ/mol · +22 kJ/mol · +1447 kJ/mol · +2925 kJ/mol",
+    "+215 kJ/mol · +22 kJ/mol · +17 kJ/mol · +305 kJ/mol",
+    "−25 kJ/mol · +22 kJ/mol · +17 kJ/mol · +65 kJ/mol"
+   ],
+   "correct_index": 3,
+   "explanation": "① $\\text{Na}_2\\text{CO}_3(s) \\to 2\\text{Na}^+ + \\text{CO}_3^{2-}$: $2(-240) - 677 + 1132 = -25$. $\\text{AgNO}_3 \\to \\text{Ag}^+ + \\text{NO}_3^-$: $106 - 207 + 123 = +22$ kJ/mol. ② $\\text{CuSO}_4\\cdot5\\text{H}_2\\text{O} \\to \\text{Cu}^{2+} + \\text{SO}_4^{2-} + 5\\text{H}_2\\text{O(l)}$: $65 - 898 - 1430 + 2280 = +17$ kJ/mol. ③ $\\text{Na}_2\\text{CO}_3\\cdot10\\text{H}_2\\text{O}$: $-480 - 677 - 2860 + 4082 = +65$ kJ/mol؛ ذوبان البلورات المائية ماص بينما ذوبان اللامائي طارد. (تكييف: في جدول المرجع «CuSO₄×H₂O ‏−2280»، والقيمة لخماسي الماء CuSO₄·5H₂O.)",
+   "distractor_notes": [
+    "عُكست الإشارة.",
+    "نُسي ماء التبلّر الذي يصبح جزءًا من المذيب.",
+    "أُخذ أيون Na⁺ واحد بدل اثنين في صيغتي الكربونات.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 428–429",
+   "stimulus": {
+    "headers": [
+     "المادة / Substance",
+     "ΔfH (kJ/mol)"
+    ],
+    "rows": [
+     [
+      "Na₂CO₃(s)",
+      "−1132"
+     ],
+     [
+      "Na₂CO₃·10H₂O(s)",
+      "−4082"
+     ],
+     [
+      "AgNO₃(s)",
+      "−123"
+     ],
+     [
+      "CuSO₄·5H₂O(s)",
+      "−2280"
+     ],
+     [
+      "H₂O(l)",
+      "−286"
+     ],
+     [
+      "Na⁺(aq)",
+      "−240"
+     ],
+     [
+      "CO₃²⁻(aq)",
+      "−677"
+     ],
+     [
+      "Ag⁺(aq)",
+      "106"
+     ],
+     [
+      "NO₃⁻(aq)",
+      "−207"
+     ],
+     [
+      "Cu²⁺(aq)",
+      "65"
+     ],
+     [
+      "SO₄²⁻(aq)",
+      "−898"
+     ]
+    ]
+   }
+  },
+  {
+   "stem": "تفاعلات فلزات في محاليل مائية (معادلات أيونية؛ الجدول لحرارة تكوين الأيونات المميهة، وحرارة H⁺(aq) صفر). ما حرارة: Mg مع HCl، وصفيحة Cu في محلول AgNO₃، وK مع فائض الماء، وCa مع فائض الماء (لكل مول فلز)؟\n\nReactions of metals in aqueous solutions (ionic equations; the table gives heats of formation of hydrated ions, H⁺(aq) is zero). What is the heat of: Mg with HCl, a Cu plate in AgNO₃ solution, K with excess water, Ca with excess water (per mol metal)?",
+   "options": [
+    "−462 kJ/mol · −147 kJ/mol · −196 kJ/mol · −431 kJ/mol",
+    "−462 kJ/mol · −147 kJ/mol · −482 kJ/mol · −1003 kJ/mol",
+    "−462 kJ/mol · −41 kJ/mol · −196 kJ/mol · −431 kJ/mol",
+    "−462 kJ/mol · −147 kJ/mol · −240 kJ/mol · −519 kJ/mol"
+   ],
+   "correct_index": 0,
+   "explanation": "① المغنيسيوم مع الحمض: $\\text{Mg} + 2\\text{H}^+ \\to \\text{Mg}^{2+} + \\text{H}_2$: $-462$. $\\text{Cu} + 2\\text{Ag}^+ \\to \\text{Cu}^{2+} + 2\\text{Ag}$: $65 - 2(106) = -147$ kJ. ② البوتاسيوم مع الماء السائل: $\\text{K} + \\text{H}_2\\text{O} \\to \\text{K}^+ + \\text{OH}^- + \\tfrac12\\text{H}_2$: $-252 - 230 + 286 = -196$ kJ. ③ الكالسيوم مع الماء: $\\text{Ca} + 2\\text{H}_2\\text{O} \\to \\text{Ca}^{2+} + 2\\text{OH}^- + \\text{H}_2$: $-543 - 460 + 572 = -431$ kJ.",
+   "distractor_notes": [
+    "",
+    "نُسيت حرارة تكوين الماء المتفاعل.",
+    "في Cu/Ag⁺ أُخذ أيون فضة واحد، والنحاس يختزل اثنين.",
+    "استُعملت حرارة تكوين بخار الماء لا السائل."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 430–431",
+   "stimulus": {
+    "headers": [
+     "المادة / Substance",
+     "ΔfH (kJ/mol)"
+    ],
+    "rows": [
+     [
+      "Mg²⁺(aq)",
+      "−462"
+     ],
+     [
+      "Cu²⁺(aq)",
+      "65"
+     ],
+     [
+      "Ag⁺(aq)",
+      "106"
+     ],
+     [
+      "K⁺(aq)",
+      "−252"
+     ],
+     [
+      "Ca²⁺(aq)",
+      "−543"
+     ],
+     [
+      "OH⁻(aq)",
+      "−230"
+     ],
+     [
+      "H₂O(l)",
+      "−286"
+     ],
+     [
+      "H₂O(g)",
+      "−242"
+     ]
+    ]
+   }
+  },
+  {
+   "stem": "تفاعلات في المحاليل المخففة: الأيونات المتفرجة لا تدخل الحساب. استعمل الجدول. ما حرارة: AgNO₃ + NaCl، و2 AgNO₃ + 2 NaOH (يتكوّن Ag₂O)، والتعادل HCl + NaOH، وNaOH(s) في HCl، والحجر الجيري في HCl؟\n\nReactions in dilute solutions: spectator ions do not enter the calculation. Use the table. What is the heat of: AgNO₃ + NaCl, 2 AgNO₃ + 2 NaOH (Ag₂O forms), HCl + NaOH neutralisation, NaOH(s) in HCl, limestone in HCl?",
+   "options": [
+    "−65 kJ · −68.6 kJ · −56 kJ · −98 kJ · −15 kJ",
+    "−65 kJ · −68.6 kJ · −56 kJ · −42 kJ · −15 kJ",
+    "−65 kJ · −68.6 kJ · −56 kJ · −98 kJ · +321 kJ",
+    "−65 kJ · +217.4 kJ · −56 kJ · −98 kJ · −15 kJ"
+   ],
+   "correct_index": 0,
+   "explanation": "① $\\text{Ag}^+ + \\text{Cl}^- \\to \\text{AgCl}$: $-127 - 106 + 168 = -65$. $2\\text{Ag}^+ + 2\\text{OH}^- \\to \\text{Ag}_2\\text{O} + \\text{H}_2\\text{O}$: $-30.6 - 286 - 212 + 460 = -68.6$ kJ. ② $\\text{H}^+ + \\text{OH}^- \\to \\text{H}_2\\text{O}$: $-286 + 230 = -56$ kJ (ومع ماء الجير لـ 2 HCl: $-112$ kJ). ③ $\\text{NaOH(s)} + \\text{H}^+ \\to \\text{Na}^+ + \\text{H}_2\\text{O}$: $-240 - 286 + 428 = -98$. $\\text{CaCO}_3 + 2\\text{H}^+ \\to \\text{Ca}^{2+} + \\text{CO}_2 + \\text{H}_2\\text{O}$: $-543 - 394 - 286 + 1208 = -15$ kJ.",
+   "distractor_notes": [
+    "",
+    "لـ NaOH(s) حُسبت حرارة الذوبان وحدها ونُسي التعادل.",
+    "في الحجر الجيري أُدخلت أيونات Cl⁻ المتفرجة في المتفاعلات.",
+    "في تكوين Ag₂O نُسي الماء الناتج."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 432–434",
+   "stimulus": {
+    "headers": [
+     "المادة / Substance",
+     "ΔfH (kJ/mol)"
+    ],
+    "rows": [
+     [
+      "AgCl(s)",
+      "−127"
+     ],
+     [
+      "Ag₂O(s)",
+      "−30.6"
+     ],
+     [
+      "NaOH(s)",
+      "−428"
+     ],
+     [
+      "CaCO₃(s)",
+      "−1208"
+     ],
+     [
+      "CO₂(g)",
+      "−394"
+     ],
+     [
+      "H₂O(l)",
+      "−286"
+     ],
+     [
+      "Ag⁺(aq)",
+      "106"
+     ],
+     [
+      "Cl⁻(aq)",
+      "−168"
+     ],
+     [
+      "OH⁻(aq)",
+      "−230"
+     ],
+     [
+      "Na⁺(aq)",
+      "−240"
+     ],
+     [
+      "Ca²⁺(aq)",
+      "−543"
+     ]
+    ]
+   }
+  },
+  {
+   "stem": "(1) الاحتراق التام للإيثين: C₂H₄(g) + 3 O₂ → 2 CO₂(g) + 2 H₂O(g)، ΔrH = −1324.6 kJ/mol. (2) الاحتراق التام لمول من الإيثانول السائل يحرّر 1236.2 kJ ويتكوّن بخار الماء وCO₂. (3) ΔfH[CO] = −111، ΔfH[CO₂] = −394، ΔU(O₂) = 500، E(C=O) = 725 kJ/mol. (CO₂ ‏−394، H₂O(g) ‏−242) ما حرارة تكوين الإيثين والإيثانول، وطاقة الرابطة بين الكربون والأكسجين في CO؟\n\n(1) Complete combustion of ethene: C₂H₄(g) + 3 O₂ → 2 CO₂(g) + 2 H₂O(g), ΔrH = −1324.6 kJ/mol. (2) Complete combustion of 1 mol liquid ethanol releases 1236.2 kJ, forming water vapour and CO₂. (3) ΔfH[CO] = −111, ΔfH[CO₂] = −394, ΔU(O₂) = 500, E(C=O) = 725 kJ/mol. (CO₂ −394, H₂O(g) −242) What are the heats of formation of ethene and ethanol, and the C–O bond energy in carbon monoxide?",
+   "options": [
+    "C₂H₄ +52.6 · C₂H₅OH −277.8 · E(CO) 917 kJ/mol",
+    "C₂H₄ −52.6 · C₂H₅OH +277.8 · E(CO) 917 kJ/mol",
+    "C₂H₄ +52.6 · C₂H₅OH −277.8 · E(CO) 361 kJ/mol",
+    "C₂H₄ +52.6 · C₂H₅OH −409.8 · E(CO) 917 kJ/mol"
+   ],
+   "correct_index": 0,
+   "explanation": "① (1) $-1324.6 = 2(-394) + 2(-242) - \\Delta_f H$ ⇒ $\\Delta_f H(\\text{C}_2\\text{H}_4) = +52.6$ kJ/mol. ② (2) $\\text{C}_2\\text{H}_5\\text{OH} + 3\\text{O}_2 \\to 2\\text{CO}_2 + 3\\text{H}_2\\text{O(g)}$: $-1236.2 = -788 - 726 - \\Delta_f H$ ⇒ $-277.8$ kJ/mol. ③ (3) من CO₂: $X + 500 - 2(725) = -394$ ⇒ تسامي C ‏$X = 556$؛ CO: $556 + 250 - E = -111$ ⇒ $E = 917$ kJ/mol. (في المرجع «2 CO(g)» في معادلة احتراق الإيثين خطأ طباعي، والصحيح 2 CO₂(g) كما يدل السياق. تُركت 436-B: معطياتها تعطي E(C–H) ‏≈ 260 kJ/mol وهي قيمة بعيدة عن الواقع.)",
+   "distractor_notes": [
+    "",
+    "عُكست الإشارة: حرارة التكوين = Σ النواتج − ΔrH.",
+    "في CO نُسي تسامي الكربون (556 kJ/mol) المحسوب من CO₂.",
+    "في الإيثانول استُعملت حرارة الماء السائل، والناتج بخار."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 435, 436-A"
+  }
+ ]
+}

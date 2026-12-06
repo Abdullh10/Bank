@@ -61,3 +61,31 @@ def flow_png(path, boxes, arrows, W=1600, H=520, title=''):
             for k, t in enumerate(arrows[i].split('\n')):
                 d.text(((ax0 + ax1)/2, ay - 30 - (len(arrows[i].split('\n')) - 1 - k)*30), t, font=fs, fill='#c0392b', anchor='mb')
     im.save(path)
+
+
+def levels_png(path, levels, arrows, yr, W=1400, H=1000, ylabel='E (kJ/mol)'):
+    """مخطط مستويات الطاقة: levels = [(عمود، طاقة، تسمية)]، arrows = [(من، إلى، تسمية)] بأرقام الفهارس."""
+    im = Image.new('RGB', (W, H), 'white'); d = ImageDraw.Draw(im)
+    f, fb = ImageFont.truetype(F, 28), ImageFont.truetype(FB, 28)
+    L, R, T, B = 150, W - 40, 50, H - 50
+    ncol = max(c for c, _, _ in levels) + 1; cw = (R - L)/ncol
+    Y = lambda e: B - (e - yr[0])/(yr[1] - yr[0])*(B - T)
+    d.line([(L - 30, B), (L - 30, T)], fill='black', width=3); d.polygon([(L - 30, T - 10), (L - 40, T + 12), (L - 20, T + 12)], fill='black')
+    lab = Image.new('RGBA', (300, 50), (255, 255, 255, 0)); ImageDraw.Draw(lab).text((150, 25), ylabel, font=f, fill='black', anchor='mm')
+    lab = lab.rotate(90, expand=True); im.paste(lab, (40, int((T + B)/2 - 150)), lab)
+    pos = []
+    for c, e, t in levels:
+        x0, x1 = L + c*cw + 25, L + (c + 1)*cw - 25; y = Y(e)
+        d.line([(x0, y), (x1, y)], fill='#1f3b70', width=6)
+        d.text(((x0 + x1)/2, y - 10), t, font=fb, fill='#1f3b70', anchor='mb')
+        pos.append(((x0 + x1)/2, y, x0, x1))
+    for i, j, t in arrows:
+        xa = (pos[i][3] + pos[j][2])/2 if pos[i][0] != pos[j][0] else pos[i][0] + 60
+        ya, yb = pos[i][1], pos[j][1]
+        d.line([(pos[i][3], ya), (xa, ya)], fill='#999999', width=2)
+        d.line([(xa, yb), (pos[j][2], yb)], fill='#999999', width=2)
+        d.line([(xa, ya), (xa, yb + (14 if yb < ya else -14))], fill='#c0392b', width=5)
+        s = -1 if yb < ya else 1
+        d.polygon([(xa, yb), (xa - 12, yb - 24*s), (xa + 12, yb - 24*s)], fill='#c0392b')
+        d.text((xa + 14, (ya + yb)/2), t, font=f, fill='#c0392b', anchor='lm')
+    im.save(path, optimize=True)

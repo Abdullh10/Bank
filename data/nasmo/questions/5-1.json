@@ -1,0 +1,83 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "حرارة التكوين"
+ },
+ "questions": [
+  {
+   "stem": "يبيّن الشكل تكوين الأمونيا من عناصرها عبر الذرات الحرة. استعمل: E(O–H) = 463، ΔU(N₂) = 950، ΔU(H₂) = 436، E(N–H) = 391 kJ/mol. ما الطاقة اللازمة لتذرية 2 mol من جزيئات الماء، وتغيّر الطاقة عند تكوين 2 mol من الأمونيا من ذرات حرة، وحرارة تكوين الأمونيا؟\n\nThe figure shows ammonia formed from its elements through free atoms. Use: E(O–H) = 463, ΔU(N₂) = 950, ΔU(H₂) = 436, E(N–H) = 391 kJ/mol. What energy is needed to atomise 2 mol water molecules, what is the energy change when 2 mol ammonia forms from free atoms, and what is the heat of formation of ammonia?",
+   "options": [
+    "+1852 kJ · −2346 kJ · −44 kJ/mol",
+    "+1852 kJ · −2346 kJ · −88 kJ/mol",
+    "+926 kJ · −2346 kJ · −44 kJ/mol",
+    "+1852 kJ · +2346 kJ · +44 kJ/mol"
+   ],
+   "correct_index": 0,
+   "explanation": "① تذرية 2 H₂O: $2 \\times 2 \\times 463 = +1852$ kJ (طاقة ممتصة). ② تكوين 2 NH₃ من الذرات: تتكوّن $2 \\times 3 = 6$ روابط N–H ⇒ $-6 \\times 391 = -2346$ kJ. ③ حرارة التكوين: $\\tfrac12(950) + \\tfrac32(436) - 3(391) = 475 + 654 - 1173 = -44$ kJ/mol.",
+   "distractor_notes": [
+    "",
+    "حُسبت الحرارة لمعادلة تكوين مولين ($\\text{N}_2 + 3\\text{H}_2 \\to 2\\text{NH}_3$)، وحرارة التكوين لمول واحد من الناتج.",
+    "في تذرية الماء حُسبت رابطة O–H واحدة لكل جزيء، وفي كل جزيء رابطتان.",
+    "عُكست الإشارات: تكوين الروابط يحرّر طاقة، وتكوين الأمونيا طارد للحرارة."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 417–419-A",
+   "images": [
+    {
+     "src": "qimg/nasmo/5-01-bond-energy-levels.png",
+     "alt": "مخطط طاقة: نصف مول نيتروجين وثلاثة أنصاف مول هيدروجين يرتفعان بامتصاص 1129 كيلوجول إلى ذرات حرة، ثم تنخفض الذرات بتكوين ثلاث روابط N-H إلى الأمونيا تحت مستوى البداية بـ 44"
+    }
+   ]
+  },
+  {
+   "stem": "من طاقات الروابط: ΔU(O₂) = 500، ΔU(H₂) = 436، E(O–H) = 463، ΔU(Cl₂) = 243، ΔU(HCl) = 432، E(S–H) = 368، E(S–S) = 266 kJ/mol؛ حرارة تبخّر الماء عند 25 °C ‏+44 kJ/mol؛ وطاقة شبكة الكبريت المعيني +111.2 kJ لكل مول S₈. ما حرارة تكوين بخار الماء، والماء السائل، وغاز HCl، وغاز H₂S؟\n\nFrom bond energies: ΔU(O₂) = 500, ΔU(H₂) = 436, E(O–H) = 463, ΔU(Cl₂) = 243, ΔU(HCl) = 432, E(S–H) = 368, E(S–S) = 266 kJ/mol; the heat of evaporation of water at 25 °C is +44 kJ/mol; the lattice energy of rhombic sulphur is +111.2 kJ per mol S₈. What is the heat of formation of water vapour, liquid water, HCl gas and H₂S gas?",
+   "options": [
+    "H₂O(g) −240 · H₂O(l) −196 · HCl −92.5 · H₂S −20.1 kJ/mol",
+    "H₂O(g) −240 · H₂O(l) −284 · HCl −185 · H₂S −20.1 kJ/mol",
+    "H₂O(g) −240 · H₂O(l) −284 · HCl −92.5 · H₂S −20.1 kJ/mol",
+    "H₂O(g) −240 · H₂O(l) −284 · HCl −92.5 · H₂S −6.2 kJ/mol"
+   ],
+   "correct_index": 2,
+   "explanation": "① $\\text{H}_2 + \\tfrac12\\text{O}_2 \\to \\text{H}_2\\text{O(g)}$: $436 + 250 - 2(463) = -240$؛ والسائل: $-240 - 44 = -284$ kJ/mol. ② $\\tfrac12\\text{H}_2 + \\tfrac12\\text{Cl}_2 \\to \\text{HCl}$: $218 + 121.5 - 432 = -92.5$ kJ/mol. ③ S(معيني) → S(g): $111.2/8 + 266 = 279.9$ (كل ذرة S في S₈ الحلقي لها رابطتان، أي رابطة واحدة لكل ذرة)؛ $436 + 279.9 - 2(368) = -20.1$ kJ/mol.",
+   "distractor_notes": [
+    "أُضيفت حرارة التبخّر بدل طرحها: التكثّف يحرّر حرارة.",
+    "في HCl أُخذ مول كامل من H₂ ومول من Cl₂ (حرارة تكوين 2 HCl).",
+    "",
+    "في H₂S أُخذت طاقة الشبكة 111.2 kJ لكل مول S بدل كل مول S₈."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 419-B, 419-C, 420"
+  },
+  {
+   "stem": "يبيّن الشكل دورة بورن–هابر لكلوريد الصوديوم: ΔU(Cl₂) = 243، حرارة تسامي Na ‏110.0، طاقة شبكة NaCl ‏789.5، طاقة تأين Na ‏+502، والألفة الإلكترونية لـ Cl ‏355 kJ/mol. ولأكسيد الصوديوم: طاقة شبكة Na₂O ‏2530، ΔU(O₂) = 500؛ O⁻(g) → O(g) + e⁻ ‏(+147)، O²⁻(g) → O⁻(g) + e⁻ ‏(−787 kJ/mol). ما حرارة تكوين NaCl وNa₂O؟\n\nThe figure shows the Born–Haber cycle of sodium chloride: ΔU(Cl₂) = 243, sublimation of Na 110.0, lattice energy of NaCl 789.5, ionisation energy of Na +502, electron affinity of Cl 355 kJ/mol. For sodium oxide: lattice energy of Na₂O 2530, ΔU(O₂) = 500; O⁻(g) → O(g) + e⁻ (+147), O²⁻(g) → O⁻(g) + e⁻ (−787 kJ/mol). What are the heats of formation of NaCl and Na₂O?",
+   "options": [
+    "NaCl −411 · Na₂O −1028 kJ/mol",
+    "NaCl −289.5 · Na₂O −416 kJ/mol",
+    "NaCl −411 · Na₂O −416 kJ/mol",
+    "NaCl −411 · Na₂O −1696 kJ/mol"
+   ],
+   "correct_index": 2,
+   "explanation": "① NaCl: $110 + 502 + \\tfrac12(243) - 355 - 789.5 = -411$ kJ/mol. ② O + 2e⁻ → O²⁻ = عكس المعادلتين: $-147 + 787 = +640$ kJ/mol. ③ Na₂O: $2(110) + 2(502) + \\tfrac12(500) + 640 - 2530 = -416$ kJ/mol.",
+   "distractor_notes": [
+    "في Na₂O حُسب تسامي Na وتأينه مرة واحدة، وفي الصيغة ذرتا صوديوم.",
+    "في NaCl أُخذت طاقة تفكك Cl₂ كاملة (243) بدل نصفها.",
+    "",
+    "في Na₂O جُمعت قيمتا O⁻ وO²⁻ بإشارتيهما المكتوبتين ($+147 - 787 = -640$) دون عكس المعادلتين."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 421",
+   "images": [
+    {
+     "src": "qimg/nasmo/5-01-born-haber-nacl.png",
+     "alt": "دورة بورن-هابر لكلوريد الصوديوم: تسامي الصوديوم ثم تأينه ثم تفكك نصف مول كلور ثم اكتساب الإلكترون ثم تكوين الشبكة البلورية، وينتهي المستوى عند -411"
+    }
+   ]
+  }
+ ]
+}
