@@ -234,6 +234,195 @@
    "difficulty": "صعب",
    "question_kind": "حساب",
    "source_ref": "How to Get an A in Chemistry? (Villányi) · 19.136-B"
+  },
+  {
+   "stem": "ما كتلة كبريتات الباريوم المتكونة من 10.00 g من كلوريد الباريوم؟ (BaCl₂ + H₂SO₄ → BaSO₄ + 2 HCl)\n\nDetermine the mass of barium sulfate formed from 10.00 g barium chloride. (BaCl₂ + H₂SO₄ → BaSO₄ + 2 HCl)",
+   "options": [
+    "17.0 g",
+    "11.2 g",
+    "5.60 g",
+    "10.0 g"
+   ],
+   "correct_index": 1,
+   "explanation": "$n(\\text{BaCl}_2) = 10.00/208.3 = 0.0480\\ \\text{mol} = n(\\text{BaSO}_4)$، والكتلة $= 0.0480\\times233.3 = 11.2\\ \\text{g}$.",
+   "distractor_notes": [
+    "قُسم على الكتلة المولية للباريوم وحده.",
+    "",
+    "قُسم على 2 بلا مبرر.",
+    "عُدّت الكتلتان متساويتين."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 19.138"
+  },
+  {
+   "stem": "ما المعادلة الموزونة لتحضير برمنجنات البوتاسيوم: KOH + KNO₃ + MnSO₄ → KMnO₄ + KNO₂ + H₂O + K₂SO₄ ؟\n\nBalance the equation: KOH + KNO₃ + MnSO₄ → KMnO₄ + KNO₂ + H₂O + K₂SO₄",
+   "options": [
+    "6 KOH + 2 KNO₃ + 5 MnSO₄ → 5 KMnO₄ + 2 KNO₂ + 3 H₂O + 5 K₂SO₄",
+    "2 KOH + KNO₃ + MnSO₄ → KMnO₄ + KNO₂ + H₂O + K₂SO₄",
+    "4 KOH + 5 KNO₃ + 2 MnSO₄ → 2 KMnO₄ + 5 KNO₂ + 2 H₂O + 2 K₂SO₄",
+    "6 KOH + 5 KNO₃ + 2 MnSO₄ → 2 KMnO₄ + 5 KNO₂ + 3 H₂O + 2 K₂SO₄"
+   ],
+   "correct_index": 3,
+   "explanation": "Mn يتأكسد من $+2$ إلى $+7$ (يفقد 5e⁻)، وN يُختزل من $+5$ إلى $+3$ (يكتسب 2e⁻)، فالنسبة $2\\ \\text{Mn} : 5\\ \\text{N}$؛ ثم نوازن K (11) بـ 6 KOH، وH بـ 3 H₂O، والأكسجين 29 في الطرفين.",
+   "distractor_notes": [
+    "بُدّلت معاملات المؤكسد والمختزل.",
+    "عدد الإلكترونات غير متساوٍ: Mn يفقد 5 وN يكتسب 2.",
+    "ذرات البوتاسيوم غير متوازنة (9 مقابل 11).",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 19.139-a"
+  },
+  {
+   "stem": "كم جرامًا من نترات البوتاسيوم تلزم لتكوين 10.0 g من برمنجنات البوتاسيوم KMnO₄ حسب المعادلة: 6 KOH + 5 KNO₃ + 2 MnSO₄ → 2 KMnO₄ + 5 KNO₂ + 3 H₂O + 2 K₂SO₄ ؟\n\nHow many g potassium nitrate is needed to form 10.0 g potassium permanganate according to: 6 KOH + 5 KNO₃ + 2 MnSO₄ → 2 KMnO₄ + 5 KNO₂ + 3 H₂O + 2 K₂SO₄?",
+   "options": [
+    "6.39 g",
+    "2.56 g",
+    "16.0 g",
+    "13.4 g"
+   ],
+   "correct_index": 2,
+   "explanation": "$n(\\text{KMnO}_4) = 10.0/158 = 0.0633\\ \\text{mol}$، و$n(\\text{KNO}_3) = 0.0633\\times5/2 = 0.158\\ \\text{mol}$، والكتلة $= 0.158\\times101 = 16.0\\ \\text{g}$.",
+   "distractor_notes": [
+    "عُدّت النسبة 1 : 1.",
+    "عُكست النسبة (2 : 5).",
+    "",
+    "استُعملت الكتلة المولية لـ KNO₂."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 19.139-b"
+  },
+  {
+   "stem": "كم جرامًا من هيدروكسيد البوتاسيوم ونترات البوتاسيوم تخلط مع 10.0 g من أكسيد الكروم(III) Cr₂O₃ ليكتمل التفاعل؟ (Cr₂O₃ + 3 KNO₃ + 4 KOH → 2 K₂CrO₄ + 3 KNO₂ + 2 H₂O)\n\nHow many g potassium hydroxide and potassium nitrate should be mixed with 10.0 g chromium(III) oxide (Cr₂O₃) so that the reaction proceeds to its end? (Cr₂O₃ + 3 KNO₃ + 4 KOH → 2 K₂CrO₄ + 3 KNO₂ + 2 H₂O)",
+   "options": [
+    "KOH: 14.7 g · KNO₃: 16.8 g",
+    "KOH: 14.7 g · KNO₃: 19.9 g",
+    "KOH: 3.68 g · KNO₃: 6.64 g",
+    "KOH: 11.1 g · KNO₃: 26.6 g"
+   ],
+   "correct_index": 1,
+   "explanation": "$n(\\text{Cr}_2\\text{O}_3) = 10.0/152 = 0.0658\\ \\text{mol}$؛ KOH: $4\\times0.0658\\times56 = 14.7\\ \\text{g}$، وKNO₃: $3\\times0.0658\\times101 = 19.9\\ \\text{g}$ (ويتكون $25.5\\ \\text{g}$ K₂CrO₄).",
+   "distractor_notes": [
+    "استُعملت الكتلة المولية لـ KNO₂.",
+    "",
+    "أُهملت المعاملات (عُدّت 1 : 1).",
+    "بُدّل المعاملان 3 و4."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 19.140"
+  },
+  {
+   "stem": "كم جرامًا من كلوريد الصوديوم يلزم لترسيب كل الراسب من 100 cm³ من محلول نترات الفضة تركيزه 5.00% بالكتلة وكثافته 1.04 g/cm³؟ وما النسبة المئوية بالكتلة للمحلول الباقي بعد ترشيح الراسب؟ (AgNO₃ + NaCl → AgCl + NaNO₃)\n\nHow many g sodium chloride is needed to deposit all the precipitate from 100 cm³ 5.00 w/w% silver nitrate solution with the density of 1.04 g/cm³? What is the w/w% composition of the remaining solution after filtering? (AgNO₃ + NaCl → AgCl + NaNO₃)",
+   "options": [
+    "NaCl: 1.72 g · NaNO₃: 2.50%",
+    "NaCl: 1.79 g · NaNO₃: 2.56%",
+    "NaCl: 1.79 g · NaNO₃: 2.46%",
+    "NaCl: 1.79 g · NaNO₃: 2.50%"
+   ],
+   "correct_index": 1,
+   "explanation": "$m(\\text{AgNO}_3) = 104\\times0.0500 = 5.20\\ \\text{g} = 0.0306\\ \\text{mol}$؛ NaCl $1.79\\ \\text{g}$، وAgCl $4.39\\ \\text{g}$، وكتلة المحلول $= 104 + 1.79 - 4.39 = 101.4\\ \\text{g}$ فيها $2.60\\ \\text{g}$ NaNO₃.",
+   "distractor_notes": [
+    "أُهملت الكثافة.",
+    "",
+    "لم تُطرح كتلة الراسب AgCl.",
+    "قُسم على كتلة المحلول الأصلي."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 19.141"
+  },
+  {
+   "stem": "كم جرامًا من كلوريد الباريوم تلزم لترسيب كل أيونات الكبريتات من 50.0 cm³ من حمض الكبريتيك تركيزه 2.00 mol/dm³ وكثافته 1.10 g/cm³؟ وما النسبة المئوية بالكتلة للمحلول الباقي؟ (BaCl₂ + H₂SO₄ → BaSO₄ + 2 HCl)\n\nHow many g barium chloride is needed to precipitate all the sulfate ions from 50.0 cm³ 2.00 mol/dm³ sulfuric acid with the density of 1.10 g/cm³? What is the w/w% composition of the remaining solution?",
+   "options": [
+    "BaCl₂: 10.4 g · HCl: 13.9%",
+    "BaCl₂: 20.8 g · HCl: 9.63%",
+    "BaCl₂: 20.8 g · HCl: 13.9%",
+    "BaCl₂: 20.8 g · HCl: 6.95%"
+   ],
+   "correct_index": 2,
+   "explanation": "$n(\\text{H}_2\\text{SO}_4) = 0.100\\ \\text{mol}$: BaCl₂ $20.8\\ \\text{g}$، وBaSO₄ $23.3\\ \\text{g}$، وHCl $0.200\\ \\text{mol} = 7.30\\ \\text{g}$. كتلة المحلول $= 55.0 + 20.8 - 23.3 = 52.5\\ \\text{g}$.",
+   "distractor_notes": [
+    "قُسمت كمية BaCl₂ على 2.",
+    "لم تُطرح كتلة الراسب BaSO₄.",
+    "",
+    "عُدّت نسبة HCl إلى الحمض 1 : 1."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 19.142"
+  },
+  {
+   "stem": "ما كتلة كلورات البوتاسيوم KClO₃ التي يجب تسخينها حتى التفكك الكامل للحصول على 1.000 dm³ من الأكسجين في الظروف القياسية؟ (2 KClO₃ → 2 KCl + 3 O₂)\n\nWhat mass of potassium chlorate (KClO₃) should be heated so that after complete decomposition we get 1.000 dm³ oxygen gas in standard state? (2 KClO₃ → 2 KCl + 3 O₂)",
+   "options": [
+    "3.33 g",
+    "3.64 g",
+    "7.50 g",
+    "5.00 g"
+   ],
+   "correct_index": 0,
+   "explanation": "$n(\\text{O}_2) = 1.000/24.5 = 0.0408\\ \\text{mol}$، و$n(\\text{KClO}_3) = 0.0408\\times2/3 = 0.0272\\ \\text{mol}$، والكتلة $= 0.0272\\times122.5 = 3.33\\ \\text{g}$.",
+   "distractor_notes": [
+    "",
+    "استُعمل الحجم المولاري للظروف العادية.",
+    "عُكست النسبة (3 : 2).",
+    "عُدّت النسبة 1 : 1."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 19.143"
+  },
+  {
+   "stem": "أُضيف 20.0 cm³ من محلول هيدروكسيد الصوديوم تركيزه 20.0% بالكتلة وكثافته 1.220 g/cm³ إلى 50.0 cm³ من محلول كبريتات النحاس(II) تركيزه 10.0% وكثافته 1.117 g/cm³. ما كتلة راسب هيدروكسيد النحاس(II)؟ (CuSO₄ + 2 NaOH → Cu(OH)₂ + Na₂SO₄)\n\n20.0 cm³ 20.0 w/w% sodium hydroxide solution (ρ = 1.220 g/cm³) is added to 50.0 cm³ 10.0 w/w% copper(II) sulfate solution (ρ = 1.117 g/cm³). What is the mass of the copper(II) hydroxide precipitate? (CuSO₄ + 2 NaOH → Cu(OH)₂ + Na₂SO₄)",
+   "options": [
+    "3.06 g",
+    "6.83 g",
+    "5.95 g",
+    "3.41 g"
+   ],
+   "correct_index": 3,
+   "explanation": "$n(\\text{NaOH}) = 24.4\\times0.200/40 = 0.122\\ \\text{mol}$، و$n(\\text{CuSO}_4) = 5.585/159.5 = 0.0350\\ \\text{mol}$ تحتاج $0.0700\\ \\text{mol}$ NaOH فقط، فالكبريتات محدِّدة: $m(\\text{Cu(OH)}_2) = 0.0350\\times97.5 = 3.41\\ \\text{g}$ (ويبقى في المحلول $6.47\\%$ Na₂SO₄ و$2.71\\%$ NaOH).",
+   "distractor_notes": [
+    "أُهملت الكثافة.",
+    "ضُرب في 2 بلا مبرر.",
+    "حُسب من NaOH، لكنه فائض وكبريتات النحاس هي المحدِّدة.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 19.144"
+  },
+  {
+   "stem": "كم cm³ من محلول نترات الفضة تركيزه 10.0% بالكتلة وكثافته 1.088 g/cm³ يجب إضافتها إلى 100.0 cm³ من محلول كلوريد البوتاسيوم تركيزه 18.0% وكثافته 1.119 g/cm³ ليكتمل التفاعل تمامًا؟\n\nHow many cm³ 10.0 w/w% silver nitrate solution (ρ = 1.088 g/cm³) should be added to 100.0 cm³ 18.0 w/w% potassium chloride solution (ρ = 1.119 g/cm³) so that the reaction proceeds just to the end?",
+   "options": [
+    "378 cm³",
+    "500 cm³",
+    "460 cm³",
+    "422 cm³"
+   ],
+   "correct_index": 3,
+   "explanation": "$n(\\text{KCl}) = 111.9\\times0.180/74.5 = 0.270\\ \\text{mol} = n(\\text{AgNO}_3)$ أي $46.0\\ \\text{g}$، في $460\\ \\text{g}$ محلول 10%، حجمها $460/1.088 = 422\\ \\text{cm}^3$ (والراسب AgCl $38.8\\ \\text{g}$).",
+   "distractor_notes": [
+    "أُهملت كثافة محلول KCl.",
+    "ضُربت الكتلة في الكثافة بدل القسمة.",
+    "هذه كتلة المحلول (g) لا حجمه.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 19.145"
   }
  ]
 }
