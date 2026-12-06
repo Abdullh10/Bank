@@ -1,0 +1,194 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "مخاليط من أكثر من مركبين: مركبات غير عضوية"
+ },
+ "questions": [
+  {
+   "stem": "ثلاث سبائك يُقاس حجم الهيدروجين الذي تطلقه مع الحمض أو الماء (قياسية): (A) Ca–Mg–Zn تطلق 1.225 dm³. (B) Al–Zn–Fe تطلق 1.225 dm³. (C) K–Na–Rb تطلق 245.0 cm³ مع الماء. ما الذي يمكن تحديده من هذه البيانات؟\n\nThree alloys; the hydrogen they evolve with acid or water is measured (standard): (A) Ca–Mg–Zn evolves 1.225 dm³; (B) Al–Zn–Fe evolves 1.225 dm³; (C) K–Na–Rb evolves 245.0 cm³ with water. What can be determined from these data?",
+   "options": [
+    "الكمية في (A) ‏0.100 mol وفي (C) ‏0.0100 mol؛ لا الكتلة ولا التركيب",
+    "الكمية والكتلة في (A) و(C)؛ لا التركيب",
+    "الكمية الكلية في (A) و(B) و(C)؛ لا الكتلة ولا التركيب",
+    "الكمية الكلية في (A) ‏0.0500 mol وفي (C) ‏0.0200 mol فقط؛ لا الكتلة ولا التركيب في أي منها"
+   ],
+   "correct_index": 3,
+   "explanation": "① (A) الفلزات الثلاثة ثنائية التكافؤ: مول فلز ⇒ مول H₂ ⇒ $n = 1.225/24.5 = 0.0500$ mol. ② (B) Al ثلاثي (1.5 H₂ لكل مول) وZn وFe ثنائيان ⇒ الكمية غير محددة. ③ (C) الفلزات القلوية أحادية: مولان من الفلز لكل H₂ ⇒ $n = 2 \\times 0.0100 = 0.0200$ mol. الكتلة والتركيب يحتاجان معادلات أخرى.",
+   "distractor_notes": [
+    "عُكست العلاقة: الفلز الثنائي يعطي H₂ واحدًا لكل مول، والأحادي نصف مول.",
+    "الكتلة تحتاج التركيب لأن الكتل المولية مختلفة.",
+    "في (B) يعطي Al ‏1.5 H₂ والآخران 1 H₂، فلا تُعرف الكمية.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "مفهوم",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 397"
+  },
+  {
+   "stem": "(1) سُخّن 0.6 mol من خليط NaHCO₃–Na₂CO₃–MgCO₃ فبقي مزيج من Na₂CO₃ وMgO، وخرج 0.1 mol من بخار الماء و0.4 mol من CO₂. (2) 0.80 mol من خليط NaBr–CaCl₂–KCl يتفاعل مع 0.85 mol من AgNO₃ فيترسّب 146.45 g من هاليدات الفضة (Ag = 108.0، Br = 80.0). (3) 1.00 mol من خليط Li–Ca–Al يتفاعل مع 1.05 mol من الكلور، وكتلة الكلوريدات الناتجة 104.05 g. ما كميات المكوّنات (بترتيب ذكرها) في كل خليط؟\n\n(1) 0.6 mol NaHCO₃–Na₂CO₃–MgCO₃ is heated; Na₂CO₃ and MgO remain while 0.1 mol water vapour and 0.4 mol CO₂ leave. (2) 0.80 mol NaBr–CaCl₂–KCl reacts with 0.85 mol AgNO₃ and 146.45 g silver halide precipitates (Ag = 108.0, Br = 80.0). (3) 1.00 mol Li–Ca–Al reacts with 1.05 mol chlorine; the chlorides formed weigh 104.05 g. What are the amounts of the components (in the order named) in each mixture?",
+   "options": [
+    "(1) 0.2 : 0.1 : 0.3 mol · (2) 0.20 : 0.05 : 0.55 mol · (3) 0.2 : 0.5 : 0.3 mol",
+    "(1) 0.2 : 0.1 : 0.3 mol · (2) 0.55 : 0.05 : 0.20 mol · (3) 0.3 : 0.5 : 0.2 mol",
+    "(1) 0.1 : 0.2 : 0.3 mol · (2) 0.55 : 0.05 : 0.20 mol · (3) 0.2 : 0.5 : 0.3 mol",
+    "(1) 0.2 : 0.1 : 0.3 mol · (2) 0.55 : 0.05 : 0.20 mol · (3) 0.2 : 0.5 : 0.3 mol"
+   ],
+   "correct_index": 3,
+   "explanation": "① (1) $2\\text{NaHCO}_3 \\to \\text{Na}_2\\text{CO}_3 + \\text{H}_2\\text{O} + \\text{CO}_2$ ⇒ NaHCO₃ 0.2؛ CO₂ $0.1 + c = 0.4$ ⇒ MgCO₃ 0.3؛ Na₂CO₃ 0.1 ⇒ الكتلة $16.8 + 10.6 + 25.3 = 52.7$ g. ② (2) AgNO₃ − الكمية $= 0.05$ = CaCl₂ (فيه كلوريدان)؛ $188a + 143.5(0.10 + c) = 146.45$ و$a + c = 0.75$ ⇒ NaBr 0.55، KCl 0.20. ③ (3) $a + b + c = 1$، $0.5a + b + 1.5c = 1.05$، $42.4a + 111.1b + 133.5c = 104.05$ ⇒ 0.20 و0.50 و0.30 mol.",
+   "distractor_notes": [
+    "في (2) بُدّل NaBr وKCl.",
+    "في (3) بُدّل Li وAl.",
+    "في (1) أُخذت كمية NaHCO₃ = كمية الماء، وكل مولين منه يعطيان مول ماء.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 398–400"
+  },
+  {
+   "stem": "يلخّص الجدول تجارب على أربع سبائك ثلاثية. ما التركيب الكتلي لكل سبيكة (بترتيب ذكر الفلزات)؟\n\nThe table summarises experiments on four ternary alloys. What is the w/w% composition of each alloy (in the order named)?",
+   "options": [
+    "(1) 42.0 : 28.0 : 30.0 · (2) 30.0 : 40.5 : 29.5 · (3) 26.8 : 29.2 : 44.0 · (4) 76.0 : 5.59 : 18.4",
+    "(1) 42.0 : 28.0 : 30.0 · (2) 45.0 : 40.5 : 14.5 · (3) 23.8 : 16.9 : 59.3 · (4) 19.9 : 51.4 : 28.6",
+    "(1) 24.9 : 34.3 : 40.8 · (2) 34.3 : 51.4 : 14.3 · (3) 33.3 : 26.4 : 40.3 · (4) 10.1 : 59.9 : 30.0",
+    "(1) 42.0 : 28.0 : 30.0 · (2) 30.0 : 40.5 : 29.5 · (3) 23.8 : 16.9 : 59.3 · (4) 19.9 : 51.4 : 28.6"
+   ],
+   "correct_index": 3,
+   "explanation": "① (1) H₂ $= 0.02350$؛ Cl في الكلوريدات $= 1.846/35.5 = 0.0520$؛ الحديد يعطي FeCl₂ مع الحمض وFeCl₃ مع الكلور ⇒ الفرق $0.0520 - 2(0.02350) = 0.00500$ mol Fe؛ ثم $1.5a + b$ و$27a + 24.3b$ ⇒ Al 0.00689، Mg 0.00818. ② (2) NaOH يذيب Al وحده: H₂ 0.0500 ⇒ Al 0.0333 (0.900 g)؛ HCl: Mg $= 0.100 - 0.050 = 0.0500$ (1.215 g)؛ Cu الباقي 0.885 g. (3) NaOH: H₂ 0.0150 ⇒ Al 0.0100؛ Mg + Fe $= 0.0200$ و$24.3x + 55.8y = 0.8664$. ③ (4) NaOH: H₂ 0.00900 ⇒ Al 0.00600؛ O المضاف $384.0$ mg $= 0.0240$ mol: $1.5\\,\\text{Fe} + \\text{Mg} + 1.5(0.006) = 0.0240$ (Fe₂O₃، MgO، Al₂O₃) و$55.8\\,\\text{Fe} + 24.3\\,\\text{Mg} = 403.6$ mg ⇒ Fe 0.00202 mol.",
+   "distractor_notes": [
+    "في (3) و(4) بُدّلت كميتا الحديد والمغنيسيوم بعد حل المعادلتين.",
+    "في (2) أُخذت كمية Al = كمية H₂ مع NaOH (0.05 mol)، والصحيح $0.05/1.5$.",
+    "هذه النسب المولية لا الكتلية.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 401, 402-A, 403-B, 408-B",
+   "stimulus": {
+    "headers": [
+     "السبيكة / Alloy",
+     "الكتلة / Mass",
+     "H₂ مع HCl",
+     "H₂ مع NaOH",
+     "معلومة أخرى / Other"
+    ],
+    "rows": [
+     [
+      "(1) Fe–Al–Mg",
+      "0.6634 g",
+      "575.8 cm³ (std)",
+      "—",
+      "chloride with Cl₂: 2.5094 g"
+     ],
+     [
+      "(2) Al–Mg–Cu",
+      "3.00 g",
+      "2.450 dm³ (std)",
+      "1.225 dm³ (std)",
+      "—"
+     ],
+     [
+      "(3) Al–Mg–Fe",
+      "1.1364 g",
+      "857.5 cm³ (std)",
+      "367.5 cm³ (std)",
+      "—"
+     ],
+     [
+      "(4) Fe–Mg–Al",
+      "565.6 mg",
+      "—",
+      "201.7 cm³ (normal)",
+      "mass +67.9% with O₂"
+     ]
+    ]
+   }
+  },
+  {
+   "stem": "(1) خليط KHCO₃–K₂CO₃–SrCO₃ يُسخّن إلى 400 °C فيتحوّل KHCO₃ إلى K₂CO₃ وتصير الكتلة 92.0% من الأصل؛ ثم يُسخّن إلى 1300 °C فيتفكك SrCO₃ وتصير الكتلة 94.3% من كتلة التسخين الأول. (2) 6.0670 g من CaCO₃–MgCO₃–BaCO₃ يُسخّن عند 540 °C فيتفكك MgCO₃ وحده وتنقص الكتلة 1.1000 g؛ ثم يُذاب المتبقي في HCl فينطلق 612.5 cm³ من الغاز (قياسية). ما التركيب المولي لكل خليط (بترتيب ذكر المكوّنات)؟\n\n(1) KHCO₃–K₂CO₃–SrCO₃ is heated to 400 °C: KHCO₃ becomes K₂CO₃ and the mass is 92.0% of the original; at 1300 °C SrCO₃ decomposes and the mass is 94.3% of the first heating. (2) 6.0670 g CaCO₃–MgCO₃–BaCO₃ heated at 540 °C: only MgCO₃ decomposes and the mass decreases by 1.1000 g; the remains in HCl evolve 612.5 cm³ gas (standard). What is the n/n% composition of each mixture (in the order named)?",
+   "options": [
+    "(1) 32.8 : 52.0 : 15.2 · (2) 20.0 : 50.0 : 30.0",
+    "(1) 17.2 : 67.0 : 15.9 · (2) 20.0 : 50.0 : 30.0",
+    "(1) 25.8 : 56.6 : 17.6 · (2) 16.5 : 34.7 : 48.8",
+    "(1) 32.8 : 52.0 : 15.2 · (2) 13.3 : 33.3 : 53.3"
+   ],
+   "correct_index": 0,
+   "explanation": "① (1) لكل 100 g: $2\\text{KHCO}_3 \\to \\text{K}_2\\text{CO}_3 + \\text{H}_2\\text{O} + \\text{CO}_2$ يفقد 31 g لكل مول ⇒ KHCO₃ $8.0/31 = 0.258$ mol. ② $\\text{SrCO}_3 \\to \\text{SrO} + \\text{CO}_2$: الفقد $5.7\\% \\times 92.0 = 5.244$ g ⇒ SrCO₃ 0.119 mol (17.6 g)؛ K₂CO₃ $= 100 - 25.8 - 17.6 = 56.6$ g. ③ (2) MgCO₃ $= 1.100/44 = 0.0250$ (2.108 g)؛ CO₂ مع الحمض 0.0250 = CaCO₃ + BaCO₃؛ $100.1a + 197.3b = 3.960$ ⇒ 0.0100 و0.0150 mol.",
+   "distractor_notes": [
+    "",
+    "في (1) عُدّ الفقد 62 g لكل مول KHCO₃، والصحيح لكل مولين.",
+    "هذه النسب الكتلية لا المولية.",
+    "في (2) عُدّ CO₂ المنطلق مع الحمض من كل الكربونات الأصلية فنُسي أن MgCO₃ صار MgO."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 402-C, 403-C"
+  },
+  {
+   "stem": "(1) أُذيب 1.0800 g من KCl–NaCl–KI في الماء ورُسّبت الهاليدات بنترات الفضة: 1.7480 g، يذوب جزء منه في محلول الأمونيا 2 mol/dm³ ويبقى 1.1740 g من راسب أصفر باهت. (2) عينتان متساويتان (4.9702 g لكل منهما) من BaCl₂–KCl–Ba(NO₃)₂: الأولى مع AgNO₃ تعطي 3.7310 g، والثانية مع حمض الكبريتيك تعطي 4.8893 g. ما التركيب المولي لكل خليط (بترتيب ذكر المكوّنات)؟\n\n(1) 1.0800 g KCl–NaCl–KI was dissolved and the halides precipitated with silver nitrate: 1.7480 g, which partly dissolves in 2 mol/dm³ ammonia leaving 1.1740 g pale-yellow precipitate. (2) Two identical samples (4.9702 g each) of BaCl₂–KCl–Ba(NO₃)₂: the first with AgNO₃ gives 3.7310 g precipitate, the other with sulphuric acid 4.8893 g. What is the n/n% composition of each mixture (in the order named)?",
+   "options": [
+    "(1) 11.1 : 33.3 : 55.6 · (2) 68.8 : 24.7 : 6.49",
+    "(1) 11.1 : 33.3 : 55.6 · (2) 53.0 : 8.12 : 38.9",
+    "(1) 33.3 : 11.1 : 55.6 · (2) 53.0 : 8.12 : 38.9",
+    "(1) 6.91 : 16.2 : 76.8 · (2) 50.6 : 2.78 : 46.6"
+   ],
+   "correct_index": 1,
+   "explanation": "① (1) الراسب الأصفر الباهت الذي لا يذوب في الأمونيا AgI: $1.174/234.8 = 0.00500$ ⇒ KI 0.830 g؛ AgCl $0.574/143.4 = 0.00400$. ② $a + b = 0.00400$ و$74.6a + 58.5b = 0.250$ ⇒ KCl 0.00100، NaCl 0.00300 mol. ③ (2) Cl⁻ $= 3.7310/143.4 = 0.0260$ $= 2a + b$؛ Ba²⁺ $= 4.8893/233.4 = 0.0209$ $= a + c$؛ $208.2a + 74.6b + 261.3c = 4.9702$ ⇒ 0.0121 و0.00185 و0.00886 mol.",
+   "distractor_notes": [
+    "في (2) عُدّ BaCl₂ يعطي AgCl واحدًا.",
+    "",
+    "في (1) بُدّل KCl وNaCl.",
+    "هذه النسب الكتلية لا المولية."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 403-A, 406-B"
+  },
+  {
+   "stem": "(1) خليط حديد–خارصين–كالسيوم فيه عدد ذرات الحديد يساوي عدد ذرات الخارصين؛ 1.00 g منه يطلق 445.3 cm³ من H₂ (عادية) مع HCl. (2) خليط Fe–FeO–Fe₂O₃ يُختزل بالهيدروجين فيتكوّن 900.0 mg من الماء و3.9220 g من الحديد؛ وإذا وُضعت عينة مماثلة في محلول CuSO₄ تزداد كتلة الصلب 240.0 mg (Fe = 56.0، Cu = 64.0). (3) بتسخين 7.50 g من Al–Al₂O₃–Al(OH)₃ يبقى 6.63 g من الصلب، والعينة نفسها تطلق 735.0 cm³ من H₂ (قياسية) مع حمض. ما التركيب المولي لكل خليط (بترتيب ذكر المكوّنات)؟\n\n(1) An iron–zinc–calcium mixture contains equal numbers of iron and zinc atoms; 1.00 g evolves 445.3 cm³ H₂ (normal) with HCl. (2) A Fe–FeO–Fe₂O₃ mixture is reduced with hydrogen: 900.0 mg water and 3.9220 g iron form; an identical sample added to CuSO₄ solution increases the solid mass by 240.0 mg (Fe = 56.0, Cu = 64.0). (3) Heating 7.50 g Al–Al₂O₃–Al(OH)₃ leaves 6.63 g solid; the same sample evolves 735.0 cm³ H₂ (standard) with acid. What is the n/n% composition of each mixture (in the order named)?",
+   "options": [
+    "(1) 24.9 : 24.9 : 50.1 · (2) 50.0 : 33.3 : 16.7 · (3) 21.7 : 60.8 : 17.5",
+    "(1) 27.7 : 32.4 : 39.9 · (2) 35.6 : 30.5 : 33.9 · (3) 7.20 : 59.3 : 33.5",
+    "(1) 24.9 : 24.9 : 50.1 · (2) 50.0 : 16.7 : 33.3 · (3) 20.9 : 45.5 : 33.6",
+    "(1) 24.9 : 24.9 : 50.1 · (2) 50.0 : 33.3 : 16.7 · (3) 20.9 : 45.5 : 33.6"
+   ],
+   "correct_index": 3,
+   "explanation": "① (1) $2x + c = 0.4453/22.41 = 0.0199$ و$(55.8 + 65.4)x + 40.1c = 1.00$ ⇒ $x = 0.00496$، Ca 0.00996 mol. ② (2) Fe الحر يزيح Cu: زيادة 8.0 g لكل مول ⇒ Fe 0.0300؛ Fe الكلي $3.922/56 = 0.0700$ ⇒ في الأكسيدين 0.0400؛ O $= 0.900/18 = 0.0500$: $x + 2y = 0.04$، $x + 3y = 0.05$ ⇒ FeO 0.0200، Fe₂O₃ 0.0100؛ الكتلة 4.72 g. ③ (3) $2\\text{Al(OH)}_3 \\to \\text{Al}_2\\text{O}_3 + 3\\text{H}_2\\text{O}$: الفقد 0.87 g ⇒ Al(OH)₃ $0.87/27 = 0.0322$؛ H₂ 0.0300 ⇒ Al 0.0200؛ Al₂O₃ الباقي 0.0436 mol.",
+   "distractor_notes": [
+    "في (3) عُدّ الفقد 54 g لكل مول Al(OH)₃، والصحيح 54 g لكل مولين.",
+    "هذه النسب الكتلية لا المولية.",
+    "في (2) بُدّل FeO وFe₂O₃ (عُدّ الأكسيد الأول يحمل 3 O).",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 404, 407-B, 408-A"
+  },
+  {
+   "stem": "(1) سُخّن 0.8255 g من KHCO₃–LiHCO₃–MgCO₃ فبقي 0.4505 g من كربونات قلوية وMgO؛ والمتبقي مع HCl يطلق 61.3 cm³ من CO₂ (قياسية). (2) سُخّن 0.8418 g من الخليط نفسه فبقي 0.4538 g، وعينة مماثلة غير مسخّنة تطلق مع HCl ‏224.1 cm³ من CO₂ (عادية). (3) خليط Na₂CO₃·10H₂O–KHCO₃–NaHCO₃ يُسخّن فتبقى كربونات لا مائية كتلتها 43.94% من الأصل، و0.8270 g منها تطلق 183.8 cm³ من CO₂ (قياسية) مع HCl. ما التركيب المولي لكل خليط (بترتيب ذكر المكوّنات)؟\n\n(1) 0.8255 g KHCO₃–LiHCO₃–MgCO₃ is heated: 0.4505 g alkali carbonates and MgO remain; with HCl this evolves 61.3 cm³ CO₂ (standard). (2) 0.8418 g of the same kind of mixture leaves 0.4538 g on heating, and an unheated identical sample evolves 224.1 cm³ CO₂ (normal) with HCl. (3) Na₂CO₃·10H₂O–KHCO₃–NaHCO₃ is heated: the anhydrous carbonates weigh 43.94% of the original, and 0.8270 g of them evolve 183.8 cm³ CO₂ (standard) with HCl. What is the n/n% composition of each mixture (in the order named)?",
+   "options": [
+    "(1) 18.5 : 35.5 : 46.0 · (2) 20.0 : 20.0 : 60.0 · (3) 50.0 : 19.9 : 30.1",
+    "(1) 24.2 : 24.7 : 51.0 · (2) 23.7 : 16.2 : 60.1 · (3) 76.0 : 10.6 : 13.4",
+    "(1) 20.0 : 30.1 : 50.0 · (2) 20.0 : 20.0 : 60.0 · (3) 50.0 : 19.9 : 30.1",
+    "(1) 20.0 : 30.1 : 50.0 · (2) 60.0 : 20.0 : 20.0 · (3) 50.0 : 30.1 : 19.9"
+   ],
+   "correct_index": 2,
+   "explanation": "① عند التسخين: KHCO₃ → ½ K₂CO₃ (69.1 g)، LiHCO₃ → ½ Li₂CO₃ (36.95 g)، MgCO₃ → MgO (40.3 g)، Na₂CO₃·10H₂O → Na₂CO₃ (106 g)، NaHCO₃ → ½ Na₂CO₃ (53 g). ② (1) CO₂ من الكربونات القلوية $= 0.002502 = (a + b)/2$ ⇒ 0.0020 و0.0030 و0.0050 mol. (2) قبل التسخين كل مركّب يعطي CO₂ واحدًا: $a + b + c = 0.0100$ ⇒ 0.0020 و0.0020 و0.0060 mol. ③ (3) لكل 100 g: الناتج 43.94 g يعطي $0.0075 \\times 43.94/0.827 = 0.398$ mol CO₂ $= a + b/2 + c/2$ ⇒ 0.266 و0.106 و0.160 mol.",
+   "distractor_notes": [
+    "في (1) استُعمل الحجم المولي العادي 22.41 بدل القياسي 24.5.",
+    "هذه النسب الكتلية لا المولية.",
+    "",
+    "بُدّل مكوّنان في (2) و(3)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 406-A, 409-B, 410"
+  }
+ ]
+}
