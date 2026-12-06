@@ -1,0 +1,222 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "مخاليط الغازات العضوية 3"
+ },
+ "questions": [
+  {
+   "stem": "في مختبر لتحليل غاز مخلّفات مصنع بتروكيميائي، خليط من الإيثاين والميثان والبيوتان يحتاج إشباعه إلى ثلاثة أرباع حجمه من الهيدروجين، ويعطي احتراقه حجمًا من CO₂ ضعف حجم الخليط (الحجوم في الظروف نفسها). ما التركيب الحجمي للخليط؟\n\nIn a laboratory analysing petrochemical off-gas, a mixture of ethyne, methane and butane needs three-quarters of its volume of hydrogen for saturation, and its combustion gives a volume of CO₂ twice that of the mixture (volumes in the same state). What is the percentage by volume composition of the mixture?",
+   "options": [
+    "C₂H₂ 37.5% · CH₄ 20.8% · C₄H₁₀ 41.7%",
+    "C₂H₂ 37.5% · CH₄ 29.2% · C₄H₁₀ 33.3%",
+    "C₂H₂ 37.5% · CH₄ 41.7% · C₄H₁₀ 20.8%",
+    "C₂H₂ 75.0% · CH₄ 16.7% · C₄H₁₀ 8.33%"
+   ],
+   "correct_index": 2,
+   "explanation": "① الألكان لا يضيف شيئًا، والألكين يضيف جزيئًا واحدًا (H₂ أو Cl₂ أو HCl)، والألكاين جزيئين. فـ $2a = 0.75$ ⇒ $a(\\text{C}_2\\text{H}_2) = 0.375$. ② CO₂: $2a + m + 4b = 2$ ⇒ $m + 4b = 1.25$، والحجم: $m + b = 0.625$. ③ بالطرح: $3b = 0.625$ ⇒ $b(\\text{C}_4\\text{H}_{10}) = 0.208$ و$m(\\text{CH}_4) = 0.417$.",
+   "distractor_notes": [
+    "بُدّل الميثان والبيوتان عند الحل.",
+    "أُخذ الإيثاين يعطي جزيء CO₂ واحدًا (وفيه ذرتا كربون).",
+    "",
+    "أُخذ الإيثاين يضيف جزيء H₂ واحدًا."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 245-A"
+  },
+  {
+   "stem": "غاز لحام يحتوي الأسيتيلين والبروبيلين. وُجد أن حجم CO₂ الناتج من احتراقه ضعف حجم الهيدروجين اللازم لإشباعه (الحجوم في الظروف نفسها). ما نسبة الأسيتيلين في الغاز، وكم حجمًا من H₂ يلزم لإشباع 1.0 dm³ منه؟\n\nA welding gas contains acetylene and propylene. The volume of CO₂ from its combustion was found to be twice the volume of hydrogen needed to saturate it (volumes in the same state). What is the percentage of acetylene in the gas, and what volume of H₂ saturates 1.0 dm³ of it?",
+   "options": [
+    "C₂H₂ 33.3% · 1.33 dm³",
+    "C₂H₂ 33.3% · 1.00 dm³",
+    "C₂H₂ 50.0% · 1.00 dm³",
+    "C₂H₂ 66.7% · 1.67 dm³"
+   ],
+   "correct_index": 0,
+   "explanation": "① CO₂: $2a + 3p$، وH₂: $2a + p$. ② $2a + 3p = 2(2a + p)$ ⇒ $p = 2a$ ⇒ $a = 1/3$ أي 33.3% وC₃H₆ 66.7%. ③ H₂ لـ 1.0 dm³: $2\\times0.333 + 0.667 = 1.33\\ \\text{dm}^3$.",
+   "distractor_notes": [
+    "",
+    "حُسب H₂ بجزيء واحد لكل جزيء (أُهمل أن C₂H₂ يضيف اثنين).",
+    "أُخذ الأسيتيلين يضيف جزيء H₂ واحدًا فتساوى المكوّنان.",
+    "بُدّل المكوّنان (حُسبت نسبة البروبيلين)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 245-B"
+  },
+  {
+   "stem": "يقارن مختبر غازين: (أ) 10.0 cm³ من خليط الميثان والإيثان والإيثين تضيف 1.0 cm³ من الكلور، (ب) 15.0 cm³ من خليط الميثان والإيثان والإيثاين تضيف 3.0 cm³ من الهيدروجين. واحتراق 10.0 cm³ من كل منهما يعطي 14.0 cm³ من CO₂ (الحجوم في الظروف نفسها). ما نسبة الميثان في كل خليط، وما نسبة المركّب غير المشبع؟\n\nA laboratory compares two gases: (a) 10.0 cm³ of methane–ethane–ethene adds 1.0 cm³ chlorine; (b) 15.0 cm³ of methane–ethane–ethyne adds 3.0 cm³ hydrogen. Burning 10.0 cm³ of each gives 14.0 cm³ CO₂ (volumes in the same state). What is the percentage of methane in each mixture, and of the unsaturated compound?",
+   "options": [
+    "(أ) CH₄ 60.0% · C₂H₄ 10.0% · (ب) CH₄ 60.0% · C₂H₂ 15.0%",
+    "(أ) CH₄ 60.0% · C₂H₄ 10.0% · (ب) CH₄ 60.0% · C₂H₂ 20.0%",
+    "(أ) CH₄ 60.0% · C₂H₄ 10.0% · (ب) CH₄ 60.0% · C₂H₂ 10.0%",
+    "(أ) CH₄ 30.0% · C₂H₄ 10.0% · (ب) CH₄ 30.0% · C₂H₂ 10.0%"
+   ],
+   "correct_index": 2,
+   "explanation": "① الألكان لا يضيف شيئًا، والألكين يضيف جزيئًا واحدًا (H₂ أو Cl₂ أو HCl)، والألكاين جزيئين. ② (أ) C₂H₄ $= 1.0$ في 10.0؛ $m + 2e + 2\\times1.0 = 14.0$ و$m + e = 9.0$ ⇒ $e(\\text{C}_2\\text{H}_6) = 3.0$ و$m = 6.0$. ③ (ب) C₂H₂ $= 3.0/2 = 1.5$ في 15.0، أي 1.0 في 10.0؛ ثم بالطريقة نفسها $e = 3.0$ و$m = 6.0$. ④ الخليطان لهما التركيب نفسه: CH₄ 60.0%، C₂H₆ 30.0%، والمركّب غير المشبع 10.0%.",
+   "distractor_notes": [
+    "في (ب) عُدّ حجم H₂ (3.0) لـ 10.0 cm³ بدل 15.0 cm³.",
+    "في (ب) أُخذ الإيثاين يضيف جزيء H₂ واحدًا (والصحيح اثنان).",
+    "",
+    "بُدّل الميثان والإيثان عند الحل."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 246"
+  },
+  {
+   "stem": "في مصنع لـ PVC يُحلَّل غاز فيه الميثان والإيثين والبروبين: 50.0 cm³ منه تضيف 40.0 cm³ من كلوريد الهيدروجين، واحتراق 20.0 cm³ منه يعطي 43.0 cm³ من CO₂ (الحجوم في الظروف نفسها). ما التركيب الحجمي للغاز؟\n\nIn a PVC plant a gas of methane, ethene and propene is analysed: 50.0 cm³ of it adds 40.0 cm³ hydrogen chloride, and burning 20.0 cm³ gives 43.0 cm³ CO₂ (volumes in the same state). What is the percentage by volume composition of the gas?",
+   "options": [
+    "CH₄ 20.0% · C₂H₄ 26.7% · C₃H₆ 53.3%",
+    "CH₄ 20.0% · C₂H₄ 35.0% · C₃H₆ 45.0%",
+    "CH₄ 80.0% · C₂H₄ 5.0% · C₃H₆ 15.0%",
+    "CH₄ 20.0% · C₂H₄ 45.0% · C₃H₆ 35.0%"
+   ],
+   "correct_index": 3,
+   "explanation": "① الألكان لا يضيف شيئًا، والألكين يضيف جزيئًا واحدًا (H₂ أو Cl₂ أو HCl)، والألكاين جزيئين. فالألكينات $40.0/50.0 = 80\\%$، أي 16.0 في 20.0 cm³، والميثان 4.0. ② CO₂: $4.0 + 2e + 3p = 43.0$ ⇒ $2e + 3p = 39.0$ مع $e + p = 16.0$. ③ $p(\\text{C}_3\\text{H}_6) = 7.0$ و$e(\\text{C}_2\\text{H}_4) = 9.0$ ⇒ CH₄ 20.0%، C₂H₄ 45.0%، C₃H₆ 35.0%.",
+   "distractor_notes": [
+    "استُعملت الحجوم كما هي (40.0 من 50.0 و43.0 من 20.0) دون توحيد الأساس، فحُسب CO₂ لـ 50 cm³ خطأً.",
+    "بُدّل الإيثين والبروبين.",
+    "عُدّت نسبة HCl المضاف (80%) نسبةَ الميثان بدل الألكينات.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 247-A"
+  },
+  {
+   "stem": "20.00 cm³ من خليط الميثان والإيثين والبروبين تضيف 14.00 cm³ من الكلور، والاحتراق التام لـ 10.0 cm³ منه يحتاج 30.75 cm³ من الأكسجين (الحجوم في الظروف نفسها). ما التركيب الحجمي للخليط؟\n\n20.00 cm³ of a methane–ethene–propene mixture adds 14.00 cm³ chlorine, and complete combustion of 10.0 cm³ of it needs 30.75 cm³ oxygen (volumes in the same state). What is the percentage by volume composition of the mixture?",
+   "options": [
+    "CH₄ 30.0% · C₂H₄ 25.0% · C₃H₆ 45.0%",
+    "CH₄ 70.0% · C₂H₄ 15.0% · C₃H₆ 15.0%",
+    "CH₄ 30.0% · C₂H₄ 45.0% · C₃H₆ 25.0%",
+    "CH₄ 30.0% · C₂H₄ 5.0% · C₃H₆ 65.0%"
+   ],
+   "correct_index": 2,
+   "explanation": "① الألكان لا يضيف شيئًا، والألكين يضيف جزيئًا واحدًا (H₂ أو Cl₂ أو HCl)، والألكاين جزيئين. فالألكينات $14.00/20.00 = 70\\%$: في 10.0 cm³، $e + p = 7.0$ والميثان 3.0. ② O₂: $3.0\\times2 + 3e + 4.5p = 30.75$ ⇒ $3e + 4.5p = 24.75$ (C₂H₄ + 3 O₂، C₃H₆ + 4.5 O₂). ③ $21.0 + 1.5p = 24.75$ ⇒ $p = 2.5$ و$e = 4.5$ ⇒ CH₄ 30.0%، C₂H₄ 45.0%، C₃H₆ 25.0%.",
+   "distractor_notes": [
+    "بُدّل الإيثين والبروبين.",
+    "عُدّت نسبة الكلور (70%) نسبةَ الميثان.",
+    "",
+    "أُهمل أكسجين احتراق الميثان (2 O₂ لكل جزيء)، فنُسب الأكسجين كله إلى الألكينات."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 247-B"
+  },
+  {
+   "stem": "في مختبر جامعي حلّل الطلاب غازًا يحتوي الميثان والأسيتيلين والبروبين، وسجّلوا النتائج في الجدول (الحجوم في الظروف نفسها). سجّل أحدهم أيضًا درجة حرارة الغرفة 23 °C. ما التركيب الحجمي للغاز؟\n\nIn a university laboratory students analysed a gas containing methane, acetylene and propene and recorded the results in the table (volumes in the same state). One also recorded the room temperature as 23 °C. What is the percentage by volume composition of the gas?",
+   "options": [
+    "CH₄ 30.0% · C₂H₂ 70.0% · C₃H₆ 0%",
+    "CH₄ 50.0% · C₂H₂ 20.0% · C₃H₆ 30.0%",
+    "CH₄ 30.0% · C₂H₂ 35.0% · C₃H₆ 35.0%",
+    "CH₄ 50.0% · C₂H₂ 30.0% · C₃H₆ 20.0%"
+   ],
+   "correct_index": 1,
+   "explanation": "① الألكان لا يضيف شيئًا، والألكين يضيف جزيئًا واحدًا (H₂ أو Cl₂ أو HCl)، والألكاين جزيئين. درجة الحرارة لا تلزم (الحجوم كلها في الظروف نفسها). ② H₂: $2a + p = 7.0$؛ CO₂: $m + 2a + 3p = 18.0$؛ الحجم: $m + a + p = 10.0$. ③ بطرح معادلة الحجم من CO₂: $a + 2p = 8.0$، ومع $2a + p = 7.0$ ⇒ $a = 2.0$ و$p = 3.0$ و$m = 5.0$.",
+   "distractor_notes": [
+    "أُخذ الأسيتيلين يضيف H₂ واحدًا وأُهملت معادلة CO₂.",
+    "",
+    "عُدّ حجم H₂ (7.0) حجم المركّبات غير المشبعة كلها، فالميثان 3.0.",
+    "بُدّل الأسيتيلين والبروبين."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 248-A",
+   "stimulus": {
+    "headers": [
+     "التجربة · Test",
+     "حجم العينة · Sample",
+     "النتيجة · Result"
+    ],
+    "rows": [
+     [
+      "الإشباع بـ H₂ · saturation with H₂",
+      "10.0 cm³",
+      "H₂ 7.0 cm³"
+     ],
+     [
+      "الاحتراق التام · complete combustion",
+      "10.0 cm³",
+      "CO₂ 18.0 cm³"
+     ]
+    ]
+   }
+  },
+  {
+   "stem": "15.0 cm³ من خليط الإيثان والأسيتيلين والبروبين تضيف 5.5 cm³ من الهيدروجين، والاحتراق التام لـ 10.0 cm³ منه يعطي 21.5 cm³ من CO₂ (الحجوم في الظروف نفسها). ما التركيب الحجمي للخليط؟\n\n15.0 cm³ of an ethane–acetylene–propene mixture adds 5.5 cm³ hydrogen, and complete combustion of 10.0 cm³ of it gives 21.5 cm³ CO₂ (volumes in the same state). What is the percentage by volume composition of the mixture?",
+   "options": [
+    "C₂H₆ 63.3% · C₂H₂ 21.7% · C₃H₆ 15.0%",
+    "C₂H₆ 65.0% · C₂H₂ 20.0% · C₃H₆ 15.0%",
+    "C₂H₆ 74.2% · C₂H₂ 10.8% · C₃H₆ 15.0%",
+    "C₂H₆ 74.2% · C₂H₂ 15.0% · C₃H₆ 10.8%"
+   ],
+   "correct_index": 2,
+   "explanation": "① الألكان لا يضيف شيئًا، والألكين يضيف جزيئًا واحدًا (H₂ أو Cl₂ أو HCl)، والألكاين جزيئين. H₂ لكل 10.0 cm³: $5.5\\times10.0/15.0 = 3.67$ ⇒ $2a + p = 3.67$. ② CO₂: $2e + 2a + 3p = 21.5$، و$2(e + a + p) = 20.0$ ⇒ $p(\\text{C}_3\\text{H}_6) = 1.5$. ③ $a = (3.67 - 1.5)/2 = 1.08$ و$e = 7.42$ (في 10.0 cm³).",
+   "distractor_notes": [
+    "أُخذ الأسيتيلين يضيف H₂ واحدًا.",
+    "استُعمل حجم H₂ (5.5) لـ 10.0 cm³ دون تحويله من أساس 15.0 cm³.",
+    "",
+    "بُدّل الأسيتيلين والبروبين."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 248-B"
+  },
+  {
+   "stem": "في مختبر تحليل الغاز الطبيعي أُجريت تجربة الاحتراق المبيّنة في الشكل على خليط من الإيثان والإيثين والميثان (الحجوم في الظروف الأصلية). ما التركيب الحجمي للخليط؟\n\nIn a natural-gas laboratory the combustion experiment shown in the figure was run on a mixture of ethane, ethene and methane (volumes in the original state). What is the percentage by volume composition of the mixture?",
+   "options": [
+    "C₂H₆ 10.0% · C₂H₄ 60.0% · CH₄ 30.0%",
+    "C₂H₆ 60.0% · C₂H₄ 10.0% · CH₄ 30.0% · O₂ المستهلك 50.0 cm³",
+    "C₂H₆ 60.0% · C₂H₄ 10.0% · CH₄ 30.0%",
+    "C₂H₆ 30.0% · C₂H₄ 0% · CH₄ 70.0%"
+   ],
+   "correct_index": 2,
+   "explanation": "① KOH يمتص CO₂: $V(\\text{CO}_2) = 37.0 - 20.0 = 17.0$، والأكسجين المتبقي 20.0، فالمستهلك 30.0 cm³. ② الحجم: $e + n + m = 10.0$؛ الكربون: $2e + 2n + m = 17.0$ ⇒ $e + n = 7.0$ و$m(\\text{CH}_4) = 3.0$. ③ O₂: $3.5e + 3n + 2\\times3.0 = 30.0$ ⇒ $3.5e + 3(7.0 - e) = 24.0$ ⇒ $e = 6.0$ و$n = 1.0$.",
+   "distractor_notes": [
+    "بُدّل الإيثان والإيثين.",
+    "الأكسجين لم يُستهلك كله: بقي منه 20.0 cm³.",
+    "",
+    "عُدّ المتبقي بعد KOH (20.0) حجم CO₂ بدل النقص (17.0)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 249-A",
+   "images": [
+    {
+     "src": "qimg/nasmo/2-08-eudiometer-c2h6-c2h4-ch4.png",
+     "alt": "مخطط ثلاث مراحل: 10.0 cm³ من خليط C₂H₆ وC₂H₄ وCH₄ مع 50.0 cm³ من O₂، ثم بعد الإشعال وتكثيف الماء 37.0 cm³، ثم بعد التمرير في KOH يبقى 20.0 cm³"
+    }
+   ]
+  },
+  {
+   "stem": "خُلط 20 cm³ من خليط الإيثاين والإيثين والميثان مع 90 cm³ من الأكسجين وأُشعل. بعد تكثيف الماء كان حجم الغاز 74 cm³، ونقص بمقدار 35 cm³ عند تمريره في KOH (الحجوم في الظروف الأصلية). ما التركيب الحجمي للخليط، وما فائض الأكسجين؟\n\n20 cm³ of an ethyne–ethene–methane mixture was mixed with 90 cm³ oxygen and ignited. After condensing the water the gas was 74 cm³, decreasing by 35 cm³ when passed through KOH (volumes in the original state). What is the percentage by volume composition of the mixture, and the oxygen excess?",
+   "options": [
+    "C₂H₂ 35% · C₂H₄ 40% · CH₄ 25% · 76%",
+    "C₂H₂ 40% · C₂H₄ 35% · CH₄ 25% · 43%",
+    "C₂H₂ 40% · C₂H₄ 35% · CH₄ 25% · 53%",
+    "C₂H₂ 40% · C₂H₄ 35% · CH₄ 25% · 76%"
+   ],
+   "correct_index": 3,
+   "explanation": "① $V(\\text{CO}_2) = 35$، والأكسجين المتبقي $74 - 35 = 39$، فالمستهلك $51\\ \\text{cm}^3$. ② الحجم: $y + n + m = 20$؛ الكربون: $2y + 2n + m = 35$ ⇒ $y + n = 15$ و$m(\\text{CH}_4) = 5$. ③ O₂: $2.5y + 3n + 2\\times5 = 51$ ⇒ $2.5y + 3(15 - y) = 41$ ⇒ $y(\\text{C}_2\\text{H}_2) = 8$ و$n = 7$. ④ الفائض $= 39/51 = 76\\%$.",
+   "distractor_notes": [
+    "بُدّل الإيثاين والإيثين.",
+    "نُسب الفائض إلى الأكسجين المُدخل بدل المستهلك.",
+    "عُدّت نسبة الأكسجين في الغاز الجاف فائضًا.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 249-B"
+  }
+ ]
+}
