@@ -1,0 +1,206 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "مسائل مخاليط الغازات 3"
+ },
+ "questions": [
+  {
+   "stem": "يحلّل مختبر عينتين من «غاز التخليق» (CO + H₂) بحرقهما وقياس النواتج. في العينة الأولى كانت كمية الماء الناتج 1.2 ضعف كمية CO₂، وفي الثانية كانت كمية CO₂ الناتج 1.6 ضعف كمية الماء. ما النسبة الحجمية للهيدروجين في كل عينة؟\n\nA laboratory analyses two samples of “synthesis gas” (CO + H₂) by burning them and measuring the products. In the first sample the amount of water formed was 1.2 times that of CO₂; in the second, the amount of CO₂ formed was 1.6 times that of water. What is the percentage by volume of hydrogen in each sample?",
+   "options": [
+    "(1) H₂ 54.5% · (2) H₂ 38.5%",
+    "(1) H₂ 45.5% · (2) H₂ 61.5%",
+    "(1) H₂ 120% · (2) H₂ 62.5%",
+    "(1) H₂ 70.6% · (2) H₂ 33.3%"
+   ],
+   "correct_index": 0,
+   "explanation": "① CO + 0.5 O₂ → CO₂ وH₂ + 0.5 O₂ → H₂O: كل mol CO يعطي 1 mol CO₂، وكل mol H₂ يعطي 1 mol H₂O. ② العينة 1: $n(\\text{H}_2) : n(\\text{CO}) = 1.2 : 1$، فـ $x(\\text{H}_2) = 1.2/2.2 = 54.5\\%$. ③ العينة 2: $n(\\text{CO}) : n(\\text{H}_2) = 1.6 : 1$، فـ $x(\\text{H}_2) = 1/2.6 = 38.5\\%$.",
+   "distractor_notes": [
+    "",
+    "قُلبت النسبتان: حُسبت نسبة CO بدل H₂.",
+    "عُدّت النسبة بين النواتج نسبة مئوية مباشرة دون تحويلها إلى كسر من الخليط.",
+    "افتُرض أن جزيء H₂ يعطي جزيئين من الماء (أو أن CO يعطي نصف جزيء CO₂)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 219"
+  },
+  {
+   "stem": "في مصنع للأسمدة يُحلَّل غازان: (1) خليط من CO والميثان أعطى بالاحتراق كمية CO₂ تساوي 1.2 ضعف كمية الماء، (2) خليط من الميثان والهيدروجين أعطى كمية ماء تساوي 2.2 ضعف كمية CO₂. ما نسبة الميثان بالحجم في كل خليط؟\n\nIn a fertiliser plant two gases are analysed: (1) a mixture of CO and methane gave on combustion an amount of CO₂ 1.2 times that of water; (2) a mixture of methane and hydrogen gave an amount of water 2.2 times that of CO₂. What is the percentage by volume of methane in each mixture?",
+   "options": [
+    "(1) CH₄ 41.7% · (2) CH₄ 83.3%",
+    "(1) CH₄ 45.5% · (2) CH₄ 45.5%",
+    "(1) CH₄ 58.3% · (2) CH₄ 16.7%",
+    "(1) CH₄ 45.5% · (2) CH₄ 83.3%"
+   ],
+   "correct_index": 0,
+   "explanation": "① CH₄ + 2 O₂ → CO₂ + 2 H₂O، CO + 0.5 O₂ → CO₂، H₂ + 0.5 O₂ → H₂O. ② الخليط 1 ($a$ CO، $b$ CH₄): $n(\\text{CO}_2) = a + b$ و$n(\\text{H}_2\\text{O}) = 2b$؛ $a + b = 1.2\\times2b$ ⇒ $a = 1.4b$، فـ $x(\\text{CH}_4) = 1/2.4 = 41.7\\%$. ③ الخليط 2 ($b$ CH₄، $c$ H₂): $n(\\text{CO}_2) = b$ و$n(\\text{H}_2\\text{O}) = 2b + c = 2.2b$ ⇒ $c = 0.2b$، فـ $x(\\text{CH}_4) = 1/1.2 = 83.3\\%$.",
+   "distractor_notes": [
+    "",
+    "أُخذ الميثان يعطي جزيء ماء واحدًا (والصحيح 2 H₂O).",
+    "حُسبت نسبة المكوّن الآخر (CO أو H₂) بدل الميثان.",
+    "في الخليط الأول أُهمل أن CO₂ يأتي من الغازين معًا (CO وCH₄)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 220"
+  },
+  {
+   "stem": "في تجربة بمقياس الغازات (الإيديومتر) خُلط 10.0 cm³ من خليط CO وH₂ مع فائض من الأكسجين وأُشعل بشرارة، ثم كُثّف الماء ومُرّر الغاز في محلول KOH مركز. كل الحجوم مقيسة في الظروف الأصلية، ويبيّن الشكل نتائج القياس. ما الغاز الذي يتفاعل مع KOH، وما نسبة CO في الخليط، وما حجم الأكسجين الفائض؟\n\nIn a eudiometer experiment 10.0 cm³ of a CO–H₂ mixture was mixed with excess oxygen and sparked; the water was condensed and the gas passed through concentrated KOH solution. All volumes are measured in the original state; the figure shows the results. Which gas reacts with KOH, what is the percentage of CO in the mixture, and what volume of oxygen was in excess?",
+   "options": [
+    "CO₂ · CO 60.0% · O₂ 10.0 cm³",
+    "O₂ · CO 40.0% · O₂ 6.0 cm³",
+    "CO₂ · CO 60.0% · O₂ 4.0 cm³",
+    "CO₂ · CO 40.0% · O₂ 4.0 cm³"
+   ],
+   "correct_index": 2,
+   "explanation": "① محلول KOH المركز يمتص CO₂ فقط (CO₂ + 2 KOH → K₂CO₃ + H₂O)، فالنقص في الحجم = حجم CO₂. ② النقص $10.0 - 4.0 = 6.0\\ \\text{cm}^3$ هو CO₂، وكل حجم CO يعطي حجمًا مساويًا من CO₂، فـ $V(\\text{CO}) = 6.0$ أي $60.0\\%$، وH₂ $4.0\\ \\text{cm}^3$. ③ الغاز المتبقي بعد KOH (4.0 cm³) هو الأكسجين الفائض (الماء كُثّف).",
+   "distractor_notes": [
+    "عُدّ الغاز الجاف كله (10.0 cm³) أكسجينًا فائضًا، مع أن فيه CO₂.",
+    "KOH لا يمتص الأكسجين؛ هو يمتص الغاز الحمضي CO₂.",
+    "",
+    "عُدّ الحجم المتبقي بعد KOH (4.0 cm³) حجم CO₂ بدل النقص (6.0 cm³)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 221-A",
+   "images": [
+    {
+     "src": "qimg/nasmo/2-04-eudiometer-co-h2.png",
+     "alt": "مخطط ثلاث مراحل: البداية 10.0 cm³ من CO وH₂ مع فائض من O₂، ثم بعد الإشعال بشرارة وتكثيف الماء يبقى 10.0 cm³ من الغاز الجاف، ثم بعد التمرير في KOH المركز يبقى 4.0 cm³"
+    }
+   ]
+  },
+  {
+   "stem": "حُلّل 20.0 cm³ من خليط CO وH₂ بالطريقة نفسها: أُضيف فائض من الأكسجين وأُشعل الخليط، فكان حجم الغاز الجاف 15.0 cm³، وصار 12.0 cm³ بعد التمرير في KOH المركز (الحجوم في الظروف الأصلية). ما تركيب الخليط الأصلي، وما حجم الأكسجين الفائض؟\n\n20.0 cm³ of a CO–H₂ mixture was analysed the same way: excess oxygen was added and the mixture ignited; the dry gas was 15.0 cm³, and 12.0 cm³ after passing through concentrated KOH (volumes in the original state). What is the composition of the original mixture, and the volume of oxygen in excess?",
+   "options": [
+    "CO 25.0% · H₂ 75.0% · O₂ 12.0 cm³",
+    "CO 15.0% · H₂ 85.0% · O₂ 15.0 cm³",
+    "CO 60.0% · H₂ 40.0% · O₂ 3.0 cm³",
+    "CO 15.0% · H₂ 85.0% · O₂ 12.0 cm³"
+   ],
+   "correct_index": 3,
+   "explanation": "① محلول KOH المركز يمتص CO₂ فقط (CO₂ + 2 KOH → K₂CO₃ + H₂O)، فالنقص في الحجم = حجم CO₂. فـ $V(\\text{CO}_2) = 15.0 - 12.0 = 3.0\\ \\text{cm}^3$. ② $V(\\text{CO}) = V(\\text{CO}_2) = 3.0\\ \\text{cm}^3$ أي $15.0\\%$، و$V(\\text{H}_2) = 17.0\\ \\text{cm}^3$ أي $85.0\\%$. ③ الأكسجين الفائض هو المتبقي بعد KOH: $12.0\\ \\text{cm}^3$.",
+   "distractor_notes": [
+    "حُسب CO من نقص الحجم بعد الاحتراق (20.0 − 15.0 = 5.0) بدل حجم CO₂.",
+    "عُدّ الغاز الجاف كله (15.0 cm³) أكسجينًا فائضًا.",
+    "عُدّ الحجم المتبقي بعد KOH (12.0 cm³) حجم CO₂ بدل النقص.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 221-B"
+  },
+  {
+   "stem": "في مختبر لتحليل الغاز الحيوي خُلط 10.0 cm³ من خليط الميثان والهيدروجين مع فائض من الأكسجين وأُشعل، فكان الغاز الجاف 10.0 cm³، ونقص بمقدار 2.0 cm³ عند تمريره في KOH المركز (الحجوم في الظروف الأصلية). ما نسبة الميثان في الخليط، وما حجم الأكسجين الفائض؟\n\nIn a biogas analysis laboratory 10.0 cm³ of a methane–hydrogen mixture was mixed with excess oxygen and ignited; the dry gas was 10.0 cm³ and decreased by 2.0 cm³ when passed through concentrated KOH (volumes in the original state). What is the percentage of methane in the mixture, and the volume of oxygen in excess?",
+   "options": [
+    "CH₄ 80.0% · O₂ 2.0 cm³",
+    "CH₄ 20.0% · O₂ 8.0 cm³",
+    "CH₄ 10.0% · O₂ 8.0 cm³",
+    "CH₄ 20.0% · O₂ 10.0 cm³"
+   ],
+   "correct_index": 1,
+   "explanation": "① محلول KOH المركز يمتص CO₂ فقط (CO₂ + 2 KOH → K₂CO₃ + H₂O)، فالنقص في الحجم = حجم CO₂. فـ $V(\\text{CO}_2) = 2.0\\ \\text{cm}^3$. ② CH₄ + 2 O₂ → CO₂ + 2 H₂O: $V(\\text{CH}_4) = V(\\text{CO}_2) = 2.0\\ \\text{cm}^3$ أي $20.0\\%$، والباقي H₂ $8.0\\ \\text{cm}^3$. ③ المتبقي بعد KOH $10.0 - 2.0 = 8.0\\ \\text{cm}^3$ هو الأكسجين الفائض.",
+   "distractor_notes": [
+    "بُدّل الحجمان: عُدّ المتبقي بعد KOH (8.0) حجم CO₂.",
+    "",
+    "افتُرض أن جزيء الميثان يعطي جزيئين من CO₂.",
+    "عُدّ الغاز الجاف كله أكسجينًا فائضًا."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 221-C"
+  },
+  {
+   "stem": "في تجربة لتحليل غاز الفحم خُلط 20.0 cm³ من خليط الميثان وأول أكسيد الكربون مع 30 cm³ من الأكسجين وأُشعل، ثم كُثّف الماء فبقي 28.0 cm³ من الغاز (الحجوم في الظروف الأصلية). ما تركيب الخليط الأصلي، وما حجم الأكسجين الفائض؟\n\nIn a coal-gas analysis 20.0 cm³ of a methane–carbon monoxide mixture was mixed with 30 cm³ oxygen and ignited; after condensing the water 28.0 cm³ of gas remained (volumes in the original state). What is the composition of the original mixture, and the volume of oxygen in excess?",
+   "options": [
+    "CH₄ 40.0% · CO 60.0% · O₂ 8.0 cm³",
+    "CH₄ 40.0% · CO 60.0% · O₂ 28.0 cm³",
+    "CH₄ 50.0% · CO 50.0% · O₂ 8.0 cm³",
+    "CH₄ 60.0% · CO 40.0% · O₂ 2.0 cm³"
+   ],
+   "correct_index": 0,
+   "explanation": "① نفرض $a$ CH₄ و$b$ CO: $a + b = 20.0$، وكلاهما يعطي CO₂ بحجمه، فـ $V(\\text{CO}_2) = 20.0\\ \\text{cm}^3$. ② الغاز الجاف = CO₂ + O₂ المتبقي: $20.0 + (30 - 2a - 0.5b) = 28.0$ ⇒ $2a + 0.5b = 22.0$. ③ بالتعويض $b = 20.0 - a$: $1.5a = 12.0$ ⇒ $a = 8.0$ و$b = 12\\ \\text{cm}^3$، أي CH₄ $40.0\\%$ وCO $60.0\\%$. ④ الأكسجين الفائض $= 28.0 - 20.0 = 8.0\\ \\text{cm}^3$.",
+   "distractor_notes": [
+    "",
+    "عُدّ الغاز الجاف كله أكسجينًا فائضًا، وفيه 20.0 cm³ من CO₂.",
+    "افتُرض أن الخليط متساوي الحجمين دون حل المعادلتين.",
+    "بُدّل الغازان في الحل."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 222-A"
+  },
+  {
+   "stem": "يحلّل مختبر غاز المدن (CH₄ وCO وH₂): خُلط 10.0 cm³ منه مع 20.00 cm³ من الأكسجين وأُشعل، فكان الغاز الجاف 15.5 cm³، ثم صار 8.0 cm³ بعد التمرير في KOH المركز (الحجوم في الظروف الأصلية). يلخّص الجدول القياسات. ما التركيب الحجمي للخليط، وما النسبة المئوية لفائض الأكسجين؟\n\nA laboratory analyses town gas (CH₄, CO and H₂): 10.0 cm³ of it was mixed with 20.00 cm³ oxygen and ignited; the dry gas was 15.5 cm³, and 8.0 cm³ after passing through concentrated KOH (volumes in the original state). The table summarises the measurements. What is the percentage by volume composition of the mixture, and the percentage of oxygen excess?",
+   "options": [
+    "CH₄ 46.7% · CO 28.3% · H₂ 25.0% · 66.7%",
+    "CH₄ 46.7% · CO 28.3% · H₂ 25.0% · 40.0%",
+    "CH₄ 28.3% · CO 46.7% · H₂ 25.0% · 66.7%",
+    "CH₄ 46.7% · CO 33.3% · H₂ 20.0% · 60.0%"
+   ],
+   "correct_index": 0,
+   "explanation": "① محلول KOH المركز يمتص CO₂ فقط (CO₂ + 2 KOH → K₂CO₃ + H₂O)، فالنقص في الحجم = حجم CO₂. $V(\\text{CO}_2) = 15.5 - 8.0 = 7.5\\ \\text{cm}^3$، والمتبقي 8.0 cm³ أكسجين فائض. ② CH₄ وCO يعطيان CO₂ بحجمهما: $a + b = 7.5$، فـ $V(\\text{H}_2) = 10.0 - 7.5 = 2.5\\ \\text{cm}^3$. ③ O₂ المستهلك $= 20.00 - 8.0 = 12.0 = 2a + 0.5b + 0.5\\times2.5$ ⇒ $1.5a = 7.00$ ⇒ $a = 4.67$ و$b = 2.83\\ \\text{cm}^3$. ④ فائض الأكسجين $= 8.0/12.0 = 66.7\\%$.",
+   "distractor_notes": [
+    "",
+    "نُسب الأكسجين الفائض إلى الأكسجين المُدخل (20.00) بدل المستهلك (12.0).",
+    "بُدّل CH₄ وCO عند حل المعادلتين.",
+    "عُدّ المتبقي بعد KOH (8.0) حجم CO₂ والنقص (7.5) أكسجينًا فائضًا."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 223-A",
+   "stimulus": {
+    "headers": [
+     "المرحلة · Stage",
+     "الحجم · Volume (cm³)"
+    ],
+    "rows": [
+     [
+      "الخليط · mixture",
+      "10.0"
+     ],
+     [
+      "الأكسجين المضاف · O₂ added",
+      "20.00"
+     ],
+     [
+      "بعد الإشعال وتكثيف الماء · after ignition, dry",
+      "15.5"
+     ],
+     [
+      "بعد KOH · after KOH",
+      "8.0"
+     ]
+    ]
+   }
+  },
+  {
+   "stem": "خُلط غاز يحتوي CO والميثان والهيدروجين مع ضعف حجمه من الأكسجين وأُشعل. بعد تكثيف الماء والعودة إلى الظروف الأصلية كان حجم الغاز 55.0% من حجم الخليط الأصلي (الغاز + الأكسجين)، ثم نقص هذا الحجم بنسبة 18.2% عند تمريره في KOH المركز. ما التركيب الحجمي للغاز، وما النسبة المئوية لفائض الأكسجين؟\n\nA gas containing CO, methane and hydrogen was mixed with twice its volume of oxygen and ignited. After condensing the water and returning to the original state the gas volume was 55.0% of the original mixture (gas + oxygen), and this volume decreased by 18.2% when passed through concentrated KOH. What is the percentage by volume composition of the gas, and the percentage of oxygen excess?",
+   "options": [
+    "CO 20.0% · CH₄ 10.0% · H₂ 70.0% · 67.5%",
+    "CO 10.0% · CH₄ 20.0% · H₂ 70.0% · 208%",
+    "CO 20.0% · CH₄ 10.0% · H₂ 70.0% · 208%",
+    "CO 28.2% · CH₄ 26.4% · H₂ 45.4% · 123%"
+   ],
+   "correct_index": 2,
+   "explanation": "① نأخذ 1.00 حجم من الغاز و2.00 من O₂ (المجموع 3.00): الغاز الجاف $0.550\\times3.00 = 1.65$. ② محلول KOH المركز يمتص CO₂ فقط (CO₂ + 2 KOH → K₂CO₃ + H₂O)، فالنقص في الحجم = حجم CO₂. $V(\\text{CO}_2) = 0.182\\times1.65 = 0.30$، والمتبقي $1.35$ أكسجين فائض. ③ CO وCH₄ يعطيان CO₂ بحجمهما: $a + b = 0.30$، فـ H₂ $= 0.70$؛ O₂ المستهلك $= 2.00 - 1.35 = 0.65 = 2a + 0.5b + 0.5\\times0.70$ ⇒ $a(\\text{CH}_4) = 0.10$ و$b(\\text{CO}) = 0.20$. ④ فائض الأكسجين $= 1.35/0.65 = 208\\%$.",
+   "distractor_notes": [
+    "نُسب الأكسجين الفائض إلى الأكسجين المُدخل بدل المستهلك.",
+    "بُدّل CO وCH₄ عند حل المعادلتين.",
+    "",
+    "حُسب نقص 18.2% من حجم الخليط الأصلي (3.00) بدل الغاز الجاف (1.65)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 223-B"
+  }
+ ]
+}

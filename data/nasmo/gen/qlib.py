@@ -16,6 +16,8 @@ def sig(x, n=3):
     d = n - 1 - int(math.floor(math.log10(abs(x))))
     q = Decimal(1).scaleb(-d)
     v = Decimal(repr(x)).quantize(q, rounding=ROUND_HALF_UP)
+    if abs(v) >= Decimal(10) ** (n - d):  # 9.9996 → 10.0 لا 10.00
+        d -= 1; v = v.quantize(Decimal(1).scaleb(-d), rounding=ROUND_HALF_UP)
     return f'{v:f}' if d > 0 else str(int(v))
 
 def sci(x, n=3):

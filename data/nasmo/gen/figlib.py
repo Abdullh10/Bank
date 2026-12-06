@@ -39,3 +39,24 @@ def curve_png(path, series, xr, yr, xstep, ystep, xlabel, ylabel, title='', W=14
     lab = lab.rotate(90, expand=True); im.paste(lab, (40, T), lab)
     if title: d.text(((L + R) / 2, 40), title, font=fb, fill='black', anchor='mm')
     im.save(path, optimize=True)
+
+
+def flow_png(path, boxes, arrows, W=1600, H=520, title=''):
+    """مخطط خطوات أفقي: boxes قائمة أسطر نصية لكل صندوق، arrows تسميات الأسهم بينها (len(boxes) - 1)."""
+    im = Image.new('RGB', (W, H), 'white'); d = ImageDraw.Draw(im)
+    f, fb, fs = ImageFont.truetype(F, 28), ImageFont.truetype(FB, 30), ImageFont.truetype(F, 24)
+    n = len(boxes); gap = 150; bw = (W - 80 - gap*(n - 1))/n; top = 150 if title else 110; bh = H - top - 70
+    if title: d.text((W/2, 40), title, font=fb, fill='black', anchor='mt')
+    for i, lines in enumerate(boxes):
+        x0 = 40 + i*(bw + gap)
+        d.rounded_rectangle([x0, top, x0 + bw, top + bh], radius=22, outline='#1f6fb2', width=4, fill='#f3f8fd')
+        y = top + bh/2 - (len(lines) - 1)*22
+        for k, t in enumerate(lines):
+            d.text((x0 + bw/2, y + k*44), t, font=fb if k == 0 else f, fill='black', anchor='mm')
+        if i < n - 1:
+            ax0, ax1, ay = x0 + bw + 10, x0 + bw + gap - 10, top + bh/2
+            d.line([(ax0, ay), (ax1 - 18, ay)], fill='#c0392b', width=5)
+            d.polygon([(ax1, ay), (ax1 - 24, ay - 13), (ax1 - 24, ay + 13)], fill='#c0392b')
+            for k, t in enumerate(arrows[i].split('\n')):
+                d.text(((ax0 + ax1)/2, ay - 30 - (len(arrows[i].split('\n')) - 1 - k)*30), t, font=fs, fill='#c0392b', anchor='mb')
+    im.save(path)
