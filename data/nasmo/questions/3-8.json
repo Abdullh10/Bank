@@ -1,0 +1,155 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "صيغ المركبات العضوية المحتوية على النيتروجين والأكسجين"
+ },
+ "questions": [
+  {
+   "stem": "في مراجعة لتفاعلات المجموعات الوظيفية كتب الطلاب معادلات عامة: (1) كحول أحادي مشبع CₙH₂ₙ₊₁OH مع الصوديوم، (2) الاحتراق التام لكحول ثنائي الهيدروكسيل مشبع CₙH₂ₙ(OH)₂، (3) أكسدة ألدهيد أحادي مشبع بمرآة الفضة. ما كمية H₂ لكل مول كحول في (1)، وكمية O₂ لكل مول في (2)، وكمية Ag لكل مول ألدهيد في (3)؟\n\nIn a review of functional-group reactions the students wrote general equations: (1) a saturated monatomic alcohol CₙH₂ₙ₊₁OH with sodium, (2) complete combustion of a saturated diatomic alcohol CₙH₂ₙ(OH)₂, (3) silver-mirror oxidation of a saturated monatomic aldehyde. What amount of H₂ per mole of alcohol in (1), of O₂ per mole in (2), and of Ag per mole of aldehyde in (3)?",
+   "options": [
+    "(1) 0.5 mol · (2) (3n − 1)/2 · (3) 1 mol",
+    "(1) 0.5 mol · (2) (3n − 1)/2 · (3) 2 mol",
+    "(1) 1 mol · (2) (3n − 1)/2 · (3) 2 mol",
+    "(1) 0.5 mol · (2) (3n + 1)/2 · (3) 2 mol"
+   ],
+   "correct_index": 1,
+   "explanation": "① (1) 2 CₙH₂ₙ₊₁OH + 2 Na → 2 CₙH₂ₙ₊₁ONa + H₂ ⇒ 0.5 mol H₂ لكل مول. ② (2) CₙH₂ₙ₊₂O₂ + $\\frac{3n - 1}{2}$ O₂ → n CO₂ + (n + 1) H₂O (ذرات O: $2n + n + 1 - 2 = 3n - 1$). ③ (3) RCHO + 2 Ag⁺ + … → RCOO⁻ + 2 Ag ⇒ 2 mol Ag (عدا الميثانال: 4 mol).",
+   "distractor_notes": [
+    "الألدهيد يُختزل به أيونا فضة: RCHO + 2 Ag⁺ → RCOOH + 2 Ag (في الوسط المناسب).",
+    "",
+    "كل مجموعة OH تعطي ذرة H واحدة، أي نصف جزيء H₂.",
+    "استُعملت علاقة الألكان CₙH₂ₙ₊₂ دون طرح ذرتي الأكسجين في الكحول الثنائي."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "متوسط",
+   "question_kind": "مفهوم",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 325"
+  },
+  {
+   "stem": "أربعة مركّبات في مخزن مختبر عُرفت كتلها المولية: (1) حمض كربوكسيلي أحادي مشبع مفتوح السلسلة 88 g/mol، (2) كحول ثنائي الهيدروكسيل 62 g/mol، (3) حمض هيدروكسي كربوكسيلي 76 g/mol، (4) كحول أحادي الهيدروكسيل 58 g/mol. ما المركّبات الأربعة؟\n\nFour compounds in a laboratory store have known molar masses: (1) a monoprotic saturated open-chain carboxylic acid, 88 g/mol; (2) a diatomic alcohol, 62 g/mol; (3) a hydroxy carboxylic acid, 76 g/mol; (4) a monatomic alcohol, 58 g/mol. What are the four compounds?",
+   "options": [
+    "(1) حمض البيوتانويك C₃H₇COOH · (2) الإيثان-1,2-دايول · (3) حمض الجلايكوليك HOCH₂COOH · (4) بروب-2-ين-1-ول (كحول الأليل)",
+    "(1) حمض البيوتانويك C₃H₇COOH · (2) الإيثان-1,2-دايول · (3) حمض اللاكتيك · (4) بروب-2-ين-1-ول (كحول الأليل)",
+    "(1) حمض البيوتانويك C₃H₇COOH · (2) الإيثان-1,2-دايول · (3) حمض الجلايكوليك HOCH₂COOH · (4) البروبانول C₃H₇OH",
+    "(1) حمض البروبانويك C₂H₅COOH · (2) الإيثان-1,2-دايول · (3) حمض الجلايكوليك HOCH₂COOH · (4) بروب-2-ين-1-ول (كحول الأليل)"
+   ],
+   "correct_index": 0,
+   "explanation": "① (1) CₙH₂ₙ₊₁COOH: $14n + 46 = 88$ ⇒ $n = 3$: C₃H₇COOH. (2) CₙH₂ₙ(OH)₂: $14n + 34 = 62$ ⇒ $n = 2$: HOCH₂CH₂OH. ② (3) HO–CₙH₂ₙ–COOH: $14n + 62 = 76$ ⇒ $n = 1$: HOCH₂COOH. ③ (4) المشبع: $14n + 18 = 58$ لا حل صحيحًا له ⇒ CₙH₂ₙO: $14n + 16 = 58$ ⇒ $n = 3$: CH₂=CH–CH₂OH (أو البروبانول الحلقي).",
+   "distractor_notes": [
+    "",
+    "حمض اللاكتيك C₃H₆O₃ كتلته 90 لا 76.",
+    "البروبانول كتلته 60؛ الكحول المشبع CₙH₂ₙ₊₂O لا يعطي 58 بعدد صحيح، فهو غير مشبع.",
+    "حمض البروبانويك كتلته 74؛ CₙH₂ₙ₊₁COOH: $14n + 46 = 88$ ⇒ $n = 3$."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 326–327"
+  },
+  {
+   "stem": "في مختبر للتحليل الكمي: (1) احتراق 2.75 mmol من إيثر حلقي مشبع غير متفرع أعطى 11.0 mmol من CO₂. (2) 1.00 g من ألدهيد أحادي مشبع رسّب 3.00 g من الفضة. (3) 1.20 g من كحول أولي أحادي مشبع أطلق 224.1 cm³ من الهيدروجين في الظروف العادية. (4) لزم 40.0 cm³ من NaOH تركيزه 1.00 mol/dm³ لمعادلة 1.80 g من حمض ثنائي البروتون. ما المركّبات الأربعة؟\n\nIn a quantitative-analysis laboratory: (1) combustion of 2.75 mmol of an unbranched saturated cyclic ether gave 11.0 mmol CO₂. (2) 1.00 g of a saturated monatomic aldehyde deposited 3.00 g silver. (3) 1.20 g of a saturated monatomic primary alcohol evolved 224.1 cm³ hydrogen in normal state. (4) 40.0 cm³ of 1.00 mol/dm³ NaOH neutralised 1.80 g of a diprotic acid. Which are the four compounds?",
+   "options": [
+    "(1) رباعي هيدروفيوران C₄H₈O · (2) البيوتانال C₄H₈O · (3) البروبان-1-ول · (4) حمض الأكساليك (COOH)₂",
+    "(1) رباعي هيدروفيوران C₄H₈O · (2) البيوتانال C₄H₈O · (3) البروبان-2-ول · (4) حمض الأكساليك (COOH)₂",
+    "(1) رباعي هيدروفيوران C₄H₈O · (2) النونانال C₉H₁₈O · (3) البروبان-1-ول · (4) حمض الأكساليك (COOH)₂",
+    "(1) رباعي هيدروفيوران C₄H₈O · (2) البيوتانال C₄H₈O · (3) البروبان-1-ول · (4) حمض المالونيك CH₂(COOH)₂"
+   ],
+   "correct_index": 0,
+   "explanation": "① (1) $11.0/2.75 = 4$ كربونات ⇒ C₄H₈O حلقي غير متفرع: رباعي هيدروفيوران. ② (2) $n(\\text{Ag}) = 3.00/108 = 0.0278$ ⇒ الألدهيد $= 0.0139$ ⇒ $M = 72$: C₄H₈O (بيوتانال). ③ (3) $n(\\text{H}_2) = 0.2241/22.41 = 0.0100$ ⇒ الكحول 0.0200 ⇒ $M = 60$: C₃H₇OH. (4) NaOH 0.0400 ⇒ الحمض 0.0200 ⇒ $M = 90$: HOOC–COOH.",
+   "distractor_notes": [
+    "",
+    "الكتلة 60 تطابق البروبانولين، لكن المعطى كحول أولي: البروبان-2-ول ثانوي.",
+    "في (2) عُدّ كل مول ألدهيد يعطي 4 mol Ag كالميثانال، فخرجت $M = 144$.",
+    "حمض المالونيك كتلته 104 لا 90."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 328–329"
+  },
+  {
+   "stem": "(1) الاحتراق التام لـ 2.50 mmol من إستر مجهول أعطى 122.5 cm³ من CO₂ (ظروف قياسية) و90.0 mg من الماء. (2) الاحتراق التام لـ 1.50 mmol من كحول أحادي الهيدروكسيل أعطى 110.25 cm³ من CO₂ (ظروف قياسية) و81.0 mg من الماء. ما المركّبان؟\n\n(1) Complete combustion of 2.50 mmol of an unknown ester gave 122.5 cm³ CO₂ (standard state) and 90.0 mg water. (2) Complete combustion of 1.50 mmol of a monatomic alcohol gave 110.25 cm³ carbon dioxide (standard state) and 81.0 mg water. Which compounds are they?",
+   "options": [
+    "(1) ميثانوات الميثيل HCOOCH₃ · (2) بروب-2-ين-1-ول CH₂=CH–CH₂OH",
+    "(1) إيثانوات الميثيل CH₃COOCH₃ · (2) بروب-2-ين-1-ول CH₂=CH–CH₂OH",
+    "(1) ميثانوات الميثيل HCOOCH₃ · (2) البروبان-1-ول C₃H₇OH",
+    "(1) حمض الأسيتيك CH₃COOH · (2) بروب-2-ين-1-ول CH₂=CH–CH₂OH"
+   ],
+   "correct_index": 0,
+   "explanation": "① (1) CO₂ $= 122.5/24.5 = 5.00$ mmol ⇒ 2 C؛ H₂O $= 90.0/18 = 5.00$ mmol ⇒ 4 H ⇒ C₂H₄O₂: الإستر الوحيد HCOOCH₃. ② (2) CO₂ $= 110.25/24.5 = 4.50$ mmol ⇒ 3 C؛ H₂O 4.50 mmol ⇒ 6 H ⇒ C₃H₆O. ③ كحول أحادي C₃H₆O ⇒ غير مشبع (أو حلقي): كحول الأليل.",
+   "distractor_notes": [
+    "",
+    "إيثانوات الميثيل فيها 3 كربونات، والمعطى كربونان لكل جزيء.",
+    "البروبانول يعطي 4 جزيئات ماء لا 3؛ نسبة H₂O : CO₂ = 1 تعني رابطة ثنائية أو حلقة.",
+    "الصيغة C₂H₄O₂ صحيحة، لكن المطلوب إستر (حمض الأسيتيك متصاوغ له)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 330"
+  },
+  {
+   "stem": "(1) الاحتراق التام لـ 3.04 g من كحول ثنائي الهيدروكسيل أعطى 2.69 dm³ من CO₂ (ظروف عادية) و2.88 g من الماء. (2) الاحتراق التام لـ 1.20 g من كيتون أحادي أعطى 1.63 dm³ من CO₂ (ظروف قياسية) و1.20 g من الماء. ما المركّبان؟\n\n(1) Complete combustion of 3.04 g of a diatomic alcohol gave 2.69 dm³ CO₂ (normal state) and 2.88 g water. (2) Complete combustion of 1.20 g of a monatomic ketone gave 1.63 dm³ CO₂ (standard state) and 1.20 g water. Which compounds are they?",
+   "options": [
+    "(1) بروبان دايول C₃H₈O₂ · (2) البروبانون C₃H₆O",
+    "(1) بروبان دايول C₃H₈O₂ · (2) البيوتانون C₄H₈O",
+    "(1) جليسرول C₃H₈O₃ · (2) البيوتانون C₄H₈O",
+    "(1) الإيثان-1,2-دايول C₂H₆O₂ · (2) البيوتانون C₄H₈O"
+   ],
+   "correct_index": 1,
+   "explanation": "① (1) C $= 2.69/22.41 = 0.120$، H $= 2\\times2.88/18 = 0.320$ ⇒ C : H = 3 : 8؛ O $= (3.04 - 1.44 - 0.32)/16 = 0.0800$ ⇒ C₃H₈O₂ (بروبان-1,2- أو 1,3-دايول). ② (2) CₙH₂ₙO: CO₂ $= 0.0665$ وH₂O $= 0.0667$ (متساويان ✓)؛ $n\\times1.20/(14n + 16) = 0.0665$ ⇒ $n = 4$: البيوتانون.",
+   "distractor_notes": [
+    "في (2) افتُرض أصغر كيتون دون حساب: 1.20 g من البروبانون تعطي 1.52 dm³ من CO₂ لا 1.63.",
+    "",
+    "الجليسرول ثلاثي الهيدروكسيل؛ كتلة الأكسجين المتبقية 1.28 g = 0.08 mol أي ذرتان لكل جزيء.",
+    "في (1) استُعمل الحجم المولاري القياسي 24.5 لغاز في الظروف العادية، فخرجت C : H ≈ 1 : 3."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 331"
+  },
+  {
+   "stem": "(1) أُحرق 1.96 g من كيتون أحادي احتراقًا تامًا في الأكسجين، فكان الغاز الساخن 48.0% CO₂ و40.0% بخار ماء و12.0% O₂ بالحجم، ومُرّر في محلول NaOH بارد مركز فزادت كتلته 7.08 g. (2) أُحرق 1.76 g من كحول ثنائي الهيدروكسيل في الأكسجين، فكان الغاز الساخن 40.0% CO₂ و40.0% بخار ماء و20.0% O₂، وزادت كتلة محلول KOH بمقدار 4.96 g. ما المركّبان، وما فائض الأكسجين في كل حالة؟\n\n(1) 1.96 g of a monatomic ketone was burned completely in oxygen; the hot gas was 48.0 V/V% CO₂, 40.0 V/V% water vapour and 12.0 V/V% O₂, and when led through cold concentrated NaOH solution its mass increased by 7.08 g. (2) 1.76 g of a diatomic alcohol was burned in oxygen; the hot gas was 40.0% CO₂, 40.0% water vapour and 20.0% O₂, and the KOH solution gained 4.96 g. Which compounds are they, and what is the oxygen excess in each case?",
+   "options": [
+    "(1) الهكسانون الحلقي C₆H₁₀O · 25.0% · (2) C₄H₈O₂ (مثل بيوت-2-ين-1,4-دايول) · 50.0%",
+    "(1) الهكسانون الحلقي C₆H₁₀O · 18.8% · (2) البيوتان-1,4-دايول C₄H₁₀O₂ · 40.0%",
+    "(1) الهكسانون C₆H₁₂O · 18.8% · (2) C₄H₈O₂ (مثل بيوت-2-ين-1,4-دايول) · 40.0%",
+    "(1) الهكسانون الحلقي C₆H₁₀O · 18.8% · (2) C₄H₈O₂ (مثل بيوت-2-ين-1,4-دايول) · 40.0%"
+   ],
+   "correct_index": 3,
+   "explanation": "① (1) CO₂ : H₂O = 6 : 5 ⇒ C₆H₁₀O ($M = 98$) ⇒ $1.96/98 = 0.0200$ mol ⇒ CO₂ 0.120 (5.28 g) + H₂O 0.100 (1.80 g) = 7.08 g ✓. ② O₂ المتبقي $= 0.120\\times12/48 = 0.0300$؛ المستهلك $0.0200\\times8 = 0.160$ ⇒ الفائض $0.030/0.160 = 18.8\\%$. ③ (2) $62a = 4.96$ ⇒ CO₂ = H₂O = 0.0800؛ O $= (1.76 - 0.96 - 0.16)/16 = 0.0400$ ⇒ C₄H₈O₂ (0.0200 mol)؛ المستهلك $5\\times0.02 = 0.100$، المتبقي 0.0400 ⇒ 40.0%. (تكييف: في المرجع لزيادة الكتلة في (1) «7.08 mg»، والصحيح 7.08 g.)",
+   "distractor_notes": [
+    "نُسب الأكسجين المتبقي إلى CO₂ بدل الأكسجين المستهلك.",
+    "البيوتاندايول المشبع يعطي 5 جزيئات ماء لكل 4 CO₂، والمعطى 1 : 1.",
+    "نسبة H₂O : CO₂ = 5 : 6 تعني 10 ذرات H لا 12: الكيتون حلقي.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 332"
+  },
+  {
+   "stem": "(1) أُحرق 1.00 g من كحول أحادي حلقي مشبع في فائض من الأكسجين؛ كتلة الماء وCO₂ الناتجين معًا 3.72 g، والكتلة المولية المتوسطة لمزيج الغازات (CO₂ والماء والأكسجين الفائض) 31.04 g/mol. (2) أُحرق 1.48 g من إيثر متماثل مشبع في فائض من الأكسجين؛ كتلة الماء وCO₂ معًا 5.32 g، والكتلة المولية المتوسطة للمزيج 29.80 g/mol. ما المركّبان، وما فائض الأكسجين، وما حجم الأكسجين المتفاعل (ظروف قياسية)؟\n\n(1) 1.00 g of a cyclic saturated monatomic alcohol was burned in excess oxygen; the total mass of water and CO₂ formed is 3.72 g and the average molar mass of the gas mixture (CO₂, water and excess oxygen) is 31.04 g/mol. (2) 1.48 g of a saturated symmetrical ether was burned in excess oxygen; the total mass of water and CO₂ is 5.32 g and the average molar mass of the mixture is 29.80 g/mol. Which compounds are they, what is the oxygen excess, and what volume of oxygen (standard state) reacted?",
+   "options": [
+    "(1) الهكسانول الحلقي · 5.88% · 2083 cm³ · (2) ثنائي إيثيل إيثر · 16.7% · 2940 cm³",
+    "(1) الهكسانول الحلقي · 5.88% · 2205 cm³ · (2) ثنائي إيثيل إيثر · 16.7% · 3430 cm³",
+    "(1) الهكسانول الحلقي · 5.56% · 2083 cm³ · (2) ثنائي إيثيل إيثر · 14.3% · 2940 cm³",
+    "(1) البنتانول الحلقي · 5.88% · 2083 cm³ · (2) ثنائي إيثيل إيثر · 16.7% · 2940 cm³"
+   ],
+   "correct_index": 0,
+   "explanation": "① (1) CₙH₂ₙO → n CO₂ + n H₂O: $62n/(14n + 16) = 3.72$ ⇒ $9.92n = 59.52$ ⇒ $n = 6$: الهكسانول الحلقي (0.0100 mol). ② المزيج: CO₂ 0.06، H₂O 0.06 وO₂ فائض $e$: $(3.72 + 32e)/(0.12 + e) = 31.04$ ⇒ $e = 0.0050$؛ المتفاعل $8.5\\times0.01 = 0.085$ ⇒ 5.88% و$0.085\\times24.5 = 2.083\\ \\text{dm}^3$. ③ (2) CₙH₂ₙ₊₂O: $1.48(62n + 18) = 5.32(14n + 18)$ ⇒ $n = 4$: C₂H₅OC₂H₅ (0.0200 mol)؛ $(5.32 + 32e)/(0.18 + e) = 29.80$ ⇒ $e = 0.020$؛ المتفاعل $6\\times0.02 = 0.120$ ⇒ 16.7% و2.94 dm³. (تكييف: في المرجع «أول أكسيد الكربون»، والاحتراق في فائض الأكسجين يعطي CO₂.)",
+   "distractor_notes": [
+    "",
+    "حُسب حجم الأكسجين المُدخل (مع الفائض) لا المتفاعل.",
+    "نُسب الفائض إلى الأكسجين المُدخل كله (0.090 و0.140) بدل المتفاعل.",
+    "C₅H₁₀O يعطي $62\\times5/86 = 3.60$ g لا 3.72 g: الفروق صغيرة فيلزم الحساب الدقيق."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 333"
+  }
+ ]
+}
