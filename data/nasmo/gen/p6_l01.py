@@ -59,14 +59,6 @@ L.append(XQ('453–455',
 write('../questions/6-1.json', 'مراجعة', L)
 
 # ================= 6-2 =================
-def MQ(ref, story, ask, parts, wrongs, steps, **kw):
-    """parts: الأجزاء الصحيحة؛ wrongs: (رقم الجزء، القيمة الخاطئة، الملاحظة) — يُستبدل جزء واحد في كل مموّه."""
-    W = []
-    for i, v, n in wrongs:
-        q = list(parts); q[i] = v; W.append((P(*q), n))
-    assert len({P(*parts)} | {w for w, _ in W}) == 4, (ref, parts, W)
-    return XQ(ref, story, ask, P(*parts), W, steps, **kw)
-
 TAB = {'headers': ['البلورة', 'M (g/mol)', 'المركّب اللامائي', 'M (g/mol)'],
        'rows': [['CuSO₄·5H₂O', '249.5', 'CuSO₄', '159.5'], ['ZnSO₄·7H₂O', '287.5', 'ZnSO₄', '161.4'], ['Na₂CO₃·10H₂O', '286.0', 'Na₂CO₃', '106.0'],
                 ['FeSO₄·7H₂O', '278.0', 'FeSO₄', '152.0'], ['CaCl₂·6H₂O', '219.0', 'CaCl₂', '111.0']]}
@@ -286,4 +278,20 @@ L.append(MQ('472',
    f'(2) إذا كان الصلب $s$ والسائل $2s$: الملح $= {g(fna)}s + 0.177 \\times 2s = {g(k14)}s$، والكلي $3s$.',
    f'الماء $= (3 - {g(k14)})s$ ⇒ النسبة $= {g(rb)}$.'],
   kind='استنتاج'))
+# 473A
+f4 = 125.8/197.9; f2 = 125.8/161.9
+salt15 = 0.425*100 + f4*200; x15 = (salt15 - 0.53*300)/(f2 - 0.53); r15 = x15/(300 - x15)
+r15b = (0.53 - 0.425)/(f4 - 0.53)
+L.append(MQ('473',
+  ('عند 20 °C تركيز محلول MnCl₂ المشبع 42.5% والطور الصلب المتزن معه MnCl₂·4H₂O، وعند 80 °C تركيزه 53.0% والطور الصلب MnCl₂·2H₂O (Mn = 54.9). (1) في نظام متزن عند 20 °C كتلة الصلب مِثلا كتلة السائل، ثم سُخّن إلى 80 °C حتى الاتزان. (2) نظام متزن عند 20 °C إذا سُخّن إلى 80 °C ذاب الصلب كله تمامًا (نهمل التبخر).',
+   'At 20 °C saturated MnCl₂ solution is 42.5% and the solid phase in equilibrium is MnCl₂·4H₂O; at 80 °C it is 53.0% and the solid phase MnCl₂·2H₂O (Mn = 54.9). (1) In an equilibrium system at 20 °C the solid mass is twice the liquid mass; it is heated to 80 °C until equilibrium. (2) An equilibrium system at 20 °C in which, on heating to 80 °C, the whole solid dissolves exactly (evaporation neglected).'),
+  ('ما نسبة كتلة الصلب إلى السائل عند 80 °C في (1)، وعند 20 °C في (2)؟', 'What is the solid : liquid mass ratio at 80 °C in (1), and at 20 °C in (2)?'),
+  [f'(1) {g(r15)}', f'(2) {g(r15b)}'],
+  [(0, f'(1) {g((salt15 - 0.53*300)/(f4 - 0.53)/(300 - (salt15 - 0.53*300)/(f4 - 0.53)))}', 'عُدّ الطور الصلب عند 80 °C هو الرباعي الماء نفسه.'),
+   (0, f'(1) {g(x15/300)}', 'نُسبت كتلة الصلب إلى الكتلة الكلية لا إلى السائل.'),
+   (1, f'(2) {g((0.53 - 0.425)/(1 - 0.53))}', 'عُدّ الصلب MnCl₂ لامائيًا.')],
+  [f'(1) من 100 g سائل و200 g صلب: MnCl₂ $= 42.5 + {g(f4)} \\times 200 = {g(salt15, 4)}$ g في 300 g.',
+   f'عند 80 °C: $x = \\dfrac{{{g(salt15, 4)} - 0.530 \\times 300}}{{{g(f2)} - 0.530}} = {g(x15)}$ g من MnCl₂·2H₂O ⇒ النسبة $= {g(x15)}/{g(300 - x15)} = {g(r15)}$.',
+   f'(2) السائل $L$ والصلب $S$: $0.425L + {g(f4)}S = 0.530(L + S)$ ⇒ $S/L = \\dfrac{{0.105}}{{{g(f4 - 0.53)}}} = {g(r15b)}$.'],
+  kind='تحليل'))
 write('../questions/6-2.json', 'الأملاح المتهدرتة', L)

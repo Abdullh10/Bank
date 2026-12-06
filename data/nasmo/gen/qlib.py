@@ -95,3 +95,12 @@ def XQ(ref, story, ask, correct, wrong, steps, level='تحليل', diff='صعب'
     ar = f'{story[0]} {ask[0]}'.strip(); en = f'{story[1]} {ask[1]}'.strip()
     expl = ' '.join(f'{STEP[i]} {s}' for i, s in enumerate(steps)) + (f' {note}' if note else '')
     return Q(ar, en, correct, wrong, expl, level=level, diff=diff, ref=ref, kind=kind, images=images, stimulus=stimulus, order=order)
+
+def MQ(ref, story, ask, parts, wrongs, steps, **kw):
+    """سؤال متعدد الأجزاء: parts الأجزاء الصحيحة؛ wrongs: (رقم الجزء، القيمة الخاطئة، الملاحظة) — يُستبدل جزء واحد في كل مموّه."""
+    J = lambda xs: ' · '.join(xs)
+    W = []
+    for i, v, n in wrongs:
+        q = list(parts); q[i] = v; W.append((J(q), n))
+    assert len({J(parts)} | {w for w, _ in W}) == 4, (ref, parts, W)
+    return XQ(ref, story, ask, J(parts), W, steps, **kw)

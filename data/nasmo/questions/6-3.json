@@ -1,0 +1,218 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "تطبيقات النسبة المئوية بالكتلة"
+ },
+ "questions": [
+  {
+   "stem": "تُحضَّر أحماض من أكاسيدها اللافلزية: P₂O₅ + 3 H₂O → 2 H₃PO₄ وSO₃ + H₂O → H₂SO₄. (1) محلول H₃PO₄ تركيزه 45% من 50.0 g من P₂O₅؛ (2) محلول H₂SO₄ تركيزه 60% من 100 g من SO₃؛ (3) محلول H₃PO₄ تركيزه 20% من 80.0 g من P₂O₅؛ (4) محلول H₂SO₄ تركيزه 50% من 50.0 g من SO₃. ما كتلتا المحلولين في (1) و(2)، وكتلتا الماء اللازمتان في (3) و(4)؟\n\nAcids are prepared from their non-metal oxides: P₂O₅ + 3 H₂O → 2 H₃PO₄ and SO₃ + H₂O → H₂SO₄. (1) 45% H₃PO₄ from 50.0 g P₂O₅; (2) 60% H₂SO₄ from 100 g SO₃; (3) 20% H₃PO₄ from 80.0 g P₂O₅; (4) 50% H₂SO₄ from 50.0 g SO₃. What are the solution masses in (1) and (2), and the masses of water needed in (3) and (4)?",
+   "options": [
+    "(1) 153 g · (2) 204 g · (3) 552 g · (4) 72.5 g",
+    "(1) 153 g · (2) 204 g · (3) 472 g · (4) 61.3 g",
+    "(1) 111 g · (2) 204 g · (3) 472 g · (4) 72.5 g",
+    "(1) 153 g · (2) 204 g · (3) 472 g · (4) 72.5 g"
+   ],
+   "correct_index": 3,
+   "explanation": "① من 1 g P₂O₅ ينتج $196/142 = 1.38$ g H₃PO₄، ومن 1 g SO₃ ينتج $98/80 = 1.23$ g H₂SO₄. ② (1) $69.01/0.45 = 153$ g؛ (2) $122.5/0.60 = 204$ g. ③ (3) المحلول $552.1$ g، والماء $= 552.1 - 80.0 = 472$ g؛ (4) $122.5 - 50.0 = 72.5$ g (كتلة الماء = كتلة المحلول − كتلة الأكسيد، لأن جزءًا من الماء يتفاعل).",
+   "distractor_notes": [
+    "أُعطيت كتلة المحلول لا كتلة الماء (لم تُطرح كتلة الأكسيد).",
+    "طُرحت كتلة الحمض بدل كتلة الأكسيد، فأُهمل الماء الذي تفاعل مع SO₃.",
+    "عُدّ P₂O₅ نفسه هو المذاب دون تحويله إلى H₃PO₄.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 474, 476"
+  },
+  {
+   "stem": "(1) أُذيب 20.0 g من SO₃ في 100 g من الماء؛ (2) أُذيب 100 g من P₂O₅ في 500 cm³ من الماء. ما النسبة الكتلية للحمض في كلٍّ من المحلولين؟\n\n(1) 20.0 g sulfur trioxide is dissolved in 100 g water; (2) 100 g diphosphorus pentoxide is dissolved in 500 cm³ water. What is the percentage by mass of acid in each solution?",
+   "options": [
+    "(1) H₂SO₄ 20.4% · (2) H₃PO₄ 23.0%",
+    "(1) H₂SO₄ 20.4% · (2) H₃PO₄ 27.6%",
+    "(1) H₂SO₄ 16.7% · (2) H₃PO₄ 23.0%",
+    "(1) H₂SO₄ 19.7% · (2) H₃PO₄ 23.0%"
+   ],
+   "correct_index": 0,
+   "explanation": "① (1) H₂SO₄ $= 20.0 \\times 1.23 = 24.5$ g، وكتلة المحلول $100 + 20.0 = 120$ g ⇒ 20.4%. ② (2) H₃PO₄ $= 100 \\times 1.38 = 138.0$ g في $500 + 100 = 600$ g ⇒ 23.0%. ③ كتلة المحلول هي مجموع كتلتي الأكسيد والماء، لأن الماء المتفاعل يبقى داخل الحمض. (الجزء C في المرجع — 5.0 g من الجير الحي في 100 g ماء — لم يُدرج لأن ذوبانية Ca(OH)₂ أقل بكثير من الناتج.)",
+   "distractor_notes": [
+    "",
+    "قُسمت كتلة الحمض على كتلة الماء وحده.",
+    "حُسبت نسبة SO₃ لا نسبة H₂SO₄ الناتج.",
+    "أُضيفت كتلة الحمض إلى 100 g ماء كأن الماء لم يتفاعل."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 475"
+  },
+  {
+   "stem": "(1) كم غرامًا من محلول H₂SO₄ تركيزه 50.0% يجب أن يُذاب فيها 240 g من SO₃ ليصير التركيز 93.5%؟ (2) كم غرامًا من محلول H₃PO₄ تركيزه 60% يذاب فيه 71 g من P₂O₅ ليصير 85%؟ (3) كم غرامًا من SO₃ أُذيب في 60.0 g من محلول H₂SO₄ تركيزه 4.9% فصار 12.25%؟ (4) كم غرامًا من P₂O₅ أُذيب في 150 g من محلول H₃PO₄ تركيزه 65% فصار 85%؟ ما الكتل الأربع؟\n\n(1) How many g of 50.0% sulfuric acid should 240 g SO₃ be dissolved in to give 93.5%? (2) How many g of 60% phosphoric acid should 71 g P₂O₅ be dissolved in to give 85%? (3) How many g SO₃ was dissolved in 60.0 g 4.9% sulfuric acid if it became 12.25%? (4) How many g P₂O₅ was dissolved in 150 g 65% phosphoric acid if it became 85%? What are the four masses?",
+   "options": [
+    "(1) 160 g · (2) 150.6 g · (3) 5.0 g · (4) 56.57 g",
+    "(1) 160 g · (2) 150.6 g · (3) 4.0 g · (4) 200.0 g",
+    "(1) 35.9 g · (2) 150.6 g · (3) 4.0 g · (4) 56.57 g",
+    "(1) 160 g · (2) 150.6 g · (3) 4.0 g · (4) 56.57 g"
+   ],
+   "correct_index": 3,
+   "explanation": "① المعادلة العامة: $\\dfrac{w_1 m_1 + k\\,m_{أكسيد}}{m_1 + m_{أكسيد}} = w_2$، حيث $k$ كتلة الحمض من 1 g أكسيد. ② (1) $\\dfrac{0.500x + 294}{x + 240} = 0.935$ ⇒ $x = 160$ g (وفيه ماء كافٍ لتحويل SO₃)؛ (2) $\\dfrac{0.60y + 98.0}{y + 71} = 0.85$ ⇒ $y = 150.6$ g. ③ (3) $\\dfrac{2.94 + 1.23z}{60.0 + z} = 0.1225$ ⇒ $z = 4.0$ g؛ (4) $\\dfrac{97.5 + 1.38u}{150 + u} = 0.85$ ⇒ $u = 56.57$ g.",
+   "distractor_notes": [
+    "أُضيف SO₃ على أنه H₂SO₄ (من دون العامل 98/80).",
+    "عُدّ P₂O₅ هو الحمض المذاب نفسه.",
+    "عُدّ SO₃ مذابًا كما هو دون تحويله إلى H₂SO₄.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 477–478"
+  },
+  {
+   "stem": "الأوليوم حمض كبريتيك لامائي يحتوي SO₃ مذابًا. (1) 100 g من أوليوم فيه 10% SO₃ يُخفَّف إلى 70%؛ (2) 250 g من أوليوم فيه 15% SO₃ يُخفَّف إلى 80%. (3) تُرك 100.0 cm³ من حمض كبريتيك 98.0% (الكثافة 1.84 g/cm³) في وعاء مفتوح فامتصّ رطوبة الهواء حتى صارت كثافته 1.73 g/cm³، وهي كثافة محلول 80.0%. ما كتلة الماء في (1)، وكتلة المحلول في (2)، وزيادة الحجم في (3)، وكتلة أوليوم 10% اللازمة لإعادة محلول (3) إلى 98.0%؟\n\nOleum is anhydrous sulfuric acid containing dissolved SO₃. (1) 100 g oleum with 10% SO₃ is diluted to 70%; (2) 250 g oleum with 15% SO₃ is diluted to 80%. (3) 100.0 cm³ 98.0% sulfuric acid (density 1.84 g/cm³) is left open to air and absorbs moisture until its density is 1.73 g/cm³, that of an 80.0% solution. What mass of water in (1), mass of solution in (2), volume increase in (3), and mass of 10% oleum to restore solution (3) to 98.0%?",
+   "options": [
+    "(1) 42.9 g · (2) 323 g · (3) 30.3 cm³ · أوليوم 955 g",
+    "(1) 46.1 g · (2) 323 g · (3) 30.3 cm³ · أوليوم 955 g",
+    "(1) 46.1 g · (2) 323 g · (3) 30.3 cm³ · أوليوم 2030 g",
+    "(1) 46.1 g · (2) 323 g · (3) 41.4 cm³ · أوليوم 955 g"
+   ],
+   "correct_index": 1,
+   "explanation": "① (1) H₂SO₄ $= 90 + 10 \\times 1.23 = 102.3$ g ⇒ المحلول $/0.70 = 146.1$ g ⇒ الماء 46.1 g؛ (2) $(213 + 45.94)/0.80 = 323$ g. ② (3) الحمض $180.3$ g ثابت؛ الكتلة صارت $180.3/0.800 = 225.4$ g (زيادة 41.4 g)، والحجم $225.4/1.73 = 130.3$ cm³ ⇒ زيادة 30.3 cm³. ③ 1 g أوليوم يعطي $1.02$ g H₂SO₄ ⇒ $\\dfrac{180.3 + 1.02m}{225.4 + m} = 0.980$ ⇒ $m = 955$ g.",
+   "distractor_notes": [
+    "عُدّ الأوليوم كله H₂SO₄ ونُسي الماء الذي يستهلكه SO₃.",
+    "",
+    "عُدّ الأوليوم H₂SO₄ نقيًّا من دون فائض SO₃.",
+    "أُعطيت زيادة الكتلة (g) على أنها زيادة الحجم."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 479"
+  },
+  {
+   "stem": "(1) أُذيب 15.0 g من الصوديوم في 100 cm³ من الماء؛ (2) 15.0 g من هيدريد الصوديوم NaH في 250 cm³ من الماء؛ (3) أُذيبت كمية مكافئة من الكالسيوم في 100 cm³ من HCl تركيزه 20% (الكثافة 1.10 g/cm³)؛ (4) مُرّر غاز HCl في 250 cm³ من KOH تركيزه 15% (الكثافة 1.14 g/cm³) حتى التعادل. ما النسب الكتلية للمذاب الناتج في (1)–(3)، وحجم HCl الممتص (قياسية) في (4)؟\n\n(1) 15.0 g sodium is dissolved in 100 cm³ water; (2) 15.0 g sodium hydride NaH in 250 cm³ water; (3) a stoichiometric amount of calcium is dissolved in 100 cm³ 20% HCl (density 1.10 g/cm³); (4) HCl gas is led into 250 cm³ 15% KOH (density 1.14 g/cm³) until neutral. What are the w/w% of the product in (1)–(3), and the volume of HCl absorbed (standard) in (4)?",
+   "options": [
+    "(1) 22.8% · (2) 5.66% · (3) 27.5% · (4) 18.7 dm³ (KCl 18.2%)",
+    "(1) 22.8% · (2) 9.48% · (3) 30.4% · (4) 18.7 dm³ (KCl 18.2%)",
+    "(1) 26.1% · (2) 9.48% · (3) 27.5% · (4) 18.7 dm³ (KCl 18.2%)",
+    "(1) 22.8% · (2) 9.48% · (3) 27.5% · (4) 18.7 dm³ (KCl 18.2%)"
+   ],
+   "correct_index": 3,
+   "explanation": "① (1) $2Na + 2H_2O → 2NaOH + H_2$: NaOH $26.09$ g، وH₂ $0.652$ g ⇒ $\\dfrac{26.09}{115 - 0.652}$ = 22.8%؛ (2) NaH + H₂O → NaOH + H₂: NaOH 25.0 g، H₂ 1.25 g ⇒ 9.48%. ② (3) HCl $0.603$ mol ⇒ Ca $12.05$ g وCaCl₂ $33.45$ g؛ المحلول $110 + 12.05 - 0.603$ g ⇒ 27.5%. ③ (4) KOH $0.762$ mol ⇒ HCl $\\times 24.5 = 18.7$ dm³؛ KCl $56.85$ g في $312.8$ g ⇒ 18.2%.",
+   "distractor_notes": [
+    "عُدّ NaH نفسه هو المذاب.",
+    "أُهملت كتلة الكالسيوم المضاف وكتلة H₂ المتصاعد.",
+    "قُسمت كتلة NaOH على كتلة الماء وحده.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 480–481"
+  },
+  {
+   "stem": "(1) 10 g من برادة الكالسيوم تحتوي 10% CaO أُذيبت في كمية مكافئة من HCl تركيزه 10%. (2) 10.0 g من المغنيسيوم تحتوي 5% MgO أُذيبت في كمية مكافئة من H₂SO₄ تركيزه 15%. ما حجم H₂ (قياسية في (1)، ومعيارية في (2))، والنسبة الكتلية للملح، وكتلة البلورات CaCl₂·6H₂O وMgSO₄·7H₂O عند تبخير المحلول؟\n\n(1) 10 g calcium filings containing 10% CaO is dissolved in a stoichiometric amount of 10% HCl. (2) 10.0 g magnesium containing 5% MgO is dissolved in a stoichiometric amount of 15% H₂SO₄. What volume of H₂ (standard in (1), normal in (2)), w/w% of salt, and mass of CaCl₂·6H₂O and MgSO₄·7H₂O crystals on evaporation?",
+   "options": [
+    "(1) 5.51 dm³ · 14.4% · 53.2 g · (2) 8.76 dm³ · 17.8% · 99.4 g",
+    "(1) 5.51 dm³ · 14.4% · 53.2 g · (2) 9.04 dm³ · 17.8% · 99.4 g",
+    "(1) 5.95 dm³ · 14.4% · 53.2 g · (2) 8.76 dm³ · 17.8% · 99.4 g",
+    "(1) 5.51 dm³ · 14.4% · 53.2 g · (2) 8.76 dm³ · 17.8% · 48.5 g"
+   ],
+   "correct_index": 0,
+   "explanation": "① (1) Ca 0.225 mol وCaO 0.0179 mol؛ H₂ من Ca فقط ⇒ $\\times 24.5 = 5.51$ dm³. ② HCl $= 2 \\times 0.243$ mol ⇒ محلول $177.3$ g؛ المحلول النهائي $186.8$ g فيه CaCl₂ $26.96$ g ⇒ 14.4%، والبلورات $\\times 219 = 53.2$ g. ③ (2) Mg 0.391 mol وMgO 0.0124 mol ⇒ H₂ $\\times 22.41 = 8.76$ dm³؛ الحمض $263.5$ g، المحلول $272.7$ g ⇒ 17.8%، والبلورات 99.4 g.",
+   "distractor_notes": [
+    "",
+    "عُدّ MgO مُطلِقًا للهيدروجين أيضًا.",
+    "عُدّ CaO مُطلِقًا للهيدروجين أيضًا، وهو لا يُطلقه.",
+    "أُعطيت كتلة MgSO₄ اللامائي لا البلورات."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 482"
+  },
+  {
+   "stem": "(1) أُذيب 14.20 g من P₂O₅ في KOH تركيزه 30% (الكثافة 1.29 g/cm³) فتكوّن KH₂PO₄ فقط. (2) أُذيب 20.0 g من SO₃ في NaOH تركيزه 40% (الكثافة 1.43 g/cm³) فتكوّن ملح حمضي. (3) 11.60 g من كالسيوم مؤكسد جزئيًا أُذيبت في كمية مكافئة من HCl تركيزه 10.0% (الكثافة 1.05 g/cm³)، وبالتبخير تكوّن 54.75 g من CaCl₂·6H₂O. ما حجما المحلولين القلويين في (1) و(2)، وحجم الحمض ونسبة الكالسيوم المؤكسد في (3)؟\n\n(1) 14.20 g P₂O₅ is dissolved in 30% KOH (density 1.29 g/cm³) forming only KH₂PO₄. (2) 20.0 g SO₃ is dissolved in 40% NaOH (density 1.43 g/cm³) forming an acidic salt. (3) 11.60 g partly oxidised calcium is dissolved in a stoichiometric amount of 10.0% HCl (density 1.05 g/cm³); on evaporation 54.75 g CaCl₂·6H₂O forms. What volumes of alkali in (1) and (2), and what volume of acid and percentage of calcium oxidised in (3)?",
+   "options": [
+    "(1) 14.5 cm³ · (2) 17.5 cm³ · (3) 174 cm³ · 40.0%",
+    "(1) 29.0 cm³ · (2) 17.5 cm³ · (3) 174 cm³ · 48.3%",
+    "(1) 29.0 cm³ · (2) 35.0 cm³ · (3) 174 cm³ · 40.0%",
+    "(1) 29.0 cm³ · (2) 17.5 cm³ · (3) 174 cm³ · 40.0%"
+   ],
+   "correct_index": 3,
+   "explanation": "① (1) 0.100 mol P₂O₅ ⇒ 0.200 mol H₃PO₄ ⇒ 0.200 mol KOH = 11.22 g ⇒ $/0.30/1.29 = 29.0$ cm³. ② (2) 0.250 mol SO₃ ⇒ NaHSO₄ يحتاج 0.250 mol NaOH = 10.0 g ⇒ 17.5 cm³. ③ (3) CaCl₂·6H₂O $54.75/219 = 0.250$ mol: $40x + 56y = 11.60$، $x + y = 0.250$ ⇒ $y = 0.100$ ⇒ مؤكسد 40.0%، وCaO 48.3% من العينة؛ HCl 0.500 mol ⇒ 174 cm³ (ومثله Mg: 9.97 cm³، مؤكسد 5.99%).",
+   "distractor_notes": [
+    "عُدّ مول P₂O₅ مكافئًا لمول KOH، وهو يعطي مولين من H₃PO₄.",
+    "أُعطيت النسبة الكتلية لـ CaO في العينة لا نسبة الكالسيوم المؤكسد.",
+    "كُوّن Na₂SO₄ لا الملح الحمضي NaHSO₄.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 483–484"
+  },
+  {
+   "stem": "(1) خُلط 100 cm³ من KOH تركيزه 40.0% (الكثافة 1.40 g/cm³) مع كمية مكافئة من HNO₃ تركيزه 63.0% ثم بُرّد إلى 20 °C (100 g ماء تذيب 31.6 g KNO₃). (2) خُلط 50.0 cm³ من HCl تركيزه 37.0% (الكثافة 1.185 g/cm³) مع كمية مكافئة من محلول الأمونيا 30.0% ثم بُرّد إلى 0 °C (100 g ماء تذيب 29.4 g NH₄Cl). (3) عودل 547.3 g من NaOH تركيزه 27.19% بـ 300.0 g من محلول حمض الأسيتيك، وتبلور عند 20 °C 126.48 g من CH₃COONa·3H₂O. ما كتلتا الملح المتبلور في (1) و(2)، وتركيز حمض الأسيتيك وذوبانية أسيتات الصوديوم في (3)؟\n\n(1) 100 cm³ 40.0% KOH (density 1.40 g/cm³) is mixed with a stoichiometric amount of 63.0% HNO₃ and cooled to 20 °C (100 g water dissolves 31.6 g KNO₃). (2) 50.0 cm³ 37.0% HCl (density 1.185 g/cm³) is mixed with a stoichiometric amount of 30.0% ammonia and cooled to 0 °C (100 g water dissolves 29.4 g NH₄Cl). (3) 547.3 g 27.19% NaOH is neutralised by 300.0 g acetic acid solution; at 20 °C 126.48 g CH₃COONa·3H₂O crystallises. What masses of salt crystallise in (1) and (2), and what are the acetic acid concentration and the solubility of sodium acetate in (3)?",
+   "options": [
+    "(1) 57.1 g · (2) 21.2 g · (3) 74.4% · 46.5 g/100 g",
+    "(1) 57.1 g · (2) 14.2 g · (3) 74.4% · 46.5 g/100 g",
+    "(1) 74.5 g · (2) 14.2 g · (3) 74.4% · 46.5 g/100 g",
+    "(1) 57.1 g · (2) 14.2 g · (3) 74.4% · 31.7 g/100 g"
+   ],
+   "correct_index": 1,
+   "explanation": "① (1) KOH 56.0 g = 1.00 mol ⇒ HNO₃ 63.0 g ⇒ محلوله 100 g؛ الكلي 240 g فيه KNO₃ 101 g وماء 139 g يذيب 43.9 g ⇒ يتبلور 57.1 g. ② (2) HCl $0.601$ mol ⇒ NH₃ $10.2$ g ⇒ محلولها $34.0$ g؛ NH₄Cl $32.1$ g، والماء $61.2$ g يذيب $18.0$ g ⇒ 14.2 g. ③ (3) NaOH $3.72$ mol ⇒ الحمض $223.2$ g في 300 g = 74.4%؛ تبلور $0.930$ mol، ويبقى $2.79$ mol ($228.8$ g) في $720.8$ g محلول ⇒ 46.5 g لكل 100 g ماء.",
+   "distractor_notes": [
+    "حُسب ماء محلول HCl وحده ونُسي ماء محلول الأمونيا.",
+    "",
+    "حُسب الماء من محلول KOH وحده ونُسي ماء الحمض وماء التعادل.",
+    "قُسمت كتلة الملح الذائب على كتلة المحلول لا على كتلة الماء."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 485"
+  },
+  {
+   "stem": "(1) تُحضَّر الشبّة KAl(SO₄)₂·12H₂O من 100.0 g من Al₂(SO₄)₃ تركيزه 30.0% وكمية مكافئة من K₂SO₄ تركيزه 12.0%، والمحلول المشبع عند 20 °C 5.50%. (2) أُذيبت كمية مكافئة من BaO في 100.0 cm³ من حمض الأسيتيك 29.00% (الكثافة 1.0345 g/cm³) ثم بُرّد إلى 0 °C (100 g ماء تذيب 59.0 g أسيتات الباريوم، وتتبلور بثلاثة جزيئات ماء). (3) أُذيبت كمية مكافئة من الخارصين في 600 g من حمض الأسيتيك 12%، ويراد تبخير ماء حتى يتبلور نصف أسيتات الخارصين بجزيئي ماء (100 g ماء تذيب 31.0 g عند 20 °C). ما كتلتا البلورات في (1) و(2)، وكتلة الماء الواجب تبخيره في (3)؟\n\n(1) Alum KAl(SO₄)₂·12H₂O is made from 100.0 g 30.0% Al₂(SO₄)₃ and a stoichiometric amount of 12.0% K₂SO₄; the saturated solution at 20 °C is 5.50%. (2) A stoichiometric amount of BaO is dissolved in 100.0 cm³ 29.00% acetic acid (density 1.0345 g/cm³) and cooled to 0 °C (100 g water dissolves 59.0 g barium acetate, which crystallises with 3 H₂O). (3) A stoichiometric amount of zinc is dissolved in 600 g 12% acetic acid; water is to be evaporated until half the zinc acetate crystallises with 2 H₂O (100 g water dissolves 31.0 g at 20 °C). What masses of crystals form in (1) and (2), and what mass of water must be evaporated in (3)?",
+   "options": [
+    "(1) 83.2 g · (2) 24.7 g · (3) 340 g",
+    "(1) 67.0 g · (2) 17.9 g · (3) 340 g",
+    "(1) 67.0 g · (2) 24.7 g · (3) 340 g",
+    "(1) 67.0 g · (2) 24.7 g · (3) 351 g"
+   ],
+   "correct_index": 2,
+   "explanation": "① (1) Al₂(SO₄)₃ $0.0877$ mol ⇒ K₂SO₄ مثله ⇒ محلوله $127.4$ g؛ الكلي $227.4$ g فيه KAl(SO₄)₂ $45.30$ g ⇒ $x = \\dfrac{45.30 - 0.055 \\times 227.4}{0.5443 - 0.055} = 67.0$ g. ② (2) الحمض 0.500 mol ⇒ BaO $38.33$ g؛ الكلي $141.8$ g فيه $63.85$ g ملح، $w = 59/159$، $f = 255.4/309.4$ ⇒ 24.7 g. ③ (3) Zn 0.600 mol ⇒ Zn(CH₃COO)₂ 110.0 g، والمحلول 638.0 g؛ تتبلور $\\dfrac{55.02}{0.836} = 65.8$ g ويبقى محلول مشبع $232.5$ g ⇒ يُبخَّر 340 g.",
+   "distractor_notes": [
+    "افتُرض أن الشبّة كلها تتبلور، مع أن المحلول المشبع يحتفظ بجزء منها.",
+    "عُدّ الملح المتبلور لامائيًا.",
+    "",
+    "عُدّ نصف الملح متبلورًا لامائيًا، فأُهمل ماء التبلور."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 486–487"
+  },
+  {
+   "stem": "(1) أُذيب 20.0 g من BaCO₃ في كمية مكافئة من HCl تركيزه 20.0%، ثم بُرّد المحلول إلى 0 °C (100 g ماء تذيب 30.7 g BaCl₂، والطور الصلب BaCl₂·2H₂O). (2) أُذيب أكسيد فلز ثنائي في كمية مكافئة من H₂SO₄ تركيزه 20.0% فنتج محلول ملح تركيزه 22.64%. (3) عودل 100 g من NaOH تركيزه 4.00% بحمض أحادي البروتون تركيزه 12.60%، فكانت نسبة الملح 5.67%. (4) يتفاعل هيدريد فلز أحادي مع 100 g ماء فينتج محلول تركيزه 2.38%، وكتلته أقل بـ 0.20 g من مجموع كتلتي الهيدريد والماء. ما كتلة البلورات في (1)، وما الفلز في (2)، والحمض في (3)، والعنصر في (4)؟\n\n(1) 20.0 g BaCO₃ is dissolved in a stoichiometric amount of 20.0% HCl and cooled to 0 °C (100 g water dissolves 30.7 g BaCl₂; solid phase BaCl₂·2H₂O). (2) The oxide of a divalent metal is dissolved in a stoichiometric amount of 20.0% H₂SO₄ giving a 22.64% salt solution. (3) 100 g 4.00% NaOH is neutralised by 12.60% monoprotic acid; the salt content is 5.67%. (4) A monovalent metal hydride reacts with 100 g water giving a 2.38% solution whose mass is 0.20 g less than that of hydride plus water. What mass of crystals in (1), and which metal in (2), acid in (3) and element in (4)?",
+   "options": [
+    "(1) 12.5 g · (2) Mg · (3) HNO₃ · (4) Li",
+    "(1) 14.2 g · (2) Mg · (3) HNO₃ · (4) Li",
+    "(1) 14.2 g · (2) Ca · (3) HNO₃ · (4) Li",
+    "(1) 14.2 g · (2) Mg · (3) HNO₃ · (4) Na"
+   ],
+   "correct_index": 1,
+   "explanation": "① (1) BaCO₃ $0.101$ mol ⇒ BaCl₂ $21.10$ g؛ المحلول $20.0 + 37.00 - 4.46 = 52.54$ g ⇒ $\\dfrac{21.10 - 0.235 \\times 52.54}{0.853 - 0.235} = 14.2$ g. ② (2) لكل مول: الحمض 490 g ⇒ $\\dfrac{M + 96}{M + 16 + 490} = 0.2264$ ⇒ $M = 24.0$ ⇒ Mg؛ (3) NaOH 0.100 mol ⇒ $\\dfrac{0.1(M + 22)}{100 + 0.1M/0.126} = 0.0567$ ⇒ $M = 63.1$ ⇒ HNO₃. ③ (4) H₂ 0.20 g = 0.100 mol ⇒ الهيدريد 0.100 mol و$M$OH 0.100 mol: $\\dfrac{0.1(M + 17)}{100 + 0.1(M + 1) - 0.2} = 0.0238$ ⇒ $M = 6.94$ ⇒ Li.",
+   "distractor_notes": [
+    "لم تُطرح كتلة CO₂ المتصاعد من كتلة المحلول.",
+    "",
+    "مع Ca (M = 40) يكون التركيز 24.9% لا 22.64%.",
+    "مع Na يكون التركيز 3.91% لا 2.38%."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 487–488"
+  }
+ ]
+}

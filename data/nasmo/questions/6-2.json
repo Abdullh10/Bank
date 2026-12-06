@@ -377,6 +377,27 @@
    "difficulty": "صعب",
    "question_kind": "استنتاج",
    "source_ref": "How to Get an A in Chemistry? (Villányi) · 472"
+  },
+  {
+   "stem": "عند 20 °C تركيز محلول MnCl₂ المشبع 42.5% والطور الصلب المتزن معه MnCl₂·4H₂O، وعند 80 °C تركيزه 53.0% والطور الصلب MnCl₂·2H₂O (Mn = 54.9). (1) في نظام متزن عند 20 °C كتلة الصلب مِثلا كتلة السائل، ثم سُخّن إلى 80 °C حتى الاتزان. (2) نظام متزن عند 20 °C إذا سُخّن إلى 80 °C ذاب الصلب كله تمامًا (نهمل التبخر). ما نسبة كتلة الصلب إلى السائل عند 80 °C في (1)، وعند 20 °C في (2)؟\n\nAt 20 °C saturated MnCl₂ solution is 42.5% and the solid phase in equilibrium is MnCl₂·4H₂O; at 80 °C it is 53.0% and the solid phase MnCl₂·2H₂O (Mn = 54.9). (1) In an equilibrium system at 20 °C the solid mass is twice the liquid mass; it is heated to 80 °C until equilibrium. (2) An equilibrium system at 20 °C in which, on heating to 80 °C, the whole solid dissolves exactly (evaporation neglected). What is the solid : liquid mass ratio at 80 °C in (1), and at 20 °C in (2)?",
+   "options": [
+    "(1) 0.505 · (2) 0.994",
+    "(1) 0.168 · (2) 0.223",
+    "(1) 0.144 · (2) 0.994",
+    "(1) 0.168 · (2) 0.994"
+   ],
+   "correct_index": 3,
+   "explanation": "① (1) من 100 g سائل و200 g صلب: MnCl₂ $= 42.5 + 0.636 \\times 200 = 169.6$ g في 300 g. ② عند 80 °C: $x = \\dfrac{169.6 - 0.530 \\times 300}{0.777 - 0.530} = 43.1$ g من MnCl₂·2H₂O ⇒ النسبة $= 43.1/257 = 0.168$. ③ (2) السائل $L$ والصلب $S$: $0.425L + 0.636S = 0.530(L + S)$ ⇒ $S/L = \\dfrac{0.105}{0.106} = 0.994$.",
+   "distractor_notes": [
+    "عُدّ الطور الصلب عند 80 °C هو الرباعي الماء نفسه.",
+    "عُدّ الصلب MnCl₂ لامائيًا.",
+    "نُسبت كتلة الصلب إلى الكتلة الكلية لا إلى السائل.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 473"
   }
  ]
 }
