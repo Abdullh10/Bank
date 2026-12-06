@@ -1,0 +1,323 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "أثر درجة الحرارة في الذائبية"
+ },
+ "questions": [
+  {
+   "stem": "أُضيف ثنائي كرومات البوتاسيوم إلى 50.0 cm³ من الماء المقطر عند 50 °C حتى الاتزان، ثم رُشّح المحلول وبُرّد إلى 0 °C. كم جرامًا من K₂Cr₂O₇ تتبلور؟ (يذيب 100.0 g ماء 5.00 g عند 0 °C و34.0 g عند 50 °C) (نهمل تبخر الماء)\n\nWe add potassium dichromate to 50.0 cm³ distilled water at 50 °C until equilibrium, filter, then cool to 0 °C. How many g potassium dichromate crystallizes? (100.0 g water dissolves 5.00 g at 0 °C, 34.0 g at 50 °C.)",
+   "options": [
+    "17.0 g",
+    "29.0 g",
+    "2.50 g",
+    "14.5 g"
+   ],
+   "correct_index": 3,
+   "explanation": "في 50.0 g ماء يذوب $17.0\\ \\text{g}$ عند 50 °C ويبقى $2.50\\ \\text{g}$ عند 0 °C، فيتبلور $17.0 - 2.50 = 14.5\\ \\text{g}$.",
+   "distractor_notes": [
+    "هذه الكتلة المذابة عند 50 °C.",
+    "حُسب لكل 100 g ماء لا لـ 50.0 g.",
+    "هذه الكتلة الباقية مذابة عند 0 °C.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 17.117-A"
+  },
+  {
+   "stem": "يُبرَّد محلول نترات البوتاسيوم المشبع عند 80 °C إلى 20 °C. ما النسبة المئوية من الملح التي تترسب؟ (يذيب 100.0 g ماء 31.6 g KNO₃ عند 20 °C و169.0 g عند 80 °C) (نهمل تبخر الماء)\n\nWhat percentage of the salt precipitates if we cool the KNO₃ solution saturated at 80 °C to 20 °C? (100.0 g water dissolves 31.6 g KNO₃ at 20 °C, 169.0 g at 80 °C.)",
+   "options": [
+    "137 %",
+    "18.7 %",
+    "81.3 %",
+    "51.1 %"
+   ],
+   "correct_index": 2,
+   "explanation": "لكل 100.0 g ماء: يترسب $169.0 - 31.6 = 137.4\\ \\text{g}$ من $169.0\\ \\text{g}$، أي $137.4/169.0\\times100 = 81.3\\%$ (ولا تؤثر كمية الماء في النسبة).",
+   "distractor_notes": [
+    "هذه كتلة المترسب لكل 100 g ماء لا نسبته.",
+    "هذه نسبة الملح الباقي مذابًا.",
+    "",
+    "قُسم على كتلة المحلول بدل كتلة الملح."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 17.117-B"
+  },
+  {
+   "stem": "كم جرامًا من ثنائي كرومات البوتاسيوم تتبلور عند تبريد 100 g من محلوله المشبع عند 100 °C إلى 0 °C؟ (تركيز المحلول المشبع 4.76% بالكتلة عند 0 °C و44.4% عند 100 °C) (نهمل تبخر الماء)\n\nHow many g potassium dichromate crystallizes if we cool 100 g solution saturated at 100 °C to 0 °C? (The saturated solution is 4.76 w/w% at 0 °C and 44.4 w/w% at 100 °C.)",
+   "options": [
+    "41.6 g",
+    "39.6 g",
+    "42.3 g",
+    "2.78 g"
+   ],
+   "correct_index": 0,
+   "explanation": "في 100 g: $44.4\\ \\text{g}$ ملح و$55.6\\ \\text{g}$ ماء. عند 0 °C يذيب الماء $55.6\\times4.76/95.24 = 2.78\\ \\text{g}$، فيتبلور $44.4 - 2.78 = 41.6\\ \\text{g}$.",
+   "distractor_notes": [
+    "",
+    "طُرحت النسبتان مباشرة؛ الكتلة الباقية مذابة تُحسب من كتلة الماء.",
+    "حُسبت النسبة من كتلة الملح.",
+    "هذه الكتلة الباقية مذابة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 17.118-A"
+  },
+  {
+   "stem": "كم جرامًا من بروميد البوتاسيوم يمكن إذابتها في 100 g من محلوله المشبع عند 20 °C بتسخينه إلى 100 °C؟ (تركيز المشبع 39.5% بالكتلة عند 20 °C و51.0% عند 100 °C) (نهمل تبخر الماء)\n\nHow many g potassium bromide can be dissolved in 100 g solution saturated at 20 °C by heating it to 100 °C? (The saturated solution is 39.5 w/w% at 20 °C and 51.0 w/w% at 100 °C.)",
+   "options": [
+    "11.5 g",
+    "23.5 g",
+    "63.0 g",
+    "38.8 g"
+   ],
+   "correct_index": 1,
+   "explanation": "في 100 g: $39.5\\ \\text{g}$ ملح و$60.5\\ \\text{g}$ ماء. عند 100 °C يذيب الماء $60.5\\times51.0/49.0 = 63.0\\ \\text{g}$، فيمكن إضافة $23.5\\ \\text{g}$.",
+   "distractor_notes": [
+    "طُرحت النسبتان مباشرة.",
+    "",
+    "هذه كل الكتلة الممكن ذوبانها عند 100 °C.",
+    "حُسب لكل 100 g ماء لا لـ 60.5 g الموجودة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 17.118-B"
+  },
+  {
+   "stem": "كم جرامًا من نترات البوتاسيوم تتبلور عند تبريد 100.0 g من محلولها المشبع عند 80 °C إلى 20 °C؟ (يذيب 100.0 g ماء 31.6 g عند 20 °C و169.0 g عند 80 °C) (نهمل تبخر الماء)\n\nHow many g potassium nitrate crystallizes if we cool 100.0 g solution saturated at 80 °C to 20 °C? (100.0 g water dissolves 31.6 g salt at 20 °C and 169.0 g at 80 °C.)",
+   "options": [
+    "81.3 g",
+    "62.8 g",
+    "51.1 g",
+    "137 g"
+   ],
+   "correct_index": 2,
+   "explanation": "في 269 g محلول 169 g ملح: الـ 100.0 g فيها $62.8\\ \\text{g}$ ملح و$37.2\\ \\text{g}$ ماء؛ يبقى مذابًا عند 20 °C $0.316\\times37.2 = 11.7\\ \\text{g}$، فيتبلور $51.1\\ \\text{g}$ (أو مباشرة: $100.0\\times137.4/269 = 51.1$).",
+   "distractor_notes": [
+    "قُسم على 169 بدل 269.",
+    "هذه كل كتلة الملح في المحلول.",
+    "",
+    "حُسب لكل 100 g ماء لا لـ 100 g محلول."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 17.119-A"
+  },
+  {
+   "stem": "كم جرامًا من نترات الرصاص(II) تتبلور عند تبريد 200.0 g من محلولها المشبع عند 80 °C إلى 20 °C؟ (يذيب 100.0 g ماء 56.6 g عند 20 °C و115.0 g عند 80 °C) (نهمل تبخر الماء)\n\nHow many g lead(II) nitrate crystallizes if we cool 200.0 g solution saturated at 80 °C to 20 °C? (100.0 g water dissolves 56.6 g salt at 20 °C and 115.0 g at 80 °C.)",
+   "options": [
+    "107 g",
+    "117 g",
+    "54.3 g",
+    "102 g"
+   ],
+   "correct_index": 2,
+   "explanation": "لكل 215 g محلول مشبع عند 80 °C يتبلور $115.0 - 56.6 = 58.4\\ \\text{g}$، فلـ 200.0 g: $200.0\\times58.4/215 = 54.3\\ \\text{g}$.",
+   "distractor_notes": [
+    "هذه كل كتلة الملح.",
+    "حُسب لكل 100 g ماء ثم ضوعف.",
+    "",
+    "قُسم على 115 بدل 215."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 17.119-B"
+  },
+  {
+   "stem": "كم جرامًا من نترات البوتاسيوم يمكن إذابتها في 50.0 g من محلولها المشبع عند 20 °C بتسخينه إلى 100 °C؟ (يذيب 100.0 g ماء 31.6 g عند 20 °C و246 g عند 100 °C) (نهمل تبخر الماء)\n\nHow many g potassium nitrate can be dissolved in 50.0 g solution saturated at 20 °C by heating it to 100 °C? (100.0 g water dissolves 31.6 g salt at 20 °C and 246 g at 100 °C.)",
+   "options": [
+    "107 g",
+    "43.6 g",
+    "93.5 g",
+    "81.5 g"
+   ],
+   "correct_index": 3,
+   "explanation": "لكل 131.6 g محلول مشبع عند 20 °C يمكن إضافة $246 - 31.6 = 214.4\\ \\text{g}$، فلـ 50.0 g: $50.0\\times214.4/131.6 = 81.5\\ \\text{g}$.",
+   "distractor_notes": [
+    "حُسب لـ 50 g ماء لا لـ 50 g محلول.",
+    "قُسم على 246 بدل 131.6.",
+    "هذه كل الكتلة المذابة عند 100 °C.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 17.120-A"
+  },
+  {
+   "stem": "كم جرامًا من ثنائي كرومات البوتاسيوم يمكن إذابتها في 100.0 g من محلوله المشبع عند 20 °C بتسخينه إلى 80 °C؟ (يذيب 100.0 g ماء 12.0 g عند 20 °C و61.0 g عند 80 °C) (نهمل تبخر الماء)\n\nHow many g potassium dichromate can be dissolved in 100.0 g solution saturated at 20 °C by heating it to 80 °C? (100.0 g water dissolves 12.0 g salt at 20 °C and 61.0 g at 80 °C.)",
+   "options": [
+    "43.8 g",
+    "30.4 g",
+    "49.0 g",
+    "54.5 g"
+   ],
+   "correct_index": 0,
+   "explanation": "لكل 112.0 g محلول مشبع عند 20 °C يمكن إضافة $61.0 - 12.0 = 49.0\\ \\text{g}$، فلـ 100.0 g: $100.0\\times49.0/112.0 = 43.8\\ \\text{g}$.",
+   "distractor_notes": [
+    "",
+    "قُسم على 161 بدل 112.",
+    "حُسب لـ 100 g ماء لا لـ 100 g محلول.",
+    "هذه كل الكتلة المذابة عند 80 °C."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 17.120-B"
+  },
+  {
+   "stem": "كم جرامًا من نترات الفضة يمكن إذابتها في 10.0 g من محلولها الذي تركيزه 10% بالكتلة حتى يتشبع عند 80 °C؟ (يذيب 100.0 g ماء عندها 669 g ملح) (نهمل تبخر الماء)\n\nHow many g silver nitrate can be dissolved in 10.0 g 10 w/w% silver nitrate solution saturated at 80 °C if 100.0 g water dissolves 669 g salt at this temperature?",
+   "options": [
+    "59.2 g",
+    "65.9 g",
+    "60.2 g",
+    "7.70 g"
+   ],
+   "correct_index": 0,
+   "explanation": "في المحلول $1.0\\ \\text{g}$ ملح و$9.0\\ \\text{g}$ ماء؛ يذيب الماء عند 80 °C $9.0\\times6.69 = 60.2\\ \\text{g}$، فيمكن إضافة $60.2 - 1.0 = 59.2\\ \\text{g}$.",
+   "distractor_notes": [
+    "",
+    "عوملت كتلة المحلول كأنها كتلة الماء.",
+    "لم يُطرح الملح الموجود أصلًا (1.0 g).",
+    "استُعملت نسبة المشبع على كتلة المحلول الحالية."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 17.121-B"
+  },
+  {
+   "stem": "ما ذائبية كربونات الصوديوم الهيدروجينية عند 20 °C إذا ترسب 5.75 g ملح عند تبريد 100.0 g من محلولها المشبع عند 60 °C إلى 20 °C؟ (تركيز المشبع عند 60 °C هو 14.01% بالكتلة) (نهمل تبخر الماء)\n\nWhat is the solubility of sodium hydrogen carbonate at 20 °C if by cooling 100.0 g solution saturated at 60 °C to 20 °C 5.75 g salt precipitates? (At 60 °C the saturated solution is 14.01 w/w%.)",
+   "options": [
+    "8.26 g",
+    "8.76 g",
+    "9.61 g",
+    "6.69 g"
+   ],
+   "correct_index": 2,
+   "explanation": "في 100.0 g: $14.01\\ \\text{g}$ ملح و$85.99\\ \\text{g}$ ماء؛ يبقى مذابًا $14.01 - 5.75 = 8.26\\ \\text{g}$، فالذائبية $= 8.26\\times100.0/85.99 = 9.61\\ \\text{g}$ لكل 100 g ماء.",
+   "distractor_notes": [
+    "هذه الكتلة الباقية في 85.99 g ماء لا في 100 g.",
+    "قُسم على كتلة المحلول المتبقي (94.25 g) لا الماء.",
+    "",
+    "استُعملت كتلة المترسب بدل الباقي."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 17.122-A"
+  },
+  {
+   "stem": "كم جرامًا من نترات الباريوم تذوب في 100.0 g ماء عند 20 °C إذا ترسب 37.26 g ملح عند تبريد 200.0 g من محلوله المشبع عند 100 °C إلى 20 °C؟ (يذيب 100.0 g ماء عند 100 °C 34.2 g ملح) (نهمل تبخر الماء)\n\nHow many g barium nitrate is dissolved in 100.0 g water at 20 °C if by cooling 200.0 g solution saturated at 100 °C to 20 °C 37.26 g salt precipitates? (At 100 °C 100.0 g water dissolves 34.2 g salt.)",
+   "options": [
+    "13.7 g",
+    "6.85 g",
+    "9.20 g",
+    "15.6 g"
+   ],
+   "correct_index": 2,
+   "explanation": "في 200.0 g: $51.0\\ \\text{g}$ ملح و$149\\ \\text{g}$ ماء؛ يبقى مذابًا $13.7\\ \\text{g}$، فالذائبية $= 9.20\\ \\text{g}$ لكل 100 g ماء.",
+   "distractor_notes": [
+    "هذه الكتلة الباقية في كل الماء لا في 100 g.",
+    "قُسم على كتلة المحلول بدل الماء.",
+    "",
+    "افتُرض أن الـ 200 g محلول تحوي 200 g ماء."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 17.122-B"
+  },
+  {
+   "stem": "بُرّد 200.0 g من محلول نترات الصوديوم المشبع عند 50 °C إلى 0 °C. كم جرامًا من الملح تترسب، وما أقل كتلة ماء مقطر نضيفها عند 0 °C لإذابة الراسب كله؟ (يذيب 100.0 g ماء 73.0 g عند 0 °C و114.0 g عند 50 °C)\n\n200.0 g sodium nitrate solution saturated at 50 °C is cooled to 0 °C. How many g salt precipitates? What is the smallest mass of distilled water added at 0 °C that dissolves all the solid? (100.0 g water dissolves 73.0 g at 0 °C and 114.0 g at 50 °C.)",
+   "options": [
+    "الراسب: 38.3 g · الماء: 33.6 g",
+    "الراسب: 82.0 g · الماء: 112 g",
+    "الراسب: 38.3 g · الماء: 52.5 g",
+    "الراسب: 38.3 g · الماء: 28.0 g"
+   ],
+   "correct_index": 2,
+   "explanation": "في 200.0 g: $107\\ \\text{g}$ ملح و$93.5\\ \\text{g}$ ماء؛ عند 0 °C يبقى $0.730\\times93.5 = 68.2\\ \\text{g}$، فيترسب $38.3\\ \\text{g}$؛ ولإذابته عند 0 °C يلزم $38.3/0.730 = 52.5\\ \\text{g}$ ماء.",
+   "distractor_notes": [
+    "استُعملت ذائبية 50 °C لإذابة الراسب مع أن الإضافة عند 0 °C.",
+    "حُسب لـ 200 g ماء لا لـ 200 g محلول.",
+    "",
+    "ضُربت كتلة الراسب في الذائبية بدل القسمة عليها."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 17.123-A"
+  },
+  {
+   "stem": "أُضيف 4.00 g من برمنجنات البوتاسيوم إلى 50.0 cm³ من الماء المقطر عند 20 °C. هل يذوب كله؟ وبعد تسخين المحلول إلى 50 °C، كم جرامًا من الملح يمكن إضافتها ليذوب كله؟ (تركيز المشبع 6.0% بالكتلة عند 20 °C و14.5% عند 50 °C)\n\n4.00 g potassium permanganate is added to 50.0 cm³ distilled water at 20 °C. Does the whole amount dissolve? After heating to 50 °C, how many g salt can be added so that all dissolves? (The saturated solution is 6.0 w/w% at 20 °C and 14.5 w/w% at 50 °C.)",
+   "options": [
+    "20 °C: لا، يبقى 0.81 g · الإضافة: 8.48 g",
+    "20 °C: لا، يبقى 1.00 g · الإضافة: 3.25 g",
+    "20 °C: لا، يبقى 0.81 g · الإضافة: 4.48 g",
+    "20 °C: نعم، يذوب كله · الإضافة: 4.48 g"
+   ],
+   "correct_index": 2,
+   "explanation": "الذائبية عند 20 °C $= 6.0/94.0$ لكل g ماء، فيذوب في 50.0 g ماء $3.19\\ \\text{g}$ ويبقى $0.81\\ \\text{g}$. عند 50 °C يذوب $50.0\\times14.5/85.5 = 8.48\\ \\text{g}$، فيمكن إضافة $4.48\\ \\text{g}$.",
+   "distractor_notes": [
+    "لم يُطرح الملح الموجود (4.00 g).",
+    "عوملت النسب كأنها g لكل 100 g ماء دون تصحيح.",
+    "",
+    "الماء يذيب 3.19 g فقط عند 20 °C."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 17.123-B"
+  },
+  {
+   "stem": "تُنقّى نترات الرصاص(II) بإعادة التبلور. ما أقل كتلة من الملح تلزم لتحضير محلول يترسب منه 100.0 g من الملح النقي عند تبريده من 100 °C إلى 20 °C؟ (يذيب 100.0 g ماء 138.8 g عند 100 °C، وتركيز المشبع 36.1% بالكتلة عند 20 °C) (نهمل تبخر الماء)\n\nLead(II) nitrate is purified by recrystallization. What is the smallest mass of salt for a solution from which 100.0 g pure salt precipitates when cooled from 100 °C to 20 °C? (100.0 g water dissolves 138.8 g at 100 °C; the saturated solution is 36.1 w/w% at 20 °C.)",
+   "options": [
+    "100 g",
+    "121 g",
+    "169 g",
+    "135 g"
+   ],
+   "correct_index": 2,
+   "explanation": "ذائبية 20 °C $= 36.1/63.9 = 0.565\\ \\text{g}$ لكل g ماء، فكل g ماء يرسّب $1.388 - 0.565 = 0.823\\ \\text{g}$؛ يلزم $121\\ \\text{g}$ ماء، والملح $= 1.388\\times121 = 169\\ \\text{g}$.",
+   "distractor_notes": [
+    "يبقى جزء من الملح مذابًا دائمًا، فيلزم أكثر من 100 g.",
+    "هذه كتلة الماء اللازمة.",
+    "",
+    "عوملت 36.1% كأنها g لكل 100 g ماء."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 17.124-A"
+  },
+  {
+   "stem": "ما أقل كتلة من نترات الأمونيوم يجب إذابتها في الماء للحصول على 50.0 g من الملح المعاد تبلوره عند تبريد المحلول من 80 °C إلى 20 °C؟ (تركيز المشبع 65.75% بالكتلة عند 20 °C و85.29% عند 80 °C) (نهمل تبخر الماء)\n\nWhat is the smallest mass of ammonium nitrate that should be dissolved in water to get 50.0 g recrystallized salt when the solution is cooled from 80 °C to 20 °C? (The saturated solution is 65.75 w/w% at 20 °C and 85.29 w/w% at 80 °C.)",
+   "options": [
+    "12.9 g",
+    "24.7 g",
+    "218 g",
+    "74.7 g"
+   ],
+   "correct_index": 3,
+   "explanation": "الذائبية: $65.75/34.25 = 1.92$ و$85.29/14.71 = 5.80\\ \\text{g}$ لكل g ماء؛ يرسّب كل g ماء $3.88\\ \\text{g}$، فيلزم $12.9\\ \\text{g}$ ماء، والملح $= 5.80\\times12.9 = 74.7\\ \\text{g}$.",
+   "distractor_notes": [
+    "هذه كتلة الماء اللازمة.",
+    "هذه الكتلة الباقية مذابة عند 20 °C فقط.",
+    "طُرحت النسبتان مباشرة.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 17.124-B"
+  }
+ ]
+}

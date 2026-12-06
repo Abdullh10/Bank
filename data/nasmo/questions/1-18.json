@@ -1,0 +1,281 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "الحسابات الكيميائية بالمعادلات I"
+ },
+ "questions": [
+  {
+   "stem": "كم مولًا من الهيدروجين ينطلق من 0.300 mol من الألومنيوم؟ (Mg + H₂SO₄ → MgSO₄ + H₂ ؛ 2 Al + 3 H₂SO₄ → Al₂(SO₄)₃ + 3 H₂)\n\nHow many mol hydrogen evolves with 0.300 mol aluminium? (Mg + H₂SO₄ → MgSO₄ + H₂; 2 Al + 3 H₂SO₄ → Al₂(SO₄)₃ + 3 H₂)",
+   "options": [
+    "0.900 mol",
+    "0.300 mol",
+    "0.200 mol",
+    "0.450 mol"
+   ],
+   "correct_index": 3,
+   "explanation": "من نسب المعاملات: $n(\\text{H}_2) = 0.300\\times\\dfrac{3}{2} = 0.450\\ \\text{mol}$.",
+   "distractor_notes": [
+    "ضُرب في 3 دون القسمة على 2.",
+    "عُدّت النسبة 1 : 1.",
+    "عُكست النسبة (2 : 3).",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 18.125-A"
+  },
+  {
+   "stem": "كم مولًا من كبريتات الألومنيوم تتكون من 0.400 mol من الألومنيوم؟ (Mg + H₂SO₄ → MgSO₄ + H₂ ؛ 2 Al + 3 H₂SO₄ → Al₂(SO₄)₃ + 3 H₂)\n\nHow many mol aluminium sulfate is generated from 0.400 mol aluminium? (Mg + H₂SO₄ → MgSO₄ + H₂; 2 Al + 3 H₂SO₄ → Al₂(SO₄)₃ + 3 H₂)",
+   "options": [
+    "0.600 mol",
+    "0.200 mol",
+    "0.400 mol",
+    "0.800 mol"
+   ],
+   "correct_index": 1,
+   "explanation": "من نسب المعاملات: $n = 0.400\\times\\dfrac{1}{2} = 0.200\\ \\text{mol}$.",
+   "distractor_notes": [
+    "استُعملت نسبة الهيدروجين (3 : 2).",
+    "",
+    "عُدّت النسبة 1 : 1.",
+    "ضُرب في 2 بدل القسمة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 18.125-B"
+  },
+  {
+   "stem": "كم مولًا من حمض الكبريتيك يلزم لإذابة 1.50 g من الألومنيوم كليًا؟ (Mg + H₂SO₄ → MgSO₄ + H₂ ؛ 2 Al + 3 H₂SO₄ → Al₂(SO₄)₃ + 3 H₂)\n\nHow many mol sulfuric acid is needed for completely dissolving 1.50 g aluminium? (Mg + H₂SO₄ → MgSO₄ + H₂; 2 Al + 3 H₂SO₄ → Al₂(SO₄)₃ + 3 H₂)",
+   "options": [
+    "0.0370 mol",
+    "0.0833 mol",
+    "0.0230 mol",
+    "0.0556 mol"
+   ],
+   "correct_index": 1,
+   "explanation": "من نسب المعاملات: $n(\\text{Al}) = 1.50/27 = 0.0556\\ \\text{mol}$، و$n(\\text{H}_2\\text{SO}_4) = 0.0556\\times3/2 = 0.0833\\ \\text{mol}$.",
+   "distractor_notes": [
+    "عُكست النسبة.",
+    "",
+    "قُسم على الكتلة المولية للحمض بدل الألومنيوم.",
+    "عُدّت النسبة 1 : 1."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 18.126-A"
+  },
+  {
+   "stem": "كم مولًا من الألومنيوم يلزم لتكوين 1.90 g من كبريتات الألومنيوم؟ (M = 342 g/mol) (Mg + H₂SO₄ → MgSO₄ + H₂ ؛ 2 Al + 3 H₂SO₄ → Al₂(SO₄)₃ + 3 H₂)\n\nHow many mol aluminium is needed for forming 1.90 g aluminium sulfate? (M = 342 g/mol) (Mg + H₂SO₄ → MgSO₄ + H₂; 2 Al + 3 H₂SO₄ → Al₂(SO₄)₃ + 3 H₂)",
+   "options": [
+    "0.0704 mol",
+    "0.0111 mol",
+    "2.78×10⁻³ mol",
+    "5.56×10⁻³ mol"
+   ],
+   "correct_index": 1,
+   "explanation": "من نسب المعاملات: $n(\\text{Al}_2(\\text{SO}_4)_3) = 1.90/342 = 5.56\\times10^{-3}\\ \\text{mol}$، و$n(\\text{Al}) = 2\\times5.56\\times10^{-3} = 0.0111\\ \\text{mol}$.",
+   "distractor_notes": [
+    "قُسمت كتلة الكبريتات على الكتلة المولية للألومنيوم.",
+    "",
+    "قُسم على 2 بدل الضرب.",
+    "عُدّت النسبة 1 : 1."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 18.126-B"
+  },
+  {
+   "stem": "كم dm³ من غاز الهيدروجين في الظروف القياسية ينطلق من 1.00 g من الألومنيوم مع وفرة من حمض الكبريتيك؟ (Mg + H₂SO₄ → MgSO₄ + H₂ ؛ 2 Al + 3 H₂SO₄ → Al₂(SO₄)₃ + 3 H₂)\n\nHow many dm³ hydrogen gas in standard state evolves with 1.00 g aluminium and excess sulfuric acid? (Mg + H₂SO₄ → MgSO₄ + H₂; 2 Al + 3 H₂SO₄ → Al₂(SO₄)₃ + 3 H₂)",
+   "options": [
+    "1.24 dm³",
+    "0.907 dm³",
+    "0.605 dm³",
+    "1.36 dm³"
+   ],
+   "correct_index": 3,
+   "explanation": "من نسب المعاملات: $n(\\text{Al}) = 1.00/27 = 0.0370\\ \\text{mol}$، و$n(\\text{H}_2) = 0.0556\\ \\text{mol}$، وحجمه $= 0.0556\\times24.5 = 1.36\\ \\text{dm}^3$.",
+   "distractor_notes": [
+    "استُعمل الحجم المولاري للظروف العادية.",
+    "عُدّت النسبة 1 : 1.",
+    "عُكست النسبة.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 18.127-A"
+  },
+  {
+   "stem": "كم جرامًا من الألومنيوم يلزم لإطلاق 14.7 dm³ من غاز الهيدروجين في الظروف القياسية؟ (Mg + H₂SO₄ → MgSO₄ + H₂ ؛ 2 Al + 3 H₂SO₄ → Al₂(SO₄)₃ + 3 H₂)\n\nHow many g aluminium is needed for evolving 14.7 dm³ hydrogen gas in standard state? (Mg + H₂SO₄ → MgSO₄ + H₂; 2 Al + 3 H₂SO₄ → Al₂(SO₄)₃ + 3 H₂)",
+   "options": [
+    "24.3 g",
+    "16.2 g",
+    "10.8 g",
+    "11.8 g"
+   ],
+   "correct_index": 2,
+   "explanation": "من نسب المعاملات: $n(\\text{H}_2) = 14.7/24.5 = 0.600\\ \\text{mol}$، و$n(\\text{Al}) = 0.600\\times2/3 = 0.400\\ \\text{mol}$ أي $10.8\\ \\text{g}$.",
+   "distractor_notes": [
+    "عُكست النسبة.",
+    "عُدّت النسبة 1 : 1.",
+    "",
+    "استُعمل الحجم المولاري للظروف العادية."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 18.127-B"
+  },
+  {
+   "stem": "كم جرامًا من كبريتات المغنيسيوم تتكون عند إذابة 5.00 g من المغنيسيوم في حمض الكبريتيك؟ (Mg + H₂SO₄ → MgSO₄ + H₂ ؛ 2 Al + 3 H₂SO₄ → Al₂(SO₄)₃ + 3 H₂)\n\nHow many g magnesium sulfate is formed when 5.00 g magnesium is dissolved in sulfuric acid? (Mg + H₂SO₄ → MgSO₄ + H₂; 2 Al + 3 H₂SO₄ → Al₂(SO₄)₃ + 3 H₂)",
+   "options": [
+    "20.0 g",
+    "5.00 g",
+    "25.0 g",
+    "50.0 g"
+   ],
+   "correct_index": 2,
+   "explanation": "من نسب المعاملات: $n(\\text{Mg}) = 5.00/24 = 0.208\\ \\text{mol} = n(\\text{MgSO}_4)$، والكتلة $= 0.208\\times120 = 25.0\\ \\text{g}$.",
+   "distractor_notes": [
+    "استُعملت كتلة أيون الكبريتات وحده.",
+    "عُدّت الكتلتان متساويتين.",
+    "",
+    "قُسم على 12 بدل الكتلة المولية للمغنيسيوم (24)."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 18.127-C"
+  },
+  {
+   "stem": "يتفاعل 1.80 g من الألومنيوم مع حمض الكبريتيك. كم جرامًا من كبريتات الألومنيوم تتكون، وكم dm³ من الهيدروجين في الظروف القياسية ينطلق؟ (Mg + H₂SO₄ → MgSO₄ + H₂ ؛ 2 Al + 3 H₂SO₄ → Al₂(SO₄)₃ + 3 H₂)\n\n1.80 g aluminium reacts with sulfuric acid. How many g aluminium sulfate and how many dm³ standard-state hydrogen gas evolves? (Mg + H₂SO₄ → MgSO₄ + H₂; 2 Al + 3 H₂SO₄ → Al₂(SO₄)₃ + 3 H₂)",
+   "options": [
+    "Al₂(SO₄)₃: 11.4 g · H₂: 2.24 dm³",
+    "Al₂(SO₄)₃: 11.4 g · H₂: 1.63 dm³",
+    "Al₂(SO₄)₃: 22.8 g · H₂: 2.45 dm³",
+    "Al₂(SO₄)₃: 11.4 g · H₂: 2.45 dm³"
+   ],
+   "correct_index": 3,
+   "explanation": "$n(\\text{Al}) = 1.80/27 = 0.0667\\ \\text{mol}$، فـ $n(\\text{Al}_2(\\text{SO}_4)_3) = 0.0333\\ \\text{mol}$ أي $0.0333\\times342 = 11.4\\ \\text{g}$، و$n(\\text{H}_2) = 0.100\\ \\text{mol}$ أي $2.45\\ \\text{dm}^3$.",
+   "distractor_notes": [
+    "استُعمل الحجم المولاري للظروف العادية.",
+    "عُدّت نسبة H₂ إلى Al 1 : 1.",
+    "لم يُقسم عدد مولات Al على 2.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 18.128-A"
+  },
+  {
+   "stem": "كم جرامًا من الألومنيوم وكم مولًا من حمض الكبريتيك تلزم لإطلاق 490.0 cm³ من الهيدروجين في الظروف القياسية؟ (Mg + H₂SO₄ → MgSO₄ + H₂ ؛ 2 Al + 3 H₂SO₄ → Al₂(SO₄)₃ + 3 H₂)\n\nHow many g aluminium and how many mol sulfuric acid is needed for evolving 490.0 cm³ standard-state hydrogen gas? (Mg + H₂SO₄ → MgSO₄ + H₂; 2 Al + 3 H₂SO₄ → Al₂(SO₄)₃ + 3 H₂)",
+   "options": [
+    "Al: 0.360 g · H₂SO₄: 0.0133 mol",
+    "Al: 0.540 g · H₂SO₄: 0.0200 mol",
+    "Al: 360 g · H₂SO₄: 20.0 mol",
+    "Al: 0.360 g · H₂SO₄: 0.0200 mol"
+   ],
+   "correct_index": 3,
+   "explanation": "$n(\\text{H}_2) = 0.4900/24.5 = 0.0200\\ \\text{mol} = n(\\text{H}_2\\text{SO}_4)$، و$n(\\text{Al}) = 0.0200\\times2/3 = 0.0133\\ \\text{mol}$ أي $0.360\\ \\text{g}$ (وتتكون $2.28\\ \\text{g}$ من الكبريتات).",
+   "distractor_notes": [
+    "استُعملت نسبة Al لحساب الحمض.",
+    "عُدّت نسبة Al إلى H₂ 1 : 1.",
+    "لم يُحوّل الحجم من cm³ إلى dm³.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 18.128-B"
+  },
+  {
+   "stem": "كم cm³ من حمض الكبريتيك تركيزه 2.00 mol/dm³ يلزم نظريًا لإذابة 1.35 g من الألومنيوم كليًا؟ (Mg + H₂SO₄ → MgSO₄ + H₂ ؛ 2 Al + 3 H₂SO₄ → Al₂(SO₄)₃ + 3 H₂)\n\nHow many cm³ 2.00 mol/dm³ sulfuric acid solution is needed in principle for completely dissolving 1.35 g aluminium? (Mg + H₂SO₄ → MgSO₄ + H₂; 2 Al + 3 H₂SO₄ → Al₂(SO₄)₃ + 3 H₂)",
+   "options": [
+    "75.0 cm³",
+    "25.0 cm³",
+    "37.5 cm³",
+    "16.7 cm³"
+   ],
+   "correct_index": 2,
+   "explanation": "من نسب المعاملات: $n(\\text{Al}) = 0.0500\\ \\text{mol}$، و$n(\\text{H}_2\\text{SO}_4) = 0.0750\\ \\text{mol}$، و$V = 0.0750/2.00 = 0.0375\\ \\text{dm}^3 = 37.5\\ \\text{cm}^3$.",
+   "distractor_notes": [
+    "ضُرب في التركيز بدل القسمة.",
+    "عُدّت النسبة 1 : 1.",
+    "",
+    "عُكست النسبة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 18.129-A"
+  },
+  {
+   "stem": "كم جرامًا من الألومنيوم تتفاعل نظريًا مع 150.0 cm³ من حمض الكبريتيك تركيزه 2.00 mol/dm³؟ (Mg + H₂SO₄ → MgSO₄ + H₂ ؛ 2 Al + 3 H₂SO₄ → Al₂(SO₄)₃ + 3 H₂)\n\nHow many g aluminium reacts in principle with 150.0 cm³ 2.00 mol/dm³ sulfuric acid solution? (Mg + H₂SO₄ → MgSO₄ + H₂; 2 Al + 3 H₂SO₄ → Al₂(SO₄)₃ + 3 H₂)",
+   "options": [
+    "5400 g",
+    "8.10 g",
+    "12.2 g",
+    "5.40 g"
+   ],
+   "correct_index": 3,
+   "explanation": "من نسب المعاملات: $n(\\text{H}_2\\text{SO}_4) = 0.300\\ \\text{mol}$، و$n(\\text{Al}) = 0.300\\times2/3 = 0.200\\ \\text{mol}$ أي $5.40\\ \\text{g}$.",
+   "distractor_notes": [
+    "لم يُحوّل الحجم إلى dm³.",
+    "عُدّت النسبة 1 : 1.",
+    "عُكست النسبة.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 18.129-B"
+  },
+  {
+   "stem": "أيهما يُطلق هيدروجينًا أكثر عند إذابته في 100.0 cm³ من حمض الكبريتيك تركيزه 1.00 mol/dm³: 4.00 g مغنيسيوم أم 4.00 g ألومنيوم؟ (Mg + H₂SO₄ → MgSO₄ + H₂ ؛ 2 Al + 3 H₂SO₄ → Al₂(SO₄)₃ + 3 H₂)\n\nDetermine whether 4.00 g magnesium or 4.00 g aluminium evolves more hydrogen gas when dissolved in 100.0 cm³ 1.00 mol/dm³ sulfuric acid solution. (Mg + H₂SO₄ → MgSO₄ + H₂; 2 Al + 3 H₂SO₄ → Al₂(SO₄)₃ + 3 H₂)",
+   "options": [
+    "الألومنيوم: 0.148 mol H₂ · Aluminium",
+    "الألومنيوم: 0.222 mol H₂ · Aluminium",
+    "متساويان: 0.100 mol H₂ لكل منهما · Equal: 0.100 mol H₂ each",
+    "المغنيسيوم: 0.167 mol H₂ · Magnesium"
+   ],
+   "correct_index": 2,
+   "explanation": "الحمض $0.100\\ \\text{mol}$. Mg: $0.167\\ \\text{mol}$ (فائض) فيعطي $0.100\\ \\text{mol}$ H₂. Al: $0.148\\ \\text{mol}$ يحتاج $0.222\\ \\text{mol}$ حمض (فائض)، فالحمض محدِّد ويعطي $0.100\\ \\text{mol}$ H₂. فهما متساويان.",
+   "distractor_notes": [
+    "عُدّت نسبة Al إلى H₂ 1 : 1، وأُهمل أن الحمض محدِّد.",
+    "لا يكفي الحمض (0.100 mol) لإذابة الألومنيوم كله.",
+    "",
+    "الحمض هو المحدِّد لا المغنيسيوم."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 18.130-A"
+  },
+  {
+   "stem": "أيهما يُطلق هيدروجينًا أكثر عند إذابته في 200.0 cm³ من حمض الكبريتيك تركيزه 2.00 mol/dm³: 8.00 g مغنيسيوم أم 8.00 g ألومنيوم؟ (Mg + H₂SO₄ → MgSO₄ + H₂ ؛ 2 Al + 3 H₂SO₄ → Al₂(SO₄)₃ + 3 H₂)\n\nDetermine whether 8.00 g magnesium or 8.00 g aluminium evolves more hydrogen gas when dissolved in 200.0 cm³ 2.00 mol/dm³ sulfuric acid solution. (Mg + H₂SO₄ → MgSO₄ + H₂; 2 Al + 3 H₂SO₄ → Al₂(SO₄)₃ + 3 H₂)",
+   "options": [
+    "متساويان: 0.400 mol لكل منهما · Equal",
+    "الألومنيوم: 0.444 mol مقابل 0.333 mol · Aluminium: 0.444 mol",
+    "المغنيسيوم: 0.333 mol مقابل 0.296 mol · Magnesium",
+    "الألومنيوم: 0.400 mol مقابل 0.333 mol · Aluminium: 0.400 vs 0.333 mol"
+   ],
+   "correct_index": 3,
+   "explanation": "الحمض $0.400\\ \\text{mol}$. Mg: $8.00/24 = 0.333\\ \\text{mol}$ (محدِّد) فيعطي $0.333\\ \\text{mol}$. Al: $0.296\\ \\text{mol}$ يحتاج $0.444\\ \\text{mol}$ حمض، فالحمض محدِّد ويعطي $0.400\\ \\text{mol}$؛ فالألومنيوم أكثر.",
+   "distractor_notes": [
+    "المغنيسيوم (0.333 mol) هو المحدِّد في تفاعله.",
+    "الألومنيوم يحتاج 0.444 mol حمض والمتوفر 0.400 mol فقط.",
+    "عُدّت نسبة Al إلى H₂ 1 : 1.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 18.130-B"
+  }
+ ]
+}
