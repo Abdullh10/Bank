@@ -56,3 +56,20 @@ def write(path, lesson_ar, questions, source=BOOK):
     with open(path, 'w', encoding='utf8') as f:
         json.dump({'meta': {'source': source + ' — ترجمة وتكييف', 'lesson': lesson_ar}, 'questions': questions}, f, ensure_ascii=False, indent=1)
     print(path, len(questions))
+
+# ---- أدوات مشتركة للدفعات اللاحقة ----
+def latex(x, n=3):
+    """رقم بصيغة LaTeX داخل $…$: 2.25\\times10^{23}."""
+    s = sci(x, n)
+    if '×10' in s:
+        m, e = s.split('×10'); e = e.translate(str.maketrans('⁰¹²³⁴⁵⁶⁷⁸⁹⁻', '0123456789-'))
+        return f'{m}\\times10^{{{e}}}'
+    return s
+
+def NQ(ref, ar, en, ans, unit, wrong, expl, level='تطبيق', diff='متوسط', kind='حساب', images=None):
+    """سؤال رقمي: ans و wrong قيم تُنسق بالوحدة (unit=None: نصوص جاهزة)."""
+    f = (lambda v: u(v, unit)) if unit is not None else (lambda v: v)
+    return Q(ar, en, f(ans), [(f(v), n) for v, n in wrong], expl, level=level, diff=diff, ref=ref, kind=kind, images=images)
+
+def choice(ref, ar, en, correct, wrong, expl, level='تحليل', diff='متوسط', kind='استنتاج', images=None):
+    return Q(ar, en, correct, wrong, expl, level=level, diff=diff, ref=ref, kind=kind, images=images)
