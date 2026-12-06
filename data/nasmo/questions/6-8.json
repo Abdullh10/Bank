@@ -1,0 +1,50 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "اختبر نفسك XIII"
+ },
+ "questions": [
+  {
+   "stem": "(1) امتُصّ 1 dm³ من غاز HCl (قياسية) في 1 dm³ من الماء المقطّر (يُهمل تغيّر الحجم). (2) تركيز محلول NaOH المشبع عند 20 °C 52.0%. (3) محلول أسيتات الصوديوم المشبع 45.4% عند 50 °C و31.7% عند 20 °C؛ بتبريد كمية منه من 50 إلى 20 °C تترسب بلورات متهدرتة وتنقص كتلة المحلول بنسبة 47.9%. ما حجم NaOH تركيزه 0.103 mol/dm³ الذي يعادل 10.00 cm³ من حمض (1)، وكتلة الصوديوم التي تذوب في 100 g ماء دون ترسب NaOH، وصيغة البلورة في (3)؟\n\n(1) 1 dm³ HCl gas (standard) is absorbed in 1 dm³ distilled water (volume change neglected). (2) Saturated NaOH solution at 20 °C is 52.0%. (3) Saturated sodium acetate solution is 45.4% at 50 °C and 31.7% at 20 °C; on cooling from 50 to 20 °C a hydrate precipitates and the solution mass decreases by 47.9%. What volume of 0.103 mol/dm³ NaOH neutralises 10.00 cm³ of acid (1), what mass of sodium dissolves in 100 g water without NaOH precipitating, and what is the hydrate formula in (3)?",
+   "options": [
+    "(1) 3.96 cm³ · (2) 41.9 g · (3) CH₃COONa·2H₂O",
+    "(1) 3.96 cm³ · (2) 62.3 g · (3) CH₃COONa·3H₂O",
+    "(1) 3.96 cm³ · (2) 42.7 g · (3) CH₃COONa·3H₂O",
+    "(1) 3.96 cm³ · (2) 41.9 g · (3) CH₃COONa·3H₂O"
+   ],
+   "correct_index": 3,
+   "explanation": "① (1) HCl $1/24.5 = 0.04082$ mol في 1 dm³ ⇒ 10 cm³ فيها 0.4082 mmol ⇒ 3.96 cm³. ② (2) $2Na + 2H_2O → 2NaOH + H_2$: من $n$ mol Na: NaOH $40n$، والمحلول $100 + 23n - n$ ⇒ $\\dfrac{40n}{100 + 22n} = 0.520$ ⇒ $n = 1.82$ ⇒ 41.9 g. ③ (3) من 100 g: تترسب 47.9 g، والباقي 52.1 g فيه 16.52 g ⇒ الملح في البلورات 28.88 g ⇒ $f = 0.603$ ⇒ $M = 136.0$ ⇒ 3.00 ≈ 3 H₂O.",
+   "distractor_notes": [
+    "بجزيئي ماء تكون نسبة الملح في البلورة 69.5% لا 60.3% المحسوبة.",
+    "عُدّ الماء 100 g ثابتًا، ونُسي الماء المستهلك في التفاعل والهيدروجين المتصاعد.",
+    "لم تُطرح كتلة H₂ المتصاعد من كتلة المحلول.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY XIII-1–3"
+  },
+  {
+   "stem": "(1) من 2.00 g من أكسالات لامائية لفلز قلوي حُضّر 250 cm³، وعويرت 10.0 cm³ منه (محمّض) بـ 9.63 cm³ من KMnO₄ 0.020 mol/dm³. (2) أُذيبت كمية مكافئة من Na₂CO₃ اللامائي في 100 cm³ من HCl تركيزه 37% (الكثافة 1.185 g/cm³)؛ خرج CO₂ كله وترسب جزء من NaCl، وبقي 100 cm³ من المحلول كثافته 1.158 g/cm³ (Cl = 35.5). ما الفلز في (1)، وكتلة NaCl المترسب وذوبانيته (g/100 g ماء) في (2)؟\n\n(1) From 2.00 g anhydrous oxalate of an alkali metal 250 cm³ is made; 10.0 cm³ (acidified) needs 9.63 cm³ 0.020 mol/dm³ KMnO₄. (2) A stoichiometric amount of anhydrous Na₂CO₃ is dissolved in 100 cm³ 37% HCl (density 1.185 g/cm³); all the CO₂ leaves and part of the NaCl precipitates, leaving 100 cm³ solution of density 1.158 g/cm³ (Cl = 35.5). Which metal in (1), and what mass of NaCl precipitates and what is its solubility (g/100 g water) in (2)?",
+   "options": [
+    "(1) K · (2) 39.9 g · 26.2 g",
+    "(1) Na · (2) 39.9 g · 35.5 g",
+    "(1) K · (2) 66.4 g · 3.50 g",
+    "(1) K · (2) 39.9 g · 35.5 g"
+   ],
+   "correct_index": 3,
+   "explanation": "① (1) $2MnO_4^- + 5C_2O_4^{2-} + 16H^+$: الأكسالات $= 2.5 \\times 0.1926 \\times 25 = 12.04$ mmol ⇒ $M = 166.1$ ⇒ $2M = 78.13$ ⇒ K. ② (2) HCl $= 118.5 \\times 0.37/36.5 = 1.201$ mol ⇒ Na₂CO₃ 0.6006 mol، وCO₂ 26.43 g ⇒ الكتلة $118.5 + 63.66 - 26.43 = 155.7$ g. ③ المحلول المتبقي 115.8 g ⇒ ترسب 39.9 g؛ NaCl الكلي 70.27 g ويبقى ذائبًا 30.35 g في 85.45 g ماء ⇒ 35.5 g/100 g ماء. (تكييف: في المرجع «أكسيد فلز قلوي»، والمعادلة المعطاة للأكسالات؛ فاعتُمدت الأكسالات.)",
+   "distractor_notes": [
+    "أُعطيت النسبة الكتلية بدل الذوبانية.",
+    "مع Na₂C₂O₄ (134) تكون الكمية في 2.00 g 14.9 mmol لا 12.0 mmol.",
+    "لم تُطرح كتلة CO₂ المتصاعد.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY XIII-4–5"
+  }
+ ]
+}

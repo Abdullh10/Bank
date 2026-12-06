@@ -1,0 +1,176 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "المعايرة الخلفية"
+ },
+ "questions": [
+  {
+   "stem": "في المعايرة الخلفية يُضاف محلول قياسي بزيادة، ثم يُعاير ما زاد منه بمحلول قياسي آخر. (1) أُضيف 10.00 cm³ من محلول أمونيا إلى 20.00 cm³ من HCl تركيزه 0.1120 mol/dm³، وعويرت الزيادة بـ 9.46 cm³ من NaOH تركيزه 0.0988 mol/dm³. (2) سُخّن 1.00 g من خليط NaCl وNH₄Cl مع NaOH مركّز، وامتُصّ الغاز في 100 cm³ من H₂SO₄ تركيزه 0.2500 mol/dm³، وعادل الناتجَ 33.60 cm³ من NaOH تركيزه 0.988 mol/dm³. ما تركيز الأمونيا في (1)، ونسبة NH₄Cl في (2)؟\n\nIn a back-titration a standard solution is added in excess and the excess is titrated with another standard. (1) 10.00 cm³ ammonia solution is added to 20.00 cm³ 0.1120 mol/dm³ HCl; the excess is titrated with 9.46 cm³ 0.0988 mol/dm³ NaOH. (2) 1.00 g NaCl–NH₄Cl mixture is heated with concentrated NaOH; the gas is absorbed in 100 cm³ 0.2500 mol/dm³ H₂SO₄, and the result is neutralised by 33.60 cm³ 0.988 mol/dm³ NaOH. What is the ammonia concentration in (1), and the w/w% NH₄Cl in (2)?",
+   "options": [
+    "(1) 0.1305 mol/dm³ · (2) 89.9%",
+    "(1) 0.09346 mol/dm³ · (2) 89.9%",
+    "(1) 0.3175 mol/dm³ · (2) 89.9%",
+    "(1) 0.1305 mol/dm³ · (2) 44.9%"
+   ],
+   "correct_index": 0,
+   "explanation": "① (1) HCl الكلي 2.240 mmol، والزائد = NaOH = 0.9346 mmol ⇒ NH₃ $= 1.305$ mmol ⇒ 0.1305 mol/dm³. ② (2) H⁺ الكلي $2 \\times 25.00 = 50.00$ mmol، والزائد 33.20 mmol ⇒ NH₃ 16.80 mmol. ③ NH₄Cl $\\times 53.49 = 0.8988$ g ⇒ 89.9%.",
+   "distractor_notes": [
+    "",
+    "أُعطيت كمية الحمض الزائد لا المتفاعل مع الأمونيا.",
+    "جُمعت كميتا الحمض والقاعدة بدل طرحهما.",
+    "عُدّ H₂SO₄ أحادي البروتون عند حساب الحمض الكلي."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 515"
+  },
+  {
+   "stem": "(1) أُضيف 10.00 cm³ من محلول نتريت الصوديوم إلى 20.0 cm³ من KMnO₄ تركيزه 0.0198 mol/dm³ ثم حُمّض (2MnO₄⁻ + 5NO₂⁻ + 6H⁺ → 2Mn²⁺ + 5NO₃⁻ + 3H₂O)، ثم أُضيف 20.0 cm³ من حمض أكساليك 0.0500 mol/dm³، وعويرت زيادته بـ 9.55 cm³ من KMnO₄ 0.0198 mol/dm³. (2) حُمّض 212.0 mg من كبريتيد فلز قلوي فتصاعد H₂S، وأُكسد بالبروم الناتج من 30.00 cm³ من KBrO₃ تركيزه 0.100 mol/dm³ وKBr بزيادة (BrO₃⁻ + 5Br⁻ + 6H⁺ → 3Br₂)؛ أكسد البروم الزائد KI، وعويرت اليود بـ 25.82 cm³ من Na₂S₂O₃ 0.100 mol/dm³. ما تركيز النتريت في (1)، وما الفلز القلوي في (2) (H₂S + 4Br₂ + 4H₂O → 8HBr + H₂SO₄)؟\n\n(1) 10.00 cm³ sodium nitrite solution is added to 20.0 cm³ 0.0198 mol/dm³ KMnO₄ and acidified (2MnO₄⁻ + 5NO₂⁻ + 6H⁺ → 2Mn²⁺ + 5NO₃⁻ + 3H₂O); then 20.0 cm³ 0.0500 mol/dm³ oxalic acid is added and its excess titrated with 9.55 cm³ 0.0198 mol/dm³ KMnO₄. (2) 212.0 mg of an alkali-metal sulfide is acidified; the H₂S is oxidised by bromine from 30.00 cm³ 0.100 mol/dm³ KBrO₃ and excess KBr (BrO₃⁻ + 5Br⁻ + 6H⁺ → 3Br₂); the excess bromine oxidises KI and the iodine needs 25.82 cm³ 0.100 mol/dm³ Na₂S₂O₃. What is the nitrite concentration in (1), and which alkali metal in (2) (H₂S + 4Br₂ + 4H₂O → 8HBr + H₂SO₄)?",
+   "options": [
+    "(1) 0.0463 mol/dm³ · (2) Na (Na₂S)",
+    "(1) 0.0517 mol/dm³ · (2) K (K₂S)",
+    "(1) 0.0463 mol/dm³ · (2) K (K₂S)",
+    "(1) 0.00740 mol/dm³ · (2) K (K₂S)"
+   ],
+   "correct_index": 2,
+   "explanation": "① (1) MnO₄⁻ المضاف 0.3960 mmol؛ الأكساليك 1.000 mmol زاد منه $2.5 \\times 0.1891 = 0.4727$ mmol ⇒ تفاعل 0.5273 mmol مع $0.2109$ mmol MnO₄⁻ متبقية. ② النتريت $= 2.5 \\times (0.3960 - 0.2109) = 0.4627$ mmol ⇒ 0.0463 mol/dm³. ③ (2) Br₂ الكلي 9.000 mmol والزائد $= 2.582/2 = 1.291$ mmol ⇒ H₂S $= 7.709/4 = 1.927$ mmol ⇒ $M(M_2S) = 110.0$ ⇒ $M = 39.0$ ⇒ K.",
+   "distractor_notes": [
+    "مع Na₂S (78.0) تكون الكمية 2.72 mmol لا 1.93 mmol.",
+    "طُرح KMnO₄ المعايِر الأخير مباشرة، متجاهلًا أن الأكساليك المضاف استهلك جزءًا من البرمنغنات المتبقية.",
+    "",
+    "عُكست النسبة: كل 2 MnO₄⁻ تؤكسد 5 NO₂⁻."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 516"
+  },
+  {
+   "stem": "(1) من 10.00 cm³ من خليط أسيتون وماء حُضّر 100 cm³؛ جُعلت 10.00 cm³ منه قلوية وأُضيف 25.00 cm³ من اليود 0.0500 mol/dm³ (تفاعل اليودوفورم: كل أسيتون يستهلك 3 I₂)، ثم حُمّض وعويرت اليود الزائد بـ 12.25 cm³ من Na₂S₂O₃ 0.0978 mol/dm³. (2) من 10.00 cm³ فورمالين حُضّر 100 cm³؛ عُومل 10.00 cm³ منه بـ 50.00 cm³ من اليود 0.0500 mol/dm³ في وسط قلوي (HCHO يستهلك I₂ واحدًا)، وعويرت الزائد بـ 12.00 cm³ من Na₂S₂O₃ 0.0999 mol/dm³. ما كتلة الأسيتون في العينة (1)، وتركيز الفورمالين الأصلي وكتلة HCHO في العينة (2)؟\n\n(1) From 10.00 cm³ acetone–water mixture 100 cm³ is made; 10.00 cm³ is made alkaline and 25.00 cm³ 0.0500 mol/dm³ iodine is added (iodoform reaction: each acetone uses 3 I₂); after acidifying, excess iodine needs 12.25 cm³ 0.0978 mol/dm³ Na₂S₂O₃. (2) From 10.00 cm³ formalin 100 cm³ is made; 10.00 cm³ is treated with 50.00 cm³ 0.0500 mol/dm³ iodine in alkali (HCHO uses one I₂) and the excess needs 12.00 cm³ 0.0999 mol/dm³ Na₂S₂O₃. What mass of acetone is in sample (1), and what is the original formalin concentration and mass of HCHO in sample (2)?",
+   "options": [
+    "(1) 378 mg · (2) 1.901 mol/dm³ · 570.8 mg",
+    "(1) 126 mg · (2) 1.901 mol/dm³ · 570.8 mg",
+    "(1) 10.1 mg · (2) 1.901 mol/dm³ · 570.8 mg",
+    "(1) 126 mg · (2) 0.1901 mol/dm³ · 57.08 mg"
+   ],
+   "correct_index": 1,
+   "explanation": "① (1) I₂ المضاف 1.250 mmol والزائد $= 1.198/2 = 0.5990$ mmol ⇒ استُهلك 0.6510 mmol ⇒ أسيتون 0.2170 mmol في 10 cm³. ② في 100 cm³ 2.170 mmol $\\times 58.08 = 126$ mg. ③ (2) I₂ 2.500 mmol والزائد 0.5994 mmol ⇒ HCHO 1.901 mmol في 10 cm³ ⇒ المخفف 0.1901 mol/dm³ والأصلي 1.901 mol/dm³؛ الكتلة $\\times 10 \\times 30.03 = 570.8$ mg.",
+   "distractor_notes": [
+    "عُدّ كل أسيتون مستهلِكًا I₂ واحدًا.",
+    "",
+    "عُدّ كل S₂O₃²⁻ مقابل I₂ واحد، والصحيح مولان لكل I₂.",
+    "نُسي معامل التخفيف (10 cm³ من 100 cm³)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 517"
+  },
+  {
+   "stem": "(1) من 10.0380 g من محلول حمض الفورميك حُضّر 100.0 cm³؛ جُعل 10.00 cm³ منه قلويًا وأُضيف 25.00 cm³ من KMnO₄ 0.0200 mol/dm³ (يتكوّن MnO₂)، ثم حُمّض وأُضيف 25.00 cm³ من حمض أكساليك 0.0500 mol/dm³ يختزل MnO₂ والبرمنغنات الزائدة إلى Mn²⁺، وعويرت الأكساليك الزائد بـ 6.50 cm³ من KMnO₄ 0.0200 mol/dm³. (2) من 3.45 g من خليط أسيتون وفورمالدهيد حُضّر 200 cm³، وخُفّف 10.0 cm³ منه إلى 100.0 cm³؛ أُضيف إلى 10.00 cm³ من المخفف 37.50 cm³ من اليود 0.0500 mol/dm³ في وسط قلوي، وعويرت الزائد بـ 20.00 cm³ من Na₂S₂O₃ 0.100 mol/dm³. ما النسبة الكتلية لحمض الفورميك في (1)، والنسبة المولية للفورمالدهيد في (2)؟\n\n(1) From 10.0380 g formic acid solution 100.0 cm³ is made; 10.00 cm³ is made alkaline and 25.00 cm³ 0.0200 mol/dm³ KMnO₄ is added (MnO₂ forms); after acidifying, 25.00 cm³ 0.0500 mol/dm³ oxalic acid reduces MnO₂ and excess permanganate to Mn²⁺, and the excess oxalic acid needs 6.50 cm³ 0.0200 mol/dm³ KMnO₄. (2) From 3.45 g acetone–formaldehyde mixture 200 cm³ is made and 10.0 cm³ diluted to 100.0 cm³; 10.00 cm³ of this receives 37.50 cm³ 0.0500 mol/dm³ iodine in alkali, and the excess needs 20.00 cm³ 0.100 mol/dm³ Na₂S₂O₃. What is the w/w% formic acid in (1), and the mole % formaldehyde in (2)?",
+   "options": [
+    "(1) 1.49% · (2) 9.34%",
+    "(1) 2.98% · (2) 9.34%",
+    "(1) 1.49% · (2) 5.06%",
+    "(1) 1.49% · (2) 90.7%"
+   ],
+   "correct_index": 0,
+   "explanation": "① (1) حساب الإلكترونات: KMnO₄ الكلي 0.500 mmol ينتهي Mn²⁺ ⇒ $5 \\times 0.500 = 2.50$ mmol e؛ الأكساليك المستهلك $1.250 - 2.5 \\times 0.130 = 0.9250$ mmol ⇒ 1.850 mmol e. ② HCOOH (2 e) $= (2.50 - 1.850)/2 = 0.3250$ mmol في 10 cm³ ⇒ 0.1496 g ⇒ 1.49%. ③ (2) I₂ المستهلك $1.875 - 1.000 = 0.875$ mmol في 1/200 من العينة ⇒ $a + 3b = 175.0$ mmol و$30.03a + 58.08b = 3450$ mg ⇒ $a = 5.81$، $b = 56.4$ mmol.",
+   "distractor_notes": [
+    "",
+    "عُدّ HCOOH مانحًا لإلكترون واحد بدل إلكترونين.",
+    "أُعطيت النسبة الكتلية للفورمالدهيد لا المولية.",
+    "أُعطيت النسبة المولية للأسيتون."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 518"
+  },
+  {
+   "stem": "(1) أُذيب 0.7990 g من خليط كربونات فلزين قلويين ترابيين متجاورين في 20.00 cm³ من HCl تركيزه 1.000 mol/dm³، وحُضّر 100.0 cm³، وعادل 20.00 cm³ منه 15.20 cm³ من NaOH 0.0987 mol/dm³. (2) أُذيب 0.9225 g من خليط K₂CO₃ وKHCO₃ في 10.00 cm³ من H₂SO₄ تركيزه 1.0075 mol/dm³، وحُضّر 100.0 cm³، وعادل 20.00 cm³ منه 18.50 cm³ من NaOH 0.1012 mol/dm³. (3) أُذيب 1.64 g من خليط Na₂CO₃·10H₂O وNaHCO₃ في 20.00 cm³ من HCl 2.00 mol/dm³، وخُفّف إلى 250.0 cm³، وعادل 10.00 cm³ منه 10.89 cm³ من NaOH 0.101 mol/dm³. ما الكربونتان والنسبة المولية لأولاهما في (1)، والنسبة الكتلية لـ K₂CO₃ في (2)، ولـ Na₂CO₃·10H₂O في (3)؟\n\n(1) 0.7990 g of a mixture of carbonates of two adjacent alkaline-earth metals is dissolved in 20.00 cm³ 1.000 mol/dm³ HCl, made up to 100.0 cm³, and 20.00 cm³ is neutralised by 15.20 cm³ 0.0987 mol/dm³ NaOH. (2) 0.9225 g K₂CO₃–KHCO₃ mixture is dissolved in 10.00 cm³ 1.0075 mol/dm³ H₂SO₄, made up to 100.0 cm³, and 20.00 cm³ needs 18.50 cm³ 0.1012 mol/dm³ NaOH. (3) 1.64 g Na₂CO₃·10H₂O–NaHCO₃ mixture is dissolved in 20.00 cm³ 2.00 mol/dm³ HCl, diluted to 250.0 cm³, and 10.00 cm³ needs 10.89 cm³ 0.101 mol/dm³ NaOH. Which two carbonates and the mole % of the first in (1), the w/w% K₂CO₃ in (2), and Na₂CO₃·10H₂O in (3)?",
+   "options": [
+    "(1) MgCO₃ 41.6% + CaCO₃ · (2) 38.1% · (3) 87.1%",
+    "(1) CaCO₃ 41.6% + SrCO₃ · (2) 38.1% · (3) 87.1%",
+    "(1) CaCO₃ 41.6% + SrCO₃ · (2) 61.9% · (3) 87.1%",
+    "(1) CaCO₃ 41.6% + SrCO₃ · (2) 38.1% · (3) 66.5%"
+   ],
+   "correct_index": 1,
+   "explanation": "① (1) HCl المتفاعل $20.00 - 5 \\times 1.500 = 12.50$ mmol ⇒ كربونات 6.249 mmol ⇒ متوسط $M = 127.9$ ⇒ CaCO₃ (100.1) وSrCO₃ (147.6): CaCO₃ 2.600 mmol. ② (2) H⁺ المتفاعل 10.79 mmol: $2x + y = 10.79$، $138.21x + 100.12y = 922.5$ ⇒ $x = 2.542$ mmol K₂CO₃. ③ (3) H⁺ المتفاعل 12.50 mmol: $2x + y$، $286.14x + 84.01y = 1640$ ⇒ $x = 4.992$ mmol = 1.428 g.",
+   "distractor_notes": [
+    "الكتلة المولية المتوسطة 127.9 تقع بين CaCO₃ وSrCO₃ لا بين MgCO₃ وCaCO₃.",
+    "",
+    "أُعطيت نسبة KHCO₃.",
+    "أُعطيت النسبة المولية لا الكتلية."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 519–520"
+  },
+  {
+   "stem": "خليط من MgCO₃ وCaCO₃ وBaCO₃ يُسخَّن إلى 520 °C فيتفكك MgCO₃ وحده. (1) من 1.200 g تصاعد 35.3 cm³ من CO₂ (قياسية)، ثم عُومل الباقي بـ 20.00 cm³ من HCl تركيزه 2.000 mol/dm³ وخُفّف إلى 100 cm³، وعادل 10.00 cm³ منه 19.40 cm³ من NaOH 0.1150 mol/dm³. (2) نقصت كتلة 1.4330 g إلى 1.3450 g، ثم عُومل الباقي بـ 20.00 cm³ من HCl 2.024 mol/dm³ وخُفّف إلى 200.0 cm³، وعادل 10.00 cm³ منه 10.40 cm³ من NaOH 0.0995 mol/dm³. ما النسبة الكتلية لـ BaCO₃ في كلٍّ من الخليطين؟\n\nA MgCO₃–CaCO₃–BaCO₃ mixture is heated to 520 °C, where only MgCO₃ decomposes. (1) From 1.200 g, 35.3 cm³ CO₂ (standard) evolves; the residue is treated with 20.00 cm³ 2.000 mol/dm³ HCl and diluted to 100 cm³; 10.00 cm³ needs 19.40 cm³ 0.1150 mol/dm³ NaOH. (2) 1.4330 g loses mass to 1.3450 g; the residue is treated with 20.00 cm³ 2.024 mol/dm³ HCl and diluted to 200.0 cm³; 10.00 cm³ needs 10.40 cm³ 0.0995 mol/dm³ NaOH. What is the w/w% BaCO₃ in each mixture?",
+   "options": [
+    "(1) 57.1% · (2) 62.7%",
+    "(1) 57.1% · (2) 67.2%",
+    "(1) 39.2% · (2) 67.2%",
+    "(1) 32.8% · (2) 67.2%"
+   ],
+   "correct_index": 1,
+   "explanation": "① (1) MgCO₃ $= 35.3/24.5 = 1.441$ mmol؛ H⁺ المتفاعل $40.00 - 10 \\times 2.231 = 17.69$ mmol ⇒ المولات الكلية 8.845 ⇒ Ca + Ba = 7.404 mmol. ② كتلتهما $1200 - 121.5 = 1079$ mg ⇒ BaCO₃ 3.470 mmol. ③ (2) CO₂ $= 88.0/44.01 = 2.000$ mmol MgCO₃؛ المولات الكلية 9.892 ⇒ Ca + Ba = 7.892 mmol بكتلة 1264 mg ⇒ BaCO₃ 4.879 mmol.",
+   "distractor_notes": [
+    "أُهمل MgO: عُدّت كل المولات المتفاعلة مع الحمض كربونات كالسيوم وباريوم.",
+    "",
+    "أُعطيت النسبة المولية لا الكتلية.",
+    "أُعطيت نسبة CaCO₃."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 521"
+  },
+  {
+   "stem": "(1) من 1.3650 g من خليط ماء وميثانول حُضّر 200.0 cm³؛ سُخّن 10.00 cm³ منه مع 25.00 cm³ من K₂Cr₂O₇ تركيزه 0.100 mol/dm³ (CH₃OH + Cr₂O₇²⁻ + 8H⁺ → CO₂ + 2Cr³⁺ + 6H₂O)، وخُفّف إلى 100.0 cm³، وحرّر 10.0 cm³ منه يودًا استهلك 6.81 cm³ من Na₂S₂O₃ 0.0962 mol/dm³. (2) من 0.8000 g فينول تقني حُضّر 100.0 cm³، وعُومل 20.00 cm³ منه بالبروم من 20.00 cm³ KBrO₃ تركيزه 0.0948 mol/dm³ (وKBr بزيادة)، وحرّر البروم الزائد يودًا استهلك 17.25 cm³ من Na₂S₂O₃ 0.1000 mol/dm³ (يتكوّن 2,4,6-ثلاثي بروموفينول). (3) خُلط 14.69 g من محلول Na₂CO₃ مشبع عند 20 °C مع 25.00 cm³ من HCl تركيزه 3.0025 mol/dm³، وحُضّر 250.0 cm³، وعويرت 10.00 cm³ بـ 10.50 cm³ من NaOH تقريبي 0.1 mol/dm³؛ ولمعايرة NaOH خُفّف 10.00 cm³ من HCl نفسه إلى 250.0 cm³ واحتاج 10.00 cm³ منه 12.12 cm³. ما النسبة الكتلية للميثانول في (1)، ونسبة الشوائب في (2)، وذوبانية Na₂CO₃ (g/100 g ماء) في (3)؟\n\n(1) From 1.3650 g water–methanol mixture 200.0 cm³ is made; 10.00 cm³ is heated with 25.00 cm³ 0.100 mol/dm³ K₂Cr₂O₇ (CH₃OH + Cr₂O₇²⁻ + 8H⁺ → CO₂ + 2Cr³⁺ + 6H₂O), diluted to 100.0 cm³, and 10.0 cm³ liberates iodine needing 6.81 cm³ 0.0962 mol/dm³ Na₂S₂O₃. (2) From 0.8000 g technical phenol 100.0 cm³ is made; 20.00 cm³ is treated with bromine from 20.00 cm³ 0.0948 mol/dm³ KBrO₃ (excess KBr) and the remaining bromine liberates iodine needing 17.25 cm³ 0.1000 mol/dm³ Na₂S₂O₃ (2,4,6-tribromophenol forms). (3) 14.69 g saturated Na₂CO₃ solution at 20 °C is mixed with 25.00 cm³ 3.0025 mol/dm³ HCl, made up to 250.0 cm³, and 10.00 cm³ needs 10.50 cm³ of ~0.1 mol/dm³ NaOH; to standardise the NaOH, 10.00 cm³ of the same HCl is diluted to 250.0 cm³ and 10.00 cm³ of it needs 12.12 cm³. What is the w/w% methanol in (1), the % impurity in (2), and the solubility of Na₂CO₃ (g/100 g water) in (3)?",
+   "options": [
+    "(1) 66.1% · (2) 22.3% · (3) 21.5 g",
+    "(1) 66.1% · (2) 5.39% · (3) 21.5 g",
+    "(1) 66.1% · (2) 5.39% · (3) 17.7 g",
+    "(1) 52.3% · (2) 5.39% · (3) 21.5 g"
+   ],
+   "correct_index": 1,
+   "explanation": "① (1) Cr₂O₇²⁻ الزائد $= 0.6551/6 \\times 10 = 1.092$ mmol ⇒ الميثانول 1.408 mmol في 10 cm³ ⇒ $\\times 20 \\times 32.04 = 902.3$ mg ⇒ 66.1%. ② (2) Br₂ $= 3 \\times 1.896 = 5.688$ mmol، والزائد $1.725/2 = 0.8625$ ⇒ الفينول $= 4.826/3$ mmol في 20 cm³ ⇒ 756.9 mg ⇒ الشوائب 5.39%. ③ (3) NaOH $= 1.201/12.12 = 0.09909$ mol/dm³؛ HCl الزائد $25 \\times 10.50 \\times 0.09909 = 26.01$ mmol ⇒ Na₂CO₃ 24.53 mmol = 2.600 g ⇒ 17.7% ⇒ 21.5 g/100 g ماء.",
+   "distractor_notes": [
+    "عُدّ كل S₂O₃²⁻ مقابل Br₂ واحد، والصحيح نصف مول Br₂.",
+    "",
+    "أُعطيت النسبة الكتلية للمحلول المشبع لا الذوبانية.",
+    "أُعطيت النسبة المولية لا الكتلية."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 522–523"
+  },
+  {
+   "stem": "لتعيين صيغة كربونات الرصاص القاعدية Pbₓ(CO₃)ᵧ(OH)₂، عُومل 1.55 g منها بـ 15.00 cm³ من H₂SO₄ تركيزه 1.000 mol/dm³ فتصاعد 98.0 cm³ من CO₂ (قياسية). بعد فصل الراسب خُفّف المحلول إلى 100.0 cm³، وعويرت 10.00 cm³ منه بـ 18.26 cm³ من NaOH تقريبي 0.1 mol/dm³. ولمعايرة NaOH حُضّر 100.0 cm³ من 5.00 cm³ H₂SO₄ تركيزه 1.0000 mol/dm³، واحتاج 10.00 cm³ منه 10.14 cm³ (Pb = 207). ما صيغة كربونات الرصاص القاعدية؟\n\nTo find the formula of basic lead carbonate Pbₓ(CO₃)ᵧ(OH)₂, 1.55 g is treated with 15.00 cm³ 1.000 mol/dm³ H₂SO₄ and 98.0 cm³ CO₂ (standard) evolves. After removing the precipitate the solution is diluted to 100.0 cm³ and 10.00 cm³ is titrated with 18.26 cm³ of ~0.1 mol/dm³ NaOH. To standardise the NaOH, 100.0 cm³ is made from 5.00 cm³ 1.0000 mol/dm³ H₂SO₄, and 10.00 cm³ needs 10.14 cm³ (Pb = 207). What is the formula of the basic lead(II) carbonate?",
+   "options": [
+    "Pb₅(CO₃)₃(OH)₄",
+    "Pb₂CO₃(OH)₂",
+    "PbCO₃",
+    "Pb₃(CO₃)₂(OH)₂"
+   ],
+   "correct_index": 3,
+   "explanation": "① NaOH: 10.00 cm³ فيها 0.500 mmol H₂SO₄ = 1.000 mmol H⁺ ⇒ $c = 1.000/10.14 = 0.09862$ mol/dm³. ② H⁺ الكلي 30.00 mmol، والزائد $10 \\times 18.26 \\times 0.09862 = 18.01$ ⇒ المستهلك 11.99 mmol؛ CO₃²⁻ $= 98.0/24.5 = 4.00$ mmol يستهلك 8.00 ⇒ OH⁻ 3.99 mmol. ③ Pb $= (1550 - 240.0 - 67.9)/207 = 6.00$ mmol ⇒ Pb : CO₃ : OH = 3 : 2 : 2 (والشحنة: $6 = 4 + 2$ ✓).",
+   "distractor_notes": [
+    "تعطي هذه الصيغة Pb : CO₃ = 5 : 3، والحساب يعطي 6.00 : 4.00 = 3 : 2.",
+    "تعطي هذه الصيغة نسبة CO₃ : OH = 1 : 2، والحساب يعطي 4.00 : 3.99 = 1 : 1.",
+    "تصاعد CO₂ وحده لا يفسر استهلاك الحمض الإضافي (أيونات OH⁻).",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 523"
+  }
+ ]
+}

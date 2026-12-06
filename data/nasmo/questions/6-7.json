@@ -1,0 +1,50 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "اختبر نفسك XII"
+ },
+ "questions": [
+  {
+   "stem": "يُخلط محلول CuSO₄ تركيزه 10% مع CuSO₄ اللامائي لتكوين محلول مشبع عند 50 °C (100 g ماء تذيب 33.3 g)، ثم يُبرَّد إلى 0 °C (14.3 g/100 g ماء) فتتكوّن بلورات CuSO₄·5H₂O. ما نسبة كتلة المحلول 10% إلى الملح اللامائي، ونسبة كتلة السائل إلى الصلب بعد التبريد؟\n\n10% CuSO₄ solution is mixed with anhydrous CuSO₄ to give a saturated solution at 50 °C (100 g water dissolves 33.3 g), then cooled to 0 °C (14.3 g/100 g water), forming CuSO₄·5H₂O crystals. What is the mass ratio of 10% solution to anhydrous salt, and the liquid : solid mass ratio after cooling?",
+   "options": [
+    "5.01 : 1 · سائل : صلب = 7.02 : 1",
+    "5.01 : 1 · سائل : صلب = 3.12 : 1",
+    "2.86 : 1 · سائل : صلب = 3.12 : 1",
+    "5.01 : 1 · سائل : صلب = 0.320 : 1"
+   ],
+   "correct_index": 1,
+   "explanation": "① $w_{50} = 33.3/133.3 = 0.250$: $\\dfrac{0.10a + b}{a + b} = 0.250$ ⇒ $a/b = 5.01$. ② من 100 g محلول (24.98 g ملح)، و$w_0 = 0.125$ ⇒ البلورات $\\dfrac{24.98 - 12.51}{0.639 - 0.125} = 24.3$ g. ③ السائل 75.74 g ⇒ النسبة 3.12 : 1.",
+   "distractor_notes": [
+    "عُدّ الراسب CuSO₄ لامائيًا.",
+    "",
+    "عُدّت الذوبانية 33.3 g/100 g ماء نسبة كتلية 33.3%.",
+    "عُكست النسبة (صلب : سائل)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY XII-2"
+  },
+  {
+   "stem": "(1) من 2.00 g أوليوم حُضّر 500 cm³، وعادل 10.00 cm³ منه 8.79 cm³ من NaOH 0.095 mol/dm³. (2) أُذيب 3.4460 g من خليط CaO وCaCO₃ وMgCO₃ في 100 cm³ من HCl تركيزه 2.0000 mol/dm³ فتصاعد 857.5 cm³ من CO₂ (قياسية)، وخُفّف المحلول (بعد طرد CO₂) إلى 500 cm³، وعادل 10.00 cm³ منه 24.00 cm³ من NaOH 0.100 mol/dm³ (Mg = 24.3، Ca = 40.0). ما نسبة SO₃ في الأوليوم، والنسبة الكتلية لـ MgCO₃ في الخليط؟\n\n(1) From 2.00 g oleum 500 cm³ is made; 10.00 cm³ is neutralised by 8.79 cm³ 0.095 mol/dm³ NaOH. (2) 3.4460 g CaO–CaCO₃–MgCO₃ mixture is dissolved in 100 cm³ 2.0000 mol/dm³ HCl; 857.5 cm³ CO₂ (standard) evolves; the solution (after removing CO₂) is diluted to 500 cm³ and 10.00 cm³ is neutralised by 24.00 cm³ 0.100 mol/dm³ NaOH (Mg = 24.3, Ca = 40.0). What is the w/w% SO₃ in the oleum, and the w/w% MgCO₃ in the mixture?",
+   "options": [
+    "(1) 10.6% · (2) 39.5%",
+    "(1) 89.4% · (2) 52.3%",
+    "(1) 10.6% · (2) 52.3%",
+    "(1) 10.6% · (2) 53.5%"
+   ],
+   "correct_index": 2,
+   "explanation": "① (1) H₂SO₄ المكافئ $= 0.8351/2 \\times 50 = 20.88$ mmol: $a + b = 20.88$، $98.08a + 80.06b = 2000$ ⇒ SO₃ 2.638 mmol = 211.2 mg. ② (2) CO₂ = 35.00 mmol = CaCO₃ + MgCO₃؛ HCl المتفاعل $200.0 - 50 \\times 2.400 = 80.00$ mmol ⇒ الفلزات 40.00 mmol ⇒ CaO 5.00 mmol. ③ $100.09y + 84.31z = 3165.6$ mg، $y + z = 35.00$ ⇒ MgCO₃ 21.39 mmol.",
+   "distractor_notes": [
+    "أُعطيت نسبة CaCO₃.",
+    "أُعطيت نسبة H₂SO₄.",
+    "",
+    "أُعطيت النسبة المولية لا الكتلية."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY XII-4–5"
+  }
+ ]
+}
