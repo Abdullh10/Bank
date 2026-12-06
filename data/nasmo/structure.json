@@ -1,0 +1,603 @@
+{
+ "meta": {
+  "course": 6,
+  "reference": "How to Get an A in Chemistry? — Attila Villányi",
+  "note": "برنامج «نسمو»: الفصل = جزء المرجع، والدرس = درس المرجع حسب الفهرس، ولكل درس موضوع واحد «أسئلة الدرس». رقم الجزء والدرس ثابت بعد الرفع (منه المعرف). مرجع جديد يُضاف أجزاءً جديدة بأرقام بعد 12."
+ },
+ "parts": [
+  {
+   "number": 1,
+   "title": "الكيمياء الأساسية",
+   "description": "I. Basic chemistry · How to Get an A in Chemistry? — Attila Villányi",
+   "lessons": [
+    {
+     "number": 1,
+     "title": "كمية المادة (المول)",
+     "en": "Amount of substance"
+    },
+    {
+     "number": 2,
+     "title": "الكثافة",
+     "en": "Density"
+    },
+    {
+     "number": 3,
+     "title": "قانون أفوجادرو",
+     "en": "Avogadro’s law"
+    },
+    {
+     "number": 4,
+     "title": "الحجم المولاري للغازات",
+     "en": "Molar volume of gases"
+    },
+    {
+     "number": 5,
+     "title": "الكثافة النسبية للغازات",
+     "en": "Relative density of gases"
+    },
+    {
+     "number": 6,
+     "title": "الصيغة الأولية",
+     "en": "The empirical formula"
+    },
+    {
+     "number": 7,
+     "title": "الصيغة الجزيئية",
+     "en": "The molecular formula"
+    },
+    {
+     "number": 8,
+     "title": "تركيب المحاليل: النسبة المئوية بالكتلة",
+     "en": "Composition of solutions: percentage by mass"
+    },
+    {
+     "number": 9,
+     "title": "تركيب المحاليل: النسبة المئوية بكمية المادة",
+     "en": "Composition of solutions: percentage by amount of substance"
+    },
+    {
+     "number": 10,
+     "title": "تركيب المحاليل: النسبة المئوية بالحجم",
+     "en": "Composition of solutions: percentage by volume"
+    },
+    {
+     "number": 11,
+     "title": "تركيب المحاليل: المولارية والتركيز الكتلي",
+     "en": "Composition of solutions: molarity and mass concentration"
+    },
+    {
+     "number": 12,
+     "title": "اختبر نفسك I",
+     "en": "Check yourself I"
+    },
+    {
+     "number": 13,
+     "title": "تفسير بيانات التركيز والتحويل بينها",
+     "en": "Interpreting and transforming different concentration data"
+    },
+    {
+     "number": 14,
+     "title": "المحاليل المشبعة: الذائبية",
+     "en": "Saturated solutions: solubility"
+    },
+    {
+     "number": 15,
+     "title": "خلط المحاليل",
+     "en": "Mixing of solutions"
+    },
+    {
+     "number": 16,
+     "title": "تحضير المحاليل المخففة من المركزة",
+     "en": "Preparation of diluted solutions from concentrated solutions"
+    },
+    {
+     "number": 17,
+     "title": "أثر درجة الحرارة في الذائبية",
+     "en": "The effect of temperature change on solubility"
+    },
+    {
+     "number": 18,
+     "title": "الحسابات الكيميائية بالمعادلات I",
+     "en": "The use of chemical equations in stoichiometric calculations I"
+    },
+    {
+     "number": 19,
+     "title": "الحسابات الكيميائية بالمعادلات II",
+     "en": "The use of chemical equations in stoichiometric calculations II"
+    },
+    {
+     "number": 20,
+     "title": "الحسابات الكيميائية بالمعادلات III (تفاعلات الغازات)",
+     "en": "Stoichiometric calculations III (gas reactions)"
+    },
+    {
+     "number": 21,
+     "title": "النقاوة والمردود",
+     "en": "Purity, Yield"
+    },
+    {
+     "number": 22,
+     "title": "المعادلات الكيميائية الحرارية: حرارة التفاعل",
+     "en": "Thermochemical equations — Heat of reaction"
+    },
+    {
+     "number": 23,
+     "title": "التفاعلات العكسية: الاتزان الكيميائي I",
+     "en": "Reversible reactions: chemical equilibrium I"
+    },
+    {
+     "number": 24,
+     "title": "الاتزان الكيميائي II",
+     "en": "Chemical equilibrium II"
+    },
+    {
+     "number": 25,
+     "title": "اختبر نفسك II",
+     "en": "Check yourself II"
+    },
+    {
+     "number": 26,
+     "title": "اختبر نفسك III",
+     "en": "Check yourself III"
+    }
+   ]
+  },
+  {
+   "number": 2,
+   "title": "مخاليط الغازات",
+   "description": "II-A. Gas mixtures · How to Get an A in Chemistry? — Attila Villányi",
+   "lessons": [
+    {
+     "number": 1,
+     "title": "تركيب مخاليط الغازات",
+     "en": "Composition of gas mixtures"
+    },
+    {
+     "number": 2,
+     "title": "مسائل مخاليط الغازات 1",
+     "en": "Problems (gas mixtures) 2"
+    },
+    {
+     "number": 3,
+     "title": "مسائل مخاليط الغازات 2",
+     "en": "Problems (gas mixtures) 3"
+    },
+    {
+     "number": 4,
+     "title": "مسائل مخاليط الغازات 3",
+     "en": "Problems (gas mixtures) 4A"
+    },
+    {
+     "number": 5,
+     "title": "مخاليط الغازات العضوية 1",
+     "en": "Problems (organic gas mixtures) 4B"
+    },
+    {
+     "number": 6,
+     "title": "مسائل مخاليط الغازات 4",
+     "en": "Problems (gas mixtures) 5A"
+    },
+    {
+     "number": 7,
+     "title": "مخاليط الغازات العضوية 2",
+     "en": "Problems (organic gas mixtures) 5B"
+    },
+    {
+     "number": 8,
+     "title": "مخاليط الغازات العضوية 3",
+     "en": "Problems (organic gas mixtures) 6"
+    },
+    {
+     "number": 9,
+     "title": "اتزان الغازات",
+     "en": "Gas equilibria"
+    },
+    {
+     "number": 10,
+     "title": "مسائل الغازات ومخاليطها",
+     "en": "Problems (gases, gas mixtures)"
+    },
+    {
+     "number": 11,
+     "title": "اختبر نفسك IV",
+     "en": "Check yourself IV"
+    },
+    {
+     "number": 12,
+     "title": "اختبر نفسك V",
+     "en": "Check yourself V"
+    }
+   ]
+  },
+  {
+   "number": 3,
+   "title": "صيغ المركبات العضوية",
+   "description": "II-B. Formulae of organic compounds · How to Get an A in Chemistry? — Attila Villányi",
+   "lessons": [
+    {
+     "number": 1,
+     "title": "صيغ الهيدروكربونات ومشتقاتها الهالوجينية من النسب الكتلية",
+     "en": "Formulae of hydrocarbons and halogen derivatives from mass composition"
+    },
+    {
+     "number": 2,
+     "title": "صيغ الهيدروكربونات من تفاعلات الإضافة والاستبدال",
+     "en": "Formulae of hydrocarbons from addition and substitution reactions"
+    },
+    {
+     "number": 3,
+     "title": "صيغ الهيدروكربونات من نواتج احتراقها",
+     "en": "Formulae of hydrocarbons from combustion products"
+    },
+    {
+     "number": 4,
+     "title": "صيغ هيدروكربونات مجهولة درجة التشبع",
+     "en": "Hydrocarbons of unknown saturation levels"
+    },
+    {
+     "number": 5,
+     "title": "صيغ الهيدروكربونات من كمية الأكسجين اللازمة لاحتراقها",
+     "en": "Formulae from the amount of oxygen used for combustion"
+    },
+    {
+     "number": 6,
+     "title": "الاحتراق في الهواء I",
+     "en": "Combustion in air I"
+    },
+    {
+     "number": 7,
+     "title": "الاحتراق في الهواء II",
+     "en": "Combustion in air II"
+    },
+    {
+     "number": 8,
+     "title": "صيغ المركبات العضوية المحتوية على النيتروجين والأكسجين",
+     "en": "Organic compounds containing nitrogen and oxygen"
+    },
+    {
+     "number": 9,
+     "title": "صيغ المركبات العضوية من تفاعلات مجموعاتها الوظيفية",
+     "en": "Formulae from reactions of functional groups"
+    },
+    {
+     "number": 10,
+     "title": "اختبر نفسك VI",
+     "en": "Check yourself VI"
+    },
+    {
+     "number": 11,
+     "title": "اختبر نفسك VII",
+     "en": "Check yourself VII"
+    }
+   ]
+  },
+  {
+   "number": 4,
+   "title": "المخاليط",
+   "description": "II-C. Mixtures · How to Get an A in Chemistry? — Attila Villányi",
+   "lessons": [
+    {
+     "number": 1,
+     "title": "مسائل عامة 1",
+     "en": "General problems 1"
+    },
+    {
+     "number": 2,
+     "title": "مسائل عامة 2",
+     "en": "General problems 2"
+    },
+    {
+     "number": 3,
+     "title": "مخاليط من مركبين: مركبات عضوية",
+     "en": "Mixtures with two compounds: organic"
+    },
+    {
+     "number": 4,
+     "title": "مخاليط من مركبين: مركبات غير عضوية",
+     "en": "Mixtures with two compounds: inorganic"
+    },
+    {
+     "number": 5,
+     "title": "مخاليط من أكثر من مركبين: مركبات عضوية",
+     "en": "Mixtures with more than two compounds: organic"
+    },
+    {
+     "number": 6,
+     "title": "مخاليط من أكثر من مركبين: مركبات غير عضوية",
+     "en": "Mixtures with more than two compounds: inorganic"
+    },
+    {
+     "number": 7,
+     "title": "مسائل المركبات غير العضوية",
+     "en": "Problems (inorganic compounds)"
+    },
+    {
+     "number": 8,
+     "title": "اختبر نفسك VIII",
+     "en": "Check yourself VIII"
+    },
+    {
+     "number": 9,
+     "title": "اختبر نفسك IX",
+     "en": "Check yourself IX"
+    }
+   ]
+  },
+  {
+   "number": 5,
+   "title": "الكيمياء الحرارية",
+   "description": "II-D. Thermochemistry · How to Get an A in Chemistry? — Attila Villányi",
+   "lessons": [
+    {
+     "number": 1,
+     "title": "حرارة التكوين",
+     "en": "Heat of formation"
+    },
+    {
+     "number": 2,
+     "title": "حرارة التفاعل",
+     "en": "Heat of reaction"
+    },
+    {
+     "number": 3,
+     "title": "حرارة التفاعل في المسائل الحسابية",
+     "en": "Heat of reaction in stoichiometric problems"
+    },
+    {
+     "number": 4,
+     "title": "العمليات الدورية",
+     "en": "Cyclic processes"
+    },
+    {
+     "number": 5,
+     "title": "اختبر نفسك X",
+     "en": "Check yourself X"
+    },
+    {
+     "number": 6,
+     "title": "اختبر نفسك XI",
+     "en": "Check yourself XI"
+    }
+   ]
+  },
+  {
+   "number": 6,
+   "title": "المحاليل",
+   "description": "II-E. Solutions · How to Get an A in Chemistry? — Attila Villányi",
+   "lessons": [
+    {
+     "number": 1,
+     "title": "مراجعة",
+     "en": "Recapitulation"
+    },
+    {
+     "number": 2,
+     "title": "الأملاح المتهدرتة",
+     "en": "Crystal hydrates"
+    },
+    {
+     "number": 3,
+     "title": "تطبيقات النسبة المئوية بالكتلة",
+     "en": "Applying the percentage by mass composition of solutions"
+    },
+    {
+     "number": 4,
+     "title": "تطبيقات المولارية",
+     "en": "Applying the molarity of solutions"
+    },
+    {
+     "number": 5,
+     "title": "التحليل الحجمي: المعايرة",
+     "en": "Volume analysis of solutions: titrations"
+    },
+    {
+     "number": 6,
+     "title": "المعايرة الخلفية",
+     "en": "Back-titrations"
+    },
+    {
+     "number": 7,
+     "title": "اختبر نفسك XII",
+     "en": "Check yourself XII"
+    },
+    {
+     "number": 8,
+     "title": "اختبر نفسك XIII",
+     "en": "Check yourself XIII"
+    }
+   ]
+  },
+  {
+   "number": 7,
+   "title": "الكيمياء الكهربائية",
+   "description": "II-F. Electrochemistry · How to Get an A in Chemistry? — Attila Villányi",
+   "lessons": [
+    {
+     "number": 1,
+     "title": "الخلايا الجلفانية (جهد القطب القياسي)",
+     "en": "Galvanic cells (standard electrode potential)"
+    },
+    {
+     "number": 2,
+     "title": "اتجاه تفاعلات الأكسدة والاختزال من الجهود القياسية I",
+     "en": "Directions of redox reactions from standard potentials I"
+    },
+    {
+     "number": 3,
+     "title": "اتجاه تفاعلات الأكسدة والاختزال II",
+     "en": "Directions of redox reactions II"
+    },
+    {
+     "number": 4,
+     "title": "التحليل الكهربائي",
+     "en": "Electrolysis"
+    },
+    {
+     "number": 5,
+     "title": "قانونا فاراداي",
+     "en": "Faraday’s laws"
+    }
+   ]
+  },
+  {
+   "number": 8,
+   "title": "قوانين الغازات",
+   "description": "II-G. Gas laws · How to Get an A in Chemistry? — Attila Villányi",
+   "lessons": [
+    {
+     "number": 1,
+     "title": "قوانين الغازات",
+     "en": "Gas laws"
+    },
+    {
+     "number": 2,
+     "title": "الضغط ودرجة الحرارة والحجم وكمية الغاز",
+     "en": "Pressure, temperature, volume and amount of gases"
+    },
+    {
+     "number": 3,
+     "title": "القانون الجامع للغازات",
+     "en": "Combining the gas laws"
+    },
+    {
+     "number": 4,
+     "title": "تركيب مخاليط الغازات: الضغط الجزئي",
+     "en": "Composition of gas mixtures — Partial pressure"
+    },
+    {
+     "number": 5,
+     "title": "اختبر نفسك XIV",
+     "en": "Check yourself XIV"
+    },
+    {
+     "number": 6,
+     "title": "اختبر نفسك XV",
+     "en": "Check yourself XV"
+    }
+   ]
+  },
+  {
+   "number": 9,
+   "title": "الاتزان المتجانس: الغازات",
+   "description": "III-A. Homogeneous equilibria — Gases · How to Get an A in Chemistry? — Attila Villányi",
+   "lessons": [
+    {
+     "number": 1,
+     "title": "الاتزان الكيميائي والإخلال به I",
+     "en": "Chemical equilibrium and its violation I"
+    },
+    {
+     "number": 2,
+     "title": "الاتزان الكيميائي والإخلال به II",
+     "en": "Chemical equilibrium and its violation II"
+    },
+    {
+     "number": 3,
+     "title": "وصف اتزان الغازات بالضغوط الجزئية",
+     "en": "Characterizing gas equilibria with partial pressures"
+    }
+   ]
+  },
+  {
+   "number": 10,
+   "title": "اتزان الأحماض والقواعد",
+   "description": "III-B. Acid–base equilibria · How to Get an A in Chemistry? — Attila Villányi",
+   "lessons": [
+    {
+     "number": 1,
+     "title": "الرقم الهيدروجيني pH للمحاليل المائية",
+     "en": "The pH of aqueous solutions"
+    },
+    {
+     "number": 2,
+     "title": "pH المحاليل القاعدية: التأين الذاتي للماء",
+     "en": "pH of alkaline solutions — autoprotolysis of water"
+    },
+    {
+     "number": 3,
+     "title": "تفاعلات الأحماض والقواعد القوية",
+     "en": "Reactions of strong acids and strong bases"
+    },
+    {
+     "number": 4,
+     "title": "اختبر نفسك XVI",
+     "en": "Check yourself XVI"
+    },
+    {
+     "number": 5,
+     "title": "اختبر نفسك XVII",
+     "en": "Check yourself XVII"
+    },
+    {
+     "number": 6,
+     "title": "الأحماض والقواعد الضعيفة",
+     "en": "Weak acids and bases"
+    },
+    {
+     "number": 7,
+     "title": "تداخل اتزانات الأحماض والقواعد: الأحماض متعددة البروتون",
+     "en": "Polyprotic acids"
+    },
+    {
+     "number": 8,
+     "title": "تميؤ الأملاح",
+     "en": "Hydrolysis of salts"
+    },
+    {
+     "number": 9,
+     "title": "المحاليل المنظمة",
+     "en": "Buffer solutions"
+    },
+    {
+     "number": 10,
+     "title": "مسائل عامة",
+     "en": "General problems"
+    }
+   ]
+  },
+  {
+   "number": 11,
+   "title": "الاتزان غير المتجانس",
+   "description": "III-C. Heterogeneous equilibria · How to Get an A in Chemistry? — Attila Villányi",
+   "lessons": [
+    {
+     "number": 1,
+     "title": "حاصل الإذابة",
+     "en": "The solubility product"
+    },
+    {
+     "number": 2,
+     "title": "هل يتكون راسب؟",
+     "en": "Precipitates or not?"
+    },
+    {
+     "number": 3,
+     "title": "أثر الاتزانات الأخرى في الذائبية",
+     "en": "Effect of other equilibria on solubility"
+    }
+   ]
+  },
+  {
+   "number": 12,
+   "title": "الاتزان الكهروكيميائي",
+   "description": "III-D. Electrochemical equilibria · How to Get an A in Chemistry? — Attila Villányi",
+   "lessons": [
+    {
+     "number": 1,
+     "title": "أثر التركيز في جهد القطب",
+     "en": "The effect of concentration on the electrode potential"
+    },
+    {
+     "number": 2,
+     "title": "خلايا التركيز",
+     "en": "Concentration cells"
+    },
+    {
+     "number": 3,
+     "title": "اتزان العمليات الكهروكيميائية",
+     "en": "Equilibria of electrochemical processes"
+    }
+   ]
+  }
+ ]
+}

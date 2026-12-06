@@ -1,0 +1,92 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "قانون أفوجادرو"
+ },
+ "questions": [
+  {
+   "stem": "خزانان حجم كل منهما 11.5 dm³، في أحدهما هيدروجين وفي الآخر كلور، عند 29 °C و0.458 MPa. إذا كانت كمية الهيدروجين 2.1 mol، فما كمية الكلور في الخزان الآخر؟\n\nThere are two tanks whose volume is 11.5 dm³, one containing hydrogen, the other chlorine gas, at 29 °C and 0.458 MPa. The amount of hydrogen is 2.1 mol. What is the amount of chlorine in the other tank?",
+   "options": [
+    "74.6 mol",
+    "0.059 mol",
+    "2.1 mol",
+    "4.2 mol"
+   ],
+   "correct_index": 2,
+   "explanation": "وفق قانون أفوجادرو: الحجوم المتساوية من الغازات عند درجة الحرارة والضغط نفسيهما تحتوي العدد نفسه من الجزيئات، فكمية الكلور = كمية الهيدروجين = 2.1 mol.",
+   "distractor_notes": [
+    "ضُربت في نسبة الكتل المولية (71/2)؛ قانون أفوجادرو يساوي بين أعداد الجزيئات لا الكتل.",
+    "قُسمت على نسبة الكتل المولية.",
+    "",
+    "عوملت ذرات الكلور بدل جزيئاته."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "سهل",
+   "question_kind": "مفهوم",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 3.23-A"
+  },
+  {
+   "stem": "خزانان حجم كل منهما 4.7 dm³، في أحدهما أكسجين وفي الآخر نيتروجين، عند 15 °C و0.615 MPa. ما العلاقة بين عدد جزيئات النيتروجين وعدد جزيئات الأكسجين؟\n\nThere are two tanks whose volume is 4.7 dm³, one containing oxygen, the other nitrogen gas, at 15 °C and 0.615 MPa. How does the number of nitrogen molecules compare with the number of oxygen molecules?",
+   "options": [
+    "جزيئات N₂ أكثر بنسبة 32 : 28 · N₂ more by 32 : 28",
+    "لا يمكن المقارنة دون معرفة الكتلتين · Cannot be compared",
+    "متساويان · They are equal",
+    "جزيئات O₂ أكثر بنسبة 32 : 28 · O₂ more by 32 : 28"
+   ],
+   "correct_index": 2,
+   "explanation": "الغازان في الحجم نفسه وعند درجة الحرارة والضغط نفسيهما، فوفق قانون أفوجادرو يحتويان العدد نفسه من الجزيئات.",
+   "distractor_notes": [
+    "نسبة الكتل المولية تحدد الكتلة لا عدد الجزيئات عند تساوي الحجم والظروف.",
+    "قانون أفوجادرو يكفي للمقارنة دون الكتل.",
+    "",
+    "عدد الجزيئات لا يعتمد على نوع الغاز عند تساوي الحجم والضغط ودرجة الحرارة."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "سهل",
+   "question_kind": "مفهوم",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 3.23-B"
+  },
+  {
+   "stem": "خزانان حجم كل منهما 2.3 dm³، في أحدهما هيدروجين وفي الآخر كلور، عند 17 °C و22.67 MPa. ما كتلة الكلور إذا كانت كتلة الهيدروجين في الخزان الآخر 42.0 g؟\n\nThere are two tanks whose volume is 2.3 dm³, one containing hydrogen, the other chlorine gas, at 17 °C and 22.67 MPa. What is the mass of chlorine if the mass of hydrogen in the other tank is 42.0 g?",
+   "options": [
+    "1.49 kg",
+    "0.0420 kg",
+    "1.18 kg",
+    "0.746 kg"
+   ],
+   "correct_index": 0,
+   "explanation": "$n(\\text{H}_2) = 42.0/2 = 21.0\\ \\text{mol}$ = $n(\\text{Cl}_2)$ (قانون أفوجادرو)، فكتلة الكلور $= 21.0\\times71 = 1491\\ \\text{g} \\approx 1.49\\ \\text{kg}$.",
+   "distractor_notes": [
+    "",
+    "عُدّت الكتلتان متساويتين؛ قانون أفوجادرو يساوي بين أعداد الجزيئات.",
+    "عُكست النسبة بين الكتلتين الموليتين.",
+    "استُعملت الكتلة المولية لذرة Cl (35.5) بدل جزيء Cl₂ (71)."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 3.24-A"
+  },
+  {
+   "stem": "ثلاثة خزانات متساوية الحجم فيها هيدروجين وميثان وهيليوم على الترتيب، عند درجة الحرارة والضغط نفسيهما. كتلة كل خزان فارغ 20.0 kg، وكتلة خزان الميثان 22.4 kg. كم كيلوجرامًا من الهيدروجين ومن الهيليوم في الخزانين الآخرين؟\n\nThere are three tanks of the same volume containing hydrogen, methane and helium gas respectively. The mass of the empty tanks is 20.0 kg; their temperature and pressure are the same. The mass of the tank containing methane is 22.4 kg. How many kg hydrogen and helium do the other tanks contain?",
+   "options": [
+    "H₂: 0.300 kg · He: 0.600 kg",
+    "H₂: 0.600 kg · He: 0.300 kg",
+    "H₂: 2.40 kg · He: 2.40 kg",
+    "H₂: 0.150 kg · He: 0.600 kg"
+   ],
+   "correct_index": 0,
+   "explanation": "كتلة الميثان $= 22.4 - 20.0 = 2.4\\ \\text{kg}$، فكمية المادة $= 2400/16 = 150\\ \\text{mol}$، وهي نفسها في كل خزان (قانون أفوجادرو): $m(\\text{H}_2) = 150\\times2 = 300\\ \\text{g} = 0.300\\ \\text{kg}$، و$m(\\text{He}) = 150\\times4 = 600\\ \\text{g} = 0.600\\ \\text{kg}$.",
+   "distractor_notes": [
+    "",
+    "بُدّلت الكتلتان؛ الكتلة المولية للهيليوم (4) ضعف الهيدروجين (2).",
+    "عُدّت الكتل متساوية؛ المتساوي هو كمية المادة.",
+    "استُعملت الكتلة المولية لذرة H بدل جزيء H₂."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 3.24-B"
+  }
+ ]
+}

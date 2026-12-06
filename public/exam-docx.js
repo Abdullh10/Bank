@@ -111,7 +111,11 @@ export function buildExamDocx(D, { exam, header: h, opts: o, kind, logo, letters
         // أربعة بدائل في سطر واحد تضيق أسرع من ثلاثة
         const long = options.some(x => x.length > (options.length > 3 ? 20 : 28));
         const stim = stimTable(q.stimulus);
-        out.push(p(`${i + 1}. ${q.stem}`, { bold: true, keepNext: true, after: 40 }), ...stim, ...figs(q));
+        // نص ثنائي اللغة («نسمو»): الفقرة العربية مرقمة، ثم الإنجليزية في فقرة من اليسار لليمين
+        const [ar, ...rest] = String(q.stem).split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
+        out.push(p(`${i + 1}. ${ar ?? ''}`, { bold: true, keepNext: true, after: 40 }),
+          ...rest.map(t => new Paragraph({ bidirectional: false, alignment: AlignmentType.LEFT, keepNext: true, spacing: { after: 40 },
+            children: [new TextRun({ text: plainMath(t), font: 'Calibri', size: 22 })] })), ...stim, ...figs(q));
         if (long) options.forEach((x, k) => out.push(p(`${letters[k]}) ${x}`, { keepNext: k < options.length - 1, indent: { right: 360 }, after: k < options.length - 1 ? 20 : 160 })));
         else out.push(optsRow(options), spacer(80));
       });

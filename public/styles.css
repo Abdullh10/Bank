@@ -2045,3 +2045,8 @@ td.nowrap { white-space: nowrap; }
   .paper-info .w-num { width: auto; min-width: 12mm; }
   .paper-info th { white-space: normal; }
 }
+
+/* نص سؤال ثنائي اللغة (برنامج «نسمو»): فقرة عربية ثم فقرة إنجليزية من اليسار لليمين */
+.stem-p { display: block; }
+.stem-p + .stem-p { margin-top: .45rem; }
+.stem-en { direction: ltr; text-align: left; unicode-bidi: isolate; font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; font-weight: 400; color: var(--ink-2); font-size: .94em; line-height: 1.6; }

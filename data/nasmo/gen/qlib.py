@@ -1,0 +1,58 @@
+# أدوات توليد أسئلة «نسمو»: تنسيق الأرقام والوحدات، وبناء سؤال اختيار من متعدد ثنائي اللغة.
+# كل قيمة رقمية تُحسب هنا (لا تُكتب يدويًا)، والبدائل الخاطئة مبنية على أخطاء شائعة لكل منها سبب.
+import json, math, os, random
+
+SUP = str.maketrans('0123456789-+', '⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺')
+NA = 6e23
+# الكتل المولية التقريبية المستعملة في المرجع
+M = dict(H=1, He=4, Li=7, C=12, N=14, O=16, Na=23, Mg=24, Al=27, S=32, Cl=35.5, Ar=40, Ca=40, Fe=56, Cu=63.5, Br=80, Ba=137.3, Hg=200.6)
+BOOK = 'How to Get an A in Chemistry? (Villányi)'
+
+def sig(x, n=3):
+    """تقريب إلى n أرقام معنوية نصًا (دون صيغة علمية)."""
+    if x == 0: return '0'
+    from decimal import Decimal, ROUND_HALF_UP
+    d = n - 1 - int(math.floor(math.log10(abs(x))))
+    q = Decimal(1).scaleb(-d)
+    v = Decimal(repr(x)).quantize(q, rounding=ROUND_HALF_UP)
+    return f'{v:f}' if d > 0 else str(int(v))
+
+def sci(x, n=3):
+    """صيغة علمية: 2.25×10²³ (أو رقم عادي إن كان بين 0.01 و 10000)."""
+    if 0.01 <= abs(x) < 1e4: return sig(x, n)
+    e = int(math.floor(math.log10(abs(x))))
+    m = float(sig(x / 10 ** e, n))
+    if m >= 10: m /= 10; e += 1
+    return f'{sig(m, n)}×10{str(e).translate(SUP)}'
+
+def u(x, unit, n=3, force_sci=False):
+    v = sci(x, n) if (force_sci or not (0.01 <= abs(x) < 1e4)) else sig(x, n)
+    return f'{v} {unit}'.strip()
+
+def Q(ar, en, correct, wrong, expl, level='تطبيق', diff='متوسط', ref='', kind='حساب', shuffle_seed=None, images=None):
+    """correct: نص البديل الصحيح؛ wrong: [(نص، سبب الخطأ)] ثلاثة."""
+    assert len(wrong) == 3, ar
+    opts = [(correct, '')] + list(wrong)
+    texts = [o[0] for o in opts]
+    assert len(set(texts)) == 4, ('بدائل متطابقة', texts, ar)
+    rnd = random.Random(shuffle_seed if shuffle_seed is not None else ar)
+    rnd.shuffle(opts)
+    q = {
+        'stem': f'{ar}\n\n{en}',
+        'options': [o[0] for o in opts],
+        'correct_index': [o[0] for o in opts].index(correct),
+        'explanation': expl,
+        'distractor_notes': [o[1] for o in opts],
+        'thinking_level': level,
+        'difficulty': diff,
+        'question_kind': kind,
+        'source_ref': f'{BOOK} · {ref}' if ref else BOOK,
+    }
+    if images: q['images'] = images
+    return q
+
+def write(path, lesson_ar, questions, source=BOOK):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w', encoding='utf8') as f:
+        json.dump({'meta': {'source': source + ' — ترجمة وتكييف', 'lesson': lesson_ar}, 'questions': questions}, f, ensure_ascii=False, indent=1)
+    print(path, len(questions))

@@ -1,0 +1,218 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "الكثافة النسبية للغازات"
+ },
+ "questions": [
+  {
+   "stem": "ما كثافة غاز الكلور في الظروف القياسية؟\n\nWhat is the density of chlorine gas in standard state?",
+   "options": [
+    "2.90 g/dm³",
+    "1.45 g/dm³",
+    "0.345 g/dm³",
+    "3.17 g/dm³"
+   ],
+   "correct_index": 0,
+   "explanation": "كثافة الغاز = كتلة 1 mol ÷ حجم 1 mol: $\\rho = \\dfrac{M}{V_m} = \\dfrac{71\\ \\text{g/mol}}{24.5\\ \\text{dm}^3\\text{/mol}} = 2.90\\ \\text{g/dm}^3$. (الظروف العادية: 0.101 MPa و0 °C، والحجم المولاري 22.41 dm³/mol؛ والظروف القياسية: 0.101 MPa و25 °C، والحجم المولاري 24.5 dm³/mol.)",
+   "distractor_notes": [
+    "",
+    "استُعملت كتلة الذرة بدل الجزيء الثنائي.",
+    "قُسم الحجم المولاري على الكتلة المولية (مقلوب الكثافة).",
+    "استُعمل الحجم المولاري للظروف الأخرى."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 5.35-A"
+  },
+  {
+   "stem": "ما كثافة غاز الهيدروجين في الظروف القياسية؟\n\nWhat is the density of hydrogen gas in standard state?",
+   "options": [
+    "0.0408 g/dm³",
+    "0.0892 g/dm³",
+    "0.0816 g/dm³",
+    "12.3 g/dm³"
+   ],
+   "correct_index": 2,
+   "explanation": "كثافة الغاز = كتلة 1 mol ÷ حجم 1 mol: $\\rho = \\dfrac{M}{V_m} = \\dfrac{2\\ \\text{g/mol}}{24.5\\ \\text{dm}^3\\text{/mol}} = 0.0816\\ \\text{g/dm}^3$. (الظروف العادية: 0.101 MPa و0 °C، والحجم المولاري 22.41 dm³/mol؛ والظروف القياسية: 0.101 MPa و25 °C، والحجم المولاري 24.5 dm³/mol.)",
+   "distractor_notes": [
+    "استُعملت كتلة الذرة بدل الجزيء الثنائي.",
+    "استُعمل الحجم المولاري للظروف الأخرى.",
+    "",
+    "قُسم الحجم المولاري على الكتلة المولية (مقلوب الكثافة)."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 5.35-B"
+  },
+  {
+   "stem": "ما كثافة غاز الكلور في الظروف العادية؟\n\nWhat is the density of chlorine gas in normal state?",
+   "options": [
+    "2.90 g/dm³",
+    "1.58 g/dm³",
+    "0.316 g/dm³",
+    "3.17 g/dm³"
+   ],
+   "correct_index": 3,
+   "explanation": "كثافة الغاز = كتلة 1 mol ÷ حجم 1 mol: $\\rho = \\dfrac{M}{V_m} = \\dfrac{71\\ \\text{g/mol}}{22.41\\ \\text{dm}^3\\text{/mol}} = 3.17\\ \\text{g/dm}^3$. (الظروف العادية: 0.101 MPa و0 °C، والحجم المولاري 22.41 dm³/mol؛ والظروف القياسية: 0.101 MPa و25 °C، والحجم المولاري 24.5 dm³/mol.)",
+   "distractor_notes": [
+    "استُعمل الحجم المولاري للظروف الأخرى.",
+    "استُعملت كتلة الذرة بدل الجزيء الثنائي.",
+    "قُسم الحجم المولاري على الكتلة المولية (مقلوب الكثافة).",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 5.35-C"
+  },
+  {
+   "stem": "ما كثافة غاز الهيدروجين في الظروف العادية؟\n\nWhat is the density of hydrogen gas in normal state?",
+   "options": [
+    "11.2 g/dm³",
+    "0.0892 g/dm³",
+    "0.0816 g/dm³",
+    "0.0446 g/dm³"
+   ],
+   "correct_index": 1,
+   "explanation": "كثافة الغاز = كتلة 1 mol ÷ حجم 1 mol: $\\rho = \\dfrac{M}{V_m} = \\dfrac{2\\ \\text{g/mol}}{22.41\\ \\text{dm}^3\\text{/mol}} = 0.0892\\ \\text{g/dm}^3$. (الظروف العادية: 0.101 MPa و0 °C، والحجم المولاري 22.41 dm³/mol؛ والظروف القياسية: 0.101 MPa و25 °C، والحجم المولاري 24.5 dm³/mol.)",
+   "distractor_notes": [
+    "قُسم الحجم المولاري على الكتلة المولية (مقلوب الكثافة).",
+    "",
+    "استُعمل الحجم المولاري للظروف الأخرى.",
+    "استُعملت كتلة الذرة بدل الجزيء الثنائي."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 5.35-D"
+  },
+  {
+   "stem": "ما الكثافة النسبية للكلور بالنسبة إلى الهيدروجين في الظروف القياسية، وكيف تتغير في الظروف العادية؟\n\nWhat is the relative density of chlorine referred to hydrogen in standard state, and how does it change in normal state?",
+   "options": [
+    "71 في الحالتين · 71 in both",
+    "35.5 في الحالتين · 35.5 in both states",
+    "35.5 في القياسية و32.6 في العادية · 35.5 and 32.6",
+    "0.0282 في الحالتين · 0.0282 in both"
+   ],
+   "correct_index": 1,
+   "explanation": "الكثافة النسبية $\\rho_r = \\dfrac{\\rho_1}{\\rho_2} = \\dfrac{M_1/V_m}{M_2/V_m} = \\dfrac{M_1}{M_2} = \\dfrac{71}{2} = 35.5$. يُختصر $V_m$، فلا تعتمد الكثافة النسبية على الظروف، ولا وحدة لها.",
+   "distractor_notes": [
+    "قُسمت الكتلة المولية للكلور على الكتلة الذرية للهيدروجين (1) بدل H₂ (2).",
+    "",
+    "الكثافة النسبية = نسبة الكتلتين الموليتين، ولا تعتمد على الظروف.",
+    "عُكست النسبة: المطلوب كثافة الكلور بالنسبة إلى الهيدروجين."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "متوسط",
+   "question_kind": "مفهوم",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 5.36"
+  },
+  {
+   "stem": "أي مجموعة من الغازات الآتية كلها تصلح لملء بالون يرتفع في الهواء؟ (متوسط الكتلة المولية للهواء 29 g/mol)\n\nWhich set of gases are all suitable for filling a balloon so that it flies upwards in the air? (The average molar mass of air is 29 g/mol.)",
+   "options": [
+    "H₂ و O₂ و He",
+    "H₂ و He و CO₂",
+    "He و Ar و CH₄",
+    "H₂ و He و CH₄"
+   ],
+   "correct_index": 3,
+   "explanation": "يرتفع البالون إذا كانت كثافة الغاز أقل من كثافة الهواء، أي كتلته المولية أقل من 29 g/mol: H₂ (2) وHe (4) وCH₄ (16) أخف من الهواء، أما CO₂ (44) وAr (40) وO₂ (32) فأثقل.",
+   "distractor_notes": [
+    "O₂ (32 g/mol) أثقل قليلًا من الهواء.",
+    "CO₂ (44 g/mol) أثقل من الهواء.",
+    "Ar (40 g/mol) أثقل من الهواء.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "مفهوم",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 5.37"
+  },
+  {
+   "stem": "ما الكثافة النسبية للنيتروجين بالنسبة إلى الأكسجين؟\n\nWhat is the relative density of nitrogen referred to oxygen?",
+   "options": [
+    "0.875 g/dm³",
+    "1.75",
+    "1.14",
+    "0.875"
+   ],
+   "correct_index": 3,
+   "explanation": "$\\rho_r = \\dfrac{M(\\text{N}_2)}{M(\\text{O}_2)} = \\dfrac{28}{32} = 0.875$ (بلا وحدة).",
+   "distractor_notes": [
+    "الكثافة النسبية نسبة بلا وحدة.",
+    "استُعملت كتلتا ذرتين مختلفتين في البسط والمقام.",
+    "عُكست النسبة: المطلوب النيتروجين بالنسبة إلى الأكسجين.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 5.38-A"
+  },
+  {
+   "stem": "ما الكثافة النسبية لغاز ثاني أكسيد الكربون بالنسبة إلى الهيليوم؟\n\nWhat is the relative density of carbon dioxide gas referred to helium?",
+   "options": [
+    "3.00",
+    "0.0909",
+    "11.0",
+    "5.50"
+   ],
+   "correct_index": 2,
+   "explanation": "$\\rho_r = \\dfrac{M(\\text{CO}_2)}{M(\\text{He})} = \\dfrac{44}{4} = 11.0$؛ الهيليوم غاز أحادي الذرة.",
+   "distractor_notes": [
+    "استُعملت كتلة الكربون (12) بدل CO₂ (44).",
+    "عُكست النسبة.",
+    "",
+    "عومل الهيليوم كأنه ثنائي الذرة (8 g/mol)."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 5.38-B"
+  },
+  {
+   "stem": "ما الكتلة المولية لغاز كثافته النسبية بالنسبة إلى النيتروجين 1.143؟\n\nDetermine the molar mass of the gas whose relative density referred to nitrogen is 1.143.",
+   "options": [
+    "24.5 g/mol",
+    "33.1 g/mol",
+    "16.0 g/mol",
+    "32.0 g/mol"
+   ],
+   "correct_index": 3,
+   "explanation": "$M = \\rho_r\\times M(\\text{N}_2) = 1.143\\times28 = 32.0\\ \\text{g/mol}$ (قد يكون الأكسجين O₂).",
+   "distractor_notes": [
+    "قُسمت الكتلة المولية للنيتروجين على الكثافة النسبية بدل الضرب.",
+    "استُعمل متوسط الكتلة المولية للهواء بدل النيتروجين.",
+    "استُعملت الكتلة الذرية للنيتروجين (14) بدل N₂ (28).",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 5.39-A"
+  },
+  {
+   "stem": "كم ذرة في جزيء الكبريت عند درجة الحرارة التي تكون فيها الكثافة النسبية لبخار الكبريت بالنسبة إلى الهواء 2.21؟\n\nHow many atoms do sulfur molecules contain at the temperature where the relative density of sulfur vapor referred to air is 2.21?",
+   "options": [
+    "1 (S)",
+    "8 (S₈)",
+    "4 (S₄)",
+    "2 (S₂)"
+   ],
+   "correct_index": 3,
+   "explanation": "$M = 2.21\\times29 = 64.1\\ \\text{g/mol}$، وعدد الذرات $= 64.1/32 \\approx 2$؛ فالبخار عند هذه الدرجة جزيئات S₂.",
+   "distractor_notes": [
+    "الكتلة المولية 64 g/mol ضعف الكتلة الذرية للكبريت (32).",
+    "S₈ هي صيغة الكبريت الصلب؛ الكتلة المولية للبخار هنا 64 g/mol فقط.",
+    "S₄ كتلته المولية 128 g/mol لا 64.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 5.39-B"
+  }
+ ]
+}
