@@ -1,0 +1,231 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "مخاليط من مركبين: مركبات غير عضوية"
+ },
+ "questions": [
+  {
+   "stem": "(1) سبيكة ألومنيوم–مغنيسيوم كميتها 13.5 mmol تطلق 17.0 mmol من H₂ مع حمض الهيدروكلوريك. (2) خليط هيدريد الكالسيوم وهيدريد الصوديوم كميته 3.45 mol يطلق 4.00 mol من H₂ مع الماء. (3) 668.0 mg من خليط ليثيوم–كالسيوم يطلق مع الماء 441.0 cm³ من H₂ (قياسية؛ Li = 7.0، Ca = 40.0). (4) 1.00 g من سبيكة خارصين–ألومنيوم تطلق 538.0 cm³ من H₂ (عادية) مع HCl. ما كمية الألومنيوم في (1)، وكمية NaH في (2)، والنسبة المولية لـ Li في (3) ولـ Zn في (4)؟\n\n(1) 13.5 mmol aluminium–magnesium alloy evolves 17.0 mmol hydrogen from hydrochloric acid. (2) 3.45 mol calcium hydride–sodium hydride mixture evolves 4.00 mol hydrogen from water. (3) 668.0 mg lithium–calcium mixture evolves 441.0 cm³ hydrogen in water (standard; Li = 7.0, Ca = 40.0). (4) 1.00 g zinc–aluminium alloy evolves 538.0 cm³ hydrogen (normal) from HCl. What amount of Al is in (1), of NaH in (2), and what is the n/n% of Li in (3) and of Zn in (4)?",
+   "options": [
+    "(1) 7.0 mmol · (2) 1.73 mol · (3) 20.0% · (4) 59.9%",
+    "(1) 7.0 mmol · (2) 2.90 mol · (3) 4.19% · (4) 78.4%",
+    "(1) 7.0 mmol · (2) 2.90 mol · (3) 20.0% · (4) 59.9%",
+    "(1) 6.5 mmol · (2) 0.55 mol · (3) 80.0% · (4) 40.1%"
+   ],
+   "correct_index": 2,
+   "explanation": "① (1) $a + b = 13.5$ و$1.5a + b = 17.0$ (Al يعطي 1.5 H₂) ⇒ Al 7.0 mmol. (2) CaH₂ + 2 H₂O → 2 H₂: $2a + b = 4.00$، $a + b = 3.45$ ⇒ CaH₂ 0.55، NaH 2.90 mol. ② (3) H₂ $= 0.4410/24.5 = 0.0180$: $0.5a + b = 0.0180$، $7a + 40b = 0.668$ ⇒ Li 0.00400، Ca 0.0160 mol ⇒ Li 20.0%. ③ (4) H₂ $= 0.538/22.41 = 0.0240$: $a + 1.5b$، $65.4a + 27b = 1.00$ ⇒ Zn 0.0120 mol ⇒ 59.9%.",
+   "distractor_notes": [
+    "في (2) افتُرض تساوي كميتي الهيدريدين دون حل المعادلتين.",
+    "في (3) و(4) أُعطيت النسبة الكتلية لا المولية.",
+    "",
+    "بُدّل المكوّنان في كل حالة."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 371, 378"
+  },
+  {
+   "stem": "من حجم الغاز الناتج نعرف الكمية الكلية للخليط: (1) 2.80 g خارصين–مغنيسيوم تطلق 2.018 dm³ من H₂ (قياسية) مع HCl. (2) 1.60 g بوتاسيوم–صوديوم تطلق 640.3 cm³ من H₂ (عادية) مع الماء. (3) 4.76 g كربونات الكالسيوم–كربونات المغنيسيوم تطلق 1.225 dm³ من CO₂ (قياسية) مع HCl. (4) 2.26 g هيدروجين كربونات الصوديوم–كربونات الصوديوم تطلق 557.0 cm³ من CO₂ (قياسية). ما النسبة الكتلية للمكوّن الأول في كل خليط؟\n\nThe gas volume gives the total amount of the mixture: (1) 2.80 g zinc–magnesium evolves 2.018 dm³ H₂ (standard) with HCl. (2) 1.60 g potassium–sodium evolves 640.3 cm³ H₂ (normal) from water. (3) 4.76 g calcium carbonate–magnesium carbonate evolves 1.225 dm³ CO₂ (standard) with HCl. (4) 2.26 g sodium hydrogen carbonate–sodium carbonate evolves 557.0 cm³ CO₂ (standard). What is the w/w% of the first-named component in each mixture?",
+   "options": [
+    "(1) 34.8% · (2) 43.4% · (3) 72.5% · (4) 25.3%",
+    "(1) 54.6% · (2) 56.6% · (3) 27.5% · (4) 74.7%",
+    "(1) 23.6% · (2) 31.1% · (3) 69.0% · (4) 30.0%",
+    "(1) 45.4% · (2) 43.4% · (3) 72.5% · (4) 25.3%"
+   ],
+   "correct_index": 3,
+   "explanation": "① (1) $n = 2.018/24.5 = 0.0824$ ⇒ $\\bar{M} = 34.0$؛ $65.4a + 24.3b = 2.80$ ⇒ Zn 45.4%. (2) كل فلز قلوي يعطي ½ H₂ ⇒ $n = 2(0.6403/22.41) = 0.0571$ ⇒ $\\bar{M} = 28.0$ ⇒ K 43.4%. ② (3) كل كربونات تعطي CO₂ واحدًا ⇒ $n = 0.0500$ ⇒ CaCO₃ 72.5%. ③ (4) NaHCO₃ وNa₂CO₃ يعطي كل منهما CO₂ واحدًا ⇒ $n = 0.0227$؛ $84a + 106b = 2.26$ ⇒ NaHCO₃ 25.3%.",
+   "distractor_notes": [
+    "في (1) استُعمل الحجم المولي العادي 22.41 بدل القياسي 24.5.",
+    "أُعطيت نسبة المكوّن الثاني.",
+    "هذه النسب المولية لا الكتلية.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 372"
+  },
+  {
+   "stem": "يلخّص الجدول ثلاث تجارب على خلائط هاليدات بوتاسيوم وصوديوم (K = 39.1، Cl = 35.5، Br = 79.9، Ag = 107.9، Na = 23.0، S = 32.1). ما النسبة المولية لـ KCl في كل خليط، والنسبة الكتلية لـ K₂SO₄ في ناتج (3)؟\n\nThe table summarises three experiments on potassium/sodium halide mixtures (K = 39.1, Cl = 35.5, Br = 79.9, Ag = 107.9, Na = 23.0, S = 32.1). What is the n/n% of KCl in each mixture, and the w/w% of K₂SO₄ in the product of (3)?",
+   "options": [
+    "(1) 28.3% · (2) 70.8% · (3) 71.0% · K₂SO₄ 66.6%",
+    "(1) 71.7% · (2) 29.2% · (3) 29.0% · K₂SO₄ 33.4%",
+    "(1) 61.4% · (2) 34.5% · (3) 34.3% · K₂SO₄ 34.3%",
+    "(1) 71.7% · (2) 34.5% · (3) 29.0% · K₂SO₄ 33.4%"
+   ],
+   "correct_index": 1,
+   "explanation": "① (1) $n(\\text{K}) = 2 \\times 3.00/174.3 = 0.0344$ = كمية الهاليدات؛ $74.6a + 119.0b = 3.00$ ⇒ KCl 71.7%. ② (2) AgCl $= 5.74/143.4 = 0.0400$؛ $74.6a + 58.5b = 2.53$ ⇒ KCl 29.2%. ③ (3) كل مول هاليد يزيد كتلته $48.05 - 35.5 = 12.55$ g عند تحوّله إلى نصف مول كبريتات ⇒ $n = 0.298/12.55 = 0.0237$ ⇒ KCl 29.0%؛ K₂SO₄ $= 0.00344 \\times 174.3 = 0.600$ g ⇒ 33.4%.",
+   "distractor_notes": [
+    "أُعطيت نسبة المكوّن الآخر.",
+    "",
+    "أُعطيت النسب الكتلية، وافتُرض أن نسبة K₂SO₄ في الناتج تساوي نسبة KCl في الأصل.",
+    "في (2) أُعطيت النسبة الكتلية لـ KCl بدل المولية."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 373, 379-A",
+   "stimulus": {
+    "headers": [
+     "التجربة / Experiment",
+     "الخليط / Mixture",
+     "المعالجة / Treatment",
+     "الناتج / Product"
+    ],
+    "rows": [
+     [
+      "(1)",
+      "KCl + KBr, 3.00 g",
+      "conc. H₂SO₄, heat",
+      "K₂SO₄ 3.00 g"
+     ],
+     [
+      "(2)",
+      "KCl + NaCl, 2.53 g",
+      "excess AgNO₃",
+      "AgCl 5.74 g"
+     ],
+     [
+      "(3)",
+      "KCl + NaCl, 1.5000 g",
+      "conc. H₂SO₄, heat",
+      "K₂SO₄ + Na₂SO₄ 1.7980 g"
+     ]
+    ]
+   }
+  },
+  {
+   "stem": "(1) عند حرق خليط كالسيوم–مغنيسيوم تزداد كتلة الصلب بنسبة 56.7%. (2) يبيّن الشكل كتلة المتبقي بعد تسخين خليط CaCO₃–MgCO₃ حتى ثبات الكتلة بدلالة نسبة CaCO₃؛ وُجد أن المتبقي 49.0% من الأصل. (3) خليط CuCl₂–CuSO₄ لا مائي رُسّب نحاسه بهيدروكسيد الصوديوم ثم سُخّن الراسب حتى ثبات الكتلة، فكان الصلب الأسود 54.8% من كتلة الأصل. ما النسبة الكتلية للمكوّن الأول في كل خليط؟\n\n(1) When a calcium–magnesium mixture burns, the mass of the solid increases by 56.7%. (2) The figure shows the residue after heating a CaCO₃–MgCO₃ mixture to constant mass versus its CaCO₃ content; the residue was 49.0% of the original. (3) The copper in an anhydrous CuCl₂–CuSO₄ mixture was precipitated with NaOH and heated to constant mass; the black solid was 54.8% of the original mass. What is the w/w% of the first-named component in each mixture?",
+   "options": [
+    "(1) Ca 35.2% · (2) CaCO₃ 38.8% · (3) CuCl₂ 53.7%",
+    "(1) Ca 64.8% · (2) CaCO₃ 85.5% · (3) CuCl₂ 46.3%",
+    "(1) Ca 24.8% · (2) CaCO₃ 12.5% · (3) CuCl₂ 57.9%",
+    "(1) Ca 35.2% · (2) CaCO₃ 14.5% · (3) CuCl₂ 53.7%"
+   ],
+   "correct_index": 3,
+   "explanation": "① لكل 1.00 g: (1) O المضاف $0.567/16 = 0.0354$ mol = كمية الفلزين؛ $40.1a + 24.3b = 1.00$ ⇒ Ca 35.2%. ② (2) CO₂ المنطلق $0.510/44.0 = 0.0116$ mol = كمية الكربونات ⇒ CaCO₃ 14.5% (يوافق قراءة الشكل عند 49%). ③ (3) CuO $0.548/79.5 = 0.00689$ mol = كمية Cu؛ $134.5a + 159.6b = 1.00$ ⇒ CuCl₂ 53.7%.",
+   "distractor_notes": [
+    "في (2) عُدّت 49.0% كتلة CO₂ المنطلق، والصحيح أنها المتبقي فالمنطلق 51.0%.",
+    "أُعطيت نسبة المكوّن الثاني.",
+    "هذه النسب المولية لا الكتلية.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 374, 375-C",
+   "images": [
+    {
+     "src": "qimg/nasmo/4-04-carbonate-residue.png",
+     "alt": "خط مستقيم يبين نسبة المتبقي بعد التسخين من نحو 47.8% عند صفر كربونات كالسيوم إلى نحو 56% عند 100%"
+    }
+   ]
+  },
+  {
+   "stem": "(1) أُذيب 2.50 g من خليط FeCl₂–FeCl₃ لا مائي في الماء، ورُسّب الحديد كله بهيدروكسيد الصوديوم، ثم عولج الراسب بفوق أكسيد الهيدروجين حتى توقّف تغيّر اللون، ورُشّح وسُخّن حتى ثبات الكتلة، فنتج 1.33 g من صلب بنّي محمر. (2) أُذيب 5.37 g من خليط BaO–BaCO₃ في فائض من حمض النيتريك، ثم رُسّب بحمض الكبريتيك 7.06 g (Ba = 137.3). ما تركيب الخليطين الأصليين؟\n\n(1) 2.50 g anhydrous FeCl₂–FeCl₃ was dissolved in water; all the iron was precipitated with NaOH, then treated with H₂O₂ until no colour change, filtered and heated to constant mass: 1.33 g reddish-brown solid. (2) 5.37 g BaO–BaCO₃ was dissolved in excess nitric acid, then 7.06 g precipitate was deposited with sulphuric acid (Ba = 137.3). What is the composition of the original mixtures?",
+   "options": [
+    "(1) FeCl₂ 76.9% n/n · 72.3% w/w · (2) BaO 44.9% n/n · 38.8% w/w",
+    "(1) FeCl₂ 29.1% n/n · 34.5% w/w · (2) BaO 38.8% n/n · 44.9% w/w",
+    "(1) FeCl₂ 65.5% n/n · 70.9% w/w · (2) BaO 55.1% n/n · 61.2% w/w",
+    "(1) FeCl₂ 34.5% n/n · 29.1% w/w · (2) BaO 44.9% n/n · 38.8% w/w"
+   ],
+   "correct_index": 3,
+   "explanation": "① (1) الصلب البني Fe₂O₃: $1.33/159.6 = 0.00833$ mol ⇒ Fe $= 0.0167$ mol؛ $126.8a + 162.2b = 2.50$ ⇒ FeCl₂ 0.00574، FeCl₃ 0.0109 mol. ② (2) الراسب BaSO₄: $7.06/233.4 = 0.0302$ mol = كمية الباريوم؛ $153.3a + 197.3b = 5.37$ ⇒ BaO 0.0136، BaCO₃ 0.0167 mol. ③ الحمض يذيب BaO وBaCO₃ معًا (مع انطلاق CO₂)، فكل الباريوم ينتهي في BaSO₄.",
+   "distractor_notes": [
+    "في (1) عُدّ الصلب الناتج FeO، والأكسدة بـ H₂O₂ تجعل الحديد كله Fe(III) فالناتج Fe₂O₃.",
+    "بُدّلت النسبة المولية بالكتلية.",
+    "أُعطيت نسبة المكوّن الثاني.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 375-A, 375-B"
+  },
+  {
+   "stem": "نسبة عنصر واحد في خليط من مركّبين تكفي لتحديد تركيبه: (1) الكلور في خليط KCl–NaCl ‏50.94%. (2) الصوديوم في خليط NaCl–NaBr ‏24.44%. (3) الأكسجين في خليط MgO–Al₂O₃ ‏46.75%. (4) الكلور في خليط MgCl₂–AlCl₃ ‏76.48% (كلها بالكتلة). ما النسبة المولية للمكوّن الأول في كل خليط؟\n\nThe content of one element fixes the composition of a two-component mixture: (1) chloride in KCl–NaCl is 50.94%; (2) sodium in NaCl–NaBr is 24.44%; (3) oxygen in MgO–Al₂O₃ is 46.75%; (4) chlorine in MgCl₂–AlCl₃ is 76.48% (all w/w%). What is the n/n% of the first-named component in each mixture?",
+   "options": [
+    "(1) 69.5% · (2) 19.8% · (3) 4.20% · (4) 62.5%",
+    "(1) 74.4% · (2) 12.3% · (3) 4.20% · (4) 62.5%",
+    "(1) 30.5% · (2) 80.2% · (3) 90.0% · (4) 30.0%",
+    "(1) 69.5% · (2) 19.8% · (3) 9.98% · (4) 70.0%"
+   ],
+   "correct_index": 3,
+   "explanation": "① لكل 100 g: (1) Cl $= 50.94/35.5 = 1.435$ mol = كمية الملحين؛ $74.6a + 58.5b = 100$. (2) Na $= 24.44/23.0 = 1.063$ mol؛ $58.5a + 102.9b = 100$. ② (3) O $= 46.75/16 = 2.922$ mol $= a + 3b$؛ $40.3a + 102.0b = 100$. ③ (4) Cl $= 76.48/35.5 = 2.154$ mol $= 2a + 3b$؛ $95.3a + 133.5b = 100$.",
+   "distractor_notes": [
+    "في (3) و(4) أُعطيت النسبة الكتلية بدل المولية.",
+    "هذه النسب الكتلية لا المولية.",
+    "أُعطيت نسبة المكوّن الثاني.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 376–377"
+  },
+  {
+   "stem": "(1) أُذيب 0.88 g من خليط CaCO₃–MgCO₃ في حمض الهيدروكلوريك ثم رُكّز المحلول، فنتج 2.07 g من بلورات مائية (كل كلوريد يتبلور مع 6 H₂O). (2) رُسّبت هاليدات 5.00 g من خليط BaCl₂–KBr فنتج 7.50 g من هاليدات الفضة. (3) خليط حديد–خارصين يعطي مع فائض الكبريت 2.34 g من الكبريتيدات (FeS، ZnS)، وتعطي العينة نفسها بالحرق في الأكسجين 2.02 g من الأكاسيد (Fe₂O₃، ZnO). ما النسبة المولية للمكوّن الأول في (1) و(2)، وكتلة الخليط في (3)؟\n\n(1) 0.88 g CaCO₃–MgCO₃ was dissolved in hydrochloric acid and the solution condensed: 2.07 g hydrated product (each chloride crystallises with 6 H₂O). (2) All halide ions from 5.00 g BaCl₂–KBr gave 7.50 g silver halide. (3) An iron–zinc mixture gives 2.34 g sulphides (FeS, ZnS) with excess sulphur; the same sample gives 2.02 g oxides (Fe₂O₃, ZnO) when burned in oxygen. What is the n/n% of the first component in (1) and (2), and the mass of the mixture in (3)?",
+   "options": [
+    "(1) CaCO₃ 23.4% · (2) BaCl₂ 5.21% · (3) 1.54 g",
+    "(1) CaCO₃ 23.4% · (2) BaCl₂ 26.6% · (3) 1.54 g",
+    "(1) CaCO₃ 76.6% · (2) BaCl₂ 73.4% · (3) 1.54 g",
+    "(1) CaCO₃ 26.6% · (2) BaCl₂ 38.8% · (3) 1.54 g"
+   ],
+   "correct_index": 1,
+   "explanation": "① (1) $100.1a + 84.3b = 0.88$ و$219.1a + 203.3b = 2.07$ (CaCl₂·6H₂O وMgCl₂·6H₂O) ⇒ $a = 0.00234$، $b = 0.00766$. ② (2) BaCl₂ → 2 AgCl ($286.8$ g)، KBr → AgBr ($187.8$ g): $208.3a + 119.0b = 5.00$، $286.8a + 187.8b = 7.50$ ⇒ $a = 0.00932$، $b = 0.0257$. ③ (3) لكل مول Fe: FeS ‏87.8 وFe₂O₃ ‏79.8؛ لكل مول Zn: ZnS ‏97.4 وZnO ‏81.4 ⇒ Fe 0.0100، Zn 0.0150 mol ⇒ الكتلة 1.54 g.",
+   "distractor_notes": [
+    "في (2) عُدّ BaCl₂ يعطي AgCl واحدًا، وفيه أيونا كلوريد.",
+    "",
+    "بُدّل المكوّنان في (1) و(2).",
+    "أُعطيت النسب الكتلية في (1) و(2)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 379-B, 379-C, 382-A"
+  },
+  {
+   "stem": "لا نعرف كتلة أي عينة، بل علاقة بين كتلتين فقط: (1) كتلة خليط KCl–NaCl نصف كتلة AgCl المترسّب منه. (2) لترسيب هاليدات خليط KCl–KBr يلزم من AgNO₃ كتلة تساوي كتلة الراسب. (3) كتلة الراسب من خليط NaCl–KBr ضعف كتلة الخليط. (4) لترسيب هاليدات خليط BaCl₂–KBr يلزم من AgNO₃ كتلة تساوي كتلة الراسب. ما النسبة المولية للمكوّن الأول في كل خليط؟\n\nNo sample mass is known, only a relation between two masses: (1) the mass of a KCl–NaCl mixture is half the mass of AgCl precipitated from it; (2) precipitating the halides of a KCl–KBr mixture needs a mass of AgNO₃ equal to the mass of the precipitate; (3) the precipitate from a NaCl–KBr mixture is twice the mass of the mixture; (4) precipitating the halides of a BaCl₂–KBr mixture needs a mass of AgNO₃ equal to the precipitate. What is the n/n% of the first-named component in each mixture?",
+   "options": [
+    "(1) 82.0% · (2) 40.3% · (3) 65.5% · (4) 25.2%",
+    "(1) 18.0% · (2) 59.7% · (3) 34.5% · (4) 74.8%",
+    "(1) 85.3% · (2) 29.7% · (3) 48.3% · (4) 37.2%",
+    "(1) 82.0% · (2) 40.3% · (3) 65.5% · (4) 40.3%"
+   ],
+   "correct_index": 0,
+   "explanation": "① لمول $a$ من الأول و$b$ من الثاني: (1) $74.6a + 58.5b = \\tfrac12 \\times 143.4(a + b)$ ⇒ $2.9a = 13.2b$. ② (2) $169.9(a + b) = 143.4a + 187.8b$ ⇒ $26.5a = 17.9b$. (3) $143.4a + 187.8b = 2(58.5a + 119b)$ ⇒ $26.4a = 50.2b$. ③ (4) BaCl₂ يحتاج مولين من AgNO₃ ويعطي 2 AgCl: $169.9(2a + b) = 286.8a + 187.8b$ ⇒ $53.0a = 17.9b$.",
+   "distractor_notes": [
+    "",
+    "أُعطيت نسبة المكوّن الثاني.",
+    "هذه النسب الكتلية لا المولية.",
+    "في (4) عُدّ BaCl₂ يحتاج AgNO₃ واحدًا ويعطي AgCl واحدًا."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 374-C, 380"
+  },
+  {
+   "stem": "(1) خليط خارصين–مغنيسيوم يطلق 8.820 dm³ من H₂ (قياسية) مع حمض مخفف، وخليط خارصين–ألومنيوم له الكتلة نفسها وفيه كتلة الخارصين نفسها يطلق 10.878 dm³. (2) عينة حديد–مغنيسيوم تطلق 1.225 dm³ من H₂ مع HCl، وعينة مماثلة تؤكسَد بالكلور فتعطي 6.768 g من الكلوريدات. (3) قُسم محلول خليط SrCl₂–BaCl₂ قسمين متساويين: الأول مع H₂SO₄ أعطى 5.3355 g، والثاني مع فوسفات الصوديوم أعطى 4.5188 g (Sr = 87.6، P = 31.0). ما كتلة الخليط في (1)، والنسبة الكتلية للحديد في (2)، وكتلة خليط الكلوريدات في (3)؟\n\n(1) A zinc–magnesium mixture evolves 8.820 dm³ H₂ (standard) from dilute acid; a zinc–aluminium mixture of the same mass and the same mass of zinc evolves 10.878 dm³. (2) An iron–magnesium sample evolves 1.225 dm³ H₂ with HCl; an identical sample oxidised by chlorine gives 6.768 g metal chloride. (3) A SrCl₂–BaCl₂ solution was split into two equal parts: the first with H₂SO₄ gave 5.3355 g, the second with sodium phosphate gave 4.5188 g (Sr = 87.6, P = 31.0). What is the mass of the mixture in (1), the w/w% of iron in (2), and the mass of the chloride mixture in (3)?",
+   "options": [
+    "(1) 13.68 g · (2) Fe 77.4% · (3) 9.42 g",
+    "(1) 7.848 g · (2) Fe 77.4% · (3) 9.42 g",
+    "(1) 13.68 g · (2) Fe 59.9% · (3) 4.71 g",
+    "(1) 13.68 g · (2) Fe 63.0% · (3) 9.42 g"
+   ],
+   "correct_index": 0,
+   "explanation": "① (1) Al بكتلة Mg نفسها يعطي $\\tfrac{24.3}{27.0} \\times 1.5 = 1.35$ مول H₂ لكل مول Mg: $z + m = 0.360$، $z + 1.35m = 0.444$ ⇒ Mg 0.240، Zn 0.120 mol ⇒ الكتلة 13.68 g (منها Zn 7.85 g). ② (2) مع HCl يتكوّن Fe²⁺: $a + b = 0.0500$؛ مع الكلور FeCl₃ (162.2) وMgCl₂ (95.3): $162.2a + 95.3b = 6.768$ ⇒ Fe 0.0299 mol. ③ (3) في كل قسم: $183.7x + 233.4y = 5.3355$ و$150.9x + 200.6y = 4.5188$ (ثلث كتلة الفوسفات لكل مول فلز) ⇒ $x = 0.00970$، $y = 0.0152$ ⇒ الخليط كله $2(158.6x + 208.3y) = 9.42$ g.",
+   "distractor_notes": [
+    "",
+    "في (1) أُعطيت كتلة الخارصين وحده لا كتلة الخليط.",
+    "في (2) أُعطيت النسبة المولية، وفي (3) نُسي أن كل قسم نصف المحلول.",
+    "في (2) استُعمل الحجم المولي العادي 22.41 بدل القياسي 24.5."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 381, 382-B"
+  }
+ ]
+}
