@@ -1,0 +1,113 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "اختبر نفسك VII"
+ },
+ "questions": [
+  {
+   "stem": "1.00 g من ألكاين مفتوح السلسلة يضيف 720.6 cm³ من الهيدروجين في الظروف القياسية، ولا يطلق الهيدروجين مع الصوديوم ولو في محلول الأسيتون. ما الألكاين؟\n\n1.00 g of an open-chain alkyne attaches 720.6 cm³ hydrogen in standard state, and does not evolve hydrogen with sodium, not even in acetone solution. Which alkyne is it?",
+   "options": [
+    "but-2-yne · بيوت-2-اين",
+    "pent-2-yne · بنت-2-اين CH₃–C≡C–CH₂–CH₃",
+    "pent-1-yne · بنت-1-اين",
+    "3-methylbut-1-yne · 3-ميثيل بيوت-1-اين"
+   ],
+   "correct_index": 1,
+   "explanation": "① $n(\\text{H}_2) = 0.7206/24.5 = 0.0294$؛ الألكاين يضيف 2 H₂ ⇒ $n = 0.0147$ ⇒ $M = 68$ ⇒ C₅H₈. ② لا يتفاعل مع Na ⇒ لا هيدروجين على الرابطة الثلاثية ⇒ داخلي: بنت-2-اين (الوحيد الداخلي من C₅H₈ المفتوح).",
+   "distractor_notes": [
+    "البيوت-2-اين (54 g/mol) يضيف 907 cm³ من H₂ لكل 1.00 g لا 720.6.",
+    "",
+    "الألكاين الطرفي (≡C–H) يطلق الهيدروجين مع الصوديوم.",
+    "ألكاين طرفي أيضًا يتفاعل مع الصوديوم."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY VII-1"
+  },
+  {
+   "stem": "مركّب فيه 24.7% كربونًا و73.2% كلورًا و2.1% هيدروجينًا بالكتلة، وله ثلاثة متصاوغات إجمالًا. ما صيغته الأولية، وما المتصاوغات الثلاثة؟\n\nA compound contains 24.7 w/w% carbon, 73.2 w/w% chlorine and 2.1 w/w% hydrogen. It has three isomers altogether. What is its empirical formula, and what are the three structures?",
+   "options": [
+    "CH₂Cl · 1,1-ثنائي كلوروإيثين · cis- و trans-1,2-ثنائي كلوروإيثين",
+    "CHCl · 1,1-ثنائي كلوروإيثين · cis- و trans-1,2-ثنائي كلوروإيثين",
+    "CHCl · 1,1- و1,2-ثنائي كلوروإيثان والكلوروإيثين",
+    "CHCl · ثلاثي كلوروبنزين بمواقعه الثلاثة · trichlorobenzenes"
+   ],
+   "correct_index": 1,
+   "explanation": "① C $24.7/12 = 2.06$، Cl $73.2/35.5 = 2.06$، H $2.1$ ⇒ 1 : 1 : 1 ⇒ CHCl. ② C₂H₂Cl₂ (أصغر صيغة ممكنة) له ثلاثة متصاوغات: CH₂=CCl₂، وcis- وtrans-ClCH=CHCl.",
+   "distractor_notes": [
+    "قُرّبت نسبة H إلى 2 خطأً؛ $2.1/1 : 73.2/35.5 = 1 : 1$.",
+    "",
+    "هذه مركّبات بصيغ مختلفة (C₂H₄Cl₂ وC₂H₃Cl)، والمتصاوغات لها الصيغة الجزيئية نفسها C₂H₂Cl₂.",
+    "C₆H₃Cl₃ صيغته الأولية C₂HCl لا CHCl."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY VII-2"
+  },
+  {
+   "stem": "ألكين مفتوح السلسلة كيرالي، وهو متصاوغ cis. عند إضافة HCl إليه يتكوّن خليط من مركّبات كيرالية، وتزداد كتلته بنسبة 37.2%. ما صيغته، ومثال على بنيته؟\n\nAn open-chain, chiral cis-olefin attaches HCl giving a mixture of chiral compounds; the increase in mass during the addition is 37.2%. What is its formula, and an example of its structure?",
+   "options": [
+    "C₆H₁₂ · (Z)-3-ميثيل بنت-2-ين",
+    "C₇H₁₄ · (Z)-4-ميثيل هكس-2-ين · (Z)-4-methylhex-2-ene",
+    "C₇H₁₄ · (Z)-هبت-2-ين · (Z)-hept-2-ene",
+    "C₇H₁₄ · 3-ميثيل هكس-1-ين · 3-methylhex-1-ene"
+   ],
+   "correct_index": 1,
+   "explanation": "① $36.5/M = 0.372$ ⇒ $M = 98.1$ ⇒ C₇H₁₄. ② كيرالي وcis: CH₃–CH=CH–C*H(CH₃)–CH₂CH₃ بالشكل (Z). ③ الإضافة تعطي 2-كلورو-4-ميثيل هكسان و3-كلورو-4-ميثيل هكسان، وكلاهما كيرالي (مركزان).",
+   "distractor_notes": [
+    "C₆H₁₂ يزيد بنسبة 43.5% لا 37.2%، وهو غير كيرالي.",
+    "",
+    "صيغته صحيحة لكنه غير كيرالي.",
+    "كيرالي لكن ليس له شكل cis (الرابطة طرفية)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY VII-3"
+  },
+  {
+   "stem": "1.00 g من مركّب أكسجيني يرسّب 2.40 g من الفضة في تفاعل مرآة الفضة. كتلته المولية أقل من 100 g/mol، وفيه 53.3% أكسجينًا، ويذوب بسهولة في الماء ومحلوله متعادل. ما بنيته المرجحة؟\n\n1.00 g of an oxygen-containing compound deposits 2.40 g silver in the silver mirror reaction. Its molar mass is below 100 g/mol, it contains 53.3 w/w% oxygen, dissolves readily in water and its solution is neutral. What can be its structural formula?",
+   "options": [
+    "حمض اللاكتيك · lactic acid",
+    "الجليسرألدهيد · glyceraldehyde HOCH₂–CH(OH)–CHO",
+    "الإيثانداي-آل (الجلايوكسال) · OHC–CHO",
+    "الجلايكولألدهيد · HOCH₂CHO"
+   ],
+   "correct_index": 1,
+   "explanation": "① Ag $= 2.40/108 = 0.0222$؛ بمجموعة ألدهيد واحدة (2 Ag): $n = 0.0111$ ⇒ $M = 90$ (بمجموعتين تكون 180 > 100). ② O: $0.533\\times90 = 48$ ⇒ 3 O ⇒ C₃H₆O₃؛ متعادل وسهل الذوبان ⇒ ألدهيد ثنائي الهيدروكسيل: الجليسرألدهيد.",
+   "distractor_notes": [
+    "صيغته C₃H₆O₃ أيضًا، لكن محلوله حمضي ولا يعطي مرآة الفضة.",
+    "",
+    "فيه مجموعتا ألدهيد (4 Ag) وكتلته 58، و1.00 g منه ترسّب 7.45 g من الفضة.",
+    "كتلته 60 وفيه 53.3% أكسجينًا، لكن 1.00 g منه ترسّب 3.60 g من الفضة لا 2.40."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY VII-4"
+  },
+  {
+   "stem": "أُحرق 500.0 mg من مركّب عضوي احتراقًا تامًا في الأكسجين، فنتج 720.6 cm³ من غاز في الظروف القياسية و617.6 mg من الماء. للمركّب أربعة أشكال فراغية لا يتحول أحدها إلى الآخر بالدوران حول الروابط. ما صيغته الأولية، ومثال على بنيته؟\n\n500.0 mg of an organic compound was burned completely in oxygen; the products were 720.6 cm³ of gas in standard state and 617.6 mg water. The compound has four different configurations that cannot be transformed into one another by conformational motions. What is its empirical formula, and an example of its constitution?",
+   "options": [
+    "C₆H₁₄O · 2-ميثيل بنتان-3-ول · 2-methylpentan-3-ol",
+    "C₆H₁₄O · 3-ميثيل بنتان-2-ول · 3-methylpentan-2-ol",
+    "C₃H₇O · 3-ميثيل بنتان-2-ول · 3-methylpentan-2-ol",
+    "C₆H₁₄O · الهكسان-2-ول · hexan-2-ol"
+   ],
+   "correct_index": 1,
+   "explanation": "① CO₂ $= 0.7206/24.5 = 0.02941$ mol (C $= 0.3529$ g)؛ H $= 2\\times0.6176/18 = 0.06862$ mol؛ O $= 0.5000 - 0.3529 - 0.06862 = 0.0784$ g ⇒ $0.00490$ mol. ② C : H : O $= 6.00 : 14.0 : 1$ ⇒ C₆H₁₄O. ③ أربعة أشكال ⇒ مركزان كيراليان: CH₃–C*H(OH)–C*H(CH₃)–CH₂CH₃.",
+   "distractor_notes": [
+    "صيغته صحيحة لكن فيه مركز كيرالي واحد (ذرة الكربون الثالثة)، فله شكلان فقط.",
+    "",
+    "قُسمت النسب على 2 خطأً، وC₃H₇O لا تمثل جزيئًا (عدد H فردي مع O فقط).",
+    "فيه مركز كيرالي واحد: شكلان فقط."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY VII-5"
+  }
+ ]
+}

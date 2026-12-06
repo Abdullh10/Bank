@@ -1,0 +1,98 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "اختبر نفسك VI"
+ },
+ "questions": [
+  {
+   "stem": "في مختبر لتحليل البروتينات وُجد أن حمضًا أمينيًا ناتجًا عن تحلل بروتين فيه 36.1% كربونًا و10.5% نيتروجينًا و48.1% أكسجينًا بالكتلة، والباقي هيدروجين. ما صيغته الأولية، وما الحمض الأميني المرجح؟\n\nIn a protein-analysis laboratory an amino acid from a protein was found to contain 36.1 w/w% carbon, 10.5 w/w% nitrogen and 48.1 w/w% oxygen, the rest being hydrogen. What is its empirical formula, and which amino acid is it likely to be?",
+   "options": [
+    "C₄H₇NO₂ · حمض الأسبارتيك · aspartic acid",
+    "C₄H₇NO₄ · الجلايسين · glycine",
+    "C₂H₄NO₂ · حمض الأسبارتيك · aspartic acid",
+    "C₄H₇NO₄ · حمض الأسبارتيك · aspartic acid"
+   ],
+   "correct_index": 3,
+   "explanation": "① H $= 100 - 36.1 - 10.5 - 48.1 = 5.3\\%$. لكل 100 g: C $3.01$، N $0.750$، O $3.01$، H $5.3$. ② القسمة على 0.750: C 4.01، H 7.07، N 1، O 4.01 ⇒ C₄H₇NO₄ ($M = 133$). ③ حمض أميني فيه مجموعتا كربوكسيل: HOOC–CH₂–CH(NH₂)–COOH (حمض الأسبارتيك).",
+   "distractor_notes": [
+    "قُسمت كتلة الأكسجين على 32 (O₂) بدل 16.",
+    "الجلايسين C₂H₅NO₂ فيه 32.0% كربونًا و42.6% أكسجينًا.",
+    "قُسم كل شيء على 2 بعد الحساب، وC₄H₇NO₄ لا تقبل القسمة (7 H و1 N).",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY VI-1"
+  },
+  {
+   "stem": "عند إضافة البروم إلى ألكين أحادي زادت كتلة المركّب بنسبة 190.5%. ليس للألكين متصاوغ cis/trans، ومشتقه البروميّ غير كيرالي. ما الألكينات التي تحقق الشرطين؟\n\nDuring bromine addition to a mono-olefin the mass of the compound increased by 190.5%. The olefin has no cis–trans isomer, and its bromine derivative is achiral. Which olefins satisfy both conditions?",
+   "options": [
+    "2,3-ثنائي ميثيل بيوت-2-ين · 2-ميثيل بنت-2-ين",
+    "هكس-1-ين · 2-إيثيل بيوت-1-ين",
+    "2,3-ثنائي ميثيل بيوت-2-ين · فقط · only",
+    "2,3-ثنائي ميثيل بيوت-2-ين · 2-إيثيل بيوت-1-ين"
+   ],
+   "correct_index": 3,
+   "explanation": "① الزيادة = كتلة Br₂: $160/M = 1.905$ ⇒ $M = 84.0$ ⇒ C₆H₁₂. ② المتصاوغات بلا cis/trans: هكس-1-ين، 2-ميثيل بنت-1-ين، 2-ميثيل بنت-2-ين، 2,3-ثنائي ميثيل بيوت-1-ين و-2-ين، 3,3-ثنائي ميثيل بيوت-1-ين، 2-إيثيل بيوت-1-ين، 3- و4-ميثيل بنت-1-ين. ③ الناتج غير كيرالي فقط في: (CH₃)₂CBr–CBr(CH₃)₂ و(C₂H₅)₂CBr–CH₂Br.",
+   "distractor_notes": [
+    "ناتج 2-ميثيل بنت-2-ين (2,3-ثنائي برومو-2-ميثيل بنتان) فيه مركز كيرالي عند ذرة الكربون الثالثة.",
+    "ناتج الهكس-1-ين (1,2-ثنائي بروموهكسان) كيرالي.",
+    "للـ 2-إيثيل بيوت-1-ين ناتج غير كيرالي أيضًا (ذرة الكربون الثانية تحمل مجموعتي إيثيل)، فالحلان صحيحان.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY VI-2"
+  },
+  {
+   "stem": "في خليط غازي من هيدروكربونين مفتوحَي السلسلة تساوي النسبة الكتلية لكل مكوّن عدديًا كتلته المولية، ونسبة الكتلتين المولتين 1.38 : 1.00. ثم أُضيف إلى الخليط حجم مساوٍ له من الهيدروجين بوجود حفاز البلاتين. ما الهيدروكربونان وتركيب الخليط بالحجم، وكثافته عند 0 °C والضغط القياسي، وتغير الحجم بعد الهدرجة؟\n\nIn a gas mixture of two open-chain hydrocarbons the mass percentage of each component equals numerically its molar mass, and the ratio of the two molar masses is 1.38 : 1.00. The same volume of hydrogen was then added in the presence of a platinum catalyst. Which hydrocarbons make up the mixture and in what volume ratio, what is its density at 0 °C and standard pressure, and what is the volume change after hydrogenation?",
+   "options": [
+    "C₄H₁₀ 50% · C₃H₆ 50% · 2.041 g/dm³ · نقص 25% · −25%",
+    "C₄H₁₀ 50% · C₃H₆ 50% · 2.231 g/dm³ · نقص 50% · −50%",
+    "C₄H₁₀ 58% · C₃H₆ 42% · 2.231 g/dm³ · نقص 25% · −25%",
+    "C₄H₁₀ 50% · C₃H₆ 50% · 2.231 g/dm³ · نقص 25% من حجم الخليط مع الهيدروجين · −25%"
+   ],
+   "correct_index": 3,
+   "explanation": "① $M_1 + M_2 = 100$ و$M_1/M_2 = 1.38$ ⇒ $M_2 = 42$ (C₃H₆) و$M_1 = 58$ (C₄H₁₀). ② لكل 100 g: $58/58 = 1$ mol و$42/42 = 1$ mol ⇒ 50% لكل منهما؛ $\\bar{M} = 50$ ⇒ $\\rho = 50/22.41 = 2.231\\ \\text{g/dm}^3$. ③ C₃H₆ + H₂ → C₃H₈: من 2 حجم (1 خليط + 1 H₂) يُستهلك 0.5 من كل منهما ⇒ يبقى 1.5 ⇒ النقص 25%.",
+   "distractor_notes": [
+    "استُعمل الحجم المولاري 24.5 والمطلوب 0 °C.",
+    "نُسب النقص (0.5 حجم) إلى حجم الخليط الهيدروكربوني وحده، والمطلوب نسبته إلى الخليط بعد إضافة الهيدروجين (2 حجم).",
+    "النسب الكتلية 58% و42% لا الحجمية؛ كميتا المادة متساويتان (0.01 mol لكل منهما).",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY VI-4"
+  },
+  {
+   "stem": "مركّب أكسجيني كتلته المولية 88 g/mol: احتراق 1.00 g منه أعطى 1.392 dm³ من CO₂ (ظروف قياسية) و1.227 g من الماء، وهو قليل الذوبان في الماء ويطلق الهيدروجين مع الصوديوم. يدخل المركّب A₁ في سلسلة التفاعلات في الشكل (نزع الماء بحمض الكبريتيك المركز ثم إضافته)، حيث A₂ وA₃ متصاوغان بنائيان لـ A₁، وB₁ وB₂ متصاوغان بنائيان. ما A₁ وA₂ وA₃؟\n\nAn oxygen-containing organic compound has a molar mass of 88 g/mol: burning 1.00 g gave 1.392 dm³ CO₂ (standard state) and 1.227 g water; it is poorly soluble in water and evolves hydrogen with sodium. Compound A₁ takes part in the reaction sequence in the figure (dehydration with conc. H₂SO₄, then water addition); A₂ and A₃ are constitution isomers of A₁, and B₁ and B₂ are constitution isomers. What are A₁, A₂ and A₃?",
+   "options": [
+    "A₁ 3-ميثيل بيوتان-1-ول · A₂ 3-ميثيل بيوتان-2-ول · A₃ 2-ميثيل بيوتان-2-ول",
+    "A₁ البنتان-1-ول · A₂ البنتان-2-ول · A₃ البنتان-3-ول",
+    "A₁ 3-ميثيل بيوتان-1-ول · A₂ 2-ميثيل بيوتان-2-ول · A₃ 3-ميثيل بيوتان-2-ول",
+    "A₁ 2,2-ثنائي ميثيل بروبان-1-ول · A₂ 3-ميثيل بيوتان-2-ول · A₃ 2-ميثيل بيوتان-2-ول"
+   ],
+   "correct_index": 0,
+   "explanation": "① $n = 1/88 = 0.01136$؛ CO₂ $= 1.392/24.5 = 0.05682$ ⇒ 5 C؛ H₂O $= 0.06817$ ⇒ 12 H ⇒ C₅H₁₂O؛ يتفاعل مع Na ⇒ بنتانول. ② A₁ (CH₃)₂CHCH₂CH₂OH → B₁ (CH₃)₂CHCH=CH₂ → A₂ (CH₃)₂CH–CH(OH)–CH₃ (ماركوفنيكوف). ③ A₂ → B₂ (CH₃)₂C=CH–CH₃ (زايتسيف) → A₃ (CH₃)₂C(OH)–CH₂CH₃. (اختبر نفسك VI-3 لم يُدرج: معطياته لا تكفي لتحديد الصيغة.)",
+   "distractor_notes": [
+    "",
+    "من البنتان-1-ول: B₁ بنت-1-ين، A₂ البنتان-2-ول، ثم B₂ بنت-2-ين وإضافة الماء تعطي خليط البنتان-2-ول و-3-ول لا مركّبًا واحدًا؛ السلسلة ذات الناتج الوحيد تحتاج تفرعًا.",
+    "بُدّل A₂ وA₃: إضافة الماء إلى 3-ميثيل بيوت-1-ين تعطي (ماركوفنيكوف) الكحول الثانوي أولًا.",
+    "الكحول النيوبنتيلي لا ذرة هيدروجين على الكربون المجاور، فلا يُنزع منه الماء مباشرة إلى ألكين بالسلسلة نفسها."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY VI-5",
+   "images": [
+    {
+     "src": "qimg/nasmo/3-10-pentanol-sequence.png",
+     "alt": "سلسلة تفاعلات: A1 (C5H12O) ينزع منه الماء إلى B1، ثم يضاف الماء إلى A2، ثم ينزع الماء إلى B2، ثم يضاف الماء إلى A3"
+    }
+   ]
+  }
+ ]
+}
