@@ -1,0 +1,255 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "الاحتراق في الهواء II"
+ },
+ "questions": [
+  {
+   "stem": "في غلاية تُغذّى بالهواء بالقدر اللازم تمامًا: (1) يحترق 1.000 dm³ من البيوتان، (2) يحترق 150 cm³ من الإيثان (الحجوم في الظروف نفسها). الهواء 20% O₂ و80% N₂ بالحجم. ما حجم الهواء، وما الكتلة المولية المتوسطة لغاز المدخنة قبل تكثيف الماء وبعده؟\n\nA boiler is fed with exactly the stoichiometric air: (1) 1.000 dm³ butane burns; (2) 150 cm³ ethane burns (volumes in the same state). Air is 20 V/V% O₂ and 80 V/V% N₂. What volume of air is needed, and what is the average molar mass of the flue gas before and after condensing the water?",
+   "options": [
+    "(1) 32.5 dm³ · 28.34 → 29.75 g/mol · (2) 2625 cm³ · 28.09 → 29.64 g/mol",
+    "(1) 32.5 dm³ · 28.40 → 30.13 g/mol · (2) 2625 cm³ · 28.11 → 30.00 g/mol",
+    "(1) 6.50 dm³ · 28.40 → 30.13 g/mol · (2) 525 cm³ · 28.11 → 30.00 g/mol",
+    "(1) 32.5 dm³ · 30.13 → 28.40 g/mol · (2) 2625 cm³ · 30.00 → 28.11 g/mol"
+   ],
+   "correct_index": 1,
+   "explanation": "① (1) C₄H₁₀ + 6.5 O₂ ⇒ هواء $6.5\\times5 = 32.5\\ \\text{dm}^3$ (N₂ 26). النواتج لكل حجم: CO₂ 4، H₂O 5، N₂ 26 ⇒ CO₂ 11.4% · H₂O 14.3% · N₂ 74.3%. ② $\\bar{M} = (4\\times44 + 5\\times18 + 26\\times28)/35 = 28.40$؛ بعد التكثيف (CO₂ 13.3% · N₂ 86.7%): $\\bar{M} = 30.13\\ \\text{g/mol}$. ③ (2) C₂H₆ + 3.5 O₂ ⇒ هواء $17.5\\times150 = 2625\\ \\text{cm}^3$؛ النواتج: CO₂ 10.5% · H₂O 15.8% · N₂ 73.7% ⇒ $\\bar{M} = 28.11$؛ بعد التكثيف (CO₂ 12.5% · N₂ 87.5%) $30.00$.",
+   "distractor_notes": [
+    "عُدّ حجم الهواء كله نيتروجينًا في الغاز الناتج.",
+    "",
+    "حُسب حجم الأكسجين لا الهواء.",
+    "بُدّلت القيمتان: إزالة الماء (18 g/mol) ترفع الكتلة المولية المتوسطة."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 314"
+  },
+  {
+   "stem": "(1) يحترق الميثان مع فائض هواء 10%، (2) يحترق الأسيتيلين مع فائض هواء 50%. الهواء 20% O₂ و80% N₂ بالحجم. ما تركيب غاز المدخنة بعد تكثيف الماء، وما كتلته المولية المتوسطة قبل التكثيف وبعده؟\n\n(1) Methane is burned with a 10% air excess; (2) acetylene is burned with a 50% air excess. Air is 20 V/V% O₂ and 80 V/V% N₂. What is the composition of the flue gas after condensing the water, and its average molar mass before and after condensation?",
+   "options": [
+    "(1) CO₂ 10.5% · O₂ 1.05% · N₂ 88.4% · 27.69 → 29.73 g/mol · (2) CO₂ 13.2% · O₂ 4.13% · N₂ 82.6% · 29.52 → 30.28 g/mol",
+    "(1) CO₂ 10.0% · O₂ 2.00% · N₂ 88.0% · 29.68 → 27.73 g/mol · (2) CO₂ 11.0% · O₂ 6.85% · N₂ 82.2% · 30.03 → 29.40 g/mol",
+    "(1) CO₂ 10.0% · O₂ 2.00% · N₂ 88.0% · 27.73 → 29.68 g/mol · (2) CO₂ 11.0% · O₂ 6.85% · N₂ 82.2% · 29.40 → 30.03 g/mol",
+    "(1) CO₂ 8.33% · O₂ 18.3% · N₂ 73.3% · 28.34 → 30.07 g/mol · (2) CO₂ 9.64% · O₂ 18.1% · N₂ 72.3% · 29.70 → 30.27 g/mol"
+   ],
+   "correct_index": 2,
+   "explanation": "① (1) CH₄ + 2 O₂: الأكسجين المُدخل $2\\times1.1 = 2.2$ (N₂ 8.8)، يبقى 0.2 ⇒ النواتج CO₂ 1، H₂O 2، O₂ 0.2، N₂ 8.8. ② قبل التكثيف (CO₂ 8.33% · H₂O 16.7% · O₂ 1.67% · N₂ 73.3%) $\\bar{M} = 27.73$؛ بعده $29.68$. ③ (2) C₂H₂ + 2.5 O₂: المُدخل 3.75 (N₂ 15)، يبقى 1.25 ⇒ CO₂ 2، H₂O 1 ⇒ قبل التكثيف (CO₂ 10.4% · H₂O 5.19% · O₂ 6.49% · N₂ 77.9%) $29.40$، وبعده $30.03$.",
+   "distractor_notes": [
+    "أُضيف الفائض إلى الأكسجين وحده دون النيتروجين المصاحب له في الهواء، وبنصف القيمة.",
+    "بُدّلت الكتلتان المتوسطتان قبل التكثيف وبعده.",
+    "",
+    "نُسي طرح الأكسجين المستهلك: المتبقي هو الفائض فقط."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 315"
+  },
+  {
+   "stem": "(1) خُلط الميثان مع 15 ضعف حجمه من الهواء وأُشعل، (2) خُلط الإيثين مع 20 ضعف حجمه من الهواء وأُشعل. الهواء 20% O₂ و80% N₂ بالحجم. ما فائض الهواء، وما الكتلة المولية المتوسطة للغاز قبل تكثيف الماء وبعده؟\n\n(1) Methane was mixed with 15 times its volume of air and lit; (2) ethylene was mixed with 20 times its volume of air and lit. Air is 20 V/V% O₂ and 80 V/V% N₂. What is the air excess, and the average molar mass of the gas before and after condensing the water?",
+   "options": [
+    "(1) 33.3% · 28.00 → 29.43 · (2) 25.0% · 28.76 → 29.89 g/mol",
+    "(1) 650% · 28.00 → 29.43 · (2) 567% · 28.76 → 29.89 g/mol",
+    "(1) 50.0% · 29.43 → 28.00 · (2) 33.3% · 29.89 → 28.76 g/mol",
+    "(1) 50.0% · 28.00 → 29.43 · (2) 33.3% · 28.76 → 29.89 g/mol"
+   ],
+   "correct_index": 3,
+   "explanation": "① (1) O₂ $= 0.2\\times15 = 3$ (N₂ 12)، اللازم 2 ⇒ الفائض $1/2 = 50.0\\%$؛ النواتج CO₂ 1، H₂O 2، O₂ 1، N₂ 12. ② $\\bar{M} = 448/16 = 28.00$؛ بعد التكثيف $412/14 = 29.43$. ③ (2) O₂ 4 (N₂ 16)، اللازم 3 ⇒ الفائض 33.3%؛ النواتج CO₂ 2، H₂O 2، O₂ 1، N₂ 16 ⇒ $28.76$ ثم $29.89$.",
+   "distractor_notes": [
+    "نُسب الفائض (1) إلى الأكسجين الكلي (3 و4) بدل المستهلك (2 و3).",
+    "قورن حجم الهواء (15 و20) بحجم الأكسجين اللازم (2 و3) دون تحويله إلى أكسجين.",
+    "بُدّلت القيمتان قبل التكثيف وبعده.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 316"
+  },
+  {
+   "stem": "يعدّ مهندس جداول عامة لاحتراق 1 mol من الوقود. الهواء 20% O₂ و80% N₂ بالحجم. (1) CₙH₂ₙ بالهواء اللازم تمامًا، (2) CₓHᵧO_z بالهواء اللازم تمامًا، (3) CₙH₂ₙ₊₂ مع فائض هواء 10%. ما كمية الهواء في (1) و(2)، وما كمية O₂ وN₂ في نواتج (3)؟\n\nAn engineer prepares general tables for burning 1 mol of fuel. Air is 20 V/V% O₂ and 80 V/V% N₂. (1) CₙH₂ₙ with stoichiometric air, (2) CₓHᵧO_z with stoichiometric air, (3) CₙH₂ₙ₊₂ with a 10% air excess. What amount of air is needed in (1) and (2), and what amounts of O₂ and N₂ are in the products of (3)?",
+   "options": [
+    "(1) 1.5n · (2) x + y/4 − z/2 · (3) O₂ 0.05(3n + 1) · N₂ 2.2(3n + 1)",
+    "(1) 7.5n · (2) 5(x + y/4 − z/2) · (3) O₂ 0.1(3n + 1) · N₂ 2.2(3n + 1)",
+    "(1) 7.5n · (2) 5(x + y/4 − z/2) · (3) O₂ 0.05(3n + 1) · N₂ 2(3n + 1)",
+    "(1) 7.5n · (2) 5(x + y/4 − z/2) · (3) O₂ 0.05(3n + 1) · N₂ 2.2(3n + 1)"
+   ],
+   "correct_index": 3,
+   "explanation": "① (1) O₂ $= 1.5n$ ⇒ هواء $7.5n$. (2) O₂ $= x + y/4 - z/2$ ⇒ هواء $5(x + y/4 - z/2)$. ② (3) O₂ اللازم $(3n + 1)/2$؛ المُدخل $1.1\\times(3n + 1)/2$ ⇒ المتبقي $0.05(3n + 1)$، وN₂ $= 4\\times0.55(3n + 1) = 2.2(3n + 1)$، وCO₂ n، وH₂O $n + 1$.",
+   "distractor_notes": [
+    "هذه كميات الأكسجين لا الهواء.",
+    "في (3) أُخذ الأكسجين المتبقي 10% من (3n + 1) بدل 10% من (3n + 1)/2.",
+    "في (3) حُسب النيتروجين من الهواء اللازم دون الفائض: $4\\times1.1 = 4.4$ لكل O₂ لازم.",
+    ""
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "صعب",
+   "question_kind": "مفهوم",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 317–318"
+  },
+  {
+   "stem": "حلّل جهاز غازات العادم لأربعة أنواع وقود، والتركيب الحجمي في الجدول. (1) و(2) ألكانان احترقا بالهواء اللازم تمامًا (والماء بخار). (3) غاز خُلط مع 37.5 ضعف حجمه من الهواء، (4) غاز خُلط مع 22.5 ضعف حجمه. الهواء 20% O₂ و80% N₂ بالحجم. ما الوقود في كل حالة؟\n\nAn exhaust analyser examined four fuels; the composition by volume is in the table. (1) and (2) are saturated hydrocarbons burned with stoichiometric air (water as vapour). (3) A gas mixed with 37.5 times its volume of air; (4) a gas mixed with 22.5 times its volume. Air is 20 V/V% O₂ and 80 V/V% N₂. Which fuel is it in each case?",
+   "options": [
+    "(1) C₃H₈ · (2) C₅H₁₂ · (3) C₅H₁₂ · (4) C₃H₈",
+    "(1) C₃H₈ · (2) C₅H₁₂ · (3) C₂H₄ · (4) C₂H₄",
+    "(1) C₃H₈ · (2) C₅H₁₂ · (3) C₅H₁₀ · (4) C₃H₆",
+    "(1) C₄H₁₀ · (2) C₆H₁₄ · (3) C₅H₁₀ · (4) C₃H₆"
+   ],
+   "correct_index": 2,
+   "explanation": "① (1) CO₂ : H₂O $= 11.11 : 14.81 = 3 : 4 = n : (n + 1)$ ⇒ C₃H₈ (ويتحقق N₂ $= 20$ من 27 = 74.07%). (2) $11.63 : 13.95 = 5 : 6$ ⇒ C₅H₁₂. ② (3) N₂ $= 0.8\\times37.5 = 30$ = 75.0% ⇒ المجموع 40 ⇒ CO₂ 5 وH₂O 5 ⇒ C₅H₁₀ (والأكسجين $5 + 2.5 = 7.5$ ✓ كله). ③ (4) N₂ 18 ⇒ المجموع 24 ⇒ CO₂ 3 وH₂O 3 ⇒ C₃H₆ (O₂ $3 + 1.5 = 4.5$ ✓).",
+   "distractor_notes": [
+    "في (3) و(4) أُخذت صيغة الألكان، والماء فيهما يساوي CO₂ (12.5% لكل منهما) فهما ألكينان.",
+    "في (3) و(4) أُخذت النسب المتساوية (CO₂ = H₂O) دليلًا على ألكين دون حساب العدد من النيتروجين.",
+    "",
+    "في (1) و(2) أُخذ عدد الكربون من نسبة H₂O : CO₂ مقلوبة ($n + 1 = 4$)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 319–320",
+   "stimulus": {
+    "headers": [
+     "الوقود · Fuel",
+     "CO₂",
+     "H₂O",
+     "N₂"
+    ],
+    "rows": [
+     [
+      "(1)",
+      "11.11%",
+      "14.81%",
+      "74.07%"
+     ],
+     [
+      "(2)",
+      "11.63%",
+      "13.95%",
+      "74.42%"
+     ],
+     [
+      "(3)",
+      "12.5%",
+      "12.5%",
+      "75.0%"
+     ],
+     [
+      "(4)",
+      "12.5%",
+      "12.5%",
+      "75.0%"
+     ]
+    ]
+   }
+  },
+  {
+   "stem": "يبيّن الشكل الكتلة المولية المتوسطة لغاز المدخنة (ومعه بخار الماء) عند احتراق ألكانات مفتوحة السلسلة بالهواء اللازم تمامًا. في محطتين كانت القيمة (1) 28.465 g/mol و(2) 28.602 g/mol. الهواء 20% O₂ و80% N₂ بالحجم. ما الألكانان؟\n\nThe figure shows the average molar mass of the flue gas (with water vapour) when open-chain paraffins burn in stoichiometric air. At two plants the value was (1) 28.465 g/mol and (2) 28.602 g/mol. Air is 20 V/V% O₂ and 80 V/V% N₂. Which paraffins are they?",
+   "options": [
+    "(1) C₅H₁₂ · (2) C₈H₁₈",
+    "(1) C₅H₁₂ · (2) C₁₂H₂₆",
+    "(1) C₅H₁₂ · (2) C₁₀H₂₂",
+    "(1) C₄H₁₀ · (2) C₁₀H₂₂"
+   ],
+   "correct_index": 2,
+   "explanation": "① لكل مول ألكان: CO₂ n، H₂O $n + 1$، N₂ $4\\times(3n + 1)/2 = 6n + 2$ ⇒ المجموع $8n + 3$ والكتلة $230n + 74$. ② (1) $(230n + 74)/(8n + 3) = 28.465$ ⇒ $n = 5.00$ ⇒ C₅H₁₂. ③ (2) $= 28.602$ ⇒ $n = 9.97$ ⇒ C₁₀H₂₂ (المنحنى يقترب من 28.75 فالقراءة من الشكل وحدها لا تكفي).",
+   "distractor_notes": [
+    "قُرئت القيمة الثانية من الشكل تقريبًا؛ المنحنى شبه مستوٍ هناك (C₈H₁₈ يعطي 28.572)، فيلزم الحساب.",
+    "قُدّرت n من الشكل في منطقته شبه المستوية؛ C₁₂H₂₆ يعطي 28.627 لا 28.602.",
+    "",
+    "C₄H₁₀ يعطي 28.40 لا 28.465: الفروق صغيرة فيلزم الحساب الدقيق."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 321",
+   "images": [
+    {
+     "src": "qimg/nasmo/3-07-flue-gas-molar-mass.png",
+     "alt": "منحنى متزايد يقترب من 28.75 g/mol: الكتلة المولية المتوسطة لغاز المدخنة الرطب بدلالة عدد ذرات الكربون في الألكان، من 27.6 عند n = 1"
+    }
+   ]
+  },
+  {
+   "stem": "(1) و(2): هيدروكربون غازي خُلط مع 30 ضعف حجمه من الهواء وأُشعل، والتركيب يشمل بخار الماء. (3) و(4): هيدروكربون خُلط مع 40 ضعف حجمه من الهواء، والتركيب بعد تكثيف الماء. الهواء 20% O₂ و80% N₂ بالحجم. ما الهيدروكربون وفائض الهواء في كل حالة؟\n\n(1) and (2): a hydrocarbon gas mixed with 30 times its volume of air and lit; the composition includes water vapour. (3) and (4): a hydrocarbon mixed with 40 times its volume of air; the composition is after condensing the water. Air is 20 V/V% O₂ and 80 V/V% N₂. What is the hydrocarbon and the air excess in each case?",
+   "options": [
+    "(1) C₃H₆ · 25.0% · (2) C₃H₄ · 33.3% · (3) C₅H₈ · 12.5% · (4) C₄H₁₀ · 18.8%",
+    "(1) C₃H₆ · 33.3% · (2) C₃H₄ · 50.0% · (3) C₅H₈ · 14.3% · (4) C₄H₁₀ · 23.1%",
+    "(1) C₃H₆ · 33.3% · (2) C₃H₄ · 50.0% · (3) C₅H₁₂ · 0% · (4) C₄H₁₀ · 23.1%",
+    "(1) C₃H₈ · 33.3% · (2) C₃H₄ · 50.0% · (3) C₅H₈ · 14.3% · (4) C₄H₁₀ · 23.1%"
+   ],
+   "correct_index": 1,
+   "explanation": "① النيتروجين 24 (أو 32) لا يتغير ⇒ المجموع $=$ N₂ ÷ نسبته. ② (1) $24/0.7619 = 31.5$ ⇒ CO₂ 3، H₂O 3، O₂ 1.5 ⇒ C₃H₆، المستهلك 4.5 ⇒ 33.3%. (2) $24/0.7742 = 31$ ⇒ CO₂ 3، H₂O 2، O₂ 2 ⇒ C₃H₄، الفائض $2/4 = 50\\%$. ③ (3) $32/0.8421 = 38$ ⇒ CO₂ 5، O₂ 1 ⇒ المستهلك 7 ⇒ $y = 8$: C₅H₈، $1/7 = 14.3\\%$. (4) $32/0.8533 = 37.5$ ⇒ CO₂ 4، O₂ 1.5 ⇒ المستهلك 6.5: C₄H₁₀، $1.5/6.5 = 23.1\\%$.",
+   "distractor_notes": [
+    "نُسب الأكسجين المتبقي إلى الأكسجين الكلي بدل المستهلك.",
+    "",
+    "في (3) حُسب الهيدروجين بافتراض استهلاك الأكسجين كله (8).",
+    "في (1) أُخذت نسبة الماء $n + 1$ كما في الألكان."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 322–323",
+   "stimulus": {
+    "headers": [
+     "الحالة · Case",
+     "CO₂",
+     "H₂O",
+     "O₂",
+     "N₂"
+    ],
+    "rows": [
+     [
+      "(1)",
+      "9.52%",
+      "9.52%",
+      "4.76%",
+      "76.19%"
+     ],
+     [
+      "(2)",
+      "9.68%",
+      "6.45%",
+      "6.45%",
+      "77.42%"
+     ],
+     [
+      "(3)",
+      "13.16%",
+      "—",
+      "2.63%",
+      "84.21%"
+     ],
+     [
+      "(4)",
+      "10.67%",
+      "—",
+      "4.00%",
+      "85.33%"
+     ]
+    ]
+   }
+  },
+  {
+   "stem": "أُحرق 0.02 mol من هيدروكربون مجهول في فائض من الهواء. بعد تكثيف الماء كان حجم الغاز 32.34 dm³ في الظروف القياسية، وفيه 12.12% CO₂ و3.03% O₂ و84.85% N₂. الهواء 20% O₂ و80% N₂ بالحجم. ما صيغته، وما كمية الهواء، وما فائضه؟\n\n0.02 mol of an unknown hydrocarbon was burned in excess air. After condensing the water the gas volume was 32.34 dm³ in standard state, containing 12.12% CO₂, 3.03% O₂ and 84.85% N₂. Air is 20 V/V% O₂ and 80 V/V% N₂. What is its formula, what amount of air was used, and what was the excess?",
+   "options": [
+    "C₈H₁₆ · air 1.40 mol · 14.3%",
+    "C₈H₁₈ · air 1.40 mol · 16.7%",
+    "C₈H₁₆ · air 1.32 mol · 16.7%",
+    "C₈H₁₆ · air 1.40 mol · 16.7%"
+   ],
+   "correct_index": 3,
+   "explanation": "① $n = 32.34/24.5 = 1.32$ mol: CO₂ $0.1212\\times1.32 = 0.160$ ⇒ $x = 8$؛ O₂ 0.040؛ N₂ 1.12 ⇒ هواء $1.12/0.8 = 1.40$ mol (O₂ 0.28). ② O₂ المستهلك $0.28 - 0.04 = 0.24$ ⇒ لكل جزيء 12 $= 8 + y/4$ ⇒ $y = 16$: C₈H₁₆. ③ الفائض $0.04/0.24 = 16.7\\%$.",
+   "distractor_notes": [
+    "نُسب الأكسجين المتبقي إلى الأكسجين الكلي (0.28).",
+    "حُسب الهيدروجين بفرض أنه ألكان، والأكسجين المستهلك (12 لكل جزيء) يعطي $y = 16$.",
+    "أُخذت كمية الغاز بعد الاحتراق كمية الهواء.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 324-A"
+  }
+ ]
+}
