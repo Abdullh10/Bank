@@ -1,0 +1,260 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "تفسير بيانات التركيز والتحويل بينها"
+ },
+ "questions": [
+  {
+   "stem": "كثافة محلول هيدروكسيد البوتاسيوم الذي تركيزه 5.00 mol/dm³ هي 1.216 g/cm³. ما نسبته المئوية بالكتلة؟ (M(KOH) = 56 g/mol)\n\nThe density of 5.00 mol/dm³ potassium hydroxide solution is 1.216 g/cm³. Calculate its percentage by mass composition. (M(KOH) = 56 g/mol)",
+   "options": [
+    "28.0 %",
+    "18.7 %",
+    "8.77 %",
+    "23.0 %"
+   ],
+   "correct_index": 3,
+   "explanation": "نأخذ $1.000\\ \\text{dm}^3$: فيه $5.00\\times56 = 280\\ \\text{g}$ KOH (التركيز الكتلي $280\\ \\text{g/dm}^3$)، وكتلته $1216\\ \\text{g}$، فـ $w\\% = 280/1216\\times100 = 23.0\\%$.",
+   "distractor_notes": [
+    "قُسمت كتلة المذاب على 1000 g بدل كتلة اللتر (1216 g).",
+    "أُضيفت كتلة المذاب إلى كتلة المحلول مرة أخرى.",
+    "هذه النسبة بكمية المادة.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 13.87-A"
+  },
+  {
+   "stem": "كثافة محلول هيدروكسيد البوتاسيوم الذي تركيزه 5.00 mol/dm³ هي 1.216 g/cm³. ما نسبته المئوية بكمية المادة؟ (M(KOH) = 56 g/mol)\n\nThe density of 5.00 mol/dm³ potassium hydroxide solution is 1.216 g/cm³. Calculate its percentage by amount of substance composition. (M(KOH) = 56 g/mol)",
+   "options": [
+    "8.77 %",
+    "9.62 %",
+    "23.0 %",
+    "6.89 %"
+   ],
+   "correct_index": 0,
+   "explanation": "في $1.000\\ \\text{dm}^3$: الماء $= 1216 - 280 = 936\\ \\text{g} = 52.0\\ \\text{mol}$، فـ $x\\% = 5.00/57.0\\times100 = 8.77\\%$.",
+   "distractor_notes": [
+    "",
+    "قُسمت كمية KOH على كمية الماء وحدها.",
+    "هذه النسبة بالكتلة.",
+    "حُسبت كمية الماء من كتلة المحلول كلها."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 13.87-A2"
+  },
+  {
+   "stem": "كثافة محلول حمض النيتريك الذي تركيزه 0.500 mol/dm³ هي 1.19 g/cm³. ما نسبته المئوية بالكتلة؟\n\nThe density of 0.500 mol/dm³ nitric acid solution is 1.19 g/cm³. Calculate its percentage by mass composition.",
+   "options": [
+    "2.65 %",
+    "3.75 %",
+    "0.0420 %",
+    "3.15 %"
+   ],
+   "correct_index": 0,
+   "explanation": "في $1.000\\ \\text{dm}^3$: $0.500\\times63 = 31.5\\ \\text{g}$ HNO₃ وكتلة المحلول $1190\\ \\text{g}$، فـ $w\\% = 31.5/1190\\times100 = 2.65\\%$.",
+   "distractor_notes": [
+    "",
+    "ضُربت في الكثافة بدل القسمة عليها.",
+    "استُعملت كمية المادة بدل الكتلة.",
+    "قُسم على 1000 g بدل كتلة اللتر."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 13.87-B"
+  },
+  {
+   "stem": "كثافة محلول بروميد البوتاسيوم الذي نسبته بكمية المادة 3.00% هي 1.288 g/cm³. ما نسبته المئوية بالكتلة؟ (M(KBr) = 119 g/mol)\n\nThe density of 3.00 n/n% potassium bromide solution is 1.288 g/cm³. Calculate its percentage by mass composition. (M(KBr) = 119 g/mol)",
+   "options": [
+    "3.00 %",
+    "16.6 %",
+    "20.4 %",
+    "17.0 %"
+   ],
+   "correct_index": 3,
+   "explanation": "نأخذ $100\\ \\text{mol}$ من المحلول: $3.00\\ \\text{mol}$ KBr ($357\\ \\text{g}$) و$97.0\\ \\text{mol}$ ماء ($1746\\ \\text{g}$)؛ $w\\% = 357/2103\\times100 = 17.0\\%$.",
+   "distractor_notes": [
+    "النسبة بكمية المادة ليست هي النسبة بالكتلة.",
+    "حُسب الماء 100 mol بدل 97 mol.",
+    "قُسمت كتلة KBr على كتلة الماء وحدها.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 13.88-A"
+  },
+  {
+   "stem": "كثافة محلول بروميد البوتاسيوم الذي نسبته بكمية المادة 3.00% هي 1.288 g/cm³. ما مولارية المحلول؟ (M(KBr) = 119 g/mol)\n\nThe density of 3.00 n/n% potassium bromide solution is 1.288 g/cm³. Calculate the molarity of the solution. (M(KBr) = 119 g/mol)",
+   "options": [
+    "1.84 mol/dm³",
+    "2.21 mol/dm³",
+    "1.43 mol/dm³",
+    "1.11 mol/dm³"
+   ],
+   "correct_index": 0,
+   "explanation": "من $100\\ \\text{mol}$ محلول كتلته $2103\\ \\text{g}$: الحجم $= 2103/1.288 = 1633\\ \\text{cm}^3$، فـ $c = 3.00/1.633 = 1.84\\ \\text{mol/dm}^3$.",
+   "distractor_notes": [
+    "",
+    "حُسب الحجم من كتلة الماء وحدها.",
+    "عوملت كتلة المحلول كأنها حجمه.",
+    "ضُربت الكتلة في الكثافة بدل القسمة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 13.88-A2"
+  },
+  {
+   "stem": "كثافة محلول نترات الفضة الذي نسبته بكمية المادة 0.200% هي 1.014 g/cm³. ما مولارية المحلول؟ (M(AgNO₃) = 170 g/mol)\n\nThe density of 0.200 n/n% silver nitrate solution is 1.014 g/cm³. Calculate the molar–volume concentration of the solution. (M(AgNO₃) = 170 g/mol)",
+   "options": [
+    "0.111 mol/dm³",
+    "1.86 mol/dm³",
+    "0.109 mol/dm³",
+    "0.113 mol/dm³"
+   ],
+   "correct_index": 0,
+   "explanation": "من $100\\ \\text{mol}$ محلول: $0.200\\ \\text{mol}$ AgNO₃ ($34.0\\ \\text{g}$) و$99.8\\ \\text{mol}$ ماء ($1796\\ \\text{g}$)، الكتلة $1830\\ \\text{g}$ والحجم $1805\\ \\text{cm}^3$، فـ $c = 0.111\\ \\text{mol/dm}^3$.",
+   "distractor_notes": [
+    "",
+    "هذه النسبة المئوية بالكتلة لا المولارية.",
+    "عوملت كتلة المحلول كأنها حجمه.",
+    "حُسبت كتلة المحلول من 100 mol ماء."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 13.88-B"
+  },
+  {
+   "stem": "كثافة محلول كبريتات النحاس(II) الذي تركيزه 14.0% بالكتلة هي 1.154 g/cm³. ما مولارية المحلول؟\n\nThe density of 14.0 w/w% copper(II) sulfate solution is 1.154 g/cm³. Calculate the molarity of the solution.",
+   "options": [
+    "1.01 mol/dm³",
+    "1.80 mol/dm³",
+    "0.878 mol/dm³",
+    "2.54 mol/dm³"
+   ],
+   "correct_index": 0,
+   "explanation": "في $1.000\\ \\text{dm}^3$: الكتلة $1154\\ \\text{g}$، وCuSO₄ $= 0.140\\times1154 = 161.6\\ \\text{g}$ (التركيز الكتلي)، و$c = 161.6/159.5 = 1.01\\ \\text{mol/dm}^3$.",
+   "distractor_notes": [
+    "",
+    "هذه النسبة بكمية المادة (%) لا المولارية.",
+    "أُخذ 140 g في اللتر دون استعمال الكثافة.",
+    "استُعملت الكتلة المولية للنحاس وحده."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 13.89-A"
+  },
+  {
+   "stem": "كثافة محلول كبريتات النحاس(II) الذي تركيزه 14.0% بالكتلة هي 1.154 g/cm³. ما نسبته المئوية بكمية المادة؟\n\nThe density of 14.0 w/w% copper(II) sulfate solution is 1.154 g/cm³. Calculate its n/n% composition.",
+   "options": [
+    "1.84 %",
+    "1.56 %",
+    "1.80 %",
+    "14.0 %"
+   ],
+   "correct_index": 2,
+   "explanation": "في 100 g: $n(\\text{CuSO}_4) = 14.0/159.5 = 0.0878\\ \\text{mol}$، و$n(\\text{H}_2\\text{O}) = 86.0/18 = 4.78\\ \\text{mol}$، فـ $x\\% = 0.0878/4.87\\times100 = 1.80\\%$ (والكثافة لا تلزم هنا).",
+   "distractor_notes": [
+    "قُسمت كمية CuSO₄ على كمية الماء وحدها.",
+    "حُسب الماء 100 g بدل 86 g.",
+    "",
+    "النسبة بالكتلة ليست هي النسبة بكمية المادة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 13.89-A2"
+  },
+  {
+   "stem": "كثافة محلول حمض الإيثانويك (الأسيتيك) الذي تركيزه 50.0% بالكتلة هي 1.0575 g/cm³. ما مولارية المحلول؟ (M = 60 g/mol)\n\nThe density of 50.0 w/w% acetic acid solution is 1.0575 g/cm³. Calculate the molar–volume concentration of the solution. (M = 60 g/mol)",
+   "options": [
+    "9.32 mol/dm³",
+    "23.1 mol/dm³",
+    "8.81 mol/dm³",
+    "8.33 mol/dm³"
+   ],
+   "correct_index": 2,
+   "explanation": "في $1.000\\ \\text{dm}^3$: الكتلة $1057.5\\ \\text{g}$، والحمض $528.8\\ \\text{g}$، و$c = 528.8/60 = 8.81\\ \\text{mol/dm}^3$.",
+   "distractor_notes": [
+    "ضُربت في الكثافة مرتين.",
+    "هذه النسبة بكمية المادة (%) لا المولارية.",
+    "",
+    "أُخذ 500 g في اللتر دون استعمال الكثافة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 13.89-B"
+  },
+  {
+   "stem": "خليط من الإيثانول والماء نسبة الإيثانول فيه 70.0% بالحجم وكثافته 0.880 g/cm³، وكثافة الكحول المطلق 0.789 g/cm³. ما النسبة المئوية بالكتلة للإيثانول؟\n\nAn ethanol–water mixture contains 70.0 V/V% ethanol; its density is 0.880 g/cm³, that of absolute alcohol is 0.789 g/cm³. Calculate the percentage by mass composition.",
+   "options": [
+    "55.2 %",
+    "70.0 %",
+    "62.8 %",
+    "64.8 %"
+   ],
+   "correct_index": 2,
+   "explanation": "في $1.000\\ \\text{dm}^3$: الإيثانول $700\\ \\text{cm}^3$ كتلته $552.3\\ \\text{g}$، وكتلة المحلول $880\\ \\text{g}$، فـ $w\\% = 552.3/880\\times100 = 62.8\\%$.",
+   "distractor_notes": [
+    "قُسمت كتلة الإيثانول على 1000 g بدل كتلة اللتر.",
+    "النسبة بالحجم ليست هي النسبة بالكتلة.",
+    "",
+    "افتُرض أن الماء 300 cm³ (الحجوم لا تُجمع)."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 13.90-A"
+  },
+  {
+   "stem": "خليط من الإيثانول والماء نسبة الإيثانول فيه 70.0% بالحجم وكثافته 0.880 g/cm³، وكثافة الكحول المطلق 0.789 g/cm³. ما مولارية الإيثانول في المحلول؟\n\nAn ethanol–water mixture contains 70.0 V/V% ethanol; its density is 0.880 g/cm³, that of absolute alcohol is 0.789 g/cm³. Calculate the molarity of the solution.",
+   "options": [
+    "17.2 mol/dm³",
+    "13.4 mol/dm³",
+    "12.0 mol/dm³",
+    "15.2 mol/dm³"
+   ],
+   "correct_index": 2,
+   "explanation": "في $1.000\\ \\text{dm}^3$: كتلة الإيثانول $= 700\\times0.789 = 552.3\\ \\text{g}$، و$c = 552.3/46 = 12.0\\ \\text{mol/dm}^3$.",
+   "distractor_notes": [
+    "قُسم على النسبة بلا داعٍ.",
+    "حُسبت كتلة الإيثانول من كثافة المحلول.",
+    "",
+    "استُعمل حجم الإيثانول بدل كتلته."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 13.90-A2"
+  },
+  {
+   "stem": "كثافة محلول حمض الإيثانويك الذي تركيزه 70.0% بالحجم هي 1.0637 g/cm³، وكثافة الحمض النقي (الثلجي) 1.0497 g/cm³. ما نسبته المئوية بالكتلة؟\n\nThe density of 70.0 V/V% acetic acid solution is 1.0637 g/cm³, that of glacial acetic acid is 1.0497 g/cm³. Calculate the percentage by mass composition.",
+   "options": [
+    "65.8 %",
+    "73.5 %",
+    "70.0 %",
+    "69.1 %"
+   ],
+   "correct_index": 3,
+   "explanation": "في $1.000\\ \\text{dm}^3$: الحمض $700\\ \\text{cm}^3$ كتلته $734.8\\ \\text{g}$، وكتلة المحلول $1063.7\\ \\text{g}$، فـ $w\\% = 69.1\\%$ (ومولاريته $= 734.8/60 = 12.2\\ \\text{mol/dm}^3$).",
+   "distractor_notes": [
+    "استُعمل حجم الحمض بدل كتلته.",
+    "قُسم على 1000 g بدل كتلة اللتر.",
+    "افتُرض أن النسبة بالكتلة تساوي النسبة بالحجم.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 13.90-B"
+  }
+ ]
+}

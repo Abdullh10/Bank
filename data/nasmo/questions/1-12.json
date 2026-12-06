@@ -1,0 +1,218 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "اختبر نفسك I"
+ },
+ "questions": [
+  {
+   "stem": "مركب عضوي يحتوي 40.0% كربونًا و6.6% هيدروجينًا و53.3% أكسجينًا بالكتلة. ما صيغته الأولية؟\n\nAn organic compound contains 40.0 w/w% carbon, 6.6 w/w% hydrogen and 53.3 w/w% oxygen. What is its empirical formula?",
+   "options": [
+    "CH₂O",
+    "C₃H₇O₃",
+    "CHO",
+    "C₂H₄O₂"
+   ],
+   "correct_index": 0,
+   "explanation": "في 100 g: $n(\\text{C}) = 40.0/12 = 3.33$، و$n(\\text{H}) = 6.6/1 = 6.6$، و$n(\\text{O}) = 53.3/16 = 3.33$؛ والنسبة $1 : 2 : 1$، فالصيغة الأولية CH₂O.",
+   "distractor_notes": [
+    "",
+    "قُسمت النسب المئوية مباشرة دون القسمة على الكتل الذرية.",
+    "أُهمل أن نسبة H إلى C هي 2 : 1.",
+    "هذه الصيغة الجزيئية لا الأولية."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY1.1-a"
+  },
+  {
+   "stem": "مركب صيغته الأولية CH₂O، وكثافته النسبية بالنسبة إلى الأكسجين 1.875. ما صيغته الجزيئية؟\n\nA compound has the empirical formula CH₂O and its relative density compared to oxygen is 1.875. What is its molecular formula?",
+   "options": [
+    "C₃H₆O₃",
+    "C₄H₈O₄",
+    "CH₂O",
+    "C₂H₄O₂"
+   ],
+   "correct_index": 3,
+   "explanation": "$M = 1.875\\times32 = 60\\ \\text{g/mol}$، و$60/30 = 2$، فالصيغة الجزيئية C₂H₄O₂.",
+   "distractor_notes": [
+    "كتلتها 90 g/mol؛ ضُربت الكثافة النسبية في 48.",
+    "كتلتها 120 g/mol؛ ضُربت الكثافة النسبية في 64 بدل 32.",
+    "كتلتها المولية 30 g/mol لا 60 g/mol.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY1.1-b"
+  },
+  {
+   "stem": "في 0.125 mol من أيونات فلز أحادية الذرة يوجد 9.0×10²³ بروتونًا و7.5×10²³ إلكترونًا. ما الأيون؟ (N_A = 6×10²³ mol⁻¹)\n\n0.125 mol of a monatomic metal ion contains 9.0×10²³ protons and 7.5×10²³ electrons. Which ion is it? (N_A = 6×10²³ mol⁻¹)",
+   "options": [
+    "Mg²⁺",
+    "Al³⁺",
+    "Mg",
+    "Na⁺"
+   ],
+   "correct_index": 0,
+   "explanation": "عدد الأيونات $= 0.125\\times6\\times10^{23} = 7.5\\times10^{22}$؛ فلكل أيون $9.0\\times10^{23}/7.5\\times10^{22} = 12$ بروتونًا (Mg) و$7.5\\times10^{23}/7.5\\times10^{22} = 10$ إلكترونات، فالشحنة $+2$: الأيون Mg²⁺ (وكتلته $0.125\\times24 = 3.0\\ \\text{g}$).",
+   "distractor_notes": [
+    "",
+    "في Al³⁺ عشرة إلكترونات لكن 13 بروتونًا.",
+    "ذرة Mg المتعادلة فيها 12 إلكترونًا لا 10.",
+    "في Na⁺ عشرة إلكترونات لكن 11 بروتونًا لا 12."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY1.2"
+  },
+  {
+   "stem": "تفاعل 1.00 g من فلز مع الكلور، وأُذيب الكلوريد الناتج في الماء فتكوّن 34.4 cm³ من محلول تركيزه 7.0% بالكتلة وكثافته 1.056 g/cm³. ما حجم الكلور المتفاعل في الظروف القياسية؟\n\n1.00 g metal reacts with chlorine and the chloride formed is dissolved in water, giving 34.4 cm³ of 7.0 w/w% solution with the density of 1.056 g/cm³. What volume of standard-state chlorine reacted?",
+   "options": [
+    "0.487 dm³",
+    "1.06 dm³",
+    "0.877 dm³",
+    "0.532 dm³"
+   ],
+   "correct_index": 3,
+   "explanation": "كتلة المحلول $= 34.4\\times1.056 = 36.3\\ \\text{g}$، والكلوريد $= 0.070\\times36.3 = 2.543\\ \\text{g}$، فكتلة الكلور $= 1.543\\ \\text{g}$ أي $0.0435\\ \\text{mol}$ ذرات أو $0.0217\\ \\text{mol}$ من Cl₂، وحجمه $= 0.0217\\times24.5 = 0.532\\ \\text{dm}^3$.",
+   "distractor_notes": [
+    "استُعمل الحجم المولاري للظروف العادية.",
+    "حُسب عدد مولات ذرات Cl لا جزيئات Cl₂.",
+    "عوملت كتلة الكلوريد كلها كأنها كلور.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY1.3-a"
+  },
+  {
+   "stem": "تفاعل 1.00 g من فلز مع الكلور، وأُذيب الكلوريد الناتج في الماء فتكوّن 34.4 cm³ من محلول تركيزه 7.0% بالكتلة وكثافته 1.056 g/cm³. ما الفلز؟\n\n1.00 g metal reacts with chlorine and the chloride formed is dissolved in water, giving 34.4 cm³ of 7.0 w/w% solution with the density of 1.056 g/cm³. Which metal is it?",
+   "options": [
+    "الليثيوم Li",
+    "الصوديوم Na",
+    "البوتاسيوم K",
+    "المغنيسيوم Mg"
+   ],
+   "correct_index": 1,
+   "explanation": "كتلة الكلوريد $2.543\\ \\text{g}$، فيه $1.543\\ \\text{g}$ كلور أي $0.0435\\ \\text{mol}$. إذا كان الفلز أحادي التكافؤ (MCl) فكتلته المولية $= 1.00/0.0435 = 23\\ \\text{g/mol}$: الصوديوم.",
+   "distractor_notes": [
+    "الكتلة المولية للفلز 23 g/mol لا 7.",
+    "",
+    "الكتلة المولية للفلز 23 g/mol لا 39.",
+    "لو كان ثنائي التكافؤ لكانت كتلته المولية 46 g/mol، ولا يوجد فلز كهذا."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY1.3-b"
+  },
+  {
+   "stem": "أُذيب 20.0 g من هيدروكسيد الصوديوم في 100 cm³ من الماء، وكثافة المحلول الناتج 1.182 g/cm³. ما النسبة المئوية بكمية المادة لهيدروكسيد الصوديوم؟\n\n20.0 g sodium hydroxide is dissolved in 100 cm³ water; the density of the solution is 1.182 g/cm³. What is the n/n% of sodium hydroxide?",
+   "options": [
+    "8.26 %",
+    "16.7 %",
+    "9.00 %",
+    "20.0 %"
+   ],
+   "correct_index": 0,
+   "explanation": "$n(\\text{NaOH}) = 20.0/40 = 0.500\\ \\text{mol}$، و$n(\\text{H}_2\\text{O}) = 100/18 = 5.56\\ \\text{mol}$؛ $x\\% = 0.500/6.06\\times100 = 8.26\\%$.",
+   "distractor_notes": [
+    "",
+    "هذه النسبة بالكتلة.",
+    "قُسمت كمية NaOH على كمية الماء وحدها.",
+    "قُسمت كتلة NaOH على كتلة الماء."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY1.4-a"
+  },
+  {
+   "stem": "أُذيب 20.0 g من هيدروكسيد الصوديوم في 100 cm³ من الماء، وكثافة المحلول الناتج 1.182 g/cm³. ما مولارية المحلول؟\n\n20.0 g sodium hydroxide is dissolved in 100 cm³ water; the density of the solution is 1.182 g/cm³. What is the molarity of the solution?",
+   "options": [
+    "4.93 mol/dm³",
+    "5.00 mol/dm³",
+    "4.17 mol/dm³",
+    "3.53 mol/dm³"
+   ],
+   "correct_index": 0,
+   "explanation": "كتلة المحلول $= 120\\ \\text{g}$، وحجمه $= 120/1.182 = 101.5\\ \\text{cm}^3$، فـ $c = 0.500/0.1015 = 4.93\\ \\text{mol/dm}^3$.",
+   "distractor_notes": [
+    "",
+    "عومل حجم الماء (100 cm³) كأنه حجم المحلول.",
+    "عوملت كتلة المحلول (120 g) كأنها حجمه.",
+    "ضُربت الكتلة في الكثافة بدل القسمة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY1.4-b"
+  },
+  {
+   "stem": "مركب أيوني يحتوي 11.11% نيتروجينًا و3.18% هيدروجينًا و44.44% أكسجينًا و41.27% كرومًا بالكتلة، يتفكك بالتسخين إلى مركب للكروم لا يحوي إلا الأكسجين وكتلته 60.3% من كتلة المركب الأصلي، ويخرج خليط غازي عديم اللون من مكوّنين. ما صيغة المركب الأصلي؟\n\nAn ionic compound containing 11.11 w/w% nitrogen, 3.18 w/w% hydrogen, 44.44 w/w% oxygen and 41.27 w/w% chromium decomposes under heat to a chromium compound that contains only oxygen apart from chromium, its mass being 60.3% of the original; a colourless gas mixture of two components leaves. What is the formula of the original compound?",
+   "options": [
+    "(NH₄)₂Cr₂O₇",
+    "(NH₄)₂CrO₄",
+    "NH₄NO₃",
+    "NH₄CrO₃"
+   ],
+   "correct_index": 0,
+   "explanation": "في 100 g: $\\text{N} = 11.11/14 = 0.794$، $\\text{H} = 3.18$، $\\text{O} = 44.44/16 = 2.78$، $\\text{Cr} = 41.27/52 = 0.794$؛ النسبة $\\text{N : H : O : Cr} = 1 : 4 : 3.5 : 1 = 2 : 8 : 7 : 2$، أي ثنائي كرومات الأمونيوم (NH₄)₂Cr₂O₇ ($M = 252\\ \\text{g/mol}$).",
+   "distractor_notes": [
+    "",
+    "نسبة الأكسجين إلى الكروم فيه 4 : 1 لا 3.5 : 1.",
+    "لا يحتوي كرومًا.",
+    "نسبة H إلى N فيه صحيحة لكن نسبة O إلى Cr 3 : 1."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY1.5-a"
+  },
+  {
+   "stem": "مركب أيوني يحتوي 11.11% نيتروجينًا و3.18% هيدروجينًا و44.44% أكسجينًا و41.27% كرومًا بالكتلة، يتفكك بالتسخين إلى مركب للكروم لا يحوي إلا الأكسجين وكتلته 60.3% من كتلة المركب الأصلي، ويخرج خليط غازي عديم اللون من مكوّنين. ما صيغة الناتج المحتوي على الكروم؟\n\nAn ionic compound containing 11.11 w/w% nitrogen, 3.18 w/w% hydrogen, 44.44 w/w% oxygen and 41.27 w/w% chromium decomposes under heat to a chromium compound that contains only oxygen apart from chromium, its mass being 60.3% of the original; a colourless gas mixture of two components leaves. What is the formula of the chromium-containing product?",
+   "options": [
+    "CrO₂",
+    "CrO₃",
+    "CrO",
+    "Cr₂O₃"
+   ],
+   "correct_index": 3,
+   "explanation": "كتلة الناتج $= 0.603\\times252 = 152\\ \\text{g}$ لكل مول من المركب الأصلي، وفيه $2\\times52 = 104\\ \\text{g}$ كروم و$48\\ \\text{g}$ أكسجين ($3\\ \\text{mol}$)، فالصيغة Cr₂O₃.",
+   "distractor_notes": [
+    "كتلة 2 mol منه 168 g أي 66.7%.",
+    "كتلة 2 mol منه 200 g أي 79.4% من 252.",
+    "كتلة 2 mol منه 136 g أي 54.0%.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY1.5-b"
+  },
+  {
+   "stem": "مركب أيوني يحتوي 11.11% نيتروجينًا و3.18% هيدروجينًا و44.44% أكسجينًا و41.27% كرومًا بالكتلة، يتفكك بالتسخين إلى مركب للكروم لا يحوي إلا الأكسجين وكتلته 60.3% من كتلة المركب الأصلي، ويخرج خليط غازي عديم اللون من مكوّنين. ما المعادلة المحتملة للتفكك؟\n\nAn ionic compound containing 11.11 w/w% nitrogen, 3.18 w/w% hydrogen, 44.44 w/w% oxygen and 41.27 w/w% chromium decomposes under heat to a chromium compound that contains only oxygen apart from chromium, its mass being 60.3% of the original; a colourless gas mixture of two components leaves. What is the probable equation of the process?",
+   "options": [
+    "(NH₄)₂Cr₂O₇ → Cr₂O₃ + N₂ + 4 H₂O",
+    "(NH₄)₂Cr₂O₇ → 2 CrO₃ + 2 NH₃ + H₂O",
+    "(NH₄)₂Cr₂O₇ → Cr₂O₃ + 2 NH₃ + H₂O + 3/2 O₂",
+    "(NH₄)₂Cr₂O₇ → Cr₂O₃ + 2 NO + 4 H₂"
+   ],
+   "correct_index": 0,
+   "explanation": "يُختزل الكروم ($+6 \\to +3$) ويتأكسد نيتروجين الأمونيوم ($-3 \\to 0$)، فالغازان النيتروجين وبخار الماء؛ والمعادلة الموزونة تحفظ الذرات: 2 N و8 H و7 O و2 Cr في الطرفين.",
+   "distractor_notes": [
+    "",
+    "الناتج الصلب Cr₂O₃ لا CrO₃.",
+    "الخليط الغازي من مكوّنين فقط، والنيتروجين يتأكسد إلى N₂.",
+    "NO غاز يتأكسد في الهواء ويعطي لونًا بنيًا، والهيدروجين لا ينطلق مع وجود مؤكسد قوي."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY1.5-c"
+  }
+ ]
+}
