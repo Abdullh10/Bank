@@ -1,0 +1,155 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "اختبر نفسك II"
+ },
+ "questions": [
+  {
+   "stem": "خُلط 1 mol من CO و4 mol من H₂ في إناء حجمه 50 dm³، فتحوّل 20% من أول أكسيد الكربون حتى الاتزان: CO(g) + 2 H₂(g) ⇌ CH₃OH(g). ما النسبة المئوية لتحول الهيدروجين؟\n\nBy mixing 1 mol CO and 4 mol H₂ in a vessel of 50 dm³, 20% of the carbon monoxide transforms until equilibrium: CO(g) + 2 H₂(g) ⇌ CH₃OH(g). What is the conversion percentage of hydrogen?",
+   "options": [
+    "10.0 %",
+    "20.0 %",
+    "40.0 %",
+    "5.00 %"
+   ],
+   "correct_index": 0,
+   "explanation": "تحوّل $0.20\\ \\text{mol}$ CO فاستُهلك $0.40\\ \\text{mol}$ H₂ من $4\\ \\text{mol}$، أي $10\\%$.",
+   "distractor_notes": [
+    "",
+    "عُدّ تحول H₂ مساويًا لتحول CO.",
+    "قُسم 0.4 mol على 1 mol بدل 4 mol.",
+    "لم يُضرب المتحول من CO في 2."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY2.1-a"
+  },
+  {
+   "stem": "خُلط 1 mol من CO و4 mol من H₂ في إناء حجمه 50 dm³، فتحوّل 20% من أول أكسيد الكربون حتى الاتزان: CO(g) + 2 H₂(g) ⇌ CH₃OH(g). ما ثابت الاتزان؟\n\nBy mixing 1 mol CO and 4 mol H₂ in a vessel of 50 dm³, 20% of the carbon monoxide transforms until equilibrium: CO(g) + 2 H₂(g) ⇌ CH₃OH(g). Determine the equilibrium constant.",
+   "options": [
+    "3.47",
+    "43.3",
+    "48.2",
+    "0.0193"
+   ],
+   "correct_index": 2,
+   "explanation": "التراكيز: $[\\text{CO}] = 0.8/50 = 0.016$، $[\\text{H}_2] = 3.6/50 = 0.072$، $[\\text{CH}_3\\text{OH}] = 0.2/50 = 0.004$؛ $K = \\dfrac{0.004}{0.016\\times0.072^2} = 48.2$.",
+   "distractor_notes": [
+    "لم يُرفع [H₂] إلى الأس 2.",
+    "طُرح 0.2 mol فقط من الهيدروجين.",
+    "",
+    "استُعملت كميات المادة (mol) بدل التراكيز."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY2.1-b"
+  },
+  {
+   "stem": "كم جرامًا من الملح يمكن إذابتها بعد في 150 g من محلول نترات الأمونيوم تركيزه 10% بالكتلة عند 20 °C؟ وكم جرامًا يتبلور إذا بُرّد المحلول الجديد إلى 0 °C؟ (يذيب 100 g ماء 192 g NH₄NO₃ عند 20 °C، وتركيز المشبع عند 0 °C هو 54.2% بالكتلة)\n\nHow many g salt can still be dissolved in 150 g 10 w/w% ammonium nitrate solution at 20 °C? How many g salt crystallizes if the new solution is cooled to 0 °C? (100 g water dissolves 192 g NH₄NO₃ at 20 °C; the saturated solution is 54.2 w/w% at 0 °C.)",
+   "options": [
+    "يذوب: 259 g · يتبلور: 99.4 g",
+    "يذوب: 273 g · يتبلور: 128 g",
+    "يذوب: 244 g · يتبلور: 186 g",
+    "يذوب: 244 g · يتبلور: 99.4 g"
+   ],
+   "correct_index": 3,
+   "explanation": "في المحلول $15\\ \\text{g}$ ملح و$135\\ \\text{g}$ ماء؛ عند 20 °C يذيب الماء $135\\times1.92 = 259.2\\ \\text{g}$، فيمكن إضافة $244\\ \\text{g}$. عند 0 °C الذائبية $54.2/45.8 = 1.183\\ \\text{g}$ لكل g ماء، فيبقى $159.8\\ \\text{g}$ ويتبلور $259.2 - 159.8 = 99.4\\ \\text{g}$.",
+   "distractor_notes": [
+    "لم يُطرح الملح الموجود (15 g).",
+    "حُسبت الذائبية لـ 150 g ماء لا لـ 135 g.",
+    "عوملت 54.2% كأنها g لكل 100 g ماء.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY2.2"
+  },
+  {
+   "stem": "أُذيب 6.25 g من كربونات الليثيوم الرطبة في 100 cm³ من حمض الهيدروكلوريك تركيزه 4.00 mol/dm³ وكثافته 1.066 g/cm³، فانطلق 2.000 dm³ من CO₂ في الظروف القياسية. (Li₂CO₃ + 2 HCl → 2 LiCl + CO₂ + H₂O، Li = 7) ما النسبة المئوية بالكتلة للرطوبة في العينة؟\n\n6.25 g lithium carbonate (containing moisture) is dissolved in 100 cm³ 4.00 mol/dm³ hydrochloric acid with the density of 1.066 g/cm³. 2.000 dm³ standard-state carbon dioxide evolves. What was the w/w% moisture content of lithium carbonate?",
+   "options": [
+    "96.7 %",
+    "12.5 %",
+    "3.35 %",
+    "-5.67 %"
+   ],
+   "correct_index": 2,
+   "explanation": "$n(\\text{CO}_2) = 2.000/24.5 = 0.0816\\ \\text{mol} = n(\\text{Li}_2\\text{CO}_3)$، كتلتها $0.0816\\times74 = 6.04\\ \\text{g}$، فالرطوبة $0.209\\ \\text{g}$ أي $3.35\\%$.",
+   "distractor_notes": [
+    "هذه نسبة الكربونات الجافة.",
+    "حُسبت الكتلة المولية لـ Li₂CO₃ بليثيوم واحد (67).",
+    "",
+    "استُعمل الحجم المولاري للظروف العادية."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY2.3-a"
+  },
+  {
+   "stem": "أُذيب 6.25 g من كربونات الليثيوم الرطبة في 100 cm³ من حمض الهيدروكلوريك تركيزه 4.00 mol/dm³ وكثافته 1.066 g/cm³، فانطلق 2.000 dm³ من CO₂ في الظروف القياسية. (Li₂CO₃ + 2 HCl → 2 LiCl + CO₂ + H₂O، Li = 7) ما النسبة المئوية لكلوريد الهيدروجين المذاب التي تبقى بعد التفاعل؟\n\n6.25 g lithium carbonate (containing moisture) is dissolved in 100 cm³ 4.00 mol/dm³ hydrochloric acid with the density of 1.066 g/cm³. 2.000 dm³ standard-state carbon dioxide evolves. What percent of dissolved hydrogen chloride remains at the end of the reaction?",
+   "options": [
+    "79.6 %",
+    "40.8 %",
+    "57.8 %",
+    "59.2 %"
+   ],
+   "correct_index": 3,
+   "explanation": "$n(\\text{HCl}) = 0.400\\ \\text{mol}$ استُهلك منه $2\\times0.0816 = 0.163\\ \\text{mol}$، فيبقى $0.237\\ \\text{mol}$ أي $59.2\\%$.",
+   "distractor_notes": [
+    "عُدّت نسبة HCl إلى CO₂ 1 : 1.",
+    "هذه نسبة المستهلك.",
+    "حُسبت الكربونات من الكتلة الرطبة.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY2.3-b"
+  },
+  {
+   "stem": "يُحضَّر 500 cm³ من حمض الكبريتيك تركيزه 2.00 mol/dm³ (كثافته 1.123 g/cm³) من حمض تركيزه 98% بالكتلة وكثافته 1.84 g/cm³. كم cm³ من الحمض المركز يلزم؟ وما مولارية محلول ناتج من خلط 500 cm³ من الحمض 2.00 mol/dm³ مع 500 cm³ من الحمض المركز، إذا كانت كثافته 1.585 g/cm³؟\n\n500 cm³ 2.00 mol/dm³ sulfuric acid (ρ = 1.123 g/cm³) is produced from 98 w/w% acid (ρ = 1.84 g/cm³). How many cm³ concentrated acid is needed? What is the molarity of the solution made of 500 cm³ 2.00 mol/dm³ acid and 500 cm³ concentrated acid if its density is 1.585 g/cm³?",
+   "options": [
+    "المركز: 100 cm³ · الخليط: 10.9 mol/dm³",
+    "المركز: 53.3 cm³ · الخليط: 10.9 mol/dm³",
+    "المركز: 54.3 cm³ · الخليط: 10.9 mol/dm³",
+    "المركز: 54.3 cm³ · الخليط: 10.2 mol/dm³"
+   ],
+   "correct_index": 2,
+   "explanation": "يلزم $1.00\\ \\text{mol} = 98\\ \\text{g}$ حمض في $100\\ \\text{g}$ من المركز، حجمها $100/1.84 = 54.3\\ \\text{cm}^3$. الخليط: $561.5 + 920 = 1481.5\\ \\text{g}$ حجمه $935\\ \\text{cm}^3$، وفيه $1.00 + 9.20 = 10.2\\ \\text{mol}$، فـ $c = 10.9\\ \\text{mol/dm}^3$.",
+   "distractor_notes": [
+    "هذه كتلة المركز (g) لا حجمه.",
+    "أُهملت النسبة 98% (عومل المركز كأنه حمض نقي).",
+    "",
+    "افتُرض أن حجم الخليط 1000 cm³ (الحجوم لا تُجمع)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY2.4"
+  },
+  {
+   "stem": "محلول حمض أحادي البروتون تركيزه 20.00% بالكتلة، ونسبته بكمية المادة 6.67%، ومولاريته 3.54 mol/dm³. ما الكتلة المولية للحمض، وما هو إذا كان في جزيئه 76.2% أكسجين بالكتلة، وما كثافة المحلول؟\n\nA 20.00 w/w% solution of a monoprotic acid is 6.67 n/n% and has the concentration of 3.54 mol/dm³. Determine the molar mass of the acid, identify it if its molecule contains 76.2 w/w% oxygen, and determine the density of the solution.",
+   "options": [
+    "M = 63 g/mol · HNO₃ · ρ = 0.223 g/cm³",
+    "M = 63 g/mol · HNO₃ · ρ = 1.12 g/cm³",
+    "M = 98 g/mol · H₂SO₄ · ρ = 1.73 g/cm³",
+    "M = 300 g/mol · HNO₃ · ρ = 1.12 g/cm³"
+   ],
+   "correct_index": 1,
+   "explanation": "في 100 g: $80\\ \\text{g}$ ماء $= 4.44\\ \\text{mol}$، و$\\dfrac{n}{n + 4.44} = 0.0667$ فـ $n = 0.318\\ \\text{mol}$ و$M = 20.00/0.318 = 63\\ \\text{g/mol}$؛ و$48/63 = 76.2\\%$ أكسجين: HNO₃. الكثافة: $3.54\\times63 = 223\\ \\text{g}$ في اللتر تمثل 20%، فكتلة اللتر $1115\\ \\text{g}$ أي $1.12\\ \\text{g/cm}^3$.",
+   "distractor_notes": [
+    "لم يُقسم التركيز الكتلي على 0.20.",
+    "",
+    "H₂SO₄ ثنائي البروتون، ونسبة الأكسجين فيه 65.3%.",
+    "عوملت النسبة بكمية المادة كأنها بالكتلة."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY2.5"
+  }
+ ]
+}
