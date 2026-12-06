@@ -1,0 +1,203 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "صيغ الهيدروكربونات من نواتج احتراقها"
+ },
+ "questions": [
+  {
+   "stem": "في درس عن الوقود كتب الطلاب المعادلة العامة للاحتراق التام لكل من الألكانات مفتوحة السلسلة CₙH₂ₙ₊₂ والألكينات مفتوحة السلسلة CₙH₂ₙ. ما عدد مولات الأكسجين اللازمة لكل مول في كل سلسلة؟\n\nIn a lesson on fuels the students wrote the general equation of complete combustion for open-chain alkanes CₙH₂ₙ₊₂ and for open-chain olefins CₙH₂ₙ. How many moles of oxygen are needed per mole in each series?",
+   "options": [
+    "الألكان · alkane: (3n + 2)/2 · الألكين · olefin: 3n/2",
+    "الألكان · alkane: (3n + 1)/2 · الألكين · olefin: 3n/2",
+    "الألكان · alkane: 3n/2 · الألكين · olefin: (3n + 1)/2",
+    "الألكان · alkane: (2n + 1)/2 · الألكين · olefin: n"
+   ],
+   "correct_index": 1,
+   "explanation": "① CₙH₂ₙ₊₂ + $\\frac{3n + 1}{2}$ O₂ → n CO₂ + (n + 1) H₂O: ذرات الأكسجين $2n + (n + 1) = 3n + 1$. ② CₙH₂ₙ + $\\frac{3n}{2}$ O₂ → n CO₂ + n H₂O: ذرات الأكسجين $2n + n = 3n$.",
+   "distractor_notes": [
+    "عُدّ كل H₂ يحتاج O₂ كاملًا بدل نصفه في أحد الحدود.",
+    "",
+    "بُدّلت المعادلتان.",
+    "أُهمل الأكسجين اللازم للماء، أو عُدّ كل جزيء ماء يحتاج ذرة أكسجين من O₂ كاملة."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "سهل",
+   "question_kind": "مفهوم",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 282"
+  },
+  {
+   "stem": "في محطة لتحليل غازات العادم يُقاس عدد جزيئات الماء إلى عدد جزيئات CO₂ الناتجة عن الاحتراق التام لوقودين: البروبان والهكسان. ما نسبة H₂O : CO₂ لكل منهما؟\n\nIn an exhaust-gas station the ratio of water to carbon dioxide molecules from complete combustion is measured for two fuels: propane and hexane. What is the H₂O : CO₂ ratio for each?",
+   "options": [
+    "C₃H₈ 4 : 3 · C₆H₁₄ 6 : 6",
+    "C₃H₈ 8 : 3 · C₆H₁₄ 14 : 6",
+    "C₃H₈ 3 : 4 · C₆H₁₄ 6 : 7",
+    "C₃H₈ 4 : 3 · C₆H₁₄ 7 : 6"
+   ],
+   "correct_index": 3,
+   "explanation": "① البروبان: C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O ⇒ نسبة الماء إلى CO₂ هي 4 : 3. ② الهكسان: C₆H₁₄ + 9.5 O₂ → 6 CO₂ + 7 H₂O ⇒ النسبة 7 : 6 (لكل ألكان $(n + 1) : n$).",
+   "distractor_notes": [
+    "استُعملت للهكسان صيغة الألكين C₆H₁₂.",
+    "عُدّت ذرات الهيدروجين بدل جزيئات الماء (كل جزيء ماء فيه ذرتا هيدروجين).",
+    "قُلبت النسبة (CO₂ : H₂O).",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 283"
+  },
+  {
+   "stem": "(1) احترق 300 cm³ من البروبان احتراقًا تامًا في الظروف العادية. (2) احترق 1.20 g من النونان (C₉H₂₀) احتراقًا تامًا. ما حجم CO₂ وكتلة الماء في (1) (ظروف عادية)، وحجم CO₂ في (2) (ظروف قياسية) وكتلة الماء؟\n\n(1) 300 cm³ propane was burned completely in normal state. (2) 1.20 g nonane (C₉H₂₀) was burned completely. What volume of CO₂ and mass of water form in (1) (normal state), and what volume of CO₂ (standard state) and mass of water in (2)?",
+   "options": [
+    "(1) 900 cm³ · 0.964 g · (2) 2070 cm³ · 1.69 g",
+    "(1) 900 cm³ · 0.723 g · (2) 2070 cm³ · 1.52 g",
+    "(1) 900 cm³ · 1.93 g · (2) 2070 cm³ · 3.38 g",
+    "(1) 300 cm³ · 0.964 g · (2) 230 cm³ · 1.69 g"
+   ],
+   "correct_index": 0,
+   "explanation": "① (1) C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O ⇒ $V(\\text{CO}_2) = 3\\times300 = 900\\ \\text{cm}^3$؛ $n = 0.300/22.41 = 0.0134$ ⇒ $m(\\text{H}_2\\text{O}) = 4\\times0.0134\\times18 = 0.964\\ \\text{g}$. ② (2) $n = 1.20/128 = 0.00938$؛ C₉H₂₀ → 9 CO₂ + 10 H₂O ⇒ $V = 9\\times0.00938\\times24.5 = 2.07\\ \\text{dm}^3$، $m = 10\\times0.00938\\times18 = 1.69\\ \\text{g}$. (تكييف: في المرجع «أول أكسيد الكربون»، والاحتراق التام يعطي CO₂.)",
+   "distractor_notes": [
+    "",
+    "أُخذ عدد جزيئات الماء مساويًا لعدد ذرات الكربون.",
+    "عُدّ كل ذرة H جزيء ماء.",
+    "أُخذ حجم CO₂ مساويًا لحجم الوقود (نُسي معامل الكربون)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 284"
+  },
+  {
+   "stem": "(1) احترق 10 cm³ من ألكان غازي مفتوح السلسلة فتكوّن 30 cm³ من CO₂ في الظروف نفسها. (2) خُلط 20 cm³ من ألكان غازي آخر مع الأكسجين وأُشعل؛ بعد تكثيف الماء والعودة إلى الظروف الأصلية بقي 100 cm³، نقصت إلى 60 cm³ في محلول KOH. ما الألكانان، وما حجم الأكسجين الابتدائي في (2)؟\n\n(1) 10 cm³ of a gaseous open-chain alkane gave 30 cm³ CO₂ in the same state. (2) 20 cm³ of another gaseous alkane was mixed with oxygen and ignited; after condensing the water and restoring the original state 100 cm³ remained, reduced to 60 cm³ by KOH solution. Which alkanes are they, and what was the initial oxygen volume in (2)?",
+   "options": [
+    "(1) C₃H₈ · (2) C₂H₆ · O₂ 130 cm³",
+    "(1) C₃H₈ · (2) C₂H₆ · O₂ 70 cm³",
+    "(1) C₃H₈ · (2) C₂H₆ · O₂ 60 cm³",
+    "(1) C₃H₈ · (2) C₃H₈ · O₂ 160 cm³"
+   ],
+   "correct_index": 0,
+   "explanation": "① (1) $V(\\text{CO}_2)/V = 3$ ⇒ C₃H₈ (بروبان). ② (2) KOH يمتص CO₂: $100 - 60 = 40$ ⇒ $40/20 = 2$ ⇒ C₂H₆ (إيثان)، والمتبقي 60 cm³ أكسجين فائض. ③ C₂H₆ + 3.5 O₂: المستهلك $3.5\\times20 = 70$ ⇒ الابتدائي $70 + 60 = 130\\ \\text{cm}^3$.",
+   "distractor_notes": [
+    "",
+    "حُسب الأكسجين المستهلك فقط ونُسي الفائض المتبقي (60 cm³).",
+    "عُدّ الأكسجين المتبقي هو الابتدائي، ونُسي المستهلك (70 cm³).",
+    "عُدّ الحجم المتبقي بعد KOH (60) حجمَ CO₂."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 285"
+  },
+  {
+   "stem": "في مختبر لتحليل الغاز الطبيعي (الحجوم في الظروف القياسية): (1) احترق 100 cm³ من ألكان غازي، وبعد تكثيف بخار الماء مُرّر الناتج في محلول KOH فزادت كتلته 718.4 mg. (2) احترق 250 cm³ من ألكادايين غازي في فائض من الأكسجين، فزادت كتلة محلول KOH بمقدار 1.7959 g. ما الهيدروكربونان؟\n\nIn a natural-gas laboratory (volumes in standard state): (1) 100 cm³ of a gaseous alkane was burned; after condensing the water vapour the product was led through KOH solution, whose mass increased by 718.4 mg. (2) 250 cm³ of a gaseous diolefin was burned in excess oxygen and the KOH solution gained 1.7959 g. Which hydrocarbons were burned?",
+   "options": [
+    "(1) C₄H₁₀ · (2) C₄H₆",
+    "(1) C₇H₁₆ · (2) C₇H₁₂",
+    "(1) C₄H₁₀ · (2) C₄H₈",
+    "(1) C₄H₈ · (2) C₄H₆"
+   ],
+   "correct_index": 0,
+   "explanation": "① (1) $n(\\text{CO}_2) = 0.7184/44 = 0.01633$؛ $n(\\text{alkane}) = 0.100/24.5 = 0.004082$ ⇒ $n = 4.00$ ⇒ C₄H₁₀. ② (2) $n(\\text{CO}_2) = 1.7959/44 = 0.04082$؛ $n = 0.250/24.5 = 0.01020$ ⇒ $4.00$ ⇒ CₙH₂ₙ₋₂ ⇒ C₄H₆ (بيوتاديين).",
+   "distractor_notes": [
+    "",
+    "عُدّت زيادة الكتلة ماءً وCO₂ معًا وقُسمت على 18.",
+    "أُخذت للدايين صيغة الألكين، وعدد الكربون وحده لا يحدد الهيدروجين: الدايين CₙH₂ₙ₋₂.",
+    "استُعملت للألكان صيغة CₙH₂ₙ؛ عدد الكربون صحيح لكن الألكان CₙH₂ₙ₊₂."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 286"
+  },
+  {
+   "stem": "(1) احترق 100 cm³ من ألكان غازي مفتوح السلسلة في الظروف العادية، فتكوّن 241.0 mg من الماء. (2) احترق 300 cm³ من ألكين غازي في الظروف القياسية، فتكوّن 661 mg من الماء. ما الهيدروكربونان؟\n\n(1) 100 cm³ of a gaseous open-chain alkane in normal state was burned, forming 241.0 mg water. (2) 300 cm³ of a gaseous olefin in standard state was burned, forming 661 mg water. Which hydrocarbons were burned?",
+   "options": [
+    "(1) C₂H₆ · (2) C₃H₆",
+    "(1) C₃H₈ · (2) C₆H₁₂",
+    "(1) C₃H₈ · (2) C₃H₆",
+    "(1) C₃H₈ · (2) C₂H₄"
+   ],
+   "correct_index": 2,
+   "explanation": "① (1) $n(\\text{H}_2\\text{O}) = 0.2410/18 = 0.01339$؛ $n(\\text{alkane}) = 0.100/22.41 = 0.004462$ ⇒ الماء لكل جزيء $= 3.00 = n + 1$ ⇒ C₃H₈. ② (2) $n(\\text{H}_2\\text{O}) = 0.661/18 = 0.0367$؛ $n = 0.300/24.5 = 0.0122$ ⇒ $3.00 = n$ ⇒ C₃H₆ (بروبين).",
+   "distractor_notes": [
+    "أُخذ عدد جزيئات الماء (3) عددَ ذرات الكربون في الألكان، والصحيح $n + 1 = 3$.",
+    "عُدّ كل ذرة H جزيء ماء: ضوعف عدد الكربون.",
+    "",
+    "استُعملت للألكين علاقة الألكان (الماء $= n + 1$) فخرج $n = 2$."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 287"
+  },
+  {
+   "stem": "يبيّن الشكل كتلة الماء الناتجة عن الاحتراق التام لـ 1.00 g من ألكان أو ألكين مفتوح السلسلة بدلالة عدد ذرات الكربون. (1) احترق 1.00 g من ألكان فتكوّن 1.50 g من الماء. (2) احترق ألكان آخر فكانت كتلة الماء أكبر من كتلته بنسبة 40.6%. (3) احترق 1.00 g من ألكين فتكوّن 1.29 g من الماء. ما الهيدروكربون في كل حالة؟\n\nThe figure shows the mass of water formed by complete combustion of 1.00 g of an open-chain alkane or olefin versus the number of carbon atoms. (1) 1.00 g of an alkane gave 1.50 g water. (2) For another alkane the mass of water was 40.6% more than its own mass. (3) 1.00 g of an olefin gave 1.29 g water. Which hydrocarbon was burned in each case?",
+   "options": [
+    "(1) C₅H₁₂ · (2) C₉H₂₀ · (3) لا يمكن التحديد · cannot be determined",
+    "(1) C₆H₁₄ · (2) C₉H₂₀ · (3) لا يمكن التحديد · cannot be determined",
+    "(1) C₅H₁₂ · (2) C₉H₂₀ · (3) C₃H₆",
+    "(1) C₅H₁₂ · (2) C₈H₁₈ · (3) لا يمكن التحديد · cannot be determined"
+   ],
+   "correct_index": 0,
+   "explanation": "① (1) $18(n + 1)/(14n + 2) = 1.50$ ⇒ $18n + 18 = 21n + 3$ ⇒ $n = 5$ ⇒ C₅H₁₂. ② (2) $18(n + 1) = 1.406(14n + 2)$ ⇒ $n = 9.02$ ⇒ C₉H₂₀. ③ (3) CₙH₂ₙ → n H₂O: $18n/14n = 1.286$ ثابتة ⇒ كل الألكينات تعطي 1.29 g، فلا يمكن تحديده.",
+   "distractor_notes": [
+    "",
+    "C₆H₁₄ يعطي 1.47 g لا 1.50 g: القيم متقاربة فيلزم الحساب الدقيق.",
+    "كل ألكين يعطي $18n/14n = 1.29$ g ماءً لكل 1.00 g مهما كان $n$ (الخط الأفقي)، فلا يحدد الماء الألكين.",
+    "قُرئت القيمة من الشكل تقريبًا: C₈H₁₈ يعطي 1.42 g وC₉H₂₀ يعطي 1.41 g، فالألكانات الكبيرة متقاربة ويلزم الحساب الدقيق."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 288",
+   "images": [
+    {
+     "src": "qimg/nasmo/3-03-water-per-gram.png",
+     "alt": "منحنيان لكتلة الماء من احتراق 1.00 g بدلالة عدد ذرات الكربون: الألكانات تتناقص من 2.25 g عند n = 1 نحو 1.3 g، والألكينات خط أفقي عند 1.29 g"
+    }
+   ]
+  },
+  {
+   "stem": "(1) احترق 1.0000 g من ألكان مفتوح السلسلة، فكانت الكتلة الكلية للنواتج (CO₂ وH₂O) 4.5349 g. (2) احترق 0.50 g من ألكيل بنزين (CₙH₂ₙ₋₆) فكانت كتلة CO₂ والماء الناتجين 2.10 g. ما الهيدروكربون في (1)، وما الصيغة الجزيئية لمشتق البنزين في (2)؟\n\n(1) 1.0000 g of a saturated open-chain hydrocarbon was burned; the total mass of the products (CO₂ and H₂O) was 4.5349 g. (2) 0.50 g of an alkylbenzene (CₙH₂ₙ₋₆) was burned, giving 2.10 g of carbon dioxide and water in total. Which hydrocarbon was burned in (1), and what is the molecular formula of the benzene derivative in (2)?",
+   "options": [
+    "(1) C₆H₁₄ · (2) C₉H₁₂",
+    "(1) C₅H₁₂ · (2) C₉H₁₂",
+    "(1) C₆H₁₂ · (2) C₉H₁₂",
+    "(1) C₆H₁₄ · (2) C₇H₈"
+   ],
+   "correct_index": 0,
+   "explanation": "① (1) لكل مول: النواتج $44n + 18(n + 1) = 62n + 18$ ⇒ $(62n + 18)/(14n + 2) = 4.5349$ ⇒ $n = 6.00$ ⇒ C₆H₁₄. ② (2) CₙH₂ₙ₋₆ → n CO₂ + (n − 3) H₂O: $(62n - 54)/(14n - 6) = 4.20$ ⇒ $3.2n = 28.8$ ⇒ $n = 9$ ⇒ C₉H₁₂ (مثل بروبيل بنزين أو ثلاثي ميثيل بنزين).",
+   "distractor_notes": [
+    "",
+    "C₅H₁₂ يعطي 4.556 g لا 4.535 g: الفرق صغير فيلزم الحساب بأربعة أرقام معنوية.",
+    "استُعملت صيغة الألكين، ونسبة النواتج إلى الوقود للألكين ثابتة (4.43) لا تعطي 4.53.",
+    "استُعمل لماء مشتق البنزين $n$ جزيئًا بدل $n - 3$."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 289"
+  },
+  {
+   "stem": "(1) احتراق كمية من ألكان مفتوح السلسلة أعطى 3.07 g من CO₂ و1.465 g من الماء. (2) احتراق كمية من ألكادايين مفتوح السلسلة أعطى 3.92 dm³ من CO₂ (ظروف قياسية) و2.52 g من الماء. ما الهيدروكربونان، وما الكتلة المحترقة من كل منهما؟\n\n(1) Burning some saturated open-chain hydrocarbon gave 3.07 g carbon dioxide and 1.465 g water. (2) Burning some open-chain diene gave 3.92 dm³ carbon dioxide (standard state) and 2.52 g water. Which hydrocarbons are they, and what mass of each was burned?",
+   "options": [
+    "(1) C₆H₁₄ · 0.999 g · (2) C₄H₇ · 2.20 g",
+    "(1) C₆H₁₄ · 0.999 g · (2) C₅H₈ · 2.37 g",
+    "(1) C₆H₁₄ · 0.999 g · (2) C₈H₁₄ · 2.20 g",
+    "(1) C₆H₁₄ · 7.00 g · (2) C₈H₁₄ · 15.4 g"
+   ],
+   "correct_index": 2,
+   "explanation": "① (1) $n(\\text{CO}_2) = 3.07/44 = 0.0698$، $n(\\text{H}_2\\text{O}) = 1.465/18 = 0.0814$؛ للألكان: $n(\\text{H}_2\\text{O}) - n(\\text{CO}_2) = n(\\text{alkane}) = 0.0116$. ② ⇒ عدد الكربون $= 0.0698/0.0116 = 6.01$ ⇒ C₆H₁₄، و$m = 0.0116\\times86 = 0.999\\ \\text{g}$. ③ (2) $n(\\text{CO}_2) = 3.92/24.5 = 0.160$، $n(\\text{H}_2\\text{O}) = 2.52/18 = 0.140$؛ للدايين: $n(\\text{CO}_2) - n(\\text{H}_2\\text{O}) = n = 0.0200$ ⇒ $n_C = 8$ ⇒ C₈H₁₄ (الأولية C₄H₇)، و$m = 0.0200\\times110 = 2.20\\ \\text{g}$.",
+   "distractor_notes": [
+    "C₄H₇ صيغة أولية فقط؛ عدد ذرات H في الهيدروكربون زوجي ⇒ C₈H₁₄.",
+    "استُعمل الحجم المولاري العادي 22.41 للجزء (2) فخرج $n = 5$.",
+    "",
+    "عُدّت كمية الهيدروكربون مساوية لكمية الماء."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 290"
+  }
+ ]
+}
