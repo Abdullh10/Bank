@@ -1036,6 +1036,7 @@ async function refreshPrepNav(force) {
   try { prepOpen = (await supa.supaApi('/student/prep')).length > 0; } catch { return; }
   document.querySelectorAll('.nav a[data-nav="prep"][data-perm="student"]').forEach(a => { a.hidden = !prepOpen; });
 }
+const COURSE_NAV = new Set(['course', 'bank', 'exam', 'progress', 'comms', 'reports', 'impact']);
 async function route() {
   const seq = ++routeSeq;
   // نافذة تحرير مفتوحة لا تبقى بعد الانتقال (مثل السحب للرجوع على الآيباد)
@@ -1095,6 +1096,10 @@ async function route() {
     state.adminView = can('edit') && state.subjects?.length && (!page || page === 'subject' || page === 'compare' || page === 'students')
       ? { subjectId: page === 'subject' ? decodeURIComponent(arg || '') : null } : null;
     document.body.classList.toggle('admin-level', !!state.adminView);
+    // أدوات المقرر تختفي من القائمة الجانبية في صفحات الإدارة، وتعود عند الدخول إلى مقرر
+    document.querySelectorAll('.nav [data-nav]').forEach(a => {
+      if (COURSE_NAV.has(a.dataset.nav) && a.dataset.perm !== 'student') a.classList.toggle('adm-off', !!state.adminView);
+    });
     showCourseLine();
     if (!state.course && state.supabase && page !== 'login') {
       $app.innerHTML = `<div class="empty"><h2>لا يوجد مقرر مسند لحسابك بعد</h2><p>يسند مالك المشروع المقررات والطلاب للمعلم من «حسابات الفريق»؛ تواصل معه ثم أعد فتح الصفحة.</p></div>`;

@@ -2052,3 +2052,7 @@ td.nowrap { white-space: nowrap; }
 .stem-p { display: block; }
 .stem-p + .stem-p { margin-top: .45rem; }
 .stem-en { direction: ltr; text-align: left; unicode-bidi: isolate; font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; font-weight: 400; color: var(--ink-2); font-size: .94em; line-height: 1.6; }
+
+/* مستوى الإدارة: أدوات المقرر مخفية، ومجموعة القائمة التي لم يبقَ فيها رابط ظاهر تختفي بعنوانها */
+.nav a.adm-off { display: none; }
+.nav .nav-group:not(:has(a:not([hidden]):not(.adm-off))) { display: none; }
