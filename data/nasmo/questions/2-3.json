@@ -1,0 +1,584 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "مسائل مخاليط الغازات 2"
+ },
+ "questions": [
+  {
+   "stem": "يجهّز مختبر لتحليل الوقود جدولًا لحاجة الغازات إلى الأكسجين. في تجربتين يُحرق 1.0 dm³ من الإيثان، ثم 3.0 dm³ من أول أكسيد الكربون احتراقًا تامًا، وكل الحجوم مقيسة في الظروف نفسها. ما حجم الأكسجين اللازم في كل تجربة؟\n\nA fuel-analysis laboratory prepares a table of the oxygen demand of gases. In two runs 1.0 dm³ of ethane and then 3.0 dm³ of carbon monoxide are burned completely, all volumes measured in the same state. What volume of oxygen is needed in each run?",
+   "options": [
+    "C₂H₆: 3.5 dm³ · CO: 1.5 dm³",
+    "C₂H₆: 3.5 dm³ · CO: 3.0 dm³",
+    "C₂H₆: 5.0 dm³ · CO: 1.5 dm³",
+    "C₂H₆: 7.0 dm³ · CO: 1.5 dm³"
+   ],
+   "correct_index": 0,
+   "explanation": "① بحسب قانون أفوجادرو، نسبة الحجوم في الظروف نفسها = نسبة المعاملات. ② C₂H₆ + 3.5 O₂ → 2 CO₂ + 3 H₂O، فـ $V(\\text{O}_2) = 3.5\\times1.0 = 3.5\\ \\text{dm}^3$. ③ CO + 0.5 O₂ → CO₂، فـ $V(\\text{O}_2) = 0.5\\times3.0 = 1.5\\ \\text{dm}^3$.",
+   "distractor_notes": [
+    "",
+    "أُخذت نسبة CO : O₂ = 1 : 1 بدل 2 : 1.",
+    "عُدّت ذرات الأكسجين في النواتج (2×2 + 3×1 = 7) ثم أُضيف أكسجين بدل القسمة على 2 (الصحيح 7/2 = 3.5 جزيء O₂).",
+    "أُخذ المعامل 7 من المعادلة 2 C₂H₆ + 7 O₂ دون قسمته على 2."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 203"
+  },
+  {
+   "stem": "غاز طبيعي مستخرج من حقل يحتوي 30% إيثان و70% ميثان بالحجم. يريد مهندس تصميم موقد يحرق 1.0 dm³ منه احتراقًا تامًا (الهواء: 21% O₂ و79% N₂ بالحجم، والحجوم كلها في الظروف نفسها). ما حجم الأكسجين اللازم، وما حجم الهواء اللازم؟\n\nNatural gas from a field contains 30% ethane and 70% methane by volume. An engineer designs a burner that burns 1.0 dm³ of it completely (air: 21% O₂, 79% N₂ by volume; all volumes in the same state). What volume of oxygen is needed, and what volume of air?",
+   "options": [
+    "O₂ 2.45 dm³ · 11.7 dm³",
+    "O₂ 2.45 dm³ · 0.515 dm³",
+    "O₂ 2.45 dm³ · 3.10 dm³",
+    "O₂ 3.50 dm³ · 16.7 dm³"
+   ],
+   "correct_index": 0,
+   "explanation": "① C₂H₆ + 3.5 O₂ → 2 CO₂ + 3 H₂O، CH₄ + 2 O₂ → CO₂ + 2 H₂O. ② $V(\\text{O}_2) = 0.30\\times3.5 + 0.70\\times2 = 2.45\\ \\text{dm}^3$. ③ $V_\\text{هواء} = 2.45/0.21 = 11.7\\ \\text{dm}^3$.",
+   "distractor_notes": [
+    "",
+    "ضُرب حجم الأكسجين في 0.21 بدل القسمة عليه.",
+    "قُسم على نسبة النيتروجين 0.79 بدل نسبة الأكسجين 0.21.",
+    "أُخذ معامل O₂ للإيثان 7 (من 2 C₂H₆ + 7 O₂) لكل mol إيثان."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 204-A"
+  },
+  {
+   "stem": "أسطوانة غاز طبخ (بروبان وبيوتان) قيست كثافة غازها النسبية إلى الهواء ($M_\\text{air} = 29$ g/mol) فكانت 1.862. يُحرق 5.0 dm³ منها احتراقًا تامًا (الحجوم في الظروف نفسها). ما النسبة الحجمية للبيوتان في الغاز، وما حجم الأكسجين اللازم؟\n\nThe gas of a cooking-gas cylinder (propane and butane) has a relative density referred to air ($M_\\text{air} = 29$ g/mol) of 1.862. 5.0 dm³ of it is burned completely (volumes in the same state). What is the percentage by volume of butane in the gas, and what volume of oxygen is needed?",
+   "options": [
+    "C₄H₁₀ 28.6% · O₂ 27.1 dm³",
+    "C₄H₁₀ 71.4% · O₂ 30.4 dm³",
+    "C₄H₁₀ 71.4% · O₂ 28.8 dm³",
+    "C₄H₁₀ 71.4% · O₂ 145 dm³"
+   ],
+   "correct_index": 1,
+   "explanation": "① $\\bar{M} = 1.862\\times29 = 54.00\\ \\text{g/mol}$، و$44(1 - x) + 58x = 54.00$ ⇒ $x(\\text{C}_4\\text{H}_{10}) = 0.714$. ② C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O، C₄H₁₀ + 6.5 O₂ → 4 CO₂ + 5 H₂O. ③ لكل 1 dm³: $5\\times0.286 + 6.5\\times0.714 = 6.07\\ \\text{dm}^3$، ولـ 5.0 dm³: $V(\\text{O}_2) = 30.4\\ \\text{dm}^3$.",
+   "distractor_notes": [
+    "بُدّلت النسبتان: حُسبت نسبة البروبان على أنها البيوتان.",
+    "",
+    "أُخذ متوسط حاجة الغازين (5 + 6.5)/2 دون مراعاة النسب.",
+    "هذا حجم الهواء لا الأكسجين."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 204-B"
+  },
+  {
+   "stem": "يحسب فني صيانة أفران حجم الهواء (الهواء: 21% O₂ و79% N₂ بالحجم) اللازم لثلاثة استعمالات، والحجوم كلها في الظروف نفسها: (1) احتراق 3.0 dm³ من الميثان، (2) احتراق 1.0 dm³ من البروبان، (3) خليط «الغاز المتفجر» من الهيدروجين والهواء بالنسبة المثلى (الحسابية) لمشعل لحام. أي مجموعة نتائج صحيحة؟\n\nA furnace maintenance technician calculates the volume of air (air: 21% O₂, 79% N₂ by volume) needed for three uses, all volumes in the same state: (1) burning 3.0 dm³ methane, (2) burning 1.0 dm³ propane, (3) an oxyhydrogen mixture of hydrogen and air in the optimal (stoichiometric) ratio for a welding torch. Which set of results is correct?",
+   "options": [
+    "6.0 dm³ · 5.0 dm³ · H₂ : air = 2 : 1",
+    "14.3 dm³ · 23.8 dm³ · H₂ : air = 1 : 2.38",
+    "28.6 dm³ · 23.8 dm³ · H₂ : air = 1 : 2.38",
+    "28.6 dm³ · 23.8 dm³ · H₂ : air = 1 : 4.76"
+   ],
+   "correct_index": 2,
+   "explanation": "① CH₄ + 2 O₂ → CO₂ + 2 H₂O: $V(\\text{O}_2) = 6.0\\ \\text{dm}^3$، والهواء $6.0/0.21 = 28.6\\ \\text{dm}^3$. ② C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O: $V(\\text{O}_2) = 5.0\\ \\text{dm}^3$، والهواء $5.0/0.21 = 23.8\\ \\text{dm}^3$. ③ 2 H₂ + O₂ → 2 H₂O: لكل 1 dm³ من H₂ يلزم 0.5 dm³ من O₂ أي $0.5/0.21 = 2.38\\ \\text{dm}^3$ من الهواء.",
+   "distractor_notes": [
+    "هذه حجوم الأكسجين لا الهواء، ونسبة H₂ : O₂ لا H₂ : الهواء.",
+    "أُخذت نسبة CH₄ : O₂ = 1 : 1 بدل 1 : 2.",
+    "",
+    "أُخذت نسبة H₂ : O₂ = 1 : 1 بدل 2 : 1."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 205"
+  },
+  {
+   "stem": "تقارن شركة غاز بين وقودين لتسخين المياه: الأول غاز طبيعي (40% إيثان و60% ميثان بالحجم)، والثاني غاز بروبان–بيوتان كثافته 2.000 g/dm³ في الظروف القياسية. يُحرق 1.0 dm³ من كل منهما (الهواء: 21% O₂ و79% N₂ بالحجم، والحجوم في الظروف نفسها). ما حجم الهواء اللازم لكل منهما؟\n\nA gas company compares two water-heating fuels: natural gas (40% ethane, 60% methane by volume) and a propane–butane gas of density 2.000 g/dm³ in standard state. 1.0 dm³ of each is burned (air: 21% O₂, 79% N₂ by volume; volumes in the same state). What volume of air does each need?",
+   "options": [
+    "2.60 dm³ · 5.54 dm³",
+    "12.4 dm³ · 26.4 dm³",
+    "12.4 dm³ · 28.4 dm³",
+    "12.4 dm³ · 24.2 dm³"
+   ],
+   "correct_index": 1,
+   "explanation": "① الأول: $V(\\text{O}_2) = 0.4\\times3.5 + 0.6\\times2 = 2.60\\ \\text{dm}^3$، والهواء $12.4\\ \\text{dm}^3$. ② الثاني: $\\bar{M} = 2.000\\times24.5 = 49.0\\ \\text{g/mol}$ ⇒ $x(\\text{C}_4\\text{H}_{10}) = (49.0 - 44)/14 = 0.357$. ③ $V(\\text{O}_2) = 5\\times0.643 + 6.5\\times0.357 = 5.54\\ \\text{dm}^3$، والهواء $26.4\\ \\text{dm}^3$.",
+   "distractor_notes": [
+    "هذان حجما الأكسجين لا الهواء.",
+    "",
+    "بُدّلت نسبتا البروبان والبيوتان في الوقود الثاني.",
+    "حُسبت الكتلة المولية بالحجم المولاري العادي (2.000 × 22.41)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 206"
+  },
+  {
+   "stem": "يعاير فني جهاز تحليل غازات العادم بحرق الميثان، ثم أول أكسيد الكربون، كلٌّ بالكمية الحسابية تمامًا من الهواء (الهواء: 21% O₂ و79% N₂ بالحجم). يُكثَّف بخار الماء قبل التحليل. ما النسبة الحجمية لـ CO₂ في الغاز الجاف الناتج في كل حالة؟\n\nA technician calibrates an exhaust-gas analyser by burning methane and then carbon monoxide, each in exactly the stoichiometric amount of air (air: 21% O₂, 79% N₂ by volume). Water vapour is condensed before analysis. What is the percentage by volume of CO₂ in the dry gas formed in each case?",
+   "options": [
+    "CH₄: CO₂ 9.50% · CO: CO₂ 34.7%",
+    "CH₄: CO₂ 9.50% · CO: CO₂ 29.6%",
+    "CH₄: CO₂ 11.1% · CO: CO₂ 33.3%",
+    "CH₄: CO₂ 11.7% · CO: CO₂ 34.7%"
+   ],
+   "correct_index": 3,
+   "explanation": "① CH₄ + 2 O₂ → CO₂ + 2 H₂O: مع 2 mol O₂ يدخل $2\\times79/21 = 7.524\\ \\text{mol}$ N₂. ② الغاز الجاف: 1 mol CO₂ + 7.524 mol N₂، فـ CO₂ $= 11.7\\%$. ③ CO + 0.5 O₂ → CO₂: N₂ $= 0.5\\times79/21 = 1.881$، فـ CO₂ $= 1/2.881 = 34.7\\%$.",
+   "distractor_notes": [
+    "لم يُكثَّف بخار الماء (حُسب 2 mol H₂O في الغاز).",
+    "عومل الأكسجين المستهلك كأنه باقٍ في الغاز الناتج.",
+    "قُرّب الهواء إلى 20% O₂ و80% N₂ (4 mol N₂ لكل mol O₂).",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 207"
+  },
+  {
+   "stem": "يُحرق غاز صناعي يحتوي 30% إيثان و70% بروبان بالحجم في كمية حسابية تمامًا من الهواء (الهواء: 21% O₂ و79% N₂ بالحجم)، ثم يُكثَّف الماء. ما التركيب بالنسبة المئوية الحجمية للغاز الجاف الناتج؟\n\nAn industrial gas containing 30% ethane and 70% propane by volume is burned in exactly the stoichiometric amount of air (air: 21% O₂, 79% N₂ by volume), and the water is then condensed. What is the percentage by volume composition of the dry gas formed?",
+   "options": [
+    "CO₂ 9.03% · N₂ 91.0%",
+    "CO₂ 11.5% · N₂ 72.8% · H₂O 15.7%",
+    "CO₂ 12.9% · N₂ 87.1%",
+    "CO₂ 13.6% · N₂ 86.4%"
+   ],
+   "correct_index": 3,
+   "explanation": "① C₂H₆ + 3.5 O₂ → 2 CO₂ + 3 H₂O، C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. ② لكل 1 mol من الغاز: $n(\\text{O}_2) = 0.3\\times3.5 + 0.7\\times5 = 4.55$، و$n(\\text{CO}_2) = 0.3\\times2 + 0.7\\times3 = 2.70$. ③ $n(\\text{N}_2) = 4.55\\times79/21 = 17.12\\ \\text{mol}$. ④ الغاز الجاف: CO₂ $= 2.70/19.82 = 13.6\\%$ والباقي N₂.",
+   "distractor_notes": [
+    "حُسب CO₂ بمعامل 1 لكل غاز (عدد مولات الغاز لا ذرات الكربون).",
+    "لم يُكثَّف بخار الماء.",
+    "قُرّب الهواء إلى 20% O₂ و80% N₂.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 208-A"
+  },
+  {
+   "stem": "غاز مخلّفات في مصفاة يحتوي الميثان وأول أكسيد الكربون. كتلة 100.0 cm³ منه في الظروف القياسية 0.0702 g. يُحرق الغاز بكمية حسابية من الهواء (الهواء: 21% O₂ و79% N₂ بالحجم) ويُكثَّف الماء. ما نسبة CO في الغاز الأصلي، وما نسبة CO₂ في الغاز الجاف الناتج؟\n\nA refinery off-gas contains methane and carbon monoxide. 100.0 cm³ of it has a mass of 0.0702 g in standard state. The gas is burned in the stoichiometric amount of air (air: 21% O₂, 79% N₂ by volume) and the water is condensed. What is the percentage of CO in the original gas, and the percentage of CO₂ in the dry gas formed?",
+   "options": [
+    "CO 9.99% · CO₂ 12.6%",
+    "CO 9.99% · CO₂ 11.9%",
+    "CO 9.99% · CO₂ 10.2%",
+    "CO 90.0% · CO₂ 29.0%"
+   ],
+   "correct_index": 0,
+   "explanation": "① $\\bar{M} = (0.0702/0.1000)\\times24.5 = 17.20\\ \\text{g/mol}$ ⇒ $16(1 - x) + 28x = 17.20$ ⇒ $x(\\text{CO}) = 0.0999$. ② لكل 1 mol: $n(\\text{O}_2) = 0.900\\times2 + 0.0999\\times0.5 = 1.85$، و$n(\\text{CO}_2) = 1$ (ذرة C في كل جزيء). ③ $n(\\text{N}_2) = 1.85\\times79/21 = 6.960$، فـ CO₂ $= 1/7.960 = 12.6\\%$.",
+   "distractor_notes": [
+    "",
+    "قُرّب الهواء إلى 20% O₂ و80% N₂ (4 mol N₂ لكل mol O₂).",
+    "لم يُكثَّف بخار الماء.",
+    "بُدّلت نسبتا الميثان وCO."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 208-B"
+  },
+  {
+   "stem": "في تجربة احتراق داخل مسعر، خُلط 1.0 dm³ من الإيثان مع 20.0 dm³ من الهواء في الظروف نفسها وأُشعل الخليط، ثم كُثّف الماء. ما النسبة المئوية لفائض الهواء، وما تركيب الغاز الجاف الناتج؟\n\nIn a combustion experiment in a calorimeter, 1.0 dm³ of ethane was mixed with 20.0 dm³ of air in the same state and ignited; the water was then condensed. What was the percentage of air excess, and what is the composition of the dry gas formed?",
+   "options": [
+    "16.7% · CO₂ 10.8% · O₂ 3.78% · N₂ 85.4%",
+    "20.0% · CO₂ 10.8% · O₂ 3.78% · N₂ 85.4%",
+    "20.0% · CO₂ 9.30% · O₂ 3.26% · N₂ 73.5% · H₂O 14.0%",
+    "20.0% · CO₂ 37.5% · O₂ 13.1% · N₂ 49.4%"
+   ],
+   "correct_index": 1,
+   "explanation": "① C₂H₆ + 3.5 O₂ → 2 CO₂ + 3 H₂O: الهواء اللازم $3.5/0.21 = 16.7\\ \\text{dm}^3$، والفائض $(20.0 - 16.7)/16.7 = 20.0\\%$. ② في 20.0 dm³ هواء: O₂ 4.20 وN₂ 15.8 dm³؛ يبقى O₂ $4.20 - 3.5 = 0.70\\ \\text{dm}^3$ وينتج 2.0 dm³ CO₂. ③ الغاز الجاف $2.0 + 0.70 + 15.8 = 18.5\\ \\text{dm}^3$: CO₂ 10.8% · O₂ 3.78% · N₂ 85.4%.",
+   "distractor_notes": [
+    "نُسب الفائض إلى الهواء المستعمل (20.0) بدل الهواء اللازم.",
+    "",
+    "لم يُكثَّف بخار الماء.",
+    "طُرح نيتروجين الهواء اللازم من الغاز الناتج كأنه استُهلك."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 209-A"
+  },
+  {
+   "stem": "في تجربة لإزالة أول أكسيد الكربون من غاز عادم، خُلط 1.0 dm³ من CO مع 3.0 dm³ من الهواء في الظروف نفسها وأُحرق. ما النسبة المئوية لفائض الهواء، وما حجم الغاز الناتج في الظروف نفسها وتركيبه؟\n\nIn an experiment to remove carbon monoxide from an exhaust gas, 1.0 dm³ of CO was mixed with 3.0 dm³ of air in the same state and burned. What was the percentage of air excess, and what are the volume of the gas formed (same state) and its composition?",
+   "options": [
+    "3.71% · 3.50 dm³ · CO₂ 28.6% · O₂ 3.71% · N₂ 67.7%",
+    "20.6% · 3.50 dm³ · CO₂ 28.6% · O₂ 3.71% · N₂ 67.7%",
+    "26.0% · 3.50 dm³ · CO₂ 28.6% · O₂ 3.71% · N₂ 67.7%",
+    "26.0% · 4.0 dm³ · CO₂ 28.6% · O₂ 3.71% · N₂ 67.7%"
+   ],
+   "correct_index": 2,
+   "explanation": "① CO + 0.5 O₂ → CO₂: الهواء اللازم $0.5/0.21 = 2.38\\ \\text{dm}^3$، والفائض $(3.0 - 2.38)/2.38 = 26.0\\%$. ② في 3.0 dm³ هواء: O₂ 0.63 وN₂ 2.37؛ يُستهلك 0.50 O₂ ويبقى 0.13، وينتج 1.0 dm³ CO₂. ③ الحجم الناتج $1.0 + 0.13 + 2.37 = 3.50\\ \\text{dm}^3$ (نقص 0.5 dm³)، والتركيب: CO₂ 28.6% · O₂ 3.71% · N₂ 67.7%.",
+   "distractor_notes": [
+    "قُرئت نسبة الأكسجين المتبقي في الغاز الناتج على أنها نسبة فائض الهواء.",
+    "نُسب الفائض إلى الهواء المستعمل بدل الهواء اللازم.",
+    "",
+    "افتُرض أن الحجم لا يتغير بالاحتراق، مع أن 1.5 حجم من المتفاعلات يعطي حجمًا واحدًا من CO₂."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 209-B"
+  },
+  {
+   "stem": "في مختبر لاختبار المواقد خُلط 100.0 cm³ من غاز يحتوي 40% ميثان و60% إيثان بالحجم مع 2.000 dm³ من الهواء في الظروف نفسها وأُحرق، ثم كُثّف الماء. ما النسبة المئوية لفائض الهواء، وما حجم الغاز الجاف الناتج في الظروف نفسها؟\n\nIn a burner-testing laboratory 100.0 cm³ of a gas containing 40% methane and 60% ethane by volume was mixed with 2.000 dm³ of air in the same state and burned; the water was then condensed. What was the percentage of air excess, and what is the volume of the dry gas formed in the same state?",
+   "options": [
+    "31.0% · 1870 cm³",
+    "44.8% · 1870 cm³",
+    "44.8% · 2100 cm³",
+    "44.8% · 2130 cm³"
+   ],
+   "correct_index": 1,
+   "explanation": "① O₂ اللازم $= 40\\times2 + 60\\times3.5 = 290\\ \\text{cm}^3$، والهواء اللازم $1381\\ \\text{cm}^3$، فالفائض $44.8\\%$. ② النواتج الجافة: CO₂ $40 + 120 = 160$، وO₂ المتبقي $420 - 290 = 130$، وN₂ $1580\\ \\text{cm}^3$. ③ الحجم الجاف $= 1870\\ \\text{cm}^3$، وتركيبه: CO₂ 8.56% · O₂ 6.95% · N₂ 84.5%.",
+   "distractor_notes": [
+    "نُسب الفائض إلى الهواء المستعمل بدل الهواء اللازم.",
+    "",
+    "افتُرض أن الحجم الكلي لا يتغير، مع أن الماء يُكثَّف والأكسجين يُستهلك.",
+    "لم يُكثَّف بخار الماء."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 210-A"
+  },
+  {
+   "stem": "في سخان ماء يعمل بغاز بروبان–بيوتان كثافته النسبية إلى الهواء ($M_\\text{air} = 29$ g/mol) 1.621، يُخلط الغاز بثلاثين ضعف حجمه من الهواء في الظروف نفسها ويُحرق، ثم يُكثَّف الماء. ما النسبة المئوية لفائض الهواء، وما نسبة CO₂ في الغاز الجاف الناتج؟\n\nIn a water heater running on a propane–butane gas whose relative density referred to air ($M_\\text{air} = 29$ g/mol) is 1.621, the gas is mixed with 30 times its volume of air in the same state and burned; the water is then condensed. What was the percentage of air excess, and what is the percentage of CO₂ in the dry gas formed?",
+   "options": [
+    "1.98% · CO₂ 13.7%",
+    "15.5% · CO₂ 11.5%",
+    "18.4% · CO₂ 11.5%",
+    "18.4% · CO₂ 10.0%"
+   ],
+   "correct_index": 2,
+   "explanation": "① $\\bar{M} = 1.621\\times29 = 47.01$ ⇒ $x(\\text{C}_4\\text{H}_{10}) = (47.01 - 44)/14 = 0.215$. ② لكل 1 dm³ من الغاز: O₂ اللازم $5\\times0.785 + 6.5\\times0.215 = 5.322$، والهواء اللازم $25.34$، فالفائض $30/25.34 - 1 = 18.4\\%$. ③ النواتج الجافة: CO₂ $3\\times0.785 + 4\\times0.215 = 3.215$، وO₂ $0.978$، وN₂ 23.7 dm³. ④ التركيب: CO₂ 11.5% · O₂ 3.50% · N₂ 85.0%.",
+   "distractor_notes": [
+    "بُدّلت نسبتا البروبان والبيوتان.",
+    "نُسب الفائض إلى الهواء المستعمل بدل الهواء اللازم.",
+    "",
+    "لم يُكثَّف بخار الماء."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 210-B"
+  },
+  {
+   "stem": "يضبط مشغّل غلاية نسبة الهواء: يُحرق الميثان بفائض هواء 10%، ويُحرق أول أكسيد الكربون في وحدة أخرى بفائض هواء 5%. يُكثَّف الماء قبل التحليل. ما تركيب الغاز الجاف الناتج من الميثان، وما نسبة CO₂ في الغاز الناتج من CO؟\n\nA boiler operator sets the air ratio: methane is burned with 10% air excess, and carbon monoxide in another unit with 5% air excess. Water is condensed before analysis. What is the composition of the dry gas from methane, and the percentage of CO₂ in the gas from CO?",
+   "options": [
+    "CO₂ 10.6% · O₂ 2.11% · N₂ 87.3% · CO: CO₂ 33.3%",
+    "CO₂ 11.5% · O₂ 2.29% · N₂ 86.2% · CO: CO₂ 34.4%",
+    "CO₂ 11.1% · O₂ 1.11% · N₂ 87.8% · CO: CO₂ 33.3%",
+    "CO₂ 8.71% · O₂ 1.74% · N₂ 72.1% · CO: CO₂ 33.3%"
+   ],
+   "correct_index": 0,
+   "explanation": "① الميثان: O₂ المُدخل $2\\times1.10 = 2.20$، وN₂ $2.20\\times79/21 = 8.276$، ويبقى O₂ 0.20 وينتج CO₂ 1. ② الغاز الجاف: CO₂ 10.6% · O₂ 2.11% · N₂ 87.3%. ③ CO: O₂ المُدخل $0.5\\times1.05 = 0.525$، وN₂ $1.975$، ويبقى O₂ 0.025؛ المجموع $3.000$ فـ CO₂ $= 33.3\\%$.",
+   "distractor_notes": [
+    "",
+    "أُضيف الأكسجين الفائض وحده دون النيتروجين المصاحب له في الهواء الفائض.",
+    "حُسب الفائض 10% (و5%) من الأكسجين اللازم لجزيء واحد خطأً: أُضيف 0.1 mol O₂ بدل 10% من 2 mol.",
+    "لم يُكثَّف بخار الماء في غاز الميثان."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 211"
+  },
+  {
+   "stem": "في محطة كهرباء يُحرق 1.000 dm³ من غاز طبيعي (10% إيثان و90% ميثان بالحجم) بفائض هواء 10%، ثم يُكثَّف الماء ويعاد الغاز إلى الظروف الأصلية. ما حجم الغاز الجاف الناتج وما نسبة الأكسجين فيه؟\n\nIn a power station 1.000 dm³ of natural gas (10% ethane, 90% methane by volume) is burned with 10% air excess; the water is condensed and the gas returned to the original state. What is the volume of the dry gas formed and its percentage of oxygen?",
+   "options": [
+    "10.21 dm³ · O₂ 2.11%",
+    "10.21 dm³ · O₂ 10.0%",
+    "12.26 dm³ · O₂ 1.75%",
+    "12.31 dm³ · O₂ 1.75%"
+   ],
+   "correct_index": 0,
+   "explanation": "① O₂ اللازم $0.1\\times3.5 + 0.9\\times2 = 2.15\\ \\text{dm}^3$، والمُدخل $\\times1.10 = 2.365$، وN₂ $8.897\\ \\text{dm}^3$. ② CO₂ $0.1\\times2 + 0.9 = 1.10$، وO₂ المتبقي $0.215\\ \\text{dm}^3$. ③ الحجم الجاف $= 10.21\\ \\text{dm}^3$، والتركيب: CO₂ 10.8% · O₂ 2.11% · N₂ 87.1%.",
+   "distractor_notes": [
+    "",
+    "عُدّ الفائض 10% نسبةَ الأكسجين في الغاز الناتج.",
+    "افتُرض أن الحجم الكلي (الغاز + الهواء) لا يتغير بالاحتراق.",
+    "لم يُكثَّف بخار الماء."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 212-A"
+  },
+  {
+   "stem": "غاز من بئر يحتوي الإيثان والميثان، كثافته 0.8925 g/dm³ في الظروف العادية. يُحرق 500.0 dm³ منه بفائض هواء 20%، ثم يُكثَّف الماء ويعاد الغاز إلى الظروف الأصلية. ما نسبة الإيثان في الغاز، وما حجم الغاز الجاف الناتج؟\n\nA well gas containing ethane and methane has a density of 0.8925 g/dm³ in normal state. 500.0 dm³ of it is burned with 20% air excess; the water is condensed and the gas returned to the original state. What is the percentage of ethane in the gas, and what is the volume of the dry gas formed?",
+   "options": [
+    "C₂H₆ 28.6% · 6370 dm³",
+    "C₂H₆ 28.6% · 7510 dm³",
+    "C₂H₆ 28.6% · 5210 dm³",
+    "C₂H₆ 41.9% · 6910 dm³"
+   ],
+   "correct_index": 0,
+   "explanation": "① $\\bar{M} = 0.8925\\times22.41 = 20.00$ ⇒ $16(1 - x) + 30x = 20.00$ ⇒ $x(\\text{C}_2\\text{H}_6) = 0.286$. ② لكل 1 dm³: O₂ اللازم $2.429$ والمُدخل $2.914$؛ النواتج الجافة: CO₂ $1.286$، O₂ $0.4857$، N₂ $10.96$. ③ المجموع $12.74\\ \\text{dm}^3$ لكل 1 dm³، فلـ 500.0 dm³: $6370\\ \\text{dm}^3$ (CO₂ 10.1% · O₂ 3.81% · N₂ 86.1%).",
+   "distractor_notes": [
+    "",
+    "لم يُكثَّف بخار الماء.",
+    "أُهمل فائض الهواء (حُسب بالكمية الحسابية).",
+    "حُسبت الكتلة المولية بالحجم المولاري القياسي 24.5 dm³/mol."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 212-B"
+  },
+  {
+   "stem": "يتابع مختبر بيئي غازَي مدخنتين بعد الاحتراق في فائض من الهواء: الأولى تحرق الإيثان، والثانية تحرق خليطًا من 30% ميثان و70% أول أكسيد الكربون بالحجم. يبيّن الجدول تحليل الغاز الجاف لكل منهما. ما النسبة المئوية لفائض الهواء في كل مدخنة؟\n\nAn environmental laboratory monitors the gases of two stacks after combustion in excess air: the first burns ethane, the second a mixture of 30% methane and 70% carbon monoxide by volume. The table gives the dry-gas analysis of each. What was the percentage of air excess in each stack?",
+   "options": [
+    "(1) 14.3% · (2) 5.27%",
+    "(1) 2.85% · (2) 1.04%",
+    "(1) 12.5% · (2) 5.01%",
+    "(1) 5.26% · (2) 6.38%"
+   ],
+   "correct_index": 0,
+   "explanation": "① نأخذ 100 mol من الغاز الجاف. الأكسجين المُدخل يُعرف من N₂: $n(\\text{O}_2) = n(\\text{N}_2)\\times21/79$. ② المدخنة 1: الإيثان $= 11.40/2 = 5.70$، والأكسجين اللازم $5.70\\times3.5 = 19.95$، والمُدخل $85.75\\times21/79 = 22.79$؛ الفائض $14.3\\%$. ③ المدخنة 2: كل جزيء من الخليط يعطي CO₂ واحدًا، فالخليط $20.78$؛ اللازم $20.78\\times(0.3\\times2 + 0.7\\times0.5) = 19.74$، والمُدخل $20.78$؛ الفائض $5.27\\%$. ④ تحقُّق: المُدخل − اللازم يساوي تقريبًا O₂ المتبقي في الجدول.",
+   "distractor_notes": [
+    "",
+    "قُرئت نسبة الأكسجين المتبقي في الجدول على أنها نسبة الفائض.",
+    "نُسب الأكسجين الفائض إلى الأكسجين المُدخل بدل الأكسجين اللازم.",
+    "عُدّ الأكسجين المُدخل 21 mol لكل 100 mol من الغاز الناتج (كأن الغاز الناتج هو الهواء نفسه) بدل حسابه من N₂."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 213",
+   "stimulus": {
+    "headers": [
+     "المدخنة · Stack",
+     "الوقود · Fuel",
+     "CO₂ (V/V%)",
+     "O₂ (V/V%)",
+     "N₂ (V/V%)"
+    ],
+    "rows": [
+     [
+      "1",
+      "C₂H₆",
+      "11.40",
+      "2.85",
+      "85.75"
+     ],
+     [
+      "2",
+      "30% CH₄ + 70% CO",
+      "20.78",
+      "1.04",
+      "78.18"
+     ]
+    ]
+   }
+  },
+  {
+   "stem": "في خلية وقود تجريبية يتفاعل الهيدروجين مع فائض من الهواء، ويبقى بعد تكثيف الماء غاز جاف كثافته 1.1612 g/dm³ في الظروف القياسية (افترض أن التفاعل الوحيد المهم هو بين H₂ وO₂). ما النسبة المئوية لفائض الهواء؟\n\nIn an experimental fuel cell hydrogen reacts with excess air; after condensing the water a dry gas of density 1.1612 g/dm³ in standard state remains (assume the only significant reaction is between H₂ and O₂). What was the percentage of air excess?",
+   "options": [
+    "11.2%",
+    "47.6%",
+    "90.9%",
+    "115%"
+   ],
+   "correct_index": 2,
+   "explanation": "① $\\bar{M} = 1.1612\\times24.5 = 28.45$، والغاز الجاف O₂ وN₂: $32y + 28(1 - y) = 28.45$ ⇒ $y(\\text{O}_2) = 0.112$. ② لكل 100 mol هواء (21 O₂ و79 N₂): O₂ المتبقي $= 79\\times0.112/0.888 = 10.00$. ③ O₂ المستهلك $= 21 - 10.00 = 11.0$، فالفائض $= 10.00/11.0 = 90.9\\%$.",
+   "distractor_notes": [
+    "هذه نسبة الأكسجين في الغاز الجاف لا فائض الهواء.",
+    "نُسب الأكسجين الفائض إلى الأكسجين المُدخل (21) بدل المستهلك.",
+    "",
+    "نُسبت نسبة O₂ في الغاز المتبقي إلى 100 mol من الهواء الأصلي بدل الغاز المتبقي (الذي نقص حجمه)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 214-A"
+  },
+  {
+   "stem": "في مصنع لحمض الهيدروكلوريك أُشعل خليط من الهيدروجين والكلور. الكثافة النسبية للغاز الناتج إلى الهواء ($M_\\text{air} = 29$ g/mol) 0.5448. أي المكوّنين كان فائضًا، وما نسبة الفائض؟\n\nIn a hydrochloric acid plant a mixture of hydrogen and chlorine was ignited. The relative density of the gas formed referred to air ($M_\\text{air} = 29$ g/mol) is 0.5448. Which component was in excess, and by what percentage?",
+   "options": [
+    "H₂ · 60.0%",
+    "H₂ · 75.0%",
+    "Cl₂ · 300%",
+    "H₂ · 300%"
+   ],
+   "correct_index": 3,
+   "explanation": "① $\\bar{M} = 0.5448\\times29 = 15.80\\ \\text{g/mol}$ < 36.5، فالناتج HCl مع فائض H₂ (لو كان الفائض Cl₂ لزاد $\\bar{M}$ عن 36.5). ② $2y + 36.5(1 - y) = 15.80$ ⇒ $y(\\text{H}_2) = 0.600$ و$x(\\text{HCl}) = 0.400$. ③ H₂ + Cl₂ → 2 HCl: في الخليط الأصلي Cl₂ $= 0.400/2 = 0.200$ وH₂ $= 0.600 + 0.200 = 0.800$ (أي 80% H₂ و20% Cl₂). ④ H₂ الفائض $= 0.600/0.200 = 300\\%$ من اللازم.",
+   "distractor_notes": [
+    "هذه نسبة H₂ في الغاز الناتج لا نسبة الفائض.",
+    "نُسب الهيدروجين الفائض إلى الهيدروجين الكلي بدل اللازم للتفاعل.",
+    "الكتلة المولية للناتج (15.8) أقل من HCl (36.5)، فالفائض لا بد أن يكون الغاز الأخف H₂.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 214-B"
+  },
+  {
+   "stem": "في ورشة لحام يُحرق خليط من 80% ميثان و20% أسيتيلين بالحجم، وفي مطعم يُحرق غاز من 25% بروبان و75% بيوتان، كلاهما في فائض من الهواء. يبيّن الجدول تحليل الغاز الناتج. ما النسبة المئوية لفائض الهواء في الورشة وفي المطعم؟\n\nIn a welding workshop a mixture of 80% methane and 20% acetylene by volume is burned, and in a restaurant a gas of 25% propane and 75% butane, both in excess air. The table gives the analysis of the gas formed. What was the percentage of air excess in the workshop and in the restaurant?",
+   "options": [
+    "3.6% · 5.25%",
+    "10.1% · 22.4%",
+    "16.1% · 23.4%",
+    "19.1% · 30.6%"
+   ],
+   "correct_index": 3,
+   "explanation": "① الورشة: كل 1 mol من الخليط يعطي $0.8 + 0.4 = 1.2$ mol CO₂، فالخليط $10.9/1.2 = 9.08$؛ اللازم $\\times(0.8\\times2 + 0.2\\times2.5) = 19.08$؛ المُدخل $85.5\\times21/79 = 22.73$؛ الفائض $19.1\\%$. ② المطعم: CO₂ لكل mol $= 0.75 + 3 = 3.75$، فالخليط $10.50/3.75 = 2.80$؛ اللازم $\\times(0.25\\times5 + 0.75\\times6.5) = 17.15$؛ المُدخل $22.40$؛ الفائض $30.6\\%$. ③ تحقُّق: المُدخل − اللازم ≈ O₂ المتبقي في الجدول.",
+   "distractor_notes": [
+    "قُرئت نسبة الأكسجين المتبقي على أنها نسبة الفائض.",
+    "عُدّ الأكسجين المُدخل 21 mol لكل 100 mol من الغاز الناتج بدل حسابه من N₂.",
+    "نُسب الفائض إلى الأكسجين المُدخل بدل اللازم.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 215",
+   "stimulus": {
+    "headers": [
+     "الموقع · Site",
+     "الوقود · Fuel",
+     "CO₂ (V/V%)",
+     "O₂ (V/V%)",
+     "N₂ (V/V%)"
+    ],
+    "rows": [
+     [
+      "ورشة · workshop",
+      "80% CH₄ + 20% C₂H₂",
+      "10.9",
+      "3.6",
+      "85.5"
+     ],
+     [
+      "مطعم · restaurant",
+      "25% C₃H₈ + 75% C₄H₁₀",
+      "10.50",
+      "5.25",
+      "84.25"
+     ]
+    ]
+   }
+  },
+  {
+   "stem": "في اختبار لموقد يعمل بالإيثان في فائض من الهواء، أظهر المحلل أن كمية CO₂ في الغاز الناتج أربعة أضعاف كمية الأكسجين المتبقي. ما النسبة المئوية لفائض الهواء، وما نسبة النيتروجين في الغاز الجاف؟\n\nIn a test of an ethane burner in excess air, the analyser showed that the amount of CO₂ in the gas formed is four times that of the remaining oxygen. What was the percentage of air excess, and the percentage of nitrogen in the dry gas?",
+   "options": [
+    "7.14% · N₂ 86.2%",
+    "14.3% · N₂ 85.8%",
+    "14.3% · N₂ 73.2%",
+    "25.0% · N₂ 85.8%"
+   ],
+   "correct_index": 1,
+   "explanation": "① لكل 1 mol إيثان: CO₂ = 2 mol، فالأكسجين المتبقي $2/4 = 0.5\\ \\text{mol}$. ② المُدخل $3.5 + 0.5 = 4.0\\ \\text{mol}$، فالفائض $0.5/3.5 = 14.3\\%$. ③ N₂ $= 4.0\\times79/21 = 15.05$، والغاز الجاف $2 + 0.5 + 15.05 = 17.55$، فـ N₂ $= 85.8\\%$.",
+   "distractor_notes": [
+    "أُخذ CO₂ الناتج 1 mol لكل mol إيثان (والصحيح 2).",
+    "",
+    "لم يُكثَّف بخار الماء.",
+    "عُدّت نسبة CO₂ : O₂ = 4 : 1 فائضًا قدره 1/4 مباشرة."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 216-A"
+  },
+  {
+   "stem": "غاز من خليط الميثان والإيثان كثافته النسبية إلى الهيليوم 6.1، يُحرق في فائض من الهواء، فتكون نسبة CO₂ إلى O₂ في الغاز الناتج 20 : 1. ما النسبة المئوية لفائض الهواء، وما نسبة النيتروجين في الغاز الجاف؟\n\nA gas mixture of methane and ethane with a relative density referred to helium of 6.1 is burned in excess air; the ratio of CO₂ to O₂ in the gas formed is 20 : 1. What was the percentage of air excess, and the percentage of nitrogen in the dry gas?",
+   "options": [
+    "1.72% · N₂ 91.4%",
+    "2.76% · N₂ 87.0%",
+    "2.76% · N₂ 72.4%",
+    "5.00% · N₂ 87.0%"
+   ],
+   "correct_index": 1,
+   "explanation": "① $\\bar{M} = 6.1\\times4 = 24.4$ ⇒ $16(1 - x) + 30x = 24.4$ ⇒ $x(\\text{C}_2\\text{H}_6) = 0.600$. ② لكل 1 mol: CO₂ $= 0.400 + 2\\times0.600 = 1.60$، فـ O₂ المتبقي $= 1.60/20 = 0.0800$؛ اللازم $= 2.90$. ③ الفائض $= 0.0800/2.90 = 2.76\\%$. ④ N₂ $= 2.980\\times79/21 = 11.21$، والغاز الجاف $12.89$، فـ N₂ $= 87.0\\%$.",
+   "distractor_notes": [
+    "أُخذ CO₂ الناتج 1 mol لكل mol من الخليط (والإيثان يعطي 2 CO₂).",
+    "",
+    "لم يُكثَّف بخار الماء.",
+    "عُدّت النسبة 20 : 1 فائضًا قدره 1/20 مباشرة."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 216-B"
+  },
+  {
+   "stem": "لرفع حرارة لهب في مصنع زجاج يُستعمل هواء مُغنى بالأكسجين. أُحرق الميثان في فرن، وأول أكسيد الكربون في فرن آخر، بهذا الهواء. يبيّن الجدول تحليل الغاز الجاف الناتج. ما فائض الهواء، وما النسبة الحجمية للأكسجين في الهواء المُغنى، في كل فرن؟\n\nTo raise the flame temperature in a glass factory, oxygen-enriched air is used. Methane is burned in one furnace and carbon monoxide in another with this air. The table gives the analysis of the dry gas formed. In each furnace, what was the air excess, and what is the percentage by volume of oxygen in the enriched air?",
+   "options": [
+    "CH₄: 25.0% · O₂ 25.0% · CO: 50.0% · O₂ 30.0%",
+    "CH₄: 25.0% · O₂ 27.8% · CO: 50.0% · O₂ 25.0%",
+    "CH₄: 20.0% · O₂ 25.0% · CO: 33.3% · O₂ 30.0%",
+    "CH₄: 25.0% · O₂ 21.0% · CO: 50.0% · O₂ 21.0%"
+   ],
+   "correct_index": 0,
+   "explanation": "① نأخذ 100 mol من الغاز الجاف؛ N₂ لا يتفاعل، والأكسجين المُدخل = اللازم + المتبقي. ② الميثان: CH₄ $= 11.11$ ⇒ اللازم $22.22$، والمُدخل $22.22 + 5.55 = 27.77$؛ الفائض $25.0\\%$، وO₂ في الهواء $= 27.77/(27.77 + 83.33) = 25.0\\%$. ③ CO: اللازم $33.3/2 = 16.65$، والمُدخل $24.98$؛ الفائض $50.0\\%$، وO₂ في الهواء $= 30.0\\%$.",
+   "distractor_notes": [
+    "",
+    "عُدّ الأكسجين المُدخل لكل 100 mol من الغاز الناتج نسبةَ الأكسجين في الهواء، دون قسمته على (O₂ + N₂) المُدخلين.",
+    "نُسب الأكسجين الفائض إلى الأكسجين المُدخل بدل اللازم.",
+    "افتُرض أن الهواء عادي (21% O₂) مع أن نسبة N₂ إلى O₂ المُدخل تدل على إغناء."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 217",
+   "stimulus": {
+    "headers": [
+     "الفرن · Furnace",
+     "CO₂ (V/V%)",
+     "O₂ (V/V%)",
+     "N₂ (V/V%)"
+    ],
+    "rows": [
+     [
+      "CH₄",
+      "11.11",
+      "5.55",
+      "83.33"
+     ],
+     [
+      "CO",
+      "33.3",
+      "8.33",
+      "58.33"
+     ]
+    ]
+   }
+  },
+  {
+   "stem": "في فرن صهر يُحرق غاز من 40% ميثان و60% بروبان بالحجم في هواء مُغنى بالأكسجين. تحليل الغاز الجاف الناتج: 15.28% CO₂ و1.39% O₂ و83.33% N₂. ما فائض الهواء، وما نسبة الأكسجين في الهواء المُغنى؟\n\nIn a smelting furnace a gas of 40% methane and 60% propane by volume is burned in oxygen-enriched air. The dry gas formed is 15.28% CO₂, 1.39% O₂ and 83.33% N₂. What was the air excess, and the percentage of oxygen in the enriched air?",
+   "options": [
+    "1.39% · O₂ 25.0%",
+    "2.39% · O₂ 41.6%",
+    "5.27% · O₂ 25.0%",
+    "5.27% · O₂ 21.0%"
+   ],
+   "correct_index": 2,
+   "explanation": "① لكل 1 mol من الخليط: CO₂ $= 0.4 + 1.8 = 2.2$، فالخليط $15.28/2.2 = 6.945\\ \\text{mol}$ (في 100 mol غاز جاف). ② اللازم $= 6.945\\times(0.4\\times2 + 0.6\\times5) = 26.39$، والمُدخل $+1.39 = 27.78$؛ الفائض $5.27\\%$. ③ O₂ في الهواء $= 27.78/(27.78 + 83.33) = 25.0\\%$.",
+   "distractor_notes": [
+    "قُرئت نسبة الأكسجين المتبقي على أنها الفائض.",
+    "عُدّ عدد مولات الخليط مساويًا لعدد مولات CO₂ (أُهمل أن C₃H₈ يعطي 3 CO₂).",
+    "",
+    "افتُرض أن الهواء عادي."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 218-A"
+  },
+  {
+   "stem": "غاز بروبان–بيوتان كثافته 1.8876 g/dm³ في الظروف القياسية يُحرق في هواء مُغنى بالأكسجين. تحليل الغاز الجاف الناتج: 17.53% CO₂ و4.38% O₂ و78.08% N₂. ما فائض الهواء، وما نسبة الأكسجين في الهواء المُغنى؟\n\nA propane–butane gas of density 1.8876 g/dm³ in standard state is burned in oxygen-enriched air. The dry gas formed is 17.53% CO₂, 4.38% O₂ and 78.08% N₂. What was the air excess, and the percentage of oxygen in the enriched air?",
+   "options": [
+    "13.1% · O₂ 30.0%",
+    "15.1% · O₂ 30.0%",
+    "15.1% · O₂ 25.9%",
+    "15.1% · O₂ 21.0%"
+   ],
+   "correct_index": 1,
+   "explanation": "① $\\bar{M} = 1.8876\\times24.5 = 46.25$ ⇒ $x(\\text{C}_4\\text{H}_{10}) = (46.25 - 44)/14 = 0.160$. ② CO₂ لكل mol $= 3 + 0.160 = 3.160$، فالخليط $17.53/3.160 = 5.547$؛ اللازم $\\times5.241 = 29.07$. ③ المُدخل $= 29.07 + 4.38 = 33.45$؛ الفائض $15.1\\%$، وO₂ في الهواء $= 33.45/(33.45 + 78.08) = 30.0\\%$.",
+   "distractor_notes": [
+    "نُسب الفائض إلى الأكسجين المُدخل بدل اللازم.",
+    "",
+    "أُضيف CO₂ إلى مقام نسبة الأكسجين في الهواء.",
+    "افتُرض أن الهواء عادي (21% O₂) مع أن نسبة N₂ إلى O₂ المُدخل تدل على إغناء."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 218-B"
+  }
+ ]
+}
