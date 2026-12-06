@@ -1,0 +1,309 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "صيغ الهيدروكربونات ومشتقاتها الهالوجينية من النسب الكتلية"
+ },
+ "questions": [
+  {
+   "stem": "في مختبر لتحليل وقود الطائرات حدّد مطياف الكتلة الكتلة المولية لهيدروكربون مشبع مفتوح السلسلة بأنها 114 g/mol، ولألكين (أوليفين) آخر في العينة بأنها 98 g/mol. ما الصيغتان الجزيئيتان؟\n\nIn a jet-fuel laboratory a mass spectrometer gave a molar mass of 114 g/mol for a saturated open-chain hydrocarbon, and 98 g/mol for an olefin (alkene) in the same sample. What are the two molecular formulae?",
+   "options": [
+    "C₈H₁₈ · C₇H₁₂",
+    "C₈H₁₈ · C₇H₁₄",
+    "C₉H₆ · C₈H₂",
+    "C₈H₁₆ · C₇H₁₄"
+   ],
+   "correct_index": 1,
+   "explanation": "① الألكان CₙH₂ₙ₊₂: $14n + 2 = 114$ ⇒ $n = 8$ ⇒ C₈H₁₈ (أوكتان). ② الألكين CₙH₂ₙ: $14n = 98$ ⇒ $n = 7$ ⇒ C₇H₁₄ (هبتين).",
+   "distractor_notes": [
+    "استُعملت للألكين الصيغة CₙH₂ₙ₋₂.",
+    "",
+    "قُسمت الكتلة على 12 وأُخذ الباقي هيدروجينًا دون مراعاة الصيغة العامة.",
+    "استُعملت الصيغة CₙH₂ₙ للهيدروكربون المشبع أيضًا: $14n = 114$ لا تعطي عددًا صحيحًا فقُرّب."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 264"
+  },
+  {
+   "stem": "في مصنع للمذيبات وُجد في خط الإنتاج هيدروكربونان: كتلة الأول المولية 70 g/mol، والثاني 92 g/mol. ما صيغتاهما الجزيئيتان؟\n\nIn a solvent plant two hydrocarbons were found in the production line: the first has a molar mass of 70 g/mol, the second 92 g/mol. What are their molecular formulae?",
+   "options": [
+    "C₅H₁₀ · C₇H₈",
+    "C₄H₂₂ · C₇H₈",
+    "C₅H₁₀ · C₆H₂₀",
+    "C₆H₁₀ · C₇H₈"
+   ],
+   "correct_index": 0,
+   "explanation": "① لكل كتلة: عدد الكربون $c$ والهيدروجين $h = M - 12c$ بشرط $h$ زوجي و$h \\le 2c + 2$. ② $M = 70$: $c = 5$ ⇒ $h = 10$ ✓ (C₅H₁₀: بنتين أو بنتان حلقي)؛ $c = 4$ ⇒ $h = 22 > 10$ ✗. ③ $M = 92$: $c = 7$ ⇒ $h = 8$ ✓ (C₇H₈: التولوين)؛ $c = 6$ ⇒ $h = 20 > 14$ ✗.",
+   "distractor_notes": [
+    "",
+    "أُخذ أقل عدد من الكربون ($4\\times12 = 48$) والباقي هيدروجين، وأقصى هيدروجين لـ 4 كربونات هو 10.",
+    "قُسمت 92 بطريقة تعطي 6 كربونات و20 هيدروجينًا، وأقصى هيدروجين لـ 6 كربونات هو 14.",
+    "أُخذ الأول مثل الثاني بنقص كربون واحد دون التحقق من الكتلة (C₆H₁₀ = 82)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 265"
+  },
+  {
+   "stem": "في درس عملي عن التمييز بين الهيدروكربونات: الهيدروكربون (أ) كتلته المولية 84 g/mol ولا يزيل لون ماء البروم في الظروف العادية، والهيدروكربون (ب) كتلته المولية 70 g/mol ويزيل لون ماء البروم بسرعة. ما (أ) وما (ب)؟\n\nIn a practical on distinguishing hydrocarbons: hydrocarbon (a) has a molar mass of 84 g/mol and does not decolourise bromine water in ordinary conditions; hydrocarbon (b) has a molar mass of 70 g/mol and decolourises bromine water quickly. What are (a) and (b)?",
+   "options": [
+    "(أ) الهكسان الحلقي C₆H₁₂ · (ب) بنتين C₅H₁₀",
+    "(أ) الهكسان C₆H₁₄ · (ب) بنتين C₅H₁₀",
+    "(أ) الهكسان الحلقي C₆H₁₂ · (ب) البنتان الحلقي C₅H₁₀",
+    "(أ) هكسين C₆H₁₂ · (ب) بنتين C₅H₁₀"
+   ],
+   "correct_index": 0,
+   "explanation": "① $84 = 14\\times6$ ⇒ C₆H₁₂؛ و$70 = 14\\times5$ ⇒ C₅H₁₀ (الصيغة CₙH₂ₙ: ألكين أو ألكان حلقي). ② عدم إزالة لون البروم ⇒ لا رابطة ثنائية ⇒ (أ) ألكان حلقي: الهكسان الحلقي. ③ إزالة اللون بسرعة (إضافة) ⇒ (ب) ألكين: بنتين.",
+   "distractor_notes": [
+    "",
+    "كتلة الهكسان 86 لا 84.",
+    "البنتان الحلقي مشبع لا يزيل لون البروم بسرعة.",
+    "الهكسين ألكين يزيل لون البروم بسرعة؛ الصيغة C₆H₁₂ المشبعة هي الحلقية."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 266"
+  },
+  {
+   "stem": "(أ) الصبغة البرتقالية في الجزر هيدروكربون فيه 89.55% كربونًا بالكتلة، وكتلته المولية 536 g/mol. (ب) مذيب صناعي فيه 71.7% كلورًا و24.2% كربونًا بالكتلة (والباقي هيدروجين)، وكتلته المولية 99 g/mol. ما الصيغتان الجزيئيتان؟\n\n(a) The orange pigment of carrots is a hydrocarbon containing 89.55 w/w% carbon with a molar mass of 536 g/mol. (b) An industrial solvent contains 71.7 w/w% chlorine and 24.2 w/w% carbon (the rest is hydrogen), with a molar mass of 99 g/mol. What are the two molecular formulae?",
+   "options": [
+    "(أ) C₃₀H₉₈ · (ب) C₂H₄Cl₂",
+    "(أ) C₄₀H₅₆ · (ب) CH₂Cl",
+    "(أ) C₄₀H₅₆ · (ب) C₂H₂Cl₂",
+    "(أ) C₄₀H₅₆ · (ب) C₂H₄Cl₂"
+   ],
+   "correct_index": 3,
+   "explanation": "① (أ) $m(\\text{C}) = 0.8955\\times536 = 480.0$ g ⇒ 40 ذرة كربون؛ $m(\\text{H}) = 536 - 480 = 56$ ⇒ C₄₀H₅₆ (كاروتين). ② (ب) Cl: $0.717\\times99 = 71.0$ ⇒ 2؛ C: $0.242\\times99 = 24.0$ ⇒ 2؛ H: $0.041\\times99 = 4.06$ ⇒ 4 ⇒ C₂H₄Cl₂.",
+   "distractor_notes": [
+    "عُدّت 89.55% نسبةَ الهيدروجين بالخطأ.",
+    "وُجدت الصيغة الأولية فقط ولم تُضرب في 2 ($M = 49.5$).",
+    "حُسب الهيدروجين من 100 − 71.7 − 24.2 = 4.1 ثم قُسم على 2 كأنه H₂.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 267"
+  },
+  {
+   "stem": "في مختبر تحليل عنصري أعطى جهاز CHN النتائج التالية لعينتين. ما الصيغة الأولية للعينة (1)، وأبسط صيغة جزيئية للعينة (2)؟\n\nIn an elemental-analysis laboratory a CHN analyser gave the following results for two samples. What is the empirical formula of sample (1), and the simplest molecular formula of sample (2)?",
+   "options": [
+    "(1) C₄H₄Br · (2) C₃H₄",
+    "(1) C₆H₅Br · (2) C₆H₈",
+    "(1) C₆H₅Br · (2) CH₂",
+    "(1) C₆H₅Br · (2) C₃H₄"
+   ],
+   "correct_index": 3,
+   "explanation": "① (1) Br $= 100 - 45.9 - 3.2 = 50.9\\%$. لكل 100 g: C $45.9/12 = 3.83$، H $3.2/1 = 3.2$، Br $50.9/80 = 0.636$. ② القسمة على 0.636: $6.01 : 5.03 : 1$ ⇒ C₆H₅Br (بروموبنزين). ③ (2) C $90.0/12 = 7.50$، H $10.0$ ⇒ $1 : 1.33 = 3 : 4$ ⇒ C₃H₄ (عدد الهيدروجين زوجي فالصيغة ممكنة).",
+   "distractor_notes": [
+    "قُسمت كتلة البروم على 160 (Br₂) بدل 80.",
+    "أُخذت الصيغة مضاعفة؛ C₃H₄ صيغة ممكنة (البروباين) وهي أبسط.",
+    "قُرّبت نسبة H : C (1.33) إلى 1 : 2 دون ضرب في 3.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 268",
+   "stimulus": {
+    "headers": [
+     "العينة · Sample",
+     "C (w/w%)",
+     "H (w/w%)",
+     "العنصر الآخر · Other"
+    ],
+    "rows": [
+     [
+      "(1)",
+      "45.9",
+      "3.2",
+      "Br (الباقي · rest)"
+     ],
+     [
+      "(2)",
+      "90.0",
+      "10.0",
+      "—"
+     ]
+    ]
+   }
+  },
+  {
+   "stem": "هيدروكربون غازي فيه 85.7% كربونًا بالكتلة، وكثافته 2.286 g/dm³ في الظروف القياسية. عند إضافة الكلور إليه يتكوّن مركّب فيه مركز كيرالي واحد فقط. ما الهيدروكربون؟\n\nA gaseous hydrocarbon contains 85.7 w/w% carbon and has a density of 2.286 g/dm³ in standard state. Chlorine addition gives a compound with only one chirality centre. Which hydrocarbon is it?",
+   "options": [
+    "cyclobutane · البيوتان الحلقي",
+    "but-2-ene · بيوت-2-ين (CH₃–CH=CH–CH₃)",
+    "2-methylpropene · 2-ميثيل بروبين",
+    "but-1-ene · بيوت-1-ين (CH₂=CH–CH₂–CH₃)"
+   ],
+   "correct_index": 3,
+   "explanation": "① $85.7\\%$ C ⇒ C : H = $7.14 : 14.3 = 1 : 2$ ⇒ (CH₂)ₙ. ② $M = 2.286\\times24.5 = 56.0$ ⇒ $14n = 56$ ⇒ C₄H₈. ③ CH₂Cl–C*HCl–CH₂–CH₃ (من بيوت-1-ين): مركز كيرالي واحد.",
+   "distractor_notes": [
+    "البيوتان الحلقي لا يضيف الكلور إضافةً في الظروف العادية.",
+    "إضافة الكلور تعطي 2,3-ثنائي كلوروبيوتان وفيه مركزان كيراليان.",
+    "الناتج 1,2-ثنائي كلورو-2-ميثيل بروبان لا مركز كيرالي فيه.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 269-A"
+  },
+  {
+   "stem": "مشتقان كلوريان من الهيدروكربونات: (1) فيه 37.2% كربونًا و55.0% كلورًا بالكتلة والباقي هيدروجين، (2) فيه 38.4% كربونًا و56.8% كلورًا والباقي هيدروجين. ما أبسط صيغتين واسمَي المركّبين؟\n\nTwo chlorine derivatives of hydrocarbons: (1) contains 37.2 w/w% carbon and 55.0 w/w% chlorine, the rest hydrogen; (2) contains 38.4 w/w% carbon and 56.8 w/w% chlorine, the rest hydrogen. What are the simplest formulae and names of the compounds?",
+   "options": [
+    "(1) C₂H₅Cl كلوروإيثان · (2) C₂H₅Cl كلوروإيثان",
+    "(1) CH₂Cl₂ ثنائي كلوروميثان · (2) C₂H₃Cl كلوروإيثين",
+    "(1) C₄H₁₀Cl₂ · (2) C₂H₃Cl كلوروإيثين",
+    "(1) C₂H₅Cl كلوروإيثان · (2) C₂H₃Cl كلوروإيثين (كلوريد الفينيل)"
+   ],
+   "correct_index": 3,
+   "explanation": "① (1) C $37.2/12 = 3.10$، Cl $55.0/35.5 = 1.55$، H $7.8$ ⇒ $2 : 1 : 5$ ⇒ C₂H₅Cl (الصيغة المضاعفة مستحيلة، فالتركيب محدد: كلوروإيثان). ② (2) C $38.4/12 = 3.20$، Cl $56.8/35.5 = 1.60$، H $4.8$ ⇒ $2 : 1 : 3$ ⇒ C₂H₃Cl: كلوروإيثين CH₂=CHCl.",
+   "distractor_notes": [
+    "التقارب في النسب لا يعني تطابق الصيغ: نسبة H في (2) ثلاثة لكل كلور.",
+    "قُسم الكلور على 71 بدل 35.5.",
+    "ضوعفت الصيغة الأولى، وC₄H₁₀Cl₂ مستحيلة (أقصى H لأربع كربونات مع ذرتي كلور 8).",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 269-BC"
+  },
+  {
+   "stem": "مركّب كيرالي فيه 51.9% كربونًا و38.4% كلورًا بالكتلة والباقي هيدروجين. ما المركّب؟\n\nA chiral compound contains 51.9 w/w% carbon and 38.4 w/w% chlorine, the rest hydrogen. Which compound is it?",
+   "options": [
+    "2-chloro-2-methylpropane · 2-كلورو-2-ميثيل بروبان",
+    "1-chlorobutane · 1-كلوروبيوتان",
+    "2-chlorobutane · 2-كلوروبيوتان",
+    "2-chloropropane · 2-كلوروبروبان"
+   ],
+   "correct_index": 2,
+   "explanation": "① C $51.9/12 = 4.33$، Cl $38.4/35.5 = 1.08$، H $9.7$ ⇒ $4 : 1 : 9$ ⇒ C₄H₉Cl. ② المتصاوغات: 1-كلوروبيوتان، 2-كلوروبيوتان، 1-كلورو-2-ميثيل بروبان، 2-كلورو-2-ميثيل بروبان. ③ الكيرالي الوحيد: CH₃–C*HCl–CH₂–CH₃.",
+   "distractor_notes": [
+    "صيغته صحيحة لكن الكربون المرتبط بالكلور يحمل مجموعتي ميثيل متماثلتين.",
+    "صيغته صحيحة (C₄H₉Cl) لكنه غير كيرالي.",
+    "",
+    "C₃H₇Cl فيه 45.2% كلورًا، وهو غير كيرالي."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 269-D"
+  },
+  {
+   "stem": "هيدروكربون مجهول A فيه 83.72% كربونًا بالكتلة، ومشتقه الكلوري B فيه 38.00% كربونًا، وللصيغة البنائية الواحدة لـ B ثمانية متصاوغات فراغية. ما الصيغتان الجزيئيتان لـ A وB، وكم مركزًا كيراليًا في B؟\n\nAn unknown hydrocarbon A contains 83.72 w/w% carbon; its chlorine derivative B contains 38.00 w/w% carbon, and 8 different stereoisomers belong to one constitution of B. What are the molecular formulae of A and B, and how many chirality centres does B have?",
+   "options": [
+    "A: C₆H₁₄ · B: C₆H₁₂Cl₂ · 3 مراكز · centres",
+    "A: C₆H₁₄ · B: C₆H₁₁Cl₃ · 3 مراكز · centres",
+    "A: C₃H₇ · B: C₆H₁₁Cl₃ · 3 مراكز · centres",
+    "A: C₆H₁₄ · B: C₆H₁₁Cl₃ · 8 مراكز · centres"
+   ],
+   "correct_index": 1,
+   "explanation": "① A: C $83.72/12 = 6.977$، H $16.28$ ⇒ $1 : 2.33 = 3 : 7$ ⇒ C₃H₇ ⇒ الجزيئية C₆H₁₄. ② B = C₆H₁₄₋ₓClₓ: $72/(86 + 34.5x) = 0.3800$ ⇒ $x = 3.00$ ⇒ C₆H₁₁Cl₃. ③ $2^n = 8$ ⇒ ثلاثة مراكز كيرالية (دون شكل meso).",
+   "distractor_notes": [
+    "C₆H₁₂Cl₂ فيه 46.5% كربونًا لا 38.00%.",
+    "",
+    "C₃H₇ صيغة أولية، وعدد ذرات H في الهيدروكربون زوجي.",
+    "عُدّ كل متصاوغ مركزًا، والعدد $2^n = 8$."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 269-E"
+  },
+  {
+   "stem": "يبيّن الشكل النسبة الكتلية للكربون في ثلاث سلاسل من الهيدروكربونات مفتوحة السلسلة بدلالة عدد ذرات الكربون. ثلاثة هيدروكربونات مفتوحة السلسلة: (1) غاز في الظروف القياسية فيه 88.89% كربونًا، (2) سائل فيه 85.7% كربونًا، (3) فيه 16% هيدروجينًا. كم رابطة ثنائية في جزيء كل منها (عُدّ الرابطة الثلاثية رابطتين)، وما حالة (3) في الظروف القياسية؟\n\nThe figure shows the carbon content of three series of open-chain hydrocarbons versus the number of carbon atoms. Three open-chain hydrocarbons: (1) a gas in standard state containing 88.89 w/w% carbon, (2) a liquid containing 85.7 w/w% carbon, (3) one containing 16 w/w% hydrogen. How many double bonds are there in each molecule (count a triple bond as two), and what is the state of (3) in standard conditions?",
+   "options": [
+    "(1) 2 · (2) 1 · (3) 0، سائل · liquid",
+    "(1) 2 · (2) 0 · (3) 0، غاز · gas",
+    "(1) 1 · (2) 1 · (3) 0، سائل · liquid",
+    "(1) 2 · (2) 1 · (3) 1، سائل · liquid"
+   ],
+   "correct_index": 0,
+   "explanation": "① (1) C : H $= 7.41 : 11.1 = 2 : 3$ ⇒ C₄H₆ (غاز ⇒ n ≤ 4): CₙH₂ₙ₋₂ ⇒ رابطتان ثنائيتان (بيوتاديين) أو رابطة ثلاثية. ② (2) 85.7% ثابتة لـ CₙH₂ₙ (الخط الأفقي)؛ مفتوح السلسلة ⇒ رابطة ثنائية واحدة (سائل ⇒ n ≥ 5). ③ (3) C 84%: $7.00 : 16$ ⇒ C₇H₁₆ (هبتان) ⇒ لا روابط ثنائية، وهو سائل.",
+   "distractor_notes": [
+    "",
+    "قُرئت 85.7% على منحنى الألكانات، وهذه النسبة ثابتة لسلسلة CₙH₂ₙ؛ والهبتان سائل.",
+    "قُرئت 88.89% على منحنى CₙH₂ₙ، وهي على منحنى CₙH₂ₙ₋₂ عند n = 4.",
+    "عُدّت 16% نسبة H في الألكين، والألكينات فيها 14.3% هيدروجينًا دائمًا."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 270",
+   "images": [
+    {
+     "src": "qimg/nasmo/3-01-carbon-percent-series.png",
+     "alt": "ثلاثة منحنيات للنسبة الكتلية للكربون بدلالة عدد ذرات الكربون: الألكانات CnH2n+2 تزداد من 75% نحو 85.7%، والألكينات CnH2n خط أفقي عند 85.7%، وCnH2n-2 تتناقص من 92.3% نحو 85.7%"
+    }
+   ]
+  },
+  {
+   "stem": "مشتق أحادي الهالوجين لهيدروكربون فيه 59.9% هالوجينًا بالكتلة، وفي جزيئه مركزان كيراليان. عند تفاعله مع NaOH يتكوّن مركّب غير عضوي يصبح محلوله المائي بنيًا عند تفاعله مع الكلور، وإذا أُضيف رابع كلوريد الكربون صار الطور غير القطبي بنفسجيًا. ما صيغة المشتق، ومثال على بنيته؟\n\nA monohalogen derivative of a hydrocarbon contains 59.9 w/w% halogen and its molecule has two chirality centres. Reacted with NaOH it forms an inorganic compound whose aqueous solution turns brownish with chlorine; on adding carbon tetrachloride the apolar phase becomes violet. What is the formula of the derivative, and an example of its constitution?",
+   "options": [
+    "C₂H₅Br · bromoethane · بروموإيثان",
+    "C₆H₁₃I · 3-iodo-2-methylpentane · 3-يودو-2-ميثيل بنتان",
+    "C₆H₁₃I · 3-iodohexane · 3-يودوهكسان",
+    "C₆H₁₃I · 2-iodo-3-methylpentane · 2-يودو-3-ميثيل بنتان"
+   ],
+   "correct_index": 3,
+   "explanation": "① NaOH يحرر الهاليد (NaX)، والكلور يؤكسده إلى X₂ الذي يلوّن CCl₄ بالبنفسجي ⇒ الهالوجين يود. ② $M = 127/0.599 = 212$ ⇒ R $= 85$ = C₆H₁₃ ⇒ C₆H₁₃I. ③ CH₃–C*HI–C*H(CH₃)–CH₂–CH₃: مركزان كيراليان.",
+   "distractor_notes": [
+    "اللون البنفسجي في CCl₄ لليود لا للبروم (البروم يعطي لونًا بنيًا محمرًا).",
+    "صيغته صحيحة لكن الكربون 2 يحمل مجموعتي ميثيل، ففيه مركز كيرالي واحد.",
+    "صيغته صحيحة لكن فيه مركز كيرالي واحد فقط.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 271-A"
+  },
+  {
+   "stem": "عند إضافة الكلور إلى ألكين تكوّن مركّب فيه 55.9% كلورًا بالكتلة. ليس للألكين ولا لمشتقه الكلوري أي متصاوغ فراغي. ما الألكين؟\n\nChlorine was added to an olefin; the compound formed contains 55.9 w/w% chlorine. Neither the olefin nor its chlorine derivative has a stereoisomer. Which olefin is it?",
+   "options": [
+    "2-methylpropene · 2-ميثيل بروبين",
+    "but-2-ene · بيوت-2-ين",
+    "propene · بروبين",
+    "but-1-ene · بيوت-1-ين"
+   ],
+   "correct_index": 0,
+   "explanation": "① CₙH₂ₙCl₂: $71/(14n + 71) = 0.559$ ⇒ $14n = 56.0$ ⇒ $n = 4.0$ ⇒ C₄H₈. ② متصاوغات C₄H₈ المفتوحة: بيوت-1-ين (ناتجه كيرالي)، بيوت-2-ين (cis/trans)، 2-ميثيل بروبين. ③ الوحيد بلا متصاوغ فراغي له ولناتجه (CH₃)₂CCl–CH₂Cl: 2-ميثيل بروبين.",
+   "distractor_notes": [
+    "",
+    "له متصاوغا cis وtrans.",
+    "ناتج إضافته C₃H₆Cl₂ فيه 62.8% كلورًا، وهو كيرالي.",
+    "ناتج إضافته (1,2-ثنائي كلوروبيوتان) كيرالي."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 271-B"
+  },
+  {
+   "stem": "مشتق أحادي الهالوجين لهيدروكربون مفتوح السلسلة فيه 53.66% هالوجينًا بالكتلة. عند تسخينه مع هيدروكسيد الصوديوم يتكوّن مركّب غير عضوي يصبح محلوله المائي بلون بني فاتح بالكلور، وإذا أُضيف رابع كلوريد الكربون ورُجّ صارت الطبقة السفلى بنية محمرة. للمركّب أربعة متصاوغات فراغية. ما صيغته وبنيته؟\n\nA monohalogen derivative of an open-chain hydrocarbon contains 53.66 w/w% halogen. Heated with sodium hydroxide it forms an inorganic compound whose aqueous solution becomes fawn-coloured with chlorine; adding carbon tetrachloride and shaking turns the lower phase reddish-brown. The compound has four stereoisomers. What are its formula and constitution?",
+   "options": [
+    "C₅H₉Br · 1-bromopent-2-ene · 1-برومو بنت-2-ين",
+    "C₅H₉Br · 3-bromopent-1-ene · 3-برومو بنت-1-ين",
+    "C₅H₁₁Br · 2-bromopentane · 2-بروموبنتان",
+    "C₅H₉Br · 4-bromopent-2-ene · 4-برومو بنت-2-ين"
+   ],
+   "correct_index": 3,
+   "explanation": "① الطبقة البنية المحمرة في CCl₄ ⇒ الهالوجين بروم. ② $M = 80/0.5366 = 149.1$ ⇒ R $= 69$ = C₅H₉ ⇒ C₅H₉Br (رابطة ثنائية واحدة). ③ أربعة متصاوغات = مركز كيرالي + رابطة cis/trans: CH₃–CH=CH–C*HBr–CH₃.",
+   "distractor_notes": [
+    "صيغته صحيحة لكن له متصاوغان (cis/trans) فقط بلا مركز كيرالي.",
+    "صيغته صحيحة لكن له متصاوغان فقط (لا cis/trans عند الرابطة الطرفية).",
+    "C₅H₁₁Br فيه 53.0% بروم، ومركزه الكيرالي الواحد يعطي متصاوغين فقط.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 271-C"
+  }
+ ]
+}
