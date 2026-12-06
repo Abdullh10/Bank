@@ -32,6 +32,10 @@ def u(x, unit, n=3, force_sci=False):
     v = sci(x, n) if (force_sci or not (0.01 <= abs(x) < 1e4)) else sig(x, n)
     return f'{v} {unit}'.strip()
 
+def esc_pct(s):
+    """داخل $…$ تكون % تعليقًا في LaTeX/KaTeX، فتُكتب \\%."""
+    return re.sub(r'\$[^$]+\$', lambda m: re.sub(r'(?<!\\)%', r'\\%', m.group()), s)
+
 def Q(ar, en, correct, wrong, expl, level='تطبيق', diff='متوسط', ref='', kind='حساب', shuffle_seed=None, images=None, stimulus=None, order='shuffle'):
     """correct: نص البديل الصحيح؛ wrong: [(نص، سبب الخطأ)] ثلاثة."""
     assert len(wrong) == 3, ar
@@ -44,6 +48,7 @@ def Q(ar, en, correct, wrong, expl, level='تطبيق', diff='متوسط', ref='
     else:
         rnd = random.Random(shuffle_seed if shuffle_seed is not None else ar)
         rnd.shuffle(opts)
+    ar, en, expl = esc_pct(ar), esc_pct(en), esc_pct(expl)
     q = {
         'stem': f'{ar}\n\n{en}',
         'options': [o[0] for o in opts],

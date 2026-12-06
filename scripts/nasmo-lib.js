@@ -28,5 +28,8 @@ export function checkQuestion(q, opts = {}) {
   if (bad?.length) e.push(`صيغة كيميائية برقم عادي خارج $…$: ${[...new Set(bad)].join('، ')} (اكتبها بالأرقام السفلية مثل H₂SO₄)`);
   const unit = outside.match(/\b(?:atm|mol|mmol|kmol|g|mg|kg|cm|dm|m|mL|L|kPa|Pa|J|kJ|K|s)\d+\b/g);
   if (unit?.length) e.push(`الرقم قبل الوحدة: ${[...new Set(unit)].join('، ')} (اكتب «2 atm» لا «atm2»، والأسس ³ ²)`);
+  // داخل $…$ تبدأ % تعليقًا في LaTeX فتختفي بقية الصيغة: تُكتب \%
+  const math = [q.stem, q.explanation, ...(q.options || []), ...(q.distractor_notes || [])].join(' ').match(/\$[^$\n]+?\$/g) || [];
+  if (math.some(m => /(?<!\\)%/.test(m))) e.push('علامة % داخل $…$ تُكتب \\% (وإلا عُدّت تعليقًا في LaTeX)');
   return e;
 }
