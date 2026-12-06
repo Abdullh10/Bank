@@ -1,0 +1,50 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "مراجعة"
+ },
+ "questions": [
+  {
+   "stem": "(1) خُلط 100 cm³ من الماء المقطّر مع 100 cm³ من حمض الأسيتيك الثلجي (الكثافة 1.05 g/cm³)، وكثافة المخلوط 1.06 g/cm³. (2) مُرّر غاز HCl في 100 cm³ من الماء المقطّر حتى صارت كثافة المحلول 1.12 g/cm³، وهي تقابل محلولًا تركيزه 24.25% بالكتلة. ما النسبة الكتلية والمولارية لحمض الأسيتيك في (1)، وحجم HCl المذاب (قياسية) وحجم المحلول في (2)؟\n\n(1) 100 cm³ distilled water and 100 cm³ glacial acetic acid (density 1.05 g/cm³) are mixed; the density of the mixture is 1.06 g/cm³. (2) HCl gas is led into 100 cm³ distilled water until the solution density is 1.12 g/cm³, corresponding to a 24.25 w/w% solution. What are the w/w% and molarity of acetic acid in (1), and the volume of HCl dissolved (standard) and the solution volume in (2)?",
+   "options": [
+    "(1) 51.2% · 9.05 mol/dm³ · (2) 16.3 dm³ · 111 cm³",
+    "(1) 51.2% · 9.05 mol/dm³ · (2) 21.5 dm³ · 118 cm³",
+    "(1) 24.0% · 9.05 mol/dm³ · (2) 21.5 dm³ · 118 cm³",
+    "(1) 51.2% · 8.75 mol/dm³ · (2) 21.5 dm³ · 118 cm³"
+   ],
+   "correct_index": 1,
+   "explanation": "① (1) الحمض $1.05 \\times 100 = 105$ g، والكلي 205 g ⇒ 51.2%؛ الكمية $105/60 = 1.75$ mol، والحجم $205/1.06 = 193.4$ cm³ ⇒ 9.05 mol/dm³ (النسبة المولية 24.0%). ② (2) $\\dfrac{m}{100 + m} = 0.2425$ ⇒ $m = 32.01$ g HCl ⇒ 0.877 mol ⇒ 21.5 dm³. ③ المحلول $(100 + 32.01)/1.12 = 118$ cm³.",
+   "distractor_notes": [
+    "في (2) أُخذ 24.25 g من HCl لكل 100 g ماء، والنسبة من كتلة المحلول.",
+    "",
+    "في (1) أُعطيت النسبة المولية بدل الكتلية.",
+    "في (1) جُمع الحجمان (200 cm³)، والحجوم لا تُجمع؛ يُحسب الحجم من الكتلة والكثافة."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 451–452"
+  },
+  {
+   "stem": "(1) تحضير 5.00 dm³ من حمض النيتريك 2.00 mol/dm³ من محلول مركّز 65.0% بالكتلة (الكثافة 1.40 g/cm³). (2) 100.0 g من الماء تذيب 100.0 g من مركّب عند 100 °C، والمحلول المشبع عند 10 °C تركيزه 10.0% بالكتلة؛ المطلوب 100.0 g من الملح المعاد تبلوره بالتبريد من 100 °C إلى 10 °C. (3) 200 cm³ من محلول نترات البوتاسيوم 18.0% (الكثافة 1.118 g/cm³) في كأس مفتوحة عند 20 °C، فنقصت كتلته 70.0 g بالتبخر (100.0 g ماء تذيب 31.6 g ملح عند 20 °C). ما حجم المحلول المركّز في (1)، وكتلة الملح اللازمة في (2)، وكتلة البلورات في الكأس في (3)؟\n\n(1) Preparing 5.00 dm³ of 2.00 mol/dm³ nitric acid from a 65.0 w/w% concentrated solution (density 1.40 g/cm³). (2) 100.0 g water dissolves 100.0 g of a compound at 100 °C; the saturated solution at 10 °C is 10.0 w/w%; 100.0 g recrystallised salt is wanted by cooling from 100 °C to 10 °C. (3) 200 cm³ 18.0% potassium nitrate solution (density 1.118 g/cm³) stands in an open beaker at 20 °C and its mass decreases by 70.0 g by evaporation (100.0 g water dissolves 31.6 g salt at 20 °C). What volume of concentrated solution is needed in (1), what mass of salt in (2), and what mass of crystals is in the beaker in (3)?",
+   "options": [
+    "(1) 692 cm³ · (2) 111.1 g · (3) 4.43 g",
+    "(1) 692 cm³ · (2) 112.5 g · (3) 3.37 g",
+    "(1) 969 cm³ · (2) 112.5 g · (3) 4.43 g",
+    "(1) 692 cm³ · (2) 112.5 g · (3) 4.43 g"
+   ],
+   "correct_index": 3,
+   "explanation": "① (1) HNO₃ $= 10.0$ mol = 630 g ⇒ المحلول $630/0.650 = 969.2$ g ⇒ $/1.40 = 692$ cm³، ثم يُخفّف إلى 5.00 dm³. ② (2) نبدأ بـ $x$ g ملح و$x$ g ماء؛ عند 10 °C يبقى ذائبًا $0.111x$ ⇒ $x - 0.111x = 100.0$ ⇒ $x = 112.5$ g. ③ (3) KNO₃ $40.25$ g، والماء بعد التبخر $113.4$ g يذيب $35.82$ g ⇒ تتبلور 4.43 g، والمحلول المتبقي مشبع. (تكييف: في المرجع «نقصت كتلته 70.0 mg»؛ بهذا القدر لا يتبلور شيء، واستُعمل 70.0 g ليكون للمسألة معنى.)",
+   "distractor_notes": [
+    "في (2) عُدّت 10% ذوبانية لكل 100 g ماء (أي 10 g) والصحيح 11.1 g.",
+    "في (3) طُبّقت النسبة الكتلية للمحلول المشبع على الكتلة الكلية بعد التبخر دون فصل البلورات.",
+    "في (1) أُعطيت كتلة المحلول المركّز لا حجمه.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 453–455"
+  }
+ ]
+}

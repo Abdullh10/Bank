@@ -1,0 +1,382 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "الأملاح المتهدرتة"
+ },
+ "questions": [
+  {
+   "stem": "يحضّر فنيّ مختبر محاليل من بلورات متهدرتة: (1) 150 g من محلول CuSO₄ تركيزه 5.00% من CuSO₄·5H₂O؛ (2) 250 g من محلول ZnSO₄ تركيزه 5.00% من ZnSO₄·7H₂O؛ (3) 500 g من محلول Na₂CO₃ تركيزه 20.0% من Na₂CO₃·10H₂O والماء. ما كتلة البلورات اللازمة في كلٍّ منها، وكتلة الماء في (3)؟\n\nA lab technician prepares solutions from crystal hydrates: (1) 150 g of 5.00% CuSO₄ solution from CuSO₄·5H₂O; (2) 250 g of 5.00% ZnSO₄ solution from ZnSO₄·7H₂O; (3) 500 g of 20.0% Na₂CO₃ solution from Na₂CO₃·10H₂O and water. What mass of crystals is needed in each, and what mass of water in (3)?",
+   "options": [
+    "(1) 7.50 g · (2) 22.3 g · (3) 270 g + 230 g H₂O",
+    "(1) 11.7 g · (2) 22.3 g · (3) 270 g + 230 g H₂O",
+    "(1) 11.7 g · (2) 22.3 g · (3) 270 g + 400 g H₂O",
+    "(1) 11.7 g · (2) 7.02 g · (3) 270 g + 230 g H₂O"
+   ],
+   "correct_index": 1,
+   "explanation": "① نسبة الملح اللامائي في البلورة $= M_{لامائي}/M_{بلورة}$: CuSO₄ 0.639، ZnSO₄ 0.561، Na₂CO₃ 0.371. ② (1) $150 \\times 0.0500 = 7.50$ g CuSO₄ ⇒ $7.50 \\times 249.5/159.5 = 11.7$ g؛ (2) $12.5 \\times 287.5/161.4 = 22.3$ g. ③ (3) 100 g Na₂CO₃ ⇒ $100 \\times 286.0/106.0 = 269.8$ g بلورات، والماء $500 - 269.8 = 230.2$ g (وبالمثل 200 g محلول 10% يحتاج 31.3 g CuSO₄·5H₂O).",
+   "distractor_notes": [
+    "أُعطيت كتلة الملح اللامائي، والبلورة أثقل لاحتوائها ماء التبلور.",
+    "",
+    "طُرحت كتلة Na₂CO₃ اللامائي (100 g) من 500 g بدل كتلة البلورات.",
+    "ضُربت كتلة الملح في نسبة اللامائي في البلورة بدل القسمة عليها."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 456–457",
+   "stimulus": {
+    "headers": [
+     "البلورة",
+     "M (g/mol)",
+     "المركّب اللامائي",
+     "M (g/mol)"
+    ],
+    "rows": [
+     [
+      "CuSO₄·5H₂O",
+      "249.5",
+      "CuSO₄",
+      "159.5"
+     ],
+     [
+      "ZnSO₄·7H₂O",
+      "287.5",
+      "ZnSO₄",
+      "161.4"
+     ],
+     [
+      "Na₂CO₃·10H₂O",
+      "286.0",
+      "Na₂CO₃",
+      "106.0"
+     ],
+     [
+      "FeSO₄·7H₂O",
+      "278.0",
+      "FeSO₄",
+      "152.0"
+     ],
+     [
+      "CaCl₂·6H₂O",
+      "219.0",
+      "CaCl₂",
+      "111.0"
+     ]
+    ]
+   }
+  },
+  {
+   "stem": "(1) ما كتلة محلول FeSO₄ تركيزه 11.2% يمكن تحضيره من 30.6 g من FeSO₄·7H₂O؟ (2) ومن 340.0 g من CuSO₄·5H₂O بتركيز 5.0%؟ (3) أُذيب 10.0 g من CaCl₂·6H₂O في 60.0 cm³ من الماء، و(4) 5.0 g من Na₂CO₃·10H₂O في 50 cm³ من الماء. ما كتلتا المحلولين في (1) و(2)، والنسبتان الكتليتان في (3) و(4)؟\n\n(1) What mass of 11.2% FeSO₄ solution can be made from 30.6 g FeSO₄·7H₂O? (2) And from 340.0 g CuSO₄·5H₂O at 5.0%? (3) 10.0 g CaCl₂·6H₂O is dissolved in 60.0 cm³ water, and (4) 5.0 g Na₂CO₃·10H₂O in 50 cm³ water. What are the solution masses in (1) and (2), and the w/w% in (3) and (4)?",
+   "options": [
+    "(1) 149 g · (2) 4350 g · (3) 8.45% · (4) 3.37%",
+    "(1) 149 g · (2) 4350 g · (3) 7.24% · (4) 3.37%",
+    "(1) 273 g · (2) 4350 g · (3) 7.24% · (4) 3.37%",
+    "(1) 149 g · (2) 4350 g · (3) 7.24% · (4) 9.09%"
+   ],
+   "correct_index": 1,
+   "explanation": "① (1) FeSO₄ $= 30.6 \\times 152/278 = 16.73$ g ⇒ $/0.112 = 149$ g. ② (2) CuSO₄ $= 340.0 \\times 0.6393 = 217.4$ g ⇒ $/0.050 = 4350$ g. ③ (3) CaCl₂ 5.07 g في $10.0 + 60.0 = 70.0$ g ⇒ 7.24%؛ (4) Na₂CO₃ 1.85 g في 55 g ⇒ 3.37%.",
+   "distractor_notes": [
+    "قُسمت كتلة الملح على كتلة الماء وحده لا على كتلة المحلول.",
+    "",
+    "عُدّت البلورة كلها FeSO₄ متناسيًا ماء التبلور.",
+    "عُدّت كتلة البلورة كلها مذابًا."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 458–459",
+   "stimulus": {
+    "headers": [
+     "البلورة",
+     "M (g/mol)",
+     "المركّب اللامائي",
+     "M (g/mol)"
+    ],
+    "rows": [
+     [
+      "CuSO₄·5H₂O",
+      "249.5",
+      "CuSO₄",
+      "159.5"
+     ],
+     [
+      "ZnSO₄·7H₂O",
+      "287.5",
+      "ZnSO₄",
+      "161.4"
+     ],
+     [
+      "Na₂CO₃·10H₂O",
+      "286.0",
+      "Na₂CO₃",
+      "106.0"
+     ],
+     [
+      "FeSO₄·7H₂O",
+      "278.0",
+      "FeSO₄",
+      "152.0"
+     ],
+     [
+      "CaCl₂·6H₂O",
+      "219.0",
+      "CaCl₂",
+      "111.0"
+     ]
+    ]
+   }
+  },
+  {
+   "stem": "(1) أُذيب 21.55 g من ZnSO₄·7H₂O وأكمل الحجم إلى 150.0 cm³ (الكثافة 1.078 g/cm³)؛ (2) 0.10 mol من CuSO₄·5H₂O أكمل إلى 250 cm³ (الكثافة 1.06 g/cm³). (3) يراد تحضير 250 g من محلول ثيوكبريتات الصوديوم المشبع عند 20 °C من Na₂S₂O₃·5H₂O (100 g ماء تذيب 70.0 g ملحًا لامائيًا)، و(4) 100 g من محلول ZnSO₄ المشبع عند 50 °C (43.4%) من ZnSO₄·7H₂O. ما النسبتان الكتليتان في (1) و(2)، وكتلتا البلورات في (3) و(4)؟\n\n(1) 21.55 g ZnSO₄·7H₂O is dissolved and made up to 150.0 cm³ (density 1.078 g/cm³); (2) 0.10 mol CuSO₄·5H₂O is made up to 250 cm³ (density 1.06 g/cm³). (3) 250 g of saturated sodium thiosulfate solution at 20 °C is to be made from Na₂S₂O₃·5H₂O (100 g water dissolves 70.0 g anhydrous salt), and (4) 100 g saturated ZnSO₄ solution at 50 °C (43.4%) from ZnSO₄·7H₂O. What are the w/w% in (1) and (2), and the masses of crystals in (3) and (4)?",
+   "options": [
+    "(1) 7.48% · (2) 9.42% · (3) 162 g · (4) 77.3 g",
+    "(1) 7.48% · (2) 6.02% · (3) 162 g · (4) 43.4 g",
+    "(1) 7.48% · (2) 6.02% · (3) 275 g · (4) 77.3 g",
+    "(1) 7.48% · (2) 6.02% · (3) 162 g · (4) 77.3 g"
+   ],
+   "correct_index": 3,
+   "explanation": "① (1) ZnSO₄ $= 21.55 \\times 161.4/287.5 = 12.10$ g، والمحلول $150.0 \\times 1.078 = 161.7$ g ⇒ 7.48%. ② (2) CuSO₄ 15.95 g في $250 \\times 1.06 = 265$ g ⇒ 6.02%. ③ (3) المشبع $70.0/170.0 = 41.2\\%$ ⇒ Na₂S₂O₃ 102.9 g ⇒ $\\times 248/158 = 162$ g؛ (4) $43.4 \\times 287.5/161.4 = 77.3$ g.",
+   "distractor_notes": [
+    "استُعملت كتلة البلورة لا كتلة CuSO₄ المذاب.",
+    "أُعطيت كتلة الملح اللامائي لا البلورة.",
+    "عُدّت الذوبانية (70 g/100 g ماء) نسبة كتلية 70%.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 460–461"
+  },
+  {
+   "stem": "(1) لدينا 100 g من محلول CuSO₄ تركيزه 4.0%، ونريد رفع تركيزه إلى 8.0% بإذابة CuSO₄·5H₂O فيه. (2) نريد إذابة 100 g من CuSO₄·5H₂O في محلول CuSO₄ تركيزه 5.00% للحصول على محلول 10.0%. ما كتلة البلورات في (1)، وكتلة المحلول 5.00% في (2)؟\n\n(1) We have 100 g of 4.0% CuSO₄ solution and want to raise it to 8.0% by dissolving CuSO₄·5H₂O in it. (2) We want to dissolve 100 g CuSO₄·5H₂O in 5.00% CuSO₄ solution to obtain a 10.0% solution. What mass of crystals in (1), and what mass of the 5.00% solution in (2)?",
+   "options": [
+    "(1) 6.26 g · (2) 1079 g",
+    "(1) 4.35 g · (2) 1079 g",
+    "(1) 7.15 g · (2) 1079 g",
+    "(1) 7.15 g · (2) 1800 g"
+   ],
+   "correct_index": 2,
+   "explanation": "① (1) $\\dfrac{4.0 + 0.639x}{100 + x} = 0.080$ ⇒ $x(0.639 - 0.080) = 4.0$ ⇒ $x = 7.15$ g. ② (2) $\\dfrac{63.93 + 0.050y}{100 + y} = 0.100$ ⇒ $0.050y = 53.93$ ⇒ $y = 1079$ g. ③ في المعادلتين: البسط كتلة الملح اللامائي الكلية، والمقام كتلة المحلول الكلية بعد الإذابة.",
+   "distractor_notes": [
+    "أُضيف ما يكفي لـ 4.0 g إضافية من CuSO₄ متجاهلًا أن كتلة المحلول تزداد أيضًا.",
+    "عُدّت البلورة CuSO₄ لامائيًا (نسبة 1 بدل 0.639).",
+    "",
+    "عُدّت البلورة كلها CuSO₄."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 462"
+  },
+  {
+   "stem": "(1) تذيب 100 g من الماء 5.9 g من KAl(SO₄)₂ عند 20 °C. (2) المحلول المشبع من CaCl₂ عند 20 °C تركيزه 42.7%. كم غرامًا من الشبّة KAl(SO₄)₂·12H₂O (M = 474.4) تذيبها 100 g من الماء، وكم غرامًا من CaCl₂·6H₂O تذيبها 100 g من الماء؟\n\n(1) 100 g water dissolves 5.9 g KAl(SO₄)₂ at 20 °C. (2) The saturated CaCl₂ solution at 20 °C is 42.7%. How many grams of alum KAl(SO₄)₂·12H₂O (M = 474.4) does 100 g water dissolve, and how many grams of CaCl₂·6H₂O does 100 g water dissolve?",
+   "options": [
+    "(1) 11.4 g · (2) 147 g",
+    "(1) 11.4 g · (2) 84.2 g",
+    "(1) 10.8 g · (2) 535 g",
+    "(1) 11.4 g · (2) 535 g"
+   ],
+   "correct_index": 3,
+   "explanation": "① (1) البلورة $x$ g تحمل $0.544x$ ملحًا و$0.456x$ ماءً ⇒ $\\dfrac{0.544x}{100 + 0.456x} = 0.059$ ⇒ $x = 11.4$ g. ② (2) $\\dfrac{0.507x}{100 + x} = 0.427$ ⇒ $x(0.507 - 0.427) = 42.7$ ⇒ $x = 535$ g. ③ ماء التبلور يصبح جزءًا من المذيب بعد الذوبان، لذا تذيب 100 g ماء من البلورات أكثر مما يقابل ذوبانية الملح اللامائي.",
+   "distractor_notes": [
+    "حُوّلت الذوبانية 74.5 g/100 g إلى بلورات دون احتساب ماء التبلور.",
+    "عُدّت 42.7% ذوبانية لكل 100 g ماء.",
+    "حُوّلت 5.9 g إلى بلورات دون احتساب ماء التبلور الذي ينضمّ إلى المذيب.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 463"
+  },
+  {
+   "stem": "(1) يُبرَّد 100 g من محلول الشبّة المشبع عند 80 °C (71 g/100 g ماء) إلى 20 °C (5.9 g/100 g)، فتتبلور KAl(SO₄)₂·12H₂O. (2) يُبرَّد 250 g من محلول MgSO₄ المشبع عند 80 °C (38.6%) إلى 0 °C (29.0%)، فتتبلور MgSO₄·7H₂O. (3) يُبخَّر 100 g من الماء من 200 g من محلول MgSO₄ تركيزه 15.0% عند 20 °C (35.0 g/100 g ماء، والطور الصلب MgSO₄·7H₂O). ما كتلتا البلورات في (1) و(2)، وكتلة السائل المتبقي في (3)؟\n\n(1) 100 g saturated alum solution at 80 °C (71 g/100 g water) is cooled to 20 °C (5.9 g/100 g), crystallising KAl(SO₄)₂·12H₂O. (2) 250 g saturated MgSO₄ solution at 80 °C (38.6%) is cooled to 0 °C (29.0%), crystallising MgSO₄·7H₂O. (3) 100 g water is evaporated from 200 g 15.0% MgSO₄ solution at 20 °C (35.0 g/100 g water; solid phase MgSO₄·7H₂O). What masses of crystals form in (1) and (2), and what mass of liquid remains in (3)?",
+   "options": [
+    "(1) 73.6 g · (2) 121.1 g · (3) 82.2 g",
+    "(1) 73.6 g · (2) 49.16 g · (3) 82.2 g",
+    "(1) 35.9 g · (2) 121.1 g · (3) 82.2 g",
+    "(1) 73.6 g · (2) 121.1 g · (3) 100 g"
+   ],
+   "correct_index": 0,
+   "explanation": "① إذا كانت كتلة المحلول $m$ وملحه $s$ وتبلورت $x$ g بلورات نسبة الملح فيها $f$: $\\dfrac{s - fx}{m - x} = w$ ⇒ $x = \\dfrac{s - wm}{f - w}$. ② (1) $s = 100 \\times 71/171 = 41.52$، $w = 0.0557$، $f = 0.544$ ⇒ 73.6 g؛ (2) $s = 96.5$، $w = 0.290$، $f = 0.488$ ⇒ 121.1 g. ③ (3) يبقى 100 g فيها 30.0 g MgSO₄، و$w = 35/135 = 0.259$ ⇒ تتبلور 17.8 g ويبقى سائل 82.2 g.",
+   "distractor_notes": [
+    "",
+    "افتُرض أن كتلة المحلول تبقى 250 g بعد التبلور.",
+    "حُسب الفرق في الملح اللامائي فقط بافتراض أن كتلة المحلول ثابتة وأن الراسب لامائي.",
+    "افتُرض أنه لا يتبلور شيء بعد التبخير."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 464–465"
+  },
+  {
+   "stem": "(1) تُبخَّر نصف كتلة محلول CuSO₄ تركيزه 10.0% (الكثافة 1.117 g/cm³) عند 20 °C (20.7 g/100 g ماء، والطور الصلب CuSO₄·5H₂O). (2) تُنقّى بلورات NiSO₄·7H₂O بإعادة التبلور: يُشبَع بها الماء عند 100 °C (43.4%) ثم يُبرَّد إلى 0 °C (21.4%). ما نسبة كتلة الصلب إلى السائل في (1)، وأقصى نسبة مئوية من البلورات تُسترجع في (2)؟\n\n(1) A 10.0% CuSO₄ solution (density 1.117 g/cm³) is evaporated to half its mass at 20 °C (20.7 g/100 g water; solid phase CuSO₄·5H₂O). (2) NiSO₄·7H₂O crystals are purified by recrystallisation: water is saturated with them at 100 °C (43.4%) and cooled to 0 °C (21.4%). What is the solid : liquid mass ratio in (1), and the maximum percentage of crystals recovered in (2)?",
+   "options": [
+    "(1) 0.0649 · (2) 65.3%",
+    "(1) 0.0649 · (2) 82.9%",
+    "(1) 0.0649 · (2) 50.7%",
+    "(1) 0.0609 · (2) 82.9%"
+   ],
+   "correct_index": 1,
+   "explanation": "① (1) من 100 g محلول: يبقى 50 g فيها 10.0 g CuSO₄، و$w = 20.7/120.7 = 0.171$ ⇒ $x = \\dfrac{10.0 - 8.57}{0.639 - 0.171} = 3.05$ g ⇒ النسبة $= 3.05/47.0 = 0.0649$ (الكثافة غير لازمة). ② (2) 100 g محلول عند 100 °C فيها 43.4 g NiSO₄ من $43.4/0.551 = 78.8$ g بلورات مذابة. ③ تتبلور $\\dfrac{43.4 - 21.4}{0.551 - 0.214} = 65.3$ g ⇒ 82.9%.",
+   "distractor_notes": [
+    "نُسبت كتلة البلورات الراسبة إلى كتلة المحلول لا إلى كتلة البلورات المذابة.",
+    "",
+    "حُسب الفرق في النسبتين متجاهلًا ماء التبلور وتغيّر كتلة المحلول.",
+    "نُسبت كتلة الصلب إلى الكتلة الكلية (50 g) لا إلى كتلة السائل."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 465–466"
+  },
+  {
+   "stem": "لدينا 200 g من محلول الشبّة تركيزه 20.0% (بالنسبة إلى KAl(SO₄)₂) عند 80 °C. الذوبانية 71.0 g/100 g ماء عند 80 °C و5.0 g/100 g عند 20 °C، والطور الصلب KAl(SO₄)₂·12H₂O. ما كتلة البلورات اللازمة لإشباعه عند 80 °C، وكتلة البلورات المسترجعة عند تبريده إلى 20 °C؟\n\nWe have 200 g of 20.0% alum solution (as KAl(SO₄)₂) at 80 °C. Solubility is 71.0 g/100 g water at 80 °C and 5.0 g/100 g at 20 °C; the solid phase is KAl(SO₄)₂·12H₂O. What mass of crystals saturates it at 80 °C, and what mass of crystals is recovered on cooling to 20 °C?",
+   "options": [
+    "تُضاف 135 g · تُسترجع 395 g",
+    "تُضاف 333 g · تُسترجع 333 g",
+    "تُضاف 333 g · تُسترجع 395 g",
+    "تُضاف 73.6 g · تُسترجع 395 g"
+   ],
+   "correct_index": 2,
+   "explanation": "① $w_{80} = 71/171 = 0.415$، و$f = 0.544$ ⇒ $\\dfrac{40.0 + 0.544x}{200 + x} = 0.415$ ⇒ $x = 333$ g. ② الكلي $533.5$ g فيها $221.5$ g ملحًا، و$w_{20} = 5/105 = 0.0476$. ③ تتبلور $\\dfrac{221.5 - 25.40}{0.544 - 0.0476} = 395$ g، أي أكثر مما أُضيف.",
+   "distractor_notes": [
+    "أُهمل ماء التبلور الذي ينضم إلى المذيب.",
+    "افتُرض أن المسترجع يساوي المضاف تمامًا، مع أن المحلول الأصلي يفقد أيضًا من ملحه بالتبريد.",
+    "",
+    "أُعطيت كتلة KAl(SO₄)₂ اللامائي اللازمة لا كتلة البلورات، وأُهمل ماء التبلور."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 466"
+  },
+  {
+   "stem": "يراد الحصول على 100 g من بلورات Na₂CO₃·10H₂O بتبريد محلول Na₂CO₃ مشبع من 80 °C (31.4%) إلى 20 °C (17.7%)، وعلى 100 g من ZnSO₄·7H₂O بتبريد محلول ZnSO₄ مشبع من 80 °C (86.6 g/100 g ماء) إلى 0 °C (41.9 g/100 g ماء). ما كتلة المحلول المشبع اللازمة عند 80 °C في كلٍّ منهما؟\n\n100 g Na₂CO₃·10H₂O crystals are wanted by cooling a saturated Na₂CO₃ solution from 80 °C (31.4%) to 20 °C (17.7%), and 100 g ZnSO₄·7H₂O by cooling saturated ZnSO₄ solution from 80 °C (86.6 g/100 g water) to 0 °C (41.9 g/100 g water). What mass of saturated solution at 80 °C is needed in each case?",
+   "options": [
+    "Na₂CO₃: 600.7 g · ZnSO₄: 157.6 g",
+    "Na₂CO₃: 141.3 g · ZnSO₄: 31.85 g",
+    "Na₂CO₃: 141.3 g · ZnSO₄: 157.6 g",
+    "Na₂CO₃: 270.5 g · ZnSO₄: 157.6 g"
+   ],
+   "correct_index": 2,
+   "explanation": "① من $m$ g محلول تتبلور $x = m\\,\\dfrac{w_1 - w_2}{f - w_2}$. ② Na₂CO₃: $f = 0.371$ ⇒ $x = 0.708m = 100$ ⇒ $m = 141.3$ g. ③ ZnSO₄: $w_1 = 0.464$، $w_2 = 0.295$، $f = 0.561$ ⇒ $x = 0.634m$ ⇒ $m = 157.6$ g.",
+   "distractor_notes": [
+    "عُدّت البلورات Na₂CO₃ لامائيًا.",
+    "عُدّت الذوبانيتان (g/100 g ماء) نسبتين كتليتين.",
+    "",
+    "افتُرض أن كتلة المحلول لا تتغير بالتبلور (قُسمت كتلة الملح في البلورات على فرق النسبتين)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 467"
+  },
+  {
+   "stem": "(1) أُضيف 400 g من MgCl₂·6H₂O إلى 100 cm³ من الماء عند 20 °C (المحلول المشبع 35.3%). (2) أُضيف 150 g من CuSO₄·5H₂O إلى 150 cm³ من محلول CuSO₄ تركيزه 15.0% (الكثافة 1.17 g/cm³) عند 20 °C (20.7 g/100 g ماء). ما كتلة البلورات التي لا تذوب في كلٍّ منهما؟\n\n(1) 400 g MgCl₂·6H₂O is added to 100 cm³ water at 20 °C (saturated solution 35.3%). (2) 150 g CuSO₄·5H₂O is added to 150 cm³ 15.0% CuSO₄ solution (density 1.17 g/cm³) at 20 °C (20.7 g/100 g water). What mass of crystals remains undissolved in each case?",
+   "options": [
+    "(1) 284 g · (2) 142 g",
+    "(1) 345 g · (2) 142 g",
+    "(1) 95.1 g · (2) 142 g",
+    "(1) 95.1 g · (2) 8.07 g"
+   ],
+   "correct_index": 2,
+   "explanation": "① (1) $\\dfrac{0.469x}{100 + x} = 0.353$ ⇒ $x = \\dfrac{35.3}{0.469 - 0.353} = 305$ g تذوب ⇒ يبقى 95.1 g. ② (2) المحلول $175.5$ g فيه $26.33$ g CuSO₄؛ الكلي $325.5$ g فيها $122.2$ g CuSO₄. ③ $w = 0.171$ ⇒ البلورات الباقية $\\dfrac{122.2 - 55.82}{0.639 - 0.171} = 142$ g (أي يذوب 8.07 g فقط).",
+   "distractor_notes": [
+    "أُهمل ماء التبلور: حُسبت ذوبانية 100 g ماء من الملح اللامائي ثم حُوّلت إلى بلورات.",
+    "حُسبت كتلة الملح اللامائي الذائب وطُرحت من كتلة البلورات مباشرة.",
+    "",
+    "أُعطيت كتلة البلورات التي ذابت لا التي بقيت."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 468"
+  },
+  {
+   "stem": "(1) يُبرَّد محلول MnCl₂ المشبع من 80 °C (53.0%) إلى 20 °C (42.5%) فيتبلور 59.64% من MnCl₂ المذاب على هيئة بلورات متهدرتة. (2) يُبرَّد 200 g من محلول Ni(NO₃)₂ المشبع من 40 °C (122.4 g/100 g ماء) إلى 0 °C (79.6 g/100 g ماء) فيترسب 115.7 g من البلورات. ما صيغتا البلورتين المتهدرتين؟\n\n(1) A saturated MnCl₂ solution is cooled from 80 °C (53.0%) to 20 °C (42.5%) and 59.64% of the dissolved MnCl₂ crystallises as a hydrate. (2) 200 g saturated Ni(NO₃)₂ solution is cooled from 40 °C (122.4 g/100 g water) to 0 °C (79.6 g/100 g water) and 115.7 g crystals are deposited. What are the formulae of the two crystal hydrates?",
+   "options": [
+    "(1) MnCl₂·4H₂O · (2) Ni(NO₃)₂·6H₂O",
+    "(1) MnCl₂·6H₂O · (2) Ni(NO₃)₂·6H₂O",
+    "(1) MnCl₂·2H₂O · (2) Ni(NO₃)₂·6H₂O",
+    "(1) MnCl₂·4H₂O · (2) Ni(NO₃)₂·3H₂O"
+   ],
+   "correct_index": 0,
+   "explanation": "① (1) من 100 g: MnCl₂ 53.0 g، يتبلور منه 31.61 g ويبقى 21.39 g في محلول 42.5% كتلته 50.33 g ⇒ البلورات 49.67 g. ② ماؤها 18.06 g = 1.00 mol، وMnCl₂ 0.251 mol ⇒ النسبة 3.99 ≈ 4. ③ (2) الملح 110.1 g؛ يبقى محلول 84.3 g فيه 37.36 g ⇒ في البلورات 72.71 g ملح (0.398 mol) و42.99 g ماء ⇒ النسبة 6.00 ≈ 6.",
+   "distractor_notes": [
+    "",
+    "بهذه الصيغة تكون البلورات 58.7 g فيبقى محلول تركيزه 51.9% لا 42.5%.",
+    "بهذه الصيغة تكون البلورات 40.7 g فيبقى محلول تركيزه 36.0% لا 42.5%.",
+    "بثلاثة جزيئات ماء تكون كتلة البلورات 94.2 g لا 115.7 g."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 469"
+  },
+  {
+   "stem": "(1) سُخّن 600 g من Na₂CO₃·10H₂O مع 100 cm³ من الماء إلى 100 °C، حيث الطور الصلب المتزن Na₂CO₃·H₂O والذوبانية 45.5 g/100 g ماء. (2) سُخّن 600 g من ZnSO₄·7H₂O مع 100 g من الماء إلى 80 °C، حيث الطور الصلب ZnSO₄·H₂O والمحلول المشبع 46.4% (Zn = 65). ما كتلة الصلب المتبقي في كلٍّ منهما؟\n\n(1) 600 g Na₂CO₃·10H₂O with 100 cm³ water is heated to 100 °C, where the solid phase in equilibrium is Na₂CO₃·H₂O and the solubility is 45.5 g/100 g water. (2) 600 g ZnSO₄·7H₂O with 100 g water is heated to 80 °C, where the solid phase is ZnSO₄·H₂O and the saturated solution is 46.4% (Zn = 65). What mass of solid remains in each case?",
+   "options": [
+    "(1) 6.41 g · (2) 27.1 g",
+    "(1) 3.48 g · (2) 27.1 g",
+    "(1) 5.06 g · (2) 27.1 g",
+    "(1) 6.41 g · (2) 22.0 g"
+   ],
+   "correct_index": 0,
+   "explanation": "① (1) Na₂CO₃ $= 600 \\times 106.0/286.0 = 222.4$ g في كتلة كلية 700 g؛ $w = 45.5/145.5 = 0.313$، و$f = 106/124 = 0.855$. ② الصلب $\\dfrac{222.4 - 218.9}{0.855 - 0.313} = 6.41$ g من Na₂CO₃·H₂O. ③ (2) ZnSO₄ $= 600 \\times 161/287 = 336.6$ g، و$f = 161/179 = 0.899$ ⇒ $\\dfrac{336.6 - 324.8}{0.899 - 0.464} = 27.1$ g من ZnSO₄·H₂O.",
+   "distractor_notes": [
+    "",
+    "أُعطي الفائض من Na₂CO₃ اللامائي لا من البلورات أحادية الماء.",
+    "طُبّقت الذوبانية على الماء الأصلي دون أن يُطرح منه الماء المرتبط بالبلورات المتبقية.",
+    "عُدّ الطور الصلب ZnSO₄ لامائيًا."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 470"
+  },
+  {
+   "stem": "(1) عينة من CuSO₄ أُعيد تميّؤها جزئيًا: أُذيب 200.0 g منها في 250.0 g من الماء الساخن، وعند التبريد إلى 20 °C ترسّب 152.8 g من CuSO₄·5H₂O (20.7 g/100 g ماء). (2) أُذيبت عينة من Na₂CO₃ متهدرت جزئيًا في كتلة مساوية من الماء، وبالتبريد إلى 0 °C بقي محلول كتلته ربع الكتلة الكلية (7.0 g/100 g ماء، والطور الصلب Na₂CO₃·10H₂O). ما متوسط عدد مولات الماء لكل مول ملح في كل عيّنة؟\n\n(1) A sample of partly rehydrated CuSO₄: 200.0 g of it is dissolved in 250.0 g hot water, and on cooling to 20 °C 152.8 g CuSO₄·5H₂O precipitates (20.7 g/100 g water). (2) A partly hydrated Na₂CO₃ sample is dissolved in an equal mass of water; on cooling to 0 °C the remaining solution is one quarter of the total mass (7.0 g/100 g water; solid phase Na₂CO₃·10H₂O). What is the average number of moles of water per mole of salt in each sample?",
+   "options": [
+    "(1) 3.06 · (2) 4.70",
+    "(1) 4.79 · (2) 4.12",
+    "(1) 3.06 · (2) 4.12",
+    "(1) 9.28 · (2) 4.12"
+   ],
+   "correct_index": 2,
+   "explanation": "① (1) يبقى محلول $297.2$ g فيه $50.97$ g CuSO₄، وفي البلورات $97.68$ g ⇒ الكلي $148.7$ g، وماء العينة $51.35$ g (أي 25.7%). ② المولات: $\\dfrac{51.35/18}{148.7/159.5} = 3.06$. ③ (2) من 100 g عينة + 100 g ماء: محلول 50 g فيه 3.27 g، وبلورات 150 g فيها 55.59 g ⇒ Na₂CO₃ 58.87 g وماء العينة 41.13 g ⇒ 4.12.",
+   "distractor_notes": [
+    "أُهمل Na₂CO₃ الباقي ذائبًا في المحلول.",
+    "استُعملت الكتلة المولية للبلورة (249.5) بدل CuSO₄ (159.5).",
+    "",
+    "أُهمل CuSO₄ الباقي ذائبًا في المحلول المشبع."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 471"
+  },
+  {
+   "stem": "(1) يُخلط CuSO₄ اللامائي بالماء عند 20 °C (20.7 g/100 g ماء، والطور الصلب CuSO₄·5H₂O) بنسبة تجعل كتلة الطور الصلب عند الاتزان مساوية لكتلة الملح اللامائي المأخوذ، وكتلة السائل مساوية لكتلة الماء المأخوذ. (2) يُخلط Na₂CO₃ اللامائي بالماء عند 20 °C (17.7%، والطور الصلب Na₂CO₃·10H₂O) بحيث تكون كتلة السائل عند الاتزان مِثلَي كتلة الصلب. ما نسبة كتلة الماء إلى كتلة الملح المأخوذ في كلٍّ منهما؟\n\n(1) Anhydrous CuSO₄ is mixed with water at 20 °C (20.7 g/100 g water; solid phase CuSO₄·5H₂O) in a ratio such that at equilibrium the solid mass equals the mass of anhydrous salt taken and the liquid mass equals the mass of water taken. (2) Anhydrous Na₂CO₃ is mixed with water at 20 °C (17.7%; solid phase Na₂CO₃·10H₂O) so that at equilibrium the liquid mass is twice the solid mass. What is the mass ratio water : salt taken in each case?",
+   "options": [
+    "(1) 2.10 · (2) 2.00",
+    "(1) 4.83 · (2) 3.14",
+    "(1) 2.10 · (2) 3.14",
+    "(1) 1.74 · (2) 3.14"
+   ],
+   "correct_index": 2,
+   "explanation": "① (1) الملح $a$ يصير بلورات كتلتها $a$ فيها $0.639a$ CuSO₄، فيذوب $0.361a$، والسائل كتلته $w$ ⇒ $\\dfrac{0.361a}{w} = 0.171$ ⇒ $w/a = 2.10$. ② (2) إذا كان الصلب $s$ والسائل $2s$: الملح $= 0.371s + 0.177 \\times 2s = 0.725s$، والكلي $3s$. ③ الماء $= (3 - 0.725)s$ ⇒ النسبة $= 3.14$.",
+   "distractor_notes": [
+    "عُدّت كتلة الصلب مساوية لكتلة الملح وكتلة السائل مساوية لكتلة الماء.",
+    "استُعملت الذوبانية مباشرة كأن الملح كله يذوب.",
+    "",
+    "عُدّت 20.7 g/100 g ماء نسبة كتلية 20.7%."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 472"
+  }
+ ]
+}
