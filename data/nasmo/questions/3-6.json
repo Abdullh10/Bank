@@ -1,0 +1,173 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "الاحتراق في الهواء I"
+ },
+ "questions": [
+  {
+   "stem": "في موقد صناعي يُخلط الوقود مع الهواء بالحجم اللازم تمامًا للاحتراق التام. لتبسيط الحساب: الهواء 20% O₂ و80% N₂ بالحجم. (1) 150 cm³ من البروبان، (2) 35 cm³ من البيوتان (الحجوم كلها في الظروف نفسها). ما حجم الهواء، وحجم الغاز بعد تكثيف الماء ثم بعد KOH، لكل منهما؟\n\nIn an industrial burner the fuel is mixed with exactly the air needed for complete combustion. For simplicity air is 20 V/V% O₂ and 80 V/V% N₂. (1) 150 cm³ propane, (2) 35 cm³ butane (all volumes in the same state). What volume of air is needed, and what is the gas volume after condensing the water and then after KOH, in each case?",
+   "options": [
+    "(1) 3750 → 3450 → 3000 cm³ · (2) 1137.5 → 1050 → 910 cm³",
+    "(1) 750 → 450 → 0 cm³ · (2) 227.5 → 140 → 0 cm³",
+    "(1) 3750 → 3450 → 3000 cm³ · (2) 1137.5 → 1050 → 1050 cm³",
+    "(1) 3571 → 3271 → 2821 cm³ · (2) 1083 → 996 → 856 cm³"
+   ],
+   "correct_index": 0,
+   "explanation": "① (1) C₃H₈ + 5 O₂: O₂ 750 ⇒ هواء $750/0.2 = 3750$ (N₂ 3000)؛ بعد التكثيف N₂ + CO₂ $= 3000 + 450 = 3450$؛ بعد KOH 3000. ② (2) C₄H₁₀ + 6.5 O₂: O₂ 227.5 ⇒ هواء 1137.5 (N₂ 910)؛ بعد التكثيف $910 + 140 = 1050$؛ بعد KOH 910.",
+   "distractor_notes": [
+    "",
+    "حُسب حجم الأكسجين لا الهواء، وأُهمل النيتروجين.",
+    "في (2) أُهمل امتصاص KOH لـ CO₂.",
+    "استُعملت نسبة الأكسجين في الهواء الحقيقي 21% بدل المعطاة 20%."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 307"
+  },
+  {
+   "stem": "في مختبر لمقارنة الوقود خُلط 100 cm³ من غاز مع 2.000 dm³ من الهواء وأُشعل: (1) الإيثان، (2) الأسيتيلين. لتبسيط الحساب: الهواء 20% O₂ و80% N₂ بالحجم. ما حجم الغاز بعد تكثيف الماء، ثم بعد KOH، في كل حالة (الحجوم في الظروف نفسها)؟\n\nIn a fuel-comparison laboratory 100 cm³ of a gas was mixed with 2.000 dm³ air and ignited: (1) ethane, (2) acetylene. For simplicity air is 20 V/V% O₂ and 80 V/V% N₂. What is the gas volume after condensing the water and then after KOH in each case (same state)?",
+   "options": [
+    "(1) 1850 → 1650 cm³ · (2) 1950 → 1750 cm³",
+    "(1) 1650 → 1450 cm³ · (2) 1850 → 1650 cm³",
+    "(1) 1850 → 1650 cm³ · (2) 2050 → 1850 cm³",
+    "(1) 1850 → 1750 cm³ · (2) 1950 → 1850 cm³"
+   ],
+   "correct_index": 0,
+   "explanation": "① الهواء: O₂ 400 وN₂ 1600 cm³. ② (1) C₂H₆ + 3.5 O₂ → 2 CO₂: يُستهلك 350 ويبقى 50، وCO₂ 200 ⇒ $1600 + 50 + 200 = 1850$ ثم 1650. ③ (2) C₂H₂ + 2.5 O₂ → 2 CO₂: يُستهلك 250 ويبقى 150، وCO₂ 200 ⇒ 1950 ثم 1750.",
+   "distractor_notes": [
+    "",
+    "نُسي الأكسجين الفائض المتبقي في الغاز (50 و150 cm³).",
+    "في (2) عُدّ الأسيتيلين يحتاج 1.5 حجم من O₂ بدل 2.5 (كتابة HC≡CH + 1.5 O₂).",
+    "أُخذ حجم CO₂ مساويًا لحجم الوقود (100) لا ضعفه."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 308"
+  },
+  {
+   "stem": "يكتب مهندس احتراق علاقات عامة لحجم الهواء اللازم لاحتراق حجم V من غاز احتراقًا تامًا: (1) CₙH₂ₙ₊₂، (2) CₓHᵧ، (3) CₓHᵧO. لتبسيط الحساب: الهواء 20% O₂ و80% N₂ بالحجم. ما حجم الهواء في الحالات الثلاث؟\n\nA combustion engineer writes general relations for the volume of air needed for complete combustion of a volume V of gas: (1) CₙH₂ₙ₊₂, (2) CₓHᵧ, (3) CₓHᵧO. For simplicity air is 20 V/V% O₂ and 80 V/V% N₂. What volume of air is needed in the three cases?",
+   "options": [
+    "(1) 2.5V(3n + 1) · (2) 5V(x + y/2) · (3) 5V(x + y/2 − 1/2)",
+    "(1) 2.5V(3n + 1) · (2) 5V(x + y/4) · (3) 5V(x + y/4 + 1/2)",
+    "(1) V(3n + 1)/2 · (2) V(x + y/4) · (3) V(x + y/4 − 1/2)",
+    "(1) 2.5V(3n + 1) · (2) 5V(x + y/4) · (3) 5V(x + y/4 − 1/2)"
+   ],
+   "correct_index": 3,
+   "explanation": "① O₂ اللازم لكل جزيء: CₙH₂ₙ₊₂: $(3n + 1)/2$؛ CₓHᵧ: $x + y/4$؛ CₓHᵧO: $x + y/4 - 1/2$ (ذرة أكسجين في الجزيء). ② حجم الهواء = 5 × حجم O₂؛ وحجم CO₂ في الحالات كلها $nV$ أو $xV$.",
+   "distractor_notes": [
+    "عُدّت كل ذرة H تحتاج ذرة أكسجين كاملة (y/2 جزيء O₂).",
+    "في (3) أُضيفت ذرة الأكسجين بدل طرحها: أكسجين المركّب يقلّل ما يُحتاج.",
+    "هذه حجوم الأكسجين لا الهواء: تُضرب في 5.",
+    ""
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "متوسط",
+   "question_kind": "مفهوم",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 309"
+  },
+  {
+   "stem": "في وحدة تحليل خُلط هيدروكربون غازي مجهول مع الهواء في الظروف نفسها وأُشعل. بعد تكثيف الماء والعودة إلى الظروف الأصلية قيس الحجم V₁، ثم بعد امتصاص CO₂ الحجم V₂ (cm³، الجدول). لتبسيط الحساب: الهواء 20% O₂ و80% N₂ بالحجم. ما الهيدروكربون وفائض الهواء في كل تجربة؟\n\nIn an analysis unit an unknown hydrocarbon gas was mixed with air in the same state and ignited. After condensing the water and restoring the state the volume V₁ was measured, then after absorbing CO₂ the volume V₂ (cm³, table). For simplicity air is 20 V/V% O₂ and 80 V/V% N₂. What is the hydrocarbon and the air excess in each run?",
+   "options": [
+    "(1) C₄H₁₀ (0%) · (2) C₃H₈ (0%) · (3) C₂H₄ (25.0%) · (4) C₃H₄ (20.0%)",
+    "(1) C₄H₁₀ (0%) · (2) C₃H₈ (0%) · (3) C₂H₄ (50.0%) · (4) C₃H₄ (33.3%)",
+    "(1) C₄H₈ (0%) · (2) C₃H₆ (0%) · (3) C₂H₄ (33.3%) · (4) C₃H₄ (25.0%)",
+    "(1) C₄H₁₀ (0%) · (2) C₃H₈ (0%) · (3) C₂H₄ (33.3%) · (4) C₃H₄ (25.0%)"
+   ],
+   "correct_index": 3,
+   "explanation": "① O₂ = 20% من الهواء، وN₂ لا يتغير؛ CO₂ $= V_1 - V_2$، وO₂ المتبقي $= V_2 - $ N₂. ② (1) N₂ 260، O₂ 65، CO₂ 40 ⇒ $x = 4$؛ لا أكسجين متبقٍ ⇒ $6.5 = 4 + y/4$ ⇒ C₄H₁₀. (2) N₂ 160، CO₂ 24 ⇒ $x = 3$؛ O₂ 40 كله ⇒ $5 = 3 + y/4$ ⇒ C₃H₈. ③ (3) CO₂ 20 ⇒ $x = 2$؛ O₂ متبقٍ 10 ومستهلك 30 ⇒ $3 = 2 + y/4$ ⇒ C₂H₄، الفائض $10/30 = 33.3\\%$. (4) CO₂ 15 ⇒ $x = 3$؛ متبقٍ 5 ومستهلك 20 ⇒ C₃H₄، الفائض 25.0%. (تكييف: في المرجع للتجربة 311-A حجم 300 cm³ بعد التكثيف، وهو أكبر من الحجم الابتدائي 210 cm³، فاستُعمل 190 cm³.)",
+   "distractor_notes": [
+    "نُسب الفائض إلى الأكسجين الكلي (40 و25) بدل المستهلك.",
+    "نُسب الأكسجين المتبقي إلى الحجم الذي استُهلك منه مطروحًا منه المتبقي (10/20 و5/15).",
+    "حُسب الكربون فقط وافتُرض أنها ألكينات؛ الهيدروجين يُحسب من الأكسجين المستهلك.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 310–311",
+   "stimulus": {
+    "headers": [
+     "التجربة · Run",
+     "V(gas)",
+     "V(air)",
+     "V₁",
+     "V₂"
+    ],
+    "rows": [
+     [
+      "(1)",
+      "10",
+      "325",
+      "300",
+      "260"
+     ],
+     [
+      "(2)",
+      "8",
+      "200",
+      "184",
+      "160"
+     ],
+     [
+      "(3)",
+      "10",
+      "200",
+      "190",
+      "170"
+     ],
+     [
+      "(4)",
+      "5",
+      "125",
+      "120",
+      "105"
+     ]
+    ]
+   }
+  },
+  {
+   "stem": "(1) خُلط هيدروكربون غازي مع 35 ضعف حجمه من الهواء وأُشعل. بعد تكثيف الماء والعودة إلى الظروف الأصلية صار الحجم 93.06% من حجم الخليط الأصلي، ونقص في KOH إلى 88.06% من هذا الحجم الأخير. (2) خُلط هيدروكربون مع الهواء بنسبة 1 : 15، فنقص الحجم بعد الاحتراق والتكثيف بنسبة 12.5% من حجم الخليط الأصلي، ثم نقص في KOH بنسبة 6.25% أخرى من حجم الخليط الأصلي. لتبسيط الحساب: الهواء 20% O₂ و80% N₂ بالحجم. ما الهيدروكربون وفائض الهواء في كل حالة؟\n\n(1) A hydrocarbon gas was mixed with 35 times its volume of air and ignited. After condensation and restoring the state the volume was 93.06% of the original mixture, and KOH reduced it to 88.06% of this latter volume. (2) A hydrocarbon was mixed with air in a 1 : 15 ratio; after combustion and condensation the volume was 12.5% less than the original mixture, and KOH removed another 6.25% of the original mixture. For simplicity air is 20 V/V% O₂ and 80 V/V% N₂. What is the hydrocarbon and the air excess in each case?",
+   "options": [
+    "(1) C₄H₆ · 27.3% · (2) CH₄ · 100%",
+    "(1) C₄H₆ · 21.4% · (2) CH₄ · 33.3%",
+    "(1) C₄H₁₀ · 27.3% · (2) CH₄ · 50.0%",
+    "(1) C₄H₆ · 27.3% · (2) CH₄ · 50.0%"
+   ],
+   "correct_index": 3,
+   "explanation": "① النقص بالتكثيف لكل حجم وقود: $1 + (x + y/4) - x = 1 + y/4$ (الوقود والأكسجين المستهلك يحل محلهما CO₂). ② (1) الأصلي 36 (O₂ 7، N₂ 28)؛ بعد التكثيف $0.9306\\times36 = 33.5$ ⇒ $1 + y/4 = 2.5$ ⇒ $y = 6$؛ CO₂ $= 0.1194\\times33.5 = 4.0$ ⇒ C₄H₆؛ O₂ المستهلك 5.5 ⇒ الفائض $1.5/5.5 = 27.3\\%$. ③ (2) الأصلي 16 (O₂ 3)؛ النقص $0.125\\times16 = 2$ ⇒ $y = 4$؛ CO₂ $= 0.0625\\times16 = 1$ ⇒ CH₄؛ المستهلك 2 ⇒ الفائض $1/2 = 50.0\\%$. (تكييف: في المرجع 93.6%، والقيمة المتسقة مع بقية المعطيات 93.06%.)",
+   "distractor_notes": [
+    "في (2) نُسب الأكسجين المتبقي (1) إلى المستهلك مطروحًا منه المتبقي ($2 - 1$).",
+    "نُسب الأكسجين المتبقي إلى الأكسجين الكلي (7 و3) بدل المستهلك.",
+    "في (1) عُدّ النقص بالتكثيف $y/4$ وحده دون حجم الوقود نفسه: $y/4 = 2.5$ ⇒ $y = 10$.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 312"
+  },
+  {
+   "stem": "في أفران تستعمل هواءً مُثرًى بالأكسجين (بقية الهواء نيتروجين): (1) 10 cm³ من ألكان غازي مع 250 cm³ من هواء فيه 30% O₂، فبقي بعد التكثيف 225 cm³ نقصت إلى 185 cm³ في KOH. (2) 120 cm³ من ألكاين غازي مع 2.000 dm³ من هواء فيه 25% O₂، فبقي 1940 cm³ نقصت إلى 1700 cm³. (3) ألكين غازي مع 30 ضعف حجمه من هواء فيه 30% O₂، فصار الحجم بعد التكثيف 88.71% من الخليط الأصلي، ونقص في KOH بنسبة 18.18%. ما الهيدروكربون وفائض الهواء في كل حالة؟\n\nFurnaces using oxygen-enriched air (the rest is nitrogen): (1) 10 cm³ of a gaseous paraffin with 250 cm³ air containing 30% O₂ left 225 cm³ after condensation, reduced to 185 cm³ by KOH. (2) 120 cm³ of a gaseous alkyne with 2.000 dm³ air containing 25% O₂ left 1940 cm³, reduced to 1700 cm³. (3) A gaseous olefin with 30 times its volume of air containing 30% O₂ gave a volume 88.71% of the original mixture after condensation, decreasing by 18.18% in KOH. What is the hydrocarbon and the air excess in each case?",
+   "options": [
+    "(1) C₄H₁₀ · 15.4% · (2) C₂H₂ · 66.7% · (3) C₇H₁₄ · 20.0%",
+    "(1) C₄H₁₀ · 15.4% · (2) C₂H₂ · 66.7% · (3) C₅H₁₀ · 0%",
+    "(1) C₄H₁₀ · 15.4% · (2) C₂H₂ · 66.7% · (3) C₅H₁₀ · 20.0%",
+    "(1) C₄H₁₀ · 13.3% · (2) C₂H₂ · 40.0% · (3) C₅H₁₀ · 16.7%"
+   ],
+   "correct_index": 2,
+   "explanation": "① (1) O₂ 75، N₂ 175؛ CO₂ 40 ⇒ $n = 4$؛ متبقٍ $185 - 175 = 10$ ⇒ مستهلك 65 ($6.5\\times10$ ✓) ⇒ الفائض $10/65 = 15.4\\%$. ② (2) O₂ 500، N₂ 1500؛ CO₂ 240 ⇒ $n = 2$: الإيثاين؛ متبقٍ 200 ⇒ مستهلك 300 ⇒ الفائض $200/300 = 66.7\\%$. ③ (3) الأصلي 31 (O₂ 9)؛ بعد التكثيف $0.8871\\times31 = 27.5$ ⇒ النقص $3.5 = 1 + n/2$ ⇒ $n = 5$؛ CO₂ $= 0.1818\\times27.5 = 5.0$ ✓ ⇒ C₅H₁₀؛ المستهلك 7.5 ⇒ الفائض $1.5/7.5 = 20.0\\%$.",
+   "distractor_notes": [
+    "في (3) عُدّ النقص بالتكثيف $n/2$ وحده دون حجم الألكين نفسه ⇒ $n = 7$.",
+    "افتُرض في (3) أن الأكسجين استُهلك كله.",
+    "",
+    "نُسب الأكسجين المتبقي إلى الأكسجين الكلي بدل المستهلك."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 313"
+  }
+ ]
+}
