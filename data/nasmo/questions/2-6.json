@@ -1,0 +1,282 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "مسائل مخاليط الغازات 4"
+ },
+ "questions": [
+  {
+   "stem": "في تجربة صفية بمقياس الغازات أُشعل خليط من الهيدروجين والأكسجين بشرارة. بعد تكثيف الماء والعودة إلى الظروف الأصلية صار حجم الغاز الجاف المتبقي نصف حجم الخليط الأصلي. ما التركيب الحجمي الممكن للخليط الأصلي؟\n\nIn a class eudiometer experiment a hydrogen–oxygen mixture was sparked. After condensing the water and returning to the original state the remaining dry gas was half the volume of the original mixture. What are the possible percentage by volume compositions of the original mixture?",
+   "options": [
+    "H₂ 66.7% · O₂ 33.3%",
+    "H₂ 75.0% · O₂ 25.0% · أو · or · H₂ 25.0% · O₂ 75.0%",
+    "H₂ 83.3% · O₂ 16.7% · فقط · only",
+    "H₂ 83.3% · O₂ 16.7% · أو · or · H₂ 33.3% · O₂ 66.7%"
+   ],
+   "correct_index": 3,
+   "explanation": "① 2 H₂ + O₂ → 2 H₂O(l): كل 3 حجوم متفاعلة تختفي من الغاز (الماء يُكثَّف). ② النقص $= 0.50$ من الحجم، فالمتفاعل: H₂ $= 0.333$ وO₂ $= 0.167$. ③ الباقي 0.50 هو الغاز الفائض: إن كان H₂ فالتركيب H₂ $83.3%$ وO₂ $16.7%$، وإن كان O₂ فـ H₂ $33.3%$ وO₂ $66.7%$. ④ للمسألة حلّان: الغاز الفائض قد يكون أيًّا من المتفاعلين.",
+   "distractor_notes": [
+    "هذه النسبة الحسابية 2 : 1، وعندها لا يبقى غاز أصلًا.",
+    "عُدّ النقص (50%) كله ماءً من الهيدروجين وحده، دون أن ثلثه أكسجين وثلثيه هيدروجين.",
+    "أُهمل الحل الثاني الذي يكون فيه الأكسجين فائضًا.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 231-A"
+  },
+  {
+   "stem": "يبيّن الشكل حجم الغاز الجاف المتبقي (نسبةً من الحجم الأصلي) بعد إشعال خليط من H₂ وO₂ وتكثيف الماء، بدلالة نسبة الهيدروجين في الخليط. في تجربة كان الغاز المتبقي 80% من الخليط الأصلي. ما التركيب الممكن للخليط الأصلي؟\n\nThe figure shows the remaining dry gas (as a percentage of the original volume) after sparking an H₂–O₂ mixture and condensing the water, as a function of the hydrogen content. In one run the remaining gas was 80% of the original mixture. What are the possible compositions of the original mixture?",
+   "options": [
+    "H₂ 10.0% · أو · or · H₂ 90.0%",
+    "H₂ 13.3% · أو · or · H₂ 93.3%",
+    "H₂ 20.0% · أو · or · H₂ 80.0%",
+    "H₂ 93.3% · فقط · only"
+   ],
+   "correct_index": 1,
+   "explanation": "① الخط الأفقي عند 80% يقطع الشكل في نقطتين: واحدة على كل فرع. ② النقص 0.20 = $3k$ ⇒ H₂ المتفاعل $= 0.133$ وO₂ $= 0.0667$. ③ إن كان O₂ فائضًا: H₂ $13.3%$ وO₂ $86.7%$؛ وإن كان H₂ فائضًا: H₂ $93.3%$ وO₂ $6.67%$. ④ للمسألة حلّان: الغاز الفائض قد يكون أيًّا من المتفاعلين.",
+   "distractor_notes": [
+    "قُسم النقص على 2 بدل 3 (نُسي أن الأكسجين المتفاعل يختفي أيضًا).",
+    "",
+    "عُدّ النقص (20%) هيدروجينًا كله، أو الباقي (80%) هيدروجينًا كله.",
+    "أُهمل الفرع الأيسر من الشكل (الأكسجين فائض)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 231-B",
+   "images": [
+    {
+     "src": "qimg/nasmo/2-06-h2-o2-remaining.png",
+     "alt": "شكل على هيئة حرف V: حجم الغاز المتبقي يتناقص خطيًا من 100% عند 0% هيدروجين إلى صفر عند 66.7% هيدروجين، ثم يزداد خطيًا إلى 100% عند 100% هيدروجين"
+    }
+   ]
+  },
+  {
+   "stem": "في مصنع لحمض الهيدروكلوريك أُشعل خليط من الهيدروجين والكلور، ثم مُرّر الناتج في الماء فذاب الغاز القابل للذوبان. الغاز الجاف المتبقي لا يغيّر لون محلول KI، وحجمه 20% من حجم الخليط الأصلي (في الظروف الأصلية). ما التركيب الحجمي للخليط الأصلي؟\n\nIn a hydrochloric acid plant a hydrogen–chlorine mixture was ignited and the product passed through water, dissolving the soluble component. The remaining dry gas does not change the colour of KI solution, and its volume is 20% of the original mixture (original state). What is the percentage by volume composition of the original mixture?",
+   "options": [
+    "H₂ 20.0% · Cl₂ 80.0%",
+    "H₂ 40.0% · Cl₂ 60.0%",
+    "H₂ 60.0% · Cl₂ 40.0%",
+    "H₂ 50.0% · Cl₂ 50.0% · أو · or · H₂ 60.0% · Cl₂ 40.0%"
+   ],
+   "correct_index": 2,
+   "explanation": "① H₂ + Cl₂ → 2 HCl، وHCl يذوب في الماء. ② الغاز المتبقي لا يغيّر لون KI، فليس كلورًا (Cl₂ + 2 I⁻ → 2 Cl⁻ + I₂ يعطي لونًا بنيًا)، إذن هو H₂ الفائض = 20%. ③ المتفاعل 80% بنسبة 1 : 1: H₂ 40% وCl₂ 40%، فالخليط H₂ $40 + 20 = 60\\%$ وCl₂ $40\\%$.",
+   "distractor_notes": [
+    "عُدّ الغاز المتبقي هو الهيدروجين كله في الخليط.",
+    "عُدّ الغاز المتبقي كلورًا، لكن الكلور يؤكسد I⁻ فيغيّر لون KI.",
+    "",
+    "لا حل ثانيًا: اختبار KI يستبعد بقاء الكلور."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 231-C"
+  },
+  {
+   "stem": "في مختبر لمحولات العادم الحفّازة أُحرق خليط من أول أكسيد الكربون والأكسجين، فصار حجم الغاز بعد التفاعل (في الظروف الأصلية) 70% من حجم الخليط الأصلي. ما التركيب الحجمي الممكن للخليط الأصلي؟\n\nIn a catalytic-converter laboratory a mixture of carbon monoxide and oxygen was burned; after reaction the gas volume (original state) was 70% of the original mixture. What are the possible percentage by volume compositions of the original mixture?",
+   "options": [
+    "CO 40.0% · O₂ 60.0% · أو · or · CO 80.0% · O₂ 20.0%",
+    "CO 60.0% · O₂ 40.0% · فقط · only",
+    "CO 70.0% · O₂ 30.0% · أو · or · CO 60.0% · O₂ 40.0%",
+    "CO 30.0% · O₂ 70.0% · أو · or · CO 70.0% · O₂ 30.0%"
+   ],
+   "correct_index": 2,
+   "explanation": "① 2 CO + O₂ → 2 CO₂: كل 3 حجوم متفاعلة تعطي حجمين، فالنقص = حجم O₂ المستهلك. ② النقص $= 0.30$ ⇒ O₂ المتفاعل $= 0.30$ وCO المتفاعل $= 0.60$. ③ إن نفد O₂: الخليط O₂ $30.0%$ وCO $70.0%$ (فائض CO)؛ وإن نفد CO: الخليط CO $60.0%$ وO₂ $40.0%$. ④ للمسألة حلّان: الغاز الفائض قد يكون أيًّا من المتفاعلين.",
+   "distractor_notes": [
+    "عومل التفاعل كأن النواتج تختفي (النقص = 3 حجوم) كما في احتراق H₂، مع أن CO₂ غاز يبقى.",
+    "أُهمل الحل الذي يكون فيه CO فائضًا.",
+    "",
+    "عُدّ النقص حجم CO المحترق بدل حجم O₂ المستهلك."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 232-A"
+  },
+  {
+   "stem": "أُحرق خليط من CO وO₂ في جهاز اختبار، فنقص حجم الغاز بعد التفاعل بنسبة 10% عن الخليط الأصلي (في الظروف الأصلية). ما التركيب الحجمي الممكن للخليط الأصلي؟\n\nA CO–O₂ mixture was burned in a test rig; after reaction the gas volume was 10% less than the original mixture (original state). What are the possible percentage by volume compositions of the original mixture?",
+   "options": [
+    "CO 10.0% · O₂ 90.0% · أو · or · CO 90.0% · O₂ 10.0%",
+    "CO 90.0% · O₂ 10.0% · أو · or · CO 20.0% · O₂ 80.0%",
+    "CO 20.0% · O₂ 80.0% · فقط · only",
+    "CO 13.3% · O₂ 86.7% · أو · or · CO 93.3% · O₂ 6.67%"
+   ],
+   "correct_index": 1,
+   "explanation": "① 2 CO + O₂ → 2 CO₂: كل 3 حجوم متفاعلة تعطي حجمين، فالنقص = حجم O₂ المستهلك. ② النقص $= 0.10$ ⇒ O₂ المتفاعل $= 0.10$ وCO المتفاعل $= 0.20$. ③ إن نفد O₂: الخليط O₂ $10.0%$ وCO $90.0%$ (فائض CO)؛ وإن نفد CO: الخليط CO $20.0%$ وO₂ $80.0%$. ④ للمسألة حلّان: الغاز الفائض قد يكون أيًّا من المتفاعلين.",
+   "distractor_notes": [
+    "عُدّ النقص حجم CO المحترق بدل حجم O₂ المستهلك.",
+    "",
+    "أُهمل الحل الذي يكون فيه CO فائضًا.",
+    "عومل التفاعل كأن النواتج تختفي (النقص = 3 حجوم) كما في احتراق H₂، مع أن CO₂ غاز يبقى."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 232-B"
+  },
+  {
+   "stem": "في تجربة لمعايرة مجس غازات أُحرق خليط من CO وO₂، فكانت كثافة الغاز الناتج 1.358 g/dm³ في الظروف القياسية (24.5 dm³/mol). ما التركيب الحجمي الممكن للخليط الأصلي؟\n\nIn an experiment to calibrate a gas sensor a CO–O₂ mixture was burned; the density of the gas formed was 1.358 g/dm³ in standard state (24.5 dm³/mol). What are the possible percentage by volume compositions of the original mixture?",
+   "options": [
+    "CO 10.1% · أو · or · CO 85.9%",
+    "CO 10.1% · فقط · only",
+    "CO 10.6% · أو · or · CO 67.1%",
+    "CO 92.9% · فقط · only"
+   ],
+   "correct_index": 0,
+   "explanation": "① $\\bar{M} = 1.358\\times24.5 = 33.27\\ \\text{g/mol}$، والغاز الناتج CO₂ مع الفائض (O₂ أو CO). ② O₂ فائض: $44y + 32(1 - y) = 33.27$ ⇒ $y = 0.106$؛ ولخليط فيه $a$ CO: $a/(1 - a/2) = 0.106$ ⇒ CO $10.1%$. ③ CO فائض: $44y + 28(1 - y) = 33.27$ ⇒ $y = 0.329$؛ ولخليط فيه $b$ O₂: $2b/(1 - b) = 0.329$ ⇒ O₂ $14.1%$ وCO $85.9%$. ④ للمسألة حلّان: الغاز الفائض قد يكون أيًّا من المتفاعلين.",
+   "distractor_notes": [
+    "",
+    "أُهمل الحل الذي يكون فيه CO فائضًا.",
+    "عُدّت نسبة CO₂ في الغاز الناتج نسبةَ CO في الخليط الأصلي، مع أن الحجم الكلي يتغير بالتفاعل.",
+    "حُسبت الكتلة المولية بالحجم المولاري العادي 22.41 dm³/mol (30.4 g/mol)، فلا يصلح إلا حل CO الفائض."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 233-A"
+  },
+  {
+   "stem": "يقارن مختبر نتيجتين لحرق خليطين من CO وO₂ (الجدول). (1) كتلة 100.0 cm³ من الغاز الناتج في الظروف القياسية 122.4 mg. (2) الكثافة النسبية للغاز الناتج إلى الأكسجين 1.375. ما نسبة الأكسجين في كل خليط أصلي؟\n\nA laboratory compares the results of burning two CO–O₂ mixtures (table). (1) 100.0 cm³ of the gas formed weighs 122.4 mg in standard state. (2) The relative density of the gas formed referred to oxygen is 1.375. What is the percentage of oxygen in each original mixture?",
+   "options": [
+    "(1) O₂ 12.4% · (2) O₂ 33.3%",
+    "(1) O₂ 5.85% · (2) O₂ 33.3%",
+    "(1) O₂ 5.85% · (2) O₂ 50.0%",
+    "(1) O₂ 0% · (2) O₂ 33.3%"
+   ],
+   "correct_index": 1,
+   "explanation": "① (1) $\\bar{M} = (0.1224/0.1000)\\times24.5 = 29.99$؛ أقل من 32 فالفائض CO لا O₂: $44y + 28(1 - y) = 29.99$ ⇒ $y(\\text{CO}_2) = 0.124$. ② لخليط فيه $b$ O₂: CO₂ $= 2b$ والكلي $1 - b$ ⇒ $2b/(1 - b) = 0.124$ ⇒ $b = 0.0585$. ③ (2) $\\bar{M} = 1.375\\times32 = 44.0$ = كتلة CO₂، فلا فائض: الخليط حسابي CO : O₂ = 2 : 1، أي O₂ 33.3%.",
+   "distractor_notes": [
+    "عُدّت نسبة CO₂ في الغاز الناتج نسبةَ O₂ في الخليط.",
+    "",
+    "في (2) الغاز الناتج CO₂ نقي (44 g/mol)، فالخليط حسابي 2 : 1 لا 1 : 1.",
+    "حُسبت الكتلة المولية بالحجم المولاري العادي (فتخرج أقل من 28 g/mol)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 233-BC",
+   "stimulus": {
+    "headers": [
+     "التجربة · Run",
+     "القياس بعد الاحتراق · Measurement after combustion"
+    ],
+    "rows": [
+     [
+      "1",
+      "m(100.0 cm³, 25 °C) = 122.4 mg"
+     ],
+     [
+      "2",
+      "d(O₂) = 1.375"
+     ]
+    ]
+   }
+  },
+  {
+   "stem": "في وحدة لمعالجة غاز العادم يمر خليط من CO وCO₂ وO₂ على محفّز فيحترق CO كله، ويبقى الأكسجين فائضًا. الكثافة النسبية للخليط إلى الهواء ($M_\\text{air} = 29$ g/mol) 1.3380 قبل المحفّز، و1.4083 بعده. ما التركيب الحجمي للخليط الأصلي؟\n\nIn an exhaust-treatment unit a mixture of CO, CO₂ and O₂ passes over a catalyst and all the CO burns, with oxygen remaining in excess. The relative density of the mixture referred to air ($M_\\text{air} = 29$ g/mol) is 1.3380 before the catalyst and 1.4083 after it. What is the percentage by volume composition of the original mixture?",
+   "options": [
+    "CO 1.41% · CO₂ 57.2% · O₂ 41.4%",
+    "CO 4.99% · CO₂ 58.3% · O₂ 36.7%",
+    "CO 9.98% · CO₂ 60.0% · O₂ 30.0%",
+    "CO 9.98% · CO₂ 30.0% · O₂ 60.0%"
+   ],
+   "correct_index": 2,
+   "explanation": "① الكتلة محفوظة: $n_2/n_1 = \\bar{M}_1/\\bar{M}_2 = 38.802/40.841 = 0.9501$، فالنقص $0.0499$ لكل 1 mol. ② 2 CO + O₂ → 2 CO₂: النقص = O₂ المستهلك، فـ CO $= 2\\times0.0499 = 0.0998$. ③ $28\\times0.0998 + 44c + 32(0.900 - c) = 38.802$ ⇒ $c(\\text{CO}_2) = 0.600$، والباقي O₂ $0.300$.",
+   "distractor_notes": [
+    "عومل الفرق بين الكثافتين النسبيتين (0.0703) كأنه نسبة O₂ المستهلك مباشرة.",
+    "عُدّ النقص في كمية المادة حجمَ CO بدل حجم O₂ المستهلك (نصف CO).",
+    "",
+    "بُدّل CO₂ وO₂ عند حل معادلة الكتلة المولية."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 234-A"
+  },
+  {
+   "stem": "في تجربة على خليط من H₂ وN₂ وO₂ كثافته النسبية إلى الأكسجين 0.75، أُشعل الخليط ثم بُرّد بسرعة (فلم تتكون أمونيا) وأُزيل الماء السائل. الكثافة النسبية للغاز المتبقي إلى الأكسجين 0.91. ما التركيب الحجمي للخليط الأصلي؟\n\nIn an experiment on an H₂–N₂–O₂ mixture whose relative density referred to oxygen is 0.75, the mixture was ignited, then cooled quickly (no ammonia formed) and the liquid water removed. The relative density of the remaining gas referred to oxygen is 0.91. What is the percentage by volume composition of the original mixture?",
+   "options": [
+    "H₂ 20% · N₂ 52% · O₂ 28%",
+    "H₂ 20% · N₂ 50% · O₂ 30%",
+    "H₂ 40% · N₂ 30% · O₂ 30%",
+    "H₂ 20% · N₂ 30% · O₂ 50%"
+   ],
+   "correct_index": 1,
+   "explanation": "① $\\bar{M}_1 = 0.75\\times32 = 24.0$ و$\\bar{M}_2 = 0.91\\times32 = 29.1\\ \\text{g/mol}$. لأن $\\bar{M}_2 > 28$ فالغاز المتبقي N₂ وO₂: الهيدروجين نفد والأكسجين فائض. ② نسبة O₂ في الغاز المتبقي: $(29.1 - 28)/4 = 0.28$. ③ الخليط ($h$ H₂، $n$ N₂، $o$ O₂): $2h + 28n + 32o = 24$، وبعد الاحتراق O₂ المتبقي $o - h/2$ ويشكّل 28% من $(n + o - h/2)$. ④ بالحل مع $h + n + o = 1$: $h \\approx 0.20$، $n \\approx 0.50$، $o \\approx 0.30$ (تحقُّق: $\\bar{M}_1 = 0.4 + 14 + 9.6 = 24.0$، وبعده $(14 + 6.4)/0.70 = 29.1$ ✓).",
+   "distractor_notes": [
+    "عُدّت نسبة O₂ في الغاز المتبقي (28%) نسبتَه في الخليط الأصلي.",
+    "",
+    "افتُرض أن الأكسجين هو الذي نفد (الهيدروجين فائض)، وهذا مستحيل لأن $\\bar{M}_2 = 29.1 > 28$.",
+    "بُدّل N₂ وO₂ عند الحل."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 234-B"
+  },
+  {
+   "stem": "غاز مداخن يحتوي CO وN₂ وO₂ كثافته 1.3208 g/dm³ في الظروف العادية. بعد مروره على محفّز احتراق ارتفعت كثافته إلى 1.4676 g/dm³ في الظروف نفسها. ما التركيب الحجمي للغاز الأصلي؟\n\nA flue gas containing CO, N₂ and O₂ has a density of 1.3208 g/dm³ in normal state. After passing over a combustion catalyst its density rose to 1.4676 g/dm³ in the same state. What is the percentage by volume composition of the original gas?",
+   "options": [
+    "CO 10.0% · N₂ 50.0% · O₂ 40.0%",
+    "CO 20.0% · N₂ 40.0% · O₂ 40.0%",
+    "CO 20.0% · N₂ 50.0% · O₂ 30.0%",
+    "CO 20.0% · N₂ 80.0% · O₂ 0%"
+   ],
+   "correct_index": 1,
+   "explanation": "① $\\bar{M}_1 = 1.3208\\times22.41 = 29.60$ و$\\bar{M}_2 = 1.4676\\times22.41 = 32.89\\ \\text{g/mol}$؛ لا يُزال شيء فالكتلة محفوظة. ② $n_2/n_1 = 29.60/32.89 = 0.900$ ⇒ O₂ المستهلك $= 0.10$ وCO $= 0.20$. ③ CO وN₂ كتلتهما 28: $28(1 - o) + 32o = 29.60$ ⇒ $o(\\text{O}_2) = 0.40$، وN₂ $= 0.40$.",
+   "distractor_notes": [
+    "عُدّ النقص في كمية المادة حجمَ CO بدل حجم O₂ المستهلك.",
+    "",
+    "عُدّ O₂ المتبقي بعد الاحتراق (0.30) نسبةَ O₂ في الغاز الأصلي.",
+    "لأن CO وN₂ لهما الكتلة المولية نفسها (28) ظُن أن الأكسجين غير موجود، مع أن احتراق CO يحتاجه."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 234-C"
+  },
+  {
+   "stem": "في مفاعل تجريبي يحتوي خليطًا من الميثان وCO وفائض من الأكسجين، الكتلة المولية المتوسطة 28.4 g/mol. بعد الاحتراق ارتفعت الكتلة المولية المتوسطة للغاز الساخن (وفيه بخار الماء) إلى 29.9 g/mol. ما التركيب الحجمي للخليط الأصلي؟\n\nAn experimental reactor contains methane, CO and excess oxygen with an average molar mass of 28.4 g/mol. After combustion the average molar mass of the hot gas (including water vapour) rose to 29.9 g/mol. What is the percentage by volume composition of the original mixture?",
+   "options": [
+    "CH₄ 5.02% · CO 10.0% · O₂ 84.9%",
+    "CH₄ 10.0% · CO 20.0% · O₂ 70.0%",
+    "CH₄ 20.0% · CO 10.0% · O₂ 70.0%",
+    "CH₄ 20.0% · CO 5.02% · O₂ 75.0%"
+   ],
+   "correct_index": 2,
+   "explanation": "① الكتلة محفوظة (الماء بخار لم يُزل): $n_2/n_1 = 28.4/29.9 = 0.9498$، فالنقص $0.0502$ لكل 1 mol. ② احتراق CH₄ لا يغيّر عدد المولات (3 → 3)، و2 CO + O₂ → 2 CO₂ ينقصها بحجم O₂، فـ CO $= 2\\times0.0502 = 0.10$. ③ $16m + 28\\times0.10 + 32(1 - 0.10 - m) = 28.4$ ⇒ $m(\\text{CH}_4) = 0.20$، وO₂ $70.0%$.",
+   "distractor_notes": [
+    "نُسب النقص في كمية المادة إلى احتراق الميثان، مع أن CH₄ + 2 O₂ → CO₂ + 2 H₂O(g) لا يغيّر عدد المولات.",
+    "بُدّل CH₄ وCO.",
+    "",
+    "عُدّ النقص حجمَ CO بدل نصفه."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 235-A"
+  },
+  {
+   "stem": "خليط من الميثان والهيدروجين وفائض من الأكسجين كتلته المولية المتوسطة 24.60 g/mol. بعد الاحتراق صارت الكتلة المولية المتوسطة للغاز الساخن (وفيه بخار الماء) 25.89 g/mol. ما التركيب الحجمي للخليط الأصلي؟\n\nA mixture of methane, hydrogen and excess oxygen has an average molar mass of 24.60 g/mol. After combustion the average molar mass of the hot gas (including water vapour) is 25.89 g/mol. What is the percentage by volume composition of the original mixture?",
+   "options": [
+    "CH₄ 9.97% · H₂ 27.6% · O₂ 62.5%",
+    "CH₄ 27.6% · H₂ 9.97% · O₂ 62.5%",
+    "CH₄ 27.6% · H₂ 4.98% · O₂ 67.5%",
+    "CH₄ 46.2% · H₂ 0% · O₂ 53.8%"
+   ],
+   "correct_index": 1,
+   "explanation": "① الكتلة محفوظة: $n_2/n_1 = 24.60/25.89 = 0.9502$، فالنقص $0.0498$ لكل 1 mol. ② احتراق CH₄ لا يغيّر عدد المولات، و2 H₂ + O₂ → 2 H₂O(g) ينقصها بحجم O₂ المستهلك، فـ H₂ $= 2\\times0.0498 = 0.10$. ③ $16m + 2\\times0.10 + 32(1 - 0.10 - m) = 24.60$ ⇒ $m(\\text{CH}_4) = 0.276$، وO₂ $62.5%$.",
+   "distractor_notes": [
+    "بُدّل CH₄ وH₂.",
+    "",
+    "عُدّ النقص حجمَ H₂ بدل نصفه (2 H₂ + O₂ → 2 H₂O ينقص بحجم O₂).",
+    "أُهمل تغيّر عدد المولات فعُدّ الخليط ميثانًا وأكسجينًا فقط."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 235-B"
+  }
+ ]
+}

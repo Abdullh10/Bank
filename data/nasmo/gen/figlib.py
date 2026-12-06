@@ -2,7 +2,7 @@
 from PIL import Image, ImageDraw, ImageFont
 F = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'; FB = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 
-def curve_png(path, series, xr, yr, xstep, ystep, xlabel, ylabel, title='', W=1400, H=950):
+def curve_png(path, series, xr, yr, xstep, ystep, xlabel, ylabel, title='', W=1400, H=950, smooth=True):
     """series: [(label, [(x, y), ...], color)] — منحنى مع نقاط وشبكة."""
     im = Image.new('RGB', (W, H), 'white'); d = ImageDraw.Draw(im)
     f, fs, fb = ImageFont.truetype(F, 30), ImageFont.truetype(F, 26), ImageFont.truetype(FB, 32)
@@ -26,6 +26,7 @@ def curve_png(path, series, xr, yr, xstep, ystep, xlabel, ylabel, title='', W=14
                 t = k / 20
                 dense.append(tuple(0.5 * ((2 * p1[j]) + (-p0[j] + p2[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t * t + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * t ** 3) for j in (0, 1)))
         dense.append(P[-1])
+        if not smooth: dense = list(P)  # خطوط مستقيمة بين النقاط
         d.line([(X(x), Y(y)) for x, y in dense], fill=col, width=5, joint='curve')
         for x, y in P:
             d.ellipse([X(x) - 8, Y(y) - 8, X(x) + 8, Y(y) + 8], fill=col)
