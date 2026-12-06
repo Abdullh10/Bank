@@ -1,0 +1,179 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "مسائل عامة 2"
+ },
+ "questions": [
+  {
+   "stem": "في مختبر لتحليل المواد الخام: (1) أُحرقت 2.50 g من الفحم البني، وامتُص CO₂ الناتج في محلول NaOH فزادت كتلته 6.20 g. (2) 1.00 g من كربيد الكالسيوم (CaC₂) التجاري يطلق مع الماء 280.1 cm³ من الأسيتيلين في الظروف العادية (الشوائب لا تطلق غازًا). (3) سُخّنت 3.50 g من حجر جيري فبقي 2.45 g من مادة صلبة (كتلة الشوائب لا تتغير). ما نسبة الكربون في الفحم، ونسبة الشوائب في الكربيد وفي الحجر الجيري (بالكتلة)؟\n\nIn a raw-materials laboratory: (1) 2.50 g of brown coal was burned and the CO₂ absorbed in NaOH solution, increasing its mass by 6.20 g. (2) 1.00 g of commercial calcium carbide (CaC₂) evolves 280.1 cm³ acetylene in normal state with water (the impurity evolves no gas). (3) 3.50 g limestone was heated and 2.45 g solid remained (the impurity mass does not change). What is the carbon content of the coal, and the impurity content of the carbide and of the limestone (w/w%)?",
+   "options": [
+    "(1) C 67.6% · (2) 19.9% · (3) 30.0%",
+    "(1) C 67.6% · (2) 19.9% · (3) 31.8%",
+    "(1) C 27.3% · (2) 19.9% · (3) 31.8%",
+    "(1) C 67.6% · (2) 26.7% · (3) 31.8%"
+   ],
+   "correct_index": 1,
+   "explanation": "① (1) $m(\\text{C}) = 6.20\\times12/44 = 1.69$ g ⇒ $67.6\\%$. ② (2) $n(\\text{C}_2\\text{H}_2) = 0.2801/22.41 = 0.0125$ = $n(\\text{CaC}_2)$ ⇒ $m = 0.801$ g ⇒ الشوائب $19.9\\%$. ③ (3) CO₂ المنطلق $= 1.05$ g ⇒ $0.0239$ mol = CaCO₃ $2.39$ g ⇒ الشوائب $31.8\\%$.",
+   "distractor_notes": [
+    "في (3) عُدّت الكتلة المتبقية كلها شوائب، وهي CaO والشوائب معًا.",
+    "",
+    "قُسمت كتلة الكربون على زيادة كتلة المحلول (6.20 g) بدل كتلة العينة (2.50 g).",
+    "في (2) استُعمل الحجم المولاري 24.5 لغاز في الظروف العادية."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 348"
+  },
+  {
+   "stem": "في كل خليط من الجدول يتفاعل مكوّن واحد فقط بالإضافة: (1) هكسان وهكسين مع البروم، (2) أوكتان وأوكتين مع HCl (ظروف قياسية)، (3) هكسان حلقي وأيزوبرين مع البروم. ما النسبة الكتلية والمولية للمكوّن غير المشبع في كل خليط؟\n\nIn each mixture of the table only one component reacts by addition: (1) hexane and hexene with bromine, (2) octane and octene with HCl (standard state), (3) cyclohexane and isoprene with bromine. What are the w/w% and n/n% of the unsaturated component in each mixture?",
+   "options": [
+    "(1) 40.5% w · 39.9% n · (2) 40.4% w · 40.0% n · (3) 29.1% w · 25.0% n",
+    "(1) 39.9% w · 40.5% n · (2) 40.0% w · 40.4% n · (3) 49.9% w · 55.2% n",
+    "(1) 39.9% w · 40.5% n · (2) 43.7% w · 40.4% n · (3) 25.0% w · 29.1% n",
+    "(1) 39.9% w · 40.5% n · (2) 40.0% w · 40.4% n · (3) 25.0% w · 29.1% n"
+   ],
+   "correct_index": 3,
+   "explanation": "① (1) Br₂ $= 0.76/160 = 0.00475$ mol = الهكسين ⇒ $0.399$ g ⇒ 39.9%؛ الهكسان $0.601/86 = 0.00699$ ⇒ 40.5% مولًا. ② (2) HCl $= 0.2188/24.5 = 0.00893$ = الأوكتين ⇒ $1.00$ g ⇒ 40.0%؛ بالمول 40.4%. ③ (3) Br₂ $= 2.35/160 = 0.01469$ ⇒ الأيزوبرين $0.00734$ mol (رابطتان) ⇒ $0.499$ g ⇒ 25.0%؛ بالمول 29.1%.",
+   "distractor_notes": [
+    "بُدّلت النسبتان الكتلية والمولية.",
+    "في (3) نُسي أن الأيزوبرين يضيف جزيئي بروم، فضوعفت كميته.",
+    "في (2) استُعمل الحجم المولاري 22.41 للحساب الكتلي.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 349",
+   "stimulus": {
+    "headers": [
+     "الخليط · Mixture",
+     "الكتلة · mass",
+     "الكاشف · reagent"
+    ],
+    "rows": [
+     [
+      "(1) C₆H₁₄–C₆H₁₂",
+      "1.00 g",
+      "Br₂ 0.76 g"
+     ],
+     [
+      "(2) C₈H₁₈–C₈H₁₆",
+      "2.50 g",
+      "HCl 218.8 cm³"
+     ],
+     [
+      "(3) C₆H₁₂ (حلقي) – C₅H₈",
+      "2.00 g",
+      "Br₂ 2.35 g"
+     ]
+    ]
+   }
+  },
+  {
+   "stem": "محاليل في الأسيتون، والأسيتون لا يتفاعل: (1) 3.00 g من خليط البيرول والأسيتون تتفاعل مع 9.55 g من البروم مع التبريد (C₄H₄NH + 4 Br₂ → C₄Br₄NH + 4 HBr). (2) 3.00 g من خليط الإيثانول والأسيتون تطلق 266.3 cm³ من الهيدروجين (ظروف قياسية) مع الصوديوم. (3) 2.00 g من خليط الإيثانال والأسيتون ترسّب 4.91 g من الفضة. ما النسبة الكتلية للمكوّن المتفاعل في كل خليط؟\n\nSolutions in acetone, which does not react: (1) 3.00 g of a pyrrole–acetone mixture reacts with 9.55 g bromine under cooling (C₄H₄NH + 4 Br₂ → C₄Br₄NH + 4 HBr). (2) 3.00 g of an ethanol–acetone mixture evolves 266.3 cm³ hydrogen (standard state) with sodium. (3) 2.00 g of an ethanal–acetone mixture precipitates 4.91 g silver. What is the mass percentage of the reacting component in each mixture?",
+   "options": [
+    "(1) 33.3% · (2) 33.3% · (3) 50.0%",
+    "(1) 133% · (2) 33.3% · (3) 50.0%",
+    "(1) 33.3% · (2) 16.7% · (3) 100%",
+    "(1) 33.3% · (2) 33.3% · (3) 65.9%"
+   ],
+   "correct_index": 0,
+   "explanation": "① (1) Br₂ $= 9.55/160 = 0.0597$ ⇒ البيرول $= 0.0149$ mol ⇒ $1.00$ g ⇒ 33.3%. ② (2) H₂ $= 0.2663/24.5 = 0.0109$ ⇒ الإيثانول $= 0.0217$ mol ⇒ $1.00$ g ⇒ 33.3%. ③ (3) Ag $= 4.91/108 = 0.0455$ ⇒ الإيثانال $0.0227$ mol ⇒ $1.00$ g ⇒ 50.0%.",
+   "distractor_notes": [
+    "",
+    "في (1) أُخذ جزيء بروم واحد لكل جزيء بيرول بدل أربعة.",
+    "أُخذ مول H₂ لكل مول إيثانول (والصحيح مولان)، وAg واحد لكل ألدهيد (والصحيح اثنان).",
+    "في (3) استُعملت الكتلة المولية للأسيتون (58) بدل الإيثانال (44)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 349-D, 350"
+  },
+  {
+   "stem": "(1) 3.20 g من مسحوق سبيكة نحاس وألومنيوم تتفاعل مع HCl فينطلق 3.675 dm³ من الهيدروجين (ظروف قياسية). (2) 2.50 g من سبيكة مغنيسيوم وألومنيوم تذوب في فائض من NaOH فينطلق 1.245 dm³ من الهيدروجين (ظروف عادية). ما كتلة النحاس في (1)، والنسبة الكتلية للألومنيوم في السبيكتين؟\n\n(1) 3.20 g of a copper–aluminium alloy powder reacts with hydrochloric acid, evolving 3.675 dm³ hydrogen (standard state). (2) 2.50 g of a magnesium–aluminium alloy is dissolved in excess NaOH, evolving 1.245 dm³ hydrogen (normal state). What mass of copper is in (1), and the aluminium mass percentage in the two alloys?",
+   "options": [
+    "(1) Cu 0.500 g · Al 84.4% · (2) Al 60.0%",
+    "(1) Cu 0.500 g · Al 84.4% · (2) Al 36.6%",
+    "(1) Cu 1.85 g · Al 42.2% · (2) Al 20.0%",
+    "(1) Cu 0.500 g · Al 84.4% · (2) Al 40.0%"
+   ],
+   "correct_index": 3,
+   "explanation": "① (1) النحاس لا يتفاعل: 2 Al + 6 HCl → 2 AlCl₃ + 3 H₂؛ H₂ $= 3.675/24.5 = 0.150$ ⇒ Al 0.100 mol = 2.70 g ⇒ Cu 0.50 g، وAl 84.4%. ② (2) مع NaOH يذوب Al فقط: H₂ $= 1.245/22.41 = 0.0556$ ⇒ Al $0.0370$ mol = $1.00$ g ⇒ 40.0% (والمغنيسيوم 60.0%).",
+   "distractor_notes": [
+    "في (2) عُدّ المغنيسيوم المتفاعل مع NaOH، والذي يذوب هو الألومنيوم.",
+    "في (2) استُعمل الحجم المولاري 24.5 لغاز في الظروف العادية.",
+    "أُخذت 3 جزيئات H₂ لكل ذرة Al بدل 3 لكل ذرتين (2 Al → 3 H₂).",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 351"
+  },
+  {
+   "stem": "(1) أُذيب 5.00 g من نترات الصوديوم الملوثة بكلوريد الصوديوم في الماء، وأُضيف فائض من AgNO₃ فترسّب 245.3 mg. (2) أُذيب 3.0000 g من خليط MgSO₄ وAl₂(SO₄)₃ في الماء، وأُضيف فائض من NaOH، ثم سُخّن الراسب فتحول إلى أكسيد فلز كتلته 0.3316 g. (Mg = 24.3) ما النسبة الكتلية لـ NaCl في (1) ولـ MgSO₄ في (2)؟\n\n(1) 5.00 g sodium nitrate contaminated with sodium chloride was dissolved in water; excess silver nitrate gave a 245.3 mg precipitate. (2) 3.0000 g of a MgSO₄–Al₂(SO₄)₃ mixture was dissolved in water and excess NaOH added; the precipitate was heated to a metal oxide of mass 0.3316 g. (Mg = 24.3) What is the mass percentage of NaCl in (1) and of MgSO₄ in (2)?",
+   "options": [
+    "(1) NaCl 2.00% · (2) MgSO₄ 62.9%",
+    "(1) NaCl 2.00% · (2) MgSO₄ 33.0%",
+    "(1) NaCl 2.00% · (2) MgSO₄ 22.8%",
+    "(1) NaCl 4.91% · (2) MgSO₄ 33.0%"
+   ],
+   "correct_index": 1,
+   "explanation": "① (1) AgCl $= 0.2453/143.5 = 0.00171$ mol = NaCl ⇒ $0.100$ g ⇒ 2.00%. ② فائض NaOH يذيب Al(OH)₃ (مذبذب) ⇒ الراسب Mg(OH)₂ فقط ⇒ الأكسيد MgO. ③ (2) MgO $= 0.3316/40.3 = 0.00823$ mol = MgSO₄ ⇒ $0.991$ g ⇒ 33.0%.",
+   "distractor_notes": [
+    "عُدّ الأكسيد Al₂O₃، وفائض NaOH يذيب هيدروكسيد الألومنيوم فلا يبقى في الراسب إلا Mg(OH)₂.",
+    "",
+    "عُدّت الكتلة 0.3316 g كتلة Mg(OH)₂، وهي كتلة MgO بعد التسخين.",
+    "عُدّت كتلة الراسب AgCl كتلةَ NaCl."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 352"
+  },
+  {
+   "stem": "من التحليل العنصري إلى التركيب: (1) نترات صوديوم ملوثة بـ NaCl فيها 3.03% كلور. (2) بنزين ملوث بالكلوروبنزين فيه 3.16% كلور. (3) خليط KCl وCaCl₂ فيه 5.00% بوتاسيوم. (4) خليط KI وKNO₃ كتلته تساوي كتلة الراسب المتكوّن مع فائض AgNO₃. (5) خليط MgCl₂ وBaCl₂ كتلته تساوي كتلة الراسب المتكوّن مع فائض H₂SO₄. ما النسبة الكتلية للمكوّن الأول المذكور في كل خليط؟\n\nFrom elemental analysis to composition: (1) sodium nitrate contaminated with NaCl containing 3.03 w/w% chlorine. (2) Benzene contaminated with chlorobenzene containing 3.16 w/w% chlorine. (3) A KCl–CaCl₂ mixture containing 5.00 w/w% potassium. (4) A KI–KNO₃ mixture whose mass equals that of the precipitate formed with excess AgNO₃. (5) A MgCl₂–BaCl₂ mixture whose mass equals that of the precipitate formed with excess sulfuric acid. What is the mass percentage of the first-named contaminant/component in each case?",
+   "options": [
+    "(1) NaCl 4.99% · (2) C₆H₅Cl 10.0% · (3) KCl 9.54% · (4) KNO₃ 29.4% · (5) BaCl₂ 89.2%",
+    "(1) NaCl 3.03% · (2) C₆H₅Cl 3.16% · (3) KCl 5.00% · (4) KNO₃ 29.4% · (5) BaCl₂ 89.2%",
+    "(1) NaCl 4.99% · (2) C₆H₅Cl 10.0% · (3) KCl 9.54% · (4) KNO₃ 50.6% · (5) BaCl₂ 63.3%",
+    "(1) NaCl 4.99% · (2) C₆H₅Cl 10.0% · (3) KCl 9.54% · (4) KNO₃ 70.6% · (5) BaCl₂ 10.8%"
+   ],
+   "correct_index": 0,
+   "explanation": "① (1) NaCl $= 3.03\\times58.5/35.5 = 4.99\\%$. (2) C₆H₅Cl $= 3.16\\times112.5/35.5 = 10.0\\%$. (3) KCl $= 5.00\\times74.6/39.1 = 9.54\\%$. ② (4) KI → AgI فقط: $m(\\text{KI})\\times235/166 = m_{كلي}$ ⇒ KI $= 166/235 = 70.6\\%$ ⇒ KNO₃ 29.4%. ③ (5) BaCl₂ → BaSO₄ فقط: $m(\\text{BaCl}_2)\\times233.4/208.2 = m_{كلي}$ ⇒ BaCl₂ 89.2%.",
+   "distractor_notes": [
+    "",
+    "عُدّت نسبة العنصر نسبة المركّب نفسه.",
+    "أُضيفت كتلة المكوّن غير المتفاعل إلى كتلة الراسب.",
+    "في (4) و(5) بُدّلت النسبتان: $166/235$ هي نسبة KI لا KNO₃."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 353–354"
+  },
+  {
+   "stem": "عيّنات من الكالسيوم والجير المحروق تُخزَّن مدة: (1) 1.56 g من جير محروق (CaO) فيه CaCO₃ مع فائض HCl تطلق 245.0 cm³ من CO₂. (2) 1.05 g من كالسيوم تأكسد جزئيًا تطلق مع HCl ‏551.3 cm³ من الهيدروجين. (3) عينة كالسيوم مؤكسدة جزئيًا أُحرقت تمامًا فزادت كتلتها 19.23%. (4) جير محروق فيه CaCO₃ سُخّن حتى ثبتت كتلته فنقصت 15.0%. (الحجوم في الظروف القياسية.) ما النسبة المئوية (بالمول) لما تحوّل من المادة الأصلية في كل حالة: CaO إلى كربونات في (1) و(4)، وCa إلى أكسيد في (2) و(3)؟\n\nCalcium and burnt-lime samples were stored for a while: (1) 1.56 g burnt lime (CaO) containing CaCO₃ evolves 245.0 cm³ CO₂ with excess HCl. (2) 1.05 g of partly oxidised calcium evolves 551.3 cm³ hydrogen with HCl. (3) A partly oxidised calcium sample was completely burned and its mass rose by 19.23%. (4) Burnt lime containing CaCO₃ was heated to constant mass and lost 15.0%. (Volumes in standard state.) What percentage (by moles) of the original substance was transformed in each case: CaO to carbonate in (1) and (4), Ca to oxide in (2) and (3)?",
+   "options": [
+    "(1) 50.0% · (2) 4.40% · (3) 43.4% · (4) 22.5%",
+    "(1) 50.0% · (2) 10.5% · (3) 56.6% · (4) 22.5%",
+    "(1) 64.1% · (2) 14.1% · (3) 51.8% · (4) 34.1%",
+    "(1) 50.0% · (2) 10.5% · (3) 43.4% · (4) 22.5%"
+   ],
+   "correct_index": 3,
+   "explanation": "① (1) CO₂ 0.0100 mol ⇒ CaCO₃ 1.00 g؛ CaO $0.56$ g = 0.0100 mol ⇒ تحوّل $0.01/0.02 = 50.0\\%$. ② (2) H₂ $= 0.0225$ = Ca ⇒ $0.902$ g؛ CaO $= 0.148$ g = $0.00263$ mol ⇒ 10.5%. (3) لكل 100 g: الزيادة = أكسجين الكالسيوم الحر ⇒ Ca $= 19.23/16 = 1.20$ mol، CaO $0.923$ mol ⇒ 43.4%. ③ (4) لكل 100 g: CO₂ 15.0 g = 0.341 mol = CaCO₃ (34.1 g)؛ CaO $65.9/56.1 = 1.17$ ⇒ 22.5%.",
+   "distractor_notes": [
+    "في (2) استُعمل الحجم المولاري العادي 22.41 والمطلوب ظروف قياسية.",
+    "في (3) أُخذت نسبة الكالسيوم الذي لم يتأكسد بدل الذي تأكسد.",
+    "هذه نسب كتلية للمكوّن الثاني في العينة لا نسب ما تحوّل بالمول.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 355–356"
+  }
+ ]
+}
