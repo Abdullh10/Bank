@@ -1,0 +1,182 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "مخاليط من مركبين: مركبات عضوية"
+ },
+ "questions": [
+  {
+   "stem": "(1) احتراق 1.8 mol من خليط الميثان والإيثان أعطى 4.68 mol من الماء. (2) احتراق 1.30 mol من خليط الهكسان الحلقي والأيزوبرين أعطى 5.98 mol من الماء. (3) 1.000 g من خليط ألكينات يضيف 245.0 cm³ من الهيدروجين (ظروف قياسية). (4) 1.000 g من خليط كحولات أحادية يطلق 153.1 cm³ من الهيدروجين مع الصوديوم (ظروف قياسية). ما كمية الميثان في (1)، ونسبة المكوّنين في (2)، والكتلة المولية المتوسطة في (3) و(4)؟\n\n(1) Burning 1.8 mol of a methane–ethane mixture gave 4.68 mol water. (2) Burning 1.30 mol of a cyclohexane–isoprene mixture gave 5.98 mol water. (3) 1.000 g of a mixture containing only olefins attaches 245.0 cm³ hydrogen (standard state). (4) 1.000 g of a mixture of monatomic alcohols evolves 153.1 cm³ hydrogen with sodium (standard state). What amount of methane is in (1), what is the ratio of the components in (2), and the average molar mass in (3) and (4)?",
+   "options": [
+    "(1) 0.72 mol · (2) C₆H₁₂ : C₅H₈ = 3 : 7 · (3) 100 g/mol · (4) 160 g/mol",
+    "(1) 0.72 mol · (2) C₆H₁₂ : C₅H₈ = 3 : 7 · (3) 50.0 g/mol · (4) 80.0 g/mol",
+    "(1) 1.08 mol · (2) C₆H₁₂ : C₅H₈ = 7 : 3 · (3) 100 g/mol · (4) 80.0 g/mol",
+    "(1) 0.72 mol · (2) C₆H₁₂ : C₅H₈ = 3 : 7 · (3) 100 g/mol · (4) 80.0 g/mol"
+   ],
+   "correct_index": 3,
+   "explanation": "① (1) $a + b = 1.8$ و$2a + 3b = 4.68$ ⇒ $b = 1.08$ ⇒ CH₄ 0.72 mol. ② (2) C₆H₁₂ → 6 H₂O وC₅H₈ → 4 H₂O: $6a + 4b = 5.98$، $a + b = 1.30$ ⇒ $a = 0.39$، $b = 0.91$ ⇒ 3 : 7. ③ (3) H₂ 0.0100 mol = كمية الألكينات ⇒ $\\bar{M} = 100$. (4) H₂ $= 0.1531/24.5 = 0.00625$ ⇒ الكحولات 0.0125 ⇒ $\\bar{M} = 80.0$.",
+   "distractor_notes": [
+    "في (4) أُخذ مول كحول لكل مول H₂، والصحيح مولان.",
+    "في (3) عُدّ كل ألكين يضيف جزيئي H₂.",
+    "بُدّل المكوّنان في (1) و(2).",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 357–358"
+  },
+  {
+   "stem": "مخاليط من مركّبين تتفاعل بالإضافة (الحجوم في الظروف المذكورة): (1) 1.00 g هكسين–هبتين يضيف 272.2 cm³ من HCl (قياسية). (2) 7.50 g أوكتين–ديسين يضيف 9.70 g من البروم. (3) 1.0000 g أيزوبرين–بنتين يضيف 2.5183 g من البروم (Br = 79.9). (4) 2.0000 g بيوتاديين–هكسين يضيف 689.5 cm³ من الكلور (عادية). ما النسبة المولية للمكوّن الأول في كل خليط؟\n\nTwo-component mixtures reacting by addition (volumes in the stated state): (1) 1.00 g hexene–heptene attaches 272.2 cm³ HCl (standard). (2) 7.50 g octene–decene attaches 9.70 g bromine. (3) 1.0000 g isoprene–pentene attaches 2.5183 g bromine (Br = 79.9). (4) 2.0000 g butadiene–hexene attaches 689.5 cm³ chlorine (normal). What is the n/n% of the first component in each mixture?",
+   "options": [
+    "(1) 53.3% · (2) 52.7% · (3) 9.74% · (4) 13.8%",
+    "(1) 57.1% · (2) 58.2% · (3) 10.0% · (4) 20.0%",
+    "(1) 42.9% · (2) 41.8% · (3) 90.0% · (4) 80.0%",
+    "(1) 57.1% · (2) 58.2% · (3) 50.0% · (4) 63.3%"
+   ],
+   "correct_index": 1,
+   "explanation": "① لكمية الكاشف $n$: للألكين معامل 1 وللدايين 2. (1) $n = 0.2722/24.5 = 0.0111$؛ $84a + 98b = 1.00$ ⇒ الهكسين 57.1%. (2) $n = 9.70/160 = 0.0606$ ⇒ الأوكتين 58.2%. ② (3) $n(\\text{Br}_2) = 2.5183/159.8 = 0.01576$: $2a + b = n$، $68a + 70b = 1.0000$ ⇒ $a = 0.00143$ ⇒ الأيزوبرين 10.0%. ③ (4) $n(\\text{Cl}_2) = 0.6895/22.41 = 0.03077$: $2a + b = n$، $54a + 84b = 2.0000$ ⇒ البيوتاديين 20.0%.",
+   "distractor_notes": [
+    "هذه النسب الكتلية لا المولية.",
+    "",
+    "أُعطيت نسبة المكوّن الثاني بدل الأول.",
+    "في (3) و(4) أُخذ الدايين يضيف جزيئًا واحدًا كالألكين، فلم يكن لـ (3) حل معقول."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 359, 365"
+  },
+  {
+   "stem": "مخاليط من مركّبين لهما في الجزيء العدد نفسه من ذرات الكربون أو الهيدروجين: (1) احتراق 1.53 g من الهكسان الحلقي والهكسانون الحلقي أعطى 2.50 dm³ من CO₂ (قياسية). (2) احتراق 1.46 g من الهكسان والهبتين أعطى 2.00 g من الماء. (3) احتراق 1.55 g من الهكسان الحلقي والبنزين أعطى 1.55 g من الماء. ما النسبة الكتلية للمكوّن الأول في كل خليط؟\n\nTwo-component mixtures whose molecules contain the same number of carbon or hydrogen atoms: (1) burning 1.53 g cyclohexane–cyclohexanone gave 2.50 dm³ CO₂ (standard). (2) Burning 1.46 g hexane–heptene gave 2.00 g water. (3) Burning 1.55 g cyclohexane–benzene gave 1.55 g water. What is the w/w% of the first component in each mixture?",
+   "options": [
+    "(1) 46.4% · (2) 53.1% · (3) 48.1%",
+    "(1) 57.4% · (2) 50.2% · (3) 50.0%",
+    "(1) 53.6% · (2) 46.9% · (3) 51.9%",
+    "(1) 53.6% · (2) 50.2% · (3) 51.9%"
+   ],
+   "correct_index": 2,
+   "explanation": "① (1) كلاهما C₆ ⇒ $n = 0.1020/6 = 0.0170$؛ $84a + 98b = 1.53$ ⇒ الهكسان الحلقي $a = 0.00976$ ⇒ 53.6%. ② (2) C₆H₁₄ وC₇H₁₄ يعطيان 7 H₂O ⇒ $n = 0.1111/7 = 0.0159$ ⇒ الهكسان 46.9%. ③ (3) $6a + 3b = 1.55/18 = 0.0861$ و$84a + 78b = 1.55$ ⇒ $a = b = 0.00957$ ⇒ الهكسان الحلقي 51.9%.",
+   "distractor_notes": [
+    "أُعطيت نسبة المكوّن الثاني بدل الأول.",
+    "هذه النسب المولية لا الكتلية.",
+    "",
+    "في (2) أُعطيت النسبة المولية بدل الكتلية."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 360, 364-B"
+  },
+  {
+   "stem": "(1) 1.00 g إيثانول–بروبانول يطلق 203.7 cm³ من H₂ مع الصوديوم (عادية). (2) 3.00 g رايبوز–جلوكوز يرسّب 3.93 g من الفضة. (3) 2.08 g من ألدهيدين متتاليين في السلسلة المتجانسة يرسّب 8.64 g من الفضة. (4) 1.00 g من كحولين أحاديين مشبعين متتاليين يطلق 224.1 cm³ من H₂ (عادية). ما تركيب كل خليط بالمول؟\n\n(1) 1.00 g ethanol–propanol evolves 203.7 cm³ H₂ with sodium (normal). (2) 3.00 g ribose–glucose precipitates 3.93 g silver. (3) 2.08 g of two consecutive aldehydes in the homologous series precipitates 8.64 g silver. (4) 1.00 g of two consecutive saturated monatomic alcohols evolves 224.1 cm³ H₂ (normal). What is the n/n% composition of each mixture?",
+   "options": [
+    "(1) EtOH 29.8% · (2) ribose 45.8% · (3) CH₃CHO 36.3% · C₂H₅CHO · (4) EtOH 65.7% · PrOH",
+    "(1) EtOH 64.3% · (2) ribose 49.6% · (3) CH₃CHO 57.1% · C₂H₅CHO · (4) EtOH 28.6% · PrOH",
+    "(1) EtOH 35.7% · (2) ribose 50.4% · (3) CH₃CHO 42.9% · C₂H₅CHO · (4) EtOH 71.4% · PrOH",
+    "(1) EtOH 35.7% · (2) ribose 50.4% · (3) HCHO 50.0% · CH₃CHO · (4) EtOH 71.4% · PrOH"
+   ],
+   "correct_index": 2,
+   "explanation": "① (1) H₂ $= 0.009090$ ⇒ الكحولات $0.01818$ mol؛ $46a + 60b = 1.00$ ⇒ الإيثانول 35.7%. (2) Ag $= 0.03639$ ⇒ السكّران $0.0182$ ⇒ الرايبوز 50.4%. ② (3) Ag 0.0800 ⇒ 0.0400 mol ⇒ $\\bar{M} = 52$ ⇒ إيثانال (44) وبروبانال (58)؛ (مع الميثانال لا حل موجب). (4) H₂ 0.0100 ⇒ 0.0200 mol ⇒ $\\bar{M} = 50$ ⇒ إيثانول وبروبانول. ③ حل المعادلتين: (3) الإيثانال 42.9%؛ (4) الإيثانول 71.4%.",
+   "distractor_notes": [
+    "هذه النسب الكتلية لا المولية.",
+    "بُدّل المكوّنان في كل خليط.",
+    "",
+    "في (3) افتُرض أن $\\bar{M} = 2.08/0.08 = 26$ (Ag واحد لكل ألدهيد)، فاختير الميثانال والإيثانال."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 361, 363"
+  },
+  {
+   "stem": "(1) أُحرق 474.0 mg من خليط الهكسان الحلقي وثنائي بروبيل الإيثر في 2.000 dm³ من الأكسجين (قياسية)، وبعد إزالة الماء وتمرير الغاز في KOH بقي 0.898 dm³ من الأكسجين. (2) أُحرق 405.0 mg من خليط البنزين وإيثيل أيزوبروبيل الإيثر في 1.500 dm³ من الأكسجين، فبقي 581.3 cm³. ما التركيب المولي لكل خليط؟\n\n(1) 474.0 mg of a cyclohexane–dipropyl ether mixture was burned in 2.000 dm³ oxygen (standard); after removing the water and passing the gas through KOH, 0.898 dm³ oxygen remained. (2) 405.0 mg of a benzene–ethyl isopropyl ether mixture was burned in 1.500 dm³ oxygen and 581.3 cm³ remained. What is the n/n% composition of each mixture?",
+   "options": [
+    "(1) C₆H₁₂ 39.8% · C₆H₁₄O 60.2% · (2) C₆H₆ 70.0% · C₅H₁₂O 30.0%",
+    "(1) C₆H₁₂ 35.2% · C₆H₁₄O 64.8% · (2) C₆H₆ 67.4% · C₅H₁₂O 32.6%",
+    "(1) C₆H₁₂ 60.2% · C₆H₁₄O 39.8% · (2) C₆H₆ 30.0% · C₅H₁₂O 70.0%",
+    "(1) C₆H₁₂ 50.0% · C₆H₁₄O 50.0% · (2) C₆H₆ 50.0% · C₅H₁₂O 50.0%"
+   ],
+   "correct_index": 0,
+   "explanation": "① المكوّنان في كل خليط يحتاجان الأكسجين نفسه لكل مول: (1) C₆H₁₂ وC₆H₁₄O كلاهما 9 O₂؛ (2) C₆H₆ وC₅H₁₂O كلاهما 7.5 O₂. ② (1) المستهلك $2.000 - 0.898 = 1.102\\ \\text{dm}^3 = 0.04498$ ⇒ $n = 0.004998$؛ $84a + 102b = 0.4740$ ⇒ C₆H₁₂ 39.8%. ③ (2) المستهلك 0.9187 dm³ ⇒ $n = 0.005000$؛ $78a + 88b = 0.4050$ ⇒ C₆H₆ 70.0%.",
+   "distractor_notes": [
+    "",
+    "هذه النسب الكتلية لا المولية.",
+    "بُدّل المكوّنان.",
+    "افتُرض أن تساوي الأكسجين اللازم لكل مول يعني تساوي الكميتين؛ هو يعطي مجموع الكميات فقط."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 362"
+  },
+  {
+   "stem": "(1) الاحتراق التام لـ 206.0 mg من الميثانول والإيثانول أعطى 542.0 mg من الماء وCO₂ معًا. (2) الاحتراق التام لـ 0.5960 g من ثنائي إيثيل الإيثر والأسيتون أعطى 1.9400 g. (3) أُحرق 2.16 g من الإيثانول والميثانول في 5.0000 dm³ من O₂ (قياسية)، وبقي بعد KOH ‏1.693 dm³ من غاز جاف. (4) أُحرق 2.42 g من ثنائي إيثيل الإيثر والهكسان الحلقي في 7.000 dm³ من O₂، وبقي 1.120 dm³. ما النسبة المولية للمكوّن الأول في كل خليط؟\n\n(1) Complete combustion of 206.0 mg methanol–ethanol gave 542.0 mg water and CO₂ in total. (2) Complete combustion of 0.5960 g diethyl ether–acetone gave 1.9400 g. (3) 2.16 g ethanol–methanol was burned in 5.0000 dm³ O₂ (standard); after KOH 1.693 dm³ anhydrous gas remained. (4) 2.42 g diethyl ether–cyclohexane was burned in 7.000 dm³ O₂ and 1.120 dm³ remained. What is the n/n% of the first-named component in each mixture?",
+   "options": [
+    "(1) CH₃OH 83.3% · (2) Et₂O 10.0% · (3) EtOH 85.1% · (4) Et₂O 33.3%",
+    "(1) CH₃OH 16.7% · (2) Et₂O 90.0% · (3) EtOH 20.1% · (4) Et₂O 66.7%",
+    "(1) CH₃OH 83.3% · (2) Et₂O 10.0% · (3) EtOH 79.9% · (4) Et₂O 33.3%",
+    "(1) CH₃OH 77.7% · (2) Et₂O 12.4% · (3) EtOH 85.1% · (4) Et₂O 30.6%"
+   ],
+   "correct_index": 2,
+   "explanation": "① (1) لكل مول: CH₃OH → 80 g نواتج، C₂H₅OH → 142 g: $32a + 46b = 0.206$، $80a + 142b = 0.542$ ⇒ $a = 0.00500$، $b = 0.00100$. (2) Et₂O → 266 g، الأسيتون → 186 g ⇒ $a = 0.00100$، $b = 0.00900$. ② (3) O₂ المستهلك $= (5.000 - 1.693)/24.5 = 0.1350$: $3a + 1.5b$ ⇒ $a = 0.0400$، $b = 0.0100$. ③ (4) المستهلك $5.880/24.5 = 0.2400$: $6a + 9b$، $74a + 84b = 2.42$ ⇒ $a = 0.0100$، $b = 0.0200$.",
+   "distractor_notes": [
+    "في (3) أُعطيت النسبة الكتلية للإيثانول بدل المولية.",
+    "أُعطيت نسبة المكوّن الثاني.",
+    "",
+    "هذه النسب الكتلية لا المولية."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 366–367"
+  },
+  {
+   "stem": "بعد الاحتراق التام: (1) لخليط الهبتان والأوكتان كمية الماء 1.135 ضعف كمية CO₂. (2) لخليط البنزين والهكسان الحلقي كمية CO₂ ‏1.55 ضعف كمية الماء. (3) لخليط الميثانول والإيثانول كمية الماء 1.825 ضعف كمية CO₂. ما النسبة المولية للمكوّن الأول في كل خليط؟\n\nAfter complete combustion: (1) for a heptane–octane mixture the amount of water is 1.135 times that of CO₂; (2) for a benzene–cyclohexane mixture the amount of CO₂ is 1.55 times that of water; (3) for a methanol–ethanol mixture the amount of water is 1.825 times that of CO₂. What is the n/n% of the first-named component in each mixture?",
+   "options": [
+    "(1) C₇H₁₆ 59.3% · (2) C₆H₆ 71.0% · (3) CH₃OH 78.8%",
+    "(1) C₇H₁₆ 40.7% · (2) C₆H₆ 29.0% · (3) CH₃OH 21.2%",
+    "(1) C₇H₁₆ 56.1% · (2) C₆H₆ 69.4% · (3) CH₃OH 72.1%",
+    "(1) C₇H₁₆ 50.0% · (2) C₆H₆ 71.0% · (3) CH₃OH 78.8%"
+   ],
+   "correct_index": 0,
+   "explanation": "① (1) $(8a + 9b) = 1.135(7a + 8b)$ ⇒ $0.055a = 0.08b$ ⇒ $a/b = 1.45$. ② (2) CO₂ $6(a + b)$، H₂O $3a + 6b$: $6a + 6b = 1.55(3a + 6b)$ ⇒ $1.35a = 3.3b$ ⇒ $a/b = 2.44$. ③ (3) H₂O $2a + 3b$، CO₂ $a + 2b$: $0.175a = 0.65b$ ⇒ $a/b = 3.71$.",
+   "distractor_notes": [
+    "",
+    "أُعطيت نسبة المكوّن الثاني.",
+    "هذه النسب الكتلية لا المولية.",
+    "في (1) قُرّبت النسبة 1.135 إلى $(n + 1)/n$ لعدد كربون متوسط 7.5 دون الحل الدقيق؛ النتيجة حساسة للتقريب."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 368"
+  },
+  {
+   "stem": "يبيّن الشكل تحليل خليطين بالاحتراق (الحجوم في الظروف القياسية): (1) خليط أسيتون وإيثانول أُحرق في 500 cm³ من O₂: V₁ = 402.0 cm³ وV₂ = 132.5 cm³. (2) خليط بنزين وثنائي إيثيل الإيثر أُحرق في 6.000 dm³ من هواء فيه 20% O₂: V₁ = 5.804 dm³ وV₂ = 5.118 dm³. ما كتلة الخليط المحترق، وفائض الأكسجين، والتركيب المولي في كل حالة؟\n\nThe figure shows the combustion analysis of two mixtures (volumes in standard state): (1) an acetone–ethanol mixture burned in 500 cm³ O₂: V₁ = 402.0 cm³ and V₂ = 132.5 cm³. (2) A benzene–diethyl ether mixture burned in 6.000 dm³ air containing 20% O₂: V₁ = 5.804 dm³ and V₂ = 5.118 dm³. What mass of mixture was burned, what was the oxygen excess, and the n/n% composition in each case?",
+   "options": [
+    "(1) 0.220 g · 36.1% · acetone 75.0% · (2) 0.386 g · 36.1% · C₆H₆ 80.0%",
+    "(1) 0.220 g · 36.1% · acetone 25.0% · (2) 0.386 g · 36.1% · C₆H₆ 20.0%",
+    "(1) 0.220 g · 26.5% · acetone 75.0% · (2) 0.386 g · 26.5% · C₆H₆ 80.0%",
+    "(1) 0.220 g · 36.1% · acetone 75.0% · (2) 0.386 g · 0% · C₆H₆ 80.0%"
+   ],
+   "correct_index": 0,
+   "explanation": "① (1) CO₂ $= 402.0 - 132.5 = 269.5$، المستهلك $500 - 132.5 = 367.5$: الأسيتون (3 CO₂، 4 O₂) والإيثانول (2 CO₂، 3 O₂) ⇒ $a = 73.5$، $b = 24.5\\ \\text{cm}^3$ ⇒ 0.00300 و0.00100 mol ⇒ $0.174 + 0.046 = 0.220$ g؛ الفائض $132.5/367.5 = 36.1\\%$. ② (2) N₂ 4.800 وO₂ 1.200؛ CO₂ $= 0.686$، O₂ المتبقي $5.118 - 4.800 = 0.318$ ⇒ المستهلك 0.882. ③ البنزين (6 CO₂، 7.5 O₂) والإيثر (4 CO₂، 6 O₂) ⇒ $a = 0.098$، $b = 0.0245\\ \\text{dm}^3$ ⇒ 0.00400 و0.00100 mol ⇒ 0.386 g؛ الفائض $0.318/0.882 = 36.1\\%$. (369 و370-B تُحل بالطريقة نفسها: 369-A هكسان 25%، 369-B ميثانول 62.5%، 370-B أسيتون 60%.)",
+   "distractor_notes": [
+    "",
+    "بُدّل المكوّنان.",
+    "نُسب الأكسجين المتبقي إلى المُدخل بدل المستهلك.",
+    "في (2) عُدّ الحجم المتبقي V₂ نيتروجينًا كله فأُهمل الأكسجين الفائض."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 369–370",
+   "images": [
+    {
+     "src": "qimg/nasmo/4-03-combustion-analysis.png",
+     "alt": "مخطط: الخليط مع الأكسجين أو الهواء يُحرق ويُكثف الماء فيبقى V1 من CO2 والأكسجين (والنيتروجين)، ثم يمر في KOH فيبقى V2 من الأكسجين (والنيتروجين)"
+    }
+   ]
+  }
+ ]
+}
