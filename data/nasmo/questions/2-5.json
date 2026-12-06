@@ -1,0 +1,343 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "مخاليط الغازات العضوية 1"
+ },
+ "questions": [
+  {
+   "stem": "يعاير مهندس موقدين: الأول يحرق خليط البروبان والإيثان ويحتاج احتراقه التام إلى أربعة أضعاف حجمه من الأكسجين، والثاني يحرق خليط الإيثين والإيثان ويحتاج إلى 3.2 ضعف حجمه من الأكسجين (الحجوم في الظروف نفسها). ما نسبة البروبان في الخليط الأول، وما نسبة الإيثين في الخليط الثاني؟\n\nAn engineer calibrates two burners: the first burns a propane–ethane mixture needing four times its volume of oxygen for complete combustion; the second burns an ethene–ethane mixture needing 3.2 times its volume of oxygen (volumes in the same state). What is the percentage of propane in the first mixture and of ethene in the second?",
+   "options": [
+    "C₃H₈ 33.3% · C₂H₄ 60.0%",
+    "C₃H₈ 33.3% · C₂H₄ 20.0%",
+    "C₃H₈ 50.0% · C₂H₄ 60.0%",
+    "C₃H₈ 66.7% · C₂H₄ 40.0%"
+   ],
+   "correct_index": 0,
+   "explanation": "① الحاجة إلى O₂ لكل جزيء: C₃H₈ 5، C₂H₆ 3.5، C₂H₄ 3. ② الخليط 1: $5x + 3.5(1 - x) = 4$ ⇒ $x = 0.5/1.5 = 0.333$. ③ الخليط 2: $3y + 3.5(1 - y) = 3.2$ ⇒ $y = 0.3/0.5 = 0.600$.",
+   "distractor_notes": [
+    "",
+    "أُخذ الإيثين يحتاج 2 O₂ لكل جزيء (والصحيح C₂H₄ + 3 O₂ → 2 CO₂ + 2 H₂O).",
+    "أُخذ الإيثان يحتاج 3 O₂ (بدل 3.5).",
+    "بُدّل المكوّنان (حُسبت نسبة الإيثان في الحالتين)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 224-AB"
+  },
+  {
+   "stem": "يقيس جهاز تحليل في محطة غاز كمية CO₂ الناتجة من احتراق خليط البروبان والميثان، فيجدها 1.8 ضعف كمية الخليط المحترق. وفي سجلّ المحطة أن كثافة الخليط لم تُقَس ذلك اليوم. ما التركيب الحجمي للخليط، وما كتلته المولية المتوسطة؟\n\nAn analyser at a gas station measures the CO₂ formed by burning a propane–methane mixture and finds it is 1.8 times the amount of mixture burned. The station log notes that the density of the mixture was not measured that day. What is the percentage by volume composition of the mixture, and its average molar mass?",
+   "options": [
+    "C₃H₈ 26.7% · CH₄ 73.3% · 23.5 g/mol",
+    "C₃H₈ 40.0% · CH₄ 60.0% · 27.2 g/mol",
+    "C₃H₈ 40.0% · CH₄ 60.0% · 30.0 g/mol",
+    "C₃H₈ 60.0% · CH₄ 40.0% · 32.8 g/mol"
+   ],
+   "correct_index": 1,
+   "explanation": "① كل جزيء C₃H₈ يعطي 3 CO₂ وكل جزيء CH₄ يعطي 1 CO₂. ② $3x + (1 - x) = 1.8$ ⇒ $x(\\text{C}_3\\text{H}_8) = 0.8/2 = 0.400$. ③ $\\bar{M} = 0.400\\times44 + 0.600\\times16 = 27.2\\ \\text{g/mol}$.",
+   "distractor_notes": [
+    "قُسم الفرق 0.8 على 3 (ذرات C في البروبان) بدل 3 − 1 = 2.",
+    "",
+    "أُخذ المتوسط البسيط (44 + 16)/2.",
+    "بُدّل المكوّنان."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 224-C"
+  },
+  {
+   "stem": "في مختبر لمراقبة جودة الوقود يُقاس ناتجا الاحتراق لخليطين: (1) خليط الإيثان والميثان كانت فيه كمية الماء 1.6 ضعف كمية CO₂، (2) خليط البروبان والبيوتان كانت فيه كمية الماء 1.30 ضعف كمية CO₂. ما نسبة الإيثان في الأول، ونسبة البيوتان في الثاني؟\n\nIn a fuel quality-control laboratory the combustion products of two mixtures are measured: (1) for an ethane–methane mixture the amount of water was 1.6 times that of CO₂; (2) for a propane–butane mixture the amount of water was 1.30 times that of CO₂. What is the percentage of ethane in the first and of butane in the second?",
+   "options": [
+    "C₂H₆ 33.3% · C₄H₁₀ 66.7%",
+    "C₂H₆ 66.7% · C₄H₁₀ 33.3%",
+    "C₂H₆ 66.7% · C₄H₁₀ 50.0%",
+    "C₂H₆ 78.9% · C₄H₁₀ 39.7%"
+   ],
+   "correct_index": 1,
+   "explanation": "① النواتج لكل جزيء: CH₄ (1 CO₂، 2 H₂O)، C₂H₆ (2، 3)، C₃H₈ (3، 4)، C₄H₁₀ (4، 5). ② (1): $3e + 2(1 - e) = 1.6[2e + (1 - e)]$ ⇒ $2 + e = 1.6 + 1.6e$ ⇒ $e = 0.667$. ③ (2): $5b + 4(1 - b) = 1.30[4b + 3(1 - b)]$ ⇒ $4 + b = 3.9 + 1.3b$ ⇒ $b = 0.333$.",
+   "distractor_notes": [
+    "بُدّل المكوّنان في الخليطين.",
+    "",
+    "عومل البيوتان كأنه يعطي 4 CO₂ و5 H₂O والبروبان 3 و4، لكن كُتبت المعادلة $4b + 3(1 - b)$ للماء بدل CO₂.",
+    "حُسبت النسبة بالكتلة بدل النسبة بالحجم المطلوبة."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 225"
+  },
+  {
+   "stem": "في مختبر لتحليل الغاز الطبيعي خُلط 10.0 cm³ من خليط الميثان والإيثان مع فائض من الأكسجين وأُشعل. بعد تكثيف الماء والعودة إلى الظروف الأصلية كان حجم الغاز 20.0 cm³، ونقص بمقدار 16.0 cm³ عند تمريره في محلول KOH. ما نسبة الإيثان في الخليط، وما النسبة المئوية لفائض الأكسجين؟\n\nIn a natural-gas analysis laboratory 10.0 cm³ of a methane–ethane mixture was mixed with excess oxygen and ignited. After condensing the water and returning to the original state the gas was 20.0 cm³, and it decreased by 16.0 cm³ when passed through KOH solution. What is the percentage of ethane in the mixture, and the percentage of oxygen excess?",
+   "options": [
+    "C₂H₆ 40.0% · 15.4%",
+    "C₂H₆ 60.0% · 13.8%",
+    "C₂H₆ 60.0% · 12.1%",
+    "C₂H₆ 60.0% · 20.0%"
+   ],
+   "correct_index": 1,
+   "explanation": "① محلول KOH يمتص CO₂ فقط، فالنقص في الحجم = حجم CO₂، والمتبقي بعده هو الأكسجين (أو الهواء) الفائض. $V(\\text{CO}_2) = 16.0$ والأكسجين المتبقي $4.0\\ \\text{cm}^3$. ② $a + b = 10.0$ و$a + 2b = 16.0$ ⇒ $b(\\text{C}_2\\text{H}_6) = 6.0$ و$a(\\text{CH}_4) = 4.0\\ \\text{cm}^3$. ③ O₂ المستهلك $= 4.0\\times2 + 6.0\\times3.5 = 29\\ \\text{cm}^3$، فالفائض $= 4.0/29 = 13.8\\%$.",
+   "distractor_notes": [
+    "بُدّل الميثان والإيثان.",
+    "",
+    "نُسب الفائض إلى الأكسجين المُدخل بدل المستهلك.",
+    "عُدّ حجم الأكسجين المتبقي (4.0 cm³) نسبةً من الغاز الجاف (20.0 cm³) فائضًا."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 226-A"
+  },
+  {
+   "stem": "حُلّل 20.0 cm³ من غاز بروبان–بيوتان بمزجه مع فائض من الأكسجين وإشعاله. بعد تكثيف الماء والعودة إلى الظروف الأصلية كان حجم الغاز 70.0 cm³، وصار 6.0 cm³ بعد تمريره في محلول KOH. ما التركيب الحجمي للخليط، وما النسبة المئوية لفائض الأكسجين؟\n\n20.0 cm³ of a propane–butane gas was analysed by mixing with excess oxygen and igniting. After condensing the water and returning to the original state the gas was 70.0 cm³, and 6.0 cm³ after passing through KOH solution. What is the percentage by volume composition of the mixture, and the percentage of oxygen excess?",
+   "options": [
+    "C₃H₈ 20.0% · C₄H₁₀ 80.0% · 4.84%",
+    "C₃H₈ 80.0% · C₄H₁₀ 20.0% · 5.66%",
+    "C₃H₈ 80.0% · C₄H₁₀ 20.0% · 5.36%",
+    "C₃H₈ 80.0% · C₄H₁₀ 20.0% · 8.57%"
+   ],
+   "correct_index": 1,
+   "explanation": "① محلول KOH يمتص CO₂ فقط، فالنقص في الحجم = حجم CO₂، والمتبقي بعده هو الأكسجين (أو الهواء) الفائض. $V(\\text{CO}_2) = 70.0 - 6.0 = 64.0\\ \\text{cm}^3$. ② $p + b = 20.0$ و$3p + 4b = 64.0$ ⇒ $b = 4.0$ و$p = 16.0\\ \\text{cm}^3$. ③ O₂ المستهلك $= 16.0\\times5 + 4.0\\times6.5 = 106\\ \\text{cm}^3$، فالفائض $= 6.0/106 = 5.66\\%$.",
+   "distractor_notes": [
+    "بُدّل البروبان والبيوتان.",
+    "",
+    "نُسب الفائض إلى الأكسجين المُدخل بدل المستهلك.",
+    "عُدّت نسبة الأكسجين في الغاز الجاف فائضًا."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 226-B"
+  },
+  {
+   "stem": "في مصنع للبوليمرات خُلط 10.0 cm³ من خليط البروبان والبروبين مع 60.0 cm³ من الأكسجين وأُشعل. بعد تكثيف الماء والعودة إلى الظروف الأصلية بقي 41.0 cm³ من الغاز. ما نسبة البروبين في الخليط، وما النسبة المئوية لفائض الأكسجين؟\n\nIn a polymer plant 10.0 cm³ of a propane–propene mixture was mixed with 60.0 cm³ oxygen and ignited. After condensing the water and returning to the original state 41.0 cm³ of gas remained. What is the percentage of propene in the mixture, and the percentage of oxygen excess?",
+   "options": [
+    "C₃H₆ 20.0% · 22.4%",
+    "C₃H₆ 20.0% · 18.3%",
+    "C₃H₆ 50.0% · 26.3%",
+    "C₃H₆ 80.0% · 22.4%"
+   ],
+   "correct_index": 0,
+   "explanation": "① الغازان فيهما 3 ذرات C، فـ $V(\\text{CO}_2) = 3\\times10.0 = 30.0$، والأكسجين المتبقي $41.0 - 30.0 = 11.0\\ \\text{cm}^3$. ② O₂ المستهلك $= 60.0 - 11.0 = 49.0 = 5p + 4.5q$ مع $p + q = 10.0$ (C₃H₆ + 4.5 O₂ → 3 CO₂ + 3 H₂O). ③ $0.5p = 4.0$ ⇒ $p = 8.0$ و$q = 2.0\\ \\text{cm}^3$؛ الفائض $= 11.0/49.0 = 22.4\\%$.",
+   "distractor_notes": [
+    "",
+    "نُسب الفائض إلى الأكسجين المُدخل بدل المستهلك.",
+    "افتُرض خليط متساوٍ دون استعمال حجم الغاز المتبقي.",
+    "حُسبت نسبة البروبان بدل البروبين."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 227-A"
+  },
+  {
+   "stem": "في ورشة لحام يُحلَّل غاز مكوّن من الإيثان والأسيتيلين: خُلط 20.0 cm³ منه مع 100.0 cm³ من الأكسجين وأُشعل، فبقي بعد تكثيف الماء 84.0 cm³ (في الظروف الأصلية). ما نسبة الأسيتيلين في الخليط، وما النسبة المئوية لفائض الأكسجين؟\n\nIn a welding workshop a gas of ethane and acetylene is analysed: 20.0 cm³ of it was mixed with 100.0 cm³ oxygen and ignited; 84.0 cm³ remained after condensing the water (original state). What is the percentage of acetylene in the mixture, and the percentage of oxygen excess?",
+   "options": [
+    "C₂H₂ 30.0% · 78.6%",
+    "C₂H₂ 46.7% · 78.6%",
+    "C₂H₂ 70.0% · 78.6%",
+    "C₂H₂ 70.0% · 44.0%"
+   ],
+   "correct_index": 2,
+   "explanation": "① كل جزيء من الغازين فيه ذرتا C، فـ $V(\\text{CO}_2) = 40.0$، والأكسجين المتبقي $84.0 - 40.0 = 44.0\\ \\text{cm}^3$. ② O₂ المستهلك $= 56.0 = 3.5e + 2.5a$ مع $e + a = 20.0$ (C₂H₂ + 2.5 O₂ → 2 CO₂ + H₂O). ③ $e = 6.0$ و$a = 14.0\\ \\text{cm}^3$؛ الفائض $= 44.0/56.0 = 78.6\\%$.",
+   "distractor_notes": [
+    "حُسبت نسبة الإيثان بدل الأسيتيلين.",
+    "أُخذ الأسيتيلين يحتاج 2 O₂ لكل جزيء (والصحيح 2.5).",
+    "",
+    "نُسب الفائض إلى الأكسجين المُدخل (100.0) بدل المستهلك."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 227-B"
+  },
+  {
+   "stem": "يحلّل مختبر غاز مخلّفات مصنع يحتوي CO والميثان والأسيتيلين. يبيّن الشكل خطوات التجربة ونتائجها (الحجوم في الظروف الأصلية). ما التركيب الحجمي للخليط، وما النسبة المئوية لفائض الأكسجين؟\n\nA laboratory analyses a plant off-gas containing CO, methane and acetylene. The figure shows the steps and results of the experiment (volumes in the original state). What is the percentage by volume composition of the mixture, and the percentage of oxygen excess?",
+   "options": [
+    "CO 5.0% · CH₄ 80.0% · C₂H₂ 15.0% · 50.0%",
+    "CO 0% · CH₄ 85.0% · C₂H₂ 15.0% · 48.2%",
+    "CO 80.0% · CH₄ 5.0% · C₂H₂ 15.0% · 50.0%",
+    "CO 5.0% · CH₄ 80.0% · C₂H₂ 15.0% · 33.3%"
+   ],
+   "correct_index": 0,
+   "explanation": "① محلول KOH يمتص CO₂ فقط، فالنقص في الحجم = حجم CO₂، والمتبقي بعده هو الأكسجين (أو الهواء) الفائض. $V(\\text{CO}_2) = 23\\ \\text{cm}^3$، والأكسجين المتبقي $43.0 - 23 = 20.0$، فالمستهلك $40.0\\ \\text{cm}^3$. ② الحجم: $a + b + c = 20.0$؛ الكربون: $a + b + 2c = 23$ ⇒ $c(\\text{C}_2\\text{H}_2) = 3.0$. ③ الأكسجين: $0.5a + 2b + 2.5\\times3.0 = 40.0$ مع $a + b = 17.0$ ⇒ $1.5a = 1.5$ ⇒ $a(\\text{CO}) = 1.0$ و$b(\\text{CH}_4) = 16.0$. ④ الفائض $= 20.0/40.0 = 50.0\\%$.",
+   "distractor_notes": [
+    "",
+    "أُهملت معادلة الأكسجين، واكتُفي بمعادلتي الحجم والكربون مع إهمال CO.",
+    "بُدّل CO وCH₄ عند حل المعادلات.",
+    "نُسب الفائض إلى الأكسجين المُدخل (60.0) بدل المستهلك (40.0)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 228-A",
+   "images": [
+    {
+     "src": "qimg/nasmo/2-05-eudiometer-co-ch4-c2h2.png",
+     "alt": "مخطط ثلاث مراحل: 20.0 cm³ من خليط CO وCH₄ وC₂H₂ مع 60.0 cm³ من O₂، ثم بعد الإشعال وتكثيف الماء 43.0 cm³، ثم نقص 23 cm³ بعد التمرير في KOH"
+    }
+   ]
+  },
+  {
+   "stem": "حُلّل 15.0 cm³ من غاز يحتوي الإيثان والميثان والأسيتيلين بمزجه مع 60.0 cm³ من الأكسجين وإشعاله. يبيّن الجدول الحجوم المقيسة في الظروف الأصلية. ما نسبة الميثان في الخليط، وما النسبة المئوية لفائض الأكسجين؟\n\n15.0 cm³ of a gas containing ethane, methane and acetylene was analysed by mixing with 60.0 cm³ oxygen and igniting. The table gives the volumes measured in the original state. What is the percentage of methane in the mixture, and the percentage of oxygen excess?",
+   "options": [
+    "CH₄ 46.7% · 51.9%",
+    "CH₄ 53.3% · 51.9%",
+    "CH₄ 53.3% · 34.2%",
+    "CH₄ 63.3% · 57.9%"
+   ],
+   "correct_index": 1,
+   "explanation": "① محلول KOH يمتص CO₂ فقط، فالنقص في الحجم = حجم CO₂، والمتبقي بعده هو الأكسجين (أو الهواء) الفائض. $V(\\text{CO}_2) = 42.5 - 20.5 = 22.0$، والأكسجين المتبقي 20.5، فالمستهلك $39.5\\ \\text{cm}^3$. ② الحجم: $e + m + a = 15.0$؛ الكربون: $2e + m + 2a = 22.0$ ⇒ $e + a = 7.0$ و$m(\\text{CH}_4) = 8.0\\ \\text{cm}^3$. ③ الأكسجين: $3.5e + 2\\times8.0 + 2.5a = 39.5$ ⇒ $e(\\text{C}_2\\text{H}_6) = 6.0$ و$a(\\text{C}_2\\text{H}_2) = 1.0$. ④ CH₄ $= 8.0/15.0 = 53.3%$، والفائض $= 20.5/39.5 = 51.9\\%$.",
+   "distractor_notes": [
+    "عُدّ مجموع الإيثان والأسيتيلين (7.0) حجمَ الميثان.",
+    "",
+    "نُسب الفائض إلى الأكسجين المُدخل.",
+    "بُدّل الحجمان: عُدّ المتبقي بعد KOH (20.5) حجمَ CO₂ والنقص (22.0) أكسجينًا فائضًا."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 228-B",
+   "stimulus": {
+    "headers": [
+     "المرحلة · Stage",
+     "الحجم · Volume (cm³)"
+    ],
+    "rows": [
+     [
+      "الخليط · mixture",
+      "15.0"
+     ],
+     [
+      "O₂ المضاف · O₂ added",
+      "60.0"
+     ],
+     [
+      "بعد الإشعال وتكثيف الماء · dry gas",
+      "42.5"
+     ],
+     [
+      "بعد KOH · after KOH",
+      "20.5"
+     ]
+    ]
+   }
+  },
+  {
+   "stem": "في مختبر بتروكيميائي خُلط 10.0 cm³ من خليط ألكانين متتاليين في السلسلة المتجانسة مع 50.0 cm³ من الأكسجين وأُشعل. بعد تكثيف الماء كان حجم الغاز 31.5 cm³، ونقص بمقدار 27.0 cm³ عند تمريره في KOH. يبيّن الجدول بيانات أول أربعة ألكانات. ما الغازان، وما تركيب الخليط؟\n\nIn a petrochemical laboratory 10.0 cm³ of a mixture of two consecutive alkanes of the homologous series was mixed with 50.0 cm³ oxygen and ignited. After condensing the water the gas was 31.5 cm³, decreasing by 27.0 cm³ when passed through KOH. The table gives data for the first four alkanes. Which two gases are they, and what is the composition of the mixture?",
+   "options": [
+    "C₂H₆ 30.0% · C₃H₈ 70.0%",
+    "CH₄ 15.0% · C₂H₆ 85.0%",
+    "C₃H₈ 30.0% · C₄H₁₀ 70.0%",
+    "C₂H₆ 70.0% · C₃H₈ 30.0%"
+   ],
+   "correct_index": 0,
+   "explanation": "① $V(\\text{CO}_2) = 27.0\\ \\text{cm}^3$، فمتوسط ذرات C $= 27.0/10.0 = 2.7$ ⇒ الغازان C₂H₆ وC₃H₈. ② $2e + 3p = 27.0$ و$e + p = 10.0$ ⇒ $p = 7.0$ و$e = 3.0\\ \\text{cm}^3$. ③ تحقُّق بالأكسجين: المستهلك $3.0\\times3.5 + 7.0\\times5 = 45.5$، والمتبقي $50.0 - 45.5 = 4.5 = 31.5 - 27.0$ ✓ (والفائض 9.89%).",
+   "distractor_notes": [
+    "",
+    "قُسم حجم CO₂ على 2×10.0 فحُسب متوسط ذرات الكربون 1.35 بدل 2.7.",
+    "استُعمل حجم الغاز الجاف (31.5) بدل نقص KOH (27.0) لحساب متوسط ذرات C.",
+    "بُدّل الغازان عند حل المعادلتين."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 229-A",
+   "stimulus": {
+    "headers": [
+     "الألكان · Alkane",
+     "CH₄",
+     "C₂H₆",
+     "C₃H₈",
+     "C₄H₁₀"
+    ],
+    "rows": [
+     [
+      "O₂ لكل جزيء · O₂ per molecule",
+      "2",
+      "3.5",
+      "5",
+      "6.5"
+     ],
+     [
+      "CO₂ لكل جزيء · CO₂ per molecule",
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     [
+      "درجة الغليان · b.p. (°C)",
+      "−162",
+      "−89",
+      "−42",
+      "−0.5"
+     ]
+    ]
+   }
+  },
+  {
+   "stem": "خُلط 25.0 cm³ من خليط ألكينين يحتوي أحدهما $n$ ذرة كربون والآخر $(n + 2)$ مع 150.0 cm³ من الأكسجين وأُشعل. بعد تكثيف الماء كان حجم الغاز 120.0 cm³، ونقص إلى النصف عند تمريره في KOH. ما الألكينان وتركيب الخليط، وما فائض الأكسجين؟\n\nA 25.0 cm³ mixture of two alkenes containing $n$ and $(n + 2)$ carbon atoms was mixed with 150.0 cm³ oxygen and ignited. After condensing the water the gas was 120.0 cm³, and it fell to half when passed through KOH. Which alkenes are they, what is the composition, and what is the oxygen excess?",
+   "options": [
+    "C₃H₆ 80.0% · C₅H₁₀ 20.0% · 66.7%",
+    "C₂H₄ 80.0% · C₄H₈ 20.0% · 40.0%",
+    "C₂H₄ 80.0% · C₄H₈ 20.0% · 66.7%",
+    "C₂H₄ 20.0% · C₄H₈ 80.0% · 66.7%"
+   ],
+   "correct_index": 2,
+   "explanation": "① $V(\\text{CO}_2) = 60.0$ والأكسجين المتبقي 60.0، فالمستهلك $90.0\\ \\text{cm}^3$. ② متوسط ذرات C $= 60.0/25.0 = 2.4$، ولأن أصغر ألكين C₂H₄ فالغازان C₂H₄ وC₄H₈. (تحقُّق: الألكين يحتاج $1.5n$ من O₂ و$1.5\\times2.4\\times25.0 = 90.0$ ✓) ③ $2x + 4(1 - x) = 2.4$ ⇒ $x(\\text{C}_2\\text{H}_4) = 0.80$. ④ الفائض $= 60.0/90.0 = 66.7\\%$.",
+   "distractor_notes": [
+    "افتُرض أن أصغر ألكين يبدأ بـ $n = 3$ دون حساب متوسط ذرات الكربون.",
+    "نُسب الفائض إلى الأكسجين المُدخل (150.0) بدل المستهلك (90.0).",
+    "",
+    "بُدّل الألكينان."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 229-B"
+  },
+  {
+   "stem": "خُلط 10.0 cm³ من خليط الإيثان والميثان مع 190.0 cm³ من الهواء (21% O₂) في الظروف نفسها وأُشعل. بعد تكثيف الماء كان حجم الغاز 175.5 cm³، ونقص بمقدار 19.0 cm³ عند تمريره في KOH. ما نسبة الإيثان في الخليط، وما النسبة المئوية لفائض الهواء؟\n\n10.0 cm³ of an ethane–methane mixture was mixed with 190.0 cm³ air (21% O₂) in the same state and ignited. After condensing the water the gas was 175.5 cm³, decreasing by 19.0 cm³ when passed through KOH. What is the percentage of ethane in the mixture, and the percentage of air excess?",
+   "options": [
+    "C₂H₆ 10.0% · 85.6%",
+    "C₂H₆ 90.0% · 19.1%",
+    "C₂H₆ 90.0% · 16.0%",
+    "C₂H₆ 90.0% · 3.65%"
+   ],
+   "correct_index": 1,
+   "explanation": "① $V(\\text{CO}_2) = 19.0$: $2e + m = 19.0$ و$e + m = 10.0$ ⇒ $e(\\text{C}_2\\text{H}_6) = 9.0$ و$m = 1.0\\ \\text{cm}^3$. ② O₂ اللازم $= 9.0\\times3.5 + 1.0\\times2 = 33.5$، والمُدخل $0.21\\times190.0 = 39.9\\ \\text{cm}^3$. ③ فائض الهواء $= 39.9/33.5 - 1 = 19.1\\%$. تحقُّق: $19.0 + 6.4 + 150.1 = 175.5$ ✓.",
+   "distractor_notes": [
+    "بُدّل الإيثان والميثان.",
+    "",
+    "نُسب الفائض إلى الهواء المُدخل بدل الهواء اللازم.",
+    "عُدّت نسبة الأكسجين المتبقي في الغاز الجاف فائضًا للهواء."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 230-A"
+  },
+  {
+   "stem": "في سخان منزلي يُخلط غاز بروبان–بيوتان مع ثلاثين ضعف حجمه من الهواء ويُحرق. بعد تكثيف الماء والعودة إلى الظروف الأصلية كان حجم الغاز 89.6% من حجم الخليط الأصلي (الغاز + الهواء)، ونقص بنسبة 12.3% عند تمريره في KOH. ما التركيب الحجمي للغاز، وما النسبة المئوية لفائض الهواء؟\n\nIn a domestic heater a propane–butane gas is mixed with 30 times its volume of air and burned. After condensing the water and returning to the original state the gas volume was 89.6% of the original mixture (gas + air), and it decreased by 12.3% when passed through KOH. What is the percentage by volume composition of the gas, and the percentage of air excess?",
+   "options": [
+    "C₃H₈ 41.6% · C₄H₁₀ 58.4% · 7.23%",
+    "C₃H₈ 58.4% · C₄H₁₀ 41.6% · 12.0%",
+    "C₃H₈ 58.4% · C₄H₁₀ 41.6% · 10.7%",
+    "C₃H₈ 69.4% · C₄H₁₀ 30.6% · 15.4%"
+   ],
+   "correct_index": 1,
+   "explanation": "① نأخذ 1 حجم غاز و30 هواء (المجموع 31): الغاز الجاف $0.896\\times31 = 27.78$، وCO₂ $= 0.123\\times27.78 = 3.416$. ② $3p + 4b = 3.416$ و$p + b = 1$ ⇒ $b(\\text{C}_4\\text{H}_{10}) = 0.416$ و$p = 0.584$. ③ O₂ اللازم $= 5\\times0.584 + 6.5\\times0.416 = 5.625$، والمُدخل $0.21\\times30 = 6.30$؛ فائض الهواء $= 6.30/5.625 - 1 = 12.0\\%$.",
+   "distractor_notes": [
+    "بُدّل البروبان والبيوتان.",
+    "",
+    "نُسب الفائض إلى الهواء المُدخل بدل اللازم.",
+    "أُخذ الخليط الأصلي 30 حجمًا (الهواء وحده) بدل 31 (الغاز + الهواء)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 230-B"
+  }
+ ]
+}
