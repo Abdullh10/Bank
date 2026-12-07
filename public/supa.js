@@ -306,6 +306,7 @@ export async function supaApi(path, { method = 'GET', body = {} } = {}) {
   if (p === '/admin/team/update') { await rpc('admin_update_staff', { p_id: body.id, p_name: body.name, p_role: body.role }); return { ok: true }; }
   // ---------- الملاحظات ولوحة المؤشرات ----------
   if (p === '/dashboard') return rpc('get_dashboard', { p_course: course });
+  if (p === '/dashboard/honors') return rpc('dashboard_honors', { p_course: course });
   // ---------- قياس الأثر ----------
   if (p === '/impact') return rpc('impact_list', { p_course: course });
   if (p === '/impact/surveys') return rpc('impact_survey_list');
