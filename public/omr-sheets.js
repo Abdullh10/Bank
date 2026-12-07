@@ -40,12 +40,16 @@ function answersGrid(L, exam, nOpts, sizes) {
     const first = c * rows + 1, last = Math.min(nItems, first + rows - 1);
     const maxOpts = Math.max(...Array.from({ length: last - first + 1 }, (_, k) => nOpts(first + k)));
     const g = L.itemGeom(first, nItems);
-    for (let j = 0; j < maxOpts; j++) parts.push(ct(g.bubbles[j][0], L.grid.headY, LETTERS[j], sizes.head, 'font-weight="700"'));
+    if (!L.lettersInside) for (let j = 0; j < maxOpts; j++) parts.push(ct(g.bubbles[j][0], L.grid.headY, LETTERS[j], sizes.head, 'font-weight="700"'));
   }
   for (let i = 1; i <= nItems; i++) {
     const g = L.itemGeom(i, nItems);
     parts.push(t(g.numX, g.y + sizes.num * 0.36, String(i), sizes.num, `text-anchor="end" font-weight="${i % 5 === 0 ? 800 : 500}"`));
-    for (let j = 0; j < nOpts(i); j++) parts.push(circle(...g.bubbles[j], L.bubbleR));
+    for (let j = 0; j < nOpts(i); j++) {
+      parts.push(circle(...g.bubbles[j], L.bubbleR));
+      // حرف البديل داخل الدائرة بلون رمادي فاتح: يرشد الطالب ولا يُحسب تظليلًا (القارئ يعاير الفارغ من الورقة نفسها)
+      if (L.lettersInside) parts.push(ct(g.bubbles[j][0], g.bubbles[j][1] + L.bubbleR * 0.36, LETTERS[j], L.bubbleR * 1.05, 'fill="#9a9a9a"'));
+    }
   }
   return parts;
 }

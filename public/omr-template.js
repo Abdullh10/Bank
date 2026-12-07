@@ -6,6 +6,8 @@
 //   3 = ITQ-OMR-Q-v3: ربع صفحة (105 × 148.5 مم) شخصية برمز QR، أربع أوراق في صفحة A4 تُقص على الخطوط، حتى 26 سؤالًا.
 //   5 = ITQ-OMR-H-v5: ورقة A4 بالعلامات والشريط نفسيهما لكن بدوائر أكبر ومسافات أوسع، تُطبع مصغّرة في نصف صفحة (طالبان في الصفحة)
 //       فتبقى دوائرها بعد التصغير قريبة من حجم دوائر A4 (حتى 54 سؤالًا في 3 أعمدة × 18).
+//   6 = ITQ-OMR-H-v6: نصف صفحة بدوائر أكبر (بحجم دوائر A4 على الورق) وحرف البديل داخل كل دائرة، ومجموعات من 5 أسئلة
+//       بينها فراغ (على نمط أوراق قياس وZipGrade)، حتى 51 سؤالًا (3 أعمدة × 17). الترويسة والرمز والنموذج كما في الإصدار 5.
 //   4 = ITQ-OMR-QU-v4: ربع صفحة موحدة: الأسئلة أعلاها، وشبكة اسم المستخدم أسفلها يمينًا، والنموذج أسفلها يسارًا، حتى 20 سؤالًا.
 // أي تغيير في المواضع = إصدار جديد، لا تعديل إصدار طُبعت به أوراق.
 // الإحداثيات من الزاوية العليا اليسرى للورقة (x يمينًا، y لأسفل)، والورقة رأسية.
@@ -52,7 +54,8 @@ function makeLayout(L) {
   L.columnsFor = n => Math.ceil(n / rowsFor(n));
   L.itemGeom = (i, n) => { // i من 1
     const rows = rowsFor(n), col = Math.floor((i - 1) / rows), row = (i - 1) % rows;
-    const right = grid.right - col * grid.colW, y = grid.y0 + row * grid.rowH;
+    // block/blockGap: فراغ إضافي بعد كل block صفوف (مجموعات من 5 أسئلة كأوراق قياس) يسهّل تتبع الصف على الطالب
+    const right = grid.right - col * grid.colW, y = grid.y0 + row * grid.rowH + (grid.block ? Math.floor(row / grid.block) * grid.blockGap : 0);
     return { col, row, y, right, numX: right - grid.numDx, bubbles: Array.from({ length: MAX_OPTIONS }, (_, j) => [right - grid.firstDx - j * grid.dx, y]) };
   };
   L.modelBubble = k => [L.model.right - (k - 1) * L.model.dx, L.model.y]; // k من 1
@@ -123,7 +126,7 @@ export const QUARTER_U = makeLayout({
 
 // نصف صفحة: تُطبع الورقة بمقياس ≈ 0.66 (مع هامش قص)، فالدوائر هنا أكبر بنحو مرة ونصف من A4 لتبقى مريحة للتظليل.
 // العلامات والشريط كما في A4 (مجموعة القراءة نفسها)، والإصدار في الشريط يحدد مواضع الدوائر.
-export const HALF = makeLayout({
+export const HALF_V5 = makeLayout({
   ...A4_BASE, version: 5, name: 'ITQ-OMR-H-v5',
   grid: { right: 196, colW: 60, y0: 116, rowH: 8.8, firstDx: 14, dx: 9.4, numDx: 5, headY: 107.5 },
   bubbleR: 3.1,
@@ -135,7 +138,19 @@ export const HALF = makeLayout({
   rowsFor: n => (n <= 12 ? Math.max(1, n) : Math.min(18, Math.max(10, Math.ceil(n / 3)))),
 });
 
-export const LAYOUTS = { 1: A4_V1, 2: A4_V2, 3: QUARTER, 4: QUARTER_U, 5: HALF };
+// القالب الحالي لنصف الصفحة: دوائر نصف قطرها 3.5 (≈ 2.3 مم على الورق، كدوائر A4) والحرف داخلها
+export const HALF = makeLayout({
+  ...HALF_V5, version: 6, name: 'ITQ-OMR-H-v6',
+  grid: { right: 196, colW: 62, y0: 116, rowH: 9, firstDx: 15, dx: 10.6, numDx: 5.5, headY: 107.5, block: 5, blockGap: 2.5 },
+  bubbleR: 3.5,
+  model: { ...HALF_V5.model, r: 3.5, dx: 11 },
+  lettersInside: true,
+  maxItems: 51,
+  // 15 سؤالًا أو أقل: عمود واحد؛ وإلا 10 صفوف على الأقل وحتى 17، في 3 أعمدة كحد أقصى
+  rowsFor: n => (n <= 15 ? Math.max(1, n) : Math.min(17, Math.max(10, Math.ceil(n / 3)))),
+});
+
+export const LAYOUTS = { 1: A4_V1, 2: A4_V2, 3: QUARTER, 4: QUARTER_U, 5: HALF_V5, 6: HALF };
 // القالب الحالي للطباعة: A4_V2 (والربع QUARTER عند اختياره)
 export const TEMPLATE = A4_V2.name;
 // مجموعات الهندسة التي يجربها القارئ: علامات وشريط كل مجموعة (الإصدار المقروء يحدد ترتيب الأسئلة)
