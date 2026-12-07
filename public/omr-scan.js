@@ -126,8 +126,8 @@ export async function mountScanner(root, { api, esc, toast, state, exam }) {
   // رموز الشريط المتوقعة لأوراق هذا الاختبار: الأوراق الشخصية الصادرة (قوالب 1–3) والموحدة (رقم 0، قوالب 1، 2، 4).
   // تتيح قراءة الشريط حتى لو غمضت خلايا قليلة منه، ولا تُقبل بها ورقة لا تطابق أحد هذه الرموز.
   const candidates = [
-    ...[1, 2, 4, 5].map(version => ({ version, examId: pkg.id, sheetId: 0 })),
-    ...[...sheetsById.keys()].flatMap(sheetId => [1, 2, 3, 5].map(version => ({ version, examId: pkg.id, sheetId }))),
+    ...[1, 2, 4, 5, 6].map(version => ({ version, examId: pkg.id, sheetId: 0 })),
+    ...[...sheetsById.keys()].flatMap(sheetId => [1, 2, 3, 5, 6].map(version => ({ version, examId: pkg.id, sheetId }))),
   ];
   const read = img => readSheet(img, { items: itemsFor, candidates });
   // جودة اللقطة قبل الإرسال: لقطة مهتزة أو قبل ضبط التركيز (حدة منخفضة) لا تُرسل أبدًا،

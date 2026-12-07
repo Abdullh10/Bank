@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readSheet, homography, project, BLANK, DOUBLE, AMBIGUOUS, rectify } from '../public/omr-engine.js';
-import { A4_V1, A4_V2, HALF, QUARTER, QUARTER_U, encodeStrip, decodeStrip, validCode, usernameOf, parseQr, qrText } from '../public/omr-template.js';
+import { A4_V1, A4_V2, HALF, HALF_V5, QUARTER, QUARTER_U, encodeStrip, decodeStrip, validCode, usernameOf, parseQr, qrText } from '../public/omr-template.js';
 
 // ---------- مولّد صورة ورقة ----------
 // marks: Map(موضع السؤال → [[رقم الدائرة من 1, شدة الرمادي], ...])
@@ -16,7 +16,11 @@ function sheetShapes({ examId, sheetId, nItems, nOpts = 4, marks = new Map(), mo
   const circle = (cx, cy, r, level) => { S.push({ ring: [cx, cy, r], v: 80 }); if (level != null) S.push({ disk: [cx, cy, r * 0.92], v: level }); };
   for (let i = 1; i <= nItems; i++) {
     const g = L.itemGeom(i, nItems), m = new Map(marks.get(i) || []);
-    g.bubbles.slice(0, nOpts).forEach(([x, y], j) => circle(x, y, L.bubbleR, m.get(j + 1)));
+    g.bubbles.slice(0, nOpts).forEach(([x, y], j) => {
+      // حرف البديل الرمادي داخل الدائرة (قوالب lettersInside): خط عمودي وقوس تقريبيان بلون #9a9a9a
+      if (L.lettersInside) { const r = L.bubbleR; S.push({ rect: [x - 0.12 * r, y - 0.4 * r, x + 0.12 * r, y + 0.35 * r], v: 154 }, { rect: [x - 0.35 * r, y + 0.2 * r, x + 0.35 * r, y + 0.36 * r], v: 154 }); }
+      circle(x, y, L.bubbleR, m.get(j + 1));
+    });
     // تظليل في موضع غير مطبوع
     for (const [k, lv] of m) if (k > nOpts) S.push({ disk: [g.bubbles[k - 1][0], g.bubbles[k - 1][1], L.bubbleR * 0.9], v: lv });
     S.push({ rect: [g.numX - 2, g.y - 1.2, g.numX, g.y + 1.2], v: 60 }); // رقم السؤال (تقريب)
@@ -297,29 +301,50 @@ test('مطابقة الشريط بالرموز المتوقعة: ورقة اخت
   assert.equal(r.ok, false);
 });
 
-test('نصف صفحة (الإصدار 5): دوائر أكبر، 54 سؤالًا في 3 أعمدة بمنظور ودوران', () => {
-  // كل الدوائر داخل الورقة وبعيدة عن الشريط والعلامات
-  for (const n of [1, 12, 20, 54]) for (let i = 1; i <= n; i++) for (const [x, y] of HALF.itemGeom(i, n).bubbles) {
-    assert.ok(x - HALF.bubbleR > 18 && x + HALF.bubbleR < 196 && y + HALF.bubbleR < 274 && y - HALF.bubbleR > HALF.model.y + HALF.model.r, `${n}/${i}`);
+test('نصف صفحة (الإصدار 6): دوائر كبيرة بحروف داخلها، 51 سؤالًا في 3 أعمدة بمنظور ودوران', () => {
+  // كل الدوائر داخل الورقة وبعيدة عن الشريط والعلامات وعن بعضها
+  for (const n of [1, 15, 16, 20, 51]) for (let i = 1; i <= n; i++) for (const [x, y] of HALF.itemGeom(i, n).bubbles) {
+    assert.ok(x - HALF.bubbleR > 8 && x + HALF.bubbleR < 196 && y + HALF.bubbleR < 274 && y - HALF.bubbleR > HALF.model.y + HALF.model.r, `${n}/${i}`);
   }
-  assert.ok(HALF.idBubble(4, 9)[1] + HALF.id.r < HALF.grid.headY - 3, 'شبكة الرقم فوق الأسئلة');
+  assert.ok(HALF.grid.rowH - 2 * HALF.bubbleR >= 1.8 && HALF.grid.dx - 2 * HALF.bubbleR >= 3, 'مسافة بين الدوائر');
+  assert.ok(HALF.idBubble(4, 9)[1] + HALF.id.r < HALF.grid.y0 - HALF.bubbleR - 3, 'شبكة الرقم فوق الأسئلة');
+  assert.equal(HALF.itemGeom(6, 20).y - HALF.itemGeom(5, 20).y, HALF.grid.rowH + HALF.grid.blockGap, 'فراغ بعد كل 5 أسئلة');
+  assert.deepEqual([HALF.rowsFor(15), HALF.columnsFor(15)], [15, 1]);
   assert.deepEqual([HALF.rowsFor(20), HALF.columnsFor(20)], [10, 2]);
-  assert.deepEqual([HALF.rowsFor(54), HALF.columnsFor(54)], [18, 3]);
-  const ans = Array.from({ length: 54 }, (_, i) => (i * 7) % 9 === 0 ? 0 : ((i * 3) % 4) + 1);
-  const S = sheetShapes({ examId: 41, sheetId: 512, nItems: 54, marks: keyMarks(ans), model: 2, L: HALF });
-  const r = readSheet(shoot(S, { corners: cornersFor({ rot: -5, persp: 0.05 }) }), { items: 54 });
+  assert.deepEqual([HALF.rowsFor(51), HALF.columnsFor(51)], [17, 3]);
+  const ans = Array.from({ length: 51 }, (_, i) => (i * 7) % 9 === 0 ? 0 : ((i * 3) % 4) + 1);
+  const S = sheetShapes({ examId: 41, sheetId: 512, nItems: 51, marks: keyMarks(ans), model: 2, L: HALF });
+  const r = readSheet(shoot(S, { corners: cornersFor({ rot: -5, persp: 0.05 }) }), { items: 51 });
   assert.ok(r.ok, r.error);
-  assert.equal(r.layout, 5);
+  assert.equal(r.layout, 6);
   assert.equal(r.model, 2);
   assert.deepEqual(r.answers, ans);
 });
 
-test('نصف صفحة موحدة (الإصدار 5): اسم المستخدم والنموذج، والورقة مقلوبة', () => {
+test('نصف صفحة: رصاص خفيف بين حروف رمادية لا يضيع، والفارغ يبقى فارغًا', () => {
+  const ans = Array.from({ length: 30 }, (_, i) => (i % 6 === 5 ? 0 : (i % 4) + 1));
+  const S = sheetShapes({ examId: 44, sheetId: 9, nItems: 30, marks: keyMarks(ans, LIGHT), model: 1, L: HALF });
+  const r = readSheet(shoot(S, { corners: cornersFor({ rot: 2 }), noise: 8 }), { items: 30 });
+  assert.ok(r.ok, r.error);
+  assert.deepEqual(r.answers.map((a, i) => (a === ans[i] || a === AMBIGUOUS ? ans[i] : a)), ans, 'لا قراءة خاطئة');
+  assert.ok(r.answers.filter((a, i) => a === ans[i]).length >= 27, r.answers.join());
+});
+
+test('أوراق نصف الصفحة من الإصدار 5 تبقى مقروءة', () => {
+  const ans = Array.from({ length: 20 }, (_, i) => ((i * 3) % 4) + 1);
+  const S = sheetShapes({ examId: 43, sheetId: 77, nItems: 20, marks: keyMarks(ans), model: 1, L: HALF_V5 });
+  const r = readSheet(shoot(S, { corners: cornersFor({ rot: 4 }) }), { items: 20 });
+  assert.ok(r.ok, r.error);
+  assert.equal(r.layout, 5);
+  assert.deepEqual(r.answers, ans);
+});
+
+test('نصف صفحة موحدة (الإصدار 6): اسم المستخدم والنموذج، والورقة مقلوبة', () => {
   const ans = Array.from({ length: 20 }, (_, i) => ((i * 5) % 4) + 1);
   const S = sheetShapes({ examId: 42, sheetId: 0, nItems: 20, marks: keyMarks(ans, PEN), model: 1, code: '58204', L: HALF });
   const r = readSheet(shoot(S, { corners: cornersFor({ rot: 3, flip: true }) }), { items: 20 });
   assert.ok(r.ok, r.error);
-  assert.equal(r.layout, 5);
+  assert.equal(r.layout, 6);
   assert.equal(r.id.code, '58204');
   assert.deepEqual(r.answers, ans);
 });
