@@ -1,4 +1,5 @@
 // لوحة المؤشرات: أرقام مجمّعة من قاعدة البيانات (لا أسماء طلاب) لكل حسابات الفريق، ومنها مدير المدرسة والمشرف التربوي.
+// قسم «المتميزون» (أفضل 3 في كل شعبة وطلاب النخبة) بالأسماء: للمالك والمراجع والمعلم (طلابه فقط) — صلاحية progress.
 // الرسوم من HTML وCSS فقط: سلسلة واحدة بلون المنصة، وقيمة مكتوبة على كل عمود، وتلميح عند المرور أو التركيز.
 import { icon, line } from './icons.js';
 import { hijri } from './dates.js';
@@ -74,7 +75,7 @@ export async function pageDashboard(ctx) {
 
   $app.innerHTML = `<div class="crumbs"><a href="#/course">المقرر</a> ‹ لوحة المؤشرات</div>
     <div class="hero"><div class="hero-ic">${icon('reports', 52)}<div><h1>لوحة المؤشرات</h1>
-      <p class="muted">أرقام مجمّعة تُحسب لحظيًا من قاعدة البيانات، دون أسماء الطلاب. آخر تحديث: ${esc(new Date(d.generatedAt).toLocaleString('ar-SA-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short' }))}</p></div></div>
+      <p class="muted">أرقام مجمّعة تُحسب لحظيًا من قاعدة البيانات${can('progress') ? '' : '، دون أسماء الطلاب'}. آخر تحديث: ${esc(new Date(d.generatedAt).toLocaleString('ar-SA-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short' }))}</p></div></div>
       <div class="actions no-print"><button type="button" id="d-refresh">${line('clock', 17)}تحديث</button><button type="button" id="d-print">${line('print', 17)}طباعة</button></div></div>
 
     <h2 class="d-h">${icon('bank', 30)}بنك الأسئلة</h2>
@@ -131,6 +132,10 @@ export async function pageDashboard(ctx) {
           { label: r => r.l, value: r => (r.answers ? pct(r.correct, r.answers) : null), text: r => (r.answers ? pct(r.correct, r.answers) + '%' : '—'),
             tip: r => `${r.l}: ${num(r.correct)} صحيحة من ${num(r.answers)}` })}</section>
     </div>` : '<div class="empty">لا توجد حسابات طلاب بعد.</div>'}
+    ${can('progress') && (hasPractice || st.n) ? `<h2 class="d-h">${icon('trophy', 30)}المتميزون</h2>
+    <p class="small muted d-note">أفضل 3 طلاب في كل شعبة بنقاط التدريب في الفصل الدراسي الحالي، بالترتيب نفسه الذي يراه الطلاب في قائمة التميّز
+      (يدخل الترتيب من أجاب 30 إجابة محتسبة في 3 أيام فأكثر). وطلاب «النخبة»: من حلّ 80% من أسئلة المقرر المعتمدة.</p>
+    <div id="honors" class="grid cards d-grid"><div class="card">جارٍ التحميل…</div></div>` : ''}
 
     ${can('review') ? `<h2 class="d-h">${icon('shield', 30)}المراجعة</h2>
     <div class="grid cards d-grid">
@@ -143,6 +148,7 @@ export async function pageDashboard(ctx) {
   bindTips($app);
   document.getElementById('d-refresh').onclick = () => pageDashboard(ctx).catch(ctx.fail);
   document.getElementById('d-print').onclick = () => window.print();
+  if (can('progress') && document.getElementById('honors')) loadHonors(ctx);
   if (can('review')) {
     const NAMES = { create: 'إنشاء', edit: 'تعديل', status: 'تغيير الحالة', exclude: 'استبعاد', restore: 'إرجاع', duplicate: 'نسخ', approve: 'اعتماد', return: 'إعادة', reset: 'إلغاء الاعتماد' };
     const ENT = { question: 'سؤال', objective: 'هدف', supplement: 'محتوى مكمّل', course: 'مقرر', subject: 'مادة', teacher_subject: 'إسناد معلم لمادة' };
@@ -155,4 +161,26 @@ export async function pageDashboard(ctx) {
         : '<div class="empty">لا توجد تعديلات بعد.</div>';
     } catch (e) { if (!e?.stale) ctx.fail(e); }
   }
+}
+
+// «المتميزون»: بطاقة لكل شعبة فيها أفضل 3، ثم بطاقة طلاب النخبة
+const MEDALS = ['الأول', 'الثاني', 'الثالث'];
+async function loadHonors(ctx) {
+  const { api, esc, ttl } = ctx;
+  let h;
+  try { h = await api('/dashboard/honors'); } catch (e) { if (!e?.stale) { const el = document.getElementById('honors'); if (el) el.innerHTML = `<div class="card empty">تعذر تحميل المتميزين: ${esc(e.message || e)}</div>`; } return; }
+  const el = document.getElementById('honors');
+  if (!el) return;
+  const elite = ' <span class="badge elite" title="حلّ 80% من أسئلة المقرر">النخبة</span>';
+  const secCard = s => `<section class="card hon-sec">${ttl('students', 'شعبة ' + esc(s.section), 'h3', 26)}
+    ${s.top.length ? `<ol class="hon-list">${s.top.map(t => `<li class="hon-r${t.rank}"><span class="hon-medal" aria-label="المركز ${MEDALS[t.rank - 1]}">${t.rank}</span>
+      <span class="hon-name"><span><b>${esc(t.name)}</b>${t.elite ? elite : ''}</span>
+        <span class="small muted">${num(t.score)} نقطة${t.accuracy != null ? ` · الصحة ${num(t.accuracy)}%` : ''} · أيام التدريب ${num(t.days)}</span></span></li>`).join('')}</ol>`
+      : '<p class="muted small">لم يتأهل أحد للترتيب بعد.</p>'}
+    <p class="small muted hon-foot">${num(s.eligible)} مؤهلًا للترتيب من ${num(s.students)} طالبًا${s.elite ? ` · ${num(s.elite)} في النخبة` : ''}</p></section>`;
+  const eliteCard = `<section class="card d-wide elite-card">${ttl('trophy', `طلاب النخبة (${num(h.elite.length)})`, 'h3', 26)}
+    ${h.elite.length ? `<table class="list hon-elite"><thead><tr><th>الطالب</th><th>الشعبة</th><th>النقاط</th><th>مكافأة المراجعة</th></tr></thead>
+      <tbody>${h.elite.map(e => `<tr><td><b>${esc(e.name)}</b></td><td>${esc(e.section || '—')}</td><td>${num(e.score)}</td><td>${e.bonus ? '+' + num(e.bonus) : '—'}</td></tr>`).join('')}</tbody></table>`
+      : `<p class="muted">لم يصل أحد إلى النخبة بعد. يدخلها من يحلّ ${num(h.eliteNeed || 0)} سؤالًا من أسئلة المقرر المعتمدة (80%).</p>`}</section>`;
+  el.innerHTML = (h.sections.length ? h.sections.map(secCard).join('') : '<div class="card empty">لا توجد شعب بعد.</div>') + eliteCard;
 }

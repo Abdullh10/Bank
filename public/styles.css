@@ -2056,3 +2056,16 @@ td.nowrap { white-space: nowrap; }
 /* مستوى الإدارة: أدوات المقرر مخفية، ومجموعة القائمة التي لم يبقَ فيها رابط ظاهر تختفي بعنوانها */
 .nav a.adm-off { display: none; }
 .nav .nav-group:not(:has(a:not([hidden]):not(.adm-off))) { display: none; }
+
+/* لوحة المؤشرات: المتميزون */
+.d-note { margin: -.4rem 0 .8rem; }
+.hon-list { list-style: none; margin: .3rem 0 .4rem; padding: 0; display: grid; gap: .55rem; }
+.hon-list li { display: flex; align-items: flex-start; gap: .65rem; }
+.hon-name { display: grid; gap: .1rem; min-width: 0; overflow-wrap: anywhere; }
+.hon-medal { flex: none; width: 1.9rem; height: 1.9rem; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: .95rem;
+  background: var(--soft-p, #eef2f7); color: var(--ink, #1d2b3a); border: 1px solid var(--line); }
+.hon-r1 .hon-medal { background: linear-gradient(135deg, #f6e7b0, #e2c15a); color: #5a4300; border-color: #d4b048; }
+.hon-r2 .hon-medal { background: linear-gradient(135deg, #eef0f3, #c3c9d1); color: #3c4652; border-color: #b4bcc6; }
+.hon-r3 .hon-medal { background: linear-gradient(135deg, #f3dcc8, #d49b6a); color: #5a3410; border-color: #c78a57; }
+.hon-foot { margin: .2rem 0 0; }
+@media print { .hon-sec, .elite-card { break-inside: avoid; } }
