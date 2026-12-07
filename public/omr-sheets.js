@@ -1,6 +1,6 @@
 // رسم أوراق الإجابة بصيغة SVG بوحدة المليمتر بالأبيض والأسود: ورقة A4 (القالب v2) أو ربع صفحة (v3، أربعة طلاب في الصفحة).
 // الهندسة كلها من omr-template.js (المرجع نفسه الذي يقرأ به المحرك).
-import { A4_V2, QUARTER, QUARTER_U, encodeStrip, LETTERS, USER_PREFIX, usernameOf, qrText } from './omr-template.js';
+import { A4_V2, HALF, QUARTER, QUARTER_U, encodeStrip, LETTERS, USER_PREFIX, usernameOf, qrText } from './omr-template.js';
 import { qrPath } from './omr-qr.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -20,6 +20,8 @@ const dot = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#000" strok
  */
 // يتسع ربع الصفحة للاختبار؟ الشخصية حتى 26 سؤالًا، والموحدة حتى 20
 export const quarterFits = (exam, kind) => exam.models[0].items.length <= (kind === 'unified' ? QUARTER_U : QUARTER).maxItems;
+// نصف الصفحة بقالبه الخاص (دوائر أكبر) حتى 54 سؤالًا؛ وما زاد يُطبع بقالب A4 مصغّرًا
+export const halfFits = exam => exam.models[0].items.length <= HALF.maxItems;
 
 // العلامات المرجعية وشريط الرمز (يحمل إصدار القالب)
 function frame(L, examId, sheetId) {
@@ -42,7 +44,7 @@ function answersGrid(L, exam, nOpts, sizes) {
   }
   for (let i = 1; i <= nItems; i++) {
     const g = L.itemGeom(i, nItems);
-    parts.push(t(g.numX, g.y + 1.1, String(i), sizes.num, `text-anchor="end" font-weight="${i % 5 === 0 ? 800 : 500}"`));
+    parts.push(t(g.numX, g.y + sizes.num * 0.36, String(i), sizes.num, `text-anchor="end" font-weight="${i % 5 === 0 ? 800 : 500}"`));
     for (let j = 0; j < nOpts(i); j++) parts.push(circle(...g.bubbles[j], L.bubbleR));
   }
   return parts;
@@ -111,7 +113,8 @@ export function sheetSvg({ exam, kind, sheet = null, student = null, qrcode = nu
   const personal = kind === 'personal';
   const model = personal ? exam.models.find(m => m.index === sheet.model) : null;
   if (size === 'quarter' && quarterFits(exam, kind)) return personal ? quarterSvg({ exam, sheet, student, qrcode, nOpts, model }) : quarterUnifiedSvg({ exam, nOpts });
-  const L = A4_V2, QR = L.qr, ID = L.id, MODEL = L.model;
+  const half = size === 'half' && halfFits(exam);
+  const L = half ? HALF : A4_V2, QR = L.qr, ID = L.id, MODEL = L.model;
   const parts = frame(L, exam.id, personal ? sheet.id : 0);
 
   // الترويسة (يمين)
@@ -140,21 +143,21 @@ export function sheetSvg({ exam, kind, sheet = null, student = null, qrcode = nu
   if (personal) {
     parts.push(`<rect x="${QR.x - 2}" y="${QR.y - 2}" width="${QR.size + 4}" height="${QR.size + 4}" fill="#fff"/>`);
     if (qrcode) parts.push(qrPath(qrcode, qrText(exam.id, sheet.id, sheet.token), QR.x, QR.y, QR.size));
-    parts.push(ct(QR.x + QR.size / 2, QR.y + QR.size + 6, `النموذج (${model.label})`, 5.2, 'font-weight="800"'));
-    parts.push(ct(QR.x + QR.size / 2, QR.y + QR.size + 11, `ورقة رقم ${sheet.id}`, 2.6, 'fill="#444"'));
+    parts.push(ct(QR.x + QR.size / 2, QR.y + QR.size + 6.5, `النموذج (${model.label})`, half ? 6 : 5.2, 'font-weight="800"'));
+    parts.push(ct(QR.x + QR.size / 2, QR.y + QR.size + (half ? 12 : 11), `ورقة رقم ${sheet.id}`, half ? 3.2 : 2.6, 'fill="#444"'));
   } else {
-    parts.push(...idGrid(L, { title: 'اسم المستخدم', titleSize: 3.4, digitSize: 2.8 }));
+    parts.push(...idGrid(L, { title: 'اسم المستخدم', titleSize: half ? 4 : 3.4, digitSize: half ? 3.4 : 2.8 }));
   }
 
   // رمز النموذج
   parts.push(rt(190, MODEL.y + 1.2, personal ? `نموذجك (${model.label}) مظلل مسبقًا:` : 'ظلّل رمز النموذج:', 3.2, 'font-weight="700"'));
   exam.models.forEach(m => {
     const [x, yy] = L.modelBubble(m.index);
-    parts.push((personal && m.index === model.index ? dot : circle)(x, yy, MODEL.r), ct(x, yy - 3.6, m.label, 2.9));
+    parts.push((personal && m.index === model.index ? dot : circle)(x, yy, MODEL.r), ct(x, yy - MODEL.r - 1.3, m.label, half ? 3.8 : 2.9));
   });
 
   // الإجابات
-  parts.push(...answersGrid(L, exam, nOpts, { head: 3.2, num: 3.1 }));
+  parts.push(...answersGrid(L, exam, nOpts, half ? { head: 4.4, num: 4.2 } : { head: 3.2, num: 3.1 }));
   parts.push(t(30, 277.5, `${L.name} · اختبار ${exam.id}${personal ? ' · ورقة ' + sheet.id : ' · موحّدة'}`, 2.4, 'fill="#444"'));
   parts.push(rt(180, 277.5, 'لا تكتب في هذا الشريط', 2.4, 'fill="#444"'));
 
@@ -194,7 +197,8 @@ export async function printPages(items, { mode = 'doc' } = {}) {
   } else if (mode === 'half') {
     // نصف الصفحة: ورقة A4 نفسها (القالب v2) مصغّرة إلى A5 ومُدارة ربع دورة لتملأ نصف الصفحة (210 × 148.5 مم).
     // نسبة الأبعاد والعلامات الأربع كما في A4، فيقرؤها المحرك كورقة A4 دون أي تغيير (يقيس من العلامات مهما كان الحجم).
-    const turn = x => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 297 210" preserveAspectRatio="xMidYMid meet"><g transform="translate(297 0) rotate(90)">${
+    // هامش 8 مم (بمقياس القالب، ≈ 5 مم على الورق) حول الورقة ليسهل القص دون الاقتراب من العلامات
+    const P = 8, turn = x => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-P} ${-P} ${297 + 2 * P} ${210 + 2 * P}" preserveAspectRatio="xMidYMid meet"><g transform="translate(297 0) rotate(90)">${
       x.replace(/width="([\d.]+)mm" height="([\d.]+)mm"/, 'width="$1" height="$2"')}</g></svg>`;
     pages = [];
     for (let i = 0; i < items.length; i += 2) {

@@ -235,6 +235,26 @@ const pq = await page.evaluate(`(${PHOTO})(${JSON.stringify({ svgIndex: 1, fill:
 fs.writeFileSync(path.join(OUT, '3b-photo-unified-quarter.jpg'), jpegBuf(pq.jpeg));
 const rq = await page.evaluate(async g => { const E = await import('./omr-engine.js'); const r = E.readSheet({ gray: Uint8Array.from(g), width: 960, height: 1280 }, { items: 10 }); return { ok: r.ok, e: r.error, layout: r.layout, code: r.id?.code, model: r.model, answers: r.answers }; }, pq.gray);
 ok('unified quarter photo read: username digits, model, answers', rq.ok && rq.layout === 4 && rq.code === '80004' && rq.model === 1 && rq.answers.join() === key(1).join(), JSON.stringify(rq));
+// الموحدة نصف صفحة (الإصدار 5): ورقتان في الصفحة بدوائر أكبر وهامش للقص، وتُقرأ
+await page.selectOption('#omr-size-u', 'half'); await page.fill('#omr-copies', '3'); await page.click('#omr-print-u');
+await page.waitForFunction(() => document.querySelectorAll('.omr-print svg.omr-sheet').length === 3);
+await page.emulateMedia({ media: 'print' });
+const hv = await page.evaluate(() => {
+  // الهامش = أقرب مسافة من العلامات المرجعية الأربع (أول 4 مستطيلات) إلى حافة الخلية (خط القص أو حافة الصفحة)
+  const cellEl = document.querySelector('.omr-print .omr-half .omr-cell'), cell = cellEl.getBoundingClientRect(), mm = cell.width / 210;
+  const marks = [...cellEl.querySelectorAll('svg.omr-sheet > rect')].slice(0, 4).map(r => r.getBoundingClientRect());
+  const box = { l: Math.min(...marks.map(r => r.left)), r: Math.max(...marks.map(r => r.right)), t: Math.min(...marks.map(r => r.top)), b: Math.max(...marks.map(r => r.bottom)) };
+  const bubble = [...cellEl.querySelectorAll('svg.omr-sheet circle')].pop().getBoundingClientRect();
+  return { pages: document.querySelectorAll('.omr-print .omr-half').length, layout: document.querySelector('.omr-print svg.omr-sheet').dataset.layout,
+    margin: +(Math.min(box.l - cell.left, cell.right - box.r, box.t - cell.top, cell.bottom - box.b) / mm).toFixed(1), r: +(bubble.width / 2 / mm).toFixed(2) };
+});
+await page.emulateMedia({ media: 'screen' });
+ok('unified half: 3 copies on 2 pages, template v5, marks ≥ 10mm from the cut, bubbles ≥ 1.9mm radius on paper', hv.pages === 2 && hv.layout === '5' && hv.margin >= 10 && hv.r >= 1.9, JSON.stringify(hv));
+const halfIdx = await page.evaluate(() => [...document.querySelectorAll('.omr-print svg')].indexOf(document.querySelector('.omr-print svg.omr-sheet')));
+const phalf = await page.evaluate(`(${PHOTO})(${JSON.stringify({ svgIndex: halfIdx, fill: { answers: key(2), model: 2, code: '80002' }, rot: -4, gray: true })})`);
+fs.writeFileSync(path.join(OUT, "3c-photo-unified-half.jpg"), jpegBuf(phalf.jpeg));
+const rh = await page.evaluate(async g => { const E = await import('./omr-engine.js'); const r = E.readSheet({ gray: Uint8Array.from(g), width: 960, height: 1280 }, { items: 10 }); return { ok: r.ok, e: r.error, layout: r.layout, code: r.id?.code, model: r.model, answers: r.answers }; }, phalf.gray);
+ok('unified half photo read: username digits, model, answers', rh.ok && rh.layout === 5 && rh.code === '80002' && rh.model === 2 && rh.answers.join() === key(2).join(), JSON.stringify(rh));
 
 // ---------- المسح بالرفع ----------
 await page.goto(BASE + `#/omr/${examId}/scan`); await page.waitForSelector('.omr-upload input', { timeout: 15000, state: 'attached' });
