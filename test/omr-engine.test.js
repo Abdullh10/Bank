@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readSheet, homography, project, BLANK, DOUBLE, AMBIGUOUS, rectify } from '../public/omr-engine.js';
-import { A4_V1, A4_V2, QUARTER, QUARTER_U, encodeStrip, decodeStrip, validCode, usernameOf, parseQr, qrText } from '../public/omr-template.js';
+import { A4_V1, A4_V2, HALF, QUARTER, QUARTER_U, encodeStrip, decodeStrip, validCode, usernameOf, parseQr, qrText } from '../public/omr-template.js';
 
 // ---------- مولّد صورة ورقة ----------
 // marks: Map(موضع السؤال → [[رقم الدائرة من 1, شدة الرمادي], ...])
@@ -295,4 +295,31 @@ test('مطابقة الشريط بالرموز المتوقعة: ورقة اخت
   const S = sheetShapes({ examId: 44, sheetId: 9, nItems: 5, marks: keyMarks([1, 2, 3, 4, 1]) });
   const r = readSheet(shoot(S, { corners: cornersFor({}) }), { items: s => (s.examId === 45 ? 5 : null), candidates: [{ version: 2, examId: 45, sheetId: 9 }, { version: 2, examId: 45, sheetId: 0 }] });
   assert.equal(r.ok, false);
+});
+
+test('نصف صفحة (الإصدار 5): دوائر أكبر، 54 سؤالًا في 3 أعمدة بمنظور ودوران', () => {
+  // كل الدوائر داخل الورقة وبعيدة عن الشريط والعلامات
+  for (const n of [1, 12, 20, 54]) for (let i = 1; i <= n; i++) for (const [x, y] of HALF.itemGeom(i, n).bubbles) {
+    assert.ok(x - HALF.bubbleR > 18 && x + HALF.bubbleR < 196 && y + HALF.bubbleR < 274 && y - HALF.bubbleR > HALF.model.y + HALF.model.r, `${n}/${i}`);
+  }
+  assert.ok(HALF.idBubble(4, 9)[1] + HALF.id.r < HALF.grid.headY - 3, 'شبكة الرقم فوق الأسئلة');
+  assert.deepEqual([HALF.rowsFor(20), HALF.columnsFor(20)], [10, 2]);
+  assert.deepEqual([HALF.rowsFor(54), HALF.columnsFor(54)], [18, 3]);
+  const ans = Array.from({ length: 54 }, (_, i) => (i * 7) % 9 === 0 ? 0 : ((i * 3) % 4) + 1);
+  const S = sheetShapes({ examId: 41, sheetId: 512, nItems: 54, marks: keyMarks(ans), model: 2, L: HALF });
+  const r = readSheet(shoot(S, { corners: cornersFor({ rot: -5, persp: 0.05 }) }), { items: 54 });
+  assert.ok(r.ok, r.error);
+  assert.equal(r.layout, 5);
+  assert.equal(r.model, 2);
+  assert.deepEqual(r.answers, ans);
+});
+
+test('نصف صفحة موحدة (الإصدار 5): اسم المستخدم والنموذج، والورقة مقلوبة', () => {
+  const ans = Array.from({ length: 20 }, (_, i) => ((i * 5) % 4) + 1);
+  const S = sheetShapes({ examId: 42, sheetId: 0, nItems: 20, marks: keyMarks(ans, PEN), model: 1, code: '58204', L: HALF });
+  const r = readSheet(shoot(S, { corners: cornersFor({ rot: 3, flip: true }) }), { items: 20 });
+  assert.ok(r.ok, r.error);
+  assert.equal(r.layout, 5);
+  assert.equal(r.id.code, '58204');
+  assert.deepEqual(r.answers, ans);
 });
