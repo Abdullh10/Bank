@@ -268,6 +268,9 @@ def o14():
     b += wires(Tp, (ox + 30, Tp[1])) + wires(Bm, (ox + 30, Bm[1])) + DOT(ox + 30, Tp[1], 5, INK, '#fff') + DOT(ox + 30, Bm[1], 5, INK, '#fff')
     b += T(ox + 30, Tp[1] - 14, 'a', 15, italic=True) + T(ox + 30, Bm[1] + 26, 'b', 15, italic=True)
     for p in (Tp, Bm, Lv, Rv): b += node(*p)
+    for (x0, y0), (x1, y1), t in [(Lv, Tp, 'D_1'), (Tp, Rv, 'D_2'), (Lv, Bm, 'D_3'), (Bm, Rv, 'D_4')]:
+        mx, my = (x0 + x1) / 2, (y0 + y1) / 2; dx, dy = mx - cx, my - cy; k = 34 / math.hypot(dx, dy)
+        b += T(mx + dx * k, my + dy * k + 5, t, 14)
     b += tag(cx - 20, 265, '(2)')
     b += L(270, 30, 270, 270, GRID, 1.5)
     C('c8l2-o14-motor.svg', 600, 280, b)
