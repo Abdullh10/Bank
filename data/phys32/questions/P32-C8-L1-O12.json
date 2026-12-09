@@ -18,7 +18,7 @@
    "explanation": "العلاقة الصحيحة: $\\frac{\\text{free e}^-}{\\text{atom}} = \\left(\\frac{1}{\\mathrm{N_A}}\\right)(\\mathrm{M})\\left(\\frac{1}{\\rho}\\right)\\left(\\frac{\\text{free e}^-}{\\text{cm}^3}\\right)$. وتحليل الوحدات: $\\left(\\frac{\\text{mol}}{\\text{atoms}}\\right)\\left(\\frac{\\text{g}}{\\text{mol}}\\right)\\left(\\frac{\\text{cm}^3}{\\text{g}}\\right)\\left(\\frac{\\text{free e}^-}{\\text{cm}^3}\\right) = \\frac{\\text{free e}^-}{\\text{atom}}$، فالعلاقة الصحيحة هي ضرب عدد الإلكترونات الحرة في كل $\\text{cm}^3$ في $\\frac{\\mathrm{M}}{\\mathrm{N_A}\\rho}$.",
    "distractor_notes": [
     "",
-    "ضرب في $\\mathrm{N_A}$ بدل القسمة عليه، فتصبح الوحدة $\\text{atoms}^2$ في البسط لا $\\frac{1}{\\text{atom}}$.",
+    "ضرب في $\\mathrm{N_A}$ بدل القسمة عليه؛ فلا تُختصر الوحدة mol وتبقى $\\frac{\\text{atoms}}{\\text{mol}^2}$ بدل $\\frac{1}{\\text{atom}}$، فلا تنتج free e⁻/atom.",
     "قلب كلًّا من $\\mathrm{M}$ و$\\rho$؛ فلا تُختصر g وcm³، ولا تنتج وحدة free e⁻/atom.",
     "ضرب في الكثافة بدل القسمة عليها؛ فتبقى الوحدة $\\text{g}^2/\\text{cm}^6$ ولا تُختصر."
    ],

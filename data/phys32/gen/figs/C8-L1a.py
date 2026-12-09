@@ -110,12 +110,12 @@ def _diagram(x, kind, top=40, bw=130, vh=56):
     return b
 
 def three(name, order, tags=('a', 'b', 'c')):
-    w, h = 560, 290; b = ''
+    w, h = 580, 290; b = ''
     for i, (k, t) in enumerate(zip(order, tags)):
-        x = 40 + i * 175
+        x = 60 + i * 175
         b += _diagram(x, k)
         b += tagbox(x + 65, 262, t)
-    b += axis_energy(22, 20, 226)
+    b += axis_energy(34, 20, 226)
     C(name, w, h, b)
 
 # ───────────── O06: أربع مواد X وY وZ وW بفجوات مختلفة (رسم بمقياس تقريبي)
@@ -183,7 +183,7 @@ def o07_wire():
 
 # ───────────── O08: بلورة فلز، كل ذرة تشارك بإلكترونين حرين (كرسم المثال 1)
 def o08_lattice(name='c8l1-o08-lattice.svg', sym='Mg', ne=2):
-    w, h = 420, 330; b = ''
+    w, h = 420, 345; b = ''
     for r in range(3):
         for c in range(3):
             cx, cy = 80 + c * 120, 70 + r * 105
@@ -191,7 +191,7 @@ def o08_lattice(name='c8l1-o08-lattice.svg', sym='Mg', ne=2):
             for k in range(ne):
                 ex = cx + 18 + k * 15; ey = cy + 44
                 b += electron(ex, ey, 4.5)
-            b += T(cx - 14, cy + 49, 'e^−', 14, 'end', MUTED)
+            b += T(cx + 10, cy + 49, 'e^−', 14, 'end', MUTED)
     C(name, w, h, b)
 
 # ───────────── O09: مخطط حزم مادة عازلة (كالشكل 5-8a)
@@ -236,9 +236,9 @@ def o10_single():
     b += T(x + 80, 215, 'حزمة تكافؤ', 13) + T(x + 80, 85, 'حزمة توصيل', 13)
     b += gap_arrow(x + 22, 120, 170, None)
     b += T(x + 40, 150, 'فجوة ممنوعة', 13, 'start', MUTED)
-    b += electron(x + 180, 95, 5) + T(x + 192, 100, 'e^−', 14, 'start')
-    b += hole(x + 180, 200) + T(x + 192, 205, 'فجوة', 13, 'start')
-    b += ARROW(x + 180, 193, x + 180, 104, INK, 1.6, 9).replace('stroke-linecap="round"', 'stroke-linecap="round" stroke-dasharray="5 3"')
+    b += electron(x + 160, 95, 5) + T(x + 172, 100, 'e^−', 14, 'start')
+    b += hole(x + 160, 200) + T(x + 172, 205, 'فجوة', 13, 'start')
+    b += ARROW(x + 160, 193, x + 160, 104, INK, 1.6, 9).replace('stroke-linecap="round"', 'stroke-linecap="round" stroke-dasharray="5 3"')
     b += axis_energy(70, 30, 260)
     C('c8l1-o10-single.svg', w, h, b)
 

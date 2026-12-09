@@ -204,12 +204,13 @@ def o05():
             v += 0.01
         return pts
     X0, Y0 = None, None
-    graph('c8l2-o05-ledsiv.svg', [{'pts': led(1.8), 'color': RED}, {'pts': led(2.4), 'color': GREEN}], (0, 3), (0, 0.05), 'فرق الجهد (V)', 'التيار (A)', 0.5, 0.01, w=500, h=360)
+    # المحور الأفقي بخطوة 0.2 V ليُقرأ الجهد من الشبكة دون طباعة القيمة المطلوبة على الرسم (القاعدة X)
+    graph('c8l2-o05-ledsiv.svg', [{'pts': led(1.8), 'color': RED}, {'pts': led(2.4), 'color': GREEN}], (0, 3), (0, 0.05), 'فرق الجهد (V)', 'التيار (A)', 0.2, 0.01, w=560, h=360)
     X, Y = graph.last
     ex = L(X(0), Y(0.040), X(2.4), Y(0.040), MUTED, 1.4, '5 4')
     for v, s, c in [(1.8, '(1)', RED), (2.4, '(2)', GREEN)]:
-        ex += L(X(v), Y(0.040), X(v), Y(0), MUTED, 1.4, '5 4') + DOT(X(v), Y(0.040), 4.5, c) + T(X(v) - 15, Y(0) - 8, f'{v} V', 12, color=INK, weight='bold') + T(X(v) - 26, Y(0.046), s, 15, color=c, weight='bold')
-    graph('c8l2-o05-ledsiv.svg', [{'pts': led(1.8), 'color': RED}, {'pts': led(2.4), 'color': GREEN}], (0, 3), (0, 0.05), 'فرق الجهد (V)', 'التيار (A)', 0.5, 0.01, w=500, h=360, extra=ex)
+        ex += L(X(v), Y(0.040), X(v), Y(0), MUTED, 1.4, '5 4') + DOT(X(v), Y(0.040), 4.5, c) + T(X(v) - 26, Y(0.046), s, 15, color=c, weight='bold')
+    graph('c8l2-o05-ledsiv.svg', [{'pts': led(1.8), 'color': RED}, {'pts': led(2.4), 'color': GREEN}], (0, 3), (0, 0.05), 'فرق الجهد (V)', 'التيار (A)', 0.2, 0.01, w=560, h=360, extra=ex)
 
 # ───────────────────────── O07 الانحياز الأمامي والعكسي (الشكل 8-9b، c)
 def bias_panel(ox, forward, label):
@@ -260,20 +261,23 @@ def o14():
     b = ''
     b += DOT(40, 80, 5, INK, '#fff') + DOT(40, 200, 5, INK, '#fff') + T(40, 62, 'a', 15, italic=True) + T(40, 230, 'b', 15, italic=True)
     b += seg(45, 80, 160, 80, 'D') + wires((160, 80), (220, 80)) + seg(220, 80, 220, 200, 'M') + wires((220, 200), (45, 200))
-    b += tag(130, 265, '(1)')
-    ox = 290; cx, cy, r = ox + 190, 140, 85
-    Tp, Bm, Lv, Rv = (cx, cy - r), (cx, cy + r), (cx - r, cy), (cx + r, cy)
-    b += seg(*Tp, *Rv, 'D') + seg(*Bm, *Rv, 'D') + seg(*Lv, *Tp, 'D') + seg(*Lv, *Bm, 'D')
-    b += wires(Lv, (cx - 16, cy)) + seg(cx - 16, cy, cx + 50, cy, 'M') + wires((cx + 50, cy), Rv)
-    b += wires(Tp, (ox + 30, Tp[1])) + wires(Bm, (ox + 30, Bm[1])) + DOT(ox + 30, Tp[1], 5, INK, '#fff') + DOT(ox + 30, Bm[1], 5, INK, '#fff')
-    b += T(ox + 30, Tp[1] - 14, 'a', 15, italic=True) + T(ox + 30, Bm[1] + 26, 'b', 15, italic=True)
-    for p in (Tp, Bm, Lv, Rv): b += node(*p)
-    for (x0, y0), (x1, y1), t in [(Lv, Tp, 'D_1'), (Tp, Rv, 'D_2'), (Lv, Bm, 'D_3'), (Bm, Rv, 'D_4')]:
-        mx, my = (x0 + x1) / 2, (y0 + y1) / 2; dx, dy = mx - cx, my - cy; k = 34 / math.hypot(dx, dy)
-        b += T(mx + dx * k, my + dy * k + 5, t, 14)
-    b += tag(cx - 20, 265, '(2)')
-    b += L(270, 30, 270, 270, GRID, 1.5)
-    C('c8l2-o14-motor.svg', 600, 280, b)
+    b += tag(130, 285, '(1)')
+    # (2) قنطرة كالشكل 8-22c: عمودان رأسيان بين السلكين العلوي (a) والسفلي (b)، والمحرك أفقيًّا بين منتصفيهما.
+    # العمود الأيسر: D1 من العلوي إلى المنتصف الأيسر (سهمه إلى أسفل)، وD3 من السفلي إلى المنتصف الأيسر (سهمه إلى أعلى)؛
+    # العمود الأيمن: D2 من المنتصف الأيمن إلى العلوي (سهمه إلى أعلى)، وD4 من المنتصف الأيمن إلى السفلي (سهمه إلى أسفل).
+    ox = 290; yt, ym, yb = 70, 160, 250; xl, xr = ox + 140, ox + 280; cx = (xl + xr) / 2
+    b += wires((ox + 30, yt), (xr, yt)) + wires((ox + 30, yb), (xr, yb))
+    b += seg(xl, yt, xl, ym, 'D') + seg(xl, yb, xl, ym, 'D') + seg(xr, ym, xr, yt, 'D') + seg(xr, ym, xr, yb, 'D')
+    b += wires((xl, ym), (cx - 16, ym)) + seg(cx - 30, ym, cx + 30, ym, 'M') + wires((cx + 16, ym), (xr, ym))
+    b += DOT(ox + 30, yt, 5, INK, '#fff') + DOT(ox + 30, yb, 5, INK, '#fff')
+    b += T(ox + 30, yt - 14, 'a', 15, italic=True) + T(ox + 30, yb + 26, 'b', 15, italic=True)
+    for p in ((xl, yt), (xl, ym), (xl, yb), (xr, ym)): b += node(*p)
+    for x, y, t, a in [(xl - 22, (yt + ym) / 2 + 5, 'D_1', 'end'), (xl - 22, (ym + yb) / 2 + 5, 'D_3', 'end'),
+                       (xr + 22, (yt + ym) / 2 + 5, 'D_2', 'start'), (xr + 22, (ym + yb) / 2 + 5, 'D_4', 'start')]:
+        b += T(x, y, t, 14, a)
+    b += tag(cx, 285, '(2)')
+    b += L(270, 30, 270, 290, GRID, 1.5)
+    C('c8l2-o14-motor.svg', 600, 300, b)
 
 # ───────────────────────── O15 مختبر الفيزياء: تيار الدايود وجهده
 def o15():
@@ -297,7 +301,7 @@ def o15():
     graph('c8l2-o15-curves.svg', [{'pts': rise(0.78, 0.045), 'color': BLUE}, {'pts': rise(1.95, 0.06), 'color': RED}, {'pts': [(0, 0), (2.0, 20)], 'color': GREEN}],
           (0, 2.0), (0, 40), 'الهبوط في الجهد (V)', 'التيار (mA)', 0.2, 5, w=520, h=360)
     X, Y = graph.last
-    ex = T(X(0.82) + 16, Y(30), '(1)', 15, color=BLUE, weight='bold') + T(X(1.98) - 22, Y(36), '(2)', 15, color=RED, weight='bold') + T(X(1.55) + 4, Y(13) - 18, '(3)', 15, color=GREEN, weight='bold')
+    ex = T(X(0.82) + 16, Y(30), '(1)', 15, color=BLUE, weight='bold') + T(X(1.98) - 22, Y(36), '(2)', 15, color=RED, weight='bold') + T(X(1.45), Y(14.5) - 16, '(3)', 15, color=GREEN, weight='bold')
     graph('c8l2-o15-curves.svg', [{'pts': rise(0.78, 0.045), 'color': BLUE}, {'pts': rise(1.95, 0.06), 'color': RED}, {'pts': [(0, 0), (2.0, 20)], 'color': GREEN}],
           (0, 2.0), (0, 40), 'الهبوط في الجهد (V)', 'التيار (mA)', 0.2, 5, w=520, h=360, extra=ex)
 

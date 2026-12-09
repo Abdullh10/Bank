@@ -155,10 +155,10 @@ def o14():
     for k, (ox, lev) in enumerate(((30, 'low'), (300, 'high'))):
         b += tag(ox + 115, 24, f'({k+1})') + band(ox, 40, 230, 60, 'c') + band(ox, 220, 230, 60, 'v')
         ly = 202 if lev == 'low' else 118
-        for dx in (60, 150):
+        for dx in ((60, 150) if lev == 'low' else (120, 180)):
             for t in (0, 5, 10): b += L(ox + dx, ly + t - 5, ox + dx + 30, ly + t - 5, INK, 1.6)
         if lev == 'high':
-            b += electron(ox + 75, ly - 10 + 2) + curved_jump(ox + 75, ly - 14, ox + 75, 84, bend=-26) + electron(ox + 75, 84)
+            b += electron(ox + 135, ly - 10 + 2) + curved_jump(ox + 135, ly - 14, ox + 135, 84, bend=-26) + electron(ox + 135, 84)
         else:
             b += curved_jump(ox + 165, 248, ox + 165, ly - 3, bend=26) + electron(ox + 165, ly - 3) + hole(ox + 165, 252)
     b += electron(70, 312) + T(82, 317, 'إلكترون', 13, 'start') + hole(200, 312) + T(212, 317, 'فجوة', 13, 'start')
@@ -225,9 +225,9 @@ def o19():
     # امتصاص فوتون يثير إلكترونًا عبر فجوة 1.1 eV
     b = band(150, 40, 260, 70, 'c') + band(150, 190, 260, 70, 'v')
     b += curved_jump(340, 212, 340, 84, bend=36) + electron(340, 80) + hole(340, 216)
-    b += wavy(40, 285, 330, 226, PHOTON, 6, 5) + T(60, 255, 'إشعاع', 14)
+    b += wavy(40, 302, 332, 224, PHOTON, 6, 5) + T(62, 280, 'إشعاع', 14)
     b += gap_arrow(430, 110, 190, '', 14) + T(442, 155, 'E', 14, 'start', italic=True) + T(454, 155, ' = 1.1 eV', 14, 'start')
-    C('c8l1-o19-absorb.svg', 540, 305, b)
+    C('c8l1-o19-absorb.svg', 540, 320, b)
     # دايود مشع للضوء: انتقال إلكترون من حزمة التوصيل إلى حزمة التكافؤ وانبعاث ضوء
     b = band(100, 40, 260, 70, 'c') + band(100, 190, 260, 70, 'v')
     b += electron(250, 80) + curved_jump(250, 84, 250, 210, bend=36) + electron(250, 214)
