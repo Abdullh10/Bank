@@ -89,7 +89,7 @@ ne_spectrum('c9l1-o10-ne-spectrum.svg')
 def energy_diagram(name, w=520, h=320):
     b = ARROW(70, 290, 70, 22, INK, 2) + T(36, 160, 'الطاقة', 15, rotate=-90)
     y0, y1 = 70, 240
-    b += L(70, y0, 470, y0, INK, 2.4) + T(80, y0 - 10, '0', 15, 'end', italic=True)
+    b += L(70, y0, 470, y0, INK, 2.4) + T(62, y0 + 5, '0', 15, 'end')
     for k, kind in enumerate('pnpn'):
         b += ball(290 + k * 34, y0 - 22, kind, 11)
     b += T(250, y0 - 16, 'نيوكليونات منفصلة ومتباعدة', 14, 'end')
@@ -104,17 +104,23 @@ def energy_diagram(name, w=520, h=320):
 energy_diagram('c9l1-o06-energy.svg')
 
 # ---------- عمودا الكتلة: مجموع كتل النيوكليونات وكتلة النواة (O06) ----------
-def mass_bars(name, w=520, h=330):
-    base = 280; sc = 52  # بكسل لكل 1 u
-    b = L(40, base, 480, base, INK, 2)
-    for x, val, lab in [(150, 4.031882, 'مجموع كتل بروتونين ونيوترونين منفصلة'), (370, 4.002603, 'كتلة نواة الهيليوم')]:
-        hgt = val * sc
-        b += f'<rect x="{x - 45}" y="{base - hgt:.1f}" width="90" height="{hgt:.1f}" fill="{N_GREY if x < 200 else "#f0c9c1"}" stroke="{INK}" stroke-width="1.6"/>'
+def mass_bars(name, w=540, h=330):
+    """محور الكتلة يبدأ من 3.990 u (مكسور) كي يظهر الفرق الصغير."""
+    base = 280; m0 = 3.990; sc = 200 / (4.031882 - m0)
+    b = L(40, base, 500, base, INK, 2)
+    for x, val, lab, fill in [(150, 4.031882, 'مجموع كتل بروتونين ونيوترونين منفصلة', N_GREY), (370, 4.002603, 'كتلة نواة الهيليوم', '#f0c9c1')]:
+        hgt = (val - m0) * sc
+        b += f'<rect x="{x - 45}" y="{base - hgt:.1f}" width="90" height="{hgt:.1f}" fill="{fill}" stroke="{INK}" stroke-width="1.6"/>'
+        # علامة كسر المحور عند قاعدة العمود
+        b += f'<path d="M {x - 52} {base - 14} l 104 -8 M {x - 52} {base - 6} l 104 -8" stroke="#fff" stroke-width="5"/>'
+        b += f'<path d="M {x - 52} {base - 14} l 104 -8 M {x - 52} {base - 6} l 104 -8" stroke="{INK}" stroke-width="1.2"/>'
         b += T(x, base - hgt - 10, f'{val:.6f} u', 15, weight='bold') + T(x, base + 22, lab, 13.5)
-    top = base - 4.031882 * sc; low = base - 4.002603 * sc
-    b += L(195, top, 470, top, MUTED, 1.3, '5 4') + L(415, low, 470, low, MUTED, 1.3, '5 4')
-    b += L(462, top, 462, low, INK, 1.6) + T(472, (top + low) / 2 + 6, '؟', 18, 'start', weight='bold')
-    save(name, svg(w, h, b))
+    top = base - (4.031882 - m0) * sc; low = base - (4.002603 - m0) * sc
+    b += L(195, top, 480, top, MUTED, 1.3, '5 4') + L(415, low, 480, low, MUTED, 1.3, '5 4')
+    b += ARROW(470, (top + low) / 2, 470, top + 2, INK, 1.6, 8) + ARROW(470, (top + low) / 2, 470, low - 2, INK, 1.6, 8)
+    b += T(484, (top + low) / 2 + 7, '؟', 20, 'start', weight='bold')
+    b += T(270, 328, 'المحور الرأسي مكسور: لا يبدأ من الصفر', 12.5, color=MUTED)
+    save(name, svg(w, h + 14, b))
 
 mass_bars('c9l1-o06-massbars.svg')
 
@@ -123,12 +129,10 @@ def two_protons(name, w=520, h=230):
     cy = 115; x1, x2 = 228, 292
     b = f'<circle cx="260" cy="{cy}" r="98" fill="#f7f3ea" stroke="{MUTED}" stroke-width="1.4" stroke-dasharray="6 5"/>'
     b += ball(x1, cy, 'p', 30) + ball(x2, cy, 'p', 30) + T(x1, cy + 6, 'p', 18, color='#fff', weight='bold', italic=True) + T(x2, cy + 6, 'p', 18, color='#fff', weight='bold', italic=True)
-    # (1) قوتا التنافر للخارج (قصيرتان)، (2) قوتا التجاذب للداخل (أطول)
-    b += ARROW(x1 - 30, cy - 20, x1 - 80, cy - 20, C_FORCE, 3) + ARROW(x2 + 30, cy - 20, x2 + 80, cy - 20, C_FORCE, 3)
-    b += T(x1 - 92, cy - 14, '(1)', 15, 'end', C_FORCE, 'bold') + T(x2 + 92, cy - 14, '(1)', 15, 'start', C_FORCE, 'bold')
-    b += ARROW(x1 - 150, cy + 24, x1 - 32, cy + 24, C_FORCE, 3) + ARROW(x2 + 150, cy + 24, x2 + 32, cy + 24, C_FORCE, 3)
-    b += T(x1 - 160, cy + 30, '(2)', 15, 'end', C_FORCE, 'bold') + T(x2 + 160, cy + 30, '(2)', 15, 'start', C_FORCE, 'bold')
-    b += T(260, h - 8, 'بروتونان متلامسان داخل النواة', 14)
+    # القوتان المؤثرتان في البروتون الأيسر فقط، تبدأ كل منهما من البروتون: (1) قصيرة نحو اليسار، (2) أطول نحو اليمين
+    b += ARROW(x1 - 30, cy, x1 - 95, cy, C_FORCE, 3) + T(x1 - 104, cy + 6, '(1)', 15, 'end', C_FORCE, 'bold')
+    b += L(x1, cy + 30, x1, cy + 46, C_FORCE, 2) + ARROW(x1, cy + 46, x1 + 150, cy + 46, C_FORCE, 3) + T(x1 + 160, cy + 52, '(2)', 15, 'start', C_FORCE, 'bold')
+    b += T(260, h - 8, 'القوتان المؤثرتان في البروتون الأيسر', 14)
     save(name, svg(w, h, b))
 
 two_protons('c9l1-o04-forces.svg')

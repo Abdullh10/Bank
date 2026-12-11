@@ -51,7 +51,7 @@ def o01_penetration():
     b += f'<rect x="{xp}" y="40" width="6" height="220" fill="#f7f1dc" stroke="{INK}" stroke-width="1.5"/>'
     b += f'<rect x="{xa}" y="40" width="22" height="220" fill="#d5dde6" stroke="{INK}" stroke-width="1.5"/>'
     b += f'<rect x="{xl}" y="40" width="90" height="220" fill="#7d828c" stroke="{INK}" stroke-width="1.5"/>'
-    b += T(xp + 3, 30, 'ورقة', 14) + T(xa + 11, 30, 'ألومنيوم 6 mm', 14) + T(xl + 45, 30, 'رصاص', 14)
+    b += T(xp + 3, 30, 'ورقة', 14) + T(xa + 11, 14, 'ألومنيوم', 14) + T(xa + 11, 32, '6 mm', 14) + T(xl + 45, 30, 'رصاص', 14)
     b += T(xl + 45, 282, '(عدة سنتيمترات)', 13, color=MUTED)
     cols = ['#c46a10', '#6b3fa0', '#1f7a4d']
     ys = [125, 160, 195]
@@ -100,12 +100,12 @@ def o03_alpha():
 
 
 def o03_beta():
-    w, h = 560, 250; b = ''
+    w, h = 640, 250; b = ''
     b += nucleus(110, 150, 52, seed=21) + nuclide(150, 80, 210, 83, 'Bi', 20)
     b += fat_arrow(190, 150, 60)
     b += nucleus(330, 150, 52, seed=22) + T(330, 232, '؟', 24, weight='bold')
     b += ARROW(380, 140, 500, 135, INK, 2.2) + nuclide(500, 165, 0, -1, 'e', 20) + T(500, 195, 'جسيم بيتا', 14, 'start')
-    b += ARROW(368, 112, 470, 48, INK, 2.2) + nuclide(495, 62, 0, 0, 'ν̄', 20) + T(470, 92, 'ضديد النيوترينو', 13, 'start')
+    b += ARROW(368, 112, 470, 48, INK, 2.2) + nuclide(495, 62, 0, 0, 'ν̄', 20) + T(525, 62, 'ضديد النيوترينو', 13, 'start')
     return save('c9l2-o03-beta.svg', svg(w, h, b))
 
 

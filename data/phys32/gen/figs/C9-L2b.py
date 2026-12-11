@@ -100,7 +100,7 @@ def o08_chain():
     b = ''; W, H = 820, 430
     def U(x, y): return cluster(x, y, 7, 9, 6) + nuc(x - 10, y - 28, 235, 92, 'U', 13)
     def frag(x, y):
-        return cluster(x, y - 20, 4, 5, 5) + nuc(x + 16, y - 26, 92, 36, 'Kr', 12) + cluster(x, y + 20, 5, 6, 5) + nuc(x + 18, y + 30, 141, 56, 'Ba', 12)
+        return cluster(x, y - 20, 4, 5, 5) + nuc(x + 30, y - 22, 92, 36, 'Kr', 12) + cluster(x, y + 20, 5, 6, 5) + nuc(x + 30, y + 26, 141, 56, 'Ba', 12)
     def nn(x, y): return ball(x, y, 6, 'n')
     b += nn(30, 215) + nuc(22, 196, 1, 0, 'n', 12) + ARROW(38, 215, 70, 215, INK, 1.8)
     b += U(95, 215) + ARROW(122, 215, 150, 215, '#8a93a3', 4, 10) + frag(180, 215)
@@ -242,7 +242,7 @@ def o12_be():
                  extra='')
     # تسميات بعض الأنوية
     s = open(os.path.join(OUT, 'c9l2-o12-be.svg'), encoding='utf-8').read()
-    add = nuc(X(4) + 6, Y(-7.07) + 22, 4, 2, 'He', 13) + nuc(X(56) - 8, Y(-8.79) + 24, 56, 26, 'Fe', 13) + nuc(X(235) - 22, Y(-7.59) - 12, 235, 92, 'U', 13) + nuc(X(2) + 10, Y(-1.11) + 4, 2, 1, 'H', 13)
+    add = nuc(X(4) + 20, Y(-7.07) + 5, 4, 2, 'He', 13) + nuc(X(56) - 8, Y(-8.79) + 24, 56, 26, 'Fe', 13) + nuc(X(235) - 22, Y(-7.59) - 12, 235, 92, 'U', 13) + nuc(X(2) + 10, Y(-1.11) + 4, 2, 1, 'H', 13)
     s = s.replace('\n</svg>', add + '\n</svg>'); open(os.path.join(OUT, 'c9l2-o12-be.svg'), 'w', encoding='utf-8').write(s)
 
 

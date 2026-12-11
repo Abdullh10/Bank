@@ -30,7 +30,7 @@ def bar_sym(x, y, sym, size=17, color=INK, italic=False, sup=None):
     """رمز ضديد بخط أفقي فوقه (ν̄، ū، d̄)."""
     w = size * 0.55
     b = T(x, y, sym, size, 'middle', color, italic=italic)
-    b += L(x - w / 2, y - size * 0.82, x + w / 2, y - size * 0.82, color, 1.4)
+    b += L(x - w / 2 + 1, y - size * 0.62, x + w / 2 + 1, y - size * 0.62, color, 1.4)
     if sup: b += T(x + w / 2 + 2, y - size * 0.4, sup, int(size * 0.65), 'start', color)
     return b
 
@@ -39,7 +39,7 @@ def tag(x, y, n, r=11):
 
 # ---------- O01: المسارع الخطي ----------
 def linac():
-    w, h = 640, 270; b = ''
+    w, h = 640, 235; b = ''
     y = 160
     # مصدر الأيونات
     b += RECT(20, y - 22, 54, 44, '#8a3b62', '#f3c6dc') + T(47, y + 42, 'مصدر أيونات', 12)
@@ -65,15 +65,15 @@ def linac():
         cx = x0 + ln / 2; yy = ya if k % 2 == 0 else yb
         b += L(cx, yy, cx, y - 17, INK, 1.8) + DOT(cx, yy, 3, INK)
     # علامات
-    b += tag(145, y + 66, 1) + L(145, y + 55, 145, y + 18, MUTED, 1.2, '3,3')
+    b += tag(122, 118, 1) + L(122, 129, 122, y - 4, MUTED, 1.2, '3,3')
     gx = (180 + 200) / 2
-    b += tag(gx, y + 66, 2) + L(gx, y + 55, gx, y + 4, MUTED, 1.2, '3,3')
+    b += tag(gx, 118, 2) + L(gx, 129, gx, y - 4, MUTED, 1.2, '3,3')
     return svg(w, h + 0, b)
 
 # ---------- O01: السنكروترون ----------
 def synchrotron():
-    w, h = 520, 400; b = ''
-    cx, cy, R = 240, 210, 130
+    w, h = 540, 440; b = ''
+    cx, cy, R = 220, 250, 130
     b += f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{BEAM}" stroke-width="2.4"/>'
     # مناطق الثني المغناطيسي (أقواس رمادية سميكة) بينها مناطق تسارع قصيرة
     gaps = [45, 135, 225, 315]
@@ -87,8 +87,8 @@ def synchrotron():
     b += f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{BEAM}" stroke-width="2.4"/>'
     # المحقن: خط مماسي يدخل من الأعلى يمينًا
     a = math.radians(90); tx, ty = cx, cy - R
-    b += L(tx + 200, ty - 60, tx + 8, ty - 2, BEAM, 2.4) + ARROW(tx + 200, ty - 60, tx + 120, ty - 36, BEAM, 2.4, 9)
-    b += f'<rect x="{tx + 150}" y="{ty - 66}" width="50" height="22" rx="4" fill="#dfe3ea" stroke="{INK}" stroke-width="1.5" transform="rotate(16.7 {tx + 175} {ty - 55})"/>'
+    b += L(tx + 190, ty - 60, tx + 8, ty - 2, BEAM, 2.4) + ARROW(tx + 190, ty - 60, tx + 120, ty - 38, BEAM, 2.4, 9)
+    b += f'<rect x="{tx + 168}" y="{ty - 77}" width="56" height="24" rx="4" fill="#dfe3ea" stroke="{INK}" stroke-width="1.5" transform="rotate(-17.5 {tx + 196} {ty - 65})"/>'
     # الخروج إلى الهدف (أسفل يمين)
     a = math.radians(-60); ex, ey = cx + R * math.cos(a), cy - R * math.sin(a)
     b += ARROW(ex, ey, ex + 120, ey + 55, BEAM, 2.4, 10) + T(ex + 128, ey + 74, 'إلى الهدف', 12, 'end')
@@ -97,7 +97,7 @@ def synchrotron():
     b += tag(mx - 48, my, 1) + L(mx - 37, my, mx - 12, my, MUTED, 1.2, '3,3')
     a = math.radians(135); gx, gy = cx + R * math.cos(a), cy - R * math.sin(a)
     b += tag(gx - 40, gy - 30, 2) + L(gx - 31, gy - 23, gx - 9, gy - 7, MUTED, 1.2, '3,3')
-    b += tag(tx + 175, ty - 92, 3) + L(tx + 175, ty - 81, tx + 175, ty - 68, MUTED, 1.2, '3,3')
+    b += tag(tx + 130, ty - 92, 3) + L(tx + 141, ty - 89, tx + 172, ty - 76, MUTED, 1.2, '3,3')
     b += T(cx, cy + 5, 'مسار الجسيمات', 13, color=BEAM)
     return svg(w, h, b)
 
@@ -169,7 +169,7 @@ def cell(x, y, sym, name, charge, fill, edge, bar=False, w=92, h=62):
     return b
 
 def sm_table():
-    w, h = 660, 330; b = ''
+    w, h = 660, 360; b = ''
     x0, y0, cw, ch, g = 60, 40, 92, 62, 8
     quarks = [('u', 'العلوي', '+2/3'), ('c', 'الجاذب', '+2/3'), ('t', 'الفوقي', '+2/3'),
               ('d', 'السفلي', '−1/3'), ('s', 'الغريب', '−1/3'), ('b', 'التحتي', '−1/3')]
@@ -185,7 +185,7 @@ def sm_table():
         yy = y0 + k * (ch + g) + (10 if k >= 2 else 0)
         b += cell(bx, yy, s, n, c, B_FILL, B_EDGE, w=100)
     b += tag(32, y0 + ch + 4, 1) + tag(32, y0 + 150 + ch + 4, 2) + tag(bx + 50, 22, 3)
-    b += T(w / 2 + 10, h - 6, 'الرقم في الزاوية السفلية لكل خانة: الشحنة بوحدة e', 12, color=MUTED)
+    b += T(w / 2 + 10, h - 10, 'الرقم في الزاوية السفلية لكل خانة: الشحنة بوحدة e', 12, color=MUTED)
     return svg(w, h, b)
 
 # ---------- O09: نموذج الكوارك لاضمحلال بيتا ----------
@@ -206,7 +206,7 @@ def beta_w():
     b += T(380, 131, 'ثم', 15)
     b += f'<circle cx="450" cy="125" r="17" fill="#d58ac0" stroke="#8e2d72" stroke-width="1.6"/>' + T(450, 131, 'X', 16, weight='bold')
     b += ARROW(470, 115, 590, 45, INK, 2.2, 11) + ARROW(470, 135, 590, 205, INK, 2.2, 11)
-    b += T(604, 40, 'e^-', 18, 'start')
+    b += T(604, 40, 'e^−', 18, 'start')
     b += bar_sym(608, 222, 'ν', 18, INK, italic=True)
     return svg(w, h, b)
 
