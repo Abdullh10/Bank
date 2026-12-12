@@ -1,0 +1,27 @@
+{
+ "meta": {"subject": 2, "unit": 16, "note": "ربط أسئلة الوحدة 16 بالمفاهيم. السؤال يُعرَّف بـ (topic, number) = موضوعه وترتيبه داخل موضوعه. أول مفهوم هو الأساسي. review: ملاحظة تحتاج قرار المعلم."},
+ "items": [
+  {"topic": 1, "number": 1, "concepts": ["chem.phase.changes"]},
+  {"topic": 1, "number": 2, "concepts": ["chem.phase.changes"]},
+  {"topic": 1, "number": 3, "concepts": ["chem.phase.changes"]},
+  {"topic": 1, "number": 4, "concepts": ["chem.phase.changes"]},
+  {"topic": 1, "number": 5, "concepts": ["chem.phase.changes"]},
+  {"topic": 1, "number": 6, "concepts": ["chem.phase.changes"]},
+  {"topic": 1, "number": 7, "concepts": ["chem.phase.changes"]},
+  {"topic": 1, "number": 8, "concepts": ["chem.phase.changes"]},
+  {"topic": 1, "number": 9, "concepts": ["chem.phase.changes"]},
+  {"topic": 1, "number": 10, "concepts": ["chem.phase.changes"]},
+  {"topic": 1, "number": 11, "concepts": ["chem.phase.changes"]},
+  {"topic": 1, "number": 12, "concepts": ["chem.phase.changes", "chem.matter.separation"]},
+  {"topic": 1, "number": 13, "concepts": ["chem.phase.changes"]},
+  {"topic": 1, "number": 14, "concepts": ["chem.phase.changes"]},
+  {"topic": 1, "number": 15, "concepts": ["chem.phase.changes", "chem.forces.hydrogen-bond"]},
+  {"topic": 1, "number": 16, "concepts": ["chem.phase.changes"]},
+  {"topic": 1, "number": 17, "concepts": ["chem.phase.changes"]},
+  {"topic": 2, "number": 1, "concepts": ["chem.phase.diagram"]},
+  {"topic": 2, "number": 2, "concepts": ["chem.phase.diagram"]},
+  {"topic": 2, "number": 3, "concepts": ["chem.phase.diagram"]},
+  {"topic": 2, "number": 4, "concepts": ["chem.phase.diagram"]},
+  {"topic": 2, "number": 5, "concepts": ["chem.phase.diagram"]}
+ ]
+}

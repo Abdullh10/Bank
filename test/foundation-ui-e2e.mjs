@@ -139,7 +139,7 @@ try {
   ok('map: draft lessons hidden from student', (await p.locator(`a[href="#/foundation/chem.mole.mole"]`).count()) === 0 && mapText.includes('الدرس قيد الإعداد'));
   ok('map: all states start «لم يبدأ»', (await p.locator('.fd-node .fd-st.s0').count()) === (await p.locator('.fd-node:not(.fd-todo)').count()));
   ok('map: full book index (85 lessons, books in order)', (await p.locator('.fd-book').count()) === 4 && (await p.locator('.fd-book summary').first().innerText()).includes('كيمياء')
-    && (await p.locator('.fd-todo', { hasText: 'قوى التجاذب' }).count()) === 1);
+    && (await p.locator('.fd-todo', { hasText: 'قوانين الغازات' }).count()) === 1);
   ok('map: unready lesson has no buttons', (await p.locator('.fd-todo a.btn, .fd-todo button').count()) === 0);
   await p.screenshot({ path: `${OUT}/fd-map.png`, fullPage: true });
 
@@ -241,7 +241,7 @@ try {
   const r = await newPage({ viewport: { width: 1280, height: 900 } });
   await login(r, 'fdrev');
   await r.goto(BASE + '#/foundation'); await r.waitForSelector('.fd-book');
-  ok('reviewer: sees all lessons incl. drafts', (await r.locator('.fd-node .badge.warn').count()) === 54 && (await r.locator('.fd-node .badge.ok').count()) === 3);
+  ok('reviewer: sees all lessons incl. drafts', (await r.locator('.fd-node .badge.warn').count()) === 63 && (await r.locator('.fd-node .badge.ok').count()) === 3);
   await r.screenshot({ path: `${OUT}/fd-review.png`, fullPage: true });
   await r.click('[data-status="chem.mole.mole"]');
   await r.waitForSelector('.fd-node:has([data-status="chem.mole.mole"][data-to="draft"])');
