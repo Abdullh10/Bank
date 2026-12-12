@@ -39,15 +39,20 @@ const consistent = await p.evaluate(() => {
 ok('model B key matches shuffled options', consistent);
 await p.screenshot({ path: `${OUT}/exam-preview.png`, fullPage: false });
 // تصدير PDF
-await p.evaluate(() => document.body.classList.add('exam-printing', 'xprint-student'));
+// الطباعة الفعلية من الزر (window.print معطلة هنا): صفحات A4 بترقيم مستقل لكل نموذج
+await p.evaluate(() => { window.print = () => {}; }); await p.click('[data-xprint="student"]');
+const nums = await p.evaluate(() => [...document.querySelectorAll('.papers-paged .set-student .ppage')].map(x => x.querySelector('.ppage-no')?.textContent.replace(/[\u2066-\u2069]/g, '') || ''));
+ok('pages numbered per model', nums.length >= 2 && nums.every(t => /^صفحة \d+ من \d+$/.test(t) || t === '') && nums.filter(t => t.startsWith('صفحة 1 ')).length === (nums.some(t => t) ? 2 : 0), nums.join(' | '));
+ok('every question printed once', await p.evaluate(() => document.querySelectorAll('.papers-paged .set-student .pq').length === document.querySelectorAll('.papers .set-student .pq').length));
 await p.emulateMedia({ media: 'print' });
 ok('print hides setup', !(await p.locator('#x-build').isVisible()));
 await p.pdf({ path: `${OUT}/exam-student.pdf`, format: 'A4', printBackground: true, preferCSSPageSize: true });
-await p.evaluate(() => { document.body.classList.remove('xprint-student'); document.body.classList.add('exam-printing', 'xprint-key'); });
+// إنشاء PDF يطلق afterprint فتُحذف نسخة الطباعة، فيُضغط زر المفتاح من جديد كما يفعل المعلم
+await p.emulateMedia({ media: 'screen' }); await p.click('[data-xprint="key"]'); await p.emulateMedia({ media: 'print' });
 await p.pdf({ path: `${OUT}/exam-key.pdf`, format: 'A4', printBackground: true, preferCSSPageSize: true });
 await p.emulateMedia({ media: 'screen' });
 // الاستبدال
-await p.evaluate(() => document.body.classList.remove('exam-printing', 'xprint-key'));
+await p.evaluate(() => { document.body.classList.remove('exam-printing', 'xprint-key'); document.querySelector('.papers-paged')?.remove(); });
 const first = await p.locator('.set-student .paper:first-child .paper-mcq > li').first().innerText();
 await p.locator('.set-student .paper:first-child .paper-mcq > li').first().click(); await p.waitForTimeout(300);
 const after = await p.locator('.set-student .paper:first-child .paper-mcq > li').first().innerText();

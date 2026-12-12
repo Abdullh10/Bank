@@ -3,17 +3,21 @@ import { pageExam, resetExam } from './exam.js';
 import { SUPABASE } from './config.js';
 import { similarPairs } from './validate.js';
 import { pageStudentHome, pageStudentHistory, pageStudentRank, pageStudentBalance, pageStudentInbox, pageStudentPrep, pageStudentConfirm, resetStudentSession } from './student.js';
-import { pageTeacherProgress, pageTeacherGrades, pageTeacherComms, pageTeacherPrep, pageAdminStudents, pageAdminTeam, resetStaffState } from './staff.js';
+import { pageTeacherProgress, pageTeacherGrades, pageTeacherComms, pageTeacherPrep, pageAdminStudents, pageAdminTeam, pageAdminSettings, resetStaffState } from './staff.js';
 import { pageDashboard } from './dashboard.js';
+import { pageTeacherHome, resetTeacherHome } from './teacher-home.js';
 import { pageImpact } from './impact.js';
 import { pageNotes, notesCard, noteDialog, resetNotesState } from './notes.js';
-import { PERMS, ROLE_NAMES } from './roles.js';
-import { pageCourses, pickCourse, rememberCourse, courseLine } from './courses.js';
+import { PERMS, ROLE_NAMES, shortName, staffName } from './roles.js';
+import { dailyLine } from './daily.js';
+import { setPageRule } from './paginate.js';
+import { pageCourses, pickCourse, rememberCourse, courseLine, isProgram } from './courses.js';
 import { pageSubjects, pageSubject, pageCompare, renderContext, pushRecent } from './subjects.js';
 import { icon, line, hydrateIcons, CHAPTER_ICONS } from './icons.js';
-import { startBidi } from './bidi.js';
+import { startBidi, stemHtml } from './bidi.js';
 import { startMath } from './math.js';
 import { qImages, okImage, MAX_IMAGES } from './media.js';
+import { hijri } from './dates.js';
 const $app = document.getElementById('app');
 const $dlg = document.getElementById('dlg');
 const state = { user: null, selection: new Set(), courses: null, course: null, subjects: null };
@@ -150,13 +154,17 @@ const BRAND_DEFAULT = $brandSub?.textContent || '';
 function showCourseLine() {
   const c = state.user?.role === 'student' ? studentHeaderCourse() : state.course;
   if ($brandSub) $brandSub.textContent = c ? courseLine(c) : BRAND_DEFAULT;
-  renderContext({ esc, state, isOwner: can('edit'), choose: switchCourse });
+  // من صفحات الإدارة (المواد) يُدخل اختيار المقرر إليه؛ ومن داخل مقرر يبدّله وتبقى الصفحة نفسها
+  renderContext({ esc, state, isOwner: can('edit'), choose: id => (state.adminView ? setCourse(id, true) : switchCourse(id)) });
+  // عنوان أدوات المقرر في القائمة الجانبية يسمّي المقرر الذي تعمل عليه
+  const h = document.querySelector('.nav .nav-group h6');
+  if (h) h.textContent = state.course && state.user && state.user.role !== 'student' ? `المقرر: ${state.course.code}` : 'المحتوى';
 }
 // الطالب: مقرر المادة المختارة في تبويبات المواد (student.js)، وإلا مقرره الأول
 function studentHeaderCourse() {
   const cs = state.user.courses || [];
   let sid = null; try { sid = localStorage.getItem('itqan.student.subject.v1'); } catch { /* التخزين غير متاح */ }
-  return (sid && cs.find(c => c.kind !== 'tahsili' && c.subjectId === sid)) || cs[0];
+  return (sid && cs.find(c => !isProgram(c) && c.subjectId === sid)) || cs[0];
 }
 window.addEventListener('itqan-subject', () => showCourseLine());
 // قائمة المقررات (مرة بعد الدخول). الخادم المحلي القديم لا يعرف المقررات: مقرر واحد من /stats.
@@ -232,9 +240,9 @@ function bar(value, total, cls = '') {
 // سنة ورود السؤال في اختبار التحصيل الدراسي (أسئلة التجميعات)
 const yearBadge = q => (q.examYear ? ` <span class="badge year" title="سنة ورود السؤال في اختبار التحصيل الدراسي">ورد في تحصيلي ${q.examYear}</span>` : '');
 // في قسم «الاستعداد للتحصيلي» الفصل مادة (الأحياء، الكيمياء، …)
-const chWord = () => (state.course?.kind === 'tahsili' ? 'المادة' : 'الفصل');
+const chWord = () => (state.course?.kind === 'tahsili' ? 'المادة' : state.course?.kind === 'nasmo' ? 'الجزء' : 'الفصل');
 // أسئلة التحصيلي اختيار من متعدد فقط (لا مقالي فيه)
-const noEssay = () => state.course?.kind === 'tahsili';
+const noEssay = () => isProgram(state.course);
 
 function stimulusTable(s) {
   if (!s) return '';
@@ -248,8 +256,10 @@ function renderUserbox() {
   showCourseLine();
   const box = document.getElementById('userbox');
   if (state.user) {
-    box.innerHTML = `<span class="avatar" aria-hidden="true">${esc((state.user.displayName || '؟').trim().charAt(0))}</span>
-      <span class="who"><b>${esc(state.user.displayName)}</b><span>${ROLE_NAMES[state.user.role] || ''}</span></span>
+    const u = state.user, short = shortName(u.displayName) || u.displayName || '؟';
+    const shown = ['student', 'pending'].includes(u.role) ? u.displayName : staffName(u.displayName) || u.displayName;
+    box.innerHTML = `<span class="avatar" aria-hidden="true">${esc(short.trim().charAt(0))}</span>
+      <span class="who"><b title="${esc(u.displayName)}">${esc(shown)}</b><span>${ROLE_NAMES[state.user.role] || ''}</span></span>
       <button type="button" id="logout" title="تسجيل الخروج">${line('logout', 17)}<span>خروج</span></button>`;
     box.querySelector('#logout').onclick = async () => { state.user = null; await apiRaw('/logout', { method: 'POST' }).catch(() => {}); signedOut(); };
   } else {
@@ -284,27 +294,14 @@ async function pageHome() {
       ${kpi(s.chapters, 'فصول', 'chapters')}${kpi(s.lessons, 'دروس', 'lessons')}${kpi(o.n, 'هدفًا تعليميًا', 'objectives')}
       ${kpi(q.mcq || 0, 'سؤال اختيار من متعدد', 'mcq')}${noEssay() ? '' : kpi(q.essay || 0, 'سؤالًا مقاليًا', 'essay')}
     </div>
-    <div class="grid cards" style="margin-top:1rem">
-      <div class="card">
-        ${ttl('shield', 'مؤشرات المراجعة')}
-        <div class="levels">
-          ${progress('الأهداف التي روجعت', o.reviewed, o.n)}
-          ${progress('الأهداف المعتمدة', o.approved, o.n, 'ok')}
-          ${progress('الأسئلة التي روجعت', q.reviewed, q.n)}
-          ${progress('الأسئلة المعتمدة', q.approved, q.n, 'ok')}
-        </div>
-        <p class="small muted" style="margin-top:.6rem">تُحسب المؤشرات مباشرة من قاعدة البيانات، ولا يدخل في مؤشرات الاعتماد إلا ما اعتمده ${internalView() ? 'مراجع بشري' : 'مالك المشروع'}.</p>
+    <section class="card course-status" style="margin-top:1rem">
+      <div class="section-title">${ttl('shield', 'حالة المقرر')}${can('dashboard') ? `<a class="see-all" href="#/reports">كل المؤشرات ${line('next', 16)}</a>` : ''}</div>
+      <div class="levels">
+        ${progress('الأهداف المعتمدة', o.approved, o.n, 'ok')}
+        ${progress('الأسئلة المعتمدة', q.approved, q.n, 'ok')}
+        ${progress('أهداف اكتملت أسئلتها المعتمدة', s.coverage.approved_complete, o.n, 'ok')}
       </div>
-      <div class="card">
-        ${ttl('pie', 'التغطية التقويمية')}
-        <div class="levels">
-          ${progress('أهداف بلغت العدد المطلوب من الأسئلة (7 + 3)', s.coverage.complete, o.n)}
-          ${progress('أهداف اكتملت أسئلتها المعتمدة', s.coverage.approved_complete, o.n, 'ok')}
-          ${progress('محتوى مكمّل للكتاب المدرسي معتمد', s.supplements.approved, s.supplements.n, 'ok')}
-        </div>
-        <p class="small muted" style="margin-top:.6rem">اكتمل بنك الأسئلة لجميع الأهداف. اعتُمدت الأسئلة بقرار مالك المشروع دون مراجعة تفصيلية لكل سؤال، والتفاصيل في سجل كل سؤال.</p>
-      </div>
-    </div>
+    </section>
     <div class="section-title">${ttl('chapters', 'الفصول')}<a class="see-all" href="#/chapters">عرض الكل ${line('next', 16)}</a></div>
     <div class="grid cards">${chapters.map(chapterCard).join('')}</div>`;
 }
@@ -323,19 +320,19 @@ function chapterCard(c) {
 
 async function pageChapters() {
   const chapters = await api('/chapters');
-  $app.innerHTML = `<div class="crumbs"><a href="#/course">الرئيسية</a> ‹ الفصول</div>
-    <div class="hero"><div class="hero-ic">${icon('chapters', 52)}<div><h1>${state.course?.kind === 'tahsili' ? 'مواد الاختبار ووحداتها' : 'فصول المقرر'}</h1><p class="muted">مرتبة وفق ملف أهداف المقرر المعتمد في المشروع.</p></div></div></div>
+  $app.innerHTML = `<div class="crumbs"><a href="#/course">المقرر</a> ‹ الفصول</div>
+    <div class="hero"><div class="hero-ic">${icon('chapters', 52)}<div><h1>${state.course?.kind === 'tahsili' ? 'مواد الاختبار ووحداتها' : state.course?.kind === 'nasmo' ? 'أجزاء «نسمو» ودروسها' : 'فصول المقرر'}</h1><p class="muted">مرتبة وفق ملف أهداف المقرر المعتمد في المشروع.</p></div></div></div>
     <div class="grid cards">${chapters.map(chapterCard).join('')}</div>`;
 }
 
 async function pageChapter(n) {
   const ch = await api('/chapters/' + n);
-  $app.innerHTML = `<div class="crumbs"><a href="#/course">الرئيسية</a> ‹ <a href="#/chapters">الفصول</a> ‹ ${chWord()} ${ch.number}</div>
+  $app.innerHTML = `<div class="crumbs"><a href="#/course">المقرر</a> ‹ <a href="#/chapters">الفصول</a> ‹ ${chWord()} ${ch.number}</div>
     <div class="hero"><div class="hero-ic">${icon(CHAPTER_ICONS[ch.number] || 'chapters', 52)}<div><h1>${chWord()} ${ch.number}: ${esc(ch.title)}</h1></div></div></div>
     ${ch.lessons.map(l => `
       <section class="card lesson" id="lesson-${l.number}">
         <div class="lesson-head">
-          ${ttl('lessons', `${state.course?.kind === 'tahsili' ? `الوحدة ${l.number}` : `الدرس ${ch.number}-${l.number}`}: ${esc(l.title)}`, 'h2', 32)}
+          ${ttl('lessons', `${state.course?.kind === 'tahsili' ? `الوحدة ${l.number}` : state.course?.kind === 'nasmo' ? `الدرس ${l.number}` : `الدرس ${ch.number}-${l.number}`}: ${esc(l.title)}`, 'h2', 32)}
           <span class="meta-row">${badge(`${l.objectives.length} هدفًا`)}
             ${badge(`${l.objectives.filter(o => o.reviewStatus === 'approved').length} معتمد`, 'ok')}</span>
         </div>
@@ -359,7 +356,7 @@ const objState = { mode: 'test', answers: {} };
 
 // الخروج (أو انتهاء الجلسة): تُمسح كل حالة المستخدم السابق من الجهاز قبل عرض صفحة الدخول.
 function signedOut() {
-  resetStudentSession(); prepOpen = false; prepAt = 0; resetExam(); resetStaffState(); resetNotesState(); bankCache = null;
+  resetStudentSession(); prepOpen = false; prepAt = 0; resetExam(); resetStaffState(); resetTeacherHome(); resetNotesState(); bankCache = null;
   for (const k in bankFilter) delete bankFilter[k];
   state.selection.clear();
   Object.assign(objState, { mode: 'test', answers: {} });
@@ -378,7 +375,7 @@ async function pageObjective(code) {
   const active = q => !q.excluded;
   const idx = data.lessonNav.indexOf(o.code);
   $app.innerHTML = `
-    <div class="crumbs"><a href="#/course">الرئيسية</a> ‹ <a href="#/chapter/${o.chapter.number}">${chWord()} ${o.chapter.number}: ${esc(o.chapter.title)}</a>
+    <div class="crumbs"><a href="#/course">المقرر</a> ‹ <a href="#/chapter/${o.chapter.number}">${chWord()} ${o.chapter.number}: ${esc(o.chapter.title)}</a>
       ‹ <a href="#/chapter/${o.chapter.number}">الدرس ${o.chapter.number}-${o.lesson.number}: ${esc(o.lesson.title)}</a></div>
     <div class="print-only"><h2>${esc(o.chapter.title)} — ${esc(o.lesson.title)}</h2></div>
     <div class="hero">
@@ -523,7 +520,7 @@ function mcqCard(q, answers) {
       ${!chosen.correct && chosen.distractorNote ? `<div class="small">${esc(chosen.distractorNote)}</div>` : ''}</div>` : '';
   return `<article class="q ${q.excluded ? 'excluded' : ''}" id="q-${q.id}">
     <div class="q-head"><span class="q-num">سؤال ${q.number}</span>${yearBadge(q)}${mode === 'review' ? qMeta(q) : ''}</div>
-    <div class="q-stem">${esc(q.stem)}</div>${stimulusTable(q.stimulus)}${qImages(q.images)}
+    <div class="q-stem">${stemHtml(q.stem, esc)}</div>${stimulusTable(q.stimulus)}${qImages(q.images)}
     <ol class="opts">${opts}</ol>${feedback}${key}
     ${showKey ? reviewTools(q) : ''}
   </article>`;
@@ -544,7 +541,7 @@ function essayCard(q, answers) {
     </div></details>` : '';
   return `<article class="q ${q.excluded ? 'excluded' : ''}" id="q-${q.id}">
     <div class="q-head"><span class="q-num">سؤال مقالي ${q.number}</span>${yearBadge(q)}${answers ? qMeta(q) : ''}</div>
-    <div class="q-stem">${esc(q.stem)}</div>${stimulusTable(q.stimulus)}${qImages(q.images)}${body}
+    <div class="q-stem">${stemHtml(q.stem, esc)}</div>${stimulusTable(q.stimulus)}${qImages(q.images)}${body}
     ${objState.mode === 'review' && answers ? reviewTools(q) : ''}
   </article>`;
 }
@@ -820,7 +817,7 @@ async function pageBank() {
   const f = (k, label, opts) => `<div><label for="f-${k}">${label}</label><select id="f-${k}" data-f="${k}"><option value="">الكل</option>
     ${opts.map(([v, t]) => `<option value="${esc(v)}" ${String(bankFilter[k] || '') === String(v) ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></div>`;
   const countText = () => `${res.questions.length} سؤالًا ${state.selection.size ? `· المحدد للاختبار: ${state.selection.size}` : ''}`;
-  $app.innerHTML = `<div class="crumbs no-print"><a href="#/course">الرئيسية</a> ‹ بنك الأسئلة</div>
+  $app.innerHTML = `<div class="crumbs no-print"><a href="#/course">المقرر</a> ‹ بنك الأسئلة</div>
     <div class="hero no-print"><div class="hero-ic">${icon('bank', 52)}<div><h1>بنك الأسئلة</h1><p class="muted">بحث وتصفية وإنشاء أوراق أسئلة لهدف أو درس أو فصل أو اختبار شامل.</p></div></div>
       <div class="actions">${isReviewer() ? (state.supabase
         ? `<button class="btn" data-export="questions">تصدير الأسئلة CSV</button><button class="btn" data-export="objectives">تصدير الأهداف CSV</button>`
@@ -906,7 +903,7 @@ function bankRow(q) {
     <div class="q-head"><label class="actions" style="margin:0;color:var(--ink)">${protectedBank() ? '' : `<input type="checkbox" style="width:auto" data-pick="${q.id}" ${state.selection.has(q.id) ? 'checked' : ''}>`}
       <span class="q-num">#${q.id} · ${q.type === 'mcq' ? 'اختيار' : 'مقالي'}</span>${yearBadge(q)}</label>${qMeta(q)}</div>
     <div class="small muted">${chWord()} ${q.chapter.number} ‹ ${esc(q.lesson.title)} ‹ <a href="#/objective/${encodeURIComponent(q.objectiveCode)}">${esc(q.objectiveCode)}</a>: ${esc(q.objectiveText)}</div>
-    <div class="q-stem">${esc(q.stem)}</div>${stimulusTable(q.stimulus)}${qImages(q.images)}
+    <div class="q-stem">${stemHtml(q.stem, esc)}</div>${stimulusTable(q.stimulus)}${qImages(q.images)}
     ${q.type === 'mcq' ? `<ol class="opts">${q.options.map((o, i) => `<li class="opt ${state.user && i === q.correctIndex ? 'correct' : ''}"><span class="letter">${LETTERS[i]})</span><span>${esc(o)}</span></li>`).join('')}</ol>` : ''}
   </article>`;
 }
@@ -920,10 +917,10 @@ function buildSheet(kind, current) {
   const defTitle = `اختبار ${state.course?.title || state.course?.code || ''}`.trim();
   const title = prompt('عنوان الورقة:', defTitle) ?? defTitle;
   const w = `<div class="card"><h1>${esc(title)}</h1><p>${teacher ? 'نسخة المعلم — مع الإجابات ومفتاح التصحيح' : 'الاسم: ........................ الصف: ........'}</p></div>
-    ${mcq.length ? `<h2 style="margin-top:1rem">أولًا: اختر الإجابة الصحيحة</h2>${mcq.map((q, n) => `<div class="q"><div class="q-stem">${n + 1}. ${esc(q.stem)}</div>${stimulusTable(q.stimulus)}${qImages(q.images)}
+    ${mcq.length ? `<h2 style="margin-top:1rem">أولًا: اختر الإجابة الصحيحة</h2>${mcq.map((q, n) => `<div class="q"><div class="q-stem">${n + 1}. ${stemHtml(q.stem, esc)}</div>${stimulusTable(q.stimulus)}${qImages(q.images)}
       <ol class="opts">${q.options.map((o, i) => `<li class="opt ${teacher && i === q.correctIndex ? 'correct' : ''}"><span class="letter">${LETTERS[i]})</span><span>${esc(o)}</span></li>`).join('')}</ol>
       ${teacher ? `<div class="answer"><strong>الإجابة: ${LETTERS[q.correctIndex]}</strong> — ${esc(q.explanation)}</div>` : ''}</div>`).join('')}` : ''}
-    ${essay.length ? `<h2 style="margin-top:1rem">ثانيًا: الأسئلة المقالية</h2>${essay.map((q, n) => `<div class="q"><div class="q-stem">${n + 1}. ${esc(q.stem)}</div>${stimulusTable(q.stimulus)}${qImages(q.images)}
+    ${essay.length ? `<h2 style="margin-top:1rem">ثانيًا: الأسئلة المقالية</h2>${essay.map((q, n) => `<div class="q"><div class="q-stem">${n + 1}. ${stemHtml(q.stem, esc)}</div>${stimulusTable(q.stimulus)}${qImages(q.images)}
       ${teacher ? `<div class="answer"><h4>الإجابة النموذجية</h4>${esc(q.modelAnswer)}
         ${q.marks?.length ? `<h4>توزيع الدرجات</h4><ul>${q.marks.map(m => `<li>${esc(m.element)}: ${esc(m.marks)}</li>`).join('')}</ul>` : ''}</div>`
         : '<div style="height:7rem;border-bottom:1px dashed var(--line)"></div>'}</div>`).join('')}` : ''}
@@ -940,7 +937,7 @@ async function pageReports() {
   const o = s.objectives, q = s.questions;
   const maxLevel = Math.max(1, ...s.levels.map(l => l.n));
   const maxCh = Math.max(1, ...s.byChapter.map(c => c.questions));
-  $app.innerHTML = `<div class="crumbs"><a href="#/course">الرئيسية</a> ‹ التقارير</div>
+  $app.innerHTML = `<div class="crumbs"><a href="#/course">المقرر</a> ‹ التقارير</div>
     <div class="hero"><div class="hero-ic">${icon('reports', 52)}<div><h1>التقارير والمؤشرات</h1>
     <p class="muted">تُحسب كل الأرقام لحظيًا من قاعدة البيانات.</p></div></div></div>
     <div class="grid kpi">${kpi(o.n, 'إجمالي الأهداف', 'objectives')}${kpi(o.reviewed || 0, 'أهداف روجعت', 'shield', 'navy')}${kpi(o.approved || 0, 'أهداف معتمدة', 'check')}
@@ -1039,6 +1036,7 @@ async function refreshPrepNav(force) {
   try { prepOpen = (await supa.supaApi('/student/prep')).length > 0; } catch { return; }
   document.querySelectorAll('.nav a[data-nav="prep"][data-perm="student"]').forEach(a => { a.hidden = !prepOpen; });
 }
+const COURSE_NAV = new Set(['course', 'bank', 'exam', 'progress', 'comms', 'reports', 'impact']);
 async function route() {
   const seq = ++routeSeq;
   // نافذة تحرير مفتوحة لا تبقى بعد الانتقال (مثل السحب للرجوع على الآيباد)
@@ -1046,10 +1044,11 @@ async function route() {
   setDrawer(false);
   const hash = location.hash.replace(/^#/, '') || '/';
   const [, page, arg] = hash.split('/');
-  document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('active',
-    a.dataset.nav === (page || 'home') || (a.dataset.nav === 'chapters' && ['chapter', 'objective'].includes(page))
-    || (a.dataset.nav === 'students' && page === 'team') || (a.dataset.nav === 'home' && ['course', 'subject', 'compare'].includes(page))));
+  subtabsFor = null;
+  const navKey = NAV_OF[page] || page || 'home';
+  document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === navKey));
   document.body.classList.remove('print-student', 'print-teacher', 'exam-printing', 'xprint-student', 'xprint-key', 'xprint-all');
+  document.querySelector('.papers-paged')?.remove(); setPageRule(null); // إن لم يُطلق المتصفح afterprint
   // المنصة مغلقة: بلا دخول تظهر صفحة الدخول فقط، والحساب غير المفعّل يرى رسالة الانتظار.
   const locked = !state.user || state.user.role === 'pending';
   document.body.classList.toggle('locked', locked);
@@ -1060,10 +1059,11 @@ async function route() {
   document.querySelectorAll('[data-perm]').forEach(a => {
     const p = a.dataset.perm;
     a.hidden = !(p === 'student' ? isStudent && (!['rank', 'balance', 'inbox'].includes(a.dataset.nav) || state.supabase)
-      && (a.dataset.nav !== 'tahsili' || (state.user.courses || []).some(c => c.kind === 'tahsili'))
+      && (!['tahsili', 'nasmo'].includes(a.dataset.nav) || (state.user.courses || []).some(c => c.kind === a.dataset.nav))
       && (a.dataset.nav !== 'prep' || (state.supabase && prepOpen))
-      : p === 'staff' ? !isStudent : can(p) && (state.supabase || !(SUPABASE_ONLY.includes(p) || ['grades', 'comms', 'prep'].includes(a.dataset.nav))) && (!['comms', 'prep'].includes(a.dataset.nav) || ['admin', 'viewer'].includes(role)));
+      : p === 'staff' ? !isStudent : staffAllowed(a.dataset.nav, p));
   });
+  subtabsFor = isStudent || (page === 'omr' && arg) ? null : page;
   const ctx = { api, esc, fail, toast, $app, state, done: () => route() };
   if (isStudent) {
     if (state.supabase && page !== 'inbox') refreshInboxBadge();
@@ -1074,9 +1074,14 @@ async function route() {
       else if (page === 'rank' && state.supabase) await pageStudentRank(ctx);
       else if (page === 'balance' && state.supabase) await pageStudentBalance(ctx);
       else if (page === 'inbox' && state.supabase) { await pageStudentInbox(ctx); setInboxBadge(0); inboxAt = Date.now(); }
-      else if (page === 'tahsili') await pageStudentHome(ctx, 'tahsili');
+      else if (page === 'tahsili' || page === 'nasmo') await pageStudentHome(ctx, page);
       else if (page === 'prep' && state.supabase) await pageStudentPrep(ctx);
-      else { if (page) location.replace('#/'); await pageStudentHome(ctx); }
+      else {
+        if (page) location.replace('#/');
+        await pageStudentHome(ctx);
+        // الوصول السريع فوق إعداد التدريب (لا يظهر أثناء جلسة جارية ولا في ملخصها)
+        if (!page && seq === routeSeq && $app.querySelector('.st-setup')) $app.insertAdjacentHTML('afterbegin', quickAccess(['home']));
+      }
     } catch (e) {
       if (e?.status === 401) return fail(e);
       if (!e?.stale && seq === routeSeq) $app.innerHTML = `<div class="notice bad">${esc(e.message)}</div>`;
@@ -1087,14 +1092,26 @@ async function route() {
   try {
     await ensureCourses();
     if (seq !== routeSeq) return;
+    // مستوى الإدارة (للمالك): المواد ومقارنتها والحسابات؛ الترويسة تتبع الصفحة لا آخر مقرر مختار
+    state.adminView = can('edit') && state.subjects?.length && (!page || page === 'subject' || page === 'compare' || page === 'students')
+      ? { subjectId: page === 'subject' ? decodeURIComponent(arg || '') : null } : null;
+    document.body.classList.toggle('admin-level', !!state.adminView);
+    // أدوات المقرر تختفي من القائمة الجانبية في صفحات الإدارة، وتعود عند الدخول إلى مقرر
+    document.querySelectorAll('.nav [data-nav]').forEach(a => {
+      if (COURSE_NAV.has(a.dataset.nav) && a.dataset.perm !== 'student') a.classList.toggle('adm-off', !!state.adminView);
+    });
+    showCourseLine();
     if (!state.course && state.supabase && page !== 'login') {
       $app.innerHTML = `<div class="empty"><h2>لا يوجد مقرر مسند لحسابك بعد</h2><p>يسند مالك المشروع المقررات والطلاب للمعلم من «حسابات الفريق»؛ تواصل معه ثم أعد فتح الصفحة.</p></div>`;
       return;
     }
     // رئيسية مالك المشروع: «المواد» (تبقى صفحة المقررات لغيره، وللقاعدة التي لم تُرقَّ بعد إلى المواد)
     const sctx = { esc, $app, state, api, fail, toast, select: setCourse, refresh: refreshCourses };
-    if (!page && can('edit') && state.subjects?.length) await pageSubjects(sctx);
-    else if (!page) pageCourses({ esc, $app, courses: state.courses, current: state.course, isOwner: can('edit'), select: setCourse });
+    if (!page && can('edit') && state.subjects?.length) { await pageSubjects(sctx); homeTop(); }
+    // المعلم: رئيسية «يومي» (ما ينتظره، وإجراءات سريعة، وطلابه، ومقرراته)
+    else if (!page && role === 'viewer') pageTeacherHome({ esc, $app, api, state, select: setCourse, head: homeHead(),
+      allowed: nav => staffAllowed(nav, NAV_PERM[nav] || nav) });
+    else if (!page) { pageCourses({ esc, $app, courses: state.courses, current: state.course, isOwner: can('edit'), select: setCourse }); homeTop(true); }
     else if (page === 'subject' && can('edit') && state.subjects?.length) await pageSubject(sctx, decodeURIComponent(arg || ''));
     else if (page === 'compare' && can('edit') && state.subjects?.length) await pageCompare(sctx);
     else if (page === 'course') await pageHome();
@@ -1103,7 +1120,9 @@ async function route() {
     else if (page === 'objective') { objState.answers = {}; await pageObjective(decodeURIComponent(arg)); }
     else if (page === 'bank' && can('bank')) await pageBank();
     else if (page === 'reports') await (state.supabase ? pageDashboard(nctx()) : pageReports());
-    else if (page === 'exam' && can('exam')) await pageExam({ api, esc, fail, toast, $app, course: state.course, protectedBank: protectedBank() });
+    else if (page === 'exam' && can('exam')) await pageExam({ api, esc, fail, toast, $app, course: state.course, protectedBank: protectedBank(),
+      saveOmr: can('omr') && state.supabase ? payload => import('./omr.js').then(m => m.openSaveDialog(nctx(), payload)).catch(fail) : null });
+    else if (page === 'omr' && can('omr') && state.supabase) await (await import('./omr.js')).pageOmr(nctx(), arg, hash.split('/')[3]);
     else if (page === 'impact' && can('impact') && state.supabase) await pageImpact(ctx, arg ? decodeURIComponent(arg) : '');
     else if (page === 'progress' && can('progress')) await pageTeacherProgress(ctx);
     else if (page === 'grades' && can('progress') && state.supabase) await pageTeacherGrades(ctx);
@@ -1112,6 +1131,7 @@ async function route() {
     else if (page === 'notes' && can('notes') && state.supabase) await pageNotes(nctx());
     else if (page === 'students' && can('accounts')) await pageAdminStudents(ctx);
     else if (page === 'team' && can('accounts') && state.supabase) await pageAdminTeam(ctx);
+    else if (page === 'settings' && can('accounts') && state.supabase) await pageAdminSettings(ctx);
     else if (page === 'login') location.hash = '#/';
     else $app.innerHTML = '<div class="empty">الصفحة غير موجودة أو غير متاحة لدورك.</div>';
   } catch (e) {
@@ -1122,8 +1142,80 @@ async function route() {
   window.scrollTo(0, 0);
 }
 
+// ---------- رئيسية الفريق: ترحيب ووصول سريع ----------
+// بطاقات الوصول السريع تُشتق من روابط القائمة الظاهرة لهذا الحساب بعد تطبيق صلاحيات دوره،
+// فلا تظهر بطاقة لصفحة لا يملك فتحها. skip: أقسام لا تُكرَّر (الصفحة الحالية).
+function quickAccess(skip = []) {
+  const seen = new Set();
+  const links = [...document.querySelectorAll('.nav a[data-nav]:not([hidden])')]
+    .filter(a => !skip.includes(a.dataset.nav) && !seen.has(a.getAttribute('href')) && seen.add(a.getAttribute('href')));
+  if (!links.length) return '';
+  return `<section class="qa no-print" aria-labelledby="qa-h"><h2 class="sec-h" id="qa-h">الوصول السريع</h2>
+    <div class="qa-grid c${qaCols(links.length)}">${links.map(a => `<a class="qa-card" href="${escRaw(a.getAttribute('href'))}"><span class="qa-ic">${a.querySelector('svg.li')?.outerHTML || ''}</span>
+      <span>${esc(a.querySelector('span')?.textContent.trim())}</span></a>`).join('')}</div></section>`;
+}
+// عدد الأعمدة يوزّع البطاقات صفوفًا متوازنة (6 ← 3+3 لا 5+1)
+const qaCols = n => (n <= 4 ? Math.max(n, 2) : n <= 6 || n === 9 ? 3 : 4);
+const dayFmt = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn', { weekday: 'long' });
+// withTotals: أرقام مختصرة من قائمة المقررات المحمّلة أصلًا (لا استعلام إضافي)؛ رئيسية المالك تعرض أرقامها بنفسها
+// الصلاحية التي يتبعها كل قسم (لأقسام يُستدل عليها بالاسم في رئيسية المعلم)
+const NAV_PERM = { comms: 'progress', prep: 'progress', grades: 'progress' };
+function homeHead() {
+  const u = state.user, name = staffName(u.displayName) || u.displayName || '';
+  const msg = ['viewer', 'admin'].includes(u.role) ? `<p class="daily-line">${esc(dailyLine('teacher'))}</p>` : '';
+  return `<header class="home-head"><h1>مرحبًا، ${esc(name)}</h1>${msg}
+    <p><span>${esc(ROLE_NAMES[u.role] || '')}</span><span>${dayFmt.format(new Date())}، ${hijri(new Date())}</span></p></header>`;
+}
+function homeTop(withTotals) {
+  const ready = (state.courses || []).filter(c => c.status === 'ready');
+  const sum = k => ready.reduce((a, c) => a + (Number(c[k]) || 0), 0);
+  const n = v => Number(v || 0).toLocaleString('ar-SA-u-nu-latn');
+  const totals = withTotals && ready.length ? `<div class="totals home-totals">
+      <div class="total"><b>${n(ready.length)}</b><span>${ready.length === 1 ? 'مقرر متاح' : 'مقررات متاحة'}</span></div>
+      <div class="total"><b>${n(sum('objectives'))}</b><span>هدفًا تعليميًا</span></div>
+      <div class="total"><b>${n(sum('questions'))}</b><span>سؤالًا · ${pct(sum('approved'), sum('questions'))}% معتمدة</span></div>
+      <div class="total"><b>${n(sum('students'))}</b><span>طالبًا</span></div></div>` : '';
+  $app.insertAdjacentHTML('afterbegin', `${homeHead()}${quickAccess(['home'])}${totals}`);
+}
+
 // صفحات تعمل على قاعدة Supabase فقط (لا يوفرها الخادم المحلي القديم)
-const SUPABASE_ONLY = ['notes', 'impact'];
+const SUPABASE_ONLY = ['notes', 'impact', 'omr'];
+// هل يفتح حساب الفريق هذا القسم؟ (نفس شروط الموجّه؛ تُستعمل للقائمة وللتبويبات)
+function staffAllowed(nav, perm) {
+  if (nav === 'compare') return can('edit') && !!state.subjects?.length;
+  return can(perm) && (state.supabase || !(SUPABASE_ONLY.includes(perm) || ['grades', 'comms', 'prep'].includes(nav)))
+    && (!['comms', 'prep'].includes(nav) || ['admin', 'viewer'].includes(state.user?.role));
+}
+
+// ---------- أقسام مدمجة: صفحات متقاربة تظهر تبويبات داخل قسم واحد في القائمة ----------
+// كل تبويب يبقى بمساره القديم (#/notes، #/grades، #/prep...) فلا تنكسر الروابط المحفوظة.
+const SECTIONS = {
+  bank: { label: 'أقسام بنك الأسئلة', tabs: [['bank', 'الأسئلة', 'bank', 'bank'], ['notes', 'ملاحظات المراجعة', 'notes', 'notes']] },
+  progress: { label: 'أقسام متابعة الطلاب', tabs: [['progress', 'تقدم الطلاب', 'progress', 'progress'], ['grades', 'رصيد الدرجات', 'coin', 'progress']] },
+  reports: { label: 'أقسام المؤشرات', tabs: [['reports', 'مؤشرات المقرر', 'reports', 'dashboard'], ['compare', 'مقارنة المواد', 'pie', 'edit']] },
+  exam: { label: 'أقسام الاختبارات', tabs: [['exam', 'إنشاء اختبار', 'exam', 'exam'], ['omr', 'التصحيح الآلي', 'check', 'omr']] },
+  comms: { label: 'أقسام التواصل والمهام', tabs: [['comms', 'الرسائل والمهام', 'mail', 'progress'], ['prep', 'الاستعداد للاختبار', 'objectives', 'progress']] },
+};
+// الصفحة ← عنصر القائمة الذي يضيء لها
+const NAV_OF = { notes: 'bank', grades: 'progress', prep: 'comms', chapters: 'course', chapter: 'course', objective: 'course',
+  omr: 'exam', team: 'students', settings: 'students', subject: 'home', compare: 'reports' };
+let subtabsFor = null;
+function subtabsHtml(page) {
+  const sec = SECTIONS[NAV_OF[page] || page];
+  if (!sec || !sec.tabs.some(t => t[0] === page)) return '';
+  const tabs = sec.tabs.filter(([nav, , , perm]) => staffAllowed(nav, perm));
+  if (tabs.length < 2) return '';
+  return `<div class="seg subtabs no-print" role="tablist" aria-label="${sec.label}">${tabs.map(([nav, t, ic]) =>
+    `<a class="btn ${nav === page ? 'on' : ''}" href="#/${nav}" role="tab" aria-selected="${nav === page}">${icon(ic, 22)}${t}</a>`).join('')}</div>`;
+}
+// الصفحات تعيد رسم نفسها بعد الحفظ والتصفية؛ فيُعاد وضع التبويبات أعلاها كلما استُبدل محتواها
+new MutationObserver(() => {
+  if (!subtabsFor || $app.querySelector(':scope > .subtabs')) return;
+  const html = subtabsHtml(subtabsFor);
+  if (!html) return;
+  const crumbs = $app.querySelector(':scope > .crumbs');
+  if (crumbs) crumbs.insertAdjacentHTML('afterend', html); else $app.insertAdjacentHTML('afterbegin', html);
+}).observe($app, { childList: true });
 window.addEventListener('hashchange', route);
 
 // القائمة الجانبية: تُفتح بزر الثلاث شرطات، وتُغلق بالاختيار أو بالخلفية أو بزر الإغلاق أو بـ Esc.
@@ -1146,6 +1238,31 @@ function setDrawer(open) {
   }
 }
 $menuBtn.onclick = () => setDrawer(!$drawer.classList.contains('open'));
+// سطح المكتب (1024px فأكثر): القائمة ثابتة بجانب المحتوى (لا خلفية ولا حبس للتركيز)، وتُطوى إلى شريط أيقونات
+// بزر «طي القائمة»، ويُتذكر الاختيار على هذا الجهاز. اللوحي والجوال: القائمة المنزلقة كما هي.
+const SIDE_KEY = 'itqan-side', wide = matchMedia('(min-width: 1024px)'), $sideBtn = document.getElementById('side-toggle');
+function setCollapsed(on, save) {
+  document.documentElement.classList.toggle('side-collapsed', on);
+  const label = on ? 'توسيع القائمة' : 'طي القائمة';
+  $sideBtn.setAttribute('aria-expanded', String(!on));
+  $sideBtn.title = label; $sideBtn.querySelector('span').textContent = label;
+  // الشريط المطوي يُخفي العناوين: يظهر اسم القسم تلميحًا عند المرور
+  $drawer.querySelectorAll('.nav a').forEach(a => { if (on && wide.matches) a.title = a.querySelector('span').textContent.trim(); else a.removeAttribute('title'); });
+  if (save) try { localStorage.setItem(SIDE_KEY, on ? 'collapsed' : 'open'); } catch { /* التخزين غير متاح */ }
+}
+function syncSide() {
+  if (wide.matches) {
+    $drawer.classList.remove('open'); document.body.classList.remove('drawer-open');
+    $drawerBd.classList.remove('show'); $drawerBd.hidden = true;
+    $drawer.inert = false; $drawer.removeAttribute('aria-hidden'); $menuBtn.setAttribute('aria-expanded', 'false');
+  } else if (!$drawer.classList.contains('open')) { $drawer.inert = true; $drawer.setAttribute('aria-hidden', 'true'); }
+  setCollapsed(document.documentElement.classList.contains('side-collapsed'));
+}
+let sideSaved = null; try { sideSaved = localStorage.getItem(SIDE_KEY); } catch { /* التخزين غير متاح */ }
+document.documentElement.classList.toggle('side-collapsed', sideSaved === 'collapsed');
+$sideBtn.onclick = () => setCollapsed(!document.documentElement.classList.contains('side-collapsed'), true);
+wide.addEventListener('change', syncSide);
+syncSide();
 $drawerBd.onclick = () => setDrawer(false);
 document.getElementById('drawer-x').onclick = () => setDrawer(false);
 $drawer.addEventListener('click', e => { if (e.target.closest('a')) setDrawer(false); });

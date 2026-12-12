@@ -1,0 +1,260 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "المولارية والتركيز الكتلي"
+ },
+ "questions": [
+  {
+   "stem": "ما التركيز الكتلي (g/dm³) لمحلول حمض الهيدروكلوريك الذي تركيزه 0.300 mol/dm³؟\n\nWhat is the mass concentration of 0.300 mol/dm³ hydrochloric acid?",
+   "options": [
+    "10.7 g/dm³",
+    "11.0 g/dm³",
+    "122 g/dm³",
+    "8.22×10⁻³ g/dm³"
+   ],
+   "correct_index": 1,
+   "explanation": "التركيز الكتلي $= c\\times M = 0.300\\times36.5 = 11.0\\ \\text{g/dm}^3$.",
+   "distractor_notes": [
+    "استُعملت الكتلة المولية للكلور وحده.",
+    "",
+    "قُسمت الكتلة المولية على التركيز.",
+    "قُسم التركيز على الكتلة المولية بدل الضرب."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 11.81-A"
+  },
+  {
+   "stem": "ما المولارية لمحلول حمض النيتريك الذي تركيزه الكتلي 5.00 g/dm³؟\n\nWhat is the molarity of 5.00 g/dm³ nitric acid solution?",
+   "options": [
+    "315 mol/dm³",
+    "0.0806 mol/dm³",
+    "12.6 mol/dm³",
+    "0.0794 mol/dm³"
+   ],
+   "correct_index": 3,
+   "explanation": "نقسم التركيز الكتلي على الكتلة المولية: $c = 5.00/63 = 0.0794\\ \\text{mol/dm}^3$.",
+   "distractor_notes": [
+    "ضُرب التركيز الكتلي في الكتلة المولية بدل القسمة.",
+    "استُعملت كتلة أيون النترات (62) بدل HNO₃ (63).",
+    "قُسمت الكتلة المولية على التركيز.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 11.81-B"
+  },
+  {
+   "stem": "ما المولارية والتركيز الكتلي لمحلول حجمه 500.0 cm³ يحتوي 2.00 g من هيدروكسيد الصوديوم؟\n\nWhat is the molarity and the mass concentration of 500.0 cm³ solution containing 2.00 g sodium hydroxide?",
+   "options": [
+    "c: 0.0500 mol/dm³ · ρ*: 2.00 g/dm³",
+    "c: 0.0250 mol/dm³ · ρ*: 1.00 g/dm³",
+    "c: 1.00×10⁻⁴ mol/dm³ · ρ*: 4.00×10⁻³ g/dm³",
+    "c: 0.100 mol/dm³ · ρ*: 4.00 g/dm³"
+   ],
+   "correct_index": 3,
+   "explanation": "$n(\\text{NaOH}) = 2.00/40 = 0.0500\\ \\text{mol}$، و$c = 0.0500/0.5000 = 0.100\\ \\text{mol/dm}^3$، والتركيز الكتلي $= 2.00/0.5000 = 4.00\\ \\text{g/dm}^3$ (ρ* يرمز للتركيز الكتلي).",
+   "distractor_notes": [
+    "لم تُقسم الكمية على الحجم (0.500 dm³).",
+    "ضُربت في الحجم بدل القسمة عليه.",
+    "قُسم على الحجم بوحدة cm³ دون تحويله إلى dm³.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 11.82-A"
+  },
+  {
+   "stem": "حُضّر 200.0 cm³ من محلول يحتوي 11.7 g من كلوريد الصوديوم. ما مولارية المحلول؟\n\n200.0 cm³ solution is prepared from 11.7 g sodium chloride. What is its molarity?",
+   "options": [
+    "1.00 mol/dm³",
+    "1.00×10⁻³ mol/dm³",
+    "0.0400 mol/dm³",
+    "0.200 mol/dm³"
+   ],
+   "correct_index": 0,
+   "explanation": "$n(\\text{NaCl}) = 11.7/58.5 = 0.200\\ \\text{mol}$، و$c = 0.200/0.2000 = 1.00\\ \\text{mol/dm}^3$ (والتركيز الكتلي $58.5\\ \\text{g/dm}^3$).",
+   "distractor_notes": [
+    "",
+    "قُسم على الحجم بوحدة cm³.",
+    "ضُربت كمية المادة في الحجم بدل القسمة.",
+    "هذه كمية المادة (mol) لا التركيز."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 11.82-C"
+  },
+  {
+   "stem": "ما كمية المادة وكتلة هيدروكسيد الصوديوم في 200.0 cm³ من محلول تركيزه 0.500 mol/dm³؟\n\nHow many moles and grams of sodium hydroxide does 200.0 cm³ of 0.500 mol/dm³ solution contain?",
+   "options": [
+    "n: 0.100 mol · m: 4.00 g",
+    "n: 100 mol · m: 4000 g",
+    "n: 2.50 mol · m: 100 g",
+    "n: 0.100 mol · m: 2.50×10⁻³ g"
+   ],
+   "correct_index": 0,
+   "explanation": "$n = c\\,V = 0.500\\times0.2000 = 0.100\\ \\text{mol}$، و$m = 0.100\\times40 = 4.00\\ \\text{g}$.",
+   "distractor_notes": [
+    "",
+    "لم يُحوَّل الحجم من cm³ إلى dm³.",
+    "قُسم التركيز على الحجم بدل الضرب.",
+    "قُسمت كمية المادة على الكتلة المولية بدل الضرب."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 11.83-A"
+  },
+  {
+   "stem": "كم dm³ من غاز الأمونيا في الظروف القياسية تلزم لتحضير 200.0 cm³ من محلول الأمونيا تركيزه 1.00 mol/dm³؟\n\nHow many dm³ standard-state ammonia gas is needed for 200.0 cm³ of 1.00 mol/dm³ ammonia solution?",
+   "options": [
+    "24.5 dm³",
+    "4.90 dm³",
+    "4.48 dm³",
+    "8.16×10⁻³ dm³"
+   ],
+   "correct_index": 1,
+   "explanation": "$n(\\text{NH}_3) = 1.00\\times0.2000 = 0.200\\ \\text{mol}$، وحجمه $= 0.200\\times24.5 = 4.90\\ \\text{dm}^3$.",
+   "distractor_notes": [
+    "لم تُضرب في حجم المحلول.",
+    "",
+    "استُعمل الحجم المولاري للظروف العادية (22.41).",
+    "قُسمت كمية المادة على الحجم المولاري."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 11.83-C"
+  },
+  {
+   "stem": "كيف نحضّر 500.0 cm³ من محلول هيدروكسيد الصوديوم تركيزه 0.100 mol/dm³؟\n\nHow could we prepare 500.0 cm³ of 0.100 mol/dm³ sodium hydroxide solution?",
+   "options": [
+    "نذيب 2.00 g NaOH في 500.0 cm³ ماء · Dissolve 2.00 g NaOH in 500.0 cm³ water",
+    "نذيب 4.00 g NaOH ونكمل الحجم إلى 500.0 cm³ · Dissolve 4.00 g NaOH, make up to 500.0 cm³",
+    "نذيب 0.0500 g NaOH ونكمل الحجم إلى 500.0 cm³ · Dissolve 0.0500 g NaOH, make up to 500.0 cm³",
+    "نذيب 2.00 g NaOH في قليل من الماء ونكمل الحجم إلى 500.0 cm³ · Dissolve 2.00 g NaOH and make up to 500.0 cm³"
+   ],
+   "correct_index": 3,
+   "explanation": "$n = 0.100\\times0.5000 = 0.0500\\ \\text{mol}$، و$m = 0.0500\\times40 = 2.00\\ \\text{g}$؛ نذيبها ثم نكمل الحجم في دورق حجمي إلى العلامة، لأن التركيز يُنسب إلى حجم المحلول.",
+   "distractor_notes": [
+    "المولارية تُحسب لحجم المحلول لا لحجم المذيب.",
+    "حُسبت الكتلة للتر كامل.",
+    "عوملت كمية المادة (mol) كأنها كتلة.",
+    ""
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "متوسط",
+   "question_kind": "مفهوم",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 11.84-A"
+  },
+  {
+   "stem": "كم dm³ من غاز كلوريد الهيدروجين في الظروف القياسية تلزم لتحضير 1100.0 cm³ من محلول حمض الهيدروكلوريك تركيزه 3.50 mol/dm³؟\n\nHow many dm³ standard-state hydrogen chloride gas is needed for 1100.0 cm³ of 3.50 mol/dm³ hydrochloric acid?",
+   "options": [
+    "85.8 dm³",
+    "86.3 dm³",
+    "78.0 dm³",
+    "94.3 dm³"
+   ],
+   "correct_index": 3,
+   "explanation": "$n(\\text{HCl}) = 3.50\\times1.1000 = 3.85\\ \\text{mol}$، وحجمه $= 3.85\\times24.5 = 94.3\\ \\text{dm}^3$.",
+   "distractor_notes": [
+    "لم تُضرب في حجم المحلول (1.100 dm³).",
+    "استُعمل الحجم المولاري للظروف العادية.",
+    "قُسم على حجم المحلول بدل الضرب.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 11.84-C"
+  },
+  {
+   "stem": "ما حجم محلول كلوريد الصوديوم الذي تركيزه 0.100 mol/dm³ ويمكن تحضيره من 15.0 g من الملح؟\n\nWhat volume of 0.100 mol/dm³ sodium chloride solution can be prepared from 15.0 g salt?",
+   "options": [
+    "150 dm³",
+    "1.50 dm³",
+    "0.0256 dm³",
+    "2.56 dm³"
+   ],
+   "correct_index": 3,
+   "explanation": "$n(\\text{NaCl}) = 15.0/58.5 = 0.256\\ \\text{mol}$، و$V = n/c = 0.256/0.100 = 2.56\\ \\text{dm}^3$.",
+   "distractor_notes": [
+    "قُسمت الكتلة على التركيز دون تحويلها إلى mol.",
+    "ضُربت الكتلة في التركيز.",
+    "ضُربت كمية المادة في التركيز بدل القسمة.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 11.85-A"
+  },
+  {
+   "stem": "ما حجم محلول نترات الفضة الذي تركيزه 0.200 mol/dm³ ويمكن تحضيره من 10.0 g من نترات الفضة AgNO₃ (M = 170 g/mol)؟\n\nWhat volume of 0.200 mol/dm³ silver nitrate solution can be prepared from 10.0 g silver nitrate (M = 170 g/mol)?",
+   "options": [
+    "463 cm³",
+    "294 cm³",
+    "0.294 cm³",
+    "11.8 cm³"
+   ],
+   "correct_index": 1,
+   "explanation": "$n(\\text{AgNO}_3) = 10.0/170 = 0.0588\\ \\text{mol}$، و$V = 0.0588/0.200 = 0.294\\ \\text{dm}^3 = 294\\ \\text{cm}^3$.",
+   "distractor_notes": [
+    "استُعملت الكتلة المولية للفضة وحدها (108).",
+    "",
+    "بقي الحجم بوحدة dm³ وكُتب cm³.",
+    "ضُربت كمية المادة في التركيز بدل القسمة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 11.85-B"
+  },
+  {
+   "stem": "كم جرامًا من هيدروكسيد الصوديوم وكم cm³ من الماء في 400.0 cm³ من محلوله الذي تركيزه 1.00 mol/dm³ وكثافته 1.04 g/cm³؟\n\nHow many grams sodium hydroxide and cm³ water does 400.0 cm³ of 1.00 mol/dm³ sodium hydroxide solution with the density of 1.04 g/cm³ contain?",
+   "options": [
+    "NaOH: 40.0 g · H₂O: 376 cm³",
+    "NaOH: 16.0 g · H₂O: 416 cm³",
+    "NaOH: 16.0 g · H₂O: 384 cm³",
+    "NaOH: 16.0 g · H₂O: 400 cm³"
+   ],
+   "correct_index": 3,
+   "explanation": "$n = 1.00\\times0.4000 = 0.400\\ \\text{mol}$ أي $16.0\\ \\text{g}$، وكتلة المحلول $= 400.0\\times1.04 = 416\\ \\text{g}$، فالماء $= 416 - 16.0 = 400\\ \\text{g} = 400\\ \\text{cm}^3$.",
+   "distractor_notes": [
+    "حُسبت كتلة NaOH للتر كامل.",
+    "هذه كتلة المحلول كله.",
+    "طُرحت كتلة المذاب من حجم المحلول دون استعمال الكثافة.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 11.86-A"
+  },
+  {
+   "stem": "كم dm³ من غاز كلوريد الهيدروجين في الظروف القياسية وكم cm³ من الماء تلزم لتحضير 2.000 dm³ من حمض الهيدروكلوريك تركيزه 2.00 mol/dm³ وكثافته 1.035 g/cm³؟\n\nHow many dm³ standard-state hydrogen chloride gas and how many cm³ water are necessary for 2.000 dm³ of 2.00 mol/dm³ hydrochloric acid with the density of 1.035 g/cm³?",
+   "options": [
+    "HCl: 89.6 dm³ · H₂O: 1924 cm³",
+    "HCl: 98.0 dm³ · H₂O: 1924 cm³",
+    "HCl: 98.0 dm³ · H₂O: 1854 cm³",
+    "HCl: 98.0 dm³ · H₂O: 2000 cm³"
+   ],
+   "correct_index": 1,
+   "explanation": "$n(\\text{HCl}) = 2.00\\times2.000 = 4.00\\ \\text{mol}$ أي $146\\ \\text{g}$ وحجمه $4.00\\times24.5 = 98.0\\ \\text{dm}^3$. كتلة المحلول $= 2000\\times1.035 = 2070\\ \\text{g}$، فالماء $= 2070 - 146 = 1924\\ \\text{g} = 1924\\ \\text{cm}^3$.",
+   "distractor_notes": [
+    "استُعمل الحجم المولاري للظروف العادية.",
+    "",
+    "طُرحت كتلة HCl من الحجم دون استعمال الكثافة.",
+    "عومل حجم الماء كأنه حجم المحلول."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 11.86-B"
+  }
+ ]
+}

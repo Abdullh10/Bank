@@ -1,0 +1,554 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "الصيغة الأولية"
+ },
+ "questions": [
+  {
+   "stem": "ما النسبة بين كتلتي مكوّني أكسيد الحديد(III) Fe₂O₃؟\n\nWhat is the mass ratio of the components in iron(III) oxide (Fe₂O₃)?",
+   "options": [
+    "Fe : O = 3 : 7",
+    "Fe : O = 2 : 3",
+    "Fe : O = 7 : 3",
+    "Fe : O = 7 : 6"
+   ],
+   "correct_index": 2,
+   "explanation": "كتلة الحديد في 1 mol $= 2\\times56 = 112\\ \\text{g}$، وكتلة الأكسجين $= 3\\times16 = 48\\ \\text{g}$؛ والنسبة $112 : 48 = 7 : 3$.",
+   "distractor_notes": [
+    "عُكست النسبة.",
+    "هذه نسبة أعداد الذرات (المولات) لا نسبة الكتل.",
+    "",
+    "حُسبت ذرة حديد واحدة: 56 : 48 = 7 : 6."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 6.40-A"
+  },
+  {
+   "stem": "ما النسبة بين كتل مكوّنات كبريتات الأمونيوم (NH₄)₂SO₄ بالترتيب N : H : S : O؟\n\nWhat is the mass ratio of the components in ammonium sulfate, (NH₄)₂SO₄, in the order N : H : S : O?",
+   "options": [
+    "7 : 2 : 8 : 16",
+    "2 : 8 : 1 : 4",
+    "7 : 1 : 8 : 16",
+    "14 : 4 : 32 : 64"
+   ],
+   "correct_index": 0,
+   "explanation": "في 1 mol: N $= 2\\times14 = 28$، وH $= 8\\times1 = 8$، وS $= 32$، وO $= 4\\times16 = 64\\ \\text{g}$؛ والنسبة $28 : 8 : 32 : 64 = 7 : 2 : 8 : 16$.",
+   "distractor_notes": [
+    "",
+    "هذه نسبة أعداد الذرات لا نسبة الكتل.",
+    "حُسبت أربع ذرات هيدروجين بدل ثماني (أُهمل القوس).",
+    "حُسبت ذرة نيتروجين واحدة بدل ذرتين، فاختلت النسبة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 6.40-C"
+  },
+  {
+   "stem": "كم جرامًا من الحديد يحتوي 1.00 kg من البيريت FeS₂؟\n\nHow many grams of iron does 1.00 kg pyrite (FeS₂) contain?",
+   "options": [
+    "636 g",
+    "467 g",
+    "305 g",
+    "533 g"
+   ],
+   "correct_index": 1,
+   "explanation": "$M(\\text{FeS}_2) = 56 + 2\\times32 = 120\\ \\text{g/mol}$، ونسبة الحديد $56/120$: $m(\\text{Fe}) = 1000\\times\\dfrac{56}{120} = 467\\ \\text{g}$.",
+   "distractor_notes": [
+    "حُسبت ذرة كبريت واحدة في الصيغة بدل ذرتين.",
+    "",
+    "استُعملت الكتلة المولية للكالكوبيريت CuFeS₂ بدل البيريت.",
+    "حُسبت كتلة الكبريت بدل الحديد."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 6.41-A"
+  },
+  {
+   "stem": "كم جرامًا من الكبريت يحتوي 1.00 kg من الكالكوبيريت CuFeS₂؟\n\nHow many grams of sulfur does 1.00 kg chalcopyrite (CuFeS₂) contain?",
+   "options": [
+    "174 g",
+    "305 g",
+    "349 g",
+    "533 g"
+   ],
+   "correct_index": 2,
+   "explanation": "نضرب الكتلة في نسبة الكبريت في المركب: $M(\\text{CuFeS}_2) = 63.5 + 56 + 64 = 183.5\\ \\text{g/mol}$: $m(\\text{S}) = 1000\\times\\dfrac{64}{183.5} = 349\\ \\text{g}$.",
+   "distractor_notes": [
+    "حُسبت ذرة كبريت واحدة بدل ذرتين.",
+    "حُسبت كتلة الحديد بدل الكبريت.",
+    "",
+    "استُعملت الكتلة المولية للبيريت بدل الكالكوبيريت."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 6.41-B"
+  },
+  {
+   "stem": "ما أقل كتلة من البيريت FeS₂ يُنتج اختزالها 10.0 kg من الحديد؟\n\nWhat is the least amount of pyrite (FeS₂) whose reduction leads to 10.0 kg iron?",
+   "options": [
+    "10.0 kg",
+    "21.4 kg",
+    "4.67 kg",
+    "15.7 kg"
+   ],
+   "correct_index": 1,
+   "explanation": "كل 120 g من FeS₂ تحتوي 56 g حديد: $m = 10.0\\times\\dfrac{120}{56} = 21.4\\ \\text{kg}$.",
+   "distractor_notes": [
+    "عومل البيريت كأنه حديد خالص.",
+    "",
+    "عُكست النسبة: الخام أثقل من الحديد الذي يحتويه.",
+    "حُسبت ذرة كبريت واحدة في الصيغة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 6.42-A"
+  },
+  {
+   "stem": "كم جرامًا من كبريتات النحاس(II) المائية CuSO₄·5H₂O تلزم لتحضير 300.0 g من كبريتات النحاس(II) اللامائية النقية؟\n\nHow many grams of hydrated copper(II) sulfate (CuSO₄·5H₂O) should be used for the preparation of 300.0 g pure, dehydrated copper(II) sulfate?",
+   "options": [
+    "390 g",
+    "469 g",
+    "334 g",
+    "192 g"
+   ],
+   "correct_index": 1,
+   "explanation": "$M(\\text{CuSO}_4) = 159.5$ و$M(\\text{CuSO}_4\\cdot5\\text{H}_2\\text{O}) = 249.5\\ \\text{g/mol}$: $m = 300.0\\times\\dfrac{249.5}{159.5} = 469.3\\ \\text{g}$.",
+   "distractor_notes": [
+    "أُضيفت كتلة 5 mol ماء إلى 300 g دون مراعاة كمية المادة.",
+    "",
+    "حُسب جزيء ماء واحد بدل خمسة.",
+    "عُكست النسبة: الملح المائي أثقل من اللامائي."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 6.42-B"
+  },
+  {
+   "stem": "كم جرامًا من اليوريا (NH₂–CO–NH₂) تعطي من النيتروجين ما يعطيه 1.00 kg من ملح تشيلي NaNO₃ سمادًا نيتروجينيًا؟\n\nHow many grams of carbamide (NH₂–CO–NH₂) can we use as a nitrogen fertilizer instead of 1.00 kg Chile saltpeter (NaNO₃)?",
+   "options": [
+    "353 g",
+    "1000 g",
+    "706 g",
+    "176 g"
+   ],
+   "correct_index": 0,
+   "explanation": "$n(\\text{N})$ في الملح $= 1000/85 = 11.76\\ \\text{mol}$؛ وفي كل جزيء يوريا ($M = 60$) ذرتا N، فيلزم $11.76/2 = 5.88\\ \\text{mol}$ يوريا، كتلتها $5.88\\times60 = 353\\ \\text{g}$.",
+   "distractor_notes": [
+    "",
+    "عُدّت الكتلتان متساويتين؛ المطلوب تساوي كمية النيتروجين.",
+    "أُهمل أن جزيء اليوريا يحتوي ذرتي نيتروجين.",
+    "قُسم على 4 دون سبب."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 6.43-A"
+  },
+  {
+   "stem": "كم جرامًا من اليوريا تعطي من النيتروجين ما يعطيه 1.00 kg من نترات الأمونيوم NH₄NO₃؟\n\nHow many grams of carbamide can we use as a nitrogen fertilizer instead of 1.00 kg ammonium nitrate (NH₄NO₃)?",
+   "options": [
+    "375 g",
+    "1000 g",
+    "1500 g",
+    "750 g"
+   ],
+   "correct_index": 3,
+   "explanation": "في كل من NH₄NO₃ ($M = 80$) واليوريا ($M = 60$) ذرتا نيتروجين، فتكفي كمية المادة نفسها: $n = 1000/80 = 12.5\\ \\text{mol}$، و$m = 12.5\\times60 = 750\\ \\text{g}$.",
+   "distractor_notes": [
+    "حُسبت ذرة نيتروجين واحدة في نترات الأمونيوم؛ فيها ذرتان (في NH₄⁺ وNO₃⁻).",
+    "عُدّت الكتلتان متساويتين.",
+    "ضُرب في 2 بدل مراعاة أن في كل من المادتين ذرتي N.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 6.43-B"
+  },
+  {
+   "stem": "ما النسب المئوية بالكتلة لعناصر كربونات الصوديوم Na₂CO₃؟\n\nWhat is the percentage by mass composition of sodium carbonate (Na₂CO₃)?",
+   "options": [
+    "Na 45.3% · C 11.3% · O 43.4%",
+    "Na 33.3% · C 16.7% · O 50.0%",
+    "Na 27.7% · C 14.5% · O 57.8%",
+    "Na 43.4% · C 11.3% · O 45.3%"
+   ],
+   "correct_index": 3,
+   "explanation": "$M(\\text{Na}_2\\text{CO}_3) = 46 + 12 + 48 = 106\\ \\text{g/mol}$: Na $= 46/106 = 43.4\\%$، وC $= 12/106 = 11.3\\%$، وO $= 48/106 = 45.3\\%$.",
+   "distractor_notes": [
+    "بُدّلت نسبتا الصوديوم والأكسجين.",
+    "هذه نسب أعداد الذرات (2 : 1 : 3 من 6) لا نسب الكتل.",
+    "حُسبت ذرة صوديوم واحدة بدل ذرتين.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 6.44-A"
+  },
+  {
+   "stem": "ما النسبة المئوية بالكتلة للماء في كبريتات النحاس(II) المائية CuSO₄·5H₂O؟\n\nWhat is the percentage by mass of water in hydrated copper(II) sulfate (CuSO₄·5H₂O)?",
+   "options": [
+    "63.9%",
+    "56.4%",
+    "10.1%",
+    "36.1%"
+   ],
+   "correct_index": 3,
+   "explanation": "$M(\\text{CuSO}_4\\cdot5\\text{H}_2\\text{O}) = 159.5 + 5\\times18 = 249.5\\ \\text{g/mol}$، ونسبة الماء $= 90/249.5\\times100 = 36.1\\%$.",
+   "distractor_notes": [
+    "هذه نسبة CuSO₄ اللامائي لا نسبة الماء.",
+    "قُسمت كتلة الماء على كتلة الملح اللامائي بدل المائي.",
+    "حُسب جزيء ماء واحد بدل خمسة.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 6.44-C"
+  },
+  {
+   "stem": "ما صيغة المركب الذي تكون فيه النسبة بين كتلتي الكبريت والأكسجين 2 : 3؟\n\nWhat is the formula of the compound which contains sulfur and oxygen atoms in the mass ratio of 2 : 3?",
+   "options": [
+    "SO₃",
+    "S₃O₂",
+    "SO₂",
+    "S₂O₃"
+   ],
+   "correct_index": 0,
+   "explanation": "نحوّل الكتل إلى مولات: $n(\\text{S}) : n(\\text{O}) = \\dfrac{2}{32} : \\dfrac{3}{16} = 0.0625 : 0.1875 = 1 : 3$، فالصيغة SO₃.",
+   "distractor_notes": [
+    "",
+    "عُكست النسبة.",
+    "نسبة الكتل في SO₂ هي 32 : 32 = 1 : 1.",
+    "عوملت نسبة الكتل على أنها نسبة الذرات."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 6.45-A"
+  },
+  {
+   "stem": "ما صيغة أكسيد الحديد الذي تكون فيه النسبة بين كتلتي الحديد والأكسجين 21 : 8؟\n\nWhat is the formula of the iron oxide which contains iron and oxygen in the mass ratio of 21 : 8?",
+   "options": [
+    "Fe₃O₄",
+    "Fe₂₁O₈",
+    "Fe₂O₃",
+    "FeO"
+   ],
+   "correct_index": 0,
+   "explanation": "$n(\\text{Fe}) : n(\\text{O}) = \\dfrac{21}{56} : \\dfrac{8}{16} = 0.375 : 0.500 = 3 : 4$، فالصيغة Fe₃O₄.",
+   "distractor_notes": [
+    "",
+    "عوملت نسبة الكتل على أنها نسبة الذرات.",
+    "نسبة الكتل في Fe₂O₃ هي 112 : 48 = 7 : 3 = 21 : 9.",
+    "نسبة الكتل في FeO هي 56 : 16 = 21 : 6."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 6.45-B"
+  },
+  {
+   "stem": "ما صيغة أكسيد الكروم الذي يحتوي 1.64 g منه على 1.12 g كروم؟ (Cr = 52)\n\nWhat is the formula of the chromium oxide whose 1.64 g contains 1.12 g chromium? (Cr = 52)",
+   "options": [
+    "Cr₂O₃",
+    "CrO₂",
+    "CrO",
+    "CrO₃"
+   ],
+   "correct_index": 0,
+   "explanation": "كتلة الأكسجين $= 1.64 - 1.12 = 0.52\\ \\text{g}$. $n(\\text{Cr}) = 1.12/52 = 0.0215$، و$n(\\text{O}) = 0.52/16 = 0.0325$؛ النسبة $1 : 1.5 = 2 : 3$، فالصيغة Cr₂O₃.",
+   "distractor_notes": [
+    "",
+    "النسبة المولية 1 : 1.5 لا 1 : 2.",
+    "لم تُطرح كتلة الكروم من كتلة الأكسيد لإيجاد كتلة الأكسجين، أو قُرّبت النسبة 1 : 1.5 إلى 1 : 1.",
+    "النسبة المولية 1 : 1.5 لا 1 : 3."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 6.46-A"
+  },
+  {
+   "stem": "ما صيغة أكسيد النحاس الذي يحتوي 0.7150 g منه على 0.6350 g نحاس؟\n\nWhat is the formula of the copper oxide whose 0.7150 g contains 0.6350 g copper?",
+   "options": [
+    "CuO",
+    "Cu₈O",
+    "CuO₂",
+    "Cu₂O"
+   ],
+   "correct_index": 3,
+   "explanation": "كتلة الأكسجين $= 0.7150 - 0.6350 = 0.0800\\ \\text{g}$. $n(\\text{Cu}) = 0.6350/63.5 = 0.0100$، و$n(\\text{O}) = 0.0800/16 = 0.00500$؛ النسبة $2 : 1$، فالصيغة Cu₂O.",
+   "distractor_notes": [
+    "في CuO نسبة النحاس 79.8%، وهنا 88.8%.",
+    "عوملت نسبة الكتل (0.635 : 0.080) على أنها نسبة الذرات.",
+    "النسبة المولية Cu : O = 2 : 1 لا 1 : 2.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 6.46-B"
+  },
+  {
+   "stem": "ما صيغة المركب الذي نسبه المئوية بالكتلة: 35.0% نيتروجين، و5.0% هيدروجين، و60.0% أكسجين؟\n\nWhat is the formula of the compound whose percentage by mass composition is: 35.0% nitrogen, 5.0% hydrogen, 60.0% oxygen?",
+   "options": [
+    "N₇HO₁₂",
+    "NH₄NO₃",
+    "NH₂OH",
+    "NHO₂"
+   ],
+   "correct_index": 1,
+   "explanation": "في 100 g: $n(\\text{N}) = 35.0/14 = 2.5$، و$n(\\text{H}) = 5.0/1 = 5.0$، و$n(\\text{O}) = 60.0/16 = 3.75$؛ النسبة $2 : 4 : 3$، أي N₂H₄O₃، وهو نترات الأمونيوم NH₄NO₃.",
+   "distractor_notes": [
+    "عوملت النسب المئوية كأنها نسب ذرات.",
+    "",
+    "نسبة الأكسجين فيه 48% لا 60%، والنسبة المولية مختلفة.",
+    "النسبة المولية 2 : 4 : 3 لا 1 : 1 : 2."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 6.47-A"
+  },
+  {
+   "stem": "ما صيغة المركب الذي نسبه المئوية بالكتلة: 21.21% N، و6.06% H، و48.48% O، و24.24% S؟\n\nWhat is the formula of the compound whose percentage by mass composition is: 21.21% N, 6.06% H, 48.48% O, 24.24% S?",
+   "options": [
+    "(NH₄)₂SO₃",
+    "NH₄NO₃",
+    "(NH₄)₂SO₄",
+    "NH₄HSO₄"
+   ],
+   "correct_index": 2,
+   "explanation": "في 100 g: N $= 21.21/14 = 1.515$، وH $= 6.06$، وO $= 48.48/16 = 3.03$، وS $= 24.24/32 = 0.758$؛ بالقسمة على 0.758: N : H : O : S $= 2 : 8 : 4 : 1$، فالصيغة (NH₄)₂SO₄.",
+   "distractor_notes": [
+    "نسبة O : S هنا 4 : 1 لا 3 : 1.",
+    "المركب يحتوي كبريتًا.",
+    "",
+    "النسبة المولية N : S هنا 2 : 1 لا 1 : 1."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 6.47-C"
+  },
+  {
+   "stem": "ما صيغة الملح المائي الذي نسبه المئوية بالكتلة: 9.8% مغنيسيوم، و13.0% كبريت، و26.0% أكسجين، و51.2% ماء تبلور؟\n\nWhat is the formula of the hydrated salt whose percentage by mass composition is: 9.8% magnesium, 13.0% sulfur, 26.0% oxygen, 51.2% crystal water?",
+   "options": [
+    "MgSO₄·H₂O",
+    "MgSO₃·7H₂O",
+    "MgSO₄·7H₂O",
+    "MgSO₄·5H₂O"
+   ],
+   "correct_index": 2,
+   "explanation": "في 100 g: Mg $= 9.8/24 = 0.408$، وS $= 13.0/32 = 0.406$، وO $= 26.0/16 = 1.625$، وH₂O $= 51.2/18 = 2.84$؛ النسبة $1 : 1 : 4 : 7$، فالصيغة MgSO₄·7H₂O.",
+   "distractor_notes": [
+    "أُهملت كمية الماء الكبيرة (51.2%).",
+    "الأكسجين (خارج الماء) 4 ذرات لكل ذرة كبريت.",
+    "",
+    "كمية الماء 2.84 mol مقابل 0.406 mol من Mg، أي 7 لا 5."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 6.47-D"
+  },
+  {
+   "stem": "أكسيد عنصر خماسي التكافؤ يحتوي 56.33% أكسجين بالكتلة. ما العنصر؟\n\nDetermine the atomic mass of a five-valent element whose oxide contains 56.33% oxygen by mass. Which is the element?",
+   "options": [
+    "الفوسفور P (31)",
+    "الزرنيخ As (75)",
+    "الكبريت S (32)",
+    "النيتروجين N (14)"
+   ],
+   "correct_index": 0,
+   "explanation": "صيغة الأكسيد E₂O₅، وكتلة الأكسجين في 1 mol $= 80\\ \\text{g}$، فـ $M = 80/0.5633 = 142\\ \\text{g/mol}$، و$2A = 142 - 80 = 62$، فـ $A = 31$: الفوسفور (P₂O₅).",
+   "distractor_notes": [
+    "",
+    "في As₂O₅ نسبة الأكسجين 34.8%.",
+    "الكبريت لا يكوّن أكسيدًا خماسي التكافؤ؛ وصيغة الأكسيد E₂O₅ تعطي 31.",
+    "في N₂O₅ نسبة الأكسجين 74.1%."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 6.48-A"
+  },
+  {
+   "stem": "سُخّن أكسيد فلز ثنائي التكافؤ فتفكك إلى عنصريه، فكانت كتلة الفلز أقل بـ 7.39% من كتلة الأكسيد الأصلية. ما الفلز؟\n\nThe oxide of a divalent metal is decomposed to its elements under heat. After decomposition the mass of the metal was 7.39% less than the original. Which is the metal?",
+   "options": [
+    "الباريوم Ba",
+    "الزئبق Hg",
+    "الرصاص Pb",
+    "الفضة Ag"
+   ],
+   "correct_index": 1,
+   "explanation": "الأكسيد MO، والكتلة المفقودة هي الأكسجين: $\\dfrac{16}{A + 16} = 0.0739$، فـ $A + 16 = 216.5$، و$A = 200.5$: الزئبق (HgO).",
+   "distractor_notes": [
+    "نسبة الأكسجين في BaO 10.4% لا 7.39%.",
+    "",
+    "نسبة الأكسجين في PbO 7.2%، والمحسوب يعطي 200.5 g/mol.",
+    "الفضة أحادية التكافؤ، والكتلة المولية المحسوبة 200.5 g/mol."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 6.48-B"
+  },
+  {
+   "stem": "سُخّن 14.30 g من الصودا المائية Na₂CO₃·xH₂O حتى زال ماؤها كله، فنقصت الكتلة 9.00 g. ما الصيغة الدقيقة؟\n\n14.30 g of hydrated soda (Na₂CO₃·xH₂O) is heated until the removal of the water content. The mass loss is 9.00 g. What is the exact formula of the hydrated soda?",
+   "options": [
+    "Na₂CO₃·5H₂O",
+    "Na₂CO₃·7H₂O",
+    "Na₂CO₃·10H₂O",
+    "Na₂CO₃·H₂O"
+   ],
+   "correct_index": 2,
+   "explanation": "كتلة Na₂CO₃ المتبقية $= 14.30 - 9.00 = 5.30\\ \\text{g}$، أي $5.30/106 = 0.0500\\ \\text{mol}$؛ والماء $9.00/18 = 0.500\\ \\text{mol}$؛ فـ $x = 0.500/0.0500 = 10$.",
+   "distractor_notes": [
+    "قُسمت كمية الماء على 2 دون سبب.",
+    "النسبة المولية للماء إلى الملح 0.500 : 0.0500 = 10.",
+    "",
+    "عومل الفقد كأنه 1 mol ماء."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 6.48-C"
+  },
+  {
+   "stem": "سُخّنت نترات فلز ثنائي التكافؤ M(NO₃)₂ فتفككت، فكانت كتلة أكسيد الفلز المتبقي أقل بـ 41.3% من كتلة المركب الأصلي. ما الفلز؟\n\nThe nitrate of a divalent metal is decomposed under heat. After decomposition the mass of the remaining metal oxide was 41.3% less than the original compound. Which is the metal?",
+   "options": [
+    "الباريوم Ba",
+    "النحاس Cu",
+    "الكالسيوم Ca",
+    "الرصاص Pb"
+   ],
+   "correct_index": 0,
+   "explanation": "M(NO₃)₂ ← MO، والمتبقي $58.7\\%$: $\\dfrac{A + 16}{A + 124} = 0.587$، فـ $0.413A = 56.8$ و$A = 137.5$: الباريوم.",
+   "distractor_notes": [
+    "",
+    "لـ Cu(NO₃)₂ تبقى 42.4% (فقد 57.6%).",
+    "لـ Ca(NO₃)₂ تبقى 34.1% فقط.",
+    "لـ Pb(NO₃)₂ يبقى 67.4% (فقد 32.6%)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 6.49-A"
+  },
+  {
+   "stem": "سُخّنت كربونات فلز ثنائي التكافؤ MCO₃ فتفككت إلى أكسيد الفلز، فكانت كتلة المتبقي 47.8% من الكتلة الأصلية. ما الفلز؟\n\nThe carbonate of a divalent metal is decomposed under heat. The mass of the remaining solid (a metal oxide) was 47.8% of the original. Determine the metal.",
+   "options": [
+    "الخارصين Zn",
+    "الكالسيوم Ca",
+    "الباريوم Ba",
+    "المغنيسيوم Mg"
+   ],
+   "correct_index": 3,
+   "explanation": "MCO₃ ← MO + CO₂: $\\dfrac{A + 16}{A + 60} = 0.478$، فـ $0.522A = 12.7$ و$A = 24.3$: المغنيسيوم.",
+   "distractor_notes": [
+    "لـ ZnCO₃ يبقى 64.9%.",
+    "لـ CaCO₃ يبقى 56.0%.",
+    "لـ BaCO₃ يبقى 77.7%.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 6.49-B"
+  },
+  {
+   "stem": "ما الفلز القلوي الذي يكوّن 1.00 g منه عند احتراقه 2.14 g من أكسيده؟\n\nDetermine the alkali metal whose 1.00 g forms 2.14 g metal oxide by combustion.",
+   "options": [
+    "الصوديوم Na",
+    "الليثيوم Li",
+    "المغنيسيوم Mg",
+    "البوتاسيوم K"
+   ],
+   "correct_index": 1,
+   "explanation": "الأكسيد M₂O؛ كتلة الأكسجين $= 1.14\\ \\text{g} = 0.0713\\ \\text{mol}$، فكمية الفلز $= 2\\times0.0713 = 0.143\\ \\text{mol}$، و$A = 1.00/0.143 = 7.0$: الليثيوم.",
+   "distractor_notes": [
+    "1.00 g صوديوم يعطي 1.35 g Na₂O فقط.",
+    "",
+    "المغنيسيوم ليس فلزًا قلويًا.",
+    "1.00 g بوتاسيوم يعطي 1.20 g K₂O."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 6.49-C"
+  },
+  {
+   "stem": "تفاعل هالوجين مع الصوديوم، فكانت كتلة المركب الناتج أكبر بـ 82.6% من كتلة الفلز الأصلية. ما الهالوجين؟\n\nA halogen reacts with sodium. The mass of the compound formed is 82.6% more than the original metal. Determine the halogen.",
+   "options": [
+    "الكلور Cl",
+    "البروم Br",
+    "اليود I",
+    "الفلور F"
+   ],
+   "correct_index": 3,
+   "explanation": "المركب NaX؛ لكل 23 g صوديوم يضاف الهالوجين: $A(\\text{X}) = 0.826\\times23 = 19.0$: الفلور (NaF).",
+   "distractor_notes": [
+    "كتلة NaCl أكبر من كتلة الصوديوم بـ 154%.",
+    "كتلة NaBr أكبر بـ 348%.",
+    "كتلة NaI أكبر بـ 552%.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 6.49-D"
+  },
+  {
+   "stem": "أكسيد فلز يحتوي 69.9% فلزًا بالكتلة، وهاليده يحتوي 34.4% فلزًا، وعدد تأكسد الفلز واحد في المركبين. ما الفلز والهالوجين؟\n\nThe oxide of a metal contains 69.9% metal, its halide 34.4% metal. Which is the halogen and the metal? (The oxidation number of the metal is the same in both cases.)",
+   "options": [
+    "النحاس والكلور (CuCl₂)",
+    "الحديد والكلور (FeCl₃)",
+    "الحديد والبروم (FeBr₃)",
+    "الألومنيوم والكلور (AlCl₃)"
+   ],
+   "correct_index": 1,
+   "explanation": "بتجربة التكافؤ 3 (M₂O₃): $\\dfrac{2A}{2A + 48} = 0.699$ فـ $A = 55.7$ (الحديد). وفي FeX₃: $\\dfrac{55.8}{55.8 + 3X} = 0.344$ فـ $X = 35.5$ (الكلور).",
+   "distractor_notes": [
+    "نسبة النحاس في CuO 79.9% لا 69.9%.",
+    "",
+    "نسبة الحديد في FeBr₃ 18.9% لا 34.4%.",
+    "نسبة الألومنيوم في Al₂O₃ 52.9% لا 69.9%."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 6.50-B"
+  },
+  {
+   "stem": "سُخّن فلز في الهواء فزادت كتلته 25.2%، وسُخّنت كربونات الفلز نفسه فنقصت كتلتها 35.6%، وناتج التفاعلين واحد. ما الفلز؟\n\nAfter heating a metal in air its mass increased by 25.2%. The carbonate of the same metal decomposed under heat with a 35.6% mass loss. The product of the two reactions is the same. Which is the metal?",
+   "options": [
+    "المغنيسيوم Mg",
+    "النحاس Cu",
+    "الحديد Fe",
+    "الخارصين Zn"
+   ],
+   "correct_index": 1,
+   "explanation": "الناتج MO: $\\dfrac{A + 16}{A} = 1.252$ فـ $A = 63.5$ (النحاس). وللتحقق: $\\dfrac{M(\\text{CuO})}{M(\\text{CuCO}_3)} = \\dfrac{79.5}{123.5} = 0.644$، أي فقد 35.6%.",
+   "distractor_notes": [
+    "زيادة كتلة Mg عند أكسدته 66.7%.",
+    "",
+    "لا يطابق: FeO يعطي زيادة 28.6%.",
+    "زيادة كتلة الخارصين عند أكسدته 24.5% وفقد ZnCO₃ 35.1% — قريب لكن لا يطابق الرقمين معًا."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 6.50-D"
+  }
+ ]
+}

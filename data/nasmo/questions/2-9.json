@@ -1,0 +1,306 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "اتزان الغازات"
+ },
+ "questions": [
+  {
+   "stem": "يدرس فريق بحثي ثلاثة تفاعلات تفكك غازية عند درجة حرارة وضغط ثابتين: (1) 4 PH₃ ⇌ P₄ + 6 H₂ ويتفكك 10% من PH₃، (2) C₆H₁₄ ⇌ C₆H₆ + 4 H₂ ويتفكك 20% من الهكسان، (3) 2 HI ⇌ H₂ + I₂ ويتفكك 20% من HI. بأي نسبة يتغير عدد الجزيئات (وبالتالي الحجم) في كل حالة؟\n\nA research team studies three gas-phase dissociations at constant temperature and pressure: (1) 4 PH₃ ⇌ P₄ + 6 H₂ with 10% of PH₃ dissociated; (2) C₆H₁₄ ⇌ C₆H₆ + 4 H₂ with 20% of hexane dissociated; (3) 2 HI ⇌ H₂ + I₂ with 20% of HI dissociated. By what factor does the number of molecules (and hence the volume) change in each case?",
+   "options": [
+    "(1) ×1.25 · (2) ×2.00 · (3) ×1.00",
+    "(1) ×1.150 · (2) ×1.80 · (3) ×1.00",
+    "(1) ×1.075 · (2) ×1.80 · (3) ×1.00",
+    "(1) ×1.075 · (2) ×1.80 · (3) ×1.20"
+   ],
+   "correct_index": 2,
+   "explanation": "① نأخذ 1 mol من المتفاعل، والنسبة = (المتبقي + النواتج)/1. ② (1) يتفكك 0.10: يبقى 0.90، وينتج P₄ $0.10/4 = 0.025$ وH₂ $0.10\\times6/4 = 0.15$ ⇒ $1.075$. ③ (2) يتفكك 0.20: يبقى 0.80، وينتج C₆H₆ 0.20 وH₂ 0.80 ⇒ $1.80$. ④ (3) 2 HI ⇌ H₂ + I₂: جزيئان يعطيان جزيئين، فلا يتغير العدد (×1.00).",
+   "distractor_notes": [
+    "عُدّ كل جزيء متفكك يعطي نواتج المعادلة كلها (7 أو 5 جزيئات) دون قسمة على معامل المتفاعل.",
+    "عُدّ الهيدروجين فقط وأُهمل نقص المتفاعل وتكوّن P₄ أو C₆H₆.",
+    "",
+    "في (3) أُضيف الناتجان دون ملاحظة أن جزيئين من HI يعطيان جزيئين."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 250"
+  },
+  {
+   "stem": "في وحدات تجريبية لتخليق الأمونيا وHI: (1) N₂ وH₂ بنسبة 1 : 1 ويتحول 20% من N₂ إلى أمونيا، (2) N₂ وH₂ بنسبة 1 : 3 ويتحول 60% من N₂، (3) H₂ وI₂ بنسبة 1 : 3 ويتحول 80% من H₂ إلى HI. بأي نسبة يتغير عدد الجزيئات في كل حالة؟\n\nIn pilot units for ammonia and HI synthesis: (1) N₂ and H₂ in the ratio 1 : 1 with 20% of N₂ converted to ammonia; (2) N₂ and H₂ 1 : 3 with 60% of N₂ converted; (3) H₂ and I₂ 1 : 3 with 80% of H₂ converted to HI. By what factor does the number of molecules change in each case?",
+   "options": [
+    "(1) ×0.800 · (2) ×0.700 · (3) ×1.00",
+    "(1) ×0.600 · (2) ×0.400 · (3) ×1.00",
+    "(1) ×0.900 · (2) ×0.850 · (3) ×1.00",
+    "(1) ×0.800 · (2) ×0.700 · (3) ×0.800"
+   ],
+   "correct_index": 0,
+   "explanation": "① N₂ + 3 H₂ → 2 NH₃: كل mol N₂ متفاعل ينقص العدد بمقدار 2 mol. ② (1) الكلي 2 mol، يتفاعل 0.20 من N₂ ⇒ نقص 0.40 ⇒ $1.60/2 = 0.800$. ③ (2) الكلي 4 mol، يتفاعل 0.60 من N₂ ⇒ نقص 1.20 ⇒ $2.80/4 = 0.700$. ④ (3) H₂ + I₂ → 2 HI: جزيئان يعطيان جزيئين ⇒ ×1.00.",
+   "distractor_notes": [
+    "",
+    "قُسم النقص على كمية N₂ وحدها بدل الخليط كله.",
+    "عُدّ النقص جزيئًا واحدًا لكل N₂ متفاعل (والصحيح 4 → 2 أي نقص 2).",
+    "في (3) عومل H₂ + I₂ → 2 HI كأنه ينقص عدد الجزيئات."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 251"
+  },
+  {
+   "stem": "يتفكك بروميد النيتروزيل عند 240 °C: 2 NOBr(g) ⇌ 2 NO(g) + Br₂(g). في تجربة تركيزها الابتدائي 2.88 mol/dm³ يتفكك 50% منه، وفي تجربة أخرى تركيزها 213.3 mmol/dm³ يتفكك 75%. ما ثابت الاتزان في كل تجربة، وما الكتلة المولية المتوسطة لمزيج الاتزان؟\n\nNitrosyl bromide dissociates at 240 °C: 2 NOBr(g) ⇌ 2 NO(g) + Br₂(g). In one run with initial concentration 2.88 mol/dm³ 50% dissociates; in another with 213.3 mmol/dm³ 75% dissociates. What is the equilibrium constant in each run, and the average molar mass of the equilibrium mixture?",
+   "options": [
+    "K = 1.44 mol/dm³ · 88.0 · 80.0 g/mol",
+    "K = 0.720 mol/dm³ (الحالتان · both) · 88.0 · 80.0 g/mol",
+    "K = 0.720 mol/dm³ (الحالتان · both) · 110 · 110 g/mol",
+    "K = 0.720 mol/dm³ (الحالتان · both) · 73.3 · 62.9 g/mol"
+   ],
+   "correct_index": 1,
+   "explanation": "① $K = \\dfrac{[\\text{NO}]^2[\\text{Br}_2]}{[\\text{NOBr}]^2}$؛ عند التفكك بنسبة $\\alpha$: [NOBr] = $c_0(1 - \\alpha)$، [NO] = $c_0\\alpha$، [Br₂] = $c_0\\alpha/2$. ② التجربة 1: 1.44، 1.44، 0.720 ⇒ $K = 1.44^2\\times0.720/1.44^2 = 0.720\\ \\text{mol/dm}^3$. ③ التجربة 2: 0.0533، 0.160، 0.0800 ⇒ $K = 0.720$ (القيمة نفسها لأن درجة الحرارة واحدة). ④ $M(\\text{NOBr}) = 110$، و$n/n_0 = 1 + \\alpha/2$ ⇒ $\\bar{M} = 110/1.25 = 88.0$ و$110/1.375 = 80.0\\ \\text{g/mol}$.",
+   "distractor_notes": [
+    "استُعمل [Br₂] = $c_0\\alpha$ بدل $c_0\\alpha/2$.",
+    "",
+    "افتُرض أن الكتلة المولية المتوسطة لا تتغير بالتفكك.",
+    "استُعمل $n/n_0 = 1 + \\alpha$ بدل $1 + \\alpha/2$ (جزيئان من NOBr يعطيان ثلاثة)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 252-A"
+  },
+  {
+   "stem": "يتفكك يوديد الهيدروجين عند 327 °C: 2 HI(g) ⇌ H₂(g) + I₂(g). وُجد أن 10.71% منه يتفكك سواء كان تركيزه الابتدائي 1.0 mol/dm³ أو 0.5 mol/dm³. كيف يمكن ذلك، وما قيمة ثابت الاتزان؟\n\nHydrogen iodide dissociates at 327 °C: 2 HI(g) ⇌ H₂(g) + I₂(g). 10.71% of it dissociates whether its initial concentration is 1.0 mol/dm³ or 0.5 mol/dm³. How is this possible, and what is the equilibrium constant?",
+   "options": [
+    "لأن الضغط ثابت · constant pressure · K = 3.60×10⁻³",
+    "عدد المولات لا يتغير فـ K لا يعتمد على الحجم · Δn = 0 · K = 3.60×10⁻³",
+    "عدد المولات لا يتغير فـ K لا يعتمد على الحجم · Δn = 0 · K = 0.0144",
+    "عدد المولات لا يتغير فـ K لا يعتمد على الحجم · Δn = 0 · K = 0.0600"
+   ],
+   "correct_index": 1,
+   "explanation": "① [HI] = $c_0(1 - \\alpha)$، [H₂] = [I₂] = $c_0\\alpha/2$ ⇒ $K = \\dfrac{(c_0\\alpha/2)^2}{c_0^2(1 - \\alpha)^2} = \\dfrac{(\\alpha/2)^2}{(1 - \\alpha)^2}$: $c_0$ يُختصر. ② $K = (0.05355)^2/(0.8929)^2 = 3.60\\times10^{-3}$ (بلا وحدة)، فدرجة التفكك لا تعتمد على التركيز. ③ الكتلة المولية المتوسطة تبقى 128 g/mol في الحالتين لأن عدد المولات لا يتغير.",
+   "distractor_notes": [
+    "ثبات الضغط لا يفسر ذلك؛ السبب أن مجموع الأسس في البسط يساوي المقام (Δn = 0) فتُختصر الحجوم.",
+    "",
+    "استُعمل [H₂] = $c_0\\alpha$ بدل $c_0\\alpha/2$.",
+    "كُتب K دون الأسس: $[\\text{H}_2]/[\\text{HI}]$ بدل $[\\text{H}_2][\\text{I}_2]/[\\text{HI}]^2$."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 252-B"
+  },
+  {
+   "stem": "في مصنع بروبين يتفكك البروبان حراريًا: C₃H₈(g) ⇌ C₃H₆(g) + H₂(g). الكتلة المولية المتوسطة لمزيج الاتزان عند 800 K تساوي 34.3 g/mol. لا يُعرف حجم الخزان ولا الكمية الابتدائية. ما درجة تفكك البروبان، وما الذي لا يمكن حسابه من هذه المعطيات؟\n\nIn a propene plant propane is cracked thermally: C₃H₈(g) ⇌ C₃H₆(g) + H₂(g). The average molar mass of the equilibrium mixture at 800 K is 34.3 g/mol. Neither the tank volume nor the initial amount is known. What is the degree of dissociation of propane, and what cannot be calculated from these data?",
+   "options": [
+    "α = 28.3% · هذه الدرجة الوحيدة الممكنة عند 800 K · the only possible α at 800 K",
+    "α = 28.3% · K = 0.112 mol/dm³",
+    "α = 22.0% · لا يمكن حساب K ولا الكمية الابتدائية · K and n₀ cannot be found",
+    "α = 28.3% · لا يمكن حساب K ولا الكمية الابتدائية · K and n₀ cannot be found"
+   ],
+   "correct_index": 3,
+   "explanation": "① الكتلة محفوظة، فـ $\\bar{M}_0 n_0 = \\bar{M} n$ أي $n/n_0 = M_0/\\bar{M}$. $1 + \\alpha = 44/34.3 = 1.283$ ⇒ $\\alpha = 28.3\\%$. ② تركيب الاتزان: C₃H₈ $= (1 - \\alpha)/(1 + \\alpha) = 55.9\\%$، وC₃H₆ = H₂ $= 22.0\\%$. ③ K يحتاج تراكيز (mol/dm³)، ولا يُعرف الحجم ولا الكمية، فلا يُحسب K ولا $n_0$؛ وتغيّر التركيز يغيّر $\\alpha$ عند 800 K نفسها.",
+   "distractor_notes": [
+    "درجة التفكك تتغير بتغير التركيز عند درجة الحرارة نفسها (Δn ≠ 0).",
+    "حُسب K بافتراض تركيز ابتدائي 1 mol/dm³، وهو غير معطى؛ K يحتاج تركيزًا.",
+    "حُسب $\\alpha = 1 - \\bar{M}/M_0$ بدل $M_0/\\bar{M} - 1$.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 253-A"
+  },
+  {
+   "stem": "في وحدة إنتاج حمض الكبريتيك يتفكك ثالث أكسيد الكبريت عند 1170 K: 2 SO₃(g) ⇌ 2 SO₂(g) + O₂(g). الكتلة المولية المتوسطة لمزيج الاتزان 64 g/mol. ما التركيب بالنسبة المئوية لكمية المادة في مزيج الاتزان، وما درجة التفكك؟\n\nIn a sulfuric acid unit sulfur trioxide dissociates at 1170 K: 2 SO₃(g) ⇌ 2 SO₂(g) + O₂(g). The average molar mass of the equilibrium mixture is 64 g/mol. What is the percentage by amount of substance composition of the equilibrium mixture, and the degree of dissociation?",
+   "options": [
+    "SO₃ 60% · SO₂ 27% · O₂ 13% · α = 25%",
+    "SO₃ 50% · SO₂ 50% · O₂ 0% · α = 50%",
+    "SO₃ 20% · SO₂ 40% · O₂ 40% · α = 50%",
+    "SO₃ 40% · SO₂ 40% · O₂ 20% · α = 50%"
+   ],
+   "correct_index": 3,
+   "explanation": "① الكتلة محفوظة، فـ $\\bar{M}_0 n_0 = \\bar{M} n$ أي $n/n_0 = M_0/\\bar{M}$. $n/n_0 = 80/64 = 1.25 = 1 + \\alpha/2$ ⇒ $\\alpha = 0.50$. ② لكل 1 mol SO₃: يبقى 0.50، وينتج SO₂ 0.50 وO₂ 0.25، والمجموع 1.25. ③ SO₃ $0.50/1.25 = 40\\%$، SO₂ 40%، O₂ 20%. (لا يمكن حساب K لأن التركيز غير معروف.)",
+   "distractor_notes": [
+    "استُعمل $n/n_0 = 1 + \\alpha$ بدل $1 + \\alpha/2$.",
+    "أُهمل O₂ الناتج وعُدّت النسبة على أساس كمية SO₃ الابتدائية.",
+    "بُدّلت نسبتا SO₃ وO₂.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 253-B"
+  },
+  {
+   "stem": "في تجربة عند درجة حرارة عالية يتفكك البنزين: C₆H₆(g) ⇌ 3 C₂H₂(g). التركيز الابتدائي للبنزين 0.50 mol/dm³، والكتلة المولية المتوسطة لمزيج الاتزان 75.21 g/mol. ما نسبة الأسيتيلين في مزيج الاتزان، وما ثابت الاتزان، وماذا يحدث لـ $\\bar{M}$ إذا زاد التركيز الابتدائي؟\n\nIn a high-temperature experiment benzene dissociates: C₆H₆(g) ⇌ 3 C₂H₂(g). The initial benzene concentration is 0.50 mol/dm³ and the average molar mass of the equilibrium mixture is 75.21 g/mol. What is the percentage of acetylene in the equilibrium mixture, the equilibrium constant, and what happens to $\\bar{M}$ if the initial concentration increases?",
+   "options": [
+    "C₂H₂ 5.37% · K = 0.0567 · $\\bar{M}$ يزداد · increases",
+    "C₂H₂ 10.4% · K = 3.58×10⁻⁴ mol²/dm⁶ · $\\bar{M}$ يزداد · increases",
+    "C₂H₂ 5.37% · K = 4.39×10⁻⁵ mol²/dm⁶ · $\\bar{M}$ يقل · decreases",
+    "C₂H₂ 5.37% · K = 4.39×10⁻⁵ mol²/dm⁶ · $\\bar{M}$ يزداد · increases"
+   ],
+   "correct_index": 3,
+   "explanation": "① الكتلة محفوظة، فـ $\\bar{M}_0 n_0 = \\bar{M} n$ أي $n/n_0 = M_0/\\bar{M}$. $1 + 2\\alpha = 78/75.21 = 1.0371$ ⇒ $\\alpha = 0.0185$. ② C₂H₂: $3\\alpha/(1 + 2\\alpha) = 5.37\\%$، والبنزين $94.6\\%$. ③ $[\\text{C}_2\\text{H}_2] = 3\\times0.50\\times0.0185 = 0.0278$، و$[\\text{C}_6\\text{H}_6] = 0.491$ ⇒ $K = 0.0278^3/0.491 = 4.39\\times10^{-5}\\ \\text{mol}^2/\\text{dm}^6$. ④ زيادة التركيز تزيح الاتزان نحو الجهة الأقل مولات (البنزين)، فيقل $\\alpha$ ويزداد $\\bar{M}$.",
+   "distractor_notes": [
+    "كُتب K دون الأس 3 لتركيز الأسيتيلين.",
+    "استُعمل $n/n_0 = 1 + \\alpha$ بدل $1 + 2\\alpha$.",
+    "زيادة التركيز تزيح الاتزان نحو عدد مولات أقل (البنزين)، فيقل التفكك ويزداد $\\bar{M}$.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 254-A"
+  },
+  {
+   "stem": "يتفكك رباعي أكسيد ثنائي النيتروجين: N₂O₄(g) ⇌ 2 NO₂(g). يبيّن الشكل الكتلة المولية المتوسطة للمزيج بدلالة درجة التفكك. في تجربة كان التركيز الابتدائي 0.40 mol/dm³ والكتلة المولية المتوسطة عند الاتزان 50.0 g/mol. ما نسبة NO₂ في مزيج الاتزان، وما ثابت الاتزان؟\n\nDinitrogen tetroxide dissociates: N₂O₄(g) ⇌ 2 NO₂(g). The figure shows the average molar mass of the mixture versus the degree of dissociation. In one run the initial concentration was 0.40 mol/dm³ and the equilibrium average molar mass was 50.0 g/mol. What is the percentage of NO₂ in the equilibrium mixture, and the equilibrium constant?",
+   "options": [
+    "NO₂ 62.7% · K = 0.614 mol/dm³",
+    "NO₂ 84.0% · K = 7.06 mol/dm³",
+    "NO₂ 91.3% · K = 7.06 mol/dm³",
+    "NO₂ 91.3% · K = 10.5"
+   ],
+   "correct_index": 2,
+   "explanation": "① الكتلة محفوظة، فـ $\\bar{M}_0 n_0 = \\bar{M} n$ أي $n/n_0 = M_0/\\bar{M}$. $1 + \\alpha = 92/50.0 = 1.84$ ⇒ $\\alpha = 0.840$ (كما يُقرأ من الشكل). ② NO₂: $2\\alpha/(1 + \\alpha) = 91.3\\%$، وN₂O₄ $8.70\\%$. ③ $[\\text{NO}_2] = 2\\times0.40\\times0.840 = 0.672$، $[\\text{N}_2\\text{O}_4] = 0.0640$ ⇒ $K = 0.672^2/0.0640 = 7.06\\ \\text{mol/dm}^3$.",
+   "distractor_notes": [
+    "حُسب $\\alpha = 1 - \\bar{M}/M_0$ بدل $M_0/\\bar{M} - 1$.",
+    "عُدّت درجة التفكك نفسها نسبة NO₂ في المزيج.",
+    "",
+    "كُتب K دون تربيع [NO₂]."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 254-B",
+   "images": [
+    {
+     "src": "qimg/nasmo/2-09-n2o4-molar-mass.png",
+     "alt": "منحنى متناقص للكتلة المولية المتوسطة لمزيج N₂O₄ وNO₂ من 92 g/mol عند درجة تفكك صفر إلى 46 g/mol عند درجة تفكك 1"
+    }
+   ]
+  },
+  {
+   "stem": "في وحدة هابر تجريبية يحتوي مزيج الاتزان عند درجة حرارة $T$ على 17.6% أمونيا بالحجم، وكتلته المولية المتوسطة 25.29 g/mol (N₂ + 3 H₂ ⇌ 2 NH₃). بأي نسبة كمية مادة خُلط النيتروجين والهيدروجين، وما نسبة تحوّل كل منهما؟\n\nIn a pilot Haber unit the equilibrium mixture at temperature $T$ contains 17.6% ammonia by volume and has an average molar mass of 25.29 g/mol (N₂ + 3 H₂ ⇌ 2 NH₃). In what amount ratio were nitrogen and hydrogen mixed, and what fraction of each was converted?",
+   "options": [
+    "N₂ : H₂ = 3.0 : 1 · N₂ 9.97% · H₂ 9.97%",
+    "N₂ : H₂ = 3.0 : 1 · N₂ 19.9% · H₂ 89.9%",
+    "N₂ : H₂ = 1 : 3 · N₂ 9.97% · H₂ 89.9%",
+    "N₂ : H₂ = 3.0 : 1 · N₂ 9.97% · H₂ 89.9%"
+   ],
+   "correct_index": 3,
+   "explanation": "① لكل 1 mol من مزيج الاتزان: NH₃ 0.176، وN₂ $x$، وH₂ $0.824 - x$. ② $17\\times0.176 + 28x + 2(0.824 - x) = 25.29$ ⇒ $x = 0.794$ وH₂ $= 0.0298$. ③ تكوّن 0.176 NH₃ من 0.088 N₂ و0.264 H₂ ⇒ الابتدائي: N₂ $0.882$ وH₂ $0.294$ ⇒ النسبة $3.0 : 1$. ④ التحوّل: N₂ $0.088/0.882 = 9.97\\%$، وH₂ $0.264/0.294 = 89.9\\%$. (K لا يُحسب دون تركيز.)",
+   "distractor_notes": [
+    "افتُرض أن نسبة التحوّل واحدة للمتفاعلين، وهذا يصح فقط عند الخلط بالنسبة الحسابية 1 : 3.",
+    "عُدّ كل جزيء NH₃ يستهلك جزيء N₂ كاملًا (بدل نصف جزيء).",
+    "افتُرضت النسبة الحسابية 1 : 3 دون حسابها من الكتلة المولية.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 255-A"
+  },
+  {
+   "stem": "في محوّل حفّاز لمصنع حمض الكبريتيك يحتوي مزيج الاتزان (2 SO₂ + O₂ ⇌ 2 SO₃) عند درجة حرارة $T$ على 40.0% SO₃ بالحجم، وكتلته المولية المتوسطة 60.80 g/mol. بأي نسبة خُلط SO₂ وO₂، وما نسبة تحوّل كل منهما؟\n\nIn the catalytic converter of a sulfuric acid plant the equilibrium mixture (2 SO₂ + O₂ ⇌ 2 SO₃) at temperature $T$ contains 40.0% SO₃ by volume and has an average molar mass of 60.80 g/mol. In what ratio were SO₂ and O₂ mixed, and what fraction of each was converted?",
+   "options": [
+    "SO₂ : O₂ = 7 : 4 · SO₂ 57.1% · O₂ 50.0%",
+    "SO₂ : O₂ = 7 : 5 · SO₂ 57.1% · O₂ 40.0%",
+    "SO₂ : O₂ = 7 : 5 · SO₂ 40.0% · O₂ 57.1%",
+    "SO₂ : O₂ = 1 : 1 · SO₂ 57.1% · O₂ 40.0%"
+   ],
+   "correct_index": 1,
+   "explanation": "① لكل 1 mol من مزيج الاتزان: SO₃ 0.40، وSO₂ $s$، وO₂ $0.60 - s$: $80\\times0.40 + 64s + 32(0.60 - s) = 60.80$ ⇒ $s = 0.30$. ② تكوّن 0.40 SO₃ من 0.40 SO₂ و0.20 O₂ ⇒ الابتدائي: SO₂ 0.70 وO₂ 0.50، أي 7 : 5. ③ التحوّل: SO₂ $0.40/0.70 = 57.1\\%$، وO₂ $0.20/0.50 = 40.0\\%$.",
+   "distractor_notes": [
+    "عُدّ O₂ المتفاعل مساويًا لـ SO₃ المتكوّن (0.40) بدل نصفه.",
+    "",
+    "بُدّلت نسبتا التحوّل.",
+    "عُدّت كميات SO₂ وO₂ في مزيج الاتزان (0.30 و0.30) كمياتٍ ابتدائية."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 255-B"
+  },
+  {
+   "stem": "في وحدة إصلاح حفّازي يتحول الهكسان إلى بنزين: C₆H₁₄(g) ⇌ C₆H₆(g) + 4 H₂(g). في مزيج الاتزان التركيز الكلي للجزيئات 0.1895 mol/dm³ والكتلة المولية المتوسطة 20.48 g/mol (كان في الوعاء هكسان فقط في البداية). ما نسبة تفكك الهكسان، وما ثابت الاتزان؟\n\nIn a catalytic reforming unit hexane is converted to benzene: C₆H₁₄(g) ⇌ C₆H₆(g) + 4 H₂(g). In the equilibrium mixture the total concentration of molecules is 0.1895 mol/dm³ and the average molar mass is 20.48 g/mol (initially only hexane was present). What percentage of hexane dissociates, and what is the equilibrium constant?",
+   "options": [
+    "α = 64.0% · K = 3.16×10⁻⁴ mol⁴/dm¹²",
+    "α = 80.0% · K = 1.74×10⁻³ mol⁴/dm¹²",
+    "α = 80.0% · K = 0.577",
+    "α = 80.0% · K = 0.540 mol⁴/dm¹²"
+   ],
+   "correct_index": 1,
+   "explanation": "① الكتلة محفوظة، فـ $\\bar{M}_0 n_0 = \\bar{M} n$ أي $n/n_0 = M_0/\\bar{M}$. $n/n_0 = 86/20.48 = 4.199 = 1 + 4\\alpha$ ⇒ $\\alpha = 0.800$ أي $80.0\\%$. ② $c_0 = 0.1895/4.199 = 0.04513\\ \\text{mol/dm}^3$ ⇒ [C₆H₁₄] = 0.00903، [C₆H₆] = 0.0361، [H₂] = 0.144. ③ $K = \\dfrac{[\\text{C}_6\\text{H}_6][\\text{H}_2]^4}{[\\text{C}_6\\text{H}_{14}]} = 1.74\\times10^{-3}\\ \\text{mol}^4/\\text{dm}^{12}$.",
+   "distractor_notes": [
+    "استُعمل $n/n_0 = 1 + 5\\alpha$ (عُدّت النواتج الخمسة زيادةً كلها دون طرح جزيء الهكسان).",
+    "",
+    "كُتب K دون الأس 4 لتركيز H₂.",
+    "عُدّ التركيز الكلي (0.1895) تركيزًا ابتدائيًا للهكسان."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 256-A"
+  },
+  {
+   "stem": "تتفكك الأمونيا عند 300 °C: 2 NH₃(g) ⇌ N₂(g) + 3 H₂(g). في مزيج الاتزان الكتلة المولية المتوسطة 12.92 g/mol، والتركيز الكلي للجزيئات 2.13 mol/dm³. ما نسبة تفكك الأمونيا، وما ثابت الاتزان؟\n\nAmmonia dissociates at 300 °C: 2 NH₃(g) ⇌ N₂(g) + 3 H₂(g). In the equilibrium mixture the average molar mass is 12.92 g/mol and the total concentration of molecules is 2.13 mol/dm³. What percentage of ammonia dissociates, and what is the equilibrium constant?",
+   "options": [
+    "α = 15.8% · K = 0.00388 mol²/dm⁶",
+    "α = 24.0% · K = 0.0286 mol²/dm⁶",
+    "α = 31.6% · K = 0.0939 mol²/dm⁶",
+    "α = 31.6% · K = 0.177"
+   ],
+   "correct_index": 2,
+   "explanation": "① الكتلة محفوظة، فـ $\\bar{M}_0 n_0 = \\bar{M} n$ أي $n/n_0 = M_0/\\bar{M}$. $n/n_0 = 17/12.92 = 1.316 = 1 + \\alpha$ ⇒ $\\alpha = 31.6\\%$ (لكل 2 NH₃ ← 4 جزيئات: زيادة جزيء لكل NH₃). ② $c_0 = 2.13/1.316 = 1.619$ ⇒ [NH₃] = 1.11، [N₂] = 0.256، [H₂] = 0.767. ③ $K = [\\text{N}_2][\\text{H}_2]^3/[\\text{NH}_3]^2 = 0.0939\\ \\text{mol}^2/\\text{dm}^6$.",
+   "distractor_notes": [
+    "استُعمل $n/n_0 = 1 + 2\\alpha$ (عُدّت النواتج الأربعة زيادةً لكل جزيء NH₃).",
+    "حُسب $\\alpha = 1 - \\bar{M}/M_0$ بدل $M_0/\\bar{M} - 1$.",
+    "",
+    "كُتب K دون الأسس."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 256-B"
+  },
+  {
+   "stem": "يسخّن مختبر خليطين حتى الاتزان، ويقيس الكتلة المولية المتوسطة قبل التسخين وبعده (الجدول): (1) نيتروجين وهيدروجين يتكون منهما NH₃، (2) ثاني أكسيد الكبريت وأكسجين يتكون منهما SO₃. ما نسبة تحوّل الهيدروجين في (1)، ونسبة تحوّل SO₂ في (2)؟\n\nA laboratory heats two mixtures to equilibrium and measures the average molar mass before and after (table): (1) nitrogen and hydrogen forming NH₃; (2) sulfur dioxide and oxygen forming SO₃. What fraction of hydrogen is converted in (1), and of SO₂ in (2)?",
+   "options": [
+    "(1) H₂ 75.0% · (2) SO₂ 50.0%",
+    "(1) H₂ 50.0% · (2) SO₂ 12.5%",
+    "(1) H₂ 50.0% · (2) SO₂ 25.0%",
+    "(1) H₂ 33.3% · (2) SO₂ 8.33%"
+   ],
+   "correct_index": 0,
+   "explanation": "① الكتلة محفوظة، فـ $\\bar{M}_0 n_0 = \\bar{M} n$ أي $n/n_0 = M_0/\\bar{M}$. فـ $n_2/n_1 = \\bar{M}_1/\\bar{M}_2$. ② (1) $28x + 2(1 - x) = 10.67$ ⇒ N₂ $= 1/3$ وH₂ $= 2/3$؛ $n_2/n_1 = 10.67/16.00 = 0.6667$ ⇒ النقص $0.333 = 2\\xi$ ⇒ N₂ المتفاعل $0.167$ وH₂ $0.500$ ⇒ H₂ $75.0\\%$ (وN₂ $50.0\\%$). ③ (2) $64x + 32(1 - x) = 42.67$ ⇒ SO₂ $= 1/3$ وO₂ $= 2/3$؛ $n_2/n_1 = 42.67/46.55 = 0.9167$ ⇒ النقص $0.0833$ = O₂ المتفاعل ⇒ SO₂ المتفاعل $0.167$ ⇒ $50.0\\%$ (وO₂ $12.5\\%$).",
+   "distractor_notes": [
+    "",
+    "هذه نسبة تحوّل N₂ في (1) وO₂ في (2).",
+    "عُدّ النقص في عدد المولات مساويًا لكمية H₂ (أو SO₂) المتفاعلة مباشرة.",
+    "عُدّت نسبة النقص في عدد المولات نسبةَ التحوّل."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 257",
+   "stimulus": {
+    "headers": [
+     "الخليط · Mixture",
+     "$\\bar{M}$ قبل · before (g/mol)",
+     "$\\bar{M}$ بعد · after (g/mol)"
+    ],
+    "rows": [
+     [
+      "1: N₂ + H₂",
+      "10.67",
+      "16.00"
+     ],
+     [
+      "2: SO₂ + O₂",
+      "42.67",
+      "46.55"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "اختبر نفسك IV"
+ },
+ "questions": [
+  {
+   "stem": "في مختبر للسلامة يُراد معرفة سعة وعاء مجهول الحجم مملوء بالهواء (21% O₂) في الظروف العادية. أُحرقت فيه 50.0 mg من الكبريت، فاحتوى الغاز الناتج على 5% من SO₂ بالحجم. ما حجم الوعاء؟\n\nA safety laboratory needs the capacity of a vessel of unknown volume filled with air (21% O₂) in normal state. 50.0 mg of sulfur was burned in it, and the gas formed contained 5% SO₂ by volume. What is the volume of the vessel?",
+   "options": [
+    "167 cm³",
+    "700 cm³",
+    "735 cm³",
+    "766 cm³"
+   ],
+   "correct_index": 1,
+   "explanation": "① $n(\\text{S}) = 0.0500/32 = 0.00156\\ \\text{mol}$ ⇒ $V(\\text{SO}_2) = 0.00156\\times22.41 = 35.0\\ \\text{cm}^3$. ② S + O₂ → SO₂: حجم O₂ المستهلك يساوي حجم SO₂ الناتج، فحجم الغاز لا يتغير. ③ SO₂ يشكّل 5% من الغاز ⇒ $V = 35.0/0.05 = 700\\ \\text{cm}^3$ وهو حجم الوعاء.",
+   "distractor_notes": [
+    "حُسب حجم الهواء الذي يحتوي الأكسجين اللازم فقط، والغاز فيه أكسجين فائض.",
+    "",
+    "أُضيف حجم SO₂ إلى حجم الهواء، مع أن S + O₂ → SO₂ لا يغيّر حجم الغاز.",
+    "استُعمل الحجم المولاري القياسي 24.5 dm³/mol والوعاء في الظروف العادية."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY IV-1"
+  },
+  {
+   "stem": "خُلط 10 cm³ من خليط الميثان والإيثان مجهول التركيب مع 38 cm³ من الأكسجين وأُشعل. بعد تكثيف الماء والعودة إلى الظروف الأصلية بقي 24 cm³ من غاز كثافته النسبية إلى الهيدروجين 20.5. ما التركيب الحجمي للخليط، وما فائض الأكسجين؟\n\n10 cm³ of a methane–ethane mixture of unknown composition was mixed with 38 cm³ oxygen and ignited. After condensing the water and returning to the original state, 24 cm³ of gas remained with a relative density referred to hydrogen of 20.5. What is the percentage by volume composition of the mixture, and the oxygen excess?",
+   "options": [
+    "CH₄ 20% · C₂H₆ 80% · 25%",
+    "CH₄ 80% · C₂H₆ 20% · 19%",
+    "CH₄ 20% · C₂H₆ 80% · 19%",
+    "CH₄ 20% · C₂H₆ 80% · 16%"
+   ],
+   "correct_index": 2,
+   "explanation": "① $\\bar{M} = 20.5\\times2 = 41$: الغاز CO₂ وO₂ فقط ⇒ $44y + 32(1 - y) = 41$ ⇒ $y(\\text{CO}_2) = 0.75$ ⇒ CO₂ 18 وO₂ 6 cm³. ② $m + e = 10$ و$m + 2e = 18$ ⇒ $e(\\text{C}_2\\text{H}_6) = 8$ و$m = 2$. ③ O₂ المستهلك $= 38 - 6 = 32 = 2\\times2 + 3.5\\times8$ ✓، والفائض $6/32 = 19\\%$.",
+   "distractor_notes": [
+    "عُدّت نسبة الأكسجين في الغاز المتبقي (25%) فائضًا.",
+    "بُدّل الميثان والإيثان.",
+    "",
+    "نُسب الفائض إلى الأكسجين المُدخل بدل المستهلك."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY IV-2"
+  },
+  {
+   "stem": "سُخّنت الأمونيا فتفكك جزء منها (2 NH₃ ⇌ N₂ + 3 H₂). كثافة مزيج N₂ وH₂ وNH₃ الناتج 0.5551 g/dm³ عند 25 °C والضغط القياسي. ثم مُرّر المزيج في فائض من حمض الهيدروكلوريك. ما نسبة الأمونيا المتفككة، وما تركيب المزيج، وكيف تتغير كثافة الغاز بعد الحمض؟\n\nAmmonia was heated and part of it dissociated (2 NH₃ ⇌ N₂ + 3 H₂). The density of the N₂–H₂–NH₃ mixture formed is 0.5551 g/dm³ at 25 °C and standard pressure. The mixture was then led through excess hydrochloric acid. What percentage of ammonia dissociated, what is the composition of the mixture, and how does the gas density change after the acid?",
+   "options": [
+    "20.0% · NH₃ 80.0% · N₂ 5.00% · H₂ 15.0% · الكثافة تقل · density decreases",
+    "25.0% · NH₃ 75.0% · N₂ 12.5% · H₂ 37.5% · الكثافة تقل · density decreases",
+    "25.0% · NH₃ 60.0% · N₂ 10.0% · H₂ 30.0% · الكثافة تزداد · density increases",
+    "25.0% · NH₃ 60.0% · N₂ 10.0% · H₂ 30.0% · الكثافة تقل · density decreases"
+   ],
+   "correct_index": 3,
+   "explanation": "① $\\bar{M} = 0.5551\\times24.5 = 13.60$؛ الكتلة محفوظة: $n/n_0 = 17/13.60 = 1.25 = 1 + \\alpha$ ⇒ $\\alpha = 25.0\\%$. ② لكل 1 mol NH₃: يبقى 0.750، وينتج N₂ 0.125 وH₂ 0.375 (المجموع 1.25). ③ بعد الحمض يبقى N₂ وH₂ فقط (40% من الحجم) و$\\bar{M} = (0.125\\times28 + 0.375\\times2)/0.5 = 8.5$، فالكثافة $8.5/24.5 = 0.347\\ \\text{g/dm}^3$: يقل الحجم والكثافة.",
+   "distractor_notes": [
+    "حُسب $\\alpha = 1 - \\bar{M}/M_0$ بدل $M_0/\\bar{M} - 1$.",
+    "نُسبت الكميات إلى كمية NH₃ الابتدائية بدل الكمية الكلية بعد التفكك.",
+    "الحمض يمتص NH₃ (17 g/mol)، فيبقى N₂ وH₂ ومتوسطهما 8.5 g/mol، فتقل الكثافة.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "تحليل",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY IV-3"
+  },
+  {
+   "stem": "أُضيف محفّز بلاتين إلى خليط من الإيثيلين والأسيتيلين والهيدروجين، فنقص حجمه إلى النصف (في الظروف نفسها)، وصارت الكثافة النسبية للغاز الناتج إلى الميثان 1.175. ما التركيب الحجمي للخليط الأصلي، وما كثافته النسبية إلى الميثان؟\n\nPlatinum catalyst was added to a mixture of ethylene, acetylene and hydrogen; its volume fell to half (same state), and the relative density of the gas formed referred to methane became 1.175. What is the percentage by volume composition of the original mixture, and its relative density referred to methane?",
+   "options": [
+    "C₂H₄ 10% · C₂H₂ 20% · H₂ 70% · d = 1.175",
+    "C₂H₄ 20% · C₂H₂ 10% · H₂ 70% · d = 0.5875",
+    "C₂H₄ 15% · C₂H₂ 15% · H₂ 70% · d = 0.5875",
+    "C₂H₄ 10% · C₂H₂ 20% · H₂ 70% · d = 0.5875"
+   ],
+   "correct_index": 3,
+   "explanation": "① $\\bar{M}_2 = 1.175\\times16 = 18.8$، والكتلة محفوظة مع نقص المولات إلى النصف ⇒ $\\bar{M}_1 = 9.40$ (الكثافة النسبية 0.5875). ② النقص 0.50 = H₂ المستهلك: $e + 2a = 0.50$ (لا يبقى غير مشبع لأن $\\bar{M}_2 < 26$ لا يسمح ببقائه مع الإيثان). ③ $28e + 26a + 2h = 9.40$ و$e + a + h = 1$ ⇒ $26e + 24a = 7.40$؛ مع $e = 0.50 - 2a$: $a = 0.20$، $e = 0.10$، $h = 0.70$. ④ تحقُّق: الناتج C₂H₆ 0.30 وH₂ 0.20 ⇒ $(9.0 + 0.4)/0.50 = 18.8$ ✓.",
+   "distractor_notes": [
+    "افتُرض أن الكتلة المولية لا تتغير، والكتلة محفوظة مع نقص المولات إلى النصف.",
+    "بُدّل الإيثيلين والأسيتيلين.",
+    "افتُرض خليط متساوٍ من الإيثيلين والأسيتيلين دون حل المعادلات.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY IV-4"
+  },
+  {
+   "stem": "يحلّل مختبر بيئي غازًا من بئر نفطي يحتوي CO وH₂ وH₂S. أُجريت التجربة المبيّنة في الشكل (الحجوم في الظروف القياسية؛ الهواء المستعمل فيه 20% O₂). ما التركيب الحجمي للغاز، وما كتلة العينة المفحوصة؟\n\nAn environmental laboratory analyses a gas from an oil well containing CO, H₂ and H₂S. The experiment in the figure was carried out (volumes in standard state; the air used contains 20% O₂). What is the percentage by volume composition of the gas, and the mass of the sample examined?",
+   "options": [
+    "CO 30% · H₂ 60% · H₂S 10% · 26.5 mg",
+    "CO 10% · H₂ 60% · H₂S 30% · 29.0 mg",
+    "CO 30% · H₂ 60% · H₂S 10% · 29.0 mg",
+    "CO 40% · H₂ 60% · H₂S 0% · 25.3 mg"
+   ],
+   "correct_index": 0,
+   "explanation": "① في 500 cm³ هواء: O₂ 100 وN₂ 400. القلوي يمتص CO₂ وSO₂ ⇒ $c + s = 490 - 470 = 20$ ⇒ $h(\\text{H}_2) = 50 - 20 = 30$. ② الغاز الجاف: $20 + (100 - V_{\\text{O}_2}) + 400 = 490$ ⇒ O₂ المستهلك $= 30 = 0.5c + 0.5\\times30 + 1.5s$ (H₂S + 1.5 O₂ → SO₂ + H₂O). ③ $0.5c + 1.5s = 15$ مع $c + s = 20$ ⇒ $s = 5$ و$c = 15$ ⇒ CO 30%، H₂ 60%، H₂S 10%. ④ $\\bar{M} = 0.3\\times28 + 0.6\\times2 + 0.1\\times34 = 13.0$، و$n = 0.050/24.5 = 0.00204\\ \\text{mol}$ ⇒ $m = 26.5\\ \\text{mg}$.",
+   "distractor_notes": [
+    "",
+    "بُدّل CO وH₂S عند الحل.",
+    "استُعمل الحجم المولاري العادي 22.41 dm³/mol.",
+    "نُسي أن SO₂ الناتج من H₂S يُمتص أيضًا في القلوي، فعُدّ النقص (20) كله CO₂."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY IV-5",
+   "images": [
+    {
+     "src": "qimg/nasmo/2-11-eudiometer-co-h2-h2s.png",
+     "alt": "مخطط ثلاث مراحل: 50 cm³ من CO وH₂ وH₂S مع 500 cm³ من الهواء (20% O₂)، ثم بعد الاحتراق وتكثيف الماء 490 cm³، ثم بعد التمرير في محلول قلوي 470 cm³"
+    }
+   ]
+  }
+ ]
+}

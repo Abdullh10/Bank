@@ -1,0 +1,155 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "الاتزان الكيميائي II"
+ },
+ "questions": [
+  {
+   "stem": "تركيز A الابتدائي 4.0 mol/dm³، ويتفكك وفق A ⇌ B + C في إناء مغلق ثابت الحجم، فكانت تراكيز المكونات الثلاثة عند الاتزان متساوية. ما نسبة تفكك A وثابت الاتزان؟\n\nThe initial concentration of A is 4.0 mol/dm³; it dissociates as A ⇌ B + C in a closed vessel of constant volume, and the three equilibrium concentrations are equal. Determine the percentage of dissociation of A and K.",
+   "options": [
+    "50% · K = 4.0",
+    "50% · K = 1.0",
+    "50% · K = 2.0",
+    "33.3% · K = 1.33"
+   ],
+   "correct_index": 2,
+   "explanation": "ثابت الاتزان $K = \\dfrac{[\\text{النواتج}]^{\\text{المعاملات}}}{[\\text{المتفاعلات}]^{\\text{المعاملات}}}$ بالتراكيز عند الاتزان. $4.0 - x = x$ فـ $x = 2.0$ (50%)؛ $K = \\dfrac{2.0\\times2.0}{2.0} = 2.0$.",
+   "distractor_notes": [
+    "لم يُقسم على [A].",
+    "افتُرض أن K = 1 لتساوي التراكيز؛ لكن البسط حاصل ضرب.",
+    "",
+    "قُسم التركيز على 3 مكوّنات (4.0/3)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 24.180-A"
+  },
+  {
+   "stem": "تركيز A الابتدائي 1.0 mol/dm³، ويتفكك وفق A ⇌ B + 3 C، فكان تركيز A عند الاتزان ثلاثة أضعاف تركيز C. ما نسبة التفكك وثابت الاتزان؟\n\nThe initial concentration of A is 1.0 mol/dm³; it dissociates as A ⇌ B + 3 C, and at equilibrium [A] is three times [C]. Determine the dissociation percentage of A and K.",
+   "options": [
+    "10% · K = 3.0×10⁻³",
+    "10% · K = 0.0333",
+    "25% · K = 0.0156",
+    "10% · K = 333"
+   ],
+   "correct_index": 0,
+   "explanation": "ثابت الاتزان $K = \\dfrac{[\\text{النواتج}]^{\\text{المعاملات}}}{[\\text{المتفاعلات}]^{\\text{المعاملات}}}$ بالتراكيز عند الاتزان. $1.0 - x = 3(3x)$ فـ $x = 0.10$ (10%): $[A] = 0.90$، $[B] = 0.10$، $[C] = 0.30$؛ $K = \\dfrac{0.10\\times0.30^3}{0.90} = 3.0\\times10^{-3}$.",
+   "distractor_notes": [
+    "",
+    "لم يُرفع [C] إلى الأس 3.",
+    "أُهمل المعامل 3 لـ C (عُدّ [C] = x).",
+    "قُلب الكسر."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 24.180-B"
+  },
+  {
+   "stem": "في الاتزان A + 2 B ⇌ C مجموع تراكيز الجزيئات 7.0 mol/dm³، وتركيز A ضعف تركيز C، وتركيز B ضعف تركيز A. ما تراكيز الاتزان وثابته، وأيهما تحوّله أكبر؟\n\nIn A + 2 B ⇌ C the total concentration of molecules is 7.0 mol/dm³; [A] is twice [C] and [B] is twice [A]. Determine the equilibrium concentrations, K, and whether the conversion of A or B is greater.",
+   "options": [
+    "[A] = 2, [B] = 4, [C] = 1 · K = 0.125 · متساويان (33.3%)",
+    "[A] = 2, [B] = 4, [C] = 1 · K = 0.0313 · متساويان (33.3%)",
+    "[A] = 2.33, [B] = 4.67, [C] = 0 · K = 0",
+    "[A] = 2, [B] = 4, [C] = 1 · K = 0.0313 · B أكبر"
+   ],
+   "correct_index": 1,
+   "explanation": "ثابت الاتزان $K = \\dfrac{[\\text{النواتج}]^{\\text{المعاملات}}}{[\\text{المتفاعلات}]^{\\text{المعاملات}}}$ بالتراكيز عند الاتزان. $C + 2C + 4C = 7.0$ فـ $[C] = 1.0$، $[A] = 2.0$، $[B] = 4.0$؛ $K = \\dfrac{1.0}{2.0\\times4.0^2} = 0.0313$. الابتدائي $[A]_0 = 3$ و$[B]_0 = 6$ (بنسبة المعاملات) فالتحول متساوٍ.",
+   "distractor_notes": [
+    "لم يُرفع [B] إلى الأس 2.",
+    "",
+    "أُهمل وجود C في المجموع.",
+    "$[A]_0 = 3$ تحوّل منه 1، و$[B]_0 = 6$ تحوّل منه 2: النسبتان متساويتان."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 24.181-A"
+  },
+  {
+   "stem": "في الاتزان A + 3 B ⇌ 2 C مجموع تراكيز الجزيئات 3.0 mol/dm³، وكان A وB في البداية بالنسب الحسابية، وتركيز A عند الاتزان يساوي تركيز C. ما ثابت الاتزان ونسبة التحول؟\n\nIn A + 3 B ⇌ 2 C the total concentration of molecules is 3.0 mol/dm³; A and B were initially in stoichiometric proportion and [A] equals [C] at equilibrium. Determine K and the percentage of conversion.",
+   "options": [
+    "K = 0.103 · 50%",
+    "K = 0.171 · 33.3%",
+    "K = 0.333 · 33.3%",
+    "K = 0.103 · 33.3%"
+   ],
+   "correct_index": 3,
+   "explanation": "ثابت الاتزان $K = \\dfrac{[\\text{النواتج}]^{\\text{المعاملات}}}{[\\text{المتفاعلات}]^{\\text{المعاملات}}}$ بالتراكيز عند الاتزان. $[A]_0 = a$، $[B]_0 = 3a$؛ تحوّل $x$: $a - x = 2x$ فـ $a = 3x$، والمجموع $2x + 6x + 2x = 3.0$ فـ $x = 0.30$: $[A] = 0.60$، $[B] = 1.80$، $[C] = 0.60$؛ $K = 0.103$، والتحول $x/a = 33.3\\%$.",
+   "distractor_notes": [
+    "حُسب التحول من تساوي [A] و[C] مباشرة.",
+    "لم يُرفع [C] إلى الأس 2.",
+    "لم يُرفع [B] إلى الأس 3.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 24.181-B"
+  },
+  {
+   "stem": "إناء مغلق حجمه 5.0 dm³ فيه 546.0 g من الهكسان الحلقي، سُخّن إلى 727 °C فحدث الاتزان C₆H₁₂ ⇌ 3 C₂H₄، وكان تركيز الإيثيلين ثلاثة أضعاف تركيز الهكسان الحلقي. ما ثابت الاتزان؟\n\nA closed vessel of 5.0 dm³ contains 546.0 g cyclohexane, heated to 727 °C: C₆H₁₂ ⇌ 3 C₂H₄. At equilibrium [C₂H₄] is triple [C₆H₁₂]. What is the equilibrium constant?",
+   "options": [
+    "11.4",
+    "3.00",
+    "285",
+    "2.85"
+   ],
+   "correct_index": 0,
+   "explanation": "ثابت الاتزان $K = \\dfrac{[\\text{النواتج}]^{\\text{المعاملات}}}{[\\text{المتفاعلات}]^{\\text{المعاملات}}}$ بالتراكيز عند الاتزان. $c_0 = (546.0/84)/5.0 = 1.30$؛ $3x = 3(1.30 - x)$ فـ $x = 0.65$ (تفكك 50%)؛ $K = 1.95^3/0.65 = 11.4$.",
+   "distractor_notes": [
+    "",
+    "لم يُرفع [C₂H₄] إلى الأس 3.",
+    "استُعملت كميات المادة (mol) بدل التراكيز.",
+    "افتُرض أن x = c₀/4."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 24.182"
+  },
+  {
+   "stem": "يتفكك الدوديكان وفق C₁₂H₂₆ ⇌ C₄H₁₀ + C₈H₁₀ + 3 H₂. يحتوي خليط الاتزان 2.5 mol من المادة في كل dm³، وكمية الهيدروجين 7/8 من كمية الجزيئات غير المتفككة. ما نسبة تفكك الدوديكان؟\n\nUnder certain conditions the dissociation of dodecane leads to C₁₂H₂₆ ⇌ C₄H₁₀ + C₈H₁₀ + 3 H₂. The equilibrium mixture contains 2.5 mol substance per dm³ and the amount of hydrogen is 7/8 of the undissociated molecules. What is the dissociation percentage of dodecane and K?",
+   "options": [
+    "22.6% · K = 0.0257",
+    "22.6% · K = 0.0610",
+    "29.2% · K = 0.0610",
+    "70.0% · K = 0.0610"
+   ],
+   "correct_index": 1,
+   "explanation": "ثابت الاتزان $K = \\dfrac{[\\text{النواتج}]^{\\text{المعاملات}}}{[\\text{المتفاعلات}]^{\\text{المعاملات}}}$ بالتراكيز عند الاتزان. إذا تفكك $x$ من $c_0$: $3x = \\tfrac{7}{8}(c_0 - x)$ فـ $c_0 = 31x/7$، والمجموع $c_0 + 4x = 59x/7 = 2.5$ فـ $x = 0.297$ و$c_0 = 1.31$؛ التفكك $7/31 = 22.6\\%$، و$K = \\dfrac{x\\cdot x\\cdot(3x)^3}{c_0 - x} = 0.0610$.",
+   "distractor_notes": [
+    "لم يُرفع [H₂] إلى الأس 3 مع المعامل.",
+    "",
+    "قُسم المتفكك على الباقي بدل الابتدائي.",
+    "عُدّ الهيدروجين مساويًا لـ x لا 3x."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 24.183"
+  },
+  {
+   "stem": "يتفكك كلوريد السلفوريل وفق SO₂ + Cl₂ ⇌ SO₂Cl₂. في إناء حجمه 100.0 dm³ يحتوي خليط الاتزان 0.354 mol من الجزيئات وكل المكونات بتركيز واحد. ما نسبة تفكك SO₂Cl₂ وثابت الاتزان (للمعادلة كما كُتبت)؟\n\nSulfuryl chloride dissociates according to SO₂ + Cl₂ ⇌ SO₂Cl₂. In a 100.0 dm³ vessel the equilibrium mixture contains 0.354 mol molecules and all components have the same concentration. What is the dissociation percentage of SO₂Cl₂ and K?",
+   "options": [
+    "50% · K = 8.47",
+    "50% · K = 1.18×10⁻³",
+    "50% · K = 847",
+    "33.3% · K = 847"
+   ],
+   "correct_index": 2,
+   "explanation": "ثابت الاتزان $K = \\dfrac{[\\text{النواتج}]^{\\text{المعاملات}}}{[\\text{المتفاعلات}]^{\\text{المعاملات}}}$ بالتراكيز عند الاتزان. كل مكون $0.118\\ \\text{mol}$ أي $1.18\\times10^{-3}\\ \\text{mol/dm}^3$. كان SO₂Cl₂ ابتداءً $0.236\\ \\text{mol}$ فتفكك نصفه (50%)؛ $K = \\dfrac{1.18\\times10^{-3}}{(1.18\\times10^{-3})^2} = 847$.",
+   "distractor_notes": [
+    "استُعملت كميات المادة بدل التراكيز.",
+    "قُلب الكسر (هذا ثابت التفكك).",
+    "",
+    "قُسم على عدد المكونات (1/3) بدل المقارنة بالابتدائي."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 24.184"
+  }
+ ]
+}

@@ -1,0 +1,302 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "النسبة المئوية بالكتلة"
+ },
+ "questions": [
+  {
+   "stem": "كم جرامًا من كلوريد الصوديوم ومن الماء في 100 g من محلول كلوريد الصوديوم تركيزه 5% بالكتلة؟\n\nHow many grams of sodium chloride and water does 100 g of 5 w/w% sodium chloride solution contain?",
+   "options": [
+    "NaCl: 95.0 g · H₂O: 5.0 g",
+    "NaCl: 5.0 g · H₂O: 100 g",
+    "NaCl: 5.0 g · H₂O: 95.0 g",
+    "NaCl: 4.76 g · H₂O: 95.2 g"
+   ],
+   "correct_index": 2,
+   "explanation": "النسبة المئوية بالكتلة $w\\% = \\dfrac{m_\\text{مذاب}}{m_\\text{محلول}}\\times100$: $m(\\text{NaCl}) = 0.05\\times100 = 5.0\\ \\text{g}$، والماء $= 100 - 5.0 = 95.0\\ \\text{g}$.",
+   "distractor_notes": [
+    "بُدّلت الكتلتان.",
+    "كتلة المحلول تشمل المذاب والمذيب معًا؛ الماء 100 − 5.",
+    "",
+    "عوملت 5% كأنها 5 g مذابة في 100 g ماء."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 8.57"
+  },
+  {
+   "stem": "كم جرامًا من نترات البوتاسيوم وكم cm³ من الماء في 25.0 g من محلول نترات البوتاسيوم تركيزه 9.0% بالكتلة؟\n\nHow many grams of potassium nitrate and cm³ water does 25.0 g of 9.0 w/w% potassium nitrate solution contain?",
+   "options": [
+    "KNO₃: 2.25 g · H₂O: 25.0 cm³",
+    "KNO₃: 9.00 g · H₂O: 16.0 cm³",
+    "KNO₃: 2.25 g · H₂O: 22.8 cm³",
+    "KNO₃: 2.48 g · H₂O: 22.5 cm³"
+   ],
+   "correct_index": 2,
+   "explanation": "$m(\\text{KNO}_3) = 0.090\\times25.0 = 2.25\\ \\text{g}$، والماء $= 25.0 - 2.25 = 22.75\\ \\text{g}$، أي نحو $22.8\\ \\text{cm}^3$ (كثافة الماء 1.00 g/cm³).",
+   "distractor_notes": [
+    "لم تُطرح كتلة المذاب من كتلة المحلول.",
+    "عوملت 9.0% كأنها 9 g في المحلول كله.",
+    "",
+    "حُسبت النسبة من كتلة الماء بدل كتلة المحلول."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 8.58-C"
+  },
+  {
+   "stem": "أُذيب 5.00 g من ملح الطعام في 100.0 cm³ من الماء المقطر. ما النسبة المئوية بالكتلة لكلوريد الصوديوم في المحلول؟\n\n5.00 g table salt is dissolved in 100.0 cm³ distilled water. What will be the percentage by mass of sodium chloride?",
+   "options": [
+    "4.76 %",
+    "95.2 %",
+    "5.00 %",
+    "5.26 %"
+   ],
+   "correct_index": 0,
+   "explanation": "كتلة المحلول $= 100.0 + 5.00 = 105.0\\ \\text{g}$، فـ $w\\% = \\dfrac{5.00}{105.0}\\times100 = 4.76\\%$.",
+   "distractor_notes": [
+    "",
+    "هذه نسبة الماء لا الملح.",
+    "قُسمت كتلة الملح على كتلة الماء وحدها لا على كتلة المحلول.",
+    "طُرحت كتلة الملح من كتلة الماء بدل إضافتها."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 8.59-A"
+  },
+  {
+   "stem": "أُذيب 1.00 g من اليود في 15.00 g من رابع كلوريد الكربون. ما النسبة المئوية بالكتلة لليود في المحلول؟\n\n1.00 g iodine is dissolved in 15.00 g carbon tetrachloride. What will be the percentage by mass composition of the solution?",
+   "options": [
+    "6.25 %",
+    "7.14 %",
+    "6.67 %",
+    "93.8 %"
+   ],
+   "correct_index": 0,
+   "explanation": "كتلة المحلول $= 15.00 + 1.00 = 16.00\\ \\text{g}$، فـ $w\\%(\\text{I}_2) = 1.00/16.00\\times100 = 6.25\\%$.",
+   "distractor_notes": [
+    "",
+    "طُرحت كتلة اليود بدل إضافتها.",
+    "قُسمت كتلة اليود على كتلة المذيب وحدها.",
+    "هذه نسبة المذيب."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 8.59-B"
+  },
+  {
+   "stem": "كم جرامًا من محلول تركيزه 36.0% بالكتلة يمكن تحضيرها من 60.00 g من كلوريد البوتاسيوم؟\n\nHow many grams of 36.0 w/w% solution can be prepared from 60.00 g potassium chloride?",
+   "options": [
+    "107 g",
+    "21.6 g",
+    "167 g",
+    "93.8 g"
+   ],
+   "correct_index": 2,
+   "explanation": "نقسم كتلة المذاب على النسبة: $m_\\text{محلول} = \\dfrac{m_\\text{مذاب}}{w} = \\dfrac{60.00}{0.360} = 166.7\\ \\text{g}$.",
+   "distractor_notes": [
+    "هذه كتلة الماء اللازم لا كتلة المحلول.",
+    "ضُربت كتلة المذاب في النسبة بدل القسمة عليها.",
+    "",
+    "قُسم على نسبة الماء (64%) بدل نسبة المذاب."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 8.60-A"
+  },
+  {
+   "stem": "كيف نحضّر 250.0 g من محلول ملح الطعام تركيزه 8.0% بالكتلة؟\n\nHow could we prepare 250.0 g of 8.0 w/w% table salt solution?",
+   "options": [
+    "نذيب 8.0 g NaCl في 242.0 g ماء · Dissolve 8.0 g NaCl in 242.0 g water",
+    "نذيب 21.7 g NaCl في 250.0 g ماء · Dissolve 21.7 g NaCl in 250.0 g water",
+    "نذيب 20.0 g NaCl في 230.0 g ماء · Dissolve 20.0 g NaCl in 230.0 g water",
+    "نذيب 20.0 g NaCl في 250.0 g ماء · Dissolve 20.0 g NaCl in 250.0 g water"
+   ],
+   "correct_index": 2,
+   "explanation": "$m(\\text{NaCl}) = 0.080\\times250.0 = 20.0\\ \\text{g}$، والماء $= 250.0 - 20.0 = 230.0\\ \\text{g}$.",
+   "distractor_notes": [
+    "عوملت 8.0% كأنها 8.0 g.",
+    "حُسبت النسبة من كتلة الماء.",
+    "",
+    "تصبح كتلة المحلول 270 g وتركيزه 7.4%."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 8.61-A"
+  },
+  {
+   "stem": "كم dm³ من غاز كلوريد الهيدروجين في الظروف القياسية يلزم امتصاصه في الماء لتحضير 400 g من حمض الهيدروكلوريك تركيزه 38.0% بالكتلة؟ وكم cm³ من الماء المقطر نستعمل؟\n\nHow many dm³ hydrogen chloride gas in standard state should be absorbed in water to prepare 400 g of 38.0 w/w% hydrochloric acid? How many cm³ distilled water shall we use?",
+   "options": [
+    "HCl: 102 dm³ · H₂O: 400 cm³",
+    "HCl: 93.3 dm³ · H₂O: 248 cm³",
+    "HCl: 3720 dm³ · H₂O: 248 cm³",
+    "HCl: 102 dm³ · H₂O: 248 cm³"
+   ],
+   "correct_index": 3,
+   "explanation": "$m(\\text{HCl}) = 0.380\\times400 = 152\\ \\text{g}$، أي $152/36.5 = 4.16\\ \\text{mol}$، وحجمه $= 4.16\\times24.5 = 102\\ \\text{dm}^3$؛ والماء $= 400 - 152 = 248\\ \\text{g} = 248\\ \\text{cm}^3$.",
+   "distractor_notes": [
+    "لم تُطرح كتلة HCl من كتلة المحلول.",
+    "استُعمل الحجم المولاري للظروف العادية (22.41).",
+    "ضُربت كتلة HCl مباشرة في الحجم المولاري دون حساب كمية المادة.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 8.61-C"
+  },
+  {
+   "stem": "كم جرامًا من محلول تركيزه 5.0% بالكتلة تحتوي من المذاب ما يحتويه 25.0 g من محلول تركيزه 10.0%؟\n\nHow many grams of 5.0 w/w% solution contain the same mass of solute as 25.0 g of 10.0 w/w% solution?",
+   "options": [
+    "50.0 g",
+    "2.50 g",
+    "25.0 g",
+    "12.5 g"
+   ],
+   "correct_index": 0,
+   "explanation": "كتلة المذاب $= 0.100\\times25.0 = 2.50\\ \\text{g}$، والمحلول الآخر: $2.50/0.050 = 50.0\\ \\text{g}$.",
+   "distractor_notes": [
+    "",
+    "هذه كتلة المذاب لا كتلة المحلول.",
+    "عُدّت الكتلتان متساويتين.",
+    "عُكست النسبة: المحلول الأخف تركيزًا يلزم منه كتلة أكبر."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 8.62-A"
+  },
+  {
+   "stem": "أُذيب 2.00 g من اليود في 50.0 cm³ من رابع كلوريد الكربون (كثافته 1.59 g/cm³). ما النسبة المئوية بالكتلة لليود؟\n\nWe dissolved 2.00 g iodine in 50.0 cm³ carbon tetrachloride with the density of 1.59 g/cm³. What will be the w/w% composition of the solution?",
+   "options": [
+    "2.45 %",
+    "3.85 %",
+    "2.52 %",
+    "5.98 %"
+   ],
+   "correct_index": 0,
+   "explanation": "كتلة المذيب $= 50.0\\times1.59 = 79.5\\ \\text{g}$، وكتلة المحلول $= 81.5\\ \\text{g}$، فـ $w\\% = 2.00/81.5\\times100 = 2.45\\%$.",
+   "distractor_notes": [
+    "",
+    "عومل حجم المذيب كأنه كتلته (كثافة 1 g/cm³).",
+    "قُسم على كتلة المذيب وحدها.",
+    "قُسم الحجم على الكثافة بدل الضرب."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 8.63-A"
+  },
+  {
+   "stem": "كم cm³ من رابع كلوريد الكربون وكم جرامًا من اليود تلزم لتحضير 150.0 g من محلول اليود فيه تركيزه 5.0% بالكتلة؟ (ρ(CCl₄) = 1.59 g/cm³)\n\nHow many cm³ carbon tetrachloride and how many grams iodine are necessary for the preparation of 150.0 g of 5.0 w/w% carbon tetrachloride–iodine solution? ρ(CCl₄) = 1.59 g/cm³",
+   "options": [
+    "I₂: 7.50 g · CCl₄: 89.6 cm³",
+    "I₂: 7.50 g · CCl₄: 227 cm³",
+    "I₂: 7.50 g · CCl₄: 142.5 cm³",
+    "I₂: 7.89 g · CCl₄: 89.4 cm³"
+   ],
+   "correct_index": 0,
+   "explanation": "$m(\\text{I}_2) = 0.050\\times150.0 = 7.50\\ \\text{g}$، و$m(\\text{CCl}_4) = 142.5\\ \\text{g}$، وحجمه $= 142.5/1.59 = 89.6\\ \\text{cm}^3$.",
+   "distractor_notes": [
+    "",
+    "ضُربت الكتلة في الكثافة بدل القسمة.",
+    "عومل كتلة المذيب كأنها حجمه.",
+    "حُسبت النسبة من كتلة المذيب."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 8.63-B"
+  },
+  {
+   "stem": "كم جرامًا من بروميد البوتاسيوم ومن الماء في 80.0 cm³ من محلول بروميد البوتاسيوم تركيزه 20.0% بالكتلة وكثافته 1.16 g/cm³؟\n\nHow many grams potassium bromide and water does 80.0 cm³ of 20.0 w/w% potassium bromide solution with the density of 1.16 g/cm³ contain?",
+   "options": [
+    "KBr: 18.6 g · H₂O: 74.2 g",
+    "KBr: 16.0 g · H₂O: 64.0 g",
+    "KBr: 18.6 g · H₂O: 80.0 g",
+    "KBr: 13.8 g · H₂O: 55.2 g"
+   ],
+   "correct_index": 0,
+   "explanation": "كتلة المحلول $= 80.0\\times1.16 = 92.8\\ \\text{g}$، و$m(\\text{KBr}) = 0.200\\times92.8 = 18.6\\ \\text{g}$، والماء $= 92.8 - 18.6 = 74.2\\ \\text{g}$.",
+   "distractor_notes": [
+    "",
+    "عومل حجم المحلول كأنه كتلته؛ تلزم الكثافة أولًا.",
+    "لم تُطرح كتلة المذاب من كتلة المحلول.",
+    "قُسم الحجم على الكثافة بدل الضرب."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 8.64-A"
+  },
+  {
+   "stem": "كيف نحضّر 500.0 cm³ من محلول ملح الطعام تركيزه 1.0% بالكتلة؟ (كثافة المحلول 1.005 g/cm³)\n\nHow could we prepare 500.0 cm³ of 1.0 w/w% table salt solution? (The density of the solution is 1.005 g/cm³.)",
+   "options": [
+    "نذيب 5.00 g NaCl في 495.0 g ماء · 5.00 g NaCl + 495.0 g water",
+    "نذيب 5.03 g NaCl في 500.0 g ماء · 5.03 g NaCl + 500.0 g water",
+    "نذيب 5.03 g NaCl في 497.5 g ماء · 5.03 g NaCl + 497.5 g water",
+    "نذيب 4.98 g NaCl في 492.5 g ماء · 4.98 g NaCl + 492.5 g water"
+   ],
+   "correct_index": 2,
+   "explanation": "كتلة المحلول $= 500.0\\times1.005 = 502.5\\ \\text{g}$، والملح $= 0.010\\times502.5 = 5.03\\ \\text{g}$، والماء $= 502.5 - 5.03 = 497.5\\ \\text{g}$.",
+   "distractor_notes": [
+    "أُهملت الكثافة؛ كتلة المحلول 502.5 g لا 500 g.",
+    "لم تُطرح كتلة الملح من كتلة المحلول.",
+    "",
+    "قُسم الحجم على الكثافة بدل الضرب."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 8.65-A"
+  },
+  {
+   "stem": "ما حجم محلول هيدروكسيد الصوديوم تركيزه 10.0% بالكتلة وكثافته 1.11 g/cm³ الذي يمكن تحضيره من 20.0 g من هيدروكسيد الصوديوم؟\n\nFrom 20.0 g sodium hydroxide what volume of 10.0 w/w% sodium hydroxide solution with the density of 1.11 g/cm³ can we prepare?",
+   "options": [
+    "222 cm³",
+    "162 cm³",
+    "200 cm³",
+    "180 cm³"
+   ],
+   "correct_index": 3,
+   "explanation": "كتلة المحلول $= 20.0/0.100 = 200\\ \\text{g}$، وحجمه $= 200/1.11 = 180\\ \\text{cm}^3$.",
+   "distractor_notes": [
+    "ضُربت كتلة المحلول في الكثافة بدل القسمة.",
+    "استُعملت كتلة الماء بدل كتلة المحلول.",
+    "عوملت كتلة المحلول كأنها حجمه.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 8.66-A"
+  },
+  {
+   "stem": "كم dm³ من غاز الأمونيا في الظروف القياسية يجب امتصاصها في 1.000 dm³ من الماء المقطر لتحضير محلول تركيزه 10.0% بالكتلة؟ وما حجم المحلول إذا كانت كثافته 0.957 g/cm³؟\n\nHow many dm³ ammonia gas in standard state should be absorbed in 1.000 dm³ distilled water so as to prepare a 10.0 w/w% solution? What will be the volume of the solution if its density is 0.957 g/cm³?",
+   "options": [
+    "NH₃: 146 dm³ · V: 1160 cm³",
+    "NH₃: 160 dm³ · V: 1060 cm³",
+    "NH₃: 144 dm³ · V: 1150 cm³",
+    "NH₃: 160 dm³ · V: 1160 cm³"
+   ],
+   "correct_index": 3,
+   "explanation": "$\\dfrac{m}{m + 1000} = 0.100$ فـ $m(\\text{NH}_3) = 111.1\\ \\text{g} = 6.54\\ \\text{mol}$، وحجمه $= 6.54\\times24.5 = 160\\ \\text{dm}^3$. كتلة المحلول $1111\\ \\text{g}$، وحجمه $= 1111/0.957 = 1160\\ \\text{cm}^3$.",
+   "distractor_notes": [
+    "استُعمل الحجم المولاري للظروف العادية.",
+    "ضُربت كتلة المحلول في الكثافة بدل القسمة.",
+    "عوملت 10% كأنها 100 g أمونيا لكل 1000 g ماء؛ المحلول كله 10%.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 8.67-A"
+  }
+ ]
+}

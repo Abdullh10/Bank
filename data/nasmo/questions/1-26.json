@@ -1,0 +1,92 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "اختبر نفسك III"
+ },
+ "questions": [
+  {
+   "stem": "لإثبات الذائبية العالية للأمونيا في الماء: كم مرة قدر حجمه يستطيع الماء المقطر أن يذيب من الأمونيا عند 20 °C و0.101 MPa؟ (كثافة الماء 1 g/cm³، وتركيز محلول الأمونيا المشبع 34% بالكتلة عند 20 °C، والحجم المولاري عند هذه الظروف 24 dm³/mol)\n\nLet us prove the excellent solubility of ammonia in water. Calculate what proportion of its own volume distilled water can dissolve of ammonia at 20 °C and 0.101 MPa. (ρ(water) ≈ 1 g/cm³; the saturated solution is 34 w/w% at 20 °C; molar volume 24 dm³/mol.)",
+   "options": [
+    "480",
+    "679",
+    "0.515",
+    "727"
+   ],
+   "correct_index": 3,
+   "explanation": "في 100 g محلول: $34\\ \\text{g}$ NH₃ في $66\\ \\text{g}$ ماء؛ لكل $1\\ \\text{cm}^3$ ماء $0.515\\ \\text{g} = 0.0303\\ \\text{mol}$ أي $0.727\\ \\text{dm}^3 = 727\\ \\text{cm}^3$: يذيب الماء نحو 727 ضعف حجمه.",
+   "distractor_notes": [
+    "حُسبت 34% من كتلة الماء بدل كتلة المحلول.",
+    "استُعمل الحجم المولاري للظروف العادية.",
+    "هذه نسبة الكتلتين لا الحجمين.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY3.1"
+  },
+  {
+   "stem": "كم cm³ من HCl في الظروف العادية يمكن إذابتها في 200 g من حمض الهيدروكلوريك تركيزه 10% بالكتلة للحصول على حمض مركز تركيزه 40%؟ وبأي نسبة يتغير حجم المحلول؟ (ρ(10%) = 1.05 g/cm³، ρ(40%) = 1.20 g/cm³)\n\nHow many cm³ HCl in normal state can still be dissolved in 200 g 10 w/w% hydrochloric acid if the concentrated acid contains 40 w/w% HCl? To what proportion does the volume change? (ρ(10%) = 1.05 g/cm³; ρ(40%) = 1.20 g/cm³)",
+   "options": [
+    "HCl: 6.14×10⁴ cm³ · نسبة الحجم: 1.31",
+    "HCl: 3.68×10⁴ cm³ · نسبة الحجم: 1.31",
+    "HCl: 6.14×10⁴ cm³ · نسبة الحجم: 1.50",
+    "HCl: 6.71×10⁴ cm³ · نسبة الحجم: 1.31"
+   ],
+   "correct_index": 0,
+   "explanation": "الماء $180\\ \\text{g}$ ثابت ويمثل 60% من المحلول المركز، فكتلته $300\\ \\text{g}$ وفيه $120\\ \\text{g}$ HCl؛ يُضاف $100\\ \\text{g} = 2.74\\ \\text{mol}$ أي $6.14×10⁴\\ \\text{cm}^3$. الحجمان: $200/1.05 = 190.5$ و$300/1.20 = 250\\ \\text{cm}^3$، والنسبة $1.31$.",
+   "distractor_notes": [
+    "",
+    "حُسبت الإضافة من 200 g كأنها لا تتغير: $0.40\\times200 - 20$.",
+    "أُهملت الكثافتان (نسبة الكتل 300/200).",
+    "استُعمل الحجم المولاري للظروف القياسية."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY3.2"
+  },
+  {
+   "stem": "يُنتج حمض النيتريك من 5.00 m³ من النيتروجين (في الظروف القياسية) وهيدروجين بالكمية الحسابية: N₂ + 3 H₂ → 2 NH₃ ، 4 NH₃ + 5 O₂ → 4 NO + 6 H₂O ، 2 NO + O₂ → 2 NO₂ ، 2 NO₂ + ½ O₂ + H₂O → 2 HNO₃. إذا كان تحول تخليق الأمونيا 95% وأكسدتها 90% والباقي كاملًا، فما حجم الهيدروجين اللازم وكتلة حمض النيتريك 70% الناتج؟\n\nNitric acid is produced from 5.00 m³ standard-state nitrogen and stoichiometric hydrogen (N₂ + 3 H₂ → 2 NH₃; 4 NH₃ + 5 O₂ → 4 NO + 6 H₂O; 2 NO + O₂ → 2 NO₂; 2 NO₂ + ½ O₂ + H₂O → 2 HNO₃). The ammonia synthesis conversion is 95%, the ammonia oxidation 90%, the rest complete. What volume of hydrogen is needed and what mass of 70 w/w% nitric acid is produced?",
+   "options": [
+    "H₂: 14.3 m³ · HNO₃ 70%: 31.4 kg",
+    "H₂: 15.0 m³ · HNO₃ 70%: 31.4 kg",
+    "H₂: 15.0 m³ · HNO₃ 70%: 36.7 kg",
+    "H₂: 15.0 m³ · HNO₃ 70%: 22.0 kg"
+   ],
+   "correct_index": 1,
+   "explanation": "$V(\\text{H}_2) = 3\\times5.00 = 15.0\\ \\text{m}^3$. NH₃ $= 2\\times5.00\\times0.95 = 9.50\\ \\text{m}^3$، وNO $= 0.90\\times9.50 = 8.55\\ \\text{m}^3$، ولكل NO جزيء HNO₃: $8550/24.5 = 349\\ \\text{mol}$ أي $22.0\\ \\text{kg}$ حمض، فالمحلول 70%: $31.4\\ \\text{kg}$.",
+   "distractor_notes": [
+    "ضُرب الهيدروجين في 95%؛ يُخلط بالكمية الحسابية.",
+    "",
+    "أُهمل التحولان 95% و90%.",
+    "هذه كتلة HNO₃ النقي لا المحلول 70%."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY3.3"
+  },
+  {
+   "stem": "محلول حمض البيركلوريك HClO₄ تركيزه 2.00 mol/dm³ و18% بالكتلة. ما تركيزه الكتلي ونسبته بكمية المادة وكثافته؟ (Cl = 35.5)\n\nThe 2 mol/dm³ perchloric acid (HClO₄) is 18 w/w%. Determine the mass concentration, the n/n% composition and the density of the solution.",
+   "options": [
+    "36.2 g/dm³ · 3.78% · 1.12 g/cm³",
+    "201 g/dm³ · 3.78% · 1.12 g/cm³",
+    "201 g/dm³ · 18.0% · 1.12 g/cm³",
+    "201 g/dm³ · 3.78% · 0.201 g/cm³"
+   ],
+   "correct_index": 1,
+   "explanation": "$M = 100.5$: التركيز الكتلي $= 2.00\\times100.5 = 201\\ \\text{g/dm}^3$، وهي 18% من كتلة اللتر $= 1117\\ \\text{g}$ فالكثافة $1.12\\ \\text{g/cm}^3$. في 100 g: $0.179\\ \\text{mol}$ حمض و$4.56\\ \\text{mol}$ ماء: $3.78\\%$.",
+   "distractor_notes": [
+    "ضُرب التركيز الكتلي في 0.18 بلا مبرر.",
+    "",
+    "النسبة بكمية المادة ليست هي النسبة بالكتلة.",
+    "أُخذ التركيز الكتلي كأنه الكثافة."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · CY3.4"
+  }
+ ]
+}

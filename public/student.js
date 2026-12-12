@@ -2,6 +2,8 @@
 // التصميم مبني على توصيات الوكيل التربوي: جلسات قصيرة (10 أسئلة افتراضيًا)، مستويات بثلاث مجموعات، تدرّج من السهل،
 // تغذية راجعة فورية تبدأ بسبب خطأ البديل المختار، ومؤقت اختياري لا يقفل الجلسة، ثم «أعد الأخطاء» بأسئلة من الهدف نفسه.
 
+import { stemHtml } from './bidi.js';
+import { dailyLine } from './daily.js';
 import { qImages } from './media.js';
 import { icon, line, CHAPTER_ICONS } from './icons.js';
 import { hijri } from './dates.js';
@@ -104,26 +106,27 @@ export function pageStudentConfirm(ctx) {
   };
 }
 
-// kind: «course» صفحة «تدرّب» للمقرر الدراسي، و«tahsili» قسم «الاستعداد للتحصيلي» (المواد الأربع ووحداتها)؛ لكل منهما دروسه فقط
+// kind: «course» صفحة «تدرّب» للمقرر الدراسي، و«tahsili» قسم «الاستعداد للتحصيلي»، و«nasmo» برنامج «نسمو» (المواد الأربع ووحداتها)؛ لكل منهما دروسه فقط
 let homeKind = 'course';
 const SUBJECT_ICONS = { 1: 'drop', 2: 'molecule', 3: 'atom', 4: 'calc' };
 export async function pageStudentHome(ctx, kind = 'course') {
   const { state, esc, $app, api, fail } = ctx;
   homeKind = kind;
-  const tahsili = kind === 'tahsili';
+  const tahsili = kind === 'tahsili', nasmo = kind === 'nasmo', program = tahsili || nasmo;
   if (session?.prep) session = null; // جولة الاستعداد محفوظة إجاباتها، ويُكملها الطالب من قسمها
   if (session && !session.summary) return renderQuestion(ctx); // جلسة جارية
   const catalog = (await api('/student/catalog')).filter(c => (c.kind || 'course') === kind && (kind !== 'course' || inSubject(ctx, c.courseId)));
-  const tabs = tahsili ? '' : await subjectTabs(ctx, () => pageStudentHome(ctx, kind).catch(fail));
-  if (!catalog.length && tahsili) {
-    $app.innerHTML = `<section class="hero banner"><div class="hero-ic">${icon('exam', 64)}<div>
-      <h1>الاستعداد للتحصيلي</h1>
+  const tabs = program ? '' : await subjectTabs(ctx, () => pageStudentHome(ctx, kind).catch(fail));
+  if (!catalog.length && program) {
+    $app.innerHTML = `<section class="hero banner"><div class="hero-ic">${icon(nasmo ? 'trophy' : 'exam', 64)}<div>
+      <h1>${nasmo ? 'نسمو' : 'الاستعداد للتحصيلي'}</h1>
       <p class="muted">لم يُفتح لك هذا القسم بعد؛ يفتحه معلمك حين يجهز محتواه.</p></div></div></section>`;
     return;
   }
   if (!catalog.length) {
     $app.innerHTML = `<section class="hero banner"><div class="hero-ic">${icon('practice', 64)}<div>
       <h1>مرحبًا ${esc(state.user.displayName.split(' ')[0])}</h1>
+      <p class="daily-line">${esc(dailyLine('student'))}</p>
       <p class="muted">لم يُسند لك مقرر بعد؛ راجع معلمك ليسند لك مقررك، ثم أعد تحميل الصفحة.</p></div></div></section>`;
     return;
   }
@@ -131,21 +134,29 @@ export async function pageStudentHome(ctx, kind = 'course') {
   const chosen = new Set(prefs.lessons);
   const multi = new Set(catalog.map(c => c.courseId)).size > 1;
   $app.innerHTML = `${tabs}
-    ${tahsili ? `<section class="hero banner"><div class="hero-ic">${icon('exam', 64)}<div>
+    ${nasmo ? `<section class="hero banner"><div class="hero-ic">${icon('trophy', 64)}<div>
+      <span class="eyebrow">${icon('spark', 18)} التدريب على المسابقات الدولية</span>
+      <h1>نسمو</h1>
+      <p class="daily-line">${esc(dailyLine('student'))}</p>
+      <p class="muted">مسائل بمستوى المسابقات الدولية، نص كل سؤال بالعربية والإنجليزية. اختر الدروس ثم ابدأ؛ التصحيح والتفسير بعد كل سؤال.</p></div></div></section>`
+    : tahsili ? `<section class="hero banner"><div class="hero-ic">${icon('exam', 64)}<div>
       <span class="eyebrow">${icon('spark', 18)} أسئلة تدريبية على نمط اختبار التحصيل الدراسي</span>
       <h1>الاستعداد للتحصيلي</h1>
+      <p class="daily-line">${esc(dailyLine('student'))}</p>
       <p class="muted">الأحياء والكيمياء والفيزياء والرياضيات، لكل مادة 25% من الاختبار. اختر المادة ووحداتها ثم ابدأ؛ التصحيح والتفسير بعد كل سؤال.</p></div></div></section>`
     : `<section class="hero banner"><div class="hero-ic">${icon('practice', 64)}<div>
       <span class="eyebrow">${icon('spark', 18)} تدريب ذاتي لا يدخل في الدرجات</span>
       <h1>تدرّب يا ${esc(state.user.displayName.split(' ')[0])}</h1>
+      <p class="daily-line">${esc(dailyLine('student'))}</p>
       <p class="muted">اختر الدروس وعدد الأسئلة والمستوى، ثم ابدأ. التصحيح والتفسير يظهران بعد كل سؤال.</p></div></div></section>`}
     <section class="card st-bal" id="st-bal" hidden></section>
     <section class="card st-task" id="st-task" hidden></section>
     <ol class="st-steps"><li><b>١</b> ${tahsili ? 'اختر الوحدات' : 'اختر الدروس'}</li><li><b>٢</b> اضبط الجلسة</li><li><b>٣</b> ابدأ التدريب</li></ol>
     <div class="grid2 st-setup">
-      <section class="card">${ttl('lessons', tahsili ? 'المواد والوحدات' : 'الدروس')}
+      <section class="card">${ttl('lessons', tahsili ? 'المواد والوحدات' : nasmo ? 'الأجزاء والدروس' : 'الدروس')}
         ${catalog.map(c => `<details class="st-ch" ${c.lessons.some(l => chosen.has(l.id)) ? 'open' : ''}>
           <summary>${tahsili ? `${icon(SUBJECT_ICONS[c.number] || 'chapters', 30)}<span><b>${esc(c.title)}</b></span>`
+            : nasmo ? `${icon('chapters', 30)}<span><b>الجزء ${c.number}:</b> ${esc(c.title)}</span>`
             : `${icon(CHAPTER_ICONS[c.number] || 'chapters', 30)}<span>${multi && c.course ? `<small class="muted">${esc(c.course)} · </small>` : ''}<b>الفصل ${c.number}:</b> ${esc(c.title)}</span>`}</summary>
           ${c.lessons.map((l, i) => {
             const n = l.basic + l.apply + l.higher;
@@ -178,7 +189,7 @@ export async function pageStudentHome(ctx, kind = 'course') {
   };
   $app.querySelectorAll('input, select').forEach(e => { e.onchange = sum; }); sum();
   // بطاقات المقرر الدراسي (التميّز والمهام والرصيد) لا تظهر في قسم التحصيلي: نقاطه منفصلة عن نقاط المقرر
-  if (!tahsili) courseCards(ctx);
+  if (!program) courseCards(ctx);
   document.getElementById('s-start').onclick = async () => {
     const lessons = [...$app.querySelectorAll('[data-lesson]:checked')].map(i => Number(i.dataset.lesson));
     const p = { lessons, count: Number(document.getElementById('s-count').value),
@@ -230,7 +241,7 @@ async function startSession(ctx, p) {
   try {
     const s = await api('/student/start', { method: 'POST', body: p });
     session = { ...s, idx: 0, answers: {}, order: Object.fromEntries(s.questions.map(q => [q.id, shuffle([...q.options.keys()])])), startedAt: Date.now(), summary: null };
-    location.hash = homeKind === 'tahsili' ? '#/tahsili' : '#/';
+    location.hash = homeKind === 'course' ? '#/' : '#/' + homeKind;
     renderQuestion(ctx);
   } catch (e) { fail(e); if (btn) { btn.disabled = false; btn.textContent = 'ابدأ التدريب'; } }
 }
@@ -279,7 +290,7 @@ function renderQuestion(ctx) {
     <div class="bar"><span style="width:${pct(answeredCount, session.questions.length)}%"></span></div>
     <article class="card st-q">
       <div class="st-qhead"><div class="st-meta">${esc(q.lesson.includes(' · ') ? q.lesson.split(' · ')[1] : q.lesson)} · ${GROUPS[q.group]}${q.examYear ? ` <span class="badge year" title="سنة ورود السؤال في اختبار التحصيل الدراسي">ورد في تحصيلي ${q.examYear}</span>` : ''}</div><button type="button" class="st-report" id="st-report" title="الإبلاغ عن مشكلة في السؤال">${line('flag', 15)}الإبلاغ عن مشكلة في السؤال</button></div>
-      <p class="st-stem">${esc(q.stem)}</p>
+      <div class="st-stem">${stemHtml(q.stem, esc)}</div>
       ${qImages(q.images, 'q-figs st-figs')}
       ${q.stimulus ? `<div class="table-wrap"><table class="data-table"><thead><tr>${q.stimulus.headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>
         <tbody>${q.stimulus.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}

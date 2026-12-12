@@ -11,10 +11,11 @@
 //   bank      صفحة «بنك الأسئلة» (المعلم لا يراها؛ يختار أسئلته من منشئ الاختبارات)
 //   answers   الإجابات في صفحة الهدف (المعلم لا يراها؛ مفتاح الإجابة يأتيه مع الاختبار الذي ينشئه)
 //   fullbank  البنك كاملًا بإجاباته وطباعته (غيرهما: إجابات هدف واحد في كل مرة، ومفتاح الاختبار لأسئلته فقط)
+//   omr       التصحيح الآلي للاختبارات الورقية بالكاميرا (المعلم لاختباراته وطلابه، والمالك للكل)
 export const PERMS = {
-  admin: ['edit', 'review', 'notes', 'exam', 'progress', 'dashboard', 'impact', 'accounts', 'fullbank', 'bank', 'answers'],
+  admin: ['edit', 'review', 'notes', 'exam', 'progress', 'dashboard', 'impact', 'accounts', 'fullbank', 'bank', 'answers', 'omr'],
   reviewer: ['review', 'notes', 'exam', 'progress', 'dashboard', 'impact', 'fullbank', 'bank', 'answers'],
-  viewer: ['exam', 'progress', 'dashboard', 'impact'],
+  viewer: ['exam', 'progress', 'dashboard', 'impact', 'omr'],
   supervisor: ['exam', 'dashboard', 'impact', 'bank', 'answers'],
   principal: ['dashboard', 'impact', 'bank', 'answers'],
 };
@@ -31,3 +32,22 @@ export const STAFF_ROLES = [
   ['principal', 'مدير المدرسة', 'يطّلع على الأسئلة ولوحة المؤشرات فقط.'],
   ['viewer', 'معلم', 'يطّلع على الأهداف وأسئلتها دون إجاباتها، وينشئ اختبارات بمفاتيحها، ويتابع تقدم طلابه المسندين له بالأسماء. لا يرى إلا المقررات والطلاب الذين تسندهم له.'],
 ];
+
+// اسم الكادر المختصر للعرض: «أ.» ثابتة ثم الاسم الأول والأخير (أ. عبدالله بن محمد علي حمدي ← أ. عبدالله حمدي).
+// يُحذف اللقب إن كُتب في الاسم المحفوظ (أ. / أ/ الأستاذ / الأستاذة) حتى لا يتكرر، وتُحذف «بن/بنت/ابن»،
+// ويبقى الجزء المركّب معًا: «عبد الله»، «آل حمدي»، «أبو بكر».
+const TITLE_RE = /^(أ\.?|ا\.|الأستاذة?|الاستاذة?|أستاذة?|استاذة?)$/;
+export function shortName(full) {
+  let w = String(full || '').trim().split(/\s+/).filter(Boolean);
+  while (w.length && TITLE_RE.test(w[0])) w.shift();
+  w = w.filter(x => !/^(بن|بنت|ابن)$/.test(x));
+  if (!w.length) return '';
+  const first = /^(عبد|ابو|أبو)$/.test(w[0]) && w.length > 2 ? w.splice(0, 2).join(' ') : w.shift();
+  let last = '';
+  if (w.length) {
+    const i = w.length >= 2 && /^(آل|ال|أبو|ابو|عبد)$/.test(w[w.length - 2]) ? w.length - 2 : w.length - 1;
+    last = w.slice(i).join(' ');
+  }
+  return [first, last].filter(Boolean).join(' ');
+}
+export const staffName = full => { const n = shortName(full); return n ? `أ. ${n}` : ''; };

@@ -1,0 +1,974 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "كمية المادة (المول)"
+ },
+ "questions": [
+  {
+   "stem": "ما الكتلة المولية لـ الميثان CH₄؟\n\nWhat is the molar mass of methane (CH₄)?",
+   "options": [
+    "13 g/mol",
+    "16 g/mol",
+    "32 g/mol",
+    "49 g/mol"
+   ],
+   "correct_index": 1,
+   "explanation": "الكتلة المولية لمركب = مجموع الكتل المولية لذراته مضروبة في أعدادها في الصيغة: $M(\\text{CH}_4) = 12 + 4\\times1 = 16\\ \\text{g/mol}$.",
+   "distractor_notes": [
+    "جُمعت كتلة ذرة هيدروجين واحدة بدل أربع (C + H).",
+    "",
+    "ضوعفت الكتلة المولية دون سبب.",
+    "ضُرب العدد 4 في كتلة الكربون بدل الهيدروجين."
+   ],
+   "thinking_level": "تذكر",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.1-A"
+  },
+  {
+   "stem": "ما الكتلة المولية لـ كلوريد الهيدروجين HCl؟\n\nWhat is the molar mass of hydrogen chloride (HCl)?",
+   "options": [
+    "35.5 g/mol",
+    "36 g/mol",
+    "73 g/mol",
+    "36.5 g/mol"
+   ],
+   "correct_index": 3,
+   "explanation": "الكتلة المولية لمركب = مجموع الكتل المولية لذراته مضروبة في أعدادها في الصيغة: $M(\\text{HCl}) = 1 + 35.5 = 36.5\\ \\text{g/mol}$.",
+   "distractor_notes": [
+    "أُهملت كتلة الهيدروجين.",
+    "استُعملت 35 للكلور بدل 35.5 (الكتلة الذرية المتوسطة للكلور 35.5).",
+    "حُسبت الكتلة لجزيء Cl₂ وH₂ معًا لا لـ HCl.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.1-B"
+  },
+  {
+   "stem": "ما الكتلة المولية لـ حمض الكبريتيك H₂SO₄؟\n\nWhat is the molar mass of sulfuric acid (H₂SO₄)?",
+   "options": [
+    "98 g/mol",
+    "97 g/mol",
+    "82 g/mol",
+    "50 g/mol"
+   ],
+   "correct_index": 0,
+   "explanation": "الكتلة المولية لمركب = مجموع الكتل المولية لذراته مضروبة في أعدادها في الصيغة: $M(\\text{H}_2\\text{SO}_4) = 2\\times1 + 32 + 4\\times16 = 98\\ \\text{g/mol}$.",
+   "distractor_notes": [
+    "",
+    "حُسبت ذرة هيدروجين واحدة بدل ذرتين.",
+    "حُسبت ثلاث ذرات أكسجين بدل أربع.",
+    "حُسبت ذرة أكسجين واحدة بدل أربع."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.1-C"
+  },
+  {
+   "stem": "ما كتلة 0.25 mol من جزيئات الميثان CH₄؟\n\nWhat is the mass of 0.25 mol methane molecules (CH₄)?",
+   "options": [
+    "16.0 g",
+    "0.0156 g",
+    "4.00 g",
+    "4000 g"
+   ],
+   "correct_index": 2,
+   "explanation": "$m = n\\times M = 0.25\\ \\text{mol}\\times 16\\ \\text{g/mol} = 4.00\\ \\text{g}$. البادئة تنتقل من كمية المادة إلى الكتلة: mol ← g، وmmol ← mg، وkmol ← kg.",
+   "distractor_notes": [
+    "كُتبت الكتلة المولية نفسها، وهي كتلة 1 mol فقط.",
+    "قُسمت كمية المادة على الكتلة المولية بدل الضرب ($m = n\\times M$).",
+    "",
+    "خطأ في تحويل البادئة (الناتج بالجرام لا بالمليجرام)."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.2-A"
+  },
+  {
+   "stem": "ما كتلة 4.5 mol من جزيئات كلوريد الهيدروجين HCl؟\n\nWhat is the mass of 4.5 mol hydrogen chloride molecules (HCl)?",
+   "options": [
+    "0.123 g",
+    "164 g",
+    "36.5 g",
+    "1.64×10⁵ g"
+   ],
+   "correct_index": 1,
+   "explanation": "$m = n\\times M = 4.5\\ \\text{mol}\\times 36.5\\ \\text{g/mol} = 164\\ \\text{g}$. البادئة تنتقل من كمية المادة إلى الكتلة: mol ← g، وmmol ← mg، وkmol ← kg.",
+   "distractor_notes": [
+    "قُسمت كمية المادة على الكتلة المولية بدل الضرب ($m = n\\times M$).",
+    "",
+    "كُتبت الكتلة المولية نفسها، وهي كتلة 1 mol فقط.",
+    "خطأ في تحويل البادئة (الناتج بالجرام)."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.2-B"
+  },
+  {
+   "stem": "ما كتلة 1.5 mmol من جزيئات حمض الكبريتيك H₂SO₄؟\n\nWhat is the mass of 1.5 mmol sulfuric acid molecules (H₂SO₄)?",
+   "options": [
+    "0.0153 mg",
+    "147 mg",
+    "1.47×10⁵ mg",
+    "98.0 mg"
+   ],
+   "correct_index": 1,
+   "explanation": "$m = n\\times M = 1.5\\ \\text{mmol}\\times 98\\ \\text{g/mol} = 147\\ \\text{mg}$. البادئة تنتقل من كمية المادة إلى الكتلة: mol ← g، وmmol ← mg، وkmol ← kg.",
+   "distractor_notes": [
+    "قُسمت كمية المادة على الكتلة المولية بدل الضرب ($m = n\\times M$).",
+    "",
+    "خطأ في تحويل البادئة (mmol × g/mol = mg).",
+    "كُتبت الكتلة المولية نفسها، وهي كتلة 1 mol فقط."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.2-C"
+  },
+  {
+   "stem": "ما كتلة 3.2 kmol من أيونات الكلوريد Cl⁻؟\n\nWhat is the mass of 3.2 kmol chloride ions (Cl⁻)?",
+   "options": [
+    "1.14×10⁵ kg",
+    "35.5 kg",
+    "114 kg",
+    "0.0901 kg"
+   ],
+   "correct_index": 2,
+   "explanation": "$m = n\\times M = 3.2\\ \\text{kmol}\\times 35.5\\ \\text{g/mol} = 114\\ \\text{kg}$. البادئة تنتقل من كمية المادة إلى الكتلة: mol ← g، وmmol ← mg، وkmol ← kg.",
+   "distractor_notes": [
+    "خطأ في تحويل البادئة (kmol × g/mol = kg).",
+    "كُتبت الكتلة المولية نفسها، وهي كتلة 1 mol فقط.",
+    "",
+    "قُسمت كمية المادة على الكتلة المولية بدل الضرب ($m = n\\times M$)."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.2-D"
+  },
+  {
+   "stem": "ما كمية المادة (عدد المولات) في جزيئات حمض الكبريتيك الموجودة في 1.00 kg منه؟\n\nWhat is the amount of substance of sulfuric acid molecules in 1.00 kg sulfuric acid?",
+   "options": [
+    "9.80×10⁴ mol",
+    "10.2 mol",
+    "1.02×10⁴ mol",
+    "0.0102 mol"
+   ],
+   "correct_index": 1,
+   "explanation": "نقسم الكتلة على الكتلة المولية: $n = \\dfrac{m}{M} = \\dfrac{1000\\ \\text{g}}{98\\ \\text{g/mol}} = 10.2\\ \\text{mol}$. (حُوّلت 1.00 kg إلى 1000 g أولًا.)",
+   "distractor_notes": [
+    "ضُربت الكتلة في الكتلة المولية بدل القسمة ($n = m/M$).",
+    "",
+    "لم تُحوَّل البادئة تحويلًا صحيحًا بين وحدة الكتلة ووحدة كمية المادة.",
+    "قُسم الناتج على 1000 مرة إضافية عند تحويل الوحدة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.3-A"
+  },
+  {
+   "stem": "ما كمية المادة (عدد المولات) في ذرات الكربون الموجودة في 500 g كربون؟\n\nWhat is the amount of substance of atoms in 500 g carbon?",
+   "options": [
+    "6000 mol",
+    "0.0417 mol",
+    "41.7 mol",
+    "4.17×10⁴ mol"
+   ],
+   "correct_index": 2,
+   "explanation": "نقسم الكتلة على الكتلة المولية: $n = \\dfrac{m}{M} = \\dfrac{500\\ \\text{g}}{12\\ \\text{g/mol}} = 41.7\\ \\text{mol}$.",
+   "distractor_notes": [
+    "ضُربت الكتلة في الكتلة المولية بدل القسمة ($n = m/M$).",
+    "قُسم الناتج على 1000 مرة إضافية عند تحويل الوحدة.",
+    "",
+    "لم تُحوَّل البادئة تحويلًا صحيحًا بين وحدة الكتلة ووحدة كمية المادة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.3-B"
+  },
+  {
+   "stem": "ما كمية المادة (عدد المولات) في جزيئات الميثان الموجودة في 500 g ميثان؟\n\nWhat is the amount of substance of molecules in 500 g methane?",
+   "options": [
+    "0.0313 mol",
+    "3.13×10⁴ mol",
+    "8000 mol",
+    "31.3 mol"
+   ],
+   "correct_index": 3,
+   "explanation": "نقسم الكتلة على الكتلة المولية: $n = \\dfrac{m}{M} = \\dfrac{500\\ \\text{g}}{16\\ \\text{g/mol}} = 31.3\\ \\text{mol}$.",
+   "distractor_notes": [
+    "قُسم الناتج على 1000 مرة إضافية عند تحويل الوحدة.",
+    "لم تُحوَّل البادئة تحويلًا صحيحًا بين وحدة الكتلة ووحدة كمية المادة.",
+    "ضُربت الكتلة في الكتلة المولية بدل القسمة ($n = m/M$).",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.3-C"
+  },
+  {
+   "stem": "ما كمية المادة (عدد المولات) في 48 mg من أيونات الكالسيوم Ca²⁺؟\n\nWhat is the amount of substance of 48 mg calcium ions (Ca²⁺)?",
+   "options": [
+    "1.20×10⁻³ mmol",
+    "1200 mmol",
+    "1.20 mmol",
+    "1920 mmol"
+   ],
+   "correct_index": 2,
+   "explanation": "نقسم الكتلة على الكتلة المولية: $n = \\dfrac{m}{M} = \\dfrac{48\\ \\text{mg}}{40\\ \\text{g/mol}} = 1.20\\ \\text{mmol}$. كتلة الأيون تساوي عمليًا كتلة الذرة لأن كتلة الإلكترونين مهملة.",
+   "distractor_notes": [
+    "قُسم الناتج على 1000 مرة إضافية عند تحويل الوحدة.",
+    "لم تُحوَّل البادئة تحويلًا صحيحًا بين وحدة الكتلة ووحدة كمية المادة.",
+    "",
+    "ضُربت الكتلة في الكتلة المولية بدل القسمة ($n = m/M$)."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.3-D"
+  },
+  {
+   "stem": "كم جزيئًا في 0.25 mol ميثان؟\n\nHow many molecules does 0.25 mol methane contain?",
+   "options": [
+    "4.17×10⁻²⁵",
+    "1.50×10²³",
+    "1.50×10²⁰",
+    "1.50×10²⁶"
+   ],
+   "correct_index": 1,
+   "explanation": "نحوّل إلى mol إن لزم ثم نضرب في عدد أفوجادرو: $N = n\\times N_A = 0.2500\\ \\text{mol}\\times 6\\times10^{23}\\ \\text{mol}^{-1} = 1.50\\times10^{23}$.",
+   "distractor_notes": [
+    "قُسمت كمية المادة على عدد أفوجادرو بدل الضرب ($N = n\\times N_A$).",
+    "",
+    "قُسم الناتج على 1000 دون سبب.",
+    "ضُرب الناتج في 1000 دون سبب."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.4-A"
+  },
+  {
+   "stem": "كم ذرة في 1.5 mmol كبريت؟\n\nHow many atoms does 1.5 mmol sulfur contain?",
+   "options": [
+    "2.50×10⁻²⁷",
+    "9.00×10²⁰",
+    "9.00×10²³",
+    "9.00×10¹⁷"
+   ],
+   "correct_index": 1,
+   "explanation": "نحوّل إلى mol إن لزم ثم نضرب في عدد أفوجادرو: $N = n\\times N_A = 0.001500\\ \\text{mol}\\times 6\\times10^{23}\\ \\text{mol}^{-1} = 9.00\\times10^{20}$.",
+   "distractor_notes": [
+    "قُسمت كمية المادة على عدد أفوجادرو بدل الضرب ($N = n\\times N_A$).",
+    "",
+    "حُوّلت البادئة في الاتجاه المعاكس.",
+    "لم تُحوَّل البادئة إلى mol قبل الضرب في عدد أفوجادرو."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.4-B"
+  },
+  {
+   "stem": "كم جزيئًا في 3.5 kmol حمض كبريتيك؟\n\nHow many molecules does 3.5 kmol sulfuric acid contain?",
+   "options": [
+    "2.10×10²⁷",
+    "2.10×10²⁴",
+    "2.10×10³⁰",
+    "5.83×10⁻²¹"
+   ],
+   "correct_index": 0,
+   "explanation": "نحوّل إلى mol إن لزم ثم نضرب في عدد أفوجادرو: $N = n\\times N_A = 3500\\ \\text{mol}\\times 6\\times10^{23}\\ \\text{mol}^{-1} = 2.10\\times10^{27}$.",
+   "distractor_notes": [
+    "",
+    "لم تُحوَّل البادئة إلى mol قبل الضرب في عدد أفوجادرو.",
+    "حُوّلت البادئة في الاتجاه المعاكس.",
+    "قُسمت كمية المادة على عدد أفوجادرو بدل الضرب ($N = n\\times N_A$)."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.4-C"
+  },
+  {
+   "stem": "ما كمية المادة في 3×10²³ جزيء ميثان؟\n\nWhat is the amount of substance of 3×10²³ methane molecules?",
+   "options": [
+    "0.500 mol",
+    "0.0500 mol",
+    "500 mol",
+    "1.80×10⁴⁷ mol"
+   ],
+   "correct_index": 0,
+   "explanation": "نقسم عدد الجسيمات على عدد أفوجادرو: $n = \\dfrac{N}{N_A} = \\dfrac{3.0\\times10^{23}}{6\\times10^{23}\\ \\text{mol}^{-1}} = 0.500\\ \\text{mol}$.",
+   "distractor_notes": [
+    "",
+    "خطأ في القوة العشرية عند القسمة.",
+    "خطأ في القوة العشرية عند القسمة (طُرح الأسّان خطأً).",
+    "ضُرب عدد الجسيمات في عدد أفوجادرو بدل القسمة عليه ($n = N/N_A$)."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.5-A"
+  },
+  {
+   "stem": "ما كمية المادة في 4×10²³ ذرة كربون؟\n\nWhat is the amount of substance of 4×10²³ carbon atoms?",
+   "options": [
+    "667 mol",
+    "0.667 mol",
+    "2.40×10⁴⁷ mol",
+    "0.0667 mol"
+   ],
+   "correct_index": 1,
+   "explanation": "نقسم عدد الجسيمات على عدد أفوجادرو: $n = \\dfrac{N}{N_A} = \\dfrac{4.0\\times10^{23}}{6\\times10^{23}\\ \\text{mol}^{-1}} = 0.667\\ \\text{mol}$.",
+   "distractor_notes": [
+    "خطأ في القوة العشرية عند القسمة (طُرح الأسّان خطأً).",
+    "",
+    "ضُرب عدد الجسيمات في عدد أفوجادرو بدل القسمة عليه ($n = N/N_A$).",
+    "خطأ في القوة العشرية عند القسمة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.5-B"
+  },
+  {
+   "stem": "ما كمية المادة في 8.2×10²⁶ جزيء حمض كبريتيك؟\n\nWhat is the amount of substance of 8.2×10²⁶ sulfuric acid molecules?",
+   "options": [
+    "1370 mol",
+    "137 mol",
+    "1.37×10⁶ mol",
+    "4.92×10⁵⁰ mol"
+   ],
+   "correct_index": 0,
+   "explanation": "نقسم عدد الجسيمات على عدد أفوجادرو: $n = \\dfrac{N}{N_A} = \\dfrac{8.2\\times10^{26}}{6\\times10^{23}\\ \\text{mol}^{-1}} = 1370\\ \\text{mol}$ (أي 1.37 kmol).",
+   "distractor_notes": [
+    "",
+    "خطأ في القوة العشرية عند القسمة.",
+    "خطأ في القوة العشرية عند القسمة (طُرح الأسّان خطأً).",
+    "ضُرب عدد الجسيمات في عدد أفوجادرو بدل القسمة عليه ($n = N/N_A$)."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.5-C"
+  },
+  {
+   "stem": "كم جزيئًا في 6.0 g ميثان؟\n\nHow many molecules does 6.0 g methane contain?",
+   "options": [
+    "2.25×10²³",
+    "3.60×10²⁴",
+    "5.76×10²⁵",
+    "0.375"
+   ],
+   "correct_index": 0,
+   "explanation": "نحسب كمية المادة ثم عدد الجسيمات: $n = \\dfrac{m}{M} = \\dfrac{6.00\\ \\text{g}}{16\\ \\text{g/mol}} = 0.375\\ \\text{mol}$، ثم $N = n\\times N_A = 2.25\\times10^{23}$.",
+   "distractor_notes": [
+    "",
+    "ضُربت الكتلة مباشرة في عدد أفوجادرو دون حساب كمية المادة.",
+    "ضُربت الكتلة في الكتلة المولية بدل القسمة.",
+    "توقف الحل عند كمية المادة (mol) ولم يُضرب في عدد أفوجادرو."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.6-A"
+  },
+  {
+   "stem": "كم ذرة في 6.0 g كربون؟\n\nHow many atoms does 6.0 g carbon contain?",
+   "options": [
+    "4.32×10²⁵",
+    "3.00×10²³",
+    "0.500",
+    "3.60×10²⁴"
+   ],
+   "correct_index": 1,
+   "explanation": "نحسب كمية المادة ثم عدد الجسيمات: $n = \\dfrac{m}{M} = \\dfrac{6.00\\ \\text{g}}{12\\ \\text{g/mol}} = 0.500\\ \\text{mol}$، ثم $N = n\\times N_A = 3.00\\times10^{23}$.",
+   "distractor_notes": [
+    "ضُربت الكتلة في الكتلة المولية بدل القسمة.",
+    "",
+    "توقف الحل عند كمية المادة (mol) ولم يُضرب في عدد أفوجادرو.",
+    "ضُربت الكتلة مباشرة في عدد أفوجادرو دون حساب كمية المادة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.6-B"
+  },
+  {
+   "stem": "كم جزيئًا في 15.5 mg حمض كبريتيك؟\n\nHow many molecules does 15.5 mg sulfuric acid contain?",
+   "options": [
+    "9.49×10¹⁹",
+    "9.30×10²¹",
+    "9.49×10²²",
+    "1.58×10⁻⁴"
+   ],
+   "correct_index": 0,
+   "explanation": "نحسب كمية المادة ثم عدد الجسيمات: $n = \\dfrac{m}{M} = \\dfrac{0.0155\\ \\text{g}}{98\\ \\text{g/mol}} = 0.000158\\ \\text{mol}$، ثم $N = n\\times N_A = 9.49\\times10^{19}$.",
+   "distractor_notes": [
+    "",
+    "ضُربت الكتلة مباشرة في عدد أفوجادرو دون حساب كمية المادة.",
+    "لم تُحوَّل الكتلة إلى جرام قبل القسمة على الكتلة المولية.",
+    "توقف الحل عند كمية المادة (mol) ولم يُضرب في عدد أفوجادرو."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.6-C"
+  },
+  {
+   "stem": "ما كتلة 3.5×10²³ جزيء ميثان؟\n\nWhat is the mass of 3.5×10²³ methane molecules?",
+   "options": [
+    "9330 g",
+    "9.33 g",
+    "0.0365 g",
+    "0.583 g"
+   ],
+   "correct_index": 1,
+   "explanation": "نحسب كمية المادة ثم الكتلة: $n = \\dfrac{N}{N_A} = \\dfrac{3.5\\times10^{23}}{6\\times10^{23}} = 0.583\\ \\text{mol}$، ثم $m = n\\times M = 0.583\\times 16 = 9.33\\ \\text{g}$.",
+   "distractor_notes": [
+    "خطأ في تحويل الوحدة (الفرق 1000 مرة).",
+    "",
+    "قُسمت كمية المادة على الكتلة المولية بدل الضرب.",
+    "توقف الحل عند كمية المادة ولم يُضرب في الكتلة المولية."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.7-A"
+  },
+  {
+   "stem": "ما كتلة 5.5×10²⁰ ذرة كربون؟\n\nWhat is the mass of 5.5×10²⁰ carbon atoms?",
+   "options": [
+    "0.0764 mg",
+    "1.10×10⁴ mg",
+    "0.917 mg",
+    "11.0 mg"
+   ],
+   "correct_index": 3,
+   "explanation": "نحسب كمية المادة ثم الكتلة: $n = \\dfrac{N}{N_A} = \\dfrac{5.5\\times10^{20}}{6\\times10^{23}} = 9.17\\times10^{-4}\\ \\text{mol}$، ثم $m = n\\times M = 9.17\\times10^{-4}\\times 12 = 0.0110\\ \\text{g}$ $= 11.0\\ \\text{mg}$.",
+   "distractor_notes": [
+    "قُسمت كمية المادة على الكتلة المولية بدل الضرب.",
+    "خطأ في تحويل الوحدة (الفرق 1000 مرة).",
+    "توقف الحل عند كمية المادة ولم يُضرب في الكتلة المولية.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.7-B"
+  },
+  {
+   "stem": "ما كتلة 9.3×10²⁵ جزيء حمض كبريتيك؟\n\nWhat is the mass of 9.3×10²⁵ sulfuric acid molecules?",
+   "options": [
+    "15.2 kg",
+    "0.155 kg",
+    "1.52×10⁴ kg",
+    "1.58×10⁻³ kg"
+   ],
+   "correct_index": 0,
+   "explanation": "نحسب كمية المادة ثم الكتلة: $n = \\dfrac{N}{N_A} = \\dfrac{9.3\\times10^{25}}{6\\times10^{23}} = 155\\ \\text{mol}$، ثم $m = n\\times M = 155\\times 98 = 1.52\\times10^{4}\\ \\text{g}$ $= 15.2\\ \\text{kg}$.",
+   "distractor_notes": [
+    "",
+    "توقف الحل عند كمية المادة ولم يُضرب في الكتلة المولية.",
+    "خطأ في تحويل الوحدة (الفرق 1000 مرة).",
+    "قُسمت كمية المادة على الكتلة المولية بدل الضرب."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.7-C"
+  },
+  {
+   "stem": "أيهما أثقل: 5.0 mol من ثاني أكسيد الكربون CO₂ أم 5.0 mol من الميثان CH₄؟\n\nWhich weighs more: 5.0 mol carbon dioxide (CO₂) or 5.0 mol methane (CH₄)?",
+   "options": [
+    "متساويان (Equal)",
+    "5.0 mol CO₂",
+    "5.0 mol CH₄",
+    "لا يمكن التحديد (Cannot be determined)"
+   ],
+   "correct_index": 1,
+   "explanation": "عند تساوي كمية المادة تكون الكتلة الأكبر للمادة ذات الكتلة المولية الأكبر: $m(\\text{CO}_2) = 5.0\\times44 = 220\\ \\text{g}$، و$m(\\text{CH}_4) = 5.0\\times16 = 80\\ \\text{g}$.",
+   "distractor_notes": [
+    "القيمتان غير متساويتين: الكتلة في CO₂: 220 g، وفي CH₄: 80.0 g.",
+    "",
+    "الكتلة في CO₂: 220 g، وفي CH₄: 80.0 g.",
+    "الكتلة وعدد الجسيمات لا يعتمدان على الضغط ودرجة الحرارة، فالمقارنة ممكنة بالحساب."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "متوسط",
+   "question_kind": "مقارنة",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.8-A"
+  },
+  {
+   "stem": "أيهما أثقل: 5 kmol من ثاني أكسيد الكبريت SO₂ أم 4 kmol من ثالث أكسيد الكبريت SO₃؟\n\nWhich weighs more: 5 kmol sulfur dioxide (SO₂) or 4 kmol sulfur trioxide (SO₃)?",
+   "options": [
+    "متساويان (Equal)",
+    "لا يمكن التحديد (Cannot be determined)",
+    "4 kmol SO₃",
+    "5 kmol SO₂"
+   ],
+   "correct_index": 0,
+   "explanation": "$m(\\text{SO}_2) = 5\\times64 = 320\\ \\text{kg}$، و$m(\\text{SO}_3) = 4\\times80 = 320\\ \\text{kg}$؛ فالكتلتان متساويتان رغم اختلاف كمية المادة.",
+   "distractor_notes": [
+    "",
+    "الكتلة وعدد الجسيمات لا يعتمدان على الضغط ودرجة الحرارة، فالمقارنة ممكنة بالحساب.",
+    "الكتلة في SO₂: 320 kg، وفي SO₃: 320 kg؛ فهما متساويان.",
+    "الكتلة في SO₂: 320 kg، وفي SO₃: 320 kg؛ فهما متساويان."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "مقارنة",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.8-C"
+  },
+  {
+   "stem": "أيهما أثقل: 3.00×10²³ جزيء من CO₂ أم 8.25×10²³ جزيء من CH₄؟\n\nWhich weighs more: 3.00×10²³ carbon dioxide molecules or 8.25×10²³ methane molecules?",
+   "options": [
+    "3.00×10²³ CO₂",
+    "لا يمكن التحديد (Cannot be determined)",
+    "8.25×10²³ CH₄",
+    "متساويان (Equal)"
+   ],
+   "correct_index": 3,
+   "explanation": "$n(\\text{CO}_2) = 0.500\\ \\text{mol}$ فكتلته $0.500\\times44 = 22.0\\ \\text{g}$؛ و$n(\\text{CH}_4) = 1.375\\ \\text{mol}$ فكتلته $1.375\\times16 = 22.0\\ \\text{g}$. الكتلتان متساويتان.",
+   "distractor_notes": [
+    "الكتلة في CO₂: 22.0 g، وفي CH₄: 22.0 g؛ فهما متساويان.",
+    "الكتلة وعدد الجسيمات لا يعتمدان على الضغط ودرجة الحرارة، فالمقارنة ممكنة بالحساب.",
+    "الكتلة في CO₂: 22.0 g، وفي CH₄: 22.0 g؛ فهما متساويان.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "مقارنة",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.9-C"
+  },
+  {
+   "stem": "أيهما يحتوي جزيئات أكثر: 10.0 g من CO₂ أم 10.0 g من CH₄؟\n\nWhich contains more molecules: 10.0 g carbon dioxide or 10.0 g methane?",
+   "options": [
+    "متساويان (Equal)",
+    "لا يمكن التحديد (Cannot be determined)",
+    "10.0 g CH₄",
+    "10.0 g CO₂"
+   ],
+   "correct_index": 2,
+   "explanation": "عند تساوي الكتلة يكون عدد الجزيئات أكبر للمادة ذات الكتلة المولية الأصغر: $n(\\text{CH}_4) = 10.0/16 = 0.625\\ \\text{mol}$ أكبر من $n(\\text{CO}_2) = 10.0/44 = 0.227\\ \\text{mol}$.",
+   "distractor_notes": [
+    "القيمتان غير متساويتين: كمية المادة في CO₂: 0.227 mol، وفي CH₄: 0.625 mol.",
+    "الكتلة وعدد الجسيمات لا يعتمدان على الضغط ودرجة الحرارة، فالمقارنة ممكنة بالحساب.",
+    "",
+    "كمية المادة في CO₂: 0.227 mol، وفي CH₄: 0.625 mol."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "متوسط",
+   "question_kind": "مقارنة",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.10-A"
+  },
+  {
+   "stem": "أيهما يحتوي جزيئات أكثر: 6.00 g ماء H₂O أم 6.75 g أمونيا NH₃؟\n\nWhich contains more molecules: 6.00 g water (H₂O) or 6.75 g ammonia (NH₃)?",
+   "options": [
+    "متساويان (Equal)",
+    "6.00 g H₂O",
+    "لا يمكن التحديد (Cannot be determined)",
+    "6.75 g NH₃"
+   ],
+   "correct_index": 3,
+   "explanation": "$n(\\text{H}_2\\text{O}) = 6.00/18 = 0.333\\ \\text{mol}$، و$n(\\text{NH}_3) = 6.75/17 = 0.397\\ \\text{mol}$؛ فالأمونيا تحتوي جزيئات أكثر.",
+   "distractor_notes": [
+    "القيمتان غير متساويتين: كمية المادة في H₂O: 0.333 mol، وفي NH₃: 0.397 mol.",
+    "كمية المادة في H₂O: 0.333 mol، وفي NH₃: 0.397 mol.",
+    "الكتلة وعدد الجسيمات لا يعتمدان على الضغط ودرجة الحرارة، فالمقارنة ممكنة بالحساب.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "مقارنة",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.10-C"
+  },
+  {
+   "stem": "أيهما يحتوي جزيئات أكثر: 1.00 kg هيليوم He أم 0.50 kg هيدروجين H₂؟\n\nWhich contains more molecules: 1.00 kg helium or 0.50 kg hydrogen?",
+   "options": [
+    "0.50 kg H₂",
+    "1.00 kg He",
+    "لا يمكن التحديد (Cannot be determined)",
+    "متساويان (Equal)"
+   ],
+   "correct_index": 3,
+   "explanation": "الهيليوم غاز أحادي الذرة ($M = 4\\ \\text{g/mol}$) والهيدروجين ثنائي الذرة ($M = 2\\ \\text{g/mol}$): $n(\\text{He}) = 1000/4 = 250\\ \\text{mol}$، و$n(\\text{H}_2) = 500/2 = 250\\ \\text{mol}$. العددان متساويان.",
+   "distractor_notes": [
+    "كمية المادة في He: 250 mol، وفي H₂: 250 mol؛ فهما متساويان.",
+    "كمية المادة في He: 250 mol، وفي H₂: 250 mol؛ فهما متساويان.",
+    "الكتلة وعدد الجسيمات لا يعتمدان على الضغط ودرجة الحرارة، فالمقارنة ممكنة بالحساب.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "مقارنة",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.10-D"
+  },
+  {
+   "stem": "كم جرامًا من CO₂ تحتوي عدد الجزيئات نفسه الموجود في 10.0 g ميثان؟\n\nHow many grams of carbon dioxide contain the same number of molecules as 10.0 g methane?",
+   "options": [
+    "27.5 g",
+    "10.0 g",
+    "3.64 g",
+    "0.625 g"
+   ],
+   "correct_index": 0,
+   "explanation": "عدد الجزيئات المتساوي يعني كمية مادة متساوية: $n = 10.0/16 = 0.625\\ \\text{mol}$، فكتلة CO₂: $0.625\\times44 = 27.5\\ \\text{g}$.",
+   "distractor_notes": [
+    "",
+    "تساوي عدد الجزيئات لا يعني تساوي الكتلة.",
+    "عُكست النسبة بين الكتلتين المولتين.",
+    "كُتبت كمية المادة (mol) على أنها كتلة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.11-A"
+  },
+  {
+   "stem": "كم مليجرامًا من الكربون تحتوي عدد الذرات نفسه الموجود في 14.0 mg حديد؟\n\nHow many mg of carbon contain the same number of atoms as 14.0 mg iron?",
+   "options": [
+    "3.00 mg",
+    "0.250 mg",
+    "65.3 mg",
+    "14.0 mg"
+   ],
+   "correct_index": 0,
+   "explanation": "$n(\\text{Fe}) = 14.0/56 = 0.250\\ \\text{mmol}$، فكتلة الكربون بالعدد نفسه من الذرات: $0.250\\times12 = 3.00\\ \\text{mg}$.",
+   "distractor_notes": [
+    "",
+    "كُتبت كمية المادة (mmol) على أنها كتلة.",
+    "عُكست النسبة بين الكتلتين الموليتين.",
+    "تساوي عدد الذرات لا يعني تساوي الكتلة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.11-B"
+  },
+  {
+   "stem": "كم كيلوجرامًا من CO₂ تحتوي عدد الجزيئات نفسه الموجود في 4.00 kg من SO₂؟\n\nHow many kg of carbon dioxide contain the same number of molecules as 4.00 kg sulfur dioxide?",
+   "options": [
+    "5.82 kg",
+    "2750 kg",
+    "2.75 kg",
+    "4.00 kg"
+   ],
+   "correct_index": 2,
+   "explanation": "$n(\\text{SO}_2) = 4000/64 = 62.5\\ \\text{mol}$، فكتلة CO₂: $62.5\\times44 = 2750\\ \\text{g} = 2.75\\ \\text{kg}$.",
+   "distractor_notes": [
+    "عُكست النسبة بين الكتلتين الموليتين.",
+    "لم تُحوَّل الجرامات إلى كيلوجرامات.",
+    "",
+    "تساوي عدد الجزيئات لا يعني تساوي الكتلة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.11-C"
+  },
+  {
+   "stem": "ما كمية مادة جزيئات CO₂ التي كتلتها تساوي كتلة 2.00 mol من جزيئات الميثان؟\n\nWhat is the amount of substance of carbon dioxide molecules whose mass is the same as that of 2.00 mol methane molecules?",
+   "options": [
+    "32.0 mol",
+    "5.50 mol",
+    "2.00 mol",
+    "0.727 mol"
+   ],
+   "correct_index": 3,
+   "explanation": "كتلة الميثان $2.00\\times16 = 32.0\\ \\text{g}$، ولـ CO₂ بالكتلة نفسها: $n = 32.0/44 = 0.727\\ \\text{mol}$.",
+   "distractor_notes": [
+    "كُتبت الكتلة (g) على أنها كمية مادة.",
+    "عُكست النسبة بين الكتلتين الموليتين.",
+    "تساوي الكتلة لا يعني تساوي كمية المادة.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.12-A"
+  },
+  {
+   "stem": "ما كمية مادة ذرات الكربون التي كتلتها تساوي كتلة 4.00 mol من ذرات الحديد؟\n\nWhat is the amount of substance of carbon atoms whose mass is the same as 4.00 mol iron atoms?",
+   "options": [
+    "4.00 mol",
+    "224 mol",
+    "0.857 mol",
+    "18.7 mol"
+   ],
+   "correct_index": 3,
+   "explanation": "كتلة الحديد $4.00\\times56 = 224\\ \\text{g}$، وكمية الكربون بالكتلة نفسها: $224/12 = 18.7\\ \\text{mol}$.",
+   "distractor_notes": [
+    "تساوي الكتلة لا يعني تساوي كمية المادة.",
+    "كُتبت الكتلة (g) على أنها كمية مادة.",
+    "عُكست النسبة بين الكتلتين الموليتين.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.12-B"
+  },
+  {
+   "stem": "ما كمية مادة جزيئات CO₂ التي كتلتها تساوي كتلة 3.5 kmol من جزيئات SO₂؟\n\nWhat is the amount of substance of carbon dioxide molecules whose mass is the same as 3.5 kmol sulfur dioxide molecules?",
+   "options": [
+    "3.50 kmol",
+    "224 kmol",
+    "5.09 kmol",
+    "2.41 kmol"
+   ],
+   "correct_index": 2,
+   "explanation": "كتلة SO₂: $3.5\\times64 = 224\\ \\text{kg}$، وكمية CO₂ بالكتلة نفسها: $224/44 = 5.09\\ \\text{kmol}$.",
+   "distractor_notes": [
+    "تساوي الكتلة لا يعني تساوي كمية المادة.",
+    "كُتبت الكتلة (kg) على أنها كمية مادة.",
+    "",
+    "عُكست النسبة بين الكتلتين الموليتين."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.12-C"
+  },
+  {
+   "stem": "كم بروتونًا وكم نيوترونًا في 3.00 g من ذرات الليثيوم ⁷₃Li؟\n\nHow many protons and neutrons does 3.00 g of ⁷₃Li atoms contain?",
+   "options": [
+    "1.80×10²⁴ p · 2.40×10²⁴ n",
+    "2.57×10²³ p · 2.57×10²³ n",
+    "1.03×10²⁴ p · 7.71×10²³ n",
+    "7.71×10²³ p · 1.03×10²⁴ n"
+   ],
+   "correct_index": 3,
+   "explanation": "$n(\\text{Li}) = 3.00/7 = 0.429\\ \\text{mol}$، وفي كل ذرة 3 بروتونات و$7-3 = 4$ نيوترونات: عدد البروتونات $= 3\\times0.429\\times6\\times10^{23} = 7.71\\times10^{23}$، وعدد النيوترونات $= 4\\times0.429\\times6\\times10^{23} = 1.03\\times10^{24}$.",
+   "distractor_notes": [
+    "عوملت 3.00 g على أنها 1 mol من الذرات.",
+    "حُسب عدد الذرات فقط دون ضربه في عدد البروتونات والنيوترونات في كل ذرة.",
+    "بُدّل العددان: العدد الذري 3 يساوي عدد البروتونات، والنيوترونات = 7 − 3 = 4.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.13-A"
+  },
+  {
+   "stem": "كم نيوترونًا في 11.6 g من ذرات الحديد ⁵⁸₂₆Fe؟\n\nHow many neutrons does 11.6 g of ⁵⁸₂₆Fe atoms contain?",
+   "options": [
+    "3.12×10²⁴",
+    "6.96×10²⁴",
+    "1.20×10²³",
+    "3.84×10²⁴"
+   ],
+   "correct_index": 3,
+   "explanation": "$n = 11.6/58 = 0.200\\ \\text{mol}$، وفي كل ذرة $58-26 = 32$ نيوترونًا: $N = 32\\times0.200\\times6\\times10^{23} = 3.84\\times10^{24}$.",
+   "distractor_notes": [
+    "حُسب عدد البروتونات (26) بدل النيوترونات.",
+    "استُعمل العدد الكتلي 58 (بروتونات + نيوترونات) بدل عدد النيوترونات.",
+    "حُسب عدد الذرات فقط.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.13-B"
+  },
+  {
+   "stem": "كم بروتونًا وكم نيوترونًا في 1.00 kg من التريتيوم ³₁H؟\n\nHow many protons and neutrons does 1.00 kg tritium (³₁H) contain?",
+   "options": [
+    "4.00×10²⁶ p · 2.00×10²⁶ n",
+    "2.00×10²⁶ p · 4.00×10²⁶ n",
+    "2.00×10²³ p · 4.00×10²³ n",
+    "6.00×10²⁶ p · 1.20×10²⁷ n"
+   ],
+   "correct_index": 1,
+   "explanation": "التريتيوم ³H: بروتون واحد ونيوترونان، وكتلته المولية 3 g/mol. $n = 1000/3 = 333.3\\ \\text{mol}$؛ البروتونات $= 2.00\\times10^{26}$، والنيوترونات $= 4.00\\times10^{26}$.",
+   "distractor_notes": [
+    "بُدّل العددان: في نواة التريتيوم بروتون واحد ونيوترونان.",
+    "",
+    "لم تُحوَّل 1.00 kg إلى 1000 g.",
+    "استُعملت الكتلة المولية 1 g/mol (للهيدروجين العادي) بدل 3 g/mol."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.13-C"
+  },
+  {
+   "stem": "كم بروتونًا وكم إلكترونًا في 100.0 g من أيونات الكلوريد Cl⁻؟\n\nHow many protons and electrons does 100.0 g chloride ions (Cl⁻) contain?",
+   "options": [
+    "2.87×10²⁵ p · 2.70×10²⁵ e⁻",
+    "1.69×10²⁴ p · 1.69×10²⁴ e⁻",
+    "2.87×10²⁵ p · 3.04×10²⁵ e⁻",
+    "2.87×10²⁵ p · 2.87×10²⁵ e⁻"
+   ],
+   "correct_index": 2,
+   "explanation": "$n = 100.0/35.5 = 2.82\\ \\text{mol}$. في Cl⁻ 17 بروتونًا و$17+1 = 18$ إلكترونًا: البروتونات $= 2.87\\times10^{25}$، والإلكترونات $= 3.04\\times10^{25}$.",
+   "distractor_notes": [
+    "طُرح الإلكترون بدل إضافته؛ الشحنة السالبة تعني إلكترونًا زائدًا.",
+    "حُسب عدد الأيونات فقط.",
+    "",
+    "عومل الأيون Cl⁻ معاملة الذرة المتعادلة؛ اكتسب الأيون إلكترونًا فصار عدد إلكتروناته 18."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.13-D"
+  },
+  {
+   "stem": "كم بروتونًا وكم إلكترونًا في 1.00 kg من أيونات المغنيسيوم Mg²⁺؟\n\nHow many protons and electrons does 1.00 kg magnesium ions (Mg²⁺) contain?",
+   "options": [
+    "3.00×10²⁶ p · 3.50×10²⁶ e⁻",
+    "3.00×10²³ p · 2.50×10²³ e⁻",
+    "3.00×10²⁶ p · 2.50×10²⁶ e⁻",
+    "3.00×10²⁶ p · 3.00×10²⁶ e⁻"
+   ],
+   "correct_index": 2,
+   "explanation": "$n = 1000/24 = 41.67\\ \\text{mol}$. في Mg²⁺ 12 بروتونًا و$12-2 = 10$ إلكترونات: البروتونات $= 3.00\\times10^{26}$، والإلكترونات $= 2.50\\times10^{26}$.",
+   "distractor_notes": [
+    "أُضيف إلكترونان بدل طرحهما؛ الشحنة الموجبة تعني نقص الإلكترونات.",
+    "لم تُحوَّل 1.00 kg إلى 1000 g.",
+    "",
+    "عومل الأيون Mg²⁺ معاملة الذرة المتعادلة؛ فقد الأيون إلكترونين."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.13-E"
+  },
+  {
+   "stem": "كم أيون صوديوم Na⁺ وكم أيون أكسيد O²⁻ في 1.00 kg من أكسيد الصوديوم Na₂O؟\n\nHow many sodium and oxide ions does 1.00 kg sodium oxide (Na₂O) contain?",
+   "options": [
+    "2.61×10²⁵ Na⁺ · 3.75×10²⁵ O²⁻",
+    "9.68×10²⁴ Na⁺ · 1.94×10²⁵ O²⁻",
+    "1.94×10²⁵ Na⁺ · 9.68×10²⁴ O²⁻",
+    "9.68×10²⁴ Na⁺ · 9.68×10²⁴ O²⁻"
+   ],
+   "correct_index": 2,
+   "explanation": "$M(\\text{Na}_2\\text{O}) = 2\\times23+16 = 62\\ \\text{g/mol}$، و$n = 1000/62 = 16.1\\ \\text{mol}$. في كل وحدة أيونا Na⁺ وأيون O²⁻ واحد: $N(\\text{Na}^+) = 1.94\\times10^{25}$، و$N(\\text{O}^{2-}) = 9.68\\times10^{24}$.",
+   "distractor_notes": [
+    "قُسمت الكتلة كلها على كتلة كل أيون منفردًا بدل الكتلة المولية للمركب.",
+    "بُدّلت النسبة بين الأيونين.",
+    "",
+    "أُهمل الرقم السفلي 2: في كل وحدة Na₂O أيونا صوديوم."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.13-F"
+  },
+  {
+   "stem": "كم جرامًا من ذرات الأكسجين ¹⁶₈O تحتوي 2.0×10²³ بروتون؟\n\nHow many grams of ¹⁶₈O atoms contain 2.0×10²³ protons?",
+   "options": [
+    "42.7 g",
+    "0.333 g",
+    "5.33 g",
+    "0.667 g"
+   ],
+   "correct_index": 3,
+   "explanation": "عدد الذرات $= \\dfrac{2.0\\times10^{23}}{8} = 2.5\\times10^{22}$، فكمية المادة $= 2.5\\times10^{22}/6\\times10^{23} = 0.0417\\ \\text{mol}$، والكتلة $= 0.0417\\times16 = 0.667\\ \\text{g}$.",
+   "distractor_notes": [
+    "ضُرب في عدد البروتونات بدل القسمة عليه.",
+    "قُسم على العدد الكتلي 16 بدل العدد الذري 8.",
+    "عومل عدد البروتونات على أنه عدد الذرات؛ في كل ذرة 8 بروتونات.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.14-A"
+  },
+  {
+   "stem": "كم جرامًا من كلوريد الباريوم BaCl₂ تحتوي 1.0×10²³ أيون كلوريد؟\n\nHow many grams of barium chloride (BaCl₂) contain 1.0×10²³ chloride ions?",
+   "options": [
+    "17.4 g",
+    "5.92 g",
+    "69.4 g",
+    "34.7 g"
+   ],
+   "correct_index": 0,
+   "explanation": "كل وحدة BaCl₂ فيها أيونا Cl⁻، فعدد الوحدات $= 5.0\\times10^{22}$ و$n = 0.0833\\ \\text{mol}$. $M(\\text{BaCl}_2) = 137.3 + 2\\times35.5 = 208.3\\ \\text{g/mol}$، فالكتلة $= 0.0833\\times208.3 = 17.4\\ \\text{g}$.",
+   "distractor_notes": [
+    "",
+    "حُسبت كتلة أيونات الكلوريد وحدها لا كتلة المركب.",
+    "ضُرب في 2 بدل القسمة عليه.",
+    "أُهمل أن كل وحدة BaCl₂ تحتوي أيوني كلوريد."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.14-D"
+  },
+  {
+   "stem": "كم جرامًا من أكسيد الألومنيوم Al₂O₃ تحتوي 2.0×10²⁴ أيون أكسيد O²⁻؟\n\nHow many grams of aluminum oxide (Al₂O₃) contain 2.0×10²⁴ oxide ions?",
+   "options": [
+    "53.3 g",
+    "113 g",
+    "340 g",
+    "170 g"
+   ],
+   "correct_index": 1,
+   "explanation": "في كل وحدة Al₂O₃ ثلاثة أيونات O²⁻: عدد الوحدات $= 2.0\\times10^{24}/3 = 6.67\\times10^{23}$، و$n = 1.11\\ \\text{mol}$. $M(\\text{Al}_2\\text{O}_3) = 102\\ \\text{g/mol}$، فالكتلة $= 1.11\\times102 = 113\\ \\text{g}$.",
+   "distractor_notes": [
+    "حُسبت كتلة أيونات الأكسيد وحدها.",
+    "",
+    "أُهمل أن كل وحدة Al₂O₃ تحتوي ثلاثة أيونات أكسيد.",
+    "قُسم على 2 (عدد أيونات الألومنيوم) بدل 3."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.14-E"
+  },
+  {
+   "stem": "كم مليجرامًا من أيونات الصوديوم Na⁺ تحتوي 3×10²¹ إلكترون؟\n\nHow many mg of sodium ions (Na⁺) contain 3×10²¹ electrons?",
+   "options": [
+    "115 mg",
+    "11.5 mg",
+    "0.0115 mg",
+    "10.5 mg"
+   ],
+   "correct_index": 1,
+   "explanation": "في Na⁺ $11-1 = 10$ إلكترونات، فعدد الأيونات $= 3\\times10^{20}$، و$n = 5.0\\times10^{-4}\\ \\text{mol}$، والكتلة $= 5.0\\times10^{-4}\\times23 = 0.0115\\ \\text{g} = 11.5\\ \\text{mg}$.",
+   "distractor_notes": [
+    "عومل عدد الإلكترونات على أنه عدد الأيونات.",
+    "",
+    "لم تُحوَّل الجرامات إلى مليجرامات.",
+    "استُعمل عدد إلكترونات الذرة المتعادلة (11) بدل الأيون Na⁺ (10)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.14-F"
+  },
+  {
+   "stem": "كم مليجرامًا من أيونات الصوديوم Na⁺ تحتوي 3×10²¹ بروتون؟\n\nHow many mg of sodium ions (Na⁺) contain 3×10²¹ protons?",
+   "options": [
+    "5.00 mg",
+    "10.5 mg",
+    "11.5 mg",
+    "115 mg"
+   ],
+   "correct_index": 1,
+   "explanation": "في Na⁺ 11 بروتونًا (كالذرة)، فعدد الأيونات $= 3\\times10^{21}/11 = 2.73\\times10^{20}$، و$n = 4.55\\times10^{-4}\\ \\text{mol}$، والكتلة $= 4.55\\times10^{-4}\\times23 = 0.0105\\ \\text{g} = 10.5\\ \\text{mg}$.",
+   "distractor_notes": [
+    "قُسم على العدد الكتلي 23 بدل العدد الذري 11.",
+    "",
+    "استُعمل عدد الإلكترونات في الأيون (10) بدل عدد البروتونات (11)؛ البروتونات لا تتغير بالتأين.",
+    "عومل عدد البروتونات على أنه عدد الأيونات."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 1.14-G"
+  }
+ ]
+}

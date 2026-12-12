@@ -1,0 +1,239 @@
+{
+ "meta": {
+  "source": "How to Get an A in Chemistry? (Villányi) — ترجمة وتكييف",
+  "lesson": "المحاليل المشبعة: الذائبية"
+ },
+ "questions": [
+  {
+   "stem": "كم جرامًا من محلول ملح الطعام المشبع عند 20 °C يحتوي 36.0 g من كلوريد الصوديوم، إذا كانت ذائبيته عند هذه الدرجة 36.0 g NaCl لكل 100.0 g ماء؟\n\nHow many g table salt solution saturated at 20 °C contains 36.0 g sodium chloride if the solubility of the salt at this temperature is 36.0 g NaCl/100.0 g water?",
+   "options": [
+    "64.0 g",
+    "136 g",
+    "100 g",
+    "36.0 g"
+   ],
+   "correct_index": 1,
+   "explanation": "الذائبية تعني أن 36.0 g ملح تذوب في 100.0 g ماء، فكتلة المحلول المشبع $= 100.0 + 36.0 = 136.0\\ \\text{g}$.",
+   "distractor_notes": [
+    "طُرحت كتلة الملح من 100 g بدل إضافتها.",
+    "",
+    "هذه كتلة الماء وحده.",
+    "هذه كتلة الملح وحده."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 14.91"
+  },
+  {
+   "stem": "ما النسبة المئوية بالكتلة للمذاب في محلول كلوريد الصوديوم المشبع عند 20 °C؟ (الذائبية 36.0 g NaCl لكل 100.0 g ماء)\n\nWhat is the w/w% of the solute in the sodium chloride solution saturated at 20 °C? (Solubility: 36.0 g NaCl/100.0 g water)",
+   "options": [
+    "56.3 %",
+    "26.5 %",
+    "73.5 %",
+    "36.0 %"
+   ],
+   "correct_index": 1,
+   "explanation": "نقسم كتلة الملح على كتلة المحلول المشبع: $w\\% = \\dfrac{36.0}{136.0}\\times100 = 26.5\\%$.",
+   "distractor_notes": [
+    "طُرحت كتلة الملح من الماء.",
+    "",
+    "هذه نسبة الماء.",
+    "قُسمت كتلة الملح على كتلة الماء لا على كتلة المحلول."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 14.92-A"
+  },
+  {
+   "stem": "ما النسبة المئوية بالكتلة للمذاب في محلول نترات البوتاسيوم المشبع عند 20 °C؟ (يذيب 100.0 g ماء عندها 31.6 g ملح)\n\nWhat is the w/w% of the solute in the potassium nitrate solution saturated at 20 °C? (At this temperature 100.0 g water dissolves 31.6 g salt.)",
+   "options": [
+    "24.0 %",
+    "76.0 %",
+    "31.6 %",
+    "46.2 %"
+   ],
+   "correct_index": 0,
+   "explanation": "كتلة المحلول $= 131.6\\ \\text{g}$، فـ $w\\% = 31.6/131.6\\times100 = 24.0\\%$.",
+   "distractor_notes": [
+    "",
+    "هذه نسبة الماء.",
+    "قُسم على كتلة الماء وحدها.",
+    "طُرحت كتلة الملح من الماء."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 14.92-B"
+  },
+  {
+   "stem": "كم جرامًا من كلوريد الزئبق(II) تذوب في 100.0 g ماء عند 20 °C، إذا كان تركيز محلوله المشبع عند هذه الدرجة 6.5% بالكتلة؟\n\nHow many g mercury(II) chloride can be dissolved in 100.0 g water at 20 °C if the saturated solution is 6.5 w/w% at this temperature?",
+   "options": [
+    "6.50 g",
+    "93.5 g",
+    "6.10 g",
+    "6.95 g"
+   ],
+   "correct_index": 3,
+   "explanation": "في 100 g محلول مشبع: $6.5\\ \\text{g}$ ملح و$93.5\\ \\text{g}$ ماء؛ فلكل 100.0 g ماء: $6.5\\times\\dfrac{100.0}{93.5} = 6.95\\ \\text{g}$.",
+   "distractor_notes": [
+    "الـ 6.5 g تذوب في 100 g محلول لا في 100 g ماء.",
+    "هذه كتلة الماء في 100 g محلول.",
+    "قُسم على مجموع 106.5 بلا مبرر.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 14.93-A"
+  },
+  {
+   "stem": "ما ذائبية برمنجنات البوتاسيوم KMnO₄ في 100.0 g ماء عند 20 °C، إذا كان تركيز محلولها المشبع عند هذه الدرجة 5.0% بالكتلة؟\n\nWhat is the solubility of potassium permanganate (KMnO₄) in 100.0 g water at 20 °C if the saturated solution is 5.0 w/w%?",
+   "options": [
+    "5.26 g",
+    "19.0 g",
+    "5.00 g",
+    "4.76 g"
+   ],
+   "correct_index": 0,
+   "explanation": "في 100 g محلول: $5.0\\ \\text{g}$ ملح في $95.0\\ \\text{g}$ ماء، فالذائبية $= 5.0\\times100.0/95.0 = 5.26\\ \\text{g}$ لكل 100.0 g ماء.",
+   "distractor_notes": [
+    "",
+    "قُسمت كتلة الماء على كتلة الملح.",
+    "الـ 5.0 g في 100 g محلول لا في 100 g ماء.",
+    "أُضيفت كتلة الملح إلى 100 بدل طرحها."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 14.93-B"
+  },
+  {
+   "stem": "كم جرامًا من نترات البوتاسيوم وكم cm³ من الماء تلزم لتحضير 400.0 g من محلولها المشبع عند 20 °C؟ (يذيب 100.0 g ماء عندها 31.6 g ملح)\n\nHow many g potassium nitrate and how many cm³ water are needed for the preparation of 400.0 g solution saturated at 20 °C? (At this temperature 100.0 g water dissolves 31.6 g salt.)",
+   "options": [
+    "KNO₃: 126 g · H₂O: 274 cm³",
+    "KNO₃: 96.0 g · H₂O: 304 cm³",
+    "KNO₃: 96.0 g · H₂O: 400 cm³",
+    "KNO₃: 31.6 g · H₂O: 368 cm³"
+   ],
+   "correct_index": 1,
+   "explanation": "نسبة الملح في المحلول المشبع $= 31.6/131.6$، فـ $m(\\text{KNO}_3) = 400.0\\times\\dfrac{31.6}{131.6} = 96.0\\ \\text{g}$، والماء $= 400.0 - 96.0 = 304\\ \\text{g}$ أي $304\\ \\text{cm}^3$.",
+   "distractor_notes": [
+    "عوملت الذائبية كأنها 31.6 g لكل 100 g محلول.",
+    "",
+    "لم تُطرح كتلة الملح من كتلة المحلول.",
+    "أُخذت الذائبية كأنها كتلة الملح اللازمة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 14.94-A"
+  },
+  {
+   "stem": "كم جرامًا من نترات الفضة وكم cm³ من الماء تلزم لتحضير 45.0 g من محلولها المشبع عند 80 °C؟ (يذيب 100.0 g ماء عندها 669 g ملح)\n\nHow many g silver nitrate and how many cm³ water are needed for the preparation of 45.0 g solution saturated at 80 °C? (At this temperature 100.0 g water dissolves 669 g salt.)",
+   "options": [
+    "AgNO₃: 39.1 g · H₂O: 5.85 cm³",
+    "AgNO₃: 301 g · H₂O: 45.0 cm³",
+    "AgNO₃: 39.1 g · H₂O: 55.0 cm³",
+    "AgNO₃: 5.85 g · H₂O: 39.1 cm³"
+   ],
+   "correct_index": 0,
+   "explanation": "في 769 g محلول مشبع 669 g ملح، فـ $m(\\text{AgNO}_3) = 45.0\\times\\dfrac{669}{769} = 39.1\\ \\text{g}$، والماء $= 5.85\\ \\text{g}$ أي $5.85\\ \\text{cm}^3$.",
+   "distractor_notes": [
+    "",
+    "عوملت الـ 45.0 g كأنها كتلة الماء لا كتلة المحلول.",
+    "حُسب الماء من 100 g بدل كتلة المحلول 45.0 g.",
+    "بُدّلت حصتا الملح والماء."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 14.94-B"
+  },
+  {
+   "stem": "ما مولارية محلول نترات الفضة المشبع عند 20 °C؟ يذيب 100.0 g ماء عندها 222 g ملح، وكثافة المحلول المشبع 1.92 g/cm³. (M(AgNO₃) = 170 g/mol)\n\nWhat is the molarity of the silver nitrate solution saturated at 20 °C? At this temperature 100.0 g water dissolves 222 g salt and the density of the saturated solution is 1.92 g/cm³. (M(AgNO₃) = 170 g/mol)",
+   "options": [
+    "4.06 mol/dm³",
+    "7.79 mol/dm³",
+    "2.11 mol/dm³",
+    "13.1 mol/dm³"
+   ],
+   "correct_index": 1,
+   "explanation": "في 322 g محلول 222 g ملح؛ واللتر كتلته $1920\\ \\text{g}$، ففيه $1920\\times222/322 = 1324\\ \\text{g}$ أي $c = 1324/170 = 7.79\\ \\text{mol/dm}^3$.",
+   "distractor_notes": [
+    "أُهملت الكثافة (أُخذ 1000 g في اللتر).",
+    "",
+    "ضُربت كتلة المحلول في الكثافة بدل القسمة.",
+    "عومل حجم الماء (100 cm³) كأنه حجم المحلول."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 14.95-A"
+  },
+  {
+   "stem": "عند 20 °C يذيب 100.0 g ماء 144 g من يوديد البوتاسيوم، وكثافة المحلول المشبع 1.73 g/cm³. ما مولارية المحلول المشبع؟ (M(KI) = 166 g/mol)\n\nAt 20 °C 100.0 g water dissolves 144 g potassium iodide and the density of the saturated solution is 1.73 g/cm³. What is the molarity of the saturated solution? (M(KI) = 166 g/mol)",
+   "options": [
+    "2.06 mol/dm³",
+    "8.67 mol/dm³",
+    "6.15 mol/dm³",
+    "3.56 mol/dm³"
+   ],
+   "correct_index": 2,
+   "explanation": "نسبة الملح $= 144/244$، واللتر كتلته $1730\\ \\text{g}$ ففيه $1021\\ \\text{g}$ KI، و$c = 1021/166 = 6.15\\ \\text{mol/dm}^3$.",
+   "distractor_notes": [
+    "ضُربت كتلة المحلول في الكثافة بدل القسمة عليها.",
+    "عومل حجم الماء كأنه حجم المحلول.",
+    "",
+    "أُهملت الكثافة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "question_kind": "حساب",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 14.95-B"
+  },
+  {
+   "stem": "هل محلول كلوريد البوتاسيوم الذي تركيزه 25.0% بالكتلة مشبع عند 40 °C؟ (يذيب 100.0 g ماء عندها 42.6 g ملح)\n\nIs the 25.0 w/w% potassium chloride solution saturated at 40 °C? At this temperature 100.0 g water dissolves 42.6 g salt.",
+   "options": [
+    "لا، فتركيز المشبع 29.9% · No, the saturated one is 29.9 w/w%",
+    "لا، بل هو فوق مشبع لأن 25.0 < 42.6 · No, it is supersaturated",
+    "نعم، لأن تركيز المشبع 42.6% · Yes, since the saturated one is 42.6 w/w%",
+    "نعم، فهو مشبع تمامًا · Yes, it is exactly saturated"
+   ],
+   "correct_index": 0,
+   "explanation": "تركيز المحلول المشبع $= 42.6/142.6\\times100 = 29.9\\%$، و$25.0\\% < 29.9\\%$، فالمحلول غير مشبع.",
+   "distractor_notes": [
+    "",
+    "المقارنة بين نسبتين مختلفتين؛ ثم إن التركيز الأقل يعني غير مشبع لا فوق مشبع.",
+    "الذائبية 42.6 g لكل 100 g ماء لا لكل 100 g محلول.",
+    "تركيز المحلول المشبع 29.9% لا 25.0%."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 14.96-A"
+  },
+  {
+   "stem": "هل محلول نترات الأمونيوم الذي تركيزه 5.875 mol/dm³ وكثافته 1.175 g/cm³ مشبع عند 20 °C؟ (يذيب 100.0 g ماء عندها 192 g ملح، M(NH₄NO₃) = 80 g/mol)\n\nIs the 5.875 mol/dm³ ammonium nitrate solution with the density of 1.175 g/cm³ saturated at 20 °C? At this temperature 100.0 g water dissolves 192 g salt.",
+   "options": [
+    "لا: تركيزه 40.0% والمشبع 65.8% · No: it is 40.0 w/w%, saturated is 65.8 w/w%",
+    "نعم: تركيزه 40.0% أكبر من 19.2% · Yes: 40.0 w/w% exceeds 19.2 w/w%",
+    "نعم: تركيزه 65.8% · Yes: it is 65.8 w/w%",
+    "لا: تركيزه 47.0% والمشبع 65.8% · No: it is 47.0 w/w%, saturated is 65.8 w/w%"
+   ],
+   "correct_index": 0,
+   "explanation": "في اللتر $5.875\\times80 = 470\\ \\text{g}$ ملح وكتلته $1175\\ \\text{g}$، فـ $w\\% = 470/1175\\times100 = 40.0\\%$؛ وتركيز المشبع $= 192/292\\times100 = 65.8\\%$، فالمحلول غير مشبع.",
+   "distractor_notes": [
+    "",
+    "الذائبية 192 g لكل 100 g ماء، أي 65.8% لا 19.2%.",
+    "حُسبت نسبة المحلول المشبع لا نسبة المحلول المعطى.",
+    "أُهملت الكثافة (أُخذ 1000 g في اللتر)."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "صعب",
+   "question_kind": "استنتاج",
+   "source_ref": "How to Get an A in Chemistry? (Villányi) · 14.96-B"
+  }
+ ]
+}
