@@ -1324,6 +1324,105 @@
    "verified": false
   },
   {
+   "id": "chem.rates.average",
+   "scope": "core",
+   "title": "متوسط سرعة التفاعل الكيميائي",
+   "summary": "متوسط سرعة التفاعل هو التغير في تركيز المتفاعلات أو النواتج في وحدة الزمن، ووحدته $\\text{mol/(L·s)}$، وتركيز المتفاعلات يقل مع الزمن وتركيز النواتج يزداد.",
+   "books": [
+    "chem2-2:2-1"
+   ],
+   "tahsili": [
+    "18:1"
+   ],
+   "prereqs": [
+    "chem.mole.mole"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.rates.collision",
+   "scope": "core",
+   "title": "نظرية التصادم وطاقة التنشيط",
+   "summary": "يحدث التفاعل عندما تتصادم الجسيمات باتجاه مناسب وبطاقة لا تقل عن طاقة التنشيط، والمعقد المنشط ترتيب انتقالي غير مستقر في قمة الطاقة.",
+   "books": [
+    "chem2-2:2-1"
+   ],
+   "tahsili": [
+    "18:2"
+   ],
+   "prereqs": [
+    "chem.rates.average",
+    "chem.gases.kinetic"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.rates.energy-diagram",
+   "scope": "core",
+   "title": "مخطط طاقة التفاعل",
+   "summary": "مخطط الطاقة يبين مستوى المتفاعلات والمعقد المنشط في القمة ومستوى النواتج، وطاقة التنشيط هي الارتفاع من المتفاعلات إلى القمة، والنواتج الأدنى تعني تفاعلًا طاردًا والأعلى تعني تفاعلًا ماصًا.",
+   "books": [
+    "chem2-2:2-1"
+   ],
+   "tahsili": [
+    "18:3"
+   ],
+   "prereqs": [
+    "chem.rates.collision",
+    "chem.thermo.enthalpy"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.rates.factors",
+   "scope": "core",
+   "title": "العوامل المؤثرة في سرعة التفاعل",
+   "summary": "تزداد سرعة التفاعل بزيادة نشاط المتفاعلات وتركيزها ومساحة سطحها ودرجة الحرارة، لأنها تزيد عدد التصادمات الفعالة.",
+   "books": [
+    "chem2-2:2-2"
+   ],
+   "tahsili": [
+    "18:4"
+   ],
+   "prereqs": [
+    "chem.rates.collision"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.rates.catalysts",
+   "scope": "core",
+   "title": "المحفزات والمثبطات والإنزيمات",
+   "summary": "المحفز يزيد سرعة التفاعل دون أن يُستهلك بخفض طاقة التنشيط ولا يغير $\\Delta H$، والمثبط يبطئ التفاعل، والإنزيم بروتين يعمل محفزًا حيويًا.",
+   "books": [
+    "chem2-2:2-2"
+   ],
+   "tahsili": [
+    "18:4"
+   ],
+   "prereqs": [
+    "chem.rates.energy-diagram"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.rates.rate-law",
+   "scope": "core",
+   "title": "قانون سرعة التفاعل ورتبته",
+   "summary": "قانون السرعة $R = k[\\text{A}]^{m}[\\text{B}]^{n}$ يربط السرعة بالتراكيز، والرتبة الكلية مجموع الأسس، وثابت السرعة $k$ يتغير بدرجة الحرارة لا بالتركيز.",
+   "books": [
+    "chem2-2:2-3"
+   ],
+   "tahsili": [
+    "18:5"
+   ],
+   "prereqs": [
+    "chem.rates.average",
+    "chem.rates.factors"
+   ],
+   "verified": false
+  },
+  {
    "id": "chem.redox.balancing",
    "scope": "stub",
    "title": "وزن معادلات الأكسدة والاختزال",
