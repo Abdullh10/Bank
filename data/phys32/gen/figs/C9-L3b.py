@@ -91,7 +91,7 @@ def o12():
     # المسار 1 ينحني يمينًا (مع عقارب الساعة)، والمسار 2 ينحني يسارًا (عكس عقارب الساعة)
     b += spiral(vx + 70, vy, 70, 2.3, False, math.pi, 0.75, '#1f5fa8', 2.4) + spiral(vx - 70, vy, 70, 2.3, True, 0, 0.75, '#b03a2e', 2.4)
     b += DOT(vx, vy, 4) + T(vx + 160, 120, '1', 20, weight='bold', color='#1f5fa8') + T(vx - 160, 120, '2', 20, weight='bold', color='#b03a2e')
-    b += f'<rect x="250" y="8" width="182" height="30" fill="#fff" stroke="{GRID}"/>' + T(341, 29, 'المجال المغناطيسي داخل الصفحة', 13, color=FIELD)
+    b += f'<rect x="226" y="8" width="208" height="30" fill="#fff" stroke="{GRID}"/>' + T(330, 29, 'المجال المغناطيسي داخل الصفحة', 13, color=FIELD)
     C('c9l3-o12-pair.svg', W, H, b)
 
 
