@@ -28,7 +28,7 @@
   {"topic": 1, "number": 25, "concepts": ["chem.ionic.ions"]},
   {"topic": 1, "number": 26, "concepts": ["chem.ionic.bond"]},
   {"topic": 1, "number": 27, "concepts": ["chem.ionic.bond"]},
-  {"topic": 1, "number": 28, "concepts": ["chem.ionic.bond"], "review": "ربط مؤقت: يُنقل إلى مفهوم الرابطة التساهمية عند بناء الفصل 4."},
+  {"topic": 1, "number": 28, "concepts": ["chem.covalent.bond"]},
   {"topic": 1, "number": 29, "concepts": ["chem.ionic.bond"]},
   {"topic": 1, "number": 30, "concepts": ["chem.ionic.bond", "chem.periodic.ionization-electronegativity"]},
   {"topic": 1, "number": 31, "concepts": ["chem.ionic.bond"]},

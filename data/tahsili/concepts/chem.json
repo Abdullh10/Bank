@@ -665,6 +665,126 @@
    "verified": false
   },
   {
+   "id": "chem.covalent.bond",
+   "scope": "core",
+   "title": "الرابطة التساهمية وأنواعها",
+   "summary": "الرابطة التساهمية مشاركة زوج أو أكثر من إلكترونات التكافؤ بين ذرتين لافلزيتين، وتكون أحادية أو ثنائية أو ثلاثية، وتتكون من روابط سيجما وباي.",
+   "books": [
+    "chem2-1:4-1"
+   ],
+   "tahsili": [
+    "11:2",
+    "11:3"
+   ],
+   "prereqs": [
+    "chem.electrons.valence-lewis",
+    "chem.ionic.bond"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.covalent.bond-strength",
+   "scope": "core",
+   "title": "طول الرابطة التساهمية وقوتها",
+   "summary": "كلما زاد عدد أزواج الإلكترونات المشتركة قصرت الرابطة وزادت قوتها وطاقة تفككها، والتفاعل ماص للطاقة إذا كانت طاقة تفكيك روابط المتفاعلات أكبر من طاقة تكوين روابط النواتج.",
+   "books": [
+    "chem2-1:4-1"
+   ],
+   "tahsili": [
+    "11:3"
+   ],
+   "prereqs": [
+    "chem.covalent.bond"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.covalent.naming",
+   "scope": "core",
+   "title": "تسمية الجزيئات التساهمية والأحماض",
+   "summary": "تُسمى المركبات الجزيئية الثنائية بالبادئات العددية، وتُسمى الأحماض الثنائية بـ «حمض الهيدرو…يك» والأحماض الأكسجينية من اسم الأيون الأكسجيني.",
+   "books": [
+    "chem2-1:4-2"
+   ],
+   "tahsili": [
+    "11:4"
+   ],
+   "prereqs": [
+    "chem.covalent.bond",
+    "chem.formulas.writing"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.covalent.lewis",
+   "scope": "core",
+   "title": "تراكيب لويس والرابطة التناسقية",
+   "summary": "تركيب لويس يبيّن الأزواج الرابطة وغير الرابطة حول كل ذرة، وبعض الجزيئات تشذ عن قاعدة الثمانية، وفي الرابطة التناسقية تقدّم ذرة واحدة زوج الإلكترونات.",
+   "books": [
+    "chem2-1:4-3"
+   ],
+   "tahsili": [
+    "12:1",
+    "12:2"
+   ],
+   "prereqs": [
+    "chem.covalent.bond",
+    "chem.electrons.valence-lewis"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.covalent.shapes",
+   "scope": "core",
+   "title": "أشكال الجزيئات والتهجين",
+   "summary": "تتنافر أزواج الإلكترونات حول الذرة المركزية فتتباعد، فيتحدد شكل الجزيء وزوايا روابطه، ويُفسَّر ذلك بتهجين المستويات الفرعية.",
+   "books": [
+    "chem2-1:4-4"
+   ],
+   "tahsili": [
+    "12:3"
+   ],
+   "prereqs": [
+    "chem.covalent.lewis"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.polarity.bond",
+   "scope": "core",
+   "title": "الكهروسالبية وقطبية الرابطة",
+   "summary": "فرق الكهروسالبية بين ذرتي الرابطة يحدد نوعها: أيونية غالبًا إذا زاد على $1.7$، وتساهمية قطبية بين $0.4$ و $1.7$، وتساهمية غير قطبية إذا قل عن $0.4$.",
+   "books": [
+    "chem2-1:4-5"
+   ],
+   "tahsili": [
+    "13:1",
+    "13:2"
+   ],
+   "prereqs": [
+    "chem.periodic.ionization-electronegativity",
+    "chem.covalent.bond"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.polarity.molecule",
+   "scope": "core",
+   "title": "قطبية الجزيئات والذوبان",
+   "summary": "الجزيء قطبي إذا كانت روابطه قطبية وشكله غير متماثل، وغير قطبي إذا كان متماثلًا، والمواد القطبية تذوب في المذيبات القطبية وغير القطبية في غير القطبية.",
+   "books": [
+    "chem2-1:4-5"
+   ],
+   "tahsili": [
+    "13:2"
+   ],
+   "prereqs": [
+    "chem.polarity.bond",
+    "chem.covalent.shapes"
+   ],
+   "verified": false
+  },
+  {
    "id": "chem.mole.mole",
    "scope": "core",
    "title": "المول وعدد أفوجادرو",
