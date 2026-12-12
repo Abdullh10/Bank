@@ -2157,3 +2157,9 @@ td.nowrap { white-space: nowrap; }
 @media print { .fd-bar { display: none; } }
 .fd-ch { font-size: 1rem; color: var(--brand); margin: 1rem 0 .55rem; }
 .fd-book .fd-ch:first-of-type { margin-top: .3rem; }
+.fd-book > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.fd-book > summary::-webkit-details-marker { display: none; }
+.fd-book > summary .ttl { margin: 0; }
+.fd-book[open] > summary { margin-bottom: .4rem; }
+.fd-todo { border-style: dashed; background: transparent; padding-block: .5rem; }
+.fd-todo b { font-weight: 500; color: var(--ink-2); }

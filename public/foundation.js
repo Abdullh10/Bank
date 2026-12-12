@@ -119,6 +119,31 @@ async function mapPage(ctx) {
         ${a?.status ? `<button type="button" data-status="${esc(c.id)}" data-to="${a.status === 'approved' ? 'draft' : 'approved'}">${a.status === 'approved' ? 'إرجاع إلى مسودة' : 'اعتماد الدرس'}</button>` : ''}</div>
     </li>`;
   };
+  // الفهرس كاملًا: كل دروس الكتب بترتيبها؛ الدرس الذي لم يُكتب تأسيسه «قيد الإعداد» بلا أزرار
+  // يُفتح الكتاب الذي فيه دروس جاهزة؛ وإن لم يوجد فأول كتاب فيه مفاهيم
+  const openBooks = new Set(placed.filter(x => x.c.lesson).map(x => x.p.k));
+  if (!openBooks.size && placed.length) openBooks.add(placed[0].p.k);
+  const fullIndex = () => BOOK_ORDER.map(k => book(k)).filter(Boolean).map(bk => {
+    const here = placed.filter(x => x.p.k === bk.id);
+    const ready = here.filter(x => x.c.lesson).length;
+    const total = bk.chapters.reduce((n, ch) => n + ch.lessons.length, 0);
+    const open = openBooks.has(bk.id);
+    return `<details class="card fd-book" ${open ? 'open' : ''}><summary>${ttl('book', `${bookName(bk.id, esc)} <span class="small muted">· ${esc(bk.grade || '')}</span>`)}
+        <span class="small muted">${ready ? `${ready} ${ready === 1 ? 'درس جاهز' : ready === 2 ? 'درسان جاهزان' : 'دروس جاهزة'} · ` : ''}${total} درسًا في الكتاب</span></summary>
+      ${bk.chapters.map(ch => `<h3 class="fd-ch">الفصل <bdi>${ch.number}</bdi>: ${esc(ch.title)}</h3>
+        <ol class="fd-map">${ch.lessons.map(l => {
+          const own = here.filter(x => x.p.b === l.id).map(x => row(x.c)).join('');
+          if (own) return own;
+          // درس يغطيه مفهوم سبق في كتاب آخر (مثل التركيب النسبي في كيمياء 1 و 2-1)
+          const also = m.concepts.filter(c => (c.books || []).includes(l.id) && placeOf(c)?.b !== l.id);
+          return `<li class="fd-node fd-todo"><span class="fd-dot s0" aria-hidden="true"></span>
+            <div class="fd-node-body"><b>${esc(l.title)}</b><span class="small muted">الدرس ${ltr(l.id.split(':')[1], esc)}${also.length
+              ? ` · يغطيه: ${also.map(c => c.lesson ? `<a href="#/foundation/${encodeURIComponent(c.id)}">${esc(c.title)}</a>` : esc(c.title)).join('، ')}`
+              : ''}</span></div>
+            ${also.length ? '' : '<span class="small muted">قيد الإعداد</span>'}</li>`;
+        }).join('')}</ol>`).join('')}
+    </details>`;
+  }).join('');
   $app.innerHTML = `<div class="crumbs">${m.preview ? 'التأسيس (معاينة الفريق)' : '<a href="#/tahsili">الاستعداد للتحصيلي</a> ‹ التأسيس'}</div>
     <section class="hero banner"><div class="hero-ic">${icon('layers', 64)}<div>
       <span class="eyebrow">${icon('spark', 18)} اختياري لمن يحتاج بناء الأساس</span>
@@ -141,12 +166,10 @@ async function mapPage(ctx) {
       </section></div>`}
     ${m.resume && !m.preview ? `<section class="card fd-resume"><span>${icon('history', 28)} أكمل من حيث توقفت: <b>${esc(m.resume.title)}</b> · ${esc(STAGES[Math.min(m.resume.stage, 7) - 1] || '')}</span>
       <a class="btn primary" href="#/foundation/${encodeURIComponent(m.resume.id)}">أكمل ←</a></section>` : ''}
-    ${books.map(k => {
-      const bk = book(k), items = placed.filter(x => x.p.k === k);
-      const chs = [...new Set(items.map(x => x.p.ch))];
-      return `<section class="card fd-book">${ttl('book', `${bookName(k, esc)}${bk?.grade ? ` <span class="small muted">· ${esc(bk.grade)}</span>` : ''}`)}
-        ${chs.map(ch => `<h3 class="fd-ch">الفصل <bdi>${ch}</bdi>${bk ? `: ${esc(bk.chapters.find(x => x.number === ch)?.title || '')}` : ''}</h3>
-          <ol class="fd-map">${items.filter(x => x.p.ch === ch).map(x => row(x.c)).join('')}</ol>`).join('')}</section>`;
+    ${cur ? fullIndex() : books.map(k => {
+      const items = placed.filter(x => x.p.k === k);
+      return `<section class="card fd-book">${ttl('book', bookName(k, esc))}
+        <ol class="fd-map">${items.map(x => row(x.c)).join('')}</ol></section>`;
     }).join('')}`;
   $app.querySelectorAll('[data-quick]').forEach(b => { b.onclick = () => startConceptPractice(ctx, b.dataset.quick, b); });
   $app.querySelectorAll('[data-status]').forEach(b => {
