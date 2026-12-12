@@ -370,21 +370,6 @@
    "verified": false
   },
   {
-   "id": "chem.formulas.writing",
-   "scope": "stub",
-   "title": "كتابة الصيغ الكيميائية للمركبات",
-   "books": [
-    "chem2-1:3-3",
-    "chem2-1:4-2"
-   ],
-   "tahsili": [
-    "10:3",
-    "11:4"
-   ],
-   "prereqs": [],
-   "verified": true
-  },
-  {
    "id": "chem.electrons.waves",
    "scope": "core",
    "title": "الموجات الكهرومغناطيسية والطيف",
@@ -593,6 +578,89 @@
    ],
    "prereqs": [
     "chem.periodic.atomic-radius"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.ionic.ions",
+   "scope": "core",
+   "title": "تكوّن الأيونات",
+   "summary": "الفلز يفقد إلكترونات تكافؤه فيصبح أيونًا موجبًا، واللافلز يكتسب إلكترونات فيصبح أيونًا سالبًا، ويصل كلاهما غالبًا إلى توزيع الغاز النبيل.",
+   "books": [
+    "chem2-1:3-1"
+   ],
+   "tahsili": [
+    "10:1"
+   ],
+   "prereqs": [
+    "chem.periodic.ionization-electronegativity",
+    "chem.electrons.configuration"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.ionic.bond",
+   "scope": "core",
+   "title": "الرابطة الأيونية وخواص المركبات الأيونية",
+   "summary": "الرابطة الأيونية تجاذب كهروستاتيكي بين أيونات مختلفة الشحنة تتكون غالبًا بين فلز ولافلز، والمركبات الأيونية بلورية صلبة عالية الانصهار.",
+   "books": [
+    "chem2-1:3-2"
+   ],
+   "tahsili": [
+    "10:1"
+   ],
+   "prereqs": [
+    "chem.ionic.ions"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.ionic.lattice-energy",
+   "scope": "core",
+   "title": "طاقة الشبكة البلورية",
+   "summary": "طاقة الشبكة البلورية هي الطاقة اللازمة لفصل أيونات مول واحد من المركب الأيوني، وتزداد بزيادة شحنة الأيونات وصغر حجمها.",
+   "books": [
+    "chem2-1:3-2"
+   ],
+   "tahsili": [
+    "10:2"
+   ],
+   "prereqs": [
+    "chem.ionic.bond",
+    "chem.periodic.atomic-radius"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.formulas.writing",
+   "scope": "core",
+   "title": "صيغ المركبات الأيونية وأسماؤها",
+   "summary": "تُكتب صيغة المركب الأيوني بالأيون الموجب أولًا بأعداد تجعل مجموع الشحنات صفرًا، ويُسمى باسم الأيون السالب ثم الموجب.",
+   "books": [
+    "chem2-1:3-3"
+   ],
+   "tahsili": [
+    "10:3"
+   ],
+   "prereqs": [
+    "chem.ionic.ions"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.metallic.bond",
+   "scope": "core",
+   "title": "الرابطة الفلزية وخواص الفلزات",
+   "summary": "الرابطة الفلزية تجاذب بين أيونات الفلز الموجبة والإلكترونات الحرة في بحر الإلكترونات، وهي سبب توصيل الفلزات وقابليتها للطرق والسحب.",
+   "books": [
+    "chem2-1:3-4"
+   ],
+   "tahsili": [
+    "11:1"
+   ],
+   "prereqs": [
+    "chem.periodic.families",
+    "chem.ionic.ions"
    ],
    "verified": false
   },
