@@ -2163,3 +2163,4 @@ td.nowrap { white-space: nowrap; }
 .fd-book[open] > summary { margin-bottom: .4rem; }
 .fd-todo { border-style: dashed; background: transparent; padding-block: .5rem; }
 .fd-todo b { font-weight: 500; color: var(--ink-2); }
+.fd-link .fd-where { display: inline-flex; align-items: center; gap: .3rem; color: var(--accent, var(--ink-2)); }

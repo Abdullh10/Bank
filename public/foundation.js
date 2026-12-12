@@ -119,6 +119,17 @@ async function mapPage(ctx) {
         ${a?.status ? `<button type="button" data-status="${esc(c.id)}" data-to="${a.status === 'approved' ? 'draft' : 'approved'}">${a.status === 'approved' ? 'إرجاع إلى مسودة' : 'اعتماد الدرس'}</button>` : ''}</div>
     </li>`;
   };
+  const linked = (c, l) => {
+    const st = STATES[c.state] || STATES.new, p = placeOf(c);
+    return `<li class="fd-node fd-link">
+      <span class="fd-dot ${st.cls}" aria-hidden="true"></span>
+      <div class="fd-node-body"><b>${esc(c.title)}</b>
+        <span class="small muted">الدرس ${ltr(l.id.split(':')[1], esc)}: ${esc(l.title)}</span>
+        <span class="small fd-where">${line('book', 14)}مشروح في ${bookName(p.k, esc)} · الفصل ${ltr(String(p.ch), esc)} · الإتقان مشترك بين الكتابين</span></div>
+      <div class="fd-node-acts">${m.preview ? '' : `<span class="fd-st ${st.cls}">${st.t}</span>`}
+        ${c.lesson ? `<a class="btn" href="#/foundation/${encodeURIComponent(c.id)}">${m.preview ? 'معاينة' : c.completed ? 'افتح الدرس' : 'اذهب إلى الدرس'}</a>` : '<span class="small muted">الدرس قيد الإعداد</span>'}</div>
+    </li>`;
+  };
   // الفهرس كاملًا: كل دروس الكتب بترتيبها؛ الدرس الذي لم يُكتب تأسيسه «قيد الإعداد» بلا أزرار
   // يُفتح الكتاب الذي فيه دروس جاهزة؛ وإن لم يوجد فأول كتاب فيه مفاهيم
   const openBooks = new Set(placed.filter(x => x.c.lesson).map(x => x.p.k));
@@ -134,13 +145,12 @@ async function mapPage(ctx) {
         <ol class="fd-map">${ch.lessons.map(l => {
           const own = here.filter(x => x.p.b === l.id).map(x => row(x.c)).join('');
           if (own) return own;
-          // درس يغطيه مفهوم سبق في كتاب آخر (مثل التركيب النسبي في كيمياء 1 و 2-1)
+          // درس يغطيه مفهوم شُرح في كتاب سابق (مثل التركيب النسبي في كيمياء 1 و 2-1): بطاقة إحالة بحالة الإتقان نفسها وزر يفتح الدرس
           const also = m.concepts.filter(c => (c.books || []).includes(l.id) && placeOf(c)?.b !== l.id);
+          if (also.length) return also.map(c => linked(c, l)).join('');
           return `<li class="fd-node fd-todo"><span class="fd-dot s0" aria-hidden="true"></span>
-            <div class="fd-node-body"><b>${esc(l.title)}</b><span class="small muted">الدرس ${ltr(l.id.split(':')[1], esc)}${also.length
-              ? ` · يغطيه: ${also.map(c => c.lesson ? `<a href="#/foundation/${encodeURIComponent(c.id)}">${esc(c.title)}</a>` : esc(c.title)).join('، ')}`
-              : ''}</span></div>
-            ${also.length ? '' : '<span class="small muted">قيد الإعداد</span>'}</li>`;
+            <div class="fd-node-body"><b>${esc(l.title)}</b><span class="small muted">الدرس ${ltr(l.id.split(':')[1], esc)}</span></div>
+            <span class="small muted">قيد الإعداد</span></li>`;
         }).join('')}</ol>`).join('')}
     </details>`;
   }).join('');
