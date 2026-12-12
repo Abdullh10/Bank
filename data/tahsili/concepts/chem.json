@@ -385,6 +385,136 @@
    "verified": true
   },
   {
+   "id": "chem.electrons.waves",
+   "scope": "core",
+   "title": "الموجات الكهرومغناطيسية والطيف",
+   "summary": "الموجة الكهرومغناطيسية تُوصف بطولها الموجي وترددها، وكلها تسير في الفراغ بسرعة الضوء، فالطول الموجي والتردد متعاكسان.",
+   "books": [
+    "chem2-1:1-1"
+   ],
+   "tahsili": [
+    "6:1"
+   ],
+   "prereqs": [],
+   "verified": false
+  },
+  {
+   "id": "chem.electrons.quantum-photon",
+   "scope": "core",
+   "title": "الكم والفوتون وطيف الانبعاث الذري",
+   "summary": "الطاقة مكمّاة، والفوتون جسيم لا كتلة له يحمل كمًّا من الطاقة يتناسب طرديًا مع التردد، ولكل عنصر طيف انبعاث مميز.",
+   "books": [
+    "chem2-1:1-1"
+   ],
+   "tahsili": [
+    "6:2"
+   ],
+   "prereqs": [
+    "chem.electrons.waves"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.electrons.bohr",
+   "scope": "core",
+   "title": "نموذج بور لذرة الهيدروجين",
+   "summary": "الإلكترون في مستويات طاقة محددة، ويطلق فوتونًا عند هبوطه إلى مستوى أدنى، فتتكون سلاسل ليمان وبالمر وباشن.",
+   "books": [
+    "chem2-1:1-2"
+   ],
+   "tahsili": [
+    "6:3"
+   ],
+   "prereqs": [
+    "chem.electrons.quantum-photon",
+    "chem.atom.structure"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.electrons.quantum-model",
+   "scope": "core",
+   "title": "النموذج الميكانيكي الكمي للذرة",
+   "summary": "للإلكترون خصائص موجية، ولا يمكن تحديد موقعه وسرعته معًا بدقة، فنصف موقعه المحتمل بالمجال الذري.",
+   "books": [
+    "chem2-1:1-2"
+   ],
+   "tahsili": [
+    "6:4"
+   ],
+   "prereqs": [
+    "chem.electrons.bohr"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.electrons.orbitals",
+   "scope": "core",
+   "title": "مستويات الطاقة والمجالات الذرية",
+   "summary": "عدد الكم الرئيس يحدد مستوى الطاقة، وفي المستوى n عدد n من المستويات الثانوية و $n^2$ من المجالات تتسع لـ $2n^2$ من الإلكترونات.",
+   "books": [
+    "chem2-1:1-2"
+   ],
+   "tahsili": [
+    "6:5"
+   ],
+   "prereqs": [
+    "chem.electrons.quantum-model"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.electrons.configuration-rules",
+   "scope": "core",
+   "title": "قواعد التوزيع الإلكتروني",
+   "summary": "مبدأ أوفباو: المجال الأقل طاقة أولًا. مبدأ باولي: إلكترونان بغزلين متعاكسين في المجال. قاعدة هوند: إلكترون منفرد في كل مجال متساوي الطاقة قبل الازدواج.",
+   "books": [
+    "chem2-1:1-3"
+   ],
+   "tahsili": [
+    "7:1"
+   ],
+   "prereqs": [
+    "chem.electrons.orbitals"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.electrons.configuration",
+   "scope": "core",
+   "title": "كتابة التوزيع الإلكتروني",
+   "summary": "يُكتب التوزيع بملء المستويات الثانوية بترتيب أوفباو حتى يكتمل العدد الذري، ويُختصر برمز الغاز النبيل السابق، مع استثناءات مثل الكروم والنحاس.",
+   "books": [
+    "chem2-1:1-3"
+   ],
+   "tahsili": [
+    "7:2",
+    "7:3",
+    "7:4"
+   ],
+   "prereqs": [
+    "chem.electrons.configuration-rules",
+    "chem.atom.numbers"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.electrons.valence-lewis",
+   "scope": "core",
+   "title": "إلكترونات التكافؤ والتمثيل النقطي",
+   "summary": "إلكترونات التكافؤ هي إلكترونات مستوى الطاقة الرئيس الأخير، وتمثيل لويس يرسمها نقاطًا حول رمز العنصر.",
+   "books": [
+    "chem2-1:1-3"
+   ],
+   "tahsili": [
+    "7:5"
+   ],
+   "prereqs": [
+    "chem.electrons.configuration"
+   ],
+   "verified": false
+  },
+  {
    "id": "chem.mole.mole",
    "scope": "core",
    "title": "المول وعدد أفوجادرو",
