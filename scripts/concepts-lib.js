@@ -115,6 +115,26 @@ function checkQ(q, where, errs) {
   if (!Array.isArray(q.why) || q.why.length !== 4 || q.why.some((w, i) => (i === q.correct) !== !String(w).trim()))
     errs.push(`${where}: سبب خطأ لكل بديل خاطئ، وفارغ للبديل الصحيح`);
 }
+// قواعد التحصيلي (قرار مالك المشروع 2026-12-12): الاختبار بلا آلة حاسبة، ويركز على المفاهيم (تذكر وفهم)، وأسئلة المهارات العليا قليلة.
+export const BASIC_LEVELS = new Set(['تذكر', 'فهم']);
+export const HIGHER_LEVELS = new Set(['تحليل', 'تقويم', 'تركيب', 'ابتكار', 'إبداع']);
+// عدد الأرقام المعنوية لرقم مكتوب («0.050» = 2، «1200» = 2، «63.5» = 3)
+export const sigDigits = n => {
+  const d = n.replace('.', '').replace(/^0+/, '');
+  return (n.includes('.') ? d : d.replace(/0+$/, '')).length;
+};
+// الأرقام داخل الصيغ: لا تقريب (≈ يعني قسمة لا تخرج بالذهن)، ولا رقم بأكثر من 3 أرقام معنوية
+export function checkNoCalculator(s) {
+  const errs = [];
+  for (const m of String(s).matchAll(/\$([^$]+)\$/g)) {
+    const tex = m[1];
+    if (/\\approx/.test(tex)) errs.push(`تقريب يحتاج آلة حاسبة: $${tex}$`);
+    // الأسس (10^{23}) والمعاملات السفلية (H_2) ليست أرقامًا تُحسب
+    const nums = tex.replace(/\^\{[^}]*\}|\^-?\d+|_\{[^}]*\}|_\d+/g, ' ').match(/\d+(?:\.\d+)?/g) || [];
+    for (const n of nums) if (sigDigits(n) > 3) errs.push(`رقم يحتاج آلة حاسبة (${n}): $${tex}$`);
+  }
+  return errs;
+}
 export function checkLesson(les, conceptIds) {
   const errs = [], at = `درس ${les?.concept}`;
   if (!conceptIds.has(les?.concept)) return [`${at}: المفهوم غير معرَّف في concepts`];
@@ -129,6 +149,9 @@ export function checkLesson(les, conceptIds) {
   if (les.example && (!les.example.question || !les.example.steps?.length || les.example.steps.some(x => !x.title || !x.body))) errs.push(`${at}: المثال المحلول ناقص`);
   if (!Array.isArray(les.check) || les.check.length < 2 || les.check.length > 4) errs.push(`${at}: من 2 إلى 4 أسئلة في «اختبر فهمك»`);
   (les.check || []).forEach((q, i) => checkQ(q, `${at} · اختبر فهمك ${i + 1}`, errs));
+  const levels = (les.check || []).map(q => q.level);
+  if (!levels.some(l => BASIC_LEVELS.has(l))) errs.push(`${at}: «اختبر فهمك» بلا سؤال مفاهيمي (تذكر أو فهم)`);
+  if (levels.filter(l => HIGHER_LEVELS.has(l)).length > 1) errs.push(`${at}: أكثر من سؤال مهارات عليا في «اختبر فهمك»`);
   const ids = [les.warm?.id, ...(les.check || []).map(q => q.id)];
   if (new Set(ids).size !== ids.length) errs.push(`${at}: معرّفات الأسئلة مكررة`);
   if (!Number.isInteger(les.tahsili?.count) || les.tahsili.count < 1 || les.tahsili.count > 5) errs.push(`${at}: عدد أسئلة التجميعات من 1 إلى 5`);
@@ -140,6 +163,8 @@ export function checkLesson(les, conceptIds) {
       if (['concept', 'id', 'f', 'type', 'level'].includes(path.at(-1)) || path.includes('links')) return;
       if (unbalanced(v)) errs.push(`${at} (${path.join('.')}): علامة $ بلا نظير`);
       for (const e of checkBidi(v)) errs.push(`${at} (${path.join('.')}): ${e}`);
+      for (const e of checkNoCalculator(v)) errs.push(`${at} (${path.join('.')}): ${e}`);
+      if (/[\u0000-\u0009\u000b-\u001f]/.test(v)) errs.push(`${at} (${path.join('.')}): محرف تحكم في النص (مثل \\t بدل \\text)`);
     } else if (Array.isArray(v)) v.forEach((x, i) => walk(x, [...path, i]));
     else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walk(x, [...path, k]);
   };

@@ -1,7 +1,7 @@
 // خريطة المقرر ومفاهيم التأسيس (scripts/concepts-lib.js)
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkAll, checkBidi, uncoveredTopics, loadAll, lessonIndex, checkMapping, loadMappings, checkLesson, loadLessons } from '../scripts/concepts-lib.js';
+import { checkAll, checkBidi, uncoveredTopics, loadAll, lessonIndex, checkMapping, loadMappings, checkLesson, loadLessons, checkNoCalculator, sigDigits } from '../scripts/concepts-lib.js';
 
 const data = loadAll();
 
@@ -68,4 +68,18 @@ test('فحص الدرس يكتشف الأخطاء', () => {
   l.card.links = ['chem.nope'];
   const errs = checkLesson(l, ids).join('\n');
   for (const re of [/بلا نظير/, /رقم مع وحدة/, /صيغة كيميائية/, /فارغ للبديل الصحيح/, /متطابقان/, /chem.nope/]) assert.match(errs, re);
+});
+test('التحصيلي بلا آلة حاسبة: يكتشف التقريب والأرقام الطويلة', () => {
+  assert.deepEqual([sigDigits('0.050'), sigDigits('1200'), sigDigits('63.5'), sigDigits('159.6'), sigDigits('6.02')], [2, 2, 3, 4, 3]);
+  assert.deepEqual(checkNoCalculator('$n = 16\\div32 = 0.50\\,\\text{mol}$ و $6.02\\times10^{23}$ و $\\text{C}_{12}\\text{H}_{22}$'), []);
+  assert.equal(checkNoCalculator('$\\dfrac{32}{44}\\times100 \\approx 72.7\\%$').length, 1);
+  assert.equal(checkNoCalculator('$M = 159.6\\,\\text{g/mol}$').length, 1);
+});
+test('التحصيلي يركز على المفاهيم: سؤال تذكر أو فهم في كل درس، ومهارات عليا واحد على الأكثر', () => {
+  const ids = new Set(data.concepts.concepts.map(c => c.id));
+  const l = structuredClone(loadLessons()[0].lesson);
+  l.check.forEach(q => { q.level = 'تحليل'; });
+  l.cards[0].title = 'خطأ\text';
+  const errs = checkLesson(l, ids).join('\n');
+  for (const re of [/بلا سؤال مفاهيمي/, /أكثر من سؤال مهارات عليا/, /محرف تحكم/]) assert.match(errs, re);
 });
