@@ -136,8 +136,8 @@ export function checkNoCalculator(s) {
   for (const m of String(s).matchAll(/\$([^$]+)\$/g)) {
     const tex = m[1];
     if (/\\approx/.test(tex)) errs.push(`تقريب يحتاج آلة حاسبة: $${tex}$`);
-    // الأسس (10^{23}) والمعاملات السفلية (H_2) ليست أرقامًا تُحسب
-    const nums = tex.replace(/\^\{[^}]*\}|\^-?\d+|_\{[^}]*\}|_\d+/g, ' ').match(/\d+(?:\.\d+)?/g) || [];
+    // الأسس (10^{23}) والمعاملات السفلية (H_2) ليست أرقامًا تُحسب، وزوايا الروابط (109.5^{\circ}) قيم تُحفظ لا تُحسب
+    const nums = tex.replace(/\d+(?:\.\d+)?\^\{?\\circ\}?/g, ' ').replace(/\^\{[^}]*\}|\^-?\d+|_\{[^}]*\}|_\d+/g, ' ').match(/\d+(?:\.\d+)?/g) || [];
     for (const n of nums) if (sigDigits(n) > 3) errs.push(`رقم يحتاج آلة حاسبة (${n}): $${tex}$`);
   }
   return errs;

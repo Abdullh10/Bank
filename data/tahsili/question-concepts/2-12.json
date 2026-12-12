@@ -1,0 +1,31 @@
+{
+ "meta": {"subject": 2, "unit": 12, "note": "ربط أسئلة الوحدة 12 بالمفاهيم. السؤال يُعرَّف بـ (topic, number) = موضوعه وترتيبه داخل موضوعه. أول مفهوم هو الأساسي. review: ملاحظة تحتاج قرار المعلم."},
+ "items": [
+  {"topic": 1, "number": 1, "concepts": ["chem.covalent.lewis"]},
+  {"topic": 1, "number": 2, "concepts": ["chem.covalent.lewis"]},
+  {"topic": 1, "number": 3, "concepts": ["chem.covalent.lewis"]},
+  {"topic": 1, "number": 4, "concepts": ["chem.covalent.lewis"]},
+  {"topic": 1, "number": 5, "concepts": ["chem.covalent.lewis"]},
+  {"topic": 2, "number": 1, "concepts": ["chem.covalent.lewis"]},
+  {"topic": 2, "number": 2, "concepts": ["chem.covalent.lewis"]},
+  {"topic": 2, "number": 3, "concepts": ["chem.covalent.lewis"]},
+  {"topic": 3, "number": 1, "concepts": ["chem.covalent.shapes"]},
+  {"topic": 3, "number": 2, "concepts": ["chem.covalent.shapes"]},
+  {"topic": 3, "number": 3, "concepts": ["chem.covalent.shapes"]},
+  {"topic": 3, "number": 4, "concepts": ["chem.covalent.shapes"]},
+  {"topic": 3, "number": 5, "concepts": ["chem.covalent.shapes"]},
+  {"topic": 3, "number": 6, "concepts": ["chem.covalent.shapes"]},
+  {"topic": 3, "number": 7, "concepts": ["chem.covalent.shapes"]},
+  {"topic": 3, "number": 8, "concepts": ["chem.covalent.shapes"]},
+  {"topic": 3, "number": 9, "concepts": ["chem.covalent.shapes"]},
+  {"topic": 3, "number": 10, "concepts": ["chem.covalent.shapes"]},
+  {"topic": 3, "number": 11, "concepts": ["chem.covalent.shapes"]},
+  {"topic": 3, "number": 12, "concepts": ["chem.covalent.shapes"]},
+  {"topic": 3, "number": 13, "concepts": ["chem.covalent.shapes"]},
+  {"topic": 3, "number": 14, "concepts": ["chem.covalent.shapes"]},
+  {"topic": 3, "number": 15, "concepts": ["chem.covalent.shapes"]},
+  {"topic": 3, "number": 16, "concepts": ["chem.covalent.shapes"]},
+  {"topic": 3, "number": 17, "concepts": ["chem.covalent.shapes"]},
+  {"topic": 3, "number": 18, "concepts": ["chem.covalent.shapes"]}
+ ]
+}

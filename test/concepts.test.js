@@ -89,6 +89,8 @@ test('التحصيلي بلا آلة حاسبة: يكتشف التقريب وا�
   assert.deepEqual([sigDigits('0.050'), sigDigits('1200'), sigDigits('63.5'), sigDigits('159.6'), sigDigits('6.02')], [2, 2, 3, 4, 3]);
   assert.deepEqual(checkNoCalculator('$n = 16\\div32 = 0.50\\,\\text{mol}$ و $6.02\\times10^{23}$ و $\\text{C}_{12}\\text{H}_{22}$'), []);
   assert.equal(checkNoCalculator('$\\dfrac{32}{44}\\times100 \\approx 72.7\\%$').length, 1);
+  assert.deepEqual(checkNoCalculator('$109.5^{\\circ}$ و $104.5^\\circ$'), []);
+  assert.equal(checkNoCalculator('$109.5$').length, 1);
   assert.equal(checkNoCalculator('$M = 159.6\\,\\text{g/mol}$').length, 1);
 });
 test('التحصيلي يركز على المفاهيم: سؤال تذكر أو فهم في كل درس، ومهارات عليا واحد على الأكثر', () => {
