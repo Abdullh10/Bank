@@ -22,12 +22,22 @@ const shuffle = a => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) 
 const ttl = (ic, html, tag = 'h2', size = 30) => `<${tag} class="ttl">${icon(ic, size)}<span>${html}</span></${tag}>`;
 // «كيمياء 2-1 · الدرس 5-3»: الأرقام بشرطة تُعزل من اليسار لليمين، وإلا انقلبت في السطر العربي («1-2»)
 const ltr = (s, esc) => `<bdi dir="ltr">${esc(s)}</bdi>`;
+const bookName = (k, esc) => (BOOKS[k] || k).replace(/^(\S+) (.+)$/, (_, w, n) => `${esc(w)} ${ltr(n, esc)}`);
 const bookRef = (b, esc) => {
   const [k, l] = String(b).split(':');
-  const name = (BOOKS[k] || k).replace(/^(\S+) (.+)$/, (_, w, n) => `${esc(w)} ${ltr(n, esc)}`);
-  return `${name} · الدرس ${ltr(l, esc)}`;
+  return `${bookName(k, esc)} · الدرس ${ltr(l, esc)}`;
 };
-const unitOf = c => Number(String(c.tahsili?.[0] || '').split(':')[0]) || null;
+const BOOK_ORDER = Object.keys(BOOKS);
+// فهارس الكتب (data/curriculum/chem.json): الخريطة مرتبة بالمقررات ثم الفصول ثم الدروس كما في الكتاب
+let curriculum = null;
+const loadCurriculum = () => (curriculum ||= fetch(new URL('../data/curriculum/chem.json', location.href))
+  .then(r => (r.ok ? r.json() : null)).catch(() => null).then(d => { if (!d) curriculum = null; return d; }));
+// موضع المفهوم: أول درس له في ترتيب الكتب (كيمياء 1 ثم 2-1 ثم 2-2 ثم 3)
+const placeOf = c => {
+  const refs = (c.books || []).map(b => { const [k, l] = b.split(':'); const [ch, n] = l.split('-').map(Number); return { b, k, ch, n, i: BOOK_ORDER.indexOf(k) }; })
+    .filter(r => r.i >= 0).sort((x, y) => x.i - y.i || x.ch - y.ch || x.n - y.n);
+  return refs[0] || null;
+};
 
 // مستوى الجاهزية بدل نسبة منخفضة محبطة (توصية مستشار الطلاب)
 export function readinessLevel(pct) {
@@ -81,9 +91,12 @@ async function mapPage(ctx) {
   const core = m.concepts.filter(c => c.scope === 'core');
   const visible = core.filter(c => c.lesson);
   const lv = readinessLevel(m.readiness.pct);
-  const units = [...new Set(core.map(unitOf))].filter(Boolean).sort((a, b) => a - b);
-  const unitTitle = n => (m.units.find(u => u.number === n)?.title || '').replace(/^[^·]*·\s*/, '');
-  const stub = core.length ? m.concepts.filter(c => c.scope === 'stub') : [];
+  const cur = await loadCurriculum();
+  const book = k => cur?.books?.find(x => x.id === k);
+  const lessonTitle = ref => book(ref.split(':')[0])?.chapters.flatMap(ch => ch.lessons).find(l => l.id === ref)?.title;
+  const placed = (core.length ? m.concepts : []).map(c => ({ c, p: placeOf(c) })).filter(x => x.p)
+    .sort((x, y) => x.p.i - y.p.i || x.p.ch - y.p.ch || x.p.n - y.p.n);
+  const books = BOOK_ORDER.filter(k => placed.some(x => x.p.k === k));
   const prereqNote = c => {
     const weak = c.prereqs.map(id => byId[id]).filter(p => p && p.scope === 'core' && p.state !== 'mastered');
     return weak.length ? `<span class="small muted">يُستحسن قبله: ${weak.map(p => esc(p.title)).join('، ')}</span>` : '';
@@ -96,9 +109,10 @@ async function mapPage(ctx) {
     return `<li class="fd-node">
       <span class="fd-dot ${st.cls}" aria-hidden="true"></span>
       <div class="fd-node-body"><b>${esc(c.title)}</b>
-        <span class="small muted">${c.minutes ? `نحو ${c.minutes} دقائق · ` : ''}${c.questions} سؤالًا في التجميعات${c.completed ? ' · أكملت الدرس' : ''}</span>
+        ${placeOf(c) ? `<span class="small muted">${(c.books || []).map(r => `${bookRef(r, esc)}${lessonTitle(r) ? `: ${esc(lessonTitle(r))}` : ''}`).join('، ')}</span>` : ''}
+        <span class="small muted">${c.scope === 'stub' ? 'مفهوم سابق تعتمد عليه الدروس التالية · ' : ''}${c.minutes ? `نحو ${c.minutes} دقائق · ` : ''}${c.questions ? `${c.questions} سؤالًا في التجميعات` : 'لا أسئلة مربوطة بعد'}${c.completed ? ' · أكملت الدرس' : ''}</span>
         ${m.preview ? '' : prereqNote(c)}
-        ${a ? `<span class="small">${a.status === 'approved' ? '<span class="badge ok">معتمد</span>' : '<span class="badge warn">مسودة</span>'} النسخة ${a.version} · ${a.learners ? `بدأه ${a.learners} من الطلاب` : 'لم يبدأه طالب بعد'}</span>` : ''}</div>
+        ${a?.status ? `<span class="small">${a.status === 'approved' ? '<span class="badge ok">معتمد</span>' : '<span class="badge warn">مسودة</span>'} النسخة ${a.version} · ${a.learners ? `بدأه ${a.learners} من الطلاب` : 'لم يبدأه طالب بعد'}</span>` : ''}</div>
       <div class="fd-node-acts">${m.preview ? '' : `<span class="fd-st ${st.cls}">${st.t}</span>`}
         ${go}
         ${!m.preview && c.questions ? `<button type="button" class="fd-quick" data-quick="${esc(c.id)}">${line('next', 15)}تحدٍّ سريع</button>` : ''}
@@ -127,10 +141,13 @@ async function mapPage(ctx) {
       </section></div>`}
     ${m.resume && !m.preview ? `<section class="card fd-resume"><span>${icon('history', 28)} أكمل من حيث توقفت: <b>${esc(m.resume.title)}</b> · ${esc(STAGES[Math.min(m.resume.stage, 7) - 1] || '')}</span>
       <a class="btn primary" href="#/foundation/${encodeURIComponent(m.resume.id)}">أكمل ←</a></section>` : ''}
-    ${units.map(u => `<section class="card">${ttl('chapters', `الوحدة <bdi>${u}</bdi>: ${esc(unitTitle(u))}`)}
-      <ol class="fd-map">${core.filter(c => unitOf(c) === u).map(row).join('')}</ol></section>`).join('')}
-    ${stub.length ? `<section class="card">${ttl('book', 'متطلبات من دروس سابقة')}<p class="small muted">مفاهيم تعتمد عليها هذه الوحدة، ودروسها في وحداتها.</p>
-      <ul class="fd-stubs">${stub.map(c => `<li><b>${esc(c.title)}</b>${c.books.length ? ` <span class="small muted">(${c.books.map(b => bookRef(b, esc)).join('، ')})</span>` : ''}</li>`).join('')}</ul></section>` : ''}`;
+    ${books.map(k => {
+      const bk = book(k), items = placed.filter(x => x.p.k === k);
+      const chs = [...new Set(items.map(x => x.p.ch))];
+      return `<section class="card fd-book">${ttl('book', `${bookName(k, esc)}${bk?.grade ? ` <span class="small muted">· ${esc(bk.grade)}</span>` : ''}`)}
+        ${chs.map(ch => `<h3 class="fd-ch">الفصل <bdi>${ch}</bdi>${bk ? `: ${esc(bk.chapters.find(x => x.number === ch)?.title || '')}` : ''}</h3>
+          <ol class="fd-map">${items.filter(x => x.p.ch === ch).map(x => row(x.c)).join('')}</ol>`).join('')}</section>`;
+    }).join('')}`;
   $app.querySelectorAll('[data-quick]').forEach(b => { b.onclick = () => startConceptPractice(ctx, b.dataset.quick, b); });
   $app.querySelectorAll('[data-status]').forEach(b => {
     b.onclick = async () => {
