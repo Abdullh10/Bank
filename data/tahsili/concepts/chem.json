@@ -550,6 +550,21 @@
     "chem.stoich.limiting"
    ],
    "verified": true
+  },
+  {
+   "id": "chem.redox.balancing",
+   "scope": "stub",
+   "title": "وزن معادلات الأكسدة والاختزال",
+   "books": [
+    "chem3:3-2"
+   ],
+   "tahsili": [
+    "4:3"
+   ],
+   "prereqs": [
+    "chem.reactions.balancing"
+   ],
+   "verified": true
   }
  ]
 }
