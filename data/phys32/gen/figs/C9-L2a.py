@@ -14,7 +14,10 @@ def nuclide(x, y, A, Z, sym, size=20, color=INK, anchor_left=True):
     a, z = str(A).replace('-', '−'), str(Z).replace('-', '−')
     return (f'<text x="{x - 1:.1f}" y="{y - size * 0.42:.1f}" text-anchor="end" font-size="{s}" fill="{color}" {MATHFONT}>{esc(a)}</text>'
             f'<text x="{x - 1:.1f}" y="{y + size * 0.28:.1f}" text-anchor="end" font-size="{s}" fill="{color}" {MATHFONT}>{esc(z)}</text>'
-            f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="start" font-size="{size}" fill="{color}" {MATHFONT}>{esc(sym)}</text>')
+            + (f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="start" font-size="{size}" fill="{color}" {MATHFONT}>ν</text>'
+               f'<line x1="{x + size * 0.08:.1f}" y1="{y - size * 0.62:.1f}" x2="{x + size * 0.5:.1f}" y2="{y - size * 0.62:.1f}" stroke="{color}" stroke-width="1.4"/>'
+               if sym == 'ν̄' else
+               f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="start" font-size="{size}" fill="{color}" {MATHFONT}>{esc(sym)}</text>'))
 
 
 def nucleus(cx, cy, R, seed=1, frac_p=0.42):
@@ -155,11 +158,11 @@ def o06_curve():
     X = lambda x: L0 + x / 5 * (R0 - L0); Y = lambda y: B0 - y * (B0 - T0)
     b = ''
     for k in range(6): b += L(X(k), T0, X(k), B0, GRID, 1)
-    for fy in (0.125, 0.25, 0.5, 1.0): b += L(L0, Y(fy), R0, Y(fy), GRID, 1, '4 4')
+    for fy in (0.0625, 0.125, 0.25, 0.5, 1.0): b += L(L0, Y(fy), R0, Y(fy), GRID, 1, '4 4')
     b += ARROW(L0, B0, R0 + 14, B0, INK, 2) + ARROW(L0, B0, L0, T0 - 14, INK, 2)
     for k in range(6): b += L(X(k), B0, X(k), B0 + 5, INK, 1.5) + T(X(k), B0 + 20, str(k), 14, color=MUTED)
-    for fy, s in ((0, '0'), (0.125, '1/8'), (0.25, '1/4'), (0.5, '1/2'), (1.0, '1')):
-        b += L(L0 - 5, Y(fy), L0, Y(fy), INK, 1.5) + T(L0 - 9, Y(fy) + 5, s, 14, 'end', MUTED)
+    for fy, s in ((0, '0'), (0.0625, '1/16'), (0.125, '1/8'), (0.25, '1/4'), (0.5, '1/2'), (1.0, '1')):
+        b += L(L0 - 5, Y(fy), L0, Y(fy), INK, 1.5) + T(L0 - 9, Y(fy) + 4, s, 12 if fy < 0.2 else 14, 'end', MUTED)
     pts = ' '.join(f'{X(x):.1f},{Y(y):.1f}' for x, y in decay_pts())
     b += f'<polyline points="{pts}" fill="none" stroke="{CURVE}" stroke-width="3"/>'
     for k in range(6): b += DOT(X(k), Y(0.5 ** k), 4.5, CURVE)
