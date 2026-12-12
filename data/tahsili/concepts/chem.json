@@ -357,19 +357,6 @@
    "verified": false
   },
   {
-   "id": "chem.energy.conservation",
-   "scope": "stub",
-   "title": "قانون حفظ الطاقة",
-   "books": [
-    "chem2-2:1-1"
-   ],
-   "tahsili": [
-    "4:2"
-   ],
-   "prereqs": [],
-   "verified": false
-  },
-  {
    "id": "chem.electrons.waves",
    "scope": "core",
    "title": "الموجات الكهرومغناطيسية والطيف",
@@ -1203,6 +1190,136 @@
    "prereqs": [
     "chem.gaslaws.combined-ideal",
     "chem.stoich.mole-ratio"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.energy.conservation",
+   "scope": "core",
+   "title": "الطاقة وطاقة الوضع الكيميائية وحفظ الطاقة",
+   "summary": "الطاقة القدرة على بذل شغل أو إنتاج حرارة، وطاقة الوضع الكيميائية مخزنة في المادة بسبب تركيبها، وقانون حفظ الطاقة: تتحول الطاقة من شكل إلى آخر ولا تُستحدث ولا تفنى إلا بقدرة الله تعالى.",
+   "books": [
+    "chem2-2:1-1"
+   ],
+   "tahsili": [
+    "4:2",
+    "17:1"
+   ],
+   "prereqs": [],
+   "verified": false
+  },
+  {
+   "id": "chem.thermo.heat-units",
+   "scope": "core",
+   "title": "الحرارة ووحداتها",
+   "summary": "الحرارة طاقة تنتقل من الجسم الأسخن إلى الأبرد، ووحدتها في النظام الدولي الجول، والسُّعر حرارة رفع درجة حرارة $1\\,\\text{g}$ من الماء درجة واحدة، والسُّعر الغذائي يساوي $1000\\,\\text{cal}$.",
+   "books": [
+    "chem2-2:1-1"
+   ],
+   "tahsili": [
+    "17:1"
+   ],
+   "prereqs": [
+    "chem.energy.conservation"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.thermo.specific-heat",
+   "scope": "core",
+   "title": "الحرارة النوعية",
+   "summary": "الحرارة النوعية كمية الحرارة اللازمة لرفع درجة حرارة $1\\,\\text{g}$ من المادة درجة سيليزية واحدة، وتُحسب الحرارة الممتصة أو المنطلقة من $q = mc\\Delta T$.",
+   "books": [
+    "chem2-2:1-1"
+   ],
+   "tahsili": [
+    "17:1"
+   ],
+   "prereqs": [
+    "chem.thermo.heat-units"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.thermo.enthalpy",
+   "scope": "core",
+   "title": "المسعر والمحتوى الحراري",
+   "summary": "المسعر جهاز معزول يقيس الحرارة الممتصة أو المنطلقة، والتغير في المحتوى الحراري $\\Delta H$ سالب في التفاعل الطارد للحرارة وموجب في التفاعل الماص لها.",
+   "books": [
+    "chem2-2:1-2"
+   ],
+   "tahsili": [
+    "17:1",
+    "17:2"
+   ],
+   "prereqs": [
+    "chem.thermo.specific-heat"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.thermo.equations",
+   "scope": "core",
+   "title": "المعادلات الكيميائية الحرارية وحرارة الاحتراق",
+   "summary": "المعادلة الكيميائية الحرارية موزونة وتبين حالات المواد وقيمة $\\Delta H$ التي تتناسب مع عدد المولات، وحرارة الاحتراق هي المحتوى الحراري الناتج عن حرق $1\\,\\text{mol}$ من المادة احتراقًا كاملًا.",
+   "books": [
+    "chem2-2:1-3"
+   ],
+   "tahsili": [
+    "17:2"
+   ],
+   "prereqs": [
+    "chem.thermo.enthalpy",
+    "chem.mole.molar-mass"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.thermo.phase-enthalpy",
+   "scope": "core",
+   "title": "حرارة تغيرات الحالة",
+   "summary": "حرارة التبخر المولارية وحرارة الانصهار المولارية تخصان مولًا واحدًا، والتبخر والانصهار ماصان للحرارة، والتكثف والتجمد طاردان لها بالمقدار نفسه وإشارة معاكسة.",
+   "books": [
+    "chem2-2:1-3"
+   ],
+   "tahsili": [
+    "17:3"
+   ],
+   "prereqs": [
+    "chem.thermo.enthalpy",
+    "chem.phase.changes"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.thermo.hess",
+   "scope": "core",
+   "title": "قانون هس",
+   "summary": "حرارة التفاعل تعتمد على المواد المتفاعلة والناتجة لا على المسار، فتُجمع المعادلات الحرارية وقيمها، وعكس المعادلة يعكس إشارة $\\Delta H$ وضربها في عدد يضرب $\\Delta H$ فيه.",
+   "books": [
+    "chem2-2:1-4"
+   ],
+   "tahsili": [
+    "17:4"
+   ],
+   "prereqs": [
+    "chem.thermo.equations"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.thermo.formation",
+   "scope": "core",
+   "title": "حرارة التكوين القياسية",
+   "summary": "حرارة التكوين القياسية هي التغير في المحتوى الحراري عند تكوين $1\\,\\text{mol}$ من المركب من عناصره في حالاتها القياسية، وحرارة تكوين العنصر في حالته القياسية صفر.",
+   "books": [
+    "chem2-2:1-4"
+   ],
+   "tahsili": [
+    "17:5"
+   ],
+   "prereqs": [
+    "chem.thermo.hess"
    ],
    "verified": false
   },
