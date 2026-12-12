@@ -227,6 +227,136 @@
    "verified": false
   },
   {
+   "id": "chem.atom.history",
+   "scope": "core",
+   "title": "الأفكار القديمة ونظرية دالتون الذرية",
+   "summary": "ديموقريطوس أول من قال بوجود الذرات، ورفض أرسطو فكرة الذرة والفراغ، ودالتون أول من بنى النظرية الذرية على أسس علمية.",
+   "books": [
+    "chem1:3-1"
+   ],
+   "tahsili": [
+    "3:1"
+   ],
+   "prereqs": [
+    "chem.matter.elements-compounds"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.atom.structure",
+   "scope": "core",
+   "title": "الذرة ومكوناتها",
+   "summary": "الذرة نواة صغيرة كثيفة موجبة فيها البروتونات والنيوترونات، وحولها إلكترونات سالبة، ومعظم حجمها فراغ.",
+   "books": [
+    "chem1:3-2"
+   ],
+   "tahsili": [
+    "3:2"
+   ],
+   "prereqs": [
+    "chem.atom.history"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.atom.numbers",
+   "scope": "core",
+   "title": "العدد الذري والعدد الكتلي",
+   "summary": "العدد الذري = عدد البروتونات، والعدد الكتلي = البروتونات + النيوترونات، فعدد النيوترونات = العدد الكتلي − العدد الذري.",
+   "books": [
+    "chem1:3-3"
+   ],
+   "tahsili": [
+    "3:3"
+   ],
+   "prereqs": [
+    "chem.atom.structure"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.atom.atomic-mass",
+   "scope": "core",
+   "title": "النظائر والكتلة الذرية",
+   "summary": "النظائر ذرات للعنصر نفسه تختلف في عدد النيوترونات، والكتلة الذرية متوسط موزون لكتل نظائر العنصر.",
+   "books": [
+    "chem1:3-3"
+   ],
+   "tahsili": [
+    "3:4"
+   ],
+   "prereqs": [
+    "chem.atom.numbers"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.atom.radioactivity",
+   "scope": "core",
+   "title": "الأنوية غير المستقرة والتحلل الإشعاعي",
+   "summary": "النواة غير المستقرة تفقد طاقة بإصدار إشعاع ألفا أو بيتا أو جاما، وكل نوع يغير العدد الذري والكتلي بطريقة مختلفة.",
+   "books": [
+    "chem1:3-4"
+   ],
+   "tahsili": [
+    "3:5"
+   ],
+   "prereqs": [
+    "chem.atom.numbers"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.reactions.balancing",
+   "scope": "core",
+   "title": "التفاعلات والمعادلات الكيميائية ووزنها",
+   "summary": "التفاعل الكيميائي إعادة ترتيب للذرات، وتُوزن المعادلة بالمعاملات ليتساوى عدد ذرات كل عنصر في الطرفين.",
+   "books": [
+    "chem1:4-1"
+   ],
+   "tahsili": [
+    "4:3"
+   ],
+   "prereqs": [
+    "chem.matter.conservation-mass",
+    "chem.formulas.writing"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.reactions.types",
+   "scope": "core",
+   "title": "تصنيف التفاعلات الكيميائية",
+   "summary": "التكوين، والاحتراق، والتفكك، والإحلال البسيط، والإحلال المزدوج.",
+   "books": [
+    "chem1:4-2"
+   ],
+   "tahsili": [
+    "4:4"
+   ],
+   "prereqs": [
+    "chem.reactions.balancing"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.reactions.aqueous",
+   "scope": "core",
+   "title": "التفاعلات في المحاليل المائية",
+   "summary": "معظم التفاعلات في المحاليل المائية إحلال مزدوج، وتنتج راسبًا أو ماءً أو غازًا.",
+   "books": [
+    "chem1:4-3"
+   ],
+   "tahsili": [
+    "4:5"
+   ],
+   "prereqs": [
+    "chem.reactions.types",
+    "chem.matter.mixtures"
+   ],
+   "verified": false
+  },
+  {
    "id": "chem.energy.conservation",
    "scope": "stub",
    "title": "قانون حفظ الطاقة",
@@ -238,32 +368,6 @@
    ],
    "prereqs": [],
    "verified": false
-  },
-  {
-   "id": "chem.atom.atomic-mass",
-   "scope": "stub",
-   "title": "الكتلة الذرية والنظائر",
-   "books": [
-    "chem1:3-3"
-   ],
-   "tahsili": [
-    "3:4"
-   ],
-   "prereqs": [],
-   "verified": true
-  },
-  {
-   "id": "chem.reactions.balancing",
-   "scope": "stub",
-   "title": "كتابة المعادلات الكيميائية ووزنها",
-   "books": [
-    "chem1:4-1"
-   ],
-   "tahsili": [
-    "4:3"
-   ],
-   "prereqs": [],
-   "verified": true
   },
   {
    "id": "chem.formulas.writing",
