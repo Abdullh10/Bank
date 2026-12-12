@@ -29,7 +29,7 @@
   {"topic": 3, "number": 10, "concepts": ["chem.electrons.configuration"]},
   {"topic": 4, "number": 1, "concepts": ["chem.electrons.configuration"]},
   {"topic": 4, "number": 2, "concepts": ["chem.electrons.configuration"]},
-  {"topic": 4, "number": 3, "concepts": ["chem.electrons.configuration"], "review": "استثناء الفضة $_{47}\\text{Ag}$: الكتاب يعرض الكروم والنحاس مثالين للاستثناءات؛ يُراجع هل ورد ذكر الفضة."},
+  {"topic": 4, "number": 3, "concepts": ["chem.electrons.configuration"]},
   {"topic": 5, "number": 1, "concepts": ["chem.electrons.valence-lewis"]},
   {"topic": 5, "number": 2, "concepts": ["chem.electrons.valence-lewis"]},
   {"topic": 5, "number": 3, "concepts": ["chem.electrons.valence-lewis"]},

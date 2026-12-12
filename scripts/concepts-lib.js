@@ -99,6 +99,9 @@ export function checkMapping(mapping, questions, conceptIds) {
     if (!x.concepts?.length) errs.push(`ربط الوحدة ${mapping.meta.unit}: السؤال ${k} بلا مفهوم`);
     for (const c of x.concepts || []) if (!conceptIds.has(c)) errs.push(`ربط الوحدة ${mapping.meta.unit}: السؤال ${k} يشير إلى مفهوم غير موجود ${c}`);
     for (const e of checkBidi(x.review)) errs.push(`ربط الوحدة ${mapping.meta.unit}: السؤال ${k} (review): ${e}`);
+    // exclude: سبب قرار استبعاد السؤال من التأسيس (خطأ في المفتاح أو غموض أو شكل مفقود). يبقى السؤال في البنك كما هو، ولا يُربط في القاعدة.
+    if ('exclude' in x && (typeof x.exclude !== 'string' || !x.exclude.trim())) errs.push(`ربط الوحدة ${mapping.meta.unit}: السؤال ${k}: exclude نص يذكر سبب الاستبعاد`);
+    for (const e of checkBidi(x.exclude)) errs.push(`ربط الوحدة ${mapping.meta.unit}: السؤال ${k} (exclude): ${e}`);
   }
   for (const k of seen) if (!mapped.has(k)) errs.push(`ربط الوحدة ${mapping.meta.unit}: السؤال ${k} غير مربوط بمفهوم`);
   return errs;
@@ -208,7 +211,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     errs.push(...checkLesson(lesson, ids));
   }
   console.log(`دروس التأسيس: ${lessons.length}`);
-  for (const m of maps) console.log(`ربط ${m.file}: ${m.mapping.items.length} سؤالًا، ${m.mapping.items.filter(x => x.review).length} للمراجعة`);
+  for (const m of maps) console.log(`ربط ${m.file}: ${m.mapping.items.length} سؤالًا، ${m.mapping.items.filter(x => x.review).length} للمراجعة، ${m.mapping.items.filter(x => x.exclude).length} مستبعدًا`);
   const n = data.concepts.concepts;
   console.log(`الدروس: ${lessonIndex(data.curriculum).size} · المفاهيم: ${n.length} (أساسية ${n.filter(c => c.scope === 'core').length})`);
   if (errs.length) { console.error(errs.map(e => '✗ ' + e).join('\n')); process.exit(1); }
