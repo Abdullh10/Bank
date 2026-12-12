@@ -1,0 +1,35 @@
+// خريطة المقرر ومفاهيم التأسيس (scripts/concepts-lib.js)
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { checkAll, checkBidi, uncoveredTopics, loadAll, lessonIndex } from '../scripts/concepts-lib.js';
+
+const data = loadAll();
+
+test('ملفات المقرر والمفاهيم الحالية سليمة', () => assert.deepEqual(checkAll(data), []));
+test('كل موضوعات الوحدة 5 مغطاة بمفهوم أساسي', () => assert.deepEqual(uncoveredTopics(data), []));
+test('الكتب الأربعة كاملة بعدد دروسها في الفهارس', () => {
+  const ids = [...lessonIndex(data.curriculum).keys()];
+  const count = b => ids.filter(i => i.startsWith(b + ':')).length;
+  assert.deepEqual([count('chem1'), count('chem2-1'), count('chem2-2'), count('chem3')], [20, 28, 24, 13]);
+});
+
+test('اتجاه النص: الأرقام والوحدات والصيغ داخل $…$ فقط', () => {
+  assert.deepEqual(checkBidi('يتكون $2\\,\\text{mol}$ من $\\text{NaCl}$'), []);
+  assert.deepEqual(checkBidi('الدرس 5-5 في الفصل 5'), []);
+  assert.match(checkBidi('يتكون 2 mol من الناتج').join(), /وحدة/);
+  assert.match(checkBidi('تفاعل H2 مع O2').join(), /صيغة/);
+  assert.match(checkBidi('الخبز يكفي (10 ÷ 2)').join(), /عملية/);
+  assert.match(checkBidi('النسبة 2 : 1').join(), /نسبة/);
+});
+
+test('يكتشف المراجع المكسورة والحلقات', () => {
+  const bad = structuredClone(data);
+  const c = bad.concepts.concepts;
+  c.find(x => x.id === 'chem.mole.mole').prereqs = ['chem.stoich.yield'];
+  c.push({ id: 'chem.x.y', scope: 'core', title: 'تجربة', books: ['chem9:1-1'], tahsili: ['5:77'], prereqs: ['chem.none'] });
+  const errs = checkAll(bad).join('\n');
+  assert.match(errs, /حلقة في المتطلبات/);
+  assert.match(errs, /درس غير موجود chem9:1-1/);
+  assert.match(errs, /موضوع تحصيلي غير موجود 5:77/);
+  assert.match(errs, /متطلب سابق غير موجود chem.none/);
+});
