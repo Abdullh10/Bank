@@ -113,6 +113,133 @@
    "verified": false
   },
   {
+   "id": "chem.matter.properties",
+   "scope": "core",
+   "title": "الخواص الفيزيائية والكيميائية",
+   "summary": "الخاصية الفيزيائية تُلاحظ أو تُقاس دون تغيير تركيب المادة، والخاصية الكيميائية قدرة المادة على الاتحاد بغيرها أو التحول إلى مواد جديدة.",
+   "books": [
+    "chem1:2-1"
+   ],
+   "tahsili": [
+    "2:1"
+   ],
+   "prereqs": [
+    "chem.intro.matter-mass"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.matter.changes",
+   "scope": "core",
+   "title": "التغير الفيزيائي والتغير الكيميائي",
+   "summary": "التغير الفيزيائي لا يكوّن مواد جديدة، والتغير الكيميائي (التفاعل الكيميائي) يكوّن مواد جديدة لها خواص مختلفة.",
+   "books": [
+    "chem1:2-2"
+   ],
+   "tahsili": [
+    "2:1"
+   ],
+   "prereqs": [
+    "chem.matter.properties"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.matter.conservation-mass",
+   "scope": "core",
+   "title": "قانون حفظ الكتلة",
+   "summary": "في التفاعل الكيميائي كتلة المواد المتفاعلة تساوي كتلة المواد الناتجة.",
+   "books": [
+    "chem1:2-2"
+   ],
+   "tahsili": [
+    "4:2"
+   ],
+   "prereqs": [
+    "chem.matter.changes"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.matter.mixtures",
+   "scope": "core",
+   "title": "المخاليط والمحاليل",
+   "summary": "المخلوط مادتان نقيتان أو أكثر تحتفظ كل منها بخواصها. المتجانس (المحلول) تركيبه ثابت في جميع أجزائه، وغير المتجانس مكوناته متمايزة.",
+   "books": [
+    "chem1:2-3"
+   ],
+   "tahsili": [
+    "2:2"
+   ],
+   "prereqs": [
+    "chem.matter.properties"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.matter.separation",
+   "scope": "core",
+   "title": "طرق فصل المخاليط",
+   "summary": "تُفصل المخاليط بطرق فيزيائية: الترشيح، والتقطير، والتبلور، والتسامي، والكروماتوجرافيا.",
+   "books": [
+    "chem1:2-3"
+   ],
+   "tahsili": [
+    "2:2"
+   ],
+   "prereqs": [
+    "chem.matter.mixtures"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.matter.elements-compounds",
+   "scope": "core",
+   "title": "العناصر والمركبات",
+   "summary": "العنصر مادة نقية لا يمكن تجزئتها إلى مواد أبسط، والمركب اتحاد كيميائي لعنصرين أو أكثر بنسب ثابتة، وخواصه تختلف عن خواص عناصره.",
+   "books": [
+    "chem1:2-4"
+   ],
+   "tahsili": [
+    "4:1"
+   ],
+   "prereqs": [
+    "chem.matter.mixtures",
+    "chem.matter.changes"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.matter.proportions",
+   "scope": "core",
+   "title": "قانون النسب الثابتة وقانون النسب المتضاعفة",
+   "summary": "المركب يتكون دائمًا من العناصر نفسها بنسب كتلية ثابتة. وإذا كوّن عنصران أكثر من مركب، فإن كتل أحدهما المتحدة مع كتلة ثابتة من الآخر بينها نسبة عددية بسيطة.",
+   "books": [
+    "chem1:2-4"
+   ],
+   "tahsili": [
+    "4:2"
+   ],
+   "prereqs": [
+    "chem.matter.elements-compounds",
+    "chem.matter.conservation-mass"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.energy.conservation",
+   "scope": "stub",
+   "title": "قانون حفظ الطاقة",
+   "books": [
+    "chem2-2:1-1"
+   ],
+   "tahsili": [
+    "4:2"
+   ],
+   "prereqs": [],
+   "verified": false
+  },
+  {
    "id": "chem.atom.atomic-mass",
    "scope": "stub",
    "title": "الكتلة الذرية والنظائر",

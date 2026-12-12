@@ -73,19 +73,23 @@ export function checkAll({ curriculum, units, unitBooks, concepts }) {
 }
 
 // الموضوعات التي لا يغطيها أي مفهوم أساسي، في الوحدات التي بدأ تفصيلها
-export function uncoveredTopics({ units, concepts }) {
+// الوحدة التي يُربط جزء من موضوعاتها فقط (meta.topics في ملف ربطها، لأن بقية موضوعاتها في فصل لاحق) تُفحص موضوعاتها المربوطة فقط
+export function uncoveredTopics({ units, concepts }, maps = []) {
   const subj = units.subjects.find(s => s.number === concepts.meta.subject);
   const core = concepts.concepts.filter(c => c.scope === 'core');
   const covered = new Set(core.flatMap(c => c.tahsili || []));
   const started = new Set([...covered].map(r => r.split(':')[0]));
+  const partial = new Map(maps.filter(m => m.mapping.meta.topics).map(m => [String(m.mapping.meta.unit), new Set(m.mapping.meta.topics)]));
   return subj.units.filter(u => started.has(String(u.number)))
-    .flatMap(u => u.topics.map(t => `${u.number}:${t.number}`)).filter(r => !covered.has(r));
+    .flatMap(u => u.topics.filter(t => !partial.has(String(u.number)) || partial.get(String(u.number)).has(t.number)).map(t => `${u.number}:${t.number}`))
+    .filter(r => !covered.has(r));
 }
 
 // ربط أسئلة وحدة بالمفاهيم: كل سؤال في ملف الوحدة له سطر واحد، ومفاهيمه معرَّفة
 export function checkMapping(mapping, questions, conceptIds) {
-  const errs = [], seen = new Set(), count = {};
-  for (const q of questions) { const t = q.topic ?? 1; count[t] = (count[t] || 0) + 1; seen.add(`${t}:${count[t]}`); }
+  // meta.topics (اختياري): ربط جزئي لموضوعات محددة من الوحدة، وبقية موضوعاتها تُربط مع فصلها لاحقًا
+  const errs = [], seen = new Set(), count = {}, scope = mapping.meta.topics ? new Set(mapping.meta.topics) : null;
+  for (const q of questions) { const t = q.topic ?? 1; count[t] = (count[t] || 0) + 1; if (!scope || scope.has(t)) seen.add(`${t}:${count[t]}`); }
   const mapped = new Set();
   for (const x of mapping.items) {
     const k = `${x.topic}:${x.number}`;
@@ -196,7 +200,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const data = loadAll();
   const ids = new Set(data.concepts.concepts.map(c => c.id));
   const maps = loadMappings();
-  const errs = [...checkAll(data), ...uncoveredTopics(data).map(r => `الموضوع ${r} بلا مفهوم أساسي`),
+  const errs = [...checkAll(data), ...uncoveredTopics(data, maps).map(r => `الموضوع ${r} بلا مفهوم أساسي`),
     ...maps.flatMap(m => checkMapping(m.mapping, m.questions, ids))];
   const lessons = loadLessons();
   for (const { file, lesson } of lessons) {

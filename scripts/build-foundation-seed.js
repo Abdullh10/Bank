@@ -21,7 +21,7 @@ const data = loadAll();
 const ids = new Set(data.concepts.concepts.map(c => c.id));
 const maps = loadMappings();
 const lessons = loadLessons();
-const errs = [...checkAll(data), ...uncoveredTopics(data).map(r => `الموضوع ${r} بلا مفهوم أساسي`),
+const errs = [...checkAll(data), ...uncoveredTopics(data, maps).map(r => `الموضوع ${r} بلا مفهوم أساسي`),
   ...maps.flatMap(m => checkMapping(m.mapping, m.questions, ids)), ...lessons.flatMap(l => checkLesson(l.lesson, ids))];
 if (errs.length) { console.error(`أخطاء (${errs.length})؛ لم يُكتب شيء:\n` + errs.map(e => '  - ' + e).join('\n')); process.exit(1); }
 console.log(`المفاهيم ${ids.size}، والأسئلة المربوطة ${maps.reduce((n, m) => n + m.mapping.items.length, 0)}، والدروس ${lessons.length}.`);

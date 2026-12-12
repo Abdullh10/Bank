@@ -1,0 +1,28 @@
+{
+ "meta": {"subject": 2, "unit": 4, "topics": [1, 2], "note": "ربط أسئلة الوحدة 4 بالمفاهيم. السؤال يُعرَّف بـ (topic, number) = موضوعه وترتيبه داخل موضوعه. أول مفهوم هو الأساسي. review: ملاحظة تحتاج قرار المعلم. topics: الموضوعات المربوطة حتى الآن (بقية موضوعات الوحدة من فصل لاحق)."},
+ "items": [
+  {"topic": 1, "number": 1, "concepts": ["chem.matter.elements-compounds"]},
+  {"topic": 1, "number": 2, "concepts": ["chem.matter.elements-compounds"]},
+  {"topic": 1, "number": 3, "concepts": ["chem.matter.elements-compounds"]},
+  {"topic": 1, "number": 4, "concepts": ["chem.matter.elements-compounds"]},
+  {"topic": 1, "number": 5, "concepts": ["chem.matter.elements-compounds"]},
+  {"topic": 1, "number": 6, "concepts": ["chem.matter.elements-compounds"]},
+  {"topic": 1, "number": 7, "concepts": ["chem.matter.elements-compounds"]},
+  {"topic": 1, "number": 8, "concepts": ["chem.matter.elements-compounds"]},
+  {"topic": 1, "number": 9, "concepts": ["chem.matter.elements-compounds"]},
+  {"topic": 1, "number": 10, "concepts": ["chem.matter.elements-compounds"]},
+  {"topic": 1, "number": 11, "concepts": ["chem.matter.elements-compounds", "chem.formulas.writing"]},
+  {"topic": 2, "number": 1, "concepts": ["chem.matter.conservation-mass"], "review": "نقل مادة من مكانها دون تفاعل ليس مثالًا على قانون حفظ الكتلة (القانون عن التفاعل الكيميائي)؛ يُراجع السؤال."},
+  {"topic": 2, "number": 2, "concepts": ["chem.matter.proportions"]},
+  {"topic": 2, "number": 3, "concepts": ["chem.matter.proportions"]},
+  {"topic": 2, "number": 4, "concepts": ["chem.matter.conservation-mass"]},
+  {"topic": 2, "number": 5, "concepts": ["chem.matter.conservation-mass"]},
+  {"topic": 2, "number": 6, "concepts": ["chem.matter.proportions"]},
+  {"topic": 2, "number": 7, "concepts": ["chem.matter.proportions"]},
+  {"topic": 2, "number": 8, "concepts": ["chem.energy.conservation"], "review": "قانون حفظ الطاقة يُدرس في كيمياء 2-2 (الطاقة والتغيرات الكيميائية)؛ رُبط بمفهوم متطلب يُفصَّل لاحقًا."},
+  {"topic": 2, "number": 9, "concepts": ["chem.matter.proportions"]},
+  {"topic": 2, "number": 10, "concepts": ["chem.matter.conservation-mass"]},
+  {"topic": 2, "number": 11, "concepts": ["chem.matter.proportions", "chem.mole.percent-composition"]},
+  {"topic": 2, "number": 12, "concepts": ["chem.matter.conservation-mass"]}
+ ]
+}

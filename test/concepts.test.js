@@ -6,7 +6,12 @@ import { checkAll, checkBidi, uncoveredTopics, loadAll, lessonIndex, checkMappin
 const data = loadAll();
 
 test('ملفات المقرر والمفاهيم الحالية سليمة', () => assert.deepEqual(checkAll(data), []));
-test('كل موضوعات الوحدة 5 مغطاة بمفهوم أساسي', () => assert.deepEqual(uncoveredTopics(data), []));
+test('كل موضوعات الوحدات المبدوءة مغطاة بمفهوم أساسي', () => assert.deepEqual(uncoveredTopics(data, loadMappings()), []));
+test('الربط الجزئي: موضوعات خارج meta.topics لا تُطلب', () => {
+  const qs = [{ topic: 1 }, { topic: 2 }];
+  assert.deepEqual(checkMapping({ meta: { unit: 9, topics: [1] }, items: [{ topic: 1, number: 1, concepts: ['chem.mole.mole'] }] }, qs, new Set(['chem.mole.mole'])), []);
+  assert.equal(checkMapping({ meta: { unit: 9 }, items: [{ topic: 1, number: 1, concepts: ['chem.mole.mole'] }] }, qs, new Set(['chem.mole.mole'])).length, 1);
+});
 test('الكتب الأربعة كاملة بعدد دروسها في الفهارس', () => {
   const ids = [...lessonIndex(data.curriculum).keys()];
   const count = b => ids.filter(i => i.startsWith(b + ':')).length;
