@@ -142,7 +142,7 @@ try {
   ok('map: lesson covered by an earlier book links to it (not «in preparation»)', (await link.count()) === 1 && (await link.innerText()).includes('مشروح في')
     && (await link.locator('a.btn').count()) === 0 && (await p.locator('.fd-todo', { hasText: 'صيغ الأملاح المائية' }).count()) === 0);
   ok('map: full book index (85 lessons, books in order)', (await p.locator('.fd-book').count()) === 4 && (await p.locator('.fd-book summary').first().innerText()).includes('كيمياء')
-    && (await p.locator('.fd-todo', { hasText: 'حالة الاتزان الديناميكي' }).count()) === 1);
+    && (await p.locator('.fd-todo', { hasText: 'مقدمة إلى الهيدروكربونات' }).count()) === 1);
   ok('map: unready lesson has no buttons', (await p.locator('.fd-todo a.btn, .fd-todo button').count()) === 0);
   await p.screenshot({ path: `${OUT}/fd-map.png`, fullPage: true });
 
@@ -244,7 +244,7 @@ try {
   const r = await newPage({ viewport: { width: 1280, height: 900 } });
   await login(r, 'fdrev');
   await r.goto(BASE + '#/foundation'); await r.waitForSelector('.fd-book');
-  ok('reviewer: sees all lessons incl. drafts', (await r.locator('.fd-node .badge.warn').count()) === 83 && (await r.locator('.fd-node .badge.ok').count()) === 3);
+  ok('reviewer: sees all lessons incl. drafts', (await r.locator('.fd-node .badge.warn').count()) === 88 && (await r.locator('.fd-node .badge.ok').count()) === 3);
   ok('reviewer: covered-lesson card opens the lesson in the earlier book', (await r.locator('.fd-link', { hasText: 'صيغ الأملاح المائية' }).locator('a.btn[href="#/foundation/chem.mole.hydrates"]').count()) === 1);
   await r.locator('ol.fd-map', { has: r.locator('.fd-link', { hasText: 'صيغ الأملاح المائية' }) }).screenshot({ path: `${OUT}/fd-linked.png` });
   await r.screenshot({ path: `${OUT}/fd-review.png`, fullPage: true });
