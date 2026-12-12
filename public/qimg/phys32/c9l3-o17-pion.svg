@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 160" width="300" height="160">
+<rect width="300" height="160" fill="#fff"/>
+<circle cx="110" cy="80" r="36" fill="#f7c948" stroke="#d39b12" stroke-width="2"/><text x="110.0" y="88.0" text-anchor="middle" font-size="24" fill="#1f2a44" font-weight="normal" font-family="'Times New Roman',Times,serif">u</text><circle cx="190" cy="80" r="36" fill="#4caf6e" stroke="#2e7d4a" stroke-width="2"/><text x="190.0" y="88.0" text-anchor="middle" font-size="24" fill="#1f2a44" font-weight="normal" font-family="'Times New Roman',Times,serif">d</text><line x1="183.0" y1="69.0" x2="197.0" y2="69.0" stroke="#1f2a44" stroke-width="2" stroke-linecap="round"/>
+</svg>
