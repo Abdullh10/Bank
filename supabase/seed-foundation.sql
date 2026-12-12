@@ -31,55 +31,87 @@ values ('chem.intro.research-safety', 2, 'البحث العلمي والسلام
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('chem.atom.atomic-mass', 2, 'الكتلة الذرية والنظائر', null, 'stub', array['chem1:3-3']::text[], array['3:4']::text[], 8)
+values ('chem.matter.properties', 2, 'الخواص الفيزيائية والكيميائية', 'الخاصية الفيزيائية تُلاحظ أو تُقاس دون تغيير تركيب المادة، والخاصية الكيميائية قدرة المادة على الاتحاد بغيرها أو التحول إلى مواد جديدة.', 'core', array['chem1:2-1']::text[], array['2:1']::text[], 8)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('chem.reactions.balancing', 2, 'كتابة المعادلات الكيميائية ووزنها', null, 'stub', array['chem1:4-1']::text[], array['4:3']::text[], 9)
+values ('chem.matter.changes', 2, 'التغير الفيزيائي والتغير الكيميائي', 'التغير الفيزيائي لا يكوّن مواد جديدة، والتغير الكيميائي (التفاعل الكيميائي) يكوّن مواد جديدة لها خواص مختلفة.', 'core', array['chem1:2-2']::text[], array['2:1']::text[], 9)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('chem.formulas.writing', 2, 'كتابة الصيغ الكيميائية للمركبات', null, 'stub', array['chem2-1:3-3', 'chem2-1:4-2']::text[], array['10:3', '11:4']::text[], 10)
+values ('chem.matter.conservation-mass', 2, 'قانون حفظ الكتلة', 'في التفاعل الكيميائي كتلة المواد المتفاعلة تساوي كتلة المواد الناتجة.', 'core', array['chem1:2-2']::text[], array['4:2']::text[], 10)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('chem.mole.mole', 2, 'المول وعدد أفوجادرو', 'المول وحدة لعد الجسيمات، والمول الواحد يحتوي على $6.02\times10^{23}$ جسيم.', 'core', array['chem1:5-1']::text[], array['5:1', '5:2']::text[], 11)
+values ('chem.matter.mixtures', 2, 'المخاليط والمحاليل', 'المخلوط مادتان نقيتان أو أكثر تحتفظ كل منها بخواصها. المتجانس (المحلول) تركيبه ثابت في جميع أجزائه، وغير المتجانس مكوناته متمايزة.', 'core', array['chem1:2-3']::text[], array['2:2']::text[], 11)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('chem.mole.molar-mass', 2, 'الكتلة المولية والتحويل بين الكتلة والمولات', 'الكتلة المولية كتلة مول واحد من المادة بوحدة $\text{g/mol}$، وتُستعمل للتحويل بين الكتلة وعدد المولات.', 'core', array['chem1:5-2']::text[], array['5:3']::text[], 12)
+values ('chem.matter.separation', 2, 'طرق فصل المخاليط', 'تُفصل المخاليط بطرق فيزيائية: الترشيح، والتقطير، والتبلور، والتسامي، والكروماتوجرافيا.', 'core', array['chem1:2-3']::text[], array['2:2']::text[], 12)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('chem.mole.compound-moles', 2, 'مولات المركبات', 'الكتلة المولية للمركب، وعدد مولات كل عنصر في مول واحد من المركب.', 'core', array['chem1:5-3']::text[], array['5:3']::text[], 13)
+values ('chem.matter.elements-compounds', 2, 'العناصر والمركبات', 'العنصر مادة نقية لا يمكن تجزئتها إلى مواد أبسط، والمركب اتحاد كيميائي لعنصرين أو أكثر بنسب ثابتة، وخواصه تختلف عن خواص عناصره.', 'core', array['chem1:2-4']::text[], array['4:1']::text[], 13)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('chem.mole.percent-composition', 2, 'التركيب النسبي المئوي', 'النسبة المئوية بالكتلة لكل عنصر في المركب.', 'core', array['chem1:5-4', 'chem2-1:5-1']::text[], array['5:8']::text[], 14)
+values ('chem.matter.proportions', 2, 'قانون النسب الثابتة وقانون النسب المتضاعفة', 'المركب يتكون دائمًا من العناصر نفسها بنسب كتلية ثابتة. وإذا كوّن عنصران أكثر من مركب، فإن كتل أحدهما المتحدة مع كتلة ثابتة من الآخر بينها نسبة عددية بسيطة.', 'core', array['chem1:2-4']::text[], array['4:2']::text[], 14)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('chem.mole.empirical-molecular', 2, 'الصيغة الأولية والصيغة الجزيئية', 'الصيغة الأولية أبسط نسبة عددية صحيحة بين الذرات، والجزيئية عدد صحيح من مضاعفاتها.', 'core', array['chem1:5-4', 'chem2-1:5-1']::text[], array['5:5']::text[], 15)
+values ('chem.energy.conservation', 2, 'قانون حفظ الطاقة', null, 'stub', array['chem2-2:1-1']::text[], array['4:2']::text[], 15)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('chem.mole.hydrates', 2, 'صيغ الأملاح المائية', 'تحديد عدد جزيئات ماء التبلور من نسبة مولات الماء إلى مولات الملح اللامائي.', 'core', array['chem1:5-5', 'chem2-1:5-2']::text[], array['5:9']::text[], 16)
+values ('chem.atom.atomic-mass', 2, 'الكتلة الذرية والنظائر', null, 'stub', array['chem1:3-3']::text[], array['3:4']::text[], 16)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('chem.stoich.mole-ratio', 2, 'النسبة المولية', 'النسبة بين مولات أي مادتين في معادلة موزونة، وتؤخذ من المعاملات.', 'core', array['chem2-1:5-3']::text[], array['5:10']::text[], 17)
+values ('chem.reactions.balancing', 2, 'كتابة المعادلات الكيميائية ووزنها', null, 'stub', array['chem1:4-1']::text[], array['4:3']::text[], 17)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('chem.stoich.equation-calcs', 2, 'حسابات المعادلات الكيميائية', 'التحويل من مولات أو كتلة مادة إلى مولات أو كتلة مادة أخرى في التفاعل عبر النسبة المولية.', 'core', array['chem2-1:5-4']::text[], array['5:4']::text[], 18)
+values ('chem.formulas.writing', 2, 'كتابة الصيغ الكيميائية للمركبات', null, 'stub', array['chem2-1:3-3', 'chem2-1:4-2']::text[], array['10:3', '11:4']::text[], 18)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('chem.stoich.limiting', 2, 'المادة المحددة للتفاعل والمادة الفائضة', 'المادة المحددة تنفد أولًا وتحدد كمية الناتج، وما يتبقى من غيرها هو المادة الفائضة.', 'core', array['chem2-1:5-5']::text[], array['5:6']::text[], 19)
+values ('chem.mole.mole', 2, 'المول وعدد أفوجادرو', 'المول وحدة لعد الجسيمات، والمول الواحد يحتوي على $6.02\times10^{23}$ جسيم.', 'core', array['chem1:5-1']::text[], array['5:1', '5:2']::text[], 19)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('chem.stoich.yield', 2, 'المردود النظري والفعلي ونسبة المردود المئوية', 'المردود النظري يُحسب من المادة المحددة، ونسبة المردود المئوية $= \dfrac{\text{الفعلي}}{\text{النظري}}\times100$.', 'core', array['chem2-1:5-6']::text[], array['5:7']::text[], 20)
+values ('chem.mole.molar-mass', 2, 'الكتلة المولية والتحويل بين الكتلة والمولات', 'الكتلة المولية كتلة مول واحد من المادة بوحدة $\text{g/mol}$، وتُستعمل للتحويل بين الكتلة وعدد المولات.', 'core', array['chem1:5-2']::text[], array['5:3']::text[], 20)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('chem.mole.compound-moles', 2, 'مولات المركبات', 'الكتلة المولية للمركب، وعدد مولات كل عنصر في مول واحد من المركب.', 'core', array['chem1:5-3']::text[], array['5:3']::text[], 21)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('chem.mole.percent-composition', 2, 'التركيب النسبي المئوي', 'النسبة المئوية بالكتلة لكل عنصر في المركب.', 'core', array['chem1:5-4', 'chem2-1:5-1']::text[], array['5:8']::text[], 22)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('chem.mole.empirical-molecular', 2, 'الصيغة الأولية والصيغة الجزيئية', 'الصيغة الأولية أبسط نسبة عددية صحيحة بين الذرات، والجزيئية عدد صحيح من مضاعفاتها.', 'core', array['chem1:5-4', 'chem2-1:5-1']::text[], array['5:5']::text[], 23)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('chem.mole.hydrates', 2, 'صيغ الأملاح المائية', 'تحديد عدد جزيئات ماء التبلور من نسبة مولات الماء إلى مولات الملح اللامائي.', 'core', array['chem1:5-5', 'chem2-1:5-2']::text[], array['5:9']::text[], 24)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('chem.stoich.mole-ratio', 2, 'النسبة المولية', 'النسبة بين مولات أي مادتين في معادلة موزونة، وتؤخذ من المعاملات.', 'core', array['chem2-1:5-3']::text[], array['5:10']::text[], 25)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('chem.stoich.equation-calcs', 2, 'حسابات المعادلات الكيميائية', 'التحويل من مولات أو كتلة مادة إلى مولات أو كتلة مادة أخرى في التفاعل عبر النسبة المولية.', 'core', array['chem2-1:5-4']::text[], array['5:4']::text[], 26)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('chem.stoich.limiting', 2, 'المادة المحددة للتفاعل والمادة الفائضة', 'المادة المحددة تنفد أولًا وتحدد كمية الناتج، وما يتبقى من غيرها هو المادة الفائضة.', 'core', array['chem2-1:5-5']::text[], array['5:6']::text[], 27)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('chem.stoich.yield', 2, 'المردود النظري والفعلي ونسبة المردود المئوية', 'المردود النظري يُحسب من المادة المحددة، ونسبة المردود المئوية $= \dfrac{\text{الفعلي}}{\text{النظري}}\times100$.', 'core', array['chem2-1:5-6']::text[], array['5:7']::text[], 28)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 
@@ -90,6 +122,15 @@ insert into public.foundation_prereqs (concept_id, prereq_id) values
 ('chem.intro.data-variables', 'chem.intro.scientific-method'),
 ('chem.intro.theory-law', 'chem.intro.scientific-method'),
 ('chem.intro.research-safety', 'chem.intro.scientific-method'),
+('chem.matter.properties', 'chem.intro.matter-mass'),
+('chem.matter.changes', 'chem.matter.properties'),
+('chem.matter.conservation-mass', 'chem.matter.changes'),
+('chem.matter.mixtures', 'chem.matter.properties'),
+('chem.matter.separation', 'chem.matter.mixtures'),
+('chem.matter.elements-compounds', 'chem.matter.mixtures'),
+('chem.matter.elements-compounds', 'chem.matter.changes'),
+('chem.matter.proportions', 'chem.matter.elements-compounds'),
+('chem.matter.proportions', 'chem.matter.conservation-mass'),
 ('chem.mole.molar-mass', 'chem.mole.mole'),
 ('chem.mole.molar-mass', 'chem.atom.atomic-mass'),
 ('chem.mole.compound-moles', 'chem.mole.molar-mass'),
@@ -161,6 +202,108 @@ select q.id, v.concept, v.prim from (values
 (5020105, 9, 'chem.intro.research-safety', true),
 (5020105, 10, 'chem.intro.research-safety', true),
 (5020105, 10, 'chem.intro.ozone', false)
+) as v(obj, num, concept, prim)
+join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
+on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
+delete from public.question_concepts qc using public.questions q where q.id = qc.question_id and q.objective_id in (5020201, 5020202);
+insert into public.question_concepts (question_id, concept_id, is_primary)
+select q.id, v.concept, v.prim from (values
+(5020201, 1, 'chem.matter.properties', true),
+(5020201, 2, 'chem.matter.properties', true),
+(5020201, 3, 'chem.matter.properties', true),
+(5020201, 3, 'chem.matter.changes', false),
+(5020201, 4, 'chem.matter.properties', true),
+(5020201, 5, 'chem.matter.properties', true),
+(5020201, 6, 'chem.matter.properties', true),
+(5020201, 7, 'chem.matter.properties', true),
+(5020201, 8, 'chem.matter.properties', true),
+(5020201, 9, 'chem.matter.properties', true),
+(5020201, 10, 'chem.matter.properties', true),
+(5020201, 11, 'chem.matter.properties', true),
+(5020201, 12, 'chem.matter.properties', true),
+(5020201, 13, 'chem.matter.changes', true),
+(5020201, 14, 'chem.matter.changes', true),
+(5020201, 14, 'chem.matter.properties', false),
+(5020201, 15, 'chem.matter.changes', true),
+(5020201, 15, 'chem.matter.properties', false),
+(5020201, 16, 'chem.matter.changes', true),
+(5020201, 16, 'chem.matter.properties', false),
+(5020201, 17, 'chem.matter.changes', true),
+(5020201, 18, 'chem.matter.changes', true),
+(5020201, 19, 'chem.matter.changes', true),
+(5020201, 19, 'chem.matter.properties', false),
+(5020201, 20, 'chem.matter.properties', true),
+(5020201, 21, 'chem.matter.changes', true),
+(5020201, 22, 'chem.matter.changes', true),
+(5020201, 23, 'chem.matter.changes', true),
+(5020201, 24, 'chem.matter.changes', true),
+(5020201, 25, 'chem.matter.changes', true),
+(5020201, 26, 'chem.matter.properties', true),
+(5020201, 27, 'chem.matter.properties', true),
+(5020201, 28, 'chem.matter.properties', true),
+(5020201, 29, 'chem.matter.properties', true),
+(5020201, 30, 'chem.matter.changes', true),
+(5020201, 31, 'chem.matter.changes', true),
+(5020202, 1, 'chem.matter.mixtures', true),
+(5020202, 2, 'chem.matter.mixtures', true),
+(5020202, 3, 'chem.matter.mixtures', true),
+(5020202, 4, 'chem.matter.mixtures', true),
+(5020202, 5, 'chem.matter.mixtures', true),
+(5020202, 6, 'chem.matter.mixtures', true),
+(5020202, 7, 'chem.matter.mixtures', true),
+(5020202, 8, 'chem.matter.mixtures', true),
+(5020202, 9, 'chem.matter.mixtures', true),
+(5020202, 10, 'chem.matter.mixtures', true),
+(5020202, 11, 'chem.matter.mixtures', true),
+(5020202, 12, 'chem.matter.mixtures', true),
+(5020202, 13, 'chem.matter.separation', true),
+(5020202, 14, 'chem.matter.separation', true),
+(5020202, 15, 'chem.matter.mixtures', true),
+(5020202, 16, 'chem.matter.separation', true),
+(5020202, 17, 'chem.matter.separation', true),
+(5020202, 18, 'chem.matter.separation', true),
+(5020202, 19, 'chem.matter.separation', true),
+(5020202, 20, 'chem.matter.separation', true),
+(5020202, 21, 'chem.matter.mixtures', true),
+(5020202, 22, 'chem.matter.mixtures', true),
+(5020202, 23, 'chem.matter.mixtures', true),
+(5020202, 24, 'chem.matter.mixtures', true),
+(5020202, 25, 'chem.matter.mixtures', true),
+(5020202, 26, 'chem.matter.mixtures', true),
+(5020202, 27, 'chem.matter.separation', true),
+(5020202, 28, 'chem.matter.separation', true),
+(5020202, 29, 'chem.matter.mixtures', true)
+) as v(obj, num, concept, prim)
+join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
+on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
+delete from public.question_concepts qc using public.questions q where q.id = qc.question_id and q.objective_id in (5020401, 5020402);
+insert into public.question_concepts (question_id, concept_id, is_primary)
+select q.id, v.concept, v.prim from (values
+(5020401, 1, 'chem.matter.elements-compounds', true),
+(5020401, 2, 'chem.matter.elements-compounds', true),
+(5020401, 3, 'chem.matter.elements-compounds', true),
+(5020401, 4, 'chem.matter.elements-compounds', true),
+(5020401, 5, 'chem.matter.elements-compounds', true),
+(5020401, 6, 'chem.matter.elements-compounds', true),
+(5020401, 7, 'chem.matter.elements-compounds', true),
+(5020401, 8, 'chem.matter.elements-compounds', true),
+(5020401, 9, 'chem.matter.elements-compounds', true),
+(5020401, 10, 'chem.matter.elements-compounds', true),
+(5020401, 11, 'chem.matter.elements-compounds', true),
+(5020401, 11, 'chem.formulas.writing', false),
+(5020402, 1, 'chem.matter.conservation-mass', true),
+(5020402, 2, 'chem.matter.proportions', true),
+(5020402, 3, 'chem.matter.proportions', true),
+(5020402, 4, 'chem.matter.conservation-mass', true),
+(5020402, 5, 'chem.matter.conservation-mass', true),
+(5020402, 6, 'chem.matter.proportions', true),
+(5020402, 7, 'chem.matter.proportions', true),
+(5020402, 8, 'chem.energy.conservation', true),
+(5020402, 9, 'chem.matter.proportions', true),
+(5020402, 10, 'chem.matter.conservation-mass', true),
+(5020402, 11, 'chem.matter.proportions', true),
+(5020402, 11, 'chem.mole.percent-composition', false),
+(5020402, 12, 'chem.matter.conservation-mass', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -298,6 +441,34 @@ on conflict (concept_id) do update set content = excluded.content, updated_at = 
   version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
 where public.foundation_lessons.content is distinct from excluded.content;
 insert into public.foundation_lessons (concept_id, content) values ('chem.intro.theory-law', '{"minutes":5,"warm":{"id":"warm","level":"فهم","stem":"عبارة: «في أي تفاعل كيميائي، كتلة المواد الناتجة تساوي كتلة المواد المتفاعلة». هل تفسر هذه العبارة **لماذا** يحدث ذلك؟","options":["نعم، تفسر السبب","لا، تصف ما يحدث دائمًا دون تفسير السبب","هي فرضية لم تُختبر","هي ملاحظة لمرة واحدة"],"correct":1,"explanation":"هذه العبارة قانون حفظ الكتلة: تصف علاقة ثابتة في الطبيعة. أما تفسير «لماذا» فهو عمل النظرية.","why":["العبارة لا تذكر سببًا.","","اختُبرت في تجارب كثيرة جدًا.","تصف كل التفاعلات لا تفاعلًا واحدًا."]},"discover":{"blocks":["القانون يجيب عن سؤال: **ماذا** يحدث؟ والنظرية تجيب عن: **لماذا** يحدث؟ مثلًا: قانون حفظ الكتلة يصف أن الكتلة لا تتغير في التفاعل، والنظرية الذرية تفسر ذلك: الذرات لا تفنى بل يُعاد ترتيبها."],"after":"كلاهما مدعوم بتجارب كثيرة، لكن لكل منهما عمل مختلف؛ لذلك لا تتحول النظرية إلى قانون مهما زادت أدلتها."},"cards":[{"title":"القانون العلمي","body":"يصف **علاقة في الطبيعة** تدعمها تجارب كثيرة.\n\nمثال: قانون حفظ الكتلة."},{"title":"النظرية العلمية","body":"**تفسير** لظاهرة تدعمه تجارب ومشاهدات كثيرة على مر الزمن.\n\nمثال: النظرية الذرية."},{"title":"يمكن تعديل النظرية","body":"إذا ظهرت بيانات جديدة لا تتفق معها، تُعدَّل النظرية أو تُستبدل."},{"title":"انتبه: الخطأ الشائع","body":"الفرضية المدعومة بتجربة واحدة ليست نظرية، والنظرية لا تصير قانونًا."}],"example":{"question":"«الكتلة لا تفنى ولا تُستحدث في التفاعل الكيميائي». هل هي نظرية أم قانون؟","steps":[{"title":"هل تفسر سببًا؟","body":"لا، لا تقول لماذا تبقى الكتلة ثابتة."},{"title":"هل تصف علاقة ثابتة مدعومة بالتجارب؟","body":"نعم، تصف ما يحدث في كل تفاعل."},{"title":"الجواب","body":"قانون علمي (قانون حفظ الكتلة)."}]},"check":[{"id":"c1","level":"تذكر","stem":"علاقة في الطبيعة تدعمها تجارب وأدلة كثيرة:","options":["الفرضية","النظرية العلمية","القانون العلمي","الملاحظة"],"correct":2,"explanation":"القانون العلمي يصف علاقة في الطبيعة تدعمها تجارب كثيرة.","why":["الفرضية تفسير مبدئي لم يُختبر بعد.","النظرية تفسير لا وصف علاقة.","","الملاحظة جمع معلومات."]},{"id":"c2","level":"فهم","stem":"ما الفرق الأساسي بين النظرية والقانون؟","options":["النظرية تفسر لماذا تحدث الظاهرة، والقانون يصف ما يحدث","القانون أقل صحة من النظرية","النظرية تصير قانونًا إذا ثبتت","لا فرق بينهما"],"correct":0,"explanation":"النظرية تفسير، والقانون وصف لعلاقة؛ وكلاهما مدعوم بتجارب كثيرة.","why":["","كلاهما مدعوم بتجارب كثيرة.","النظرية لا تتحول إلى قانون؛ عملهما مختلف.","بينهما فرق في العمل: تفسير ووصف."]}],"tahsili":{"count":3},"card":{"idea":"القانون يصف ماذا يحدث، والنظرية تفسر لماذا يحدث.","method":"اسأل: هل العبارة تفسير لسبب؟ ← نظرية. هل تصف علاقة ثابتة؟ ← قانون.","when":"أسئلة التمييز بين النظرية والقانون والفرضية.","mistake":"القول إن النظرية تتحول إلى قانون، أو الخلط بين النظرية والفرضية.","links":["chem.intro.scientific-method"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('chem.matter.changes', '{"minutes":6,"warm":{"id":"warm","level":"فهم","stem":"كسرت كوبًا زجاجيًا، وأحرقت ورقة. في أيهما تكوّنت مادة جديدة؟","options":["الكوب المكسور","الورقة المحترقة","كلاهما","لا شيء منهما"],"correct":1,"explanation":"قطع الزجاج ما زالت زجاجًا، أما الورقة فتحولت إلى رماد وغازات: مواد جديدة.","why":["الزجاج تغير شكله فقط.","","الكوب لم يتحول إلى مادة أخرى.","الاحتراق يكوّن رمادًا وغازات جديدة."]},"discover":{"blocks":["ذوّب الثلج: صار ماءً، لكنه ما زال ماءً. أشعل عود ثقاب: ظهر لهب وحرارة ودخان، ولم يعد العود كما كان."],"after":"في الأول تغيرت الحالة فقط (تغير فيزيائي)، وفي الثاني تكوّنت مواد جديدة (تغير كيميائي)."},"cards":[{"title":"التغير الفيزيائي","body":"تتغير فيه بعض الخواص الفيزيائية **دون تكوين مواد جديدة**.\n\nأمثلة: الكسر، القطع، الذوبان، **تغيرات الحالة**: الانصهار والتجمد والغليان والتكثف والتسامي والتبلور."},{"title":"التغير الكيميائي","body":"يتغير فيه تركيب المادة **وتتكون مواد جديدة** بخواص مختلفة، ويسمى تفاعلًا كيميائيًا.\n\nأمثلة: الاحتراق، الصدأ، التحلل، التخمر، هضم الطعام، التحليل الكهربائي للماء."},{"title":"علامات التغير الكيميائي","body":"انطلاق حرارة أو ضوء، تغير اللون، ظهور رائحة، تصاعد غاز، تكوّن راسب."},{"title":"خاصية أم تغير؟","body":"**الخاصية** وصف لما يمكن أن يحدث: «الحديد يصدأ».\n\n**التغير** حدث يقع الآن: «صدأ مسمار».\n\nاقرأ البدائل جيدًا: كثير من الأسئلة تخلط بينهما."}],"example":{"question":"صنّف: (أ) انصهار الزئبق، (ب) احتراق فتيلة الشمعة، (ج) تكثف بخار الماء.","steps":[{"title":"(أ)","body":"الزئبق ما زال زئبقًا، تغيرت حالته: تغير فيزيائي."},{"title":"(ب)","body":"تكوّنت غازات جديدة مع ضوء وحرارة: تغير كيميائي."},{"title":"(ج)","body":"الماء ما زال ماءً: تغير فيزيائي."},{"title":"تذكر","body":"كل تغيرات الحالة فيزيائية."}]},"check":[{"id":"c1","level":"تذكر","stem":"التغير الذي يؤدي إلى تكوين مواد جديدة:","options":["التغير الفيزيائي","الخاصية الفيزيائية","التغير الكيميائي","التجمد"],"correct":2,"explanation":"التغير الكيميائي يغير تركيب المادة وتتكون مواد جديدة.","why":["التغير الفيزيائي لا يكوّن مواد جديدة.","الخاصية وصف لا تغير.","","التجمد تغير حالة، فهو فيزيائي."]},{"id":"c2","level":"فهم","stem":"أي الآتي تغير كيميائي؟","options":["ذوبان السكر في الماء","انصهار الآيس كريم","غليان الماء","اشتعال عود ثقاب"],"correct":3,"explanation":"الاشتعال يكوّن مواد جديدة مع ضوء وحرارة.","why":["السكر ما زال سكرًا في المحلول.","الانصهار تغير حالة.","الغليان تغير حالة.",""]},{"id":"c3","level":"فهم","stem":"كسر قلم الرصاص يعد:","options":["تغيرًا كيميائيًا","خاصية فيزيائية","تغيرًا فيزيائيًا","خاصية كيميائية"],"correct":2,"explanation":"حدث تغير في الشكل فقط، ولم تتكون مادة جديدة.","why":["لم تتكون مادة جديدة.","الكسر حدث وقع، لا وصف لخاصية.","","الكسر حدث وقع، ولم تتكون مادة جديدة."]}],"tahsili":{"count":3},"card":{"idea":"الفيزيائي يغير الشكل أو الحالة، والكيميائي يكوّن مواد جديدة.","method":"اسأل: هل تكونت مادة جديدة؟ ابحث عن العلامات: حرارة أو ضوء، لون، رائحة، غاز، راسب.","when":"أسئلة تصنيف التغيرات، والتمييز بين التغير والخاصية.","mistake":"عدّ الانصهار أو الذوبان تغيرًا كيميائيًا، أو الخلط بين «تغير» و«خاصية».","links":["chem.matter.properties","chem.matter.conservation-mass"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('chem.matter.conservation-mass', '{"minutes":5,"warm":{"id":"warm","level":"فهم","stem":"أحرقت $10\\,\\text{g}$ من الخشب في وعاء مغلق تمامًا. ماذا تتوقع لكتلة محتوى الوعاء بعد الاحتراق؟","options":["أقل من قبل","أكبر من قبل","تبقى كما هي","تصبح صفرًا"],"correct":2,"explanation":"في الوعاء المغلق لا يخرج شيء ولا يدخل: الرماد والغازات الناتجة كتلتها تساوي كتلة ما احترق. وفي الوعاء المفتوح تبدو الكتلة أقل لأن الغازات تهرب.","why":["الغازات لم تخرج من الوعاء المغلق.","لم يدخل شيء إلى الوعاء.","","المادة لا تفنى."]},"discover":{"blocks":["في التفاعل $2\\text{H}_2 + \\text{O}_2 \\rightarrow 2\\text{H}_2\\text{O}$ اضغط «تفاعل» وعدّ الذرات قبل التفاعل وبعده."],"sim":{"type":"particles","reactants":[{"f":"\\text{H}_2","n":4,"coef":2},{"f":"\\text{O}_2","n":2,"coef":1}],"product":{"f":"\\text{H}_2\\text{O}","coef":2}},"after":"الذرات نفسها أُعيد ترتيبها، لم تفنَ ذرة ولم تُستحدث ذرة؛ لذلك تبقى الكتلة الكلية ثابتة."},"cards":[{"title":"قانون حفظ الكتلة","body":"الكتلة لا تفنى ولا تُستحدث في التفاعل الكيميائي:\n\n$\\text{كتلة المتفاعلات} = \\text{كتلة النواتج}$"},{"title":"لماذا؟","body":"التفاعل الكيميائي **إعادة ترتيب للذرات**؛ عدد الذرات من كل نوع لا يتغير."},{"title":"المعادلة الموزونة","body":"تحقق قانون حفظ الكتلة: عدد ذرات كل عنصر متساوٍ في الطرفين."},{"title":"انتبه: الخطأ الشائع","body":"نقل مادة من مكان إلى آخر ليس تفاعلًا. والقانون عن الكتلة الكلية للمتفاعلات والنواتج، لا كتلة كل مادة وحدها."}],"example":{"question":"تفاعل $20\\,\\text{g}$ من المادة X مع المادة Y فنتج $30\\,\\text{g}$ من XY. ما كتلة Y المتفاعلة؟","steps":[{"title":"القانون","body":"$\\text{كتلة X} + \\text{كتلة Y} = \\text{كتلة XY}$"},{"title":"التعويض","body":"$20 + m = 30$"},{"title":"الناتج","body":"$m = 10\\,\\text{g}$"},{"title":"تحقّق","body":"$20 + 10 = 30$ ✓"}]},"check":[{"id":"c1","level":"تذكر","stem":"كتل المواد المتفاعلة وكتل المواد الناتجة في التفاعل الكيميائي:","options":["غير متساوية","متساوية","النواتج أكبر دائمًا","لا علاقة بينهما"],"correct":1,"explanation":"قانون حفظ الكتلة: كتلة المتفاعلات = كتلة النواتج.","why":["الكتلة لا تفنى ولا تُستحدث.","","لا تُستحدث كتلة في التفاعل.","بينهما علاقة تساوٍ."]},{"id":"c2","level":"تطبيق","stem":"تحلل $18\\,\\text{g}$ من الماء فنتج $2\\,\\text{g}$ من الهيدروجين. ما كتلة الأكسجين الناتج؟","options":["$20\\,\\text{g}$","$16\\,\\text{g}$","$9\\,\\text{g}$","$2\\,\\text{g}$"],"correct":1,"explanation":"$18 - 2 = 16\\,\\text{g}$","why":["هذا جمع، والصحيح طرح كتلة الهيدروجين من كتلة الماء.","","هذا نصف كتلة الماء.","هذه كتلة الهيدروجين."]},{"id":"c3","level":"فهم","stem":"المعادلة الكيميائية الموزونة تحقق قانون:","options":["حفظ الكتلة","النسب المتضاعفة","حفظ الشحنة فقط","الغازات"],"correct":0,"explanation":"الوزن يجعل عدد ذرات كل عنصر متساويًا في الطرفين، فتتساوى الكتلة.","why":["","النسب المتضاعفة عن مركبين من العنصرين نفسيهما.","الوزن يحقق تساوي الذرات، أي حفظ الكتلة.","لا علاقة لقوانين الغازات بالوزن."]}],"tahsili":{"count":3},"card":{"idea":"كتلة المتفاعلات = كتلة النواتج، لأن الذرات يُعاد ترتيبها ولا تفنى.","method":"اجمع كتل المتفاعلات، وساوِها بمجموع كتل النواتج، ثم أوجد المجهول.","formula":"$\\sum m_{\\text{متفاعلات}} = \\sum m_{\\text{نواتج}}$","when":"أسئلة إيجاد كتلة مجهولة في تفاعل، والمعادلات الموزونة.","mistake":"ظن أن الكتلة تقل في الاحتراق (الغازات خرجت فقط)، أو عدّ نقل المادة تفاعلًا.","links":["chem.matter.proportions","chem.intro.theory-law"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('chem.matter.elements-compounds', '{"minutes":6,"warm":{"id":"warm","level":"فهم","stem":"الصوديوم فلز يتفاعل بشدة مع الماء، والكلور غاز سام. ماذا تتوقع عن ملح الطعام الناتج من اتحادهما؟","options":["سام ويتفاعل بشدة مع الماء","له خواص مختلفة عن خواصهما","خليط من فلز وغاز","يمكن فصله بالترشيح"],"correct":1,"explanation":"ملح الطعام نأكله يوميًا: في المركب تتحد العناصر كيميائيًا وتتكون مادة بخواص جديدة.","why":["خواص المركب تختلف عن خواص عناصره.","","الصوديوم والكلور متحدان كيميائيًا لا مخلوطان.","المركب لا يُفصل بطرق فيزيائية."]},"discover":{"blocks":["المواد النقية نوعان: **عنصر** لا يمكن تجزئته إلى مواد أبسط، و**مركب** من عنصرين أو أكثر متحدين كيميائيًا. انظر إلى الرمز: $\\text{Na}$ عنصر واحد، و$\\text{NaCl}$ عنصران متحدان."],"after":"الصيغة التي فيها رمز عنصر واحد فقط عنصر، حتى لو كان جزيئه من ذرتين مثل $\\text{Br}_2$ و$\\text{O}_3$."},"cards":[{"title":"العنصر","body":"مادة نقية **لا يمكن تجزئتها إلى مواد أبسط** بالطرق الفيزيائية أو الكيميائية.\n\nأمثلة: $\\text{Na}$، $\\text{He}$، $\\text{Al}$، $\\text{Hg}$، $\\text{Br}_2$، والأوزون $\\text{O}_3$، والفحم (كربون)."},{"title":"المركب","body":"مادة نقية من **عنصرين أو أكثر متحدين كيميائيًا بنسب ثابتة**، ولا يُفصل إلا بطرق كيميائية.\n\nأمثلة: $\\text{NaCl}$، $\\text{H}_2\\text{O}$، $\\text{CO}_2$، $\\text{H}_2\\text{SO}_4$، صدأ الحديد، الأمونيا، الإيثانول."},{"title":"خواص المركب","body":"تختلف عن خواص العناصر المكونة له."},{"title":"مركب أم مخلوط؟","body":"**المركب**: اتحاد كيميائي، نسب ثابتة، خواص جديدة.\n\n**المخلوط**: لا اتحاد، أي نسبة، كل مكون يحتفظ بخواصه."}],"example":{"question":"أي الآتي لا يعد مركبًا: $\\text{H}_2\\text{SO}_4$، $\\text{NaCl}$، $\\text{Br}_2$، $\\text{H}_2\\text{O}$؟","steps":[{"title":"عدّ أنواع العناصر في كل صيغة","body":"$\\text{H}_2\\text{SO}_4$: ثلاثة، $\\text{NaCl}$: اثنان، $\\text{Br}_2$: واحد، $\\text{H}_2\\text{O}$: اثنان."},{"title":"القاعدة","body":"المركب فيه نوعان من العناصر على الأقل."},{"title":"الجواب","body":"$\\text{Br}_2$ عنصر (جزيء من ذرتي بروم)."}]},"check":[{"id":"c1","level":"تذكر","stem":"مادة نقية لها تركيب محدد وتتكون من عنصرين أو أكثر:","options":["المخلوط المتجانس","المخلوط غير المتجانس","المركب","العنصر"],"correct":2,"explanation":"المركب عنصران أو أكثر متحدان كيميائيًا بنسب ثابتة.","why":["المخلوط ليس مادة نقية ونسبه غير ثابتة.","المخلوط ليس مادة نقية.","","العنصر نوع واحد من الذرات."]},{"id":"c2","level":"فهم","stem":"أي الآتي لا يمكن تجزئته إلى مواد أبسط؟","options":["$\\text{CO}$","$\\text{KF}$","$\\text{Na}$","$\\text{H}_2\\text{O}$"],"correct":2,"explanation":"$\\text{Na}$ عنصر، والبقية مركبات.","why":["مركب من الكربون والأكسجين.","مركب من البوتاسيوم والفلور.","","مركب من الهيدروجين والأكسجين."]},{"id":"c3","level":"فهم","stem":"أي الآتي يمثل مركبًا؟","options":["الزئبق","الأوزون","صدأ الحديد","الفحم"],"correct":2,"explanation":"صدأ الحديد أكسيد حديد: حديد وأكسجين متحدان.","why":["الزئبق عنصر.","الأوزون $\\text{O}_3$ عنصر واحد (أكسجين).","","الفحم كربون، عنصر."]}],"tahsili":{"count":3},"card":{"idea":"العنصر لا يُجزأ، والمركب عناصر متحدة كيميائيًا بنسب ثابتة وبخواص جديدة.","method":"عدّ أنواع رموز العناصر في الصيغة: نوع واحد ← عنصر، نوعان أو أكثر ← مركب.","when":"أسئلة تصنيف المواد إلى عنصر ومركب ومخلوط.","mistake":"عدّ $\\text{Br}_2$ أو $\\text{O}_3$ مركبًا لأن فيه أكثر من ذرة.","links":["chem.matter.proportions","chem.matter.mixtures"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('chem.matter.mixtures', '{"minutes":7,"warm":{"id":"warm","level":"فهم","stem":"وضعت ملعقة ملح في كوب ماء وحرّكته حتى اختفى. هل ما زال الملح موجودًا؟","options":["لا، اختفى تمامًا","نعم، فالماء صار مالحًا","تحول إلى ماء","تحول إلى غاز"],"correct":1,"explanation":"الملح ما زال موجودًا ومحتفظًا بخواصه (طعمه المالح)، لكنه توزع بانتظام في الماء: هذا محلول.","why":["الطعم المالح دليل وجوده.","","الملح لم يتغير إلى مادة أخرى.","لم يتصاعد شيء."]},"discover":{"blocks":["قارن بين طبق سلطة وكوب شاي. في السلطة ترى الخيار والطماطم كلًا على حدة. وفي الشاي لا تميّز السكر من الماء، وكل رشفة بالطعم نفسه."],"after":"كلاهما مخلوط، لكن السلطة **غير متجانسة** (مكوناتها متمايزة)، والشاي **متجانس** (تركيبه ثابت في كل أجزائه)، والمخلوط المتجانس يسمى محلولًا."},"cards":[{"title":"المخلوط","body":"مادتان نقيتان أو أكثر **تحتفظ كل منها بخواصها**، وتُخلط بأي نسبة، وتُفصل بطرق فيزيائية."},{"title":"غير المتجانس","body":"مكوناته متمايزة وتركيبه غير منتظم.\n\nأمثلة: السلطة، المكسرات، ماء ورمل، الحليب، الدم."},{"title":"المتجانس = المحلول","body":"تركيبه **ثابت في جميع أجزائه**.\n\nأمثلة: ماء مالح، الشاي، الهواء، السبائك (الفولاذ، سبيكة العملة)."},{"title":"المذاب والمذيب","body":"في المحلول: **المذيب** المادة الأكثر، و**المذاب** المادة الذائبة فيه. وقد يكونان صلبين أو سائلين أو غازين."},{"title":"أنواع المحاليل (مذاب في مذيب)","body":"غاز في غاز: الهواء.\n\nغاز في سائل: المشروبات الغازية، النشادر في الماء.\n\nسائل في غاز: الهواء الرطب.\n\nسائل في سائل: الخل، حمض الكبريتيك المخفف.\n\nصلب في سائل: ماء البحر.\n\nصلب في صلب: السبائك."},{"title":"انتبه لترتيب السؤال","body":"بعض الأسئلة تطلب «المذاب ثم المذيب» وبعضها «المذيب ثم المذاب». اقرأ الترتيب قبل أن تختار."}],"example":{"question":"الهواء الرطب محلول. ما حالة المذاب والمذيب فيه على الترتيب؟","steps":[{"title":"ما المكونات؟","body":"بخار ماء موزع في الهواء."},{"title":"من الأكثر؟","body":"الهواء (غاز) هو المذيب."},{"title":"من الذائب؟","body":"الماء هو المذاب، ويُصنّف «سائلًا» في جدول أنواع المحاليل."},{"title":"الجواب","body":"مذاب سائل في مذيب غازي: سائل - غاز."}]},"check":[{"id":"c1","level":"تذكر","stem":"عند مزج مادتين نقيتين دون أن تفقدا خواصهما يتكون:","options":["مركب","عنصر","مخلوط","ذرة"],"correct":2,"explanation":"في المخلوط تحتفظ كل مادة بخواصها.","why":["في المركب تتحد العناصر وتتغير خواصها.","العنصر مادة نقية واحدة.","","الذرة أصغر جزء من العنصر."]},{"id":"c2","level":"فهم","stem":"أي الآتي مخلوط متجانس؟","options":["السلطة","ماء ورمل","ملح مذاب في الماء","مخلوط المكسرات"],"correct":2,"explanation":"الملح المذاب يتوزع بانتظام، فالتركيب ثابت في كل أجزاء المحلول.","why":["مكونات السلطة متمايزة.","الرمل يترسب ويُرى.","","المكسرات متمايزة."]},{"id":"c3","level":"فهم","stem":"السبيكة محلول، والمذاب والمذيب فيها:","options":["صلب - سائل","صلب - صلب","سائل - سائل","غاز - صلب"],"correct":1,"explanation":"السبيكة فلز مذاب في فلز آخر، وكلاهما صلب.","why":["لا سائل في السبيكة الصلبة.","","السبيكة صلبة.","لا غاز في السبيكة."]}],"tahsili":{"count":3},"card":{"idea":"المخلوط: مكونات تحتفظ بخواصها. متجانس (محلول) أو غير متجانس.","method":"اسأل: هل أرى المكونات أو يختلف التركيب من جزء لآخر؟ نعم ← غير متجانس، لا ← متجانس.","when":"أسئلة تصنيف المخاليط، وأنواع المحاليل حسب حالة المذاب والمذيب.","mistake":"عدّ السبيكة مركبًا، أو قلب ترتيب المذاب والمذيب.","links":["chem.matter.separation","chem.matter.elements-compounds"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('chem.matter.properties', '{"minutes":6,"warm":{"id":"warm","level":"فهم","stem":"قطعة حديد لونها رمادي، وتصدأ إذا تُركت في الهواء الرطب. أي الوصفين يحتاج إلى تغيّر الحديد إلى مادة أخرى لكي نلاحظه؟","options":["لونها الرمادي","أنها تصدأ في الهواء الرطب","كلاهما","لا شيء منهما"],"correct":1,"explanation":"نرى اللون دون أن يتغير الحديد، أما الصدأ فلا نعرفه إلا حين يتحول الحديد إلى مادة جديدة. هذا هو الفرق بين الخاصية الفيزيائية والخاصية الكيميائية.","why":["اللون يُرى والحديد باقٍ كما هو.","","اللون لا يحتاج إلى تغيّر المادة.","الصدأ مادة جديدة تتكون من الحديد."]},"discover":{"blocks":["اسأل نفسك عن أي خاصية: **هل أستطيع ملاحظتها أو قياسها والمادة باقية كما هي؟** إن كان الجواب نعم فهي فيزيائية. وإن كانت تصف كيف تتفاعل المادة أو تتحول إلى مواد أخرى فهي كيميائية."],"after":"اللون والرائحة والطعم والكثافة ودرجة الانصهار والتوصيل الكهربائي خواص فيزيائية. والصدأ والاحتراق وفقدان الفضة لمعانها خواص كيميائية."},"cards":[{"title":"الخاصية الفيزيائية","body":"تُلاحظ أو تُقاس **دون تغيير تركيب المادة**: اللون، الرائحة، الطعم، الكثافة، الصلابة، درجة الانصهار ودرجة الغليان، التوصيل للحرارة والكهرباء، قابلية الطرق والسحب."},{"title":"الخاصية الكيميائية","body":"**قدرة المادة على الاتحاد** بمواد أخرى أو التحول إلى مواد جديدة.\n\nأمثلة: يصدأ الحديد في الهواء الرطب، يكوّن النحاس كربونات خضراء، تفقد الفضة لمعانها."},{"title":"عدم التفاعل خاصية كيميائية أيضًا","body":"«لا يتفاعل مع الماء» أو «يقاوم الصدأ» تصف سلوك المادة الكيميائي، فهي خواص كيميائية."},{"title":"خاصية مميزة وغير مميزة","body":"**غير المميزة** تعتمد على كمية المادة: الكتلة، الطول، الحجم.\n\n**المميزة** لا تعتمد على كمية المادة: الكثافة، درجة الغليان، اللون. وهي التي نتعرف بها على المادة."}],"example":{"question":"صنّف خواص السكر: (أ) أبيض اللون، (ب) طعمه حلو، (ج) يتحلل إلى كربون وبخار ماء عند تسخينه.","steps":[{"title":"(أ) و(ب)","body":"نلاحظهما والسكر باقٍ سكرًا: خاصيتان فيزيائيتان."},{"title":"(ج)","body":"السكر تحول إلى مواد جديدة (كربون وماء): خاصية كيميائية."},{"title":"القاعدة","body":"مواد جديدة ← كيميائية، المادة باقية ← فيزيائية."}]},"check":[{"id":"c1","level":"فهم","stem":"أي الآتي خاصية فيزيائية؟","options":["يصدأ الحديد في الهواء الرطب","يحترق الخشب","يوصل النحاس الكهرباء","تفقد الفضة لمعانها"],"correct":2,"explanation":"التوصيل الكهربائي يُقاس والنحاس باقٍ نحاسًا.","why":["الصدأ مادة جديدة: خاصية كيميائية.","الاحتراق يكوّن مواد جديدة: خاصية كيميائية.","","فقد اللمعان تفاعل للفضة مع مواد في الهواء."]},{"id":"c2","level":"فهم","stem":"أي الآتي خاصية كيميائية لملح الطعام؟","options":["طعمه مالح","لونه أبيض","شكله بلوري","لا يتفاعل مع الماء النقي"],"correct":3,"explanation":"عدم التفاعل يصف سلوك المادة الكيميائي، فهو خاصية كيميائية.","why":["الطعم يُلاحظ دون تغيير الملح.","اللون يُلاحظ دون تغيير الملح.","الشكل البلوري يُلاحظ دون تغيير الملح.",""]},{"id":"c3","level":"فهم","stem":"أي الخواص الآتية مميزة (لا تعتمد على كمية المادة)؟","options":["الكتلة","الحجم","الكثافة","الطول"],"correct":2,"explanation":"كثافة الماء واحدة في القطرة وفي البرميل، أما الكتلة والحجم والطول فتزيد بزيادة الكمية.","why":["الكتلة تزيد بزيادة الكمية.","الحجم يزيد بزيادة الكمية.","","الطول يزيد بزيادة الكمية."]}],"tahsili":{"count":3},"card":{"idea":"الفيزيائية تُلاحظ والمادة باقية، والكيميائية تصف تحول المادة أو اتحادها.","method":"اسأل: هل تتكون مادة جديدة لكي ألاحظ الخاصية؟ نعم ← كيميائية، لا ← فيزيائية.","when":"أسئلة «أي الآتي خاصية فيزيائية/كيميائية»، والخواص المميزة وغير المميزة.","mistake":"عدّ «لا يتفاعل» خاصية فيزيائية، أو عدّ الكتلة خاصية مميزة.","links":["chem.matter.changes"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('chem.matter.proportions', '{"minutes":7,"warm":{"id":"warm","level":"فهم","stem":"ماء من بئر وماء من البحر بعد تنقيتهما تمامًا. هل نسبة كتلة الأكسجين إلى الهيدروجين فيهما واحدة؟","options":["نعم، دائمًا","لا، تختلف حسب المصدر","تختلف حسب الكمية","لا يمكن معرفة ذلك"],"correct":0,"explanation":"الماء النقي مركب، والمركب يتكون دائمًا من العناصر نفسها بالنسب الكتلية نفسها مهما كان مصدره أو كميته.","why":["","المصدر لا يغير تركيب المركب النقي.","الكمية لا تغير النسبة.","هذا ما يقرره قانون النسب الثابتة."]},"discover":{"blocks":["الهيدروجين والأكسجين يكوّنان مركبين: الماء $\\text{H}_2\\text{O}$ وفوق أكسيد الهيدروجين $\\text{H}_2\\text{O}_2$. ثبّت عدد ذرات الهيدروجين (ذرتان) وقارن الأكسجين: ذرة واحدة في الماء، وذرتان في $\\text{H}_2\\text{O}_2$."],"after":"مع الكتلة نفسها من الهيدروجين، كتلة الأكسجين في $\\text{H}_2\\text{O}_2$ ضعفها في $\\text{H}_2\\text{O}$: النسبة $2:1$، عدد صحيح بسيط. هذا قانون النسب المتضاعفة."},"cards":[{"title":"قانون النسب الثابتة","body":"المركب يتكون دائمًا من العناصر نفسها **بنسب كتلية ثابتة** بغض النظر عن كميته أو مصدره."},{"title":"النسبة المئوية بالكتلة","body":"$\\text{نسبة العنصر} = \\dfrac{\\text{كتلة العنصر}}{\\text{كتلة المركب}}\\times100$\n\nوهي ثابتة لكل عينة من المركب."},{"title":"قانون النسب المتضاعفة","body":"إذا كوّن عنصران **أكثر من مركب**، فإن كتل أحدهما المتحدة مع كتلة ثابتة من الآخر بينها **نسبة أعداد صحيحة بسيطة**."},{"title":"كيف تميز بينهما؟","body":"مركب واحد ← النسب الثابتة (مثل $\\text{Na}$ إلى $\\text{Cl}$ في $\\text{NaCl}$).\n\nمركبان من العنصرين نفسيهما ← النسب المتضاعفة (مثل $\\text{H}_2\\text{O}$ و$\\text{H}_2\\text{O}_2$، أو $\\text{CO}$ و$\\text{CO}_2$)."}],"example":{"question":"مركب كتلته $20\\,\\text{g}$ يتكون من العنصرين X وY، ونسبة X فيه $60\\%$. ما كتلة Y فيه؟","steps":[{"title":"نسبة Y","body":"$100\\% - 60\\% = 40\\%$"},{"title":"كتلة Y","body":"$20\\times\\dfrac{40}{100} = 8\\,\\text{g}$"},{"title":"تحقّق","body":"كتلة X $= 12\\,\\text{g}$، و$12 + 8 = 20$ ✓"}]},"check":[{"id":"c1","level":"تذكر","stem":"القانون الذي ينص على أن المركب يتكون دائمًا من العناصر نفسها بنسب كتلية ثابتة:","options":["حفظ الكتلة","النسب الثابتة","النسب المتضاعفة","حفظ الطاقة"],"correct":1,"explanation":"هذا نص قانون النسب الثابتة.","why":["حفظ الكتلة عن تساوي كتل المتفاعلات والنواتج.","","النسب المتضاعفة عن مركبين أو أكثر من العنصرين نفسيهما.","حفظ الطاقة عن الطاقة لا الكتلة."]},{"id":"c2","level":"فهم","stem":"المركبان $\\text{CO}$ و$\\text{CO}_2$ يوضحان قانون:","options":["النسب المتضاعفة","النسب الثابتة","حفظ الكتلة","حفظ الطاقة"],"correct":0,"explanation":"مركبان من الكربون والأكسجين: مع الكتلة نفسها من الكربون، كتلة الأكسجين في $\\text{CO}_2$ ضعفها في $\\text{CO}$.","why":["","النسب الثابتة عن مركب واحد.","لا تفاعل هنا نقارن كتلته.","لا علاقة للطاقة هنا."]},{"id":"c3","level":"تطبيق","stem":"ما النسبة بين كتلتي الأكسجين في $\\text{H}_2\\text{O}_2$ و$\\text{H}_2\\text{O}$ (لكتلة ثابتة من الهيدروجين)؟","options":["$1:2$","$1:1$","$2:1$","$2:2$"],"correct":2,"explanation":"ذرتا أكسجين مقابل ذرة واحدة، مع ذرتي هيدروجين في كل منهما: $2:1$","why":["هذه النسبة مقلوبة.","عدد ذرات الأكسجين مختلف.","","هذه تساوي $1:1$."]}],"tahsili":{"count":3},"card":{"idea":"النسب الثابتة: مركب واحد بنسب كتلية ثابتة. النسب المتضاعفة: مركبان من العنصرين نفسيهما بنسبة أعداد صحيحة بسيطة.","method":"كم مركبًا في السؤال؟ واحد ← النسب الثابتة، اثنان من العنصرين نفسيهما ← النسب المتضاعفة.","formula":"$\\text{نسبة العنصر} = \\dfrac{m_{\\text{العنصر}}}{m_{\\text{المركب}}}\\times100$","when":"أسئلة تمييز القوانين، والنسبة بين كتل عنصر في مركبين، والكتلة من النسبة المئوية.","mistake":"الخلط بين القانونين، أو قلب النسبة في النسب المتضاعفة.","links":["chem.matter.conservation-mass","chem.mole.percent-composition"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('chem.matter.separation', '{"minutes":6,"warm":{"id":"warm","level":"فهم","stem":"كيف تفصل الرمل عن الماء في المنزل؟","options":["بالتسخين حتى يتبخر الرمل","بتمرير المخلوط في قطعة قماش أو ورق ترشيح","بإضافة الملح","لا يمكن فصلهما"],"correct":1,"explanation":"الماء يمر من الحاجز المسامي ويبقى الرمل: هذا هو الترشيح.","why":["الرمل لا يتبخر بالتسخين العادي.","","الملح لا يفصل الرمل.","المخلوط يُفصل بطرق فيزيائية."]},"discover":{"blocks":["كل طريقة فصل تستغل **اختلافًا في خاصية فيزيائية** بين المكونات: حجم الجسيمات، أو درجة الغليان، أو الذوبانية، أو التسامي، أو مدى انجذاب المادة لسطح ما."],"after":"لذلك اسأل: بماذا يختلف المكونان؟ والجواب يدلك على الطريقة."},"cards":[{"title":"الترشيح","body":"فصل مادة صلبة عن سائل باستعمال **حاجز مسامي** (ورق الترشيح). مثال: ماء ورمل."},{"title":"التقطير","body":"فصل المكونات بناءً على **الاختلاف في درجة الغليان**: يُغلى السائل ويُكثف بخاره."},{"title":"التبلور","body":"فصل **مادة صلبة نقية** على شكل بلورات من محلولها."},{"title":"التسامي","body":"تحول المادة الصلبة إلى غاز مباشرة دون أن تمر بالحالة السائلة. مثال: نشم رائحة النفثالين الصلب لأنه يتسامى."},{"title":"الكروماتوجرافيا","body":"فصل المكونات حسب **مدى انجذابها لسطح** تتحرك عليه. مثال: مكونات الحبر، والمركبات الحيوية كالبروتينات."}],"example":{"question":"ما الطريقة المناسبة لفصل الألوان المختلفة في حبر قلم؟","steps":[{"title":"بماذا تختلف المكونات؟","body":"صبغات ذائبة معًا، تختلف في انجذابها لورق الكروماتوجرافيا."},{"title":"لماذا ليس الترشيح؟","body":"الصبغات ذائبة، فتمر كلها من ورق الترشيح."},{"title":"الجواب","body":"الكروماتوجرافيا."}]},"check":[{"id":"c1","level":"تذكر","stem":"طريقة فصل السوائل بناءً على الاختلاف في درجة الغليان:","options":["الترشيح","التبلور","التقطير","التسامي"],"correct":2,"explanation":"التقطير يعتمد على اختلاف درجات الغليان.","why":["الترشيح يعتمد على حجم الجسيمات.","التبلور يفصل صلبًا من محلوله.","","التسامي تحول الصلب إلى غاز."]},{"id":"c2","level":"تذكر","stem":"طريقة فصل باستعمال حاجز مسامي:","options":["الترشيح","التقطير","الكروماتوجرافيا","التسامي"],"correct":0,"explanation":"الترشيح يمرر السائل عبر حاجز مسامي ويحجز الصلب.","why":["","التقطير يعتمد على الغليان.","الكروماتوجرافيا تعتمد على الانجذاب لسطح.","التسامي تحول صلب إلى غاز."]},{"id":"c3","level":"فهم","stem":"نشم رائحة كرات النفثالين الصلبة في الخزانة بسبب:","options":["التكثف","التسامي","الترشيح","التقطير"],"correct":1,"explanation":"النفثالين يتحول من صلب إلى غاز مباشرة (تسامٍ)، فيصل بخاره إلى أنوفنا.","why":["التكثف تحول الغاز إلى سائل.","","لا ترشيح هنا.","لا غليان هنا."]}],"tahsili":{"count":3},"card":{"idea":"طرق الفصل فيزيائية، وكل طريقة تستغل اختلافًا في خاصية.","method":"صلب + سائل ← ترشيح. سوائل بدرجات غليان مختلفة ← تقطير. صلب نقي من محلول ← تبلور. صلب يتحول غازًا ← تسامٍ. حبر أو بروتينات ← كروماتوجرافيا.","when":"أسئلة «الطريقة الأنسب لفصل…».","mistake":"اختيار الترشيح لفصل مادة ذائبة، أو الخلط بين التقطير والتكثف.","links":["chem.matter.mixtures"]}}'::jsonb)
 on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
   version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
 where public.foundation_lessons.content is distinct from excluded.content;
