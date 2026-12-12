@@ -4,7 +4,7 @@
   {"topic": 1, "number": 1, "concepts": ["chem.electrons.waves"]},
   {"topic": 1, "number": 2, "concepts": ["chem.electrons.waves"]},
   {"topic": 1, "number": 3, "concepts": ["chem.electrons.waves"]},
-  {"topic": 1, "number": 4, "concepts": ["chem.electrons.waves"], "review": "نص السؤال يقول «في اتجاه السهم» والشكل غير موجود في البنك؛ الشرح يفترض أن السهم من الأحمر إلى البنفسجي. يحتاج إضافة الشكل أو كتابة الاتجاه في النص."},
+  {"topic": 1, "number": 4, "concepts": ["chem.electrons.waves"], "exclude": "يعتمد على شكل (سهم) غير موجود في البنك، فلا يُفهم اتجاه الحركة من النص."},
   {"topic": 1, "number": 5, "concepts": ["chem.electrons.waves"]},
   {"topic": 1, "number": 6, "concepts": ["chem.electrons.waves"]},
   {"topic": 1, "number": 7, "concepts": ["chem.electrons.waves"]},
@@ -62,7 +62,7 @@
   {"topic": 5, "number": 20, "concepts": ["chem.electrons.orbitals"]},
   {"topic": 5, "number": 21, "concepts": ["chem.electrons.quantum-photon"]},
   {"topic": 5, "number": 22, "concepts": ["chem.electrons.orbitals"]},
-  {"topic": 5, "number": 23, "concepts": ["chem.electrons.orbitals"], "review": "الإجابة «مختلفة في طاقتها» لا تنطبق على كل المجالات: مجالات المستوى الثانوي الواحد (مثل $3p_x$ و $3p_y$ و $3p_z$) متساوية الطاقة، وهذا ما يقرره السؤال 20 من الموضوع نفسه. صياغة تحتاج مراجعة."},
+  {"topic": 5, "number": 23, "concepts": ["chem.electrons.orbitals"], "exclude": "المفتاح «مختلفة في طاقتها» لا ينطبق على مجالات المستوى الثانوي الواحد المتساوية الطاقة (السؤال 20 من الموضوع نفسه): سؤال غامض."},
   {"topic": 5, "number": 24, "concepts": ["chem.electrons.configuration-rules", "chem.electrons.orbitals"]}
  ]
 }

@@ -24,7 +24,7 @@ const lessons = loadLessons();
 const errs = [...checkAll(data), ...uncoveredTopics(data, maps).map(r => `الموضوع ${r} بلا مفهوم أساسي`),
   ...maps.flatMap(m => checkMapping(m.mapping, m.questions, ids)), ...lessons.flatMap(l => checkLesson(l.lesson, ids))];
 if (errs.length) { console.error(`أخطاء (${errs.length})؛ لم يُكتب شيء:\n` + errs.map(e => '  - ' + e).join('\n')); process.exit(1); }
-console.log(`المفاهيم ${ids.size}، والأسئلة المربوطة ${maps.reduce((n, m) => n + m.mapping.items.length, 0)}، والدروس ${lessons.length}.`);
+console.log(`المفاهيم ${ids.size}، والأسئلة المربوطة ${maps.reduce((n, m) => n + m.mapping.items.filter(x => !x.exclude).length, 0)} (المستبعدة ${maps.reduce((n, m) => n + m.mapping.items.filter(x => x.exclude).length, 0)})، والدروس ${lessons.length}.`);
 if (process.argv.includes('--check')) process.exit(0);
 
 const subj = data.concepts.meta.subject;
@@ -45,7 +45,7 @@ for (const { mapping } of maps) {
   const [s, u] = [mapping.meta.subject, mapping.meta.unit];
   const objs = [...new Set(mapping.items.map(x => topicId(s, u, x.topic)))];
   sql.push(`delete from public.question_concepts qc using public.questions q where q.id = qc.question_id and q.objective_id in (${objs.join(', ')});`);
-  const rows = mapping.items.flatMap(x => x.concepts.map((c, i) => `(${topicId(s, u, x.topic)}, ${x.number}, ${lit(c)}, ${i === 0})`));
+  const rows = mapping.items.filter(x => !x.exclude).flatMap(x => x.concepts.map((c, i) => `(${topicId(s, u, x.topic)}, ${x.number}, ${lit(c)}, ${i === 0})`));
   sql.push(`insert into public.question_concepts (question_id, concept_id, is_primary)
 select q.id, v.concept, v.prim from (values\n${rows.join(',\n')}
 ) as v(obj, num, concept, prim)

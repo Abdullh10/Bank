@@ -12,6 +12,17 @@ test('الربط الجزئي: موضوعات خارج meta.topics لا تُطل
   assert.deepEqual(checkMapping({ meta: { unit: 9, topics: [1] }, items: [{ topic: 1, number: 1, concepts: ['chem.mole.mole'] }] }, qs, new Set(['chem.mole.mole'])), []);
   assert.equal(checkMapping({ meta: { unit: 9 }, items: [{ topic: 1, number: 1, concepts: ['chem.mole.mole'] }] }, qs, new Set(['chem.mole.mole'])).length, 1);
 });
+test('استبعاد سؤال من التأسيس يحتاج سببًا مكتوبًا، ولا يكتب المولّد ربطه', async () => {
+  const qs = [{ topic: 1 }];
+  const ok = { topic: 1, number: 1, concepts: ['chem.mole.mole'] };
+  assert.deepEqual(checkMapping({ meta: { unit: 9 }, items: [{ ...ok, exclude: 'شكل مفقود' }] }, qs, new Set(['chem.mole.mole'])), []);
+  assert.equal(checkMapping({ meta: { unit: 9 }, items: [{ ...ok, exclude: '' }] }, qs, new Set(['chem.mole.mole'])).length, 1);
+  const fs = await import('node:fs');
+  const sql = fs.readFileSync(new URL('../supabase/seed-foundation.sql', import.meta.url), 'utf8');
+  // الوحدة 6، الموضوع 1، السؤال 4 مستبعد (شكل مفقود)، والسؤال 3 مربوط
+  assert.match(sql, /\(5020601, 3, 'chem\.electrons\.waves', true\)/);
+  assert.doesNotMatch(sql, /\(5020601, 4, /);
+});
 test('الكتب الأربعة كاملة بعدد دروسها في الفهارس', () => {
   const ids = [...lessonIndex(data.curriculum).keys()];
   const count = b => ids.filter(i => i.startsWith(b + ':')).length;
