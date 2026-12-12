@@ -100,6 +100,58 @@ export function checkMapping(mapping, questions, conceptIds) {
   return errs;
 }
 
+// درس التأسيس: بنية المراحل السبع، وأسئلته، واتجاه الأرقام والصيغ في كل نص
+const LEVELS = ['تذكر', 'فهم', 'تطبيق', 'تحليل', 'تقويم', 'إبداع'];
+const unbalanced = s => ((String(s ?? '').replace(/\\\$/g, '').match(/\$/g) || []).length % 2) === 1;
+function checkQ(q, where, errs) {
+  if (!q || typeof q !== 'object') { errs.push(`${where}: السؤال مفقود`); return; }
+  if (!/^[a-z0-9-]{1,40}$/.test(q.id || '')) errs.push(`${where}: معرّف السؤال غير صالح`);
+  if (!LEVELS.includes(q.level)) errs.push(`${where}: مستوى التفكير غير صالح`);
+  if (!String(q.stem || '').trim()) errs.push(`${where}: نص السؤال مطلوب`);
+  if (!Array.isArray(q.options) || q.options.length !== 4 || q.options.some(o => !String(o).trim())) errs.push(`${where}: أربعة بدائل غير فارغة`);
+  else if (new Set(q.options).size !== 4) errs.push(`${where}: بديلان متطابقان`);
+  if (!Number.isInteger(q.correct) || q.correct < 0 || q.correct > 3) errs.push(`${where}: correct بين 0 و3`);
+  if (!String(q.explanation || '').trim()) errs.push(`${where}: التفسير مطلوب`);
+  if (!Array.isArray(q.why) || q.why.length !== 4 || q.why.some((w, i) => (i === q.correct) !== !String(w).trim()))
+    errs.push(`${where}: سبب خطأ لكل بديل خاطئ، وفارغ للبديل الصحيح`);
+}
+export function checkLesson(les, conceptIds) {
+  const errs = [], at = `درس ${les?.concept}`;
+  if (!conceptIds.has(les?.concept)) return [`${at}: المفهوم غير معرَّف في concepts`];
+  if (!Number.isInteger(les.minutes) || les.minutes < 2 || les.minutes > 12) errs.push(`${at}: المدة بين 2 و12 دقيقة`);
+  checkQ(les.warm, `${at} · اكتشف ما تعرفه`, errs);
+  if (les.warm && les.warm.id !== 'warm') errs.push(`${at}: معرّف سؤال البداية warm`);
+  if (!Array.isArray(les.discover?.blocks) || !les.discover.blocks.length) errs.push(`${at}: «اكتشف الفكرة» بلا نص`);
+  const sim = les.discover?.sim;
+  if (sim && !(sim.type === 'particles' && sim.reactants?.length >= 1 && sim.reactants.every(r => r.f && r.n > 0 && r.n <= 12 && r.coef > 0) && sim.product?.f && sim.product.coef > 0))
+    errs.push(`${at}: المحاكاة غير صالحة`);
+  if (!Array.isArray(les.cards) || les.cards.length < 2 || les.cards.length > 6 || les.cards.some(c => !c.title || !c.body)) errs.push(`${at}: من 2 إلى 6 بطاقات بعنوان ونص`);
+  if (les.example && (!les.example.question || !les.example.steps?.length || les.example.steps.some(x => !x.title || !x.body))) errs.push(`${at}: المثال المحلول ناقص`);
+  if (!Array.isArray(les.check) || les.check.length < 2 || les.check.length > 4) errs.push(`${at}: من 2 إلى 4 أسئلة في «اختبر فهمك»`);
+  (les.check || []).forEach((q, i) => checkQ(q, `${at} · اختبر فهمك ${i + 1}`, errs));
+  const ids = [les.warm?.id, ...(les.check || []).map(q => q.id)];
+  if (new Set(ids).size !== ids.length) errs.push(`${at}: معرّفات الأسئلة مكررة`);
+  if (!Number.isInteger(les.tahsili?.count) || les.tahsili.count < 1 || les.tahsili.count > 5) errs.push(`${at}: عدد أسئلة التجميعات من 1 إلى 5`);
+  for (const f of ['idea', 'method', 'when', 'mistake']) if (!String(les.card?.[f] || '').trim()) errs.push(`${at}: بطاقة الإتقان ينقصها ${f}`);
+  for (const l of les.card?.links || []) if (!conceptIds.has(l)) errs.push(`${at}: رابط لمفهوم غير موجود ${l}`);
+  // كل نص يراه الطالب: $ متوازنة، والأرقام مع الوحدات والصيغ والعمليات داخل $…$
+  const walk = (v, path) => {
+    if (typeof v === 'string') {
+      if (['concept', 'id', 'f', 'type', 'level'].includes(path.at(-1)) || path.includes('links')) return;
+      if (unbalanced(v)) errs.push(`${at} (${path.join('.')}): علامة $ بلا نظير`);
+      for (const e of checkBidi(v)) errs.push(`${at} (${path.join('.')}): ${e}`);
+    } else if (Array.isArray(v)) v.forEach((x, i) => walk(x, [...path, i]));
+    else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walk(x, [...path, k]);
+  };
+  walk(les, []);
+  return errs;
+}
+export function loadLessons(subject = 'chem') {
+  const dir = path.join(ROOT, 'data/tahsili/foundation', subject);
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort().map(f => ({ file: f, lesson: read(`data/tahsili/foundation/${subject}/${f}`) }));
+}
+
 export function loadMappings() {
   const dir = path.join(ROOT, 'data/tahsili/question-concepts');
   if (!fs.existsSync(dir)) return [];
@@ -121,6 +173,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const maps = loadMappings();
   const errs = [...checkAll(data), ...uncoveredTopics(data).map(r => `الموضوع ${r} بلا مفهوم أساسي`),
     ...maps.flatMap(m => checkMapping(m.mapping, m.questions, ids))];
+  const lessons = loadLessons();
+  for (const { file, lesson } of lessons) {
+    if (file !== `${lesson.concept}.json`) errs.push(`${file}: اسم الملف يجب أن يكون معرّف المفهوم`);
+    errs.push(...checkLesson(lesson, ids));
+  }
+  console.log(`دروس التأسيس: ${lessons.length}`);
   for (const m of maps) console.log(`ربط ${m.file}: ${m.mapping.items.length} سؤالًا، ${m.mapping.items.filter(x => x.review).length} للمراجعة`);
   const n = data.concepts.concepts;
   console.log(`الدروس: ${lessonIndex(data.curriculum).size} · المفاهيم: ${n.length} (أساسية ${n.filter(c => c.scope === 'core').length})`);

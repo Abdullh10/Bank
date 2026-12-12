@@ -1,7 +1,7 @@
 // خريطة المقرر ومفاهيم التأسيس (scripts/concepts-lib.js)
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkAll, checkBidi, uncoveredTopics, loadAll, lessonIndex, checkMapping, loadMappings } from '../scripts/concepts-lib.js';
+import { checkAll, checkBidi, uncoveredTopics, loadAll, lessonIndex, checkMapping, loadMappings, checkLesson, loadLessons } from '../scripts/concepts-lib.js';
 
 const data = loadAll();
 
@@ -48,4 +48,24 @@ test('ربط الأسئلة يكتشف الناقص والمكرر والمفه�
   assert.match(errs, /1:1 مكرر/);
   assert.match(errs, /1:2 غير مربوط/);
   assert.match(errs, /مفهوم غير موجود x.y/);
+});
+
+test('دروس التأسيس سليمة: المراحل والأسئلة واتجاه الأرقام والصيغ', () => {
+  const ids = new Set(data.concepts.concepts.map(c => c.id));
+  const lessons = loadLessons();
+  assert.equal(lessons.length, data.concepts.concepts.filter(c => c.scope === 'core').length);
+  for (const { file, lesson } of lessons) {
+    assert.equal(file, `${lesson.concept}.json`);
+    assert.deepEqual(checkLesson(lesson, ids), [], file);
+  }
+});
+test('فحص الدرس يكتشف الأخطاء', () => {
+  const ids = new Set(data.concepts.concepts.map(c => c.id));
+  const l = structuredClone(loadLessons()[0].lesson);
+  l.cards[0].body = 'يتكون 2 mol من H2 و $x';
+  l.check[0].why[l.check[0].correct] = 'سبب';
+  l.check[1].options[1] = l.check[1].options[0];
+  l.card.links = ['chem.nope'];
+  const errs = checkLesson(l, ids).join('\n');
+  for (const re of [/بلا نظير/, /رقم مع وحدة/, /صيغة كيميائية/, /فارغ للبديل الصحيح/, /متطابقان/, /chem.nope/]) assert.match(errs, re);
 });
