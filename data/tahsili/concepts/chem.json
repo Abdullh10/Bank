@@ -952,6 +952,158 @@
    "verified": true
   },
   {
+   "id": "chem.gases.kinetic",
+   "scope": "core",
+   "title": "نظرية الحركة الجزيئية وسلوك الغازات",
+   "summary": "جسيمات الغاز صغيرة متباعدة في حركة عشوائية مستمرة وتصادماتها مرنة، ومتوسط طاقتها الحركية يعتمد على درجة الحرارة فقط، وهذا يفسر انضغاط الغازات وانتشارها وتدفقها.",
+   "books": [
+    "chem2-1:6-1"
+   ],
+   "tahsili": [
+    "14:1",
+    "14:2"
+   ],
+   "prereqs": [
+    "chem.matter.properties"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.gases.graham",
+   "scope": "core",
+   "title": "قانون جراهام",
+   "summary": "معدل انتشار الغاز أو تدفقه يتناسب عكسيًا مع الجذر التربيعي لكتلته المولية، فالغاز الأخف أسرع.",
+   "books": [
+    "chem2-1:6-1"
+   ],
+   "tahsili": [
+    "14:3"
+   ],
+   "prereqs": [
+    "chem.gases.kinetic",
+    "chem.mole.molar-mass"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.gases.pressure",
+   "scope": "core",
+   "title": "ضغط الغاز وقانون دالتون",
+   "summary": "الضغط قوة على وحدة المساحة، ويُقاس الضغط الجوي بالبارومتر وضغط الغاز المحصور بالمانومتر، والضغط الكلي لخليط غازات يساوي مجموع ضغوطها الجزئية.",
+   "books": [
+    "chem2-1:6-1"
+   ],
+   "tahsili": [
+    "14:4",
+    "14:5"
+   ],
+   "prereqs": [
+    "chem.gases.kinetic"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.forces.intermolecular",
+   "scope": "core",
+   "title": "قوى التشتت وقوى ثنائية القطب",
+   "summary": "قوى التشتت تجاذب ضعيف بين ثنائيات أقطاب مؤقتة يوجد بين كل الجزيئات ويزداد بزيادة عدد الإلكترونات، وقوى ثنائية القطب تجاذب بين الجزيئات القطبية.",
+   "books": [
+    "chem2-1:6-2"
+   ],
+   "tahsili": [
+    "13:3"
+   ],
+   "prereqs": [
+    "chem.polarity.molecule"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.forces.hydrogen-bond",
+   "scope": "core",
+   "title": "الرابطة الهيدروجينية",
+   "summary": "الرابطة الهيدروجينية تجاذب قوي بين ذرة هيدروجين مرتبطة بذرة عالية الكهروسالبية (F أو O أو N) وزوج غير رابط على ذرة مماثلة في جزيء آخر، وهي سبب ارتفاع درجة غليان الماء.",
+   "books": [
+    "chem2-1:6-2"
+   ],
+   "tahsili": [
+    "13:4"
+   ],
+   "prereqs": [
+    "chem.forces.intermolecular",
+    "chem.polarity.bond"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.liquids.properties",
+   "scope": "core",
+   "title": "خواص السوائل",
+   "summary": "السوائل موائع تأخذ شكل الإناء، ولزوجتها مقاومة الجريان، وتوترها السطحي وخاصيتها الشعرية تفسَّر بقوى التماسك بين الجسيمات المتماثلة والتلاصق بين المختلفة.",
+   "books": [
+    "chem2-1:6-3"
+   ],
+   "tahsili": [
+    "15:1",
+    "15:2"
+   ],
+   "prereqs": [
+    "chem.forces.intermolecular"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.solids.types",
+   "scope": "core",
+   "title": "المواد الصلبة وأنواعها",
+   "summary": "جسيمات المادة الصلبة متراصة بقوة فشكلها وحجمها ثابتان، والصلبة البلورية مرتبة هندسيًا وتُصنف إلى ذرية وجزيئية وتساهمية شبكية وأيونية وفلزية، وبعض العناصر لها أشكال تآصلية.",
+   "books": [
+    "chem2-1:6-3"
+   ],
+   "tahsili": [
+    "15:3"
+   ],
+   "prereqs": [
+    "chem.forces.intermolecular",
+    "chem.ionic.bond",
+    "chem.metallic.bond"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.phase.changes",
+   "scope": "core",
+   "title": "تغيرات الحالة الفيزيائية",
+   "summary": "الانصهار والتبخر والتسامي تغيرات ماصة للطاقة، والتجمد والتكثف والترسب طاردة لها، والغليان يحدث عندما يتساوى ضغط بخار السائل مع الضغط الجوي.",
+   "books": [
+    "chem2-1:6-4"
+   ],
+   "tahsili": [
+    "16:1"
+   ],
+   "prereqs": [
+    "chem.liquids.properties",
+    "chem.gases.pressure"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.phase.diagram",
+   "scope": "core",
+   "title": "مخطط الحالة الفيزيائية",
+   "summary": "مخطط الحالة رسم للضغط مقابل درجة الحرارة يبيّن حالة المادة، وفيه النقطة الثلاثية التي توجد عندها الحالات الثلاث معًا، والنقطة الحرجة التي لا توجد بعدها الحالة السائلة.",
+   "books": [
+    "chem2-1:6-4"
+   ],
+   "tahsili": [
+    "16:2"
+   ],
+   "prereqs": [
+    "chem.phase.changes"
+   ],
+   "verified": false
+  },
+  {
    "id": "chem.redox.balancing",
    "scope": "stub",
    "title": "وزن معادلات الأكسدة والاختزال",
