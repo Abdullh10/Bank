@@ -15,7 +15,7 @@
         "0.33 g"
       ],
       "correct_index": 1,
-      "explanation": "$\\mathrm{n} = \\frac{t}{\\mathrm{T}_{1/2}}$: $\\mathrm{n} = \\frac{36.9}{12.3} = 3$، و$\\mathrm{N} = \\mathrm{N_0}\\left(\\frac{1}{2}\\right)^{\\mathrm{n}}$: $\\mathrm{N} = 2.0 \\times \\left(\\frac{1}{2}\\right)^{3} = 0.25\\ \\text{g}$.",
+      "explanation": "$\\mathrm{n} = \\frac{t}{t_{1/2}}$: $\\mathrm{n} = \\frac{36.9}{12.3} = 3$، و$\\mathrm{N} = \\mathrm{N_0}\\left(\\frac{1}{2}\\right)^{\\mathrm{n}}$: $\\mathrm{N} = 2.0 \\times \\left(\\frac{1}{2}\\right)^{3} = 0.25\\ \\text{g}$.",
       "distractor_notes": [
         "قُسمت الكتلة الأصلية على عدد أعمار النصف (3) بدل الضرب في $\\left(\\frac{1}{2}\\right)^{3}$.",
         "",
@@ -147,7 +147,7 @@
         "5.70 سنة"
       ],
       "correct_index": 0,
-      "explanation": "النشاط يتناسب طرديًّا مع عدد الأنوية المشعة: $\\frac{1}{16} = \\left(\\frac{1}{2}\\right)^{4}$ فإن $\\mathrm{n} = 4$، و$t = \\mathrm{n}\\,\\mathrm{T}_{1/2} = 4 \\times 2.85 = 11.4$ سنة.",
+      "explanation": "النشاط يتناسب طرديًّا مع عدد الأنوية المشعة: $\\frac{1}{16} = \\left(\\frac{1}{2}\\right)^{4}$ فإن $\\mathrm{n} = 4$، و$t = \\mathrm{n}\\,t_{1/2} = 4 \\times 2.85 = 11.4$ سنة.",
       "distractor_notes": [
         "",
         "ضُرب عمر النصف في 16، والجزء $\\frac{1}{16}$ يبقى بعد أربعة أعمار نصف فقط.",
@@ -169,7 +169,7 @@
         "النشاط = $2.5\\times10^{5}\\ \\text{Bq}$"
       ],
       "solution_steps": [
-        "$\\mathrm{n} = \\frac{t}{\\mathrm{T}_{1/2}} = \\frac{90}{30} = 3$",
+        "$\\mathrm{n} = \\frac{t}{t_{1/2}} = \\frac{90}{30} = 3$",
         "النشاط $= 2.0\\times10^{6} \\times \\left(\\frac{1}{2}\\right)^{3} = 2.5\\times10^{5}\\ \\text{Bq}$"
       ],
       "marks": [
@@ -214,7 +214,7 @@
         "النسبة ≈ 16%"
       ],
       "solution_steps": [
-        "$\\mathrm{n} = \\frac{t}{\\mathrm{T}_{1/2}} = \\frac{365}{138} = 2.645$",
+        "$\\mathrm{n} = \\frac{t}{t_{1/2}} = \\frac{365}{138} = 2.645$",
         "$\\mathrm{N} = \\mathrm{N_0}\\left(\\frac{1}{2}\\right)^{\\mathrm{n}} = 5.00 \\times \\left(\\frac{1}{2}\\right)^{2.645} = 0.799\\ \\text{g}$",
         "النسبة $= \\frac{0.799}{5.00} \\times 100\\% \\approx 16\\%$"
       ],
@@ -275,7 +275,7 @@
       ],
       "solution_steps": [
         "$\\frac{\\mathrm{N}}{\\mathrm{N_0}} = \\frac{1}{16} = \\left(\\frac{1}{2}\\right)^{4}$ إذن $\\mathrm{n} = 4$",
-        "$t = \\mathrm{n}\\,\\mathrm{T}_{1/2} = 4 \\times 3.0 = 12$ يومًا",
+        "$t = \\mathrm{n}\\,t_{1/2} = 4 \\times 3.0 = 12$ يومًا",
         "المتبقي $= \\frac{1}{16} = 6.25\\%$"
       ],
       "marks": [

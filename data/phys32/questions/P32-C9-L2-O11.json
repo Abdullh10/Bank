@@ -323,7 +323,7 @@
       "solution_steps": [
         "من 1600 إلى 800: $\\Delta t = 5$ أيام",
         "من 800 إلى 400: $\\Delta t = 10 - 5 = 5$ أيام",
-        "$\\mathrm{n} = \\frac{t}{\\mathrm{T}_{1/2}} = \\frac{30}{5} = 6$",
+        "$\\mathrm{n} = \\frac{t}{t_{1/2}} = \\frac{30}{5} = 6$",
         "$\\mathrm{N} = 1600\\left(\\frac{1}{2}\\right)^{6} = 25$"
       ],
       "marks": [
