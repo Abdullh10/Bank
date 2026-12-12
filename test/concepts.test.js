@@ -1,7 +1,7 @@
 // خريطة المقرر ومفاهيم التأسيس (scripts/concepts-lib.js)
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkAll, checkBidi, uncoveredTopics, loadAll, lessonIndex } from '../scripts/concepts-lib.js';
+import { checkAll, checkBidi, uncoveredTopics, loadAll, lessonIndex, checkMapping, loadMappings } from '../scripts/concepts-lib.js';
 
 const data = loadAll();
 
@@ -32,4 +32,20 @@ test('يكتشف المراجع المكسورة والحلقات', () => {
   assert.match(errs, /درس غير موجود chem9:1-1/);
   assert.match(errs, /موضوع تحصيلي غير موجود 5:77/);
   assert.match(errs, /متطلب سابق غير موجود chem.none/);
+});
+
+test('كل أسئلة الوحدات المربوطة لها مفهوم معرَّف', () => {
+  const ids = new Set(data.concepts.concepts.map(c => c.id));
+  const maps = loadMappings();
+  assert.ok(maps.length >= 1);
+  for (const m of maps) assert.deepEqual(checkMapping(m.mapping, m.questions, ids), [], m.file);
+});
+test('ربط الأسئلة يكتشف الناقص والمكرر والمفهوم المجهول', () => {
+  const qs = [{ topic: 1 }, { topic: 1 }, { topic: 2 }];
+  const errs = checkMapping({ meta: { unit: 9 }, items: [
+    { topic: 1, number: 1, concepts: ['a.b'] }, { topic: 1, number: 1, concepts: ['a.b'] }, { topic: 2, number: 1, concepts: ['x.y'] },
+  ] }, qs, new Set(['a.b'])).join('\n');
+  assert.match(errs, /1:1 مكرر/);
+  assert.match(errs, /1:2 غير مربوط/);
+  assert.match(errs, /مفهوم غير موجود x.y/);
 });

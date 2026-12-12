@@ -82,6 +82,32 @@ export function uncoveredTopics({ units, concepts }) {
     .flatMap(u => u.topics.map(t => `${u.number}:${t.number}`)).filter(r => !covered.has(r));
 }
 
+// ربط أسئلة وحدة بالمفاهيم: كل سؤال في ملف الوحدة له سطر واحد، ومفاهيمه معرَّفة
+export function checkMapping(mapping, questions, conceptIds) {
+  const errs = [], seen = new Set(), count = {};
+  for (const q of questions) { const t = q.topic ?? 1; count[t] = (count[t] || 0) + 1; seen.add(`${t}:${count[t]}`); }
+  const mapped = new Set();
+  for (const x of mapping.items) {
+    const k = `${x.topic}:${x.number}`;
+    if (!seen.has(k)) errs.push(`ربط الوحدة ${mapping.meta.unit}: السؤال ${k} غير موجود`);
+    if (mapped.has(k)) errs.push(`ربط الوحدة ${mapping.meta.unit}: السؤال ${k} مكرر`);
+    mapped.add(k);
+    if (!x.concepts?.length) errs.push(`ربط الوحدة ${mapping.meta.unit}: السؤال ${k} بلا مفهوم`);
+    for (const c of x.concepts || []) if (!conceptIds.has(c)) errs.push(`ربط الوحدة ${mapping.meta.unit}: السؤال ${k} يشير إلى مفهوم غير موجود ${c}`);
+    for (const e of checkBidi(x.review)) errs.push(`ربط الوحدة ${mapping.meta.unit}: السؤال ${k} (review): ${e}`);
+  }
+  for (const k of seen) if (!mapped.has(k)) errs.push(`ربط الوحدة ${mapping.meta.unit}: السؤال ${k} غير مربوط بمفهوم`);
+  return errs;
+}
+
+export function loadMappings() {
+  const dir = path.join(ROOT, 'data/tahsili/question-concepts');
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter(f => /^\d-\d+\.json$/.test(f)).sort().map(f => ({
+    file: f, mapping: read(`data/tahsili/question-concepts/${f}`), questions: read(`data/tahsili/questions/${f}`).questions,
+  }));
+}
+
 export const loadAll = () => ({
   curriculum: read('data/curriculum/chem.json'),
   units: read('data/tahsili/units.json'),
@@ -91,7 +117,11 @@ export const loadAll = () => ({
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const data = loadAll();
-  const errs = [...checkAll(data), ...uncoveredTopics(data).map(r => `الموضوع ${r} بلا مفهوم أساسي`)];
+  const ids = new Set(data.concepts.concepts.map(c => c.id));
+  const maps = loadMappings();
+  const errs = [...checkAll(data), ...uncoveredTopics(data).map(r => `الموضوع ${r} بلا مفهوم أساسي`),
+    ...maps.flatMap(m => checkMapping(m.mapping, m.questions, ids))];
+  for (const m of maps) console.log(`ربط ${m.file}: ${m.mapping.items.length} سؤالًا، ${m.mapping.items.filter(x => x.review).length} للمراجعة`);
   const n = data.concepts.concepts;
   console.log(`الدروس: ${lessonIndex(data.curriculum).size} · المفاهيم: ${n.length} (أساسية ${n.filter(c => c.scope === 'core').length})`);
   if (errs.length) { console.error(errs.map(e => '✗ ' + e).join('\n')); process.exit(1); }
