@@ -125,10 +125,10 @@ def mass_bars(name, w=540, h=330):
 mass_bars('c9l1-o06-massbars.svg')
 
 # ---------- القوى بين بروتونين متجاورين في النواة (O04) ----------
-def two_protons(name, w=520, h=230):
+def two_protons(name, w=520, h=252):
     cy = 115; x1, x2 = 228, 292
     b = f'<circle cx="260" cy="{cy}" r="98" fill="#f7f3ea" stroke="{MUTED}" stroke-width="1.4" stroke-dasharray="6 5"/>'
-    b += ball(x1, cy, 'p', 30) + ball(x2, cy, 'p', 30) + T(x1, cy + 6, 'p', 18, color='#fff', weight='bold', italic=True) + T(x2, cy + 6, 'p', 18, color='#fff', weight='bold', italic=True)
+    b += ball(x1, cy, 'p', 30) + ball(x2, cy, 'p', 30) + T(x1, cy + 6, 'p', 18, color='#fff', weight='bold', italic=False) + T(x2, cy + 6, 'p', 18, color='#fff', weight='bold', italic=False)
     # القوتان المؤثرتان في البروتون الأيسر فقط، تبدأ كل منهما من البروتون: (1) قصيرة نحو اليسار، (2) أطول نحو اليمين
     b += ARROW(x1 - 30, cy, x1 - 95, cy, C_FORCE, 3) + T(x1 - 104, cy + 6, '(1)', 15, 'end', C_FORCE, 'bold')
     b += L(x1, cy + 30, x1, cy + 46, C_FORCE, 2) + ARROW(x1, cy + 46, x1 + 150, cy + 46, C_FORCE, 3) + T(x1 + 160, cy + 52, '(2)', 15, 'start', C_FORCE, 'bold')

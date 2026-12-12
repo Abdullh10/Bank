@@ -70,16 +70,21 @@ def o10():
 
 # ───────────────────────── O11 الفناء
 def o11():
-    b = ARROW(40, 60, 175, 130, INK, 2.4) + T(40, 45, 'e^−', 20) + ARROW(40, 200, 175, 135, INK, 2.4) + T(40, 228, 'e^+', 20)
-    b += DOT(185, 132, 5) + wavy(195, 120, 340, 40) + wavy(195, 144, 340, 224)
-    b += T(360, 40, 'γ', 22, 'start', GAMMA, italic=False) + T(360, 230, 'γ', 22, 'start', GAMMA)
-    C('c9l3-o11-annih.svg', 420, 260, b)
-    cx, cy = 150, 150
-    b = DOT(cx, cy, 6) + T(cx - 10, cy + 30, 'موقع الفناء', 14, 'end')
-    b += wavy(cx + 10, cy - 8, 380, 50) + T(392, 52, '250 keV', 16, 'start')
-    b += wavy(cx + 12, cy + 4, 380, 200) + T(392, 210, '410 keV', 16, 'start')
-    b += wavy(cx - 8, cy - 12, 40, 30) + T(40, 22, '?', 22, color=GAMMA, weight='bold')
-    C('c9l3-o11-three.svg', 490, 250, b)
+    # تصادم وجهًا لوجه بطاقة حركية مهملة: الزخم الكلي صفر، فيخرج شعاعا جاما في اتجاهين متعاكسين
+    cx, cy = 210, 135
+    b = ARROW(30, cy, cx - 12, cy, INK, 2.4) + T(40, cy - 14, 'e^−', 20) + ARROW(390, cy, cx + 12, cy, INK, 2.4) + T(380, cy - 14, 'e^+', 20)
+    b += DOT(cx, cy, 5) + wavy(cx + 8, cy - 8, cx + 120, cy - 110) + wavy(cx - 8, cy + 8, cx - 120, cy + 110)
+    b += T(cx + 138, cy - 112, 'γ', 22, 'start', GAMMA) + T(cx - 138, cy + 124, 'γ', 22, 'end', GAMMA)
+    C('c9l3-o11-annih.svg', 420, 270, b)
+    # الاتجاهات تحقق حفظ الزخم لزوج ساكن (المجموع المتجه للزخوم صفر): 250 keV عند 62.3°، و410 keV عند −57.2°، و360 keV عند 160°
+    cx, cy = 230, 150
+    def ray(e, ang, L):
+        a = math.radians(ang); return cx + 10 * math.cos(a), cy - 10 * math.sin(a), cx + L * math.cos(a), cy - L * math.sin(a)
+    b = DOT(cx, cy, 6) + T(cx - 16, cy + 30, 'موقع الفناء', 14, 'end')
+    x1, y1, x2, y2 = ray(250, 62.3, 120); b += wavy(x1, y1, x2, y2, waves=3) + T(x2 + 10, y2 + 4, '250 keV', 16, 'start')
+    x1, y1, x2, y2 = ray(410, -57.2, 125); b += wavy(x1, y1, x2, y2, waves=3) + T(x2 + 10, y2 + 12, '410 keV', 16, 'start')
+    x1, y1, x2, y2 = ray(360, 160, 160); b += wavy(x1, y1, x2, y2, waves=4) + T(x2 - 8, y2 - 10, '?', 22, 'end', GAMMA, weight='bold')
+    C('c9l3-o11-three.svg', 420, 300, b)
 
 
 # ───────────────────────── O12 إنتاج الزوج في حجرة الفقاعة
@@ -90,8 +95,8 @@ def o12():
     b += L(vx, 368, vx, vy + 6, MUTED, 2, '7 6') + T(vx + 10, 355, 'γ', 20, 'start', GAMMA)
     # المسار 1 ينحني يمينًا (مع عقارب الساعة)، والمسار 2 ينحني يسارًا (عكس عقارب الساعة)
     b += spiral(vx + 70, vy, 70, 2.3, False, math.pi, 0.75, '#1f5fa8', 2.4) + spiral(vx - 70, vy, 70, 2.3, True, 0, 0.75, '#b03a2e', 2.4)
-    b += DOT(vx, vy, 4) + T(vx + 160, 120, '1', 20, weight='bold', color='#1f5fa8') + T(vx - 160, 120, '2', 20, weight='bold', color='#b03a2e')
-    b += f'<rect x="226" y="8" width="208" height="30" fill="#fff" stroke="{GRID}"/>' + T(330, 29, 'المجال المغناطيسي داخل الصفحة', 13, color=FIELD)
+    b += DOT(vx, vy, 4) + T(vx + 152, vy - 70, '1', 20, weight='bold', color='#1f5fa8') + T(vx - 152, vy - 70, '2', 20, weight='bold', color='#b03a2e')
+    b += f'<rect x="236" y="8" width="198" height="30" fill="#fff" stroke="{GRID}"/>' + T(335, 29, 'المجال المغناطيسي داخل الصفحة', 13, color=FIELD)
     C('c9l3-o12-pair.svg', W, H, b)
 
 
@@ -108,9 +113,9 @@ def _boson(x, y, label, fill=W_FILL):
 def o13():
     W, H = 640, 250; y = 140
     b = _baryon(70, y, ['d', 'u', 'd']) + ARROW(110, y, 160, y, MUTED, 6, 16)
-    b += _baryon(210, y, ['d', 'u', 'u']) + L(232, y - 28, 266, y - 62, INK, 2) + _boson(282, y - 78, '?', '#9aa3b2') + ARROW(298, y - 94, 322, y - 118, INK, 2)
+    b += _baryon(210, y, ['d', 'u', 'u']) + L(232, y - 28, 266, y - 62, INK, 2) + _boson(282, y - 78, 'W^−') + ARROW(298, y - 94, 322, y - 118, INK, 2)
     b += T(330, y + 6, 'ثم', 15)
-    b += _boson(400, y, '?', '#9aa3b2') + ARROW(430, y, 470, y, MUTED, 6, 16)
+    b += _boson(400, y, 'W^−') + ARROW(430, y, 470, y, MUTED, 6, 16)
     b += ARROW(490, y - 8, 600, y - 75, INK, 2) + T(612, y - 78, 'e^−', 18, 'start')
     b += ARROW(490, y + 8, 600, y + 75, INK, 2) + T(612, y + 92, 'ν', 19, 'start', italic=True) + L(612, y + 75, 622, y + 75, INK, 1.6)
     C('c9l3-o13-beta.svg', W, H, b)
@@ -154,9 +159,10 @@ def o16():
     W, H = 600, 280
     b = f'<rect x="120" y="70" width="380" height="120" rx="6" fill="#f3e2cf" stroke="#b5733a" stroke-width="4"/>'
     b += f'<rect x="124" y="74" width="372" height="112" fill="#eef4fb" stroke="none"/>'
-    b += L(118, 74, 118, 186, '#7fb3d5', 5) + L(150, 130, 470, 130, INK, 2.5) + L(470, 130, 470, 236, INK, 2) + L(310, 186, 310, 236, '#b5733a', 2)
+    b += L(118, 74, 118, 186, '#7fb3d5', 5) + L(150, 130, 540, 130, INK, 2.5) + L(540, 130, 540, 239, INK, 2) + L(310, 190, 310, 239, '#b5733a', 2)
     b += f'<rect x="355" y="222" width="80" height="34" rx="4" fill="#e3dff2" stroke="{INK}" stroke-width="1.6"/>' + T(395, 244, 'فرق جهد', 13)
-    b += L(310, 236, 355, 236, INK, 2) + L(435, 236, 470, 236, INK, 2)
+    b += L(310, 239, 355, 239, INK, 2) + L(435, 239, 540, 239, INK, 2)
+    b += f'<rect x="494" y="122" width="12" height="16" fill="#fff" stroke="{INK}" stroke-width="1.2"/>'  # عازل عند خروج السلك
     b += wavy(20, 130, 112, 130, GAMMA, 6, 3) + T(40, 110, 'إشعاع', 13)
     b += T(160, 60, 'A', 18, weight='bold') + L(160, 64, 175, 74, MUTED, 1.4)
     b += T(118, 215, 'B', 18, weight='bold') + L(118, 200, 118, 188, MUTED, 1.4)
