@@ -1423,6 +1423,90 @@
    "verified": false
   },
   {
+   "id": "chem.equilibrium.dynamic",
+   "scope": "core",
+   "title": "التفاعلات العكوسة والاتزان الديناميكي",
+   "summary": "في التفاعل العكوس يحدث التفاعلان الأمامي والعكسي معًا، والاتزان الكيميائي حالة تتساوى فيها سرعتاهما فتبقى التراكيز ثابتة لا متساوية، في نظام مغلق وعند درجة حرارة ثابتة.",
+   "books": [
+    "chem2-2:3-1"
+   ],
+   "tahsili": [
+    "19:1"
+   ],
+   "prereqs": [
+    "chem.rates.average"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.equilibrium.constant",
+   "scope": "core",
+   "title": "ثابت الاتزان",
+   "summary": "ثابت الاتزان $K_{eq}$ نسبة تراكيز النواتج إلى تراكيز المتفاعلات كل منها مرفوع لأس معامله، ولا تدخل فيه المواد الصلبة والسوائل النقية، وقيمته الكبيرة تعني أن النواتج هي الغالبة.",
+   "books": [
+    "chem2-2:3-1",
+    "chem2-2:3-3"
+   ],
+   "tahsili": [
+    "19:1"
+   ],
+   "prereqs": [
+    "chem.equilibrium.dynamic"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.equilibrium.lechatelier",
+   "scope": "core",
+   "title": "مبدأ لوتشاتلييه: التركيز والحجم والضغط",
+   "summary": "إذا أثّر مؤثر في نظام متزن انزاح الاتزان في الاتجاه الذي يقلل أثره: إضافة مادة تزيحه بعيدًا عنها، وتقليل الحجم يزيحه نحو الجهة ذات مولات الغاز الأقل.",
+   "books": [
+    "chem2-2:3-2"
+   ],
+   "tahsili": [
+    "19:2"
+   ],
+   "prereqs": [
+    "chem.equilibrium.constant"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.equilibrium.temperature-catalyst",
+   "scope": "core",
+   "title": "أثر درجة الحرارة والمحفز في الاتزان",
+   "summary": "الحرارة تُعامل كناتج في التفاعل الطارد وكمتفاعل في الماص، ودرجة الحرارة هي العامل الوحيد الذي يغير $K_{eq}$، والمحفز لا يزيح الاتزان ولا يغير ثابته.",
+   "books": [
+    "chem2-2:3-2"
+   ],
+   "tahsili": [
+    "19:3"
+   ],
+   "prereqs": [
+    "chem.equilibrium.lechatelier",
+    "chem.thermo.enthalpy",
+    "chem.rates.catalysts"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.equilibrium.ksp",
+   "scope": "core",
+   "title": "ثابت حاصل الذائبية والرواسب",
+   "summary": "ثابت حاصل الذائبية $K_{sp}$ حاصل ضرب تراكيز أيونات المركب شحيح الذوبان كل منها مرفوع لأس معامله، ويتكون راسب إذا زاد الحاصل الأيوني $Q_{sp}$ على $K_{sp}$، والأيون المشترك يقلل الذوبان.",
+   "books": [
+    "chem2-2:3-3"
+   ],
+   "tahsili": [
+    "19:4"
+   ],
+   "prereqs": [
+    "chem.equilibrium.constant",
+    "chem.reactions.aqueous"
+   ],
+   "verified": false
+  },
+  {
    "id": "chem.redox.balancing",
    "scope": "stub",
    "title": "وزن معادلات الأكسدة والاختزال",
