@@ -133,14 +133,17 @@ try {
   ok('tahsili home: foundation entry card shown', (await p.locator('#fd-entry').innerText()).includes('التأسيس'));
   await p.screenshot({ path: `${OUT}/fd-entry.png`, fullPage: false });
   await p.click('#fd-entry a.btn');
-  await p.waitForSelector('.fd-map');
+  await p.waitForSelector('.fd-book');
   const mapText = await p.locator('#app').innerText();
   ok('map: readiness shown as level, with Qiyas disclaimer', mapText.includes('جاهزيتي للتحصيلي') && mapText.includes('في البداية') && mapText.includes('ليس درجة رسمية'));
   ok('map: draft lessons hidden from student', (await p.locator(`a[href="#/foundation/chem.mole.mole"]`).count()) === 0 && mapText.includes('الدرس قيد الإعداد'));
-  ok('map: all states start «لم يبدأ»', (await p.locator('.fd-node .fd-st.s0').count()) === (await p.locator('.fd-node').count()));
+  ok('map: all states start «لم يبدأ»', (await p.locator('.fd-node .fd-st.s0').count()) === (await p.locator('.fd-node:not(.fd-todo)').count()));
+  ok('map: full book index (85 lessons, books in order)', (await p.locator('.fd-book').count()) === 4 && (await p.locator('.fd-book summary').first().innerText()).includes('كيمياء')
+    && (await p.locator('.fd-todo', { hasText: 'قصة مادتين' }).count()) === 1);
+  ok('map: unready lesson has no buttons', (await p.locator('.fd-todo a.btn, .fd-todo button').count()) === 0);
   await p.screenshot({ path: `${OUT}/fd-map.png`, fullPage: true });
 
-  await p.click(`a[href="#/foundation/${C}"]`);
+  await p.click(`a.btn[href="#/foundation/${C}"]`);
   await p.waitForSelector('.fd-run .fd-q');
   ok('lesson: stage 1 diagnostic', (await p.locator('.fd-stagename').innerText()).includes('اكتشف ما تعرفه'));
   ok('lesson: next disabled before answering', await p.locator('#fd-next').isDisabled());
@@ -230,14 +233,14 @@ try {
   await p.click('#st-fd');
   await p.waitForSelector('.fd-state');
   ok('back on mastery card after challenge', (await p.locator('.fd-stagename').innerText()).includes('بطاقة الإتقان'));
-  await p.goto(BASE + '#/foundation'); await p.waitForSelector('.fd-map');
+  await p.goto(BASE + '#/foundation'); await p.waitForSelector('.fd-book');
   ok('map: concept now not «لم يبدأ»', !(await p.locator(`.fd-node:has(a[href="#/foundation/${C}"]) .fd-st.s0`).count()));
   await p.screenshot({ path: `${OUT}/fd-map-after.png`, fullPage: true });
 
   // ---------- المراجع على الحاسب ----------
   const r = await newPage({ viewport: { width: 1280, height: 900 } });
   await login(r, 'fdrev');
-  await r.goto(BASE + '#/foundation'); await r.waitForSelector('.fd-map');
+  await r.goto(BASE + '#/foundation'); await r.waitForSelector('.fd-book');
   ok('reviewer: sees all lessons incl. drafts', (await r.locator('.fd-node .badge.warn').count()) === 7 && (await r.locator('.fd-node .badge.ok').count()) === 3);
   await r.screenshot({ path: `${OUT}/fd-review.png`, fullPage: true });
   await r.click('[data-status="chem.mole.mole"]');
@@ -247,7 +250,7 @@ try {
   ok('reviewer: preview lesson with status badge', (await r.locator('.fd-meta').innerText()).includes('معتمد'));
   await r.screenshot({ path: `${OUT}/fd-review-lesson.png`, fullPage: true });
   // الطالب يراه الآن
-  await p.reload(); await p.waitForSelector('.fd-map');
+  await p.reload(); await p.waitForSelector('.fd-book');
   ok('student: newly approved lesson appears', await p.locator('a[href="#/foundation/chem.mole.mole"]').count() === 1);
   // الوضع الليلي على الحاسب
   const d = await newPage({ viewport: { width: 1280, height: 900 }, colorScheme: 'dark' });
