@@ -230,7 +230,9 @@ begin
     v_grp := public._level_group(coalesce(q->>'level', 'فهم'));
     if v_who = 'student' then
       insert into foundation_answers (user_id, concept_id, item, choice, correct, grp, counts)
-      values (auth.uid(), p_concept, p_item, p_choice, v_ok, v_grp, p_item <> (l.content->'warm'->>'id'));
+      -- تُحتسب أول إجابة فقط عن سؤال الدرس: إعادة الأسئلة نفسها بعد معرفة مفتاحها لا تصنع إتقانًا
+      values (auth.uid(), p_concept, p_item, p_choice, v_ok, v_grp, p_item <> (l.content->'warm'->>'id')
+        and not exists (select 1 from foundation_answers f where f.user_id = auth.uid() and f.concept_id = p_concept and f.item = p_item));
     end if;
     return jsonb_build_object('correct', v_ok, 'correctIndex', (q->>'correct')::int, 'explanation', q->>'explanation', 'distractorNotes', coalesce(q->'why', '[]'));
   end if;
@@ -241,8 +243,9 @@ begin
   select * into a from question_answers where question_id = p_question;
   v_ok := p_choice = a.correct_index;
   if v_who = 'student' then
-    insert into foundation_answers (user_id, concept_id, question_id, choice, correct, grp)
-    values (auth.uid(), p_concept, p_question, p_choice, v_ok, public._level_group(qq.thinking_level));
+    insert into foundation_answers (user_id, concept_id, question_id, choice, correct, grp, counts)
+    values (auth.uid(), p_concept, p_question, p_choice, v_ok, public._level_group(qq.thinking_level),
+      not exists (select 1 from foundation_answers f where f.user_id = auth.uid() and f.question_id = p_question));
   end if;
   return jsonb_build_object('correct', v_ok, 'correctIndex', a.correct_index, 'explanation', a.explanation, 'distractorNotes', coalesce(a.distractor_notes, '[]'));
 end $$;

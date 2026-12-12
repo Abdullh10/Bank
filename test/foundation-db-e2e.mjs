@@ -68,6 +68,9 @@ try {
     const key = staffView.content.check.find((q) => q.id === it).correct;
     await one(STU, 'select public.foundation_answer($1, $2, null, $3) r', [C, it, key]);
   }
+  const before3 = (await stateOf(STU)).answered;
+  await one(STU, 'select public.foundation_answer($1, $2, null, $3) r', [C, 'c1', staffView.content.check[0].correct]);
+  ok('إعادة سؤال الدرس نفسه لا تُحتسب مرة ثانية', (await stateOf(STU)).answered === before3, String(before3));
   ok('إكمال الدرس لا يعني الإتقان', (await stateOf(STU)).state === 'learning');
   await one(STU, 'select public.foundation_save($1, 7) r', [C]);
   const s1 = await stateOf(STU);

@@ -2,6 +2,7 @@
 import { pageExam, resetExam } from './exam.js';
 import { SUPABASE } from './config.js';
 import { similarPairs } from './validate.js';
+import { pageFoundation } from './foundation.js';
 import { pageStudentHome, pageStudentHistory, pageStudentRank, pageStudentBalance, pageStudentInbox, pageStudentPrep, pageStudentConfirm, resetStudentSession } from './student.js';
 import { pageTeacherProgress, pageTeacherGrades, pageTeacherComms, pageTeacherPrep, pageAdminStudents, pageAdminTeam, pageAdminSettings, resetStaffState } from './staff.js';
 import { pageDashboard } from './dashboard.js';
@@ -302,6 +303,7 @@ async function pageHome() {
         ${progress('أهداف اكتملت أسئلتها المعتمدة', s.coverage.approved_complete, o.n, 'ok')}
       </div>
     </section>
+    ${state.course?.kind === 'tahsili' && isReviewer() && state.supabase ? `<section class="card fd-resume"><span>${icon('layers', 28)} <b>التأسيس</b>: دروس المفاهيم ومراجعتها واعتمادها قبل ظهورها للطلاب</span><a class="btn primary" href="#/foundation">معاينة ومراجعة ←</a></section>` : ''}
     <div class="section-title">${ttl('chapters', 'الفصول')}<a class="see-all" href="#/chapters">عرض الكل ${line('next', 16)}</a></div>
     <div class="grid cards">${chapters.map(chapterCard).join('')}</div>`;
 }
@@ -322,6 +324,7 @@ async function pageChapters() {
   const chapters = await api('/chapters');
   $app.innerHTML = `<div class="crumbs"><a href="#/course">المقرر</a> ‹ الفصول</div>
     <div class="hero"><div class="hero-ic">${icon('chapters', 52)}<div><h1>${state.course?.kind === 'tahsili' ? 'مواد الاختبار ووحداتها' : state.course?.kind === 'nasmo' ? 'أجزاء «نسمو» ودروسها' : 'فصول المقرر'}</h1><p class="muted">مرتبة وفق ملف أهداف المقرر المعتمد في المشروع.</p></div></div></div>
+    ${state.course?.kind === 'tahsili' && isReviewer() && state.supabase ? `<section class="card fd-resume"><span>${icon('layers', 28)} <b>التأسيس</b>: دروس المفاهيم ومراجعتها واعتمادها قبل ظهورها للطلاب</span><a class="btn primary" href="#/foundation">معاينة ومراجعة ←</a></section>` : ''}
     <div class="grid cards">${chapters.map(chapterCard).join('')}</div>`;
 }
 
@@ -1075,6 +1078,7 @@ async function route() {
       else if (page === 'balance' && state.supabase) await pageStudentBalance(ctx);
       else if (page === 'inbox' && state.supabase) { await pageStudentInbox(ctx); setInboxBadge(0); inboxAt = Date.now(); }
       else if (page === 'tahsili' || page === 'nasmo') await pageStudentHome(ctx, page);
+      else if (page === 'foundation' && state.supabase) await pageFoundation(ctx, arg ? decodeURIComponent(arg) : null);
       else if (page === 'prep' && state.supabase) await pageStudentPrep(ctx);
       else {
         if (page) location.replace('#/');
@@ -1114,6 +1118,7 @@ async function route() {
     else if (!page) { pageCourses({ esc, $app, courses: state.courses, current: state.course, isOwner: can('edit'), select: setCourse }); homeTop(true); }
     else if (page === 'subject' && can('edit') && state.subjects?.length) await pageSubject(sctx, decodeURIComponent(arg || ''));
     else if (page === 'compare' && can('edit') && state.subjects?.length) await pageCompare(sctx);
+    else if (page === 'foundation' && isReviewer() && state.supabase) await pageFoundation({ ...ctx, reviewer: true }, arg ? decodeURIComponent(arg) : null);
     else if (page === 'course') await pageHome();
     else if (page === 'chapters') await pageChapters();
     else if (page === 'chapter') await pageChapter(arg);
@@ -1197,7 +1202,7 @@ const SECTIONS = {
   comms: { label: 'أقسام التواصل والمهام', tabs: [['comms', 'الرسائل والمهام', 'mail', 'progress'], ['prep', 'الاستعداد للاختبار', 'objectives', 'progress']] },
 };
 // الصفحة ← عنصر القائمة الذي يضيء لها
-const NAV_OF = { notes: 'bank', grades: 'progress', prep: 'comms', chapters: 'course', chapter: 'course', objective: 'course',
+const NAV_OF = { foundation: 'tahsili', notes: 'bank', grades: 'progress', prep: 'comms', chapters: 'course', chapter: 'course', objective: 'course',
   omr: 'exam', team: 'students', settings: 'students', subject: 'home', compare: 'reports' };
 let subtabsFor = null;
 function subtabsHtml(page) {
