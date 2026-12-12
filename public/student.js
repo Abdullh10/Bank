@@ -9,6 +9,7 @@ import { icon, line, CHAPTER_ICONS } from './icons.js';
 import { hijri } from './dates.js';
 import { surveyForm } from './survey.js';
 import { sIcon } from './subjects.js';
+import { foundationEntry, resetFoundation } from './foundation.js';
 
 const LETTERS = ['أ', 'ب', 'ج', 'د'];
 const MEDALS = ['🥇', '🥈', '🥉', '4', '5'];
@@ -149,6 +150,7 @@ export async function pageStudentHome(ctx, kind = 'course') {
       <h1>تدرّب يا ${esc(state.user.displayName.split(' ')[0])}</h1>
       <p class="daily-line">${esc(dailyLine('student'))}</p>
       <p class="muted">اختر الدروس وعدد الأسئلة والمستوى، ثم ابدأ. التصحيح والتفسير يظهران بعد كل سؤال.</p></div></div></section>`}
+    ${tahsili ? '<section class="card fd-entry-card" id="fd-entry" hidden></section>' : ''}
     <section class="card st-bal" id="st-bal" hidden></section>
     <section class="card st-task" id="st-task" hidden></section>
     <ol class="st-steps"><li><b>١</b> ${tahsili ? 'اختر الوحدات' : 'اختر الدروس'}</li><li><b>٢</b> اضبط الجلسة</li><li><b>٣</b> ابدأ التدريب</li></ol>
@@ -190,6 +192,7 @@ export async function pageStudentHome(ctx, kind = 'course') {
   $app.querySelectorAll('input, select').forEach(e => { e.onchange = sum; }); sum();
   // بطاقات المقرر الدراسي (التميّز والمهام والرصيد) لا تظهر في قسم التحصيلي: نقاطه منفصلة عن نقاط المقرر
   if (!program) courseCards(ctx);
+  if (tahsili) foundationEntry(ctx, document.getElementById('fd-entry'));
   document.getElementById('s-start').onclick = async () => {
     const lessons = [...$app.querySelectorAll('[data-lesson]:checked')].map(i => Number(i.dataset.lesson));
     const p = { lessons, count: Number(document.getElementById('s-count').value),
@@ -244,6 +247,19 @@ async function startSession(ctx, p) {
     location.hash = homeKind === 'course' ? '#/' : '#/' + homeKind;
     renderQuestion(ctx);
   } catch (e) { fail(e); if (btn) { btn.disabled = false; btn.textContent = 'ابدأ التدريب'; } }
+}
+
+// «تحدٍّ سريع» من التأسيس: جلسة تدريب عادية من أسئلة مفهوم واحد، تعمل بواجهة التدريب نفسها
+export async function startConceptPractice(ctx, concept, btn, fromLesson = false, count = 5) {
+  const { api, fail } = ctx;
+  if (btn) btn.disabled = true;
+  try {
+    const s = await api('/foundation/practice', { method: 'POST', body: { concept, count } });
+    homeKind = 'tahsili';
+    session = { ...s, foundation: fromLesson ? `#/foundation/${encodeURIComponent(concept)}` : '#/foundation', idx: 0, answers: {}, order: Object.fromEntries(s.questions.map(q => [q.id, shuffle([...q.options.keys()])])), startedAt: Date.now(), summary: null };
+    if (location.hash !== '#/tahsili') location.hash = '#/tahsili';
+    else renderQuestion(ctx);
+  } catch (e) { fail(e); if (btn) btn.disabled = false; }
 }
 
 // الإبلاغ عن مشكلة في السؤال: يصل البلاغ إلى المراجع العلمي ومالك المشروع دون اسم الطالب
@@ -410,6 +426,7 @@ function renderSummary(ctx) {
       <button type="button" id="st-prep-back">${line('prev', 17)}الاستعداد للاختبار</button>
     </div>` : `<div class="actions st-nav st-after">
       ${s.wrong ? `<button type="button" class="primary" id="st-retry">${icon('history', 22, 'navy')}أعد الأخطاء</button>` : ''}
+      ${session.foundation ? `<a class="btn primary" href="${session.foundation}" id="st-fd">${icon('layers', 22, 'navy')}${session.foundation === '#/foundation' ? 'خريطة التأسيس' : 'العودة إلى بطاقة الإتقان'}</a>` : ''}
       <button type="button" id="st-new">${line('plus', 17)}جلسة جديدة</button>
       <a class="btn" href="#/history">${line('clock', 17)}سجلي</a>
     </div>`}
@@ -425,6 +442,7 @@ function renderSummary(ctx) {
   const retry = document.getElementById('st-retry');
   if (retry) retry.onclick = () => startSession(ctx, { retry: s.id });
   document.getElementById('st-new').onclick = () => { session = null; ctx.done(); };
+  document.getElementById('st-fd')?.addEventListener('click', () => { session = null; });
   window.scrollTo(0, 0);
 }
 
@@ -804,4 +822,4 @@ export async function pageStudentInbox(ctx) {
   });
 }
 
-export const resetStudentSession = () => { stopTimer(); session = null; homeCache.clear(); stSubjects = null; };
+export const resetStudentSession = () => { stopTimer(); session = null; resetFoundation(); homeCache.clear(); stSubjects = null; };

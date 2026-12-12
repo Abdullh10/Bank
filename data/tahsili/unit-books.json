@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "subject": 2,
+    "note": "ربط وحدات قسم التحصيلي (data/tahsili/units.json) بدروس الكتب (data/curriculum/chem.json). الربط على مستوى الوحدة، استُنتج من تطابق العناوين والموضوعات، واعتمده المعلم بتاريخ 2026-12-12 (verified: true). الربط على مستوى المفهوم في data/tahsili/concepts/chem.json."
+  },
+  "units": {
+    "1":  { "lessons": ["chem1:1-1", "chem1:1-2", "chem1:1-3", "chem1:1-4"], "verified": true },
+    "2":  { "lessons": ["chem1:2-1", "chem1:2-2", "chem1:2-3"], "verified": true },
+    "3":  { "lessons": ["chem1:3-1", "chem1:3-2", "chem1:3-3", "chem1:3-4"], "verified": true },
+    "4":  { "lessons": ["chem1:2-4", "chem1:4-1", "chem1:4-2", "chem1:4-3"], "verified": true },
+    "5":  { "lessons": ["chem1:5-1", "chem1:5-2", "chem1:5-3", "chem1:5-4", "chem1:5-5", "chem2-1:5-1", "chem2-1:5-2", "chem2-1:5-3", "chem2-1:5-4", "chem2-1:5-5", "chem2-1:5-6"], "verified": true, "note": "عنوان الوحدة «أول ثانوي» لكنها تجمع فصل المول (كيمياء 1) وفصل الحسابات الكيميائية (كيمياء 2-1)." },
+    "6":  { "lessons": ["chem2-1:1-1", "chem2-1:1-2"], "verified": true },
+    "7":  { "lessons": ["chem2-1:1-3"], "verified": true },
+    "8":  { "lessons": ["chem2-1:2-1", "chem2-1:2-2"], "verified": true },
+    "9":  { "lessons": ["chem2-1:2-2", "chem2-1:2-3"], "verified": true, "note": "موضوع «الجدول الدوري وأعداد التأكسد» يحتاج تحديد درسه." },
+    "10": { "lessons": ["chem2-1:3-1", "chem2-1:3-2", "chem2-1:3-3"], "verified": true },
+    "11": { "lessons": ["chem2-1:3-4", "chem2-1:4-1", "chem2-1:4-2"], "verified": true },
+    "12": { "lessons": ["chem2-1:4-3", "chem2-1:4-4"], "verified": true },
+    "13": { "lessons": ["chem2-1:4-5", "chem2-1:6-2"], "verified": true },
+    "14": { "lessons": ["chem2-1:6-1"], "verified": true },
+    "15": { "lessons": ["chem2-1:6-3"], "verified": true },
+    "16": { "lessons": ["chem2-1:6-4"], "verified": true },
+    "17": { "lessons": ["chem2-2:1-1", "chem2-2:1-2", "chem2-2:1-3", "chem2-2:1-4"], "verified": true },
+    "18": { "lessons": ["chem2-2:2-1", "chem2-2:2-2", "chem2-2:2-3"], "verified": true },
+    "19": { "lessons": ["chem2-2:3-1", "chem2-2:3-2", "chem2-2:3-3"], "verified": true },
+    "20": { "lessons": ["chem2-2:4-1", "chem2-2:4-2", "chem2-2:4-3"], "verified": true },
+    "21": { "lessons": ["chem2-2:4-4", "chem2-2:4-5"], "verified": true },
+    "22": { "lessons": ["chem2-2:5-1", "chem2-2:5-2", "chem2-2:5-3"], "verified": true },
+    "23": { "lessons": ["chem2-2:5-4"], "verified": true },
+    "24": { "lessons": ["chem2-2:5-5"], "verified": true },
+    "25": { "lessons": ["chem2-2:6-1", "chem2-2:6-2", "chem2-2:6-3", "chem2-2:6-4"], "verified": true },
+    "26": { "lessons": ["chem2-1:7-1", "chem2-1:7-2", "chem2-1:7-3"], "verified": true, "note": "من كيمياء 2-1 (الفصل 7) مع أن رقمها بعد وحدات كيمياء 2-2." },
+    "27": { "lessons": ["chem3:1-1", "chem3:1-2"], "verified": true },
+    "28": { "lessons": ["chem3:1-3", "chem3:1-4"], "verified": true },
+    "29": { "lessons": ["chem3:2-1", "chem3:2-2", "chem3:2-3", "chem3:2-4"], "verified": true },
+    "30": { "lessons": ["chem3:3-1", "chem3:3-2"], "verified": true },
+    "31": { "lessons": ["chem3:4-1"], "verified": true },
+    "32": { "lessons": ["chem3:4-2", "chem3:4-3"], "verified": true }
+  }
+}

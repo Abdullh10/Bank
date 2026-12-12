@@ -234,6 +234,14 @@ export async function supaApi(path, { method = 'GET', body = {} } = {}) {
   }
   if (p === '/revisions') return rpc('get_revisions', { p_limit: Number(f.limit) || 100 });
   // ---------- الطالب ----------
+  // ---------- التأسيس (قسم التحصيلي) ----------
+  if (p === '/foundation/map') return rpc('foundation_map', { p_subject: Number(f.subject) || 2 });
+  if (p === '/foundation/lesson') return rpc('foundation_lesson', { p_concept: f.id });
+  if (p === '/foundation/answer') return rpc('foundation_answer', { p_concept: body.concept, p_item: body.item ?? null, p_question: body.question ?? null, p_choice: body.choice });
+  if (p === '/foundation/save') return rpc('foundation_save', { p_concept: body.concept, p_stage: body.stage });
+  if (p === '/foundation/practice') return rpc('foundation_practice', { p_concept: body.concept, p_count: Number(body.count) || 5 });
+  if (p === '/foundation/admin') return rpc('foundation_admin_list');
+  if (p === '/foundation/status') return rpc('foundation_set_status', { p_concept: body.concept, p_status: body.status });
   if (p === '/student/catalog') return rpc('student_catalog');
   if (p === '/student/confirm') { await rpc('student_confirm_profile', { p_name: body.name, p_section: body.section }); return { ok: true }; }
   if (p === '/student/start') return rpc('student_start', { p: body });

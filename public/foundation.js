@@ -1,0 +1,414 @@
+// «التأسيس» في قسم الاستعداد للتحصيلي: خريطة المفاهيم، ومشغّل الدرس بمراحله السبع، وبطاقة الإتقان، والمراجعة والاعتماد.
+// المحتوى من foundation_lesson، والتصحيح من foundation_answer بعد كل إجابة (الطالب لا يستلم المفاتيح قبل أن يجيب).
+// الإتقان لا يُحسب هنا: تحسبه قاعدة البيانات من أداء الطالب (docs/tahsili-foundation-plan.md)، وإكمال الدرس لا يعني الإتقان.
+// الصيغ والأرقام بوحداتها مكتوبة في المحتوى داخل ‎$…$‎ فيرسمها math.js من اليسار لليمين.
+
+import { stemHtml } from './bidi.js';
+import { qImages } from './media.js';
+import { icon, line } from './icons.js';
+import { startConceptPractice } from './student.js';
+
+const LETTERS = ['أ', 'ب', 'ج', 'د'];
+const STAGES = ['اكتشف ما تعرفه', 'اكتشف الفكرة', 'افهم المفهوم', 'شاهد التطبيق', 'اختبر فهمك', 'انطلق إلى التحصيلي', 'بطاقة الإتقان'];
+export const STATES = {
+  new: { t: 'لم يبدأ', cls: 's0' },
+  learning: { t: 'قيد التعلم', cls: 's1' },
+  review: { t: 'يحتاج مراجعة', cls: 's2' },
+  mastered: { t: 'متقن', cls: 's3' },
+};
+const SUBJECT = 2; // الكيمياء: النموذج الأول (لا تعميم على المواد الأخرى قبل اعتماده)
+const BOOKS = { chem1: 'كيمياء 1', 'chem2-1': 'كيمياء 2-1', 'chem2-2': 'كيمياء 2-2', chem3: 'كيمياء 3' };
+const shuffle = a => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+const ttl = (ic, html, tag = 'h2', size = 30) => `<${tag} class="ttl">${icon(ic, size)}<span>${html}</span></${tag}>`;
+// «كيمياء 2-1 · الدرس 5-3»: الأرقام بشرطة تُعزل من اليسار لليمين، وإلا انقلبت في السطر العربي («1-2»)
+const ltr = (s, esc) => `<bdi dir="ltr">${esc(s)}</bdi>`;
+const bookRef = (b, esc) => {
+  const [k, l] = String(b).split(':');
+  const name = (BOOKS[k] || k).replace(/^(\S+) (.+)$/, (_, w, n) => `${esc(w)} ${ltr(n, esc)}`);
+  return `${name} · الدرس ${ltr(l, esc)}`;
+};
+const unitOf = c => Number(String(c.tahsili?.[0] || '').split(':')[0]) || null;
+
+// مستوى الجاهزية بدل نسبة منخفضة محبطة (توصية مستشار الطلاب)
+export function readinessLevel(pct) {
+  if (pct >= 80) return { t: 'ذهبي', cls: 'gold' };
+  if (pct >= 50) return { t: 'فضي', cls: 'silver' };
+  if (pct >= 25) return { t: 'برونزي', cls: 'bronze' };
+  return { t: 'في البداية', cls: 'start' };
+}
+
+// نص المحتوى: فقرات بسطر فارغ، وقوائم «- »، و**عريض**. يُهرَّب أولًا، والصيغ ‎$…$‎ تبقى كما هي لـ math.js.
+const inline = (s, esc) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+export function rich(s, esc) {
+  return String(s || '').split(/\n{2,}/).map(par => {
+    const lines = par.split('\n');
+    if (lines.every(l => l.startsWith('- '))) return `<ul>${lines.map(l => `<li>${inline(l.slice(2), esc)}</li>`).join('')}</ul>`;
+    return `<p>${lines.map(l => inline(l, esc)).join('<br>')}</p>`;
+  }).join('');
+}
+
+// ---------- بطاقة المدخل في صفحة «الاستعداد للتحصيلي» ----------
+export async function foundationEntry(ctx, box) {
+  const { api, esc, state } = ctx;
+  if (!box || !state.supabase) return;
+  let m;
+  try { m = await api(`/foundation/map?subject=${SUBJECT}`); } catch { return; }
+  const lessons = m.concepts.filter(c => c.lesson);
+  if (!lessons.length || !box.isConnected) return;
+  const lv = readinessLevel(m.readiness.pct);
+  const started = m.concepts.some(c => c.state !== 'new' || c.stage > 0);
+  box.innerHTML = `<div class="fd-entry">
+    <div class="fd-entry-txt">${ttl('layers', 'التأسيس <span class="badge info">اختياري</span>', 'h2', 30)}
+      <p class="muted">دروس قصيرة (نحو 7 دقائق) تبني الفكرة من أساسها قبل التجميعات، لمن يحتاجها. الكيمياء أولًا.</p>
+      ${m.resume ? `<p class="small">أكمل من حيث توقفت: <b>${esc(m.resume.title)}</b></p>` : ''}</div>
+    <div class="fd-entry-side">${started ? `<span class="fd-level ${lv.cls}">${esc(lv.t)}</span><span class="small muted">أتقنت ${m.readiness.mastered} من ${m.readiness.total}</span>` : ''}
+      <a class="btn primary" href="${m.resume ? `#/foundation/${encodeURIComponent(m.resume.id)}` : '#/foundation'}">${m.resume ? 'أكمل الدرس' : started ? 'خريطة التأسيس' : 'ابدأ التأسيس'} ←</a></div></div>`;
+  box.hidden = false;
+}
+
+// ---------- الصفحة: الخريطة أو الدرس ----------
+export async function pageFoundation(ctx, arg) {
+  if (arg) return lessonPage(ctx, arg);
+  return mapPage(ctx);
+}
+
+async function mapPage(ctx) {
+  const { api, esc, $app, fail, toast } = ctx;
+  const reviewer = !!ctx.reviewer;
+  const [m, admin] = await Promise.all([api(`/foundation/map?subject=${SUBJECT}`), reviewer ? api('/foundation/admin').catch(() => null) : null]);
+  const byId = Object.fromEntries(m.concepts.map(c => [c.id, c]));
+  const status = Object.fromEntries((admin || []).map(a => [a.id, a]));
+  const core = m.concepts.filter(c => c.scope === 'core');
+  const visible = core.filter(c => c.lesson);
+  const lv = readinessLevel(m.readiness.pct);
+  const units = [...new Set(core.map(unitOf))].filter(Boolean).sort((a, b) => a - b);
+  const unitTitle = n => (m.units.find(u => u.number === n)?.title || '').replace(/^[^·]*·\s*/, '');
+  const stub = core.length ? m.concepts.filter(c => c.scope === 'stub') : [];
+  const prereqNote = c => {
+    const weak = c.prereqs.map(id => byId[id]).filter(p => p && p.scope === 'core' && p.state !== 'mastered');
+    return weak.length ? `<span class="small muted">يُستحسن قبله: ${weak.map(p => esc(p.title)).join('، ')}</span>` : '';
+  };
+  const row = c => {
+    const st = STATES[c.state] || STATES.new;
+    const a = status[c.id];
+    const go = c.lesson ? `<a class="btn ${c.state === 'review' || (c.stage > 0 && !c.completed) ? 'primary' : ''}" href="#/foundation/${encodeURIComponent(c.id)}">${
+      m.preview ? 'معاينة' : c.stage > 0 && !c.completed ? 'أكمل الدرس' : c.state === 'review' ? 'راجع الدرس' : c.completed ? 'افتح الدرس' : 'ابدأ الدرس'}</a>` : '<span class="small muted">الدرس قيد الإعداد</span>';
+    return `<li class="fd-node">
+      <span class="fd-dot ${st.cls}" aria-hidden="true"></span>
+      <div class="fd-node-body"><b>${esc(c.title)}</b>
+        <span class="small muted">${c.minutes ? `نحو ${c.minutes} دقائق · ` : ''}${c.questions} سؤالًا في التجميعات${c.completed ? ' · أكملت الدرس' : ''}</span>
+        ${m.preview ? '' : prereqNote(c)}
+        ${a ? `<span class="small">${a.status === 'approved' ? '<span class="badge ok">معتمد</span>' : '<span class="badge warn">مسودة</span>'} النسخة ${a.version} · ${a.learners ? `بدأه ${a.learners} من الطلاب` : 'لم يبدأه طالب بعد'}</span>` : ''}</div>
+      <div class="fd-node-acts">${m.preview ? '' : `<span class="fd-st ${st.cls}">${st.t}</span>`}
+        ${go}
+        ${!m.preview && c.questions ? `<button type="button" class="fd-quick" data-quick="${esc(c.id)}">${line('next', 15)}تحدٍّ سريع</button>` : ''}
+        ${a?.status ? `<button type="button" data-status="${esc(c.id)}" data-to="${a.status === 'approved' ? 'draft' : 'approved'}">${a.status === 'approved' ? 'إرجاع إلى مسودة' : 'اعتماد الدرس'}</button>` : ''}</div>
+    </li>`;
+  };
+  $app.innerHTML = `<div class="crumbs">${m.preview ? 'التأسيس (معاينة الفريق)' : '<a href="#/tahsili">الاستعداد للتحصيلي</a> ‹ التأسيس'}</div>
+    <section class="hero banner"><div class="hero-ic">${icon('layers', 64)}<div>
+      <span class="eyebrow">${icon('spark', 18)} اختياري لمن يحتاج بناء الأساس</span>
+      <h1>التأسيس · الكيمياء</h1>
+      <p class="muted">لكل مفهوم درس قصير بسبع مراحل، ثم أسئلة من التجميعات. حالة المفهوم تتغير بأدائك في الأسئلة، لا بمجرد إكمال الدرس.</p></div></div></section>
+    ${m.preview ? `<p class="notice info">معاينة: يرى الفريق كل الدروس ومنها المسودات، ولا تُحفظ إجاباته. الطالب لا يرى الدرس حتى يُعتمد.${reviewer ? '' : ' الاعتماد للمراجع العلمي ومالك المشروع.'}</p>` : ''}
+    ${!m.preview && !visible.length ? '<p class="notice info">لم تُنشر دروس التأسيس بعد؛ ستظهر هنا حين يعتمدها المراجع.</p>' : ''}
+    ${m.preview ? '' : `<div class="grid2 fd-top">
+      <section class="card fd-ready">${ttl('target', 'جاهزيتي للتحصيلي')}
+        <div class="fd-ready-row"><span class="fd-level big ${lv.cls}">${esc(lv.t)}</span>
+          <div><b>${m.readiness.pct}%</b> <span class="small muted">تقديري</span><div class="bar"><span style="width:${m.readiness.pct}%"></span></div>
+          <span class="small">أتقنت ${m.readiness.mastered} من ${m.readiness.total} مفاهيم أساسية</span></div></div>
+        <p class="small muted">تقدير داخلي في «إتقان» يزن كل مفهوم بعدد أسئلته في التجميعات، وليس درجة رسمية ولا توقعًا لدرجة هيئة تقويم التعليم (قياس).</p>
+      </section>
+      <section class="card">${ttl('chart', 'كيف تتغير حالة المفهوم؟')}
+        <ul class="fd-legend">${Object.entries(STATES).map(([k, s]) => `<li><span class="fd-dot ${s.cls}"></span><b>${s.t}</b> <span class="small muted">${{
+          new: 'لم تجب عن أسئلته بعد.', learning: 'بدأت، والأداء لم يثبت بعد.',
+          review: 'أخطأت في آخر إجابتين بعد أداء جيد، أو مضى 21 يومًا على إتقانه.',
+          mastered: '4 صحيحة على الأقل من آخر 5 إجابات، في جلستين مختلفتين وبمستويين مختلفين.' }[k]}</span></li>`).join('')}</ul>
+      </section></div>`}
+    ${m.resume && !m.preview ? `<section class="card fd-resume"><span>${icon('history', 28)} أكمل من حيث توقفت: <b>${esc(m.resume.title)}</b> · ${esc(STAGES[Math.min(m.resume.stage, 7) - 1] || '')}</span>
+      <a class="btn primary" href="#/foundation/${encodeURIComponent(m.resume.id)}">أكمل ←</a></section>` : ''}
+    ${units.map(u => `<section class="card">${ttl('chapters', `الوحدة <bdi>${u}</bdi>: ${esc(unitTitle(u))}`)}
+      <ol class="fd-map">${core.filter(c => unitOf(c) === u).map(row).join('')}</ol></section>`).join('')}
+    ${stub.length ? `<section class="card">${ttl('book', 'متطلبات من دروس سابقة')}<p class="small muted">مفاهيم تعتمد عليها هذه الوحدة، ودروسها في وحداتها.</p>
+      <ul class="fd-stubs">${stub.map(c => `<li><b>${esc(c.title)}</b>${c.books.length ? ` <span class="small muted">(${c.books.map(b => bookRef(b, esc)).join('، ')})</span>` : ''}</li>`).join('')}</ul></section>` : ''}`;
+  $app.querySelectorAll('[data-quick]').forEach(b => { b.onclick = () => startConceptPractice(ctx, b.dataset.quick, b); });
+  $app.querySelectorAll('[data-status]').forEach(b => {
+    b.onclick = async () => {
+      b.disabled = true;
+      try { await api('/foundation/status', { method: 'POST', body: { concept: b.dataset.status, status: b.dataset.to } }); toast(b.dataset.to === 'approved' ? 'اعتُمد الدرس وصار يظهر للطلاب' : 'أُرجع الدرس إلى مسودة'); await mapPage(ctx); }
+      catch (e) { fail(e); b.disabled = false; }
+    };
+  });
+}
+
+// ---------- مشغّل الدرس ----------
+let L = null; // الدرس الجاري
+
+async function lessonPage(ctx, id) {
+  const { api } = ctx;
+  if (!L || L.id !== id) {
+    const [data, map] = await Promise.all([api(`/foundation/lesson?id=${encodeURIComponent(id)}`), api(`/foundation/map?subject=${SUBJECT}`)]);
+    const saved = data.progress && !data.progress.completed ? Math.max(0, Math.min(6, data.progress.stage - 1)) : 0;
+    L = { id, data, map, stage: saved, reached: data.progress?.stage || 0, answers: {}, orders: {}, step: 0, card: 0, sim: null };
+  }
+  render(ctx);
+}
+
+const titleOf = (id) => L.map.concepts.find(c => c.id === id)?.title || id;
+const mine = () => L.map.concepts.find(c => c.id === L.id);
+
+function save(ctx) {
+  const st = L.stage + 1;
+  if (L.data.preview || st <= L.reached) return;
+  L.reached = st;
+  ctx.api('/foundation/save', { method: 'POST', body: { concept: L.id, stage: st }, keep: true }).catch(() => {});
+}
+
+function canNext() {
+  const c = L.data.content;
+  if (L.stage === 0) return !!L.answers.warm;
+  if (L.stage === 4) return c.check.every(q => L.answers[q.id]);
+  if (L.stage === 5) return L.data.bank.every(q => L.answers['b' + q.id]);
+  return true;
+}
+
+function render(ctx) {
+  const { esc, $app } = ctx;
+  const d = L.data, c = d.content;
+  const books = (d.concept.books || []).map(b => bookRef(b, esc)).join(' · ');
+  $app.innerHTML = `<div class="fd-run">
+    <div class="crumbs"><a href="#/tahsili">الاستعداد للتحصيلي</a> ‹ <a href="#/foundation">التأسيس</a> ‹ الكيمياء</div>
+    <header class="fd-head">
+      <h1>${esc(d.concept.title)}</h1>
+      <div class="small fd-meta">${books}${c.minutes ? ` · نحو ${c.minutes} دقائق` : ''}${d.preview ? ` · <span class="badge ${d.status === 'approved' ? 'ok' : 'warn'}">${d.status === 'approved' ? 'معتمد' : 'مسودة'} · النسخة ${d.version}</span>` : ''}</div>
+      <div class="fd-steps" role="list" aria-label="مراحل الدرس">${STAGES.map((s, i) => `<button type="button" role="listitem" class="${i < L.stage ? 'on' : i === L.stage ? 'now' : ''}" data-go="${i}" ${i <= Math.max(L.stage, L.reached - 1) || d.preview ? '' : 'disabled'} aria-label="${i + 1}. ${s}" title="${s}"></button>`).join('')}</div>
+      <div class="fd-stagename"><b>${L.stage + 1}/7</b> ${STAGES[L.stage]}</div>
+    </header>
+    <div class="fd-body" id="fd-body">${stageHtml(ctx)}</div>
+    <nav class="fd-bar"><div>
+      ${L.stage > 0 ? `<button type="button" id="fd-back">${line('prev', 17)}السابق</button>` : '<a class="btn" href="#/foundation">الخريطة</a>'}
+      ${L.stage < 6 ? `<button type="button" class="primary" id="fd-next" ${canNext() ? '' : 'disabled'}>${L.stage === 1 && c.discover?.sim && !simDone() ? 'تخطَّ' : L.stage === 3 && L.step < c.example.steps.length ? 'الخطوة التالية' : 'التالي'}${line('next', 17)}</button>` : ''}
+    </div></nav>
+  </div>`;
+  bind(ctx);
+  if (L.stage === 6) cardStage(ctx);
+}
+
+function go(ctx, i) {
+  L.stage = i;
+  if (i === 3) L.step = Math.max(L.step, 1);
+  save(ctx);
+  render(ctx);
+  window.scrollTo(0, 0);
+}
+
+function bind(ctx) {
+  const { $app } = ctx;
+  const c = L.data.content;
+  $app.querySelectorAll('[data-go]').forEach(b => { b.onclick = () => go(ctx, Number(b.dataset.go)); });
+  document.getElementById('fd-back')?.addEventListener('click', () => go(ctx, L.stage - 1));
+  document.getElementById('fd-next')?.addEventListener('click', () => {
+    if (L.stage === 3 && L.step < c.example.steps.length) { L.step++; render(ctx); document.querySelector('.fd-ws:last-of-type')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
+    go(ctx, L.stage + 1);
+  });
+  // الأسئلة
+  $app.querySelectorAll('.fd-q').forEach(box => {
+    box.querySelectorAll('.st-opt:not([disabled])').forEach(b => { b.onclick = () => answer(ctx, box.dataset.key, Number(b.dataset.orig), box); });
+    box.querySelector('.fd-others')?.addEventListener('click', e => { box.querySelector('.fd-others-list').hidden = false; e.currentTarget.remove(); });
+  });
+  // المحاكاة
+  if (L.stage === 1 && c.discover?.sim) bindSim(ctx);
+  // البطاقات
+  if (L.stage === 2) bindDeck();
+  document.getElementById('fd-redo')?.addEventListener('click', () => go(ctx, 2));
+  if (L.stage === 3) document.getElementById('fd-step')?.addEventListener('click', () => { L.step++; render(ctx); });
+}
+
+// ---------- الأسئلة ----------
+function qHtml(q, key, esc, bank) {
+  const res = L.answers[key];
+  L.orders[key] ||= shuffle([...q.options.keys()]);
+  const order = L.orders[key];
+  return `<div class="fd-q" data-key="${key}">
+    ${bank ? `<div class="small muted">${q.examYear ? `<span class="badge year">ورد في تحصيلي ${q.examYear}</span> ` : ''}سؤال من التجميعات</div>` : ''}
+    <div class="st-stem">${bank ? stemHtml(q.stem, esc) : inline(q.stem, esc)}</div>
+    ${bank ? qImages(q.images, 'q-figs st-figs') : ''}
+    ${bank && q.stimulus ? `<div class="table-wrap"><table class="data-table"><thead><tr>${q.stimulus.headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>
+      <tbody>${q.stimulus.rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
+    <div class="st-opts" role="radiogroup">${order.map((orig, pos) => {
+      let cls = '';
+      if (res) cls = orig === res.correctIndex ? 'ok' : orig === res.choice ? 'bad' : 'dim';
+      return `<button type="button" class="opt st-opt ${cls}" data-orig="${orig}" ${res ? 'disabled' : ''} role="radio" aria-checked="${!!res && orig === res.choice}">
+        <span class="letter">${LETTERS[pos]}</span><span>${inline(q.options[orig], esc)}</span>${cls === 'ok' ? `<span class="st-mark">${line('check', 16)}</span>` : cls === 'bad' ? `<span class="st-mark">${line('cross', 16)}</span>` : ''}</button>`;
+    }).join('')}</div>
+    ${res ? fbHtml(res, q, order, esc) : ''}
+  </div>`;
+}
+
+function fbHtml(res, q, order, esc) {
+  const notes = res.distractorNotes || [];
+  const pos = o => LETTERS[order.indexOf(o)];
+  const others = [...q.options.keys()].filter(o => o !== res.correctIndex && o !== res.choice && notes[o]);
+  return `<div class="notice ${res.correct ? 'ok' : 'bad'} st-fb" role="status">
+    <strong>${icon(res.correct ? 'check' : 'cross', 26)}<span>${res.correct ? 'إجابة صحيحة' : `ليست هذه. الصحيح: (${pos(res.correctIndex)})`}</span></strong>
+    ${!res.correct && notes[res.choice] ? `<p><b>لماذا (${pos(res.choice)}) ليست صحيحة؟</b> ${inline(notes[res.choice], esc)}</p>` : ''}
+    ${res.explanation ? `<p>${inline(res.explanation, esc)}</p>` : ''}
+    ${others.length ? `<button type="button" class="linklike fd-others">سبب خطأ البدائل الأخرى</button>
+      <ul class="fd-others-list" hidden>${others.map(o => `<li><b>(${pos(o)})</b> ${inline(notes[o], esc)}</li>`).join('')}</ul>` : ''}
+  </div>`;
+}
+
+async function answer(ctx, key, choice, box) {
+  const { api, fail } = ctx;
+  const cur = L;
+  box.querySelectorAll('.st-opt').forEach(x => { x.disabled = true; });
+  const body = key.startsWith('b') ? { concept: L.id, question: Number(key.slice(1)), choice } : { concept: L.id, item: key, choice };
+  try {
+    const r = await api('/foundation/answer', { method: 'POST', body, keep: true });
+    cur.answers[key] = { ...r, choice };
+  } catch (e) { fail(e); }
+  if (L === cur && document.querySelector('.fd-run')) { const y = window.scrollY; render(ctx); window.scrollTo(0, y); }
+}
+
+// ---------- المراحل ----------
+function stageHtml(ctx) {
+  const { esc } = ctx;
+  const d = L.data, c = d.content;
+  switch (L.stage) {
+    case 0: return `<section class="card">
+      <p class="fd-lead">قبل أن نبدأ: سؤال واحد يكشف ما تعرفه. لا يدخل في حالة إتقانك، فأجب بما تظنه.</p>
+      ${qHtml(c.warm, 'warm', esc)}
+      ${weakPrereqs(esc)}</section>`;
+    case 1: return `<section class="card">
+      ${(c.discover?.blocks || []).map(b => `<p>${inline(b, esc)}</p>`).join('')}
+      ${c.discover?.sim ? `<div id="fd-sim">${simHtml(esc)}</div>` : ''}
+      ${c.discover?.after && (!c.discover.sim || simDone()) ? `<p class="fd-after">${inline(c.discover.after, esc)}</p>` : ''}
+      ${c.discover?.sim ? '<p class="small muted">هذه المرحلة اختيارية: يمكنك التخطي إلى شرح المفهوم.</p>' : ''}</section>`;
+    case 2: return `<div class="fd-deck" id="fd-deck">${c.cards.map((k, i) => `<section class="card fd-cardx" aria-label="${i + 1} من ${c.cards.length}"><h3>${esc(k.title)}</h3>${rich(k.body, esc)}</section>`).join('')}</div>
+      <div class="fd-dots"><button type="button" id="fd-cprev" aria-label="البطاقة السابقة">${line('prev', 17)}</button>
+        ${c.cards.map((_, i) => `<span class="${i === L.card ? 'on' : ''}"></span>`).join('')}
+        <button type="button" id="fd-cnext" aria-label="البطاقة التالية">${line('next', 17)}</button></div>
+      <p class="small muted fd-center">اسحب البطاقات أو استخدم الأسهم</p>`;
+    case 3: return `<section class="card"><h3 class="fd-h3">مثال محلول</h3><p>${inline(c.example.question, esc)}</p>
+      ${c.example.steps.slice(0, L.step).map(s => `<div class="fd-ws"><b>${esc(s.title)}</b><div>${inline(s.body, esc)}</div></div>`).join('')}
+      ${L.step < c.example.steps.length ? `<button type="button" id="fd-step">${line('plus', 16)}اعرض الخطوة ${L.step + 1} من ${c.example.steps.length}</button>` : ''}</section>`;
+    case 4: {
+      const done = c.check.filter(q => L.answers[q.id]), ok = done.filter(q => L.answers[q.id].correct).length;
+      return `<section class="card"><p class="fd-lead">ثلاثة أسئلة قصيرة. تدخل أول إجابة عن كل سؤال في حالة إتقانك.</p>
+        ${c.check.map((q, i) => `<div class="fd-qn">السؤال ${i + 1} من ${c.check.length}</div>${qHtml(q, q.id, esc)}`).join('<hr class="fd-hr">')}
+        ${done.length === c.check.length ? (ok >= 2 ? `<p class="notice ok">أحسنت: ${ok} من ${c.check.length}. انطلق الآن إلى أسئلة من التجميعات.</p>`
+          : `<div class="notice info fd-remedy"><b>الفكرة تحتاج وقفة أخرى، وهذا طبيعي.</b> إجاباتك الصحيحة ${ok} من ${c.check.length}.
+              <p>راجع بطاقات المفهوم ثم عُد إلى الأسئلة، أو ابدأ بما يسبقه:</p>
+              <div class="actions"><button type="button" id="fd-redo">${line('prev', 16)}راجع بطاقات المفهوم</button>
+              ${d.prereqs.filter(p => p.lesson && p.state !== 'mastered').map(p => `<a class="btn" href="#/foundation/${encodeURIComponent(p.id)}">${esc(p.title)}</a>`).join('')}</div></div>`) : ''}
+      </section>`;
+    }
+    case 5: return `<section class="card"><p class="fd-lead">أسئلة حقيقية من التجميعات على هذا المفهوم.</p>
+      ${d.bank.length ? d.bank.map(q => qHtml(q, 'b' + q.id, esc, true)).join('<hr class="fd-hr">') : '<p class="notice info">لا توجد أسئلة معتمدة لهذا المفهوم بعد.</p>'}</section>`;
+    case 6: return '<div id="fd-card"><p class="muted">جارٍ تحميل بطاقة الإتقان…</p></div>';
+  }
+  return '';
+}
+
+function weakPrereqs(esc) {
+  const weak = L.data.prereqs.filter(p => p.state !== 'mastered' && p.lesson);
+  if (!weak.length || L.data.preview) return '';
+  return `<p class="small muted fd-pre">${icon('layers', 20)} يعتمد هذا الدرس على: ${weak.map(p => `<a href="#/foundation/${encodeURIComponent(p.id)}">${esc(p.title)}</a> <span class="fd-st ${STATES[p.state].cls}">${STATES[p.state].t}</span>`).join('، ')}</p>`;
+}
+
+// ---------- محاكاة الجسيمات ----------
+function simState() {
+  const s = L.data.content.discover.sim;
+  L.sim ||= { left: s.reactants.map(r => r.n), made: 0, runs: 0 };
+  return L.sim;
+}
+const canRun = () => { const s = L.data.content.discover.sim, st = simState(); return s.reactants.every((r, i) => st.left[i] >= r.coef); };
+const simDone = () => !!L.sim && !canRun();
+
+function simHtml(esc) {
+  const s = L.data.content.discover.sim, st = simState();
+  const mol = (cls, gone) => `<i class="fd-mol ${cls}${gone ? ' gone' : ''}"></i>`;
+  const pool = (f, n, used, cls) => `<div class="fd-pool"><div class="fd-pool-h">$${esc(f)}$</div><div class="fd-mols">${
+    Array.from({ length: n }, (_, i) => mol(cls, i >= n - used)).join('')}</div><div class="small">بقي ${n - used}</div></div>`;
+  const last = !canRun();
+  return `<div class="fd-sim">
+    ${s.reactants.map((r, i) => pool(r.f, r.n, r.n - st.left[i], 'c' + i)).join('')}
+    <div class="fd-pool prod"><div class="fd-pool-h">$${esc(s.product.f)}$</div><div class="fd-mols">${Array.from({ length: st.made }, () => mol('c2')).join('')}</div><div class="small">تكوّن ${st.made}</div></div>
+  </div>
+  <p class="fd-simmsg" aria-live="polite">${st.runs === 0 ? 'اضغط «نفّذ التفاعل» وراقب ما يحدث للجسيمات.'
+    : last ? `توقف التفاعل بعد ${st.runs} ${st.runs === 1 ? 'مرة' : 'مرات'}: لم يعد يكفي من ${s.reactants.filter((r, i) => st.left[i] < r.coef).map(r => `$${esc(r.f)}$`).join(' و ')}.`
+    : `نُفّذ التفاعل ${st.runs} ${st.runs === 1 ? 'مرة' : 'مرات'}: كل مرة تستهلك ${s.reactants.map(r => `$${r.coef}$ من $${esc(r.f)}$`).join(' و ')}، وتنتج $${s.product.coef}$ من $${esc(s.product.f)}$.`}</p>
+  <div class="actions"><button type="button" class="primary" id="fd-run" ${last ? 'disabled' : ''}>نفّذ التفاعل</button><button type="button" id="fd-reset">أعد من البداية</button></div>`;
+}
+
+function bindSim(ctx) {
+  const s = L.data.content.discover.sim;
+  document.getElementById('fd-run')?.addEventListener('click', () => {
+    if (!canRun()) return;
+    const st = simState();
+    s.reactants.forEach((r, i) => { st.left[i] -= r.coef; });
+    st.made += s.product.coef; st.runs++;
+    if (simDone()) render(ctx); // يظهر الاستنتاج ويتغير زر «تخطَّ» إلى «التالي»
+    else { document.getElementById('fd-sim').innerHTML = simHtml(ctx.esc); bindSim(ctx); }
+  });
+  document.getElementById('fd-reset')?.addEventListener('click', () => { L.sim = null; render(ctx); });
+}
+
+// ---------- البطاقات القابلة للسحب ----------
+function bindDeck() {
+  const deck = document.getElementById('fd-deck');
+  if (!deck) return;
+  const cards = [...deck.children], dots = [...document.querySelectorAll('.fd-dots span')];
+  const show = i => { L.card = Math.max(0, Math.min(cards.length - 1, i)); cards[L.card].scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); };
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting && e.intersectionRatio > .6) { L.card = cards.indexOf(e.target); dots.forEach((d, j) => d.classList.toggle('on', j === L.card)); }
+  }), { root: deck, threshold: [.6] });
+  cards.forEach(c => io.observe(c));
+  document.getElementById('fd-cprev').onclick = () => show(L.card - 1);
+  document.getElementById('fd-cnext').onclick = () => show(L.card + 1);
+  if (L.card) cards[L.card].scrollIntoView({ inline: 'center', block: 'nearest' });
+}
+
+// ---------- بطاقة الإتقان ----------
+async function cardStage(ctx) {
+  const { api, esc } = ctx;
+  const cur = L, k = L.data.content.card;
+  if (!L.data.preview) {
+    try { L.map = await api(`/foundation/map?subject=${SUBJECT}`); } catch { /* تبقى البيانات السابقة */ }
+  }
+  if (L !== cur) return;
+  const box = document.getElementById('fd-card');
+  if (!box) return;
+  const me = mine();
+  const st = STATES[me?.state] || STATES.new;
+  const need = !me ? '' : me.state === 'mastered' ? 'أداؤك ثابت في هذا المفهوم. عُد إليه بتحدٍّ سريع بعد أيام ليبقى متقنًا.'
+    : me.state === 'review' ? 'أخطأت مؤخرًا بعد أداء جيد: راجع البطاقة ثم جرّب تحديًا سريعًا.'
+    : 'لتصل إلى «متقن»: 4 إجابات صحيحة على الأقل من آخر 5، في جلستين مختلفتين وبمستويين مختلفين. جرّب تحديًا سريعًا الآن، وآخر غدًا.';
+  const next = L.data.next.filter(n => L.map.concepts.find(c => c.id === n.id)?.lesson);
+  const links = (k.links || []).filter(id => !next.some(n => n.id === id));
+  box.innerHTML = `<section class="card fd-mc">
+      <h3>${icon('medal', 26)} بطاقة الإتقان: ${esc(L.data.concept.title)}</h3>
+      <dl>
+        <dt>الفكرة</dt><dd>${inline(k.idea, esc)}</dd>
+        <dt>الطريقة</dt><dd>${inline(k.method, esc)}</dd>
+        ${k.formula ? `<dt>القانون</dt><dd class="fd-eq">${inline(k.formula, esc)}</dd>` : ''}
+        <dt>متى تستخدمه؟</dt><dd>${inline(k.when, esc)}</dd>
+        <dt>الخطأ الشائع</dt><dd>${inline(k.mistake, esc)}</dd>
+      </dl>
+    </section>
+    ${L.data.preview ? '' : `<section class="card fd-state">
+      <div class="fd-state-row"><span class="fd-st big ${st.cls}">${st.t}</span>
+        <span class="small muted">${me?.last5 ? `${me.correct5} صحيحة من آخر ${me.last5} إجابات` : 'لم تُحتسب لك إجابات بعد'}</span></div>
+      <p class="small">${esc(need)}</p>
+      <p class="small muted">إكمال الدرس خطوة، والإتقان يُقاس بأدائك في الأسئلة.</p>
+      <div class="actions">
+        ${me?.questions ? `<button type="button" class="primary" id="fd-quick">${line('next', 16)}تحدٍّ سريع (5 أسئلة)</button>` : ''}
+        <a class="btn" href="#/foundation">خريطة التأسيس</a></div>
+    </section>`}
+    ${next.length || links.length ? `<section class="card">${ttl('next', 'بعد هذا المفهوم')}<ul class="fd-next">${
+      next.map(n => `<li><a href="#/foundation/${encodeURIComponent(n.id)}">${esc(n.title)}</a></li>`).join('')}${
+      links.map(id => `<li>${esc(titleOf(id))}</li>`).join('')}</ul></section>` : ''}`;
+  document.getElementById('fd-quick')?.addEventListener('click', e => startConceptPractice(ctx, L.id, e.currentTarget, true));
+}
+
+export const resetFoundation = () => { L = null; };
