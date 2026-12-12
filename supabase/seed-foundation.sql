@@ -59,59 +59,83 @@ values ('chem.matter.proportions', 2, 'قانون النسب الثابتة وق
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('chem.energy.conservation', 2, 'قانون حفظ الطاقة', null, 'stub', array['chem2-2:1-1']::text[], array['4:2']::text[], 15)
+values ('chem.atom.history', 2, 'الأفكار القديمة ونظرية دالتون الذرية', 'ديموقريطوس أول من قال بوجود الذرات، ورفض أرسطو فكرة الذرة والفراغ، ودالتون أول من بنى النظرية الذرية على أسس علمية.', 'core', array['chem1:3-1']::text[], array['3:1']::text[], 15)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('chem.atom.atomic-mass', 2, 'الكتلة الذرية والنظائر', null, 'stub', array['chem1:3-3']::text[], array['3:4']::text[], 16)
+values ('chem.atom.structure', 2, 'الذرة ومكوناتها', 'الذرة نواة صغيرة كثيفة موجبة فيها البروتونات والنيوترونات، وحولها إلكترونات سالبة، ومعظم حجمها فراغ.', 'core', array['chem1:3-2']::text[], array['3:2']::text[], 16)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('chem.reactions.balancing', 2, 'كتابة المعادلات الكيميائية ووزنها', null, 'stub', array['chem1:4-1']::text[], array['4:3']::text[], 17)
+values ('chem.atom.numbers', 2, 'العدد الذري والعدد الكتلي', 'العدد الذري = عدد البروتونات، والعدد الكتلي = البروتونات + النيوترونات، فعدد النيوترونات = العدد الكتلي − العدد الذري.', 'core', array['chem1:3-3']::text[], array['3:3']::text[], 17)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('chem.formulas.writing', 2, 'كتابة الصيغ الكيميائية للمركبات', null, 'stub', array['chem2-1:3-3', 'chem2-1:4-2']::text[], array['10:3', '11:4']::text[], 18)
+values ('chem.atom.atomic-mass', 2, 'النظائر والكتلة الذرية', 'النظائر ذرات للعنصر نفسه تختلف في عدد النيوترونات، والكتلة الذرية متوسط موزون لكتل نظائر العنصر.', 'core', array['chem1:3-3']::text[], array['3:4']::text[], 18)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('chem.mole.mole', 2, 'المول وعدد أفوجادرو', 'المول وحدة لعد الجسيمات، والمول الواحد يحتوي على $6.02\times10^{23}$ جسيم.', 'core', array['chem1:5-1']::text[], array['5:1', '5:2']::text[], 19)
+values ('chem.atom.radioactivity', 2, 'الأنوية غير المستقرة والتحلل الإشعاعي', 'النواة غير المستقرة تفقد طاقة بإصدار إشعاع ألفا أو بيتا أو جاما، وكل نوع يغير العدد الذري والكتلي بطريقة مختلفة.', 'core', array['chem1:3-4']::text[], array['3:5']::text[], 19)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('chem.mole.molar-mass', 2, 'الكتلة المولية والتحويل بين الكتلة والمولات', 'الكتلة المولية كتلة مول واحد من المادة بوحدة $\text{g/mol}$، وتُستعمل للتحويل بين الكتلة وعدد المولات.', 'core', array['chem1:5-2']::text[], array['5:3']::text[], 20)
+values ('chem.reactions.balancing', 2, 'التفاعلات والمعادلات الكيميائية ووزنها', 'التفاعل الكيميائي إعادة ترتيب للذرات، وتُوزن المعادلة بالمعاملات ليتساوى عدد ذرات كل عنصر في الطرفين.', 'core', array['chem1:4-1']::text[], array['4:3']::text[], 20)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('chem.mole.compound-moles', 2, 'مولات المركبات', 'الكتلة المولية للمركب، وعدد مولات كل عنصر في مول واحد من المركب.', 'core', array['chem1:5-3']::text[], array['5:3']::text[], 21)
+values ('chem.reactions.types', 2, 'تصنيف التفاعلات الكيميائية', 'التكوين، والاحتراق، والتفكك، والإحلال البسيط، والإحلال المزدوج.', 'core', array['chem1:4-2']::text[], array['4:4']::text[], 21)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('chem.mole.percent-composition', 2, 'التركيب النسبي المئوي', 'النسبة المئوية بالكتلة لكل عنصر في المركب.', 'core', array['chem1:5-4', 'chem2-1:5-1']::text[], array['5:8']::text[], 22)
+values ('chem.reactions.aqueous', 2, 'التفاعلات في المحاليل المائية', 'معظم التفاعلات في المحاليل المائية إحلال مزدوج، وتنتج راسبًا أو ماءً أو غازًا.', 'core', array['chem1:4-3']::text[], array['4:5']::text[], 22)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('chem.mole.empirical-molecular', 2, 'الصيغة الأولية والصيغة الجزيئية', 'الصيغة الأولية أبسط نسبة عددية صحيحة بين الذرات، والجزيئية عدد صحيح من مضاعفاتها.', 'core', array['chem1:5-4', 'chem2-1:5-1']::text[], array['5:5']::text[], 23)
+values ('chem.energy.conservation', 2, 'قانون حفظ الطاقة', null, 'stub', array['chem2-2:1-1']::text[], array['4:2']::text[], 23)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('chem.mole.hydrates', 2, 'صيغ الأملاح المائية', 'تحديد عدد جزيئات ماء التبلور من نسبة مولات الماء إلى مولات الملح اللامائي.', 'core', array['chem1:5-5', 'chem2-1:5-2']::text[], array['5:9']::text[], 24)
+values ('chem.formulas.writing', 2, 'كتابة الصيغ الكيميائية للمركبات', null, 'stub', array['chem2-1:3-3', 'chem2-1:4-2']::text[], array['10:3', '11:4']::text[], 24)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('chem.stoich.mole-ratio', 2, 'النسبة المولية', 'النسبة بين مولات أي مادتين في معادلة موزونة، وتؤخذ من المعاملات.', 'core', array['chem2-1:5-3']::text[], array['5:10']::text[], 25)
+values ('chem.mole.mole', 2, 'المول وعدد أفوجادرو', 'المول وحدة لعد الجسيمات، والمول الواحد يحتوي على $6.02\times10^{23}$ جسيم.', 'core', array['chem1:5-1']::text[], array['5:1', '5:2']::text[], 25)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('chem.stoich.equation-calcs', 2, 'حسابات المعادلات الكيميائية', 'التحويل من مولات أو كتلة مادة إلى مولات أو كتلة مادة أخرى في التفاعل عبر النسبة المولية.', 'core', array['chem2-1:5-4']::text[], array['5:4']::text[], 26)
+values ('chem.mole.molar-mass', 2, 'الكتلة المولية والتحويل بين الكتلة والمولات', 'الكتلة المولية كتلة مول واحد من المادة بوحدة $\text{g/mol}$، وتُستعمل للتحويل بين الكتلة وعدد المولات.', 'core', array['chem1:5-2']::text[], array['5:3']::text[], 26)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('chem.stoich.limiting', 2, 'المادة المحددة للتفاعل والمادة الفائضة', 'المادة المحددة تنفد أولًا وتحدد كمية الناتج، وما يتبقى من غيرها هو المادة الفائضة.', 'core', array['chem2-1:5-5']::text[], array['5:6']::text[], 27)
+values ('chem.mole.compound-moles', 2, 'مولات المركبات', 'الكتلة المولية للمركب، وعدد مولات كل عنصر في مول واحد من المركب.', 'core', array['chem1:5-3']::text[], array['5:3']::text[], 27)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('chem.stoich.yield', 2, 'المردود النظري والفعلي ونسبة المردود المئوية', 'المردود النظري يُحسب من المادة المحددة، ونسبة المردود المئوية $= \dfrac{\text{الفعلي}}{\text{النظري}}\times100$.', 'core', array['chem2-1:5-6']::text[], array['5:7']::text[], 28)
+values ('chem.mole.percent-composition', 2, 'التركيب النسبي المئوي', 'النسبة المئوية بالكتلة لكل عنصر في المركب.', 'core', array['chem1:5-4', 'chem2-1:5-1']::text[], array['5:8']::text[], 28)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('chem.mole.empirical-molecular', 2, 'الصيغة الأولية والصيغة الجزيئية', 'الصيغة الأولية أبسط نسبة عددية صحيحة بين الذرات، والجزيئية عدد صحيح من مضاعفاتها.', 'core', array['chem1:5-4', 'chem2-1:5-1']::text[], array['5:5']::text[], 29)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('chem.mole.hydrates', 2, 'صيغ الأملاح المائية', 'تحديد عدد جزيئات ماء التبلور من نسبة مولات الماء إلى مولات الملح اللامائي.', 'core', array['chem1:5-5', 'chem2-1:5-2']::text[], array['5:9']::text[], 30)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('chem.stoich.mole-ratio', 2, 'النسبة المولية', 'النسبة بين مولات أي مادتين في معادلة موزونة، وتؤخذ من المعاملات.', 'core', array['chem2-1:5-3']::text[], array['5:10']::text[], 31)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('chem.stoich.equation-calcs', 2, 'حسابات المعادلات الكيميائية', 'التحويل من مولات أو كتلة مادة إلى مولات أو كتلة مادة أخرى في التفاعل عبر النسبة المولية.', 'core', array['chem2-1:5-4']::text[], array['5:4']::text[], 32)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('chem.stoich.limiting', 2, 'المادة المحددة للتفاعل والمادة الفائضة', 'المادة المحددة تنفد أولًا وتحدد كمية الناتج، وما يتبقى من غيرها هو المادة الفائضة.', 'core', array['chem2-1:5-5']::text[], array['5:6']::text[], 33)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('chem.stoich.yield', 2, 'المردود النظري والفعلي ونسبة المردود المئوية', 'المردود النظري يُحسب من المادة المحددة، ونسبة المردود المئوية $= \dfrac{\text{الفعلي}}{\text{النظري}}\times100$.', 'core', array['chem2-1:5-6']::text[], array['5:7']::text[], 34)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 
@@ -131,6 +155,16 @@ insert into public.foundation_prereqs (concept_id, prereq_id) values
 ('chem.matter.elements-compounds', 'chem.matter.changes'),
 ('chem.matter.proportions', 'chem.matter.elements-compounds'),
 ('chem.matter.proportions', 'chem.matter.conservation-mass'),
+('chem.atom.history', 'chem.matter.elements-compounds'),
+('chem.atom.structure', 'chem.atom.history'),
+('chem.atom.numbers', 'chem.atom.structure'),
+('chem.atom.atomic-mass', 'chem.atom.numbers'),
+('chem.atom.radioactivity', 'chem.atom.numbers'),
+('chem.reactions.balancing', 'chem.matter.conservation-mass'),
+('chem.reactions.balancing', 'chem.formulas.writing'),
+('chem.reactions.types', 'chem.reactions.balancing'),
+('chem.reactions.aqueous', 'chem.reactions.types'),
+('chem.reactions.aqueous', 'chem.matter.mixtures'),
 ('chem.mole.molar-mass', 'chem.mole.mole'),
 ('chem.mole.molar-mass', 'chem.atom.atomic-mass'),
 ('chem.mole.compound-moles', 'chem.mole.molar-mass'),
@@ -276,7 +310,72 @@ select q.id, v.concept, v.prim from (values
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
-delete from public.question_concepts qc using public.questions q where q.id = qc.question_id and q.objective_id in (5020401, 5020402);
+delete from public.question_concepts qc using public.questions q where q.id = qc.question_id and q.objective_id in (5020301, 5020302, 5020303, 5020304, 5020305);
+insert into public.question_concepts (question_id, concept_id, is_primary)
+select q.id, v.concept, v.prim from (values
+(5020301, 1, 'chem.atom.history', true),
+(5020301, 2, 'chem.atom.history', true),
+(5020301, 3, 'chem.atom.history', true),
+(5020301, 4, 'chem.atom.history', true),
+(5020302, 1, 'chem.atom.structure', true),
+(5020302, 2, 'chem.atom.structure', true),
+(5020302, 3, 'chem.atom.structure', true),
+(5020302, 4, 'chem.atom.structure', true),
+(5020302, 5, 'chem.atom.structure', true),
+(5020302, 6, 'chem.atom.structure', true),
+(5020302, 7, 'chem.atom.history', true),
+(5020302, 8, 'chem.atom.structure', true),
+(5020302, 9, 'chem.atom.structure', true),
+(5020302, 10, 'chem.atom.structure', true),
+(5020302, 11, 'chem.atom.structure', true),
+(5020302, 12, 'chem.atom.structure', true),
+(5020302, 13, 'chem.atom.structure', true),
+(5020302, 14, 'chem.atom.structure', true),
+(5020302, 15, 'chem.atom.structure', true),
+(5020302, 16, 'chem.atom.structure', true),
+(5020302, 17, 'chem.atom.structure', true),
+(5020303, 1, 'chem.atom.numbers', true),
+(5020303, 1, 'chem.atom.structure', false),
+(5020303, 2, 'chem.atom.numbers', true),
+(5020303, 3, 'chem.atom.numbers', true),
+(5020303, 4, 'chem.atom.numbers', true),
+(5020303, 5, 'chem.atom.numbers', true),
+(5020303, 6, 'chem.atom.numbers', true),
+(5020303, 7, 'chem.atom.numbers', true),
+(5020303, 8, 'chem.atom.numbers', true),
+(5020303, 9, 'chem.atom.numbers', true),
+(5020303, 10, 'chem.atom.numbers', true),
+(5020303, 11, 'chem.atom.numbers', true),
+(5020303, 12, 'chem.atom.numbers', true),
+(5020303, 13, 'chem.atom.numbers', true),
+(5020303, 14, 'chem.atom.numbers', true),
+(5020304, 1, 'chem.atom.atomic-mass', true),
+(5020304, 2, 'chem.atom.atomic-mass', true),
+(5020304, 2, 'chem.atom.numbers', false),
+(5020304, 3, 'chem.atom.atomic-mass', true),
+(5020304, 4, 'chem.atom.atomic-mass', true),
+(5020304, 5, 'chem.atom.atomic-mass', true),
+(5020304, 6, 'chem.atom.atomic-mass', true),
+(5020304, 7, 'chem.atom.atomic-mass', true),
+(5020304, 8, 'chem.atom.atomic-mass', true),
+(5020305, 1, 'chem.atom.radioactivity', true),
+(5020305, 2, 'chem.atom.radioactivity', true),
+(5020305, 3, 'chem.atom.radioactivity', true),
+(5020305, 4, 'chem.atom.radioactivity', true),
+(5020305, 5, 'chem.atom.radioactivity', true),
+(5020305, 6, 'chem.atom.radioactivity', true),
+(5020305, 7, 'chem.atom.radioactivity', true),
+(5020305, 8, 'chem.atom.radioactivity', true),
+(5020305, 9, 'chem.atom.radioactivity', true),
+(5020305, 10, 'chem.atom.radioactivity', true),
+(5020305, 11, 'chem.atom.radioactivity', true),
+(5020305, 12, 'chem.atom.radioactivity', true),
+(5020305, 13, 'chem.atom.radioactivity', true),
+(5020305, 14, 'chem.atom.radioactivity', true)
+) as v(obj, num, concept, prim)
+join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
+on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
+delete from public.question_concepts qc using public.questions q where q.id = qc.question_id and q.objective_id in (5020401, 5020402, 5020403, 5020404, 5020405);
 insert into public.question_concepts (question_id, concept_id, is_primary)
 select q.id, v.concept, v.prim from (values
 (5020401, 1, 'chem.matter.elements-compounds', true),
@@ -303,7 +402,57 @@ select q.id, v.concept, v.prim from (values
 (5020402, 10, 'chem.matter.conservation-mass', true),
 (5020402, 11, 'chem.matter.proportions', true),
 (5020402, 11, 'chem.mole.percent-composition', false),
-(5020402, 12, 'chem.matter.conservation-mass', true)
+(5020402, 12, 'chem.matter.conservation-mass', true),
+(5020403, 1, 'chem.reactions.balancing', true),
+(5020403, 2, 'chem.reactions.balancing', true),
+(5020403, 3, 'chem.reactions.balancing', true),
+(5020403, 4, 'chem.reactions.balancing', true),
+(5020403, 5, 'chem.reactions.balancing', true),
+(5020403, 6, 'chem.reactions.balancing', true),
+(5020403, 7, 'chem.reactions.balancing', true),
+(5020403, 8, 'chem.reactions.balancing', true),
+(5020403, 9, 'chem.reactions.balancing', true),
+(5020403, 10, 'chem.reactions.balancing', true),
+(5020404, 1, 'chem.reactions.types', true),
+(5020404, 2, 'chem.reactions.types', true),
+(5020404, 3, 'chem.reactions.types', true),
+(5020404, 4, 'chem.reactions.types', true),
+(5020404, 5, 'chem.reactions.types', true),
+(5020404, 6, 'chem.reactions.types', true),
+(5020404, 7, 'chem.reactions.types', true),
+(5020404, 8, 'chem.reactions.types', true),
+(5020404, 9, 'chem.reactions.types', true),
+(5020404, 10, 'chem.reactions.types', true),
+(5020404, 11, 'chem.reactions.types', true),
+(5020404, 12, 'chem.reactions.types', true),
+(5020404, 13, 'chem.reactions.types', true),
+(5020404, 14, 'chem.reactions.types', true),
+(5020404, 14, 'chem.reactions.balancing', false),
+(5020404, 15, 'chem.reactions.types', true),
+(5020404, 15, 'chem.reactions.balancing', false),
+(5020404, 16, 'chem.reactions.types', true),
+(5020404, 17, 'chem.reactions.types', true),
+(5020404, 18, 'chem.reactions.types', true),
+(5020404, 19, 'chem.reactions.types', true),
+(5020404, 20, 'chem.reactions.types', true),
+(5020404, 21, 'chem.reactions.types', true),
+(5020404, 22, 'chem.reactions.types', true),
+(5020404, 23, 'chem.reactions.types', true),
+(5020404, 24, 'chem.reactions.types', true),
+(5020404, 25, 'chem.reactions.types', true),
+(5020404, 26, 'chem.reactions.types', true),
+(5020404, 27, 'chem.reactions.types', true),
+(5020404, 28, 'chem.reactions.types', true),
+(5020404, 29, 'chem.reactions.types', true),
+(5020404, 30, 'chem.reactions.types', true),
+(5020404, 31, 'chem.reactions.types', true),
+(5020404, 32, 'chem.reactions.types', true),
+(5020404, 33, 'chem.reactions.types', true),
+(5020404, 34, 'chem.reactions.types', true),
+(5020404, 35, 'chem.reactions.types', true),
+(5020405, 1, 'chem.reactions.aqueous', true),
+(5020405, 2, 'chem.reactions.aqueous', true),
+(5020405, 3, 'chem.reactions.aqueous', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -416,6 +565,26 @@ join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.numbe
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
 
 -- الدروس: الجديد مسودة، والموجود يُحدَّث محتواه وتزيد نسخته إن تغيّر، وتبقى حالة اعتماده
+insert into public.foundation_lessons (concept_id, content) values ('chem.atom.atomic-mass', '{"minutes":6,"warm":{"id":"warm","level":"فهم","stem":"$^{12}_{6}\\text{C}$ و $^{13}_{6}\\text{C}$ كلاهما كربون. بماذا يختلفان؟","options":["عدد البروتونات","عدد النيوترونات","عدد الإلكترونات","نوع العنصر"],"correct":1,"explanation":"العدد الذري نفسه ($6$ بروتونات)، والعدد الكتلي مختلف: فيهما $6$ و $7$ نيوترونات. هذه نظائر.","why":["كلاهما $6$ بروتونات.","","كلاهما $6$ إلكترونات.","كلاهما كربون."]},"discover":{"blocks":["نظائر العنصر الواحد لها الخواص الكيميائية نفسها، لكنها تختلف في الكتلة. وتوجد في الطبيعة بنسب مختلفة؛ لذلك نستعمل للعنصر **متوسطًا موزونًا** لكتل نظائره."],"after":"مثال: البورون نظيران تقريبًا: كتلة $10$ بنسبة $20\\%$، وكتلة $11$ بنسبة $80\\%$. متوسطهما الموزون $10.8$، أقرب إلى $11$ لأنه الأكثر وفرة."},"cards":[{"title":"النظائر","body":"ذرات للعنصر نفسه لها **العدد الذري نفسه** (البروتونات والإلكترونات)، وتختلف في **عدد النيوترونات** فيختلف عددها الكتلي."},{"title":"وحدة الكتل الذرية","body":"تساوي $\\dfrac{1}{12}$ كتلة ذرة الكربون-12، وتساوي تقريبًا **كتلة بروتون** أو نيوترون واحد. رمزها $\\text{amu}$."},{"title":"الكتلة الذرية","body":"**المتوسط الموزون لكتل نظائر العنصر** حسب وفرتها في الطبيعة. وهي الرقم العشري في الجدول الدوري."},{"title":"انتبه: الخطأ الشائع","body":"العدد الكتلي عدد صحيح لذرة واحدة، والكتلة الذرية متوسط لكل النظائر."}],"example":{"question":"عنصر له نظيران: كتلة $10$ بنسبة $20\\%$، وكتلة $11$ بنسبة $80\\%$. ما كتلته الذرية؟","steps":[{"title":"اضرب كل كتلة في نسبتها","body":"$10\\times0.2 = 2$ و $11\\times0.8 = 8.8$"},{"title":"اجمع","body":"$2 + 8.8 = 10.8\\,\\text{amu}$"},{"title":"تحقّق من المنطقية","body":"الناتج بين $10$ و $11$، وأقرب إلى $11$ الأكثر وفرة ✓"}]},"check":[{"id":"c1","level":"فهم","stem":"النظائر ذرات للعنصر نفسه تختلف في:","options":["عدد البروتونات","عدد الإلكترونات","عدد النيوترونات","العدد الذري"],"correct":2,"explanation":"العدد الذري واحد، والنيوترونات مختلفة.","why":["البروتونات هوية العنصر فلا تختلف.","الإلكترونات تساوي البروتونات في الذرة المتعادلة.","","العدد الذري واحد للنظائر."]},{"id":"c2","level":"تذكر","stem":"متوسط كتل نظائر العنصر في الطبيعة يسمى:","options":["العدد الكتلي","العدد الذري","الكتلة الذرية","وحدة الكتل الذرية"],"correct":2,"explanation":"الكتلة الذرية متوسط موزون لكتل النظائر.","why":["العدد الكتلي لذرة واحدة.","العدد الذري عدد البروتونات.","","هذه وحدة القياس لا المتوسط."]},{"id":"c3","level":"تذكر","stem":"وحدة الكتل الذرية تساوي تقريبًا كتلة:","options":["إلكترون","بروتون","ذرة كربون","نواة"],"correct":1,"explanation":"$1\\,\\text{amu}$ يساوي تقريبًا كتلة بروتون أو نيوترون.","why":["كتلة الإلكترون أصغر بكثير.","","ذرة الكربون-12 كتلتها $12\\,\\text{amu}$.","النوى تختلف كتلها."]}],"tahsili":{"count":3},"card":{"idea":"النظائر: العدد الذري نفسه وعدد نيوترونات مختلف. الكتلة الذرية: متوسط موزون لكتل النظائر.","method":"اضرب كتلة كل نظير في نسبته (كسرًا عشريًا) ثم اجمع.","formula":"$\\text{الكتلة الذرية} = \\sum (\\text{كتلة النظير}\\times\\text{نسبته})$","when":"أسئلة تعريف النظائر والكتلة الذرية ووحدة الكتل الذرية.","mistake":"القول إن النظائر تختلف في البروتونات، أو الخلط بين العدد الكتلي والكتلة الذرية.","links":["chem.mole.molar-mass"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('chem.atom.history', '{"minutes":5,"warm":{"id":"warm","level":"فهم","stem":"لو قسمت قطعة ذهب إلى نصفين، ثم قسمت النصف، وهكذا مرارًا. هل تصل في النهاية إلى جسيم لا يمكن قسمته مع بقائه ذهبًا؟","options":["نعم","لا، القسمة بلا نهاية","يتحول إلى فضة","يختفي"],"correct":0,"explanation":"هذه فكرة الذرة: أصغر جزء من العنصر يحمل خواصه. وقد طرحها ديموقريطوس قبل أكثر من ألفي عام.","why":["","هذا رأي من رفض فكرة الذرة.","العنصر لا يتحول بالقسمة.","المادة لا تفنى."]},"discover":{"blocks":["تخيّل نقاشًا قديمًا: ديموقريطوس يقول إن المادة من جسيمات صغيرة لا تنقسم سماها «ذرات» بينها فراغ. وأرسطو يرد: لا وجود للفراغ، والمادة متصلة. بقي رأي أرسطو مقبولًا قرونًا، حتى جاء دالتون ببيانات من التجارب."],"after":"الفرق: ديموقريطوس استند إلى التفكير، ودالتون استند إلى التجربة؛ لذلك يُعد دالتون أول من أكد وجود الذرات على أسس علمية."},"cards":[{"title":"ديموقريطوس","body":"**أول من اعتقد بوجود الذرات**: جسيمات صغيرة لا تنقسم، بينها فراغ."},{"title":"أرسطو","body":"رفض فكرة الذرة، وقال: **لا وجود للفراغ**."},{"title":"نظرية دالتون","body":"المادة تتكون من **ذرات** صغيرة جدًا. ذرات العنصر الواحد متماثلة، وتختلف عن ذرات العناصر الأخرى. تتحد الذرات بنسب أعداد صحيحة بسيطة لتكوين المركبات. وفي التفاعل يُعاد ترتيب الذرات."},{"title":"انتبه: الخطأ الشائع","body":"«لا وجود للفراغ» ليست من النظرية الذرية؛ هي فكرة أرسطو، وتجربة رذرفورد أثبتت أن معظم حجم الذرة فراغ."}],"example":{"question":"أي العبارات الآتية ليست من أفكار النظرية الذرية: (أ) تتكون المادة من ذرات، (ب) لا وجود للفراغ، (ج) ذرات العنصر الواحد متماثلة؟","steps":[{"title":"(أ) و(ج)","body":"من فروض دالتون."},{"title":"(ب)","body":"فكرة أرسطو الذي رفض الذرة."},{"title":"الجواب","body":"(ب)."}]},"check":[{"id":"c1","level":"تذكر","stem":"أول من اعتقد بوجود الذرات:","options":["دالتون","ديموقريطوس","رذرفورد","أرسطو"],"correct":1,"explanation":"ديموقريطوس أول من قال بالذرات، ودالتون أول من أكدها علميًا.","why":["دالتون أكدها علميًا بعد ذلك بقرون.","","رذرفورد اكتشف النواة.","أرسطو رفض فكرة الذرة."]},{"id":"c2","level":"تذكر","stem":"«لا وجود للفراغ» من أفكار:","options":["دالتون","ديموقريطوس","أرسطو","طومسون"],"correct":2,"explanation":"أرسطو رفض الذرة والفراغ.","why":["دالتون قال بالذرات.","ديموقريطوس قال بالذرات والفراغ بينها.","","طومسون اكتشف الإلكترون."]},{"id":"c3","level":"فهم","stem":"لماذا يُعد دالتون أول من أكد وجود الذرات على أسس علمية؟","options":["لأنه أول من فكر في الذرة","لأنه بنى نظريته على نتائج التجارب","لأنه رأى الذرة بالمجهر","لأنه اكتشف الإلكترون"],"correct":1,"explanation":"ديموقريطوس سبقه بالفكرة، لكن دالتون اعتمد على البيانات التجريبية.","why":["ديموقريطوس سبقه بالفكرة.","","لم تكن رؤية الذرة ممكنة في زمنه.","طومسون اكتشف الإلكترون."]}],"tahsili":{"count":3},"card":{"idea":"ديموقريطوس: الفكرة. أرسطو: الرفض ولا فراغ. دالتون: النظرية العلمية.","method":"اربط كل اسم بكلمة: أول من اعتقد ← ديموقريطوس، لا فراغ ← أرسطو، أسس علمية ← دالتون.","when":"أسئلة تاريخ فكرة الذرة وفروض دالتون.","mistake":"الخلط بين «أول من اعتقد» و«أول من أكد علميًا».","links":["chem.atom.structure"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('chem.atom.numbers', '{"minutes":6,"warm":{"id":"warm","level":"فهم","stem":"كل ذرة كربون فيها $6$ بروتونات، وكل ذرة أكسجين فيها $8$. ما الذي يحدد نوع العنصر؟","options":["عدد النيوترونات","عدد البروتونات","حجم الذرة","لونها"],"correct":1,"explanation":"عدد البروتونات هو هوية العنصر، ويسمى العدد الذري.","why":["ذرات العنصر الواحد قد تختلف في النيوترونات (النظائر).","","الحجم ليس هوية العنصر.","الذرة لا لون لها."]},"discover":{"blocks":["الرمز $^{23}_{11}\\text{Na}$ يحمل رقمين: **السفلي** $11$ هو العدد الذري (عدد البروتونات)، و**العلوي** $23$ هو العدد الكتلي (البروتونات + النيوترونات)."],"after":"إذن عدد النيوترونات $= 23 - 11 = 12$. وفي الذرة المتعادلة عدد الإلكترونات = عدد البروتونات $= 11$."},"cards":[{"title":"العدد الذري Z","body":"**عدد البروتونات** في النواة، ويساوي عدد الإلكترونات في الذرة المتعادلة."},{"title":"العدد الكتلي A","body":"**عدد البروتونات + عدد النيوترونات**."},{"title":"عدد النيوترونات","body":"$n = A - Z$"},{"title":"كيف تقرأ الرمز؟","body":"$^{A}_{Z}\\text{X}$: العلوي العدد الكتلي، والسفلي العدد الذري."}],"example":{"question":"كم بروتونًا وإلكترونًا ونيوترونًا في $^{19}_{9}\\text{F}$؟","steps":[{"title":"البروتونات","body":"$Z = 9$"},{"title":"الإلكترونات","body":"الذرة متعادلة: $9$."},{"title":"النيوترونات","body":"$19 - 9 = 10$"},{"title":"تحقّق","body":"$9 + 10 = 19$ ✓"}]},"check":[{"id":"c1","level":"تذكر","stem":"عدد البروتونات في النواة هو:","options":["العدد الكتلي","العدد الذري","عدد النيوترونات","الكتلة الذرية"],"correct":1,"explanation":"العدد الذري = عدد البروتونات.","why":["العدد الكتلي بروتونات ونيوترونات معًا.","","النيوترونات غير البروتونات.","الكتلة الذرية متوسط كتل النظائر."]},{"id":"c2","level":"فهم","stem":"العدد الكتلي يساوي:","options":["عدد البروتونات + عدد الإلكترونات","العدد الذري + عدد النيوترونات","عدد النيوترونات فقط","العدد الذري − عدد النيوترونات"],"correct":1,"explanation":"العدد الكتلي = البروتونات (العدد الذري) + النيوترونات.","why":["الإلكترونات لا تُحسب في العدد الكتلي.","","ينقصه البروتونات.","يُجمع ولا يُطرح."]},{"id":"c3","level":"تطبيق","stem":"كم نيوترونًا في $^{39}_{19}\\text{K}$؟","options":["$19$","$20$","$39$","$58$"],"correct":1,"explanation":"$39 - 19 = 20$","why":["هذا عدد البروتونات.","","هذا العدد الكتلي.","هذا جمع، والصحيح الطرح."]}],"tahsili":{"count":3},"card":{"idea":"Z = البروتونات، A = البروتونات + النيوترونات.","method":"النيوترونات = العلوي − السفلي، والإلكترونات في الذرة المتعادلة = السفلي.","formula":"$n = A - Z$","when":"أي سؤال يعطيك رمز الذرة أو العددين ويطلب أعداد الجسيمات.","mistake":"جمع العددين بدل طرحهما، أو الخلط بين العلوي والسفلي.","links":["chem.atom.atomic-mass","chem.atom.radioactivity"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('chem.atom.radioactivity', '{"minutes":7,"warm":{"id":"warm","level":"فهم","stem":"جسيم ألفا هو نواة هيليوم $^{4}_{2}\\text{He}$. إذا خرج من نواة، فكم ينقص عددها الذري؟","options":["$1$","$2$","$4$","لا ينقص"],"correct":1,"explanation":"جسيم ألفا يحمل بروتونين، فينقص العدد الذري $2$، وينقص العدد الكتلي $4$.","why":["ألفا فيه بروتونان لا بروتون واحد.","","$4$ هو النقص في العدد الكتلي.","خروج البروتونين ينقص العدد الذري."]},"discover":{"blocks":["بعض الأنوية **غير مستقرة**؛ والعامل الرئيس في الاستقرار **نسبة عدد النيوترونات إلى عدد البروتونات**. النواة غير المستقرة تفقد طاقة تلقائيًا بإصدار إشعاع: هذا هو **التحلل الإشعاعي**."],"after":"في المعادلة النووية يبقى مجموع الأعداد الكتلية (العلوية) ومجموع الأعداد الذرية (السفلية) متساويًا في الطرفين."},"cards":[{"title":"ألفا α","body":"نواة هيليوم $^{4}_{2}\\text{He}$، شحنتها **موجبة** $2+$.\n\nتنقص العدد الكتلي $4$ والعدد الذري $2$."},{"title":"بيتا β","body":"**إلكترون** سريع، شحنته سالبة $1-$، رمزه $^{0}_{-1}\\beta$.\n\nيتحول نيوترون إلى بروتون: **يزيد العدد الذري $1$** ولا يتغير العدد الكتلي."},{"title":"جاما γ","body":"إشعاع عالي الطاقة **بلا كتلة ولا شحنة**.\n\n**لا يغير** العدد الكتلي ولا العدد الذري."},{"title":"وزن المعادلة النووية","body":"$^{238}_{92}\\text{U}\\rightarrow ^{234}_{90}\\text{Th} + ^{4}_{2}\\text{He}$\n\nالعلوي: $238 = 234 + 4$، والسفلي: $92 = 90 + 2$."}],"example":{"question":"تحلل $^{226}_{88}\\text{Ra}$ بإصدار جسيم ألفا. ما النواة الناتجة؟","steps":[{"title":"العدد الكتلي","body":"$226 - 4 = 222$"},{"title":"العدد الذري","body":"$88 - 2 = 86$"},{"title":"الجواب","body":"$^{222}_{86}\\text{Rn}$ (العنصر ذو العدد الذري $86$ هو الرادون)."}]},"check":[{"id":"c1","level":"تذكر","stem":"الإشعاع الذي لا كتلة له ولا شحنة:","options":["ألفا","بيتا","جاما","البروتون"],"correct":2,"explanation":"جاما طاقة عالية بلا كتلة ولا شحنة.","why":["ألفا موجب وله كتلة.","بيتا سالب.","","البروتون موجب وله كتلة."]},{"id":"c2","level":"فهم","stem":"عند اضمحلال ألفا يصبح العددان الكتلي A والذري Z:","options":["$A+4$ و $Z+2$","$A-4$ و $Z-2$","$A-2$ و $Z-4$","لا يتغيران"],"correct":1,"explanation":"تخرج نواة $^{4}_{2}\\text{He}$ فينقص A بمقدار $4$ وZ بمقدار $2$.","why":["الجسيم يخرج فلا يزيد شيء.","","النقصان مقلوب.","هذا اضمحلال جاما."]},{"id":"c3","level":"فهم","stem":"اضمحلال بيتا يؤدي إلى:","options":["نقصان العدد الذري","زيادة العدد الذري","نقصان العدد الكتلي","لا يتغير شيء"],"correct":1,"explanation":"يتحول نيوترون إلى بروتون فيزيد العدد الذري $1$ ويبقى العدد الكتلي.","why":["يزيد ولا ينقص.","","العدد الكتلي لا يتغير.","العدد الذري يتغير."]}],"tahsili":{"count":3},"card":{"idea":"ألفا: A−4 وZ−2. بيتا: Z+1. جاما: لا تغيير.","method":"وازن المعادلة النووية: مجموع العلوي متساوٍ في الطرفين، ومجموع السفلي متساوٍ.","formula":"$^{A}_{Z}\\text{X}\\rightarrow ^{A-4}_{Z-2}\\text{Y} + ^{4}_{2}\\text{He}$","when":"أسئلة أنواع الإشعاع، وإيجاد النواة الناتجة، واستقرار الأنوية.","mistake":"جعل ألفا تزيد الأعداد، أو ظن أن بيتا تنقص العدد الذري.","links":["chem.atom.numbers"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('chem.atom.structure', '{"minutes":7,"warm":{"id":"warm","level":"فهم","stem":"ملعب كرة قدم يمثل ذرة، وكرة صغيرة في منتصفه تمثل النواة. ماذا يملأ بقية الملعب؟","options":["بروتونات","فراغ تتحرك فيه الإلكترونات","نيوترونات","مادة صلبة"],"correct":1,"explanation":"النواة صغيرة جدًا مقارنة بالذرة، ومعظم حجم الذرة فراغ تتحرك فيه الإلكترونات.","why":["البروتونات داخل النواة.","","النيوترونات داخل النواة.","معظم الذرة فراغ."]},"discover":{"blocks":["أطلق رذرفورد جسيمات **ألفا** الموجبة على صفيحة رقيقة جدًا من الذهب. توقع أن تمر كلها. لكن ما حدث: معظمها مرّ مستقيمًا، وقليل انحرف، وعدد قليل جدًا ارتد إلى الخلف."],"after":"مرور معظمها يعني أن **معظم حجم الذرة فراغ**. وارتداد قليل منها يعني وجود **كتلة صغيرة كثيفة موجبة في المركز**: النواة."},"cards":[{"title":"الإلكترون","body":"اكتشفه **طومسون** بدراسة **أشعة المهبط**، وهي جسيمات **سالبة**. نموذج طومسون: كرة موجبة الشحنة مغروس فيها إلكترونات سالبة."},{"title":"النواة","body":"اكتشفها **رذرفورد** بتجربة صفيحة الذهب وأشعة **ألفا**. النواة **موجبة**، صغيرة جدًا، وفيها **معظم كتلة الذرة**."},{"title":"مكونات الذرة","body":"**البروتون**: موجب، في النواة.\n\n**النيوترون**: متعادل، في النواة.\n\n**الإلكترون**: سالب، حول النواة، كتلته صغيرة جدًا."},{"title":"الذرة متعادلة","body":"لأن **عدد البروتونات = عدد الإلكترونات**، فمجموع شحناتها صفر."},{"title":"الذرة","body":"أصغر جزء من العنصر يحمل خواصه. ويمكن تصوير الذرات بـ**المجهر النفقي الماسح**."}],"example":{"question":"ما دلالة ارتداد عدد قليل من جسيمات ألفا في تجربة رذرفورد؟","steps":[{"title":"جسيمات ألفا موجبة وثقيلة نسبيًا","body":"لا يردها إلا شيء موجب وكثيف."},{"title":"لماذا القليل فقط؟","body":"لأن هذا الشيء صغير جدًا، فلا يصطدم به إلا القليل."},{"title":"الجواب","body":"وجود كتلة صغيرة كثيفة موجبة في مركز الذرة: النواة."}]},"check":[{"id":"c1","level":"تذكر","stem":"تتركز معظم كتلة الذرة في:","options":["الإلكترونات","الفراغ","النواة","الغلاف الخارجي"],"correct":2,"explanation":"البروتونات والنيوترونات في النواة، وكتلة الإلكترون صغيرة جدًا.","why":["كتلة الإلكترون صغيرة جدًا.","الفراغ لا كتلة له.","","الكتلة في المركز لا الخارج."]},{"id":"c2","level":"فهم","stem":"الذرة متعادلة كهربائيًا لأن:","options":["عدد البروتونات = عدد النيوترونات","عدد البروتونات = عدد الإلكترونات","النواة غير مشحونة","عدد الإلكترونات = عدد النيوترونات"],"correct":1,"explanation":"شحنة البروتون موجبة وشحنة الإلكترون سالبة ومقدارهما متساوٍ.","why":["النيوترون متعادل، فلا يوازن شيئًا.","","النواة موجبة.","النيوترون متعادل."]},{"id":"c3","level":"تذكر","stem":"الباحث الذي اكتشف الإلكترون:","options":["رذرفورد","طومسون","دالتون","شادويك"],"correct":1,"explanation":"اكتشف طومسون الإلكترون بدراسة أشعة المهبط.","why":["رذرفورد اكتشف النواة.","","دالتون صاحب النظرية الذرية.","شادويك اكتشف النيوترون."]}],"tahsili":{"count":3},"card":{"idea":"نواة صغيرة كثيفة موجبة (بروتونات ونيوترونات) حولها إلكترونات سالبة، ومعظم الذرة فراغ.","method":"طومسون ← الإلكترون وأشعة المهبط. رذرفورد ← ألفا والنواة. معظم الأشعة مرت ← فراغ. ارتد القليل ← نواة.","when":"أسئلة مكونات الذرة وتجربة رذرفورد ونماذج الذرة.","mistake":"القول إن النواة سالبة، أو إن معظم كتلة الذرة في الإلكترونات.","links":["chem.atom.numbers"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
 insert into public.foundation_lessons (concept_id, content) values ('chem.intro.branches', '{"minutes":6,"warm":{"id":"warm","level":"فهم","stem":"باحث يدرس العمليات الكيميائية التي تحدث داخل خلايا جسم الإنسان. في أي فرع من الكيمياء يعمل في رأيك؟","options":["الكيمياء الحيوية","الكيمياء البيئية","الكيمياء التحليلية","الكيمياء غير العضوية"],"correct":0,"explanation":"المخلوقات الحية وعملياتها مجال الكيمياء الحيوية.","why":["","البيئية تدرس المادة في البيئة كالتلوث.","التحليلية تحدد مكونات المواد.","غير العضوية تدرس في الغالب المواد التي لا تحتوي الكربون."]},"discover":{"blocks":["الكيمياء علم يدرس **المادة والتغيرات التي تطرأ عليها**. ولأن المادة في كل مكان، انقسمت الكيمياء إلى فروع. اربط كل فرع بكلمة مفتاحية واحدة، وستجيب عن معظم أسئلته."],"after":"الكلمة المفتاحية في السؤال تدلك على الفرع: «الكربون» عضوية، «المخلوقات الحية» حيوية، «التلوث والبيئة» بيئية، «مكونات المادة» تحليلية."},"cards":[{"title":"العضوية وغير العضوية","body":"**العضوية**: معظم المواد التي تحتوي على **الكربون**، ومنها البلاستيك والأدوية والوقود.\n\n**غير العضوية**: المواد التي لا تحتوي على الكربون في الغالب."},{"title":"الحيوية","body":"المادة والعمليات في **المخلوقات الحية**، كالتفاعلات داخل الخلية."},{"title":"البيئية","body":"المادة وتفاعلاتها في **البيئة**، ومنها دراسة التلوث وتحلل المخلفات."},{"title":"التحليلية","body":"مكونات المواد وتركيبها: **مِمَّ تتكون** المادة وكم فيها من كل مكوّن."},{"title":"الفيزيائية","body":"سلوك المادة وتغيراتها و**الطاقة** المصاحبة لها."},{"title":"كما يرد في التجميعات","body":"ترد في أسئلة التجميعات «الكيمياء الذرية» لدراسة تركيب الذرة والنظائر والروابط والتركيب الإلكتروني ونظريات تركيب المادة."}],"example":{"question":"فرع الكيمياء الذي يدرس تحلل مواد التغليف في البيئة:","steps":[{"title":"ابحث عن الكلمة المفتاحية","body":"«في البيئة»."},{"title":"اربطها بالفرع","body":"المادة وتفاعلاتها في البيئة مجال الكيمياء البيئية."},{"title":"الجواب","body":"الكيمياء البيئية."},{"title":"لا تنخدع","body":"مواد التغليف كثير منها بلاستيك (عضوي)، لكن السؤال عن تحللها في البيئة، فالمفتاح «البيئة»."}]},"check":[{"id":"c1","level":"تذكر","stem":"فرع الكيمياء الذي يدرس معظم المواد التي تحتوي على الكربون:","options":["الكيمياء غير العضوية","الكيمياء العضوية","الكيمياء التحليلية","الكيمياء الفيزيائية"],"correct":1,"explanation":"الكيمياء العضوية تدرس معظم المواد التي تحتوي على الكربون.","why":["غير العضوية للمواد التي لا تحتوي الكربون في الغالب.","","التحليلية تدرس مكونات المواد.","الفيزيائية تدرس سلوك المادة والطاقة."]},{"id":"c2","level":"تذكر","stem":"فرع الكيمياء الذي يدرس التلوث:","options":["الكيمياء البيئية","الكيمياء الحيوية","الكيمياء العضوية","الكيمياء التحليلية"],"correct":0,"explanation":"التلوث من تفاعلات المادة في البيئة، فهو مجال الكيمياء البيئية.","why":["","الحيوية للمخلوقات الحية.","العضوية لمركبات الكربون.","التحليلية لمكونات المواد."]},{"id":"c3","level":"فهم","stem":"صناعة البلاستيك من مجال الكيمياء:","options":["الحيوية","البيئية","العضوية","غير العضوية"],"correct":2,"explanation":"البلاستيك مركبات أساسها الكربون، فهي من مجال الكيمياء العضوية.","why":["البلاستيك ليس من عمليات المخلوقات الحية.","البيئية تدرس أثره في البيئة لا صناعته.","","البلاستيك يحتوي على الكربون."]}],"tahsili":{"count":3},"card":{"idea":"الكيمياء تدرس المادة وتغيراتها، ولكل فرع مجال محدد.","method":"ابحث في السؤال عن الكلمة المفتاحية: كربون ← عضوية، مخلوقات حية ← حيوية، بيئة وتلوث ← بيئية، مكونات ← تحليلية، طاقة ← فيزيائية.","when":"أسئلة «فرع الكيمياء الذي يدرس…».","mistake":"الخلط بين الحيوية والبيئية، أو بين العضوية والتحليلية.","links":["chem.intro.matter-mass"]}}'::jsonb)
 on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
   version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
@@ -493,6 +662,18 @@ on conflict (concept_id) do update set content = excluded.content, updated_at = 
   version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
 where public.foundation_lessons.content is distinct from excluded.content;
 insert into public.foundation_lessons (concept_id, content) values ('chem.mole.percent-composition', '{"minutes":5,"warm":{"id":"warm","level":"فهم","stem":"في صف $20$ طالبًا، يلبس $5$ منهم نظارات. ما نسبتهم المئوية؟","options":["$25\\%$","$20\\%$","$5\\%$","$75\\%$"],"correct":0,"explanation":"$\\dfrac{5}{20}\\times100 = 25\\%$. النسبة بالكتلة في المركب تُحسب بالطريقة نفسها.","why":["","هذا عدد طلاب الصف لا النسبة.","هذا عدد من يلبسون نظارات لا النسبة.","هذه نسبة من لا يلبسون نظارات."]},"discover":{"blocks":["يحلل الكيميائي مركبًا مجهولًا فيعرف كتلة كل عنصر فيه.","التركيب النسبي المئوي يصف المركب بنسبة كل عنصر من كتلته الكلية."]},"cards":[{"title":"الفكرة","body":"النسبة المئوية بالكتلة للعنصر = (كتلة العنصر ÷ كتلة المركب) × $100$"},{"title":"من الصيغة","body":"في مول واحد من المركب: كتلة العنصر = عدد ذراته × كتلته الذرية.\n\nفي الميثان $\\text{CH}_4$ ($\\text{C} = 12$، $\\text{H} = 1$): نسبة الهيدروجين $= \\dfrac{4}{16}\\times100 = 25\\%$"},{"title":"المجموع 100%","body":"مجموع نسب العناصر في المركب $100\\%$. إذا عرفت نسب كل العناصر إلا واحدًا، فاطرحها من $100\\%$."},{"title":"انتبه: الخطأ الشائع","body":"قسمة كتلة العنصر على كتلة عنصر آخر، بدل قسمتها على كتلة **المركب كله**."}],"example":{"question":"ما النسبة المئوية للمغنيسيوم في $\\text{MgO}$؟ ($\\text{Mg} = 24$، $\\text{O} = 16$)","steps":[{"title":"الخطوة 1: الكتلة المولية","body":"$M = 24 + 16 = 40\\,\\text{g/mol}$"},{"title":"الخطوة 2: كتلة المغنيسيوم في المول","body":"$24\\,\\text{g}$"},{"title":"الخطوة 3: النسبة","body":"$\\dfrac{24}{40}\\times100 = 60\\%$"},{"title":"تحقّق من المنطقية","body":"نسبة الأكسجين $\\dfrac{16}{40}\\times100 = 40\\%$، والمجموع $100\\%$ ✓"}]},"check":[{"id":"c1","level":"تطبيق","stem":"عينة كتلتها $50\\,\\text{g}$ فيها $20\\,\\text{g}$ من الكالسيوم. ما النسبة المئوية للكالسيوم؟","options":["$40\\%$","$60\\%$","$250\\%$","$20\\%$"],"correct":0,"explanation":"$\\dfrac{20}{50}\\times100 = 40\\%$","why":["","هذه نسبة بقية العناصر.","هذا قسمة $50\\div20$: القسمة مقلوبة.","هذه كتلة الكالسيوم لا نسبته."]},{"id":"c2","level":"فهم","stem":"عينتان نقيتان من الماء، كتلة الأولى $9\\,\\text{g}$ والثانية $90\\,\\text{g}$. ماذا تستنتج عن النسبة المئوية للهيدروجين فيهما؟","options":["متساوية في العينتين","في الثانية عشرة أضعاف الأولى","في الأولى عشرة أضعاف الثانية","لا يمكن المقارنة دون الكتلة المولية"],"correct":0,"explanation":"المركب النقي تركيبه ثابت (قانون النسب الثابتة)، فنسبة كل عنصر فيه لا تتغير بتغير كتلة العينة.","why":["","تزيد كتلة الهيدروجين عشرة أضعاف، لكن كتلة العينة تزيد أيضًا، فتبقى النسبة نفسها.","النسبة لا تتأثر بكتلة العينة.","النسبة ثابتة في المركب النقي مهما كانت كتلة العينة، فلا نحتاج إلى حساب."]},{"id":"c3","level":"تحليل","stem":"مركب فيه $40\\%$ كربون و $6.7\\%$ هيدروجين، والباقي أكسجين. ما النسبة المئوية للأكسجين؟","options":["$46.7\\%$","$53.3\\%$","$60\\%$","$33.3\\%$"],"correct":1,"explanation":"$100 - 40 - 6.7 = 53.3\\%$","why":["هذا مجموع نسبتي الكربون والهيدروجين.","","طُرحت نسبة الكربون فقط.","لا علاقة له بالمعطيات."]}],"tahsili":{"count":2},"card":{"idea":"نسبة العنصر = كتلته ÷ كتلة المركب × $100$.","method":"احسب الكتلة المولية، ثم كتلة العنصر في المول، ثم اقسم واضرب في $100$.","formula":"$\\%\\,\\text{H}(\\text{CH}_4) = \\dfrac{4}{16}\\times100 = 25\\%$","when":"عندما يسأل عن نسبة عنصر، أو يعطي نسبًا ويطلب الصيغة الأولية.","mistake":"القسمة على كتلة عنصر آخر بدل كتلة المركب.","links":["chem.mole.empirical-molecular"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('chem.reactions.aqueous', '{"minutes":5,"warm":{"id":"warm","level":"فهم","stem":"عند خبز العجين مع الخميرة ينتفخ. ما الغاز الذي يسبب ذلك؟","options":["$\\text{O}_2$","$\\text{CO}_2$","$\\text{H}_2$","$\\text{N}_2$"],"correct":1,"explanation":"الخميرة تفكك السكر وينتج غاز $\\text{CO}_2$ الذي يكوّن فقاعات تنفخ العجين.","why":["الأكسجين لا ينتج من الخميرة.","","الهيدروجين لا ينتج هنا.","النيتروجين لا ينتج هنا."]},"discover":{"blocks":["**المحلول المائي** مذيبه الماء. وكثير من التفاعلات تحدث في المحاليل المائية، وأغلبها **إحلال مزدوج**: تتبادل الأيونات المذابة شركاءها."],"after":"ويحدث التفاعل عندما يتكون أحد ثلاثة نواتج: **راسب** (مادة صلبة لا تذوب)، أو **ماء**، أو **غاز**."},"cards":[{"title":"نواتج تفاعلات المحاليل","body":"**راسب**: مادة صلبة غير ذائبة تتكون في المحلول.\n\n**ماء**: مثل تفاعل حمض مع قاعدة.\n\n**غاز**: مثل $\\text{CO}_2$ عند تفاعل حمض مع كربونات."},{"title":"في الجسم","body":"في الدم يتفاعل أيون $\\text{HCO}_3^{-}$ مع أيون $\\text{H}^{+}$ فينتج $\\text{H}_2\\text{O}$ و $\\text{CO}_2$ الذي يخرج من الرئتين مع الزفير."},{"title":"انتبه","body":"أكثر التفاعلات في المحاليل المائية إحلال مزدوج، لا تكوين ولا تفكك."}],"example":{"question":"ما الناتج الذي يجعل التفاعل $\\text{NaOH} + \\text{HCl} \\rightarrow \\text{NaCl} + \\text{H}_2\\text{O}$ يحدث في المحلول المائي؟","steps":[{"title":"نوع التفاعل","body":"مركبان تبادلا الأيونات: إحلال مزدوج."},{"title":"النواتج","body":"$\\text{NaCl}$ يبقى ذائبًا، و $\\text{H}_2\\text{O}$ ماء."},{"title":"الجواب","body":"تكوّن الماء."}]},"check":[{"id":"c1","level":"فهم","stem":"نوع التفاعلات الذي يحدث بكثرة في المحاليل المائية:","options":["التكوين","التفكك","الإحلال المزدوج","الاحتراق"],"correct":2,"explanation":"الأيونات المذابة تتبادل شركاءها: إحلال مزدوج.","why":["التكوين ليس الأكثر في المحاليل.","التفكك ليس الأكثر في المحاليل.","","الاحتراق مع الأكسجين لا في المحاليل."]},{"id":"c2","level":"تذكر","stem":"أي الآتي ليس من نواتج تفاعلات الإحلال المزدوج في المحاليل المائية؟","options":["راسب","ماء","غاز","عنصر فلزي حر"],"correct":3,"explanation":"نواتج الإحلال المزدوج: راسب أو ماء أو غاز. أما العنصر الحر فيظهر في الإحلال البسيط.","why":["الراسب من نواتجه.","الماء من نواتجه.","الغاز من نواتجه.",""]}],"tahsili":{"count":2},"card":{"idea":"تفاعلات المحاليل المائية غالبًا إحلال مزدوج، وتنتج راسبًا أو ماءً أو غازًا.","method":"ابحث في النواتج عن: صلب لا يذوب، أو ماء، أو غاز.","when":"أسئلة التفاعلات في المحاليل المائية وأمثلتها اليومية.","mistake":"عدّ تفاعلات المحاليل تكوينًا أو تفككًا.","links":["chem.reactions.types"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('chem.reactions.balancing', '{"minutes":7,"warm":{"id":"warm","level":"فهم","stem":"في المعادلة $\\text{H}_2 + \\text{O}_2 \\rightarrow \\text{H}_2\\text{O}$، كم ذرة أكسجين في كل طرف؟","options":["$2$ و $2$","$2$ و $1$","$1$ و $1$","$1$ و $2$"],"correct":1,"explanation":"في اليسار ذرتا أكسجين وفي اليمين ذرة واحدة: المعادلة غير موزونة، وتخالف قانون حفظ الكتلة.","why":["$\\text{H}_2\\text{O}$ فيه ذرة أكسجين واحدة.","","$\\text{O}_2$ فيه ذرتان.","العددان مقلوبان."]},"discover":{"blocks":["الألومنيوم والبروم يكوّنان $\\text{AlBr}_3$. اضغط «تفاعل» ولاحظ كم جزيء $\\text{Br}_2$ يلزم في كل مرة."],"sim":{"type":"particles","reactants":[{"f":"\\text{Al}","n":4,"coef":2},{"f":"\\text{Br}_2","n":6,"coef":3}],"product":{"f":"\\text{AlBr}_3","coef":2}},"after":"كل ذرتي $\\text{Al}$ تحتاجان $3$ جزيئات $\\text{Br}_2$ (أي $6$ ذرات بروم) لتكوين جزيئين $\\text{AlBr}_3$: $2\\text{Al} + 3\\text{Br}_2 \\rightarrow 2\\text{AlBr}_3$"},"cards":[{"title":"التفاعل الكيميائي","body":"عملية يُعاد فيها **ترتيب ذرات** مادة أو أكثر لإنتاج مواد جديدة."},{"title":"المعادلة الموزونة","body":"عدد ذرات كل عنصر **متساوٍ في الطرفين**، فتحقق قانون حفظ الكتلة."},{"title":"كيف توزن؟","body":"غيّر **المعاملات** (الأرقام أمام الصيغ) فقط.\n\n**لا تغيّر** الأرقام السفلية داخل الصيغة، لأنها تغيّر المادة نفسها."},{"title":"خطوات سريعة","body":"ابدأ بالعنصر الذي يظهر في مادة واحدة في كل طرف، واترك الأكسجين والهيدروجين للنهاية، ثم اكتب المعاملات بأبسط نسبة."},{"title":"انتبه: الخطأ الشائع","body":"كتابة $\\text{H}_2\\text{O}_2$ بدل $2\\text{H}_2\\text{O}$ لوزن الأكسجين: هذا غيّر الماء إلى مادة أخرى."}],"example":{"question":"زن المعادلة: $\\text{N}_2 + \\text{H}_2 \\rightarrow \\text{NH}_3$","steps":[{"title":"النيتروجين","body":"ذرتان يسارًا، فنضع $2$ أمام $\\text{NH}_3$: $\\text{N}_2 + \\text{H}_2 \\rightarrow 2\\text{NH}_3$"},{"title":"الهيدروجين","body":"يمينًا $2\\times3 = 6$ ذرات، فنضع $3$ أمام $\\text{H}_2$."},{"title":"المعادلة الموزونة","body":"$\\text{N}_2 + 3\\text{H}_2 \\rightarrow 2\\text{NH}_3$"},{"title":"تحقّق","body":"N: $2 = 2$، H: $6 = 6$ ✓"}]},"check":[{"id":"c1","level":"تذكر","stem":"العملية التي يُعاد فيها ترتيب ذرات مادة أو أكثر لإنتاج مواد جديدة:","options":["الذوبان","التفاعل الكيميائي","التبخر","الترشيح"],"correct":1,"explanation":"التفاعل الكيميائي إعادة ترتيب للذرات لتكوين مواد جديدة.","why":["الذوبان تغير فيزيائي.","","التبخر تغير حالة.","الترشيح طريقة فصل."]},{"id":"c2","level":"فهم","stem":"عند وزن معادلة كيميائية يُسمح بتغيير:","options":["الأرقام السفلية في الصيغ","المعاملات أمام الصيغ","رموز العناصر","نوع النواتج"],"correct":1,"explanation":"المعاملات فقط؛ تغيير الأرقام السفلية يغير المادة نفسها.","why":["هذا يغير المادة.","","هذا يغير العنصر.","النواتج يحددها التفاعل."]},{"id":"c3","level":"تطبيق","stem":"ما المعامل x في $\\text{CH}_4 + x\\text{O}_2 \\rightarrow \\text{CO}_2 + 2\\text{H}_2\\text{O}$؟","options":["$1$","$2$","$3$","$4$"],"correct":1,"explanation":"الأكسجين يمينًا: $2 + 2 = 4$ ذرات، أي $2$ جزيء $\\text{O}_2$.","why":["يعطي ذرتي أكسجين فقط يسارًا.","","يعطي $6$ ذرات، والمطلوب $4$.","يعطي $8$ ذرات."]}],"tahsili":{"count":3},"card":{"idea":"المعادلة الموزونة: ذرات كل عنصر متساوية في الطرفين.","method":"غيّر المعاملات فقط، وابدأ بالعناصر غير الأكسجين والهيدروجين، ثم تحقّق بعدّ الذرات.","when":"أسئلة وزن المعادلات، وإيجاد معامل أو ناتج ناقص.","mistake":"تغيير الأرقام السفلية، أو نسيان ضرب المعامل في الرقم السفلي عند العد.","links":["chem.reactions.types","chem.stoich.mole-ratio"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('chem.reactions.types', '{"minutes":8,"warm":{"id":"warm","level":"فهم","stem":"في $2\\text{Na} + \\text{Cl}_2 \\rightarrow 2\\text{NaCl}$، كم مادة ناتجة؟","options":["واحدة","اثنتان","ثلاث","لا شيء"],"correct":0,"explanation":"ناتج واحد فقط هو $\\text{NaCl}$؛ وعندما تتحد مادتان أو أكثر في ناتج واحد يسمى التفاعل تكوينًا.","why":["","المعامل $2$ عدد الجزيئات، لا عدد المواد.","في اليمين صيغة واحدة.","$\\text{NaCl}$ ناتج."]},"discover":{"blocks":["انظر إلى **عدد المواد وشكلها** في كل طرف، وستعرف نوع التفاعل:\n\nكثير ← واحد: تكوين.\n\nواحد ← كثير: تفكك.\n\nعنصر + مركب ← عنصر + مركب: إحلال بسيط.\n\nمركب + مركب ← مركب + مركب: إحلال مزدوج.\n\nمادة + أكسجين مع حرارة وضوء: احتراق."],"after":"الصيغ العامة: تكوين $\\text{A} + \\text{B} \\rightarrow \\text{AB}$، تفكك $\\text{AB} \\rightarrow \\text{A} + \\text{B}$، إحلال بسيط $\\text{A} + \\text{BX} \\rightarrow \\text{AX} + \\text{B}$، إحلال مزدوج $\\text{AX} + \\text{BY} \\rightarrow \\text{AY} + \\text{BX}$."},"cards":[{"title":"التكوين","body":"مادتان أو أكثر تتحد لتكوين **ناتج واحد**.\n\n$\\text{Mg} + \\text{Cl}_2 \\rightarrow \\text{MgCl}_2$"},{"title":"الاحتراق","body":"تتحد المادة مع **الأكسجين** وتنطلق طاقة حرارية وضوئية.\n\n$\\text{CH}_4 + 2\\text{O}_2 \\rightarrow \\text{CO}_2 + 2\\text{H}_2\\text{O}$\n\nوتكوين $\\text{CO}_2$ من $\\text{C}$ و $\\text{O}_2$ احتراق وتكوين معًا."},{"title":"التفكك","body":"**مادة واحدة** تتفكك إلى مادتين أو أكثر.\n\n$\\text{CaCO}_3 \\rightarrow \\text{CaO} + \\text{CO}_2$\n\nومنه التحليل الكهربائي لمصهور ملح."},{"title":"الإحلال البسيط","body":"عنصر يحل محل عنصر آخر في مركب: $\\text{A} + \\text{BX} \\rightarrow \\text{AX} + \\text{B}$.\n\nلا يحدث إلا إذا كان العنصر الحر **أنشط**. في الهالوجينات: الفلور أنشط من الكلور، والكلور أنشط من البروم، والبروم أنشط من اليود."},{"title":"الإحلال المزدوج","body":"تبادل الأيونات بين مركبين: $\\text{AX} + \\text{BY} \\rightarrow \\text{AY} + \\text{BX}$.\n\nمثل: $\\text{NaOH} + \\text{HCl} \\rightarrow \\text{NaCl} + \\text{H}_2\\text{O}$"}],"example":{"question":"ما نوع التفاعل $\\text{Ni} + \\text{CuCl}_2 \\rightarrow \\text{Cu} + \\text{NiCl}_2$؟","steps":[{"title":"انظر إلى المتفاعلات","body":"عنصر حر ($\\text{Ni}$) ومركب ($\\text{CuCl}_2$)."},{"title":"انظر إلى النواتج","body":"عنصر حر ($\\text{Cu}$) ومركب ($\\text{NiCl}_2$)."},{"title":"الجواب","body":"النيكل حل محل النحاس: إحلال بسيط."}]},"check":[{"id":"c1","level":"تذكر","stem":"تفاعل مادة واحدة ينتج عنه مادتان أو أكثر:","options":["تكوين","تفكك","احتراق","إحلال بسيط"],"correct":1,"explanation":"مادة واحدة ← عدة مواد: تفكك.","why":["التكوين عكسه.","","الاحتراق مع الأكسجين.","الإحلال البسيط عنصر ومركب."]},{"id":"c2","level":"فهم","stem":"ما نوع التفاعل $\\text{AX} + \\text{BY} \\rightarrow \\text{AY} + \\text{BX}$؟","options":["تكوين","تفكك","إحلال بسيط","إحلال مزدوج"],"correct":3,"explanation":"مركبان تبادلا الأجزاء: إحلال مزدوج.","why":["الناتج ليس مادة واحدة.","المتفاعل ليس مادة واحدة.","لا يوجد عنصر حر.",""]},{"id":"c3","level":"تحليل","stem":"لماذا لا يحدث التفاعل $\\text{Br}_2 + \\text{NaF} \\rightarrow$ ؟","options":["لأن البروم سائل","لأن الفلور أنشط من البروم","لأن البروم أنشط من الفلور","لأن $\\text{NaF}$ لا يذوب"],"correct":1,"explanation":"الإحلال البسيط يحتاج عنصرًا أنشط من الذي سيحل محله، والبروم أقل نشاطًا من الفلور.","why":["الحالة ليست السبب.","","العكس هو الصحيح.","ليس هذا سبب عدم الإحلال."]}],"tahsili":{"count":4},"card":{"idea":"نوع التفاعل يُعرف من عدد المواد وشكلها في الطرفين.","method":"كثير←واحد تكوين، واحد←كثير تفكك، عنصر+مركب إحلال بسيط، مركب+مركب إحلال مزدوج، أكسجين+حرارة احتراق.","when":"أسئلة «ما نوع التفاعل»، وإكمال تفاعل إحلال، وحدوث الإحلال من عدمه.","mistake":"الخلط بين التكوين والتفكك، أو نسيان أن الإحلال البسيط يحتاج عنصرًا أنشط.","links":["chem.reactions.aqueous","chem.reactions.balancing"]}}'::jsonb)
 on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
   version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
 where public.foundation_lessons.content is distinct from excluded.content;
