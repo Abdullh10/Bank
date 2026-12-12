@@ -101,3 +101,20 @@ test('التحصيلي يركز على المفاهيم: سؤال تذكر أو 
   const errs = checkLesson(l, ids).join('\n');
   for (const re of [/بلا سؤال مفاهيمي/, /أكثر من سؤال مهارات عليا/, /محرف تحكم/]) assert.match(errs, re);
 });
+
+test('كل صيغة في دروس التأسيس تُعرض في KaTeX بالنسخة التي يستعملها الموقع دون خطأ', async () => {
+  const { default: katex } = await import('katex');
+  const { tokenize, normTex } = await import('../public/math.js');
+  const bad = [];
+  for (const { file: cid, lesson: les } of loadLessons()) {
+    const walk = o => {
+      if (typeof o === 'string') {
+        for (const t of tokenize(o)) if (t.math) {
+          try { katex.renderToString(normTex(t.v), { throwOnError: true, strict: 'ignore' }); } catch (e) { bad.push(`${cid}: $${t.v}$`); }
+        }
+      } else if (o && typeof o === 'object') Object.values(o).forEach(walk);
+    };
+    walk(les);
+  }
+  assert.deepEqual(bad, []);
+});

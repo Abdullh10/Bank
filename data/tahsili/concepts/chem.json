@@ -1104,6 +1104,109 @@
    "verified": false
   },
   {
+   "id": "chem.gaslaws.temperature",
+   "scope": "core",
+   "title": "مقياس كلفن والصفر المطلق",
+   "summary": "قوانين الغازات تستعمل درجة الحرارة المطلقة بالكلفن، وهي درجة سيليزيوس مضافًا إليها $273$، والصفر المطلق أقل درجة حرارة ممكنة ويساوي $-273^{\\circ}\\text{C}$.",
+   "books": [
+    "chem2-1:7-1"
+   ],
+   "tahsili": [
+    "26:1"
+   ],
+   "prereqs": [
+    "chem.gases.kinetic"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.gaslaws.boyle",
+   "scope": "core",
+   "title": "قانون بويل",
+   "summary": "عند ثبوت درجة الحرارة وكمية الغاز يتناسب حجم الغاز عكسيًا مع ضغطه: $P_1V_1 = P_2V_2$.",
+   "books": [
+    "chem2-1:7-1"
+   ],
+   "tahsili": [
+    "26:2"
+   ],
+   "prereqs": [
+    "chem.gases.pressure"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.gaslaws.charles",
+   "scope": "core",
+   "title": "قانون شارل",
+   "summary": "عند ثبوت الضغط وكمية الغاز يتناسب حجم الغاز طرديًا مع درجة حرارته بالكلفن: $\\dfrac{V_1}{T_1} = \\dfrac{V_2}{T_2}$.",
+   "books": [
+    "chem2-1:7-1"
+   ],
+   "tahsili": [
+    "26:3"
+   ],
+   "prereqs": [
+    "chem.gaslaws.temperature"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.gaslaws.gay-lussac",
+   "scope": "core",
+   "title": "قانون جاي لوساك",
+   "summary": "عند ثبوت الحجم وكمية الغاز يتناسب ضغط الغاز طرديًا مع درجة حرارته بالكلفن: $\\dfrac{P_1}{T_1} = \\dfrac{P_2}{T_2}$.",
+   "books": [
+    "chem2-1:7-1"
+   ],
+   "tahsili": [
+    "26:4"
+   ],
+   "prereqs": [
+    "chem.gaslaws.temperature",
+    "chem.gases.pressure"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.gaslaws.combined-ideal",
+   "scope": "core",
+   "title": "القانون العام للغازات وقانون الغاز المثالي",
+   "summary": "القانون العام يجمع قوانين بويل وشارل وجاي لوساك: $\\dfrac{P_1V_1}{T_1} = \\dfrac{P_2V_2}{T_2}$، وقانون الغاز المثالي $PV = nRT$ يضيف عدد المولات، والغاز الحقيقي يقترب من المثالي عند ضغط منخفض ودرجة حرارة مرتفعة.",
+   "books": [
+    "chem2-1:7-1",
+    "chem2-1:7-2"
+   ],
+   "tahsili": [
+    "26:5"
+   ],
+   "prereqs": [
+    "chem.gaslaws.boyle",
+    "chem.gaslaws.charles",
+    "chem.gaslaws.gay-lussac",
+    "chem.mole.mole"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.gaslaws.avogadro",
+   "scope": "core",
+   "title": "مبدأ أفوجادرو وحسابات حجوم الغازات",
+   "summary": "الحجوم المتساوية من الغازات عند الضغط ودرجة الحرارة نفسيهما تحوي العدد نفسه من الجسيمات، فالمول من أي غاز يشغل $22.4\\,\\text{L}$ في الظروف المعيارية، ونسب حجوم الغازات في التفاعل هي نسب معاملاتها.",
+   "books": [
+    "chem2-1:7-2",
+    "chem2-1:7-3"
+   ],
+   "tahsili": [
+    "26:6"
+   ],
+   "prereqs": [
+    "chem.gaslaws.combined-ideal",
+    "chem.stoich.mole-ratio"
+   ],
+   "verified": false
+  },
+  {
    "id": "chem.redox.balancing",
    "scope": "stub",
    "title": "وزن معادلات الأكسدة والاختزال",
