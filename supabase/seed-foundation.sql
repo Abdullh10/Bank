@@ -131,47 +131,67 @@ values ('chem.electrons.valence-lewis', 2, 'إلكترونات التكافؤ و
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('chem.mole.mole', 2, 'المول وعدد أفوجادرو', 'المول وحدة لعد الجسيمات، والمول الواحد يحتوي على $6.02\times10^{23}$ جسيم.', 'core', array['chem1:5-1']::text[], array['5:1', '5:2']::text[], 33)
+values ('chem.periodic.table', 2, 'تطور الجدول الدوري الحديث وتركيبه', 'رُتبت العناصر في الجدول الدوري الحديث حسب العدد الذري في $7$ دورات و $18$ مجموعة، منها العناصر الممثلة والانتقالية.', 'core', array['chem2-1:2-1']::text[], array['8:1']::text[], 33)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('chem.mole.molar-mass', 2, 'الكتلة المولية والتحويل بين الكتلة والمولات', 'الكتلة المولية كتلة مول واحد من المادة بوحدة $\text{g/mol}$، وتُستعمل للتحويل بين الكتلة وعدد المولات.', 'core', array['chem1:5-2']::text[], array['5:3']::text[], 34)
+values ('chem.periodic.families', 2, 'الفلزات واللافلزات وأشباه الفلزات وعائلات العناصر', 'الفلزات يسار الجدول وتفقد إلكتروناتها بسهولة، واللافلزات أعلى يمينه، والغازات النبيلة خاملة، ولكل مجموعة رئيسة اسم خاص.', 'core', array['chem2-1:2-1']::text[], array['8:2']::text[], 34)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('chem.mole.compound-moles', 2, 'مولات المركبات', 'الكتلة المولية للمركب، وعدد مولات كل عنصر في مول واحد من المركب.', 'core', array['chem1:5-3']::text[], array['5:3']::text[], 35)
+values ('chem.periodic.classification', 2, 'تصنيف العناصر حسب توزيعها الإلكتروني', 'رقم الدورة هو أعلى مستوى طاقة مشغول، والمجموعة تتحدد من إلكترونات التكافؤ، والفئة من المستوى الثانوي الأخير: s أو p أو d أو f.', 'core', array['chem2-1:2-2']::text[], array['9:1']::text[], 35)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('chem.mole.percent-composition', 2, 'التركيب النسبي المئوي', 'النسبة المئوية بالكتلة لكل عنصر في المركب.', 'core', array['chem1:5-4', 'chem2-1:5-1']::text[], array['5:8']::text[], 36)
+values ('chem.periodic.atomic-radius', 2, 'نصف القطر الذري والأيوني', 'يقل نصف القطر الذري عبر الدورة لزيادة شحنة النواة، ويزداد نزولًا في المجموعة لزيادة مستويات الطاقة.', 'core', array['chem2-1:2-3']::text[], array['9:2']::text[], 36)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('chem.mole.empirical-molecular', 2, 'الصيغة الأولية والصيغة الجزيئية', 'الصيغة الأولية أبسط نسبة عددية صحيحة بين الذرات، والجزيئية عدد صحيح من مضاعفاتها.', 'core', array['chem1:5-4', 'chem2-1:5-1']::text[], array['5:5']::text[], 37)
+values ('chem.periodic.ionization-electronegativity', 2, 'طاقة التأين والكهروسالبية وقاعدة الثمانية', 'طاقة التأين والكهروسالبية تزدادان عبر الدورة وتقلان نزولًا في المجموعة، والفلور أعلى العناصر كهروسالبية، والذرات تميل إلى التركيب الثماني.', 'core', array['chem2-1:2-3']::text[], array['9:3', '9:4']::text[], 37)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('chem.mole.hydrates', 2, 'صيغ الأملاح المائية', 'تحديد عدد جزيئات ماء التبلور من نسبة مولات الماء إلى مولات الملح اللامائي.', 'core', array['chem1:5-5', 'chem2-1:5-2']::text[], array['5:9']::text[], 38)
+values ('chem.mole.mole', 2, 'المول وعدد أفوجادرو', 'المول وحدة لعد الجسيمات، والمول الواحد يحتوي على $6.02\times10^{23}$ جسيم.', 'core', array['chem1:5-1']::text[], array['5:1', '5:2']::text[], 38)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('chem.stoich.mole-ratio', 2, 'النسبة المولية', 'النسبة بين مولات أي مادتين في معادلة موزونة، وتؤخذ من المعاملات.', 'core', array['chem2-1:5-3']::text[], array['5:10']::text[], 39)
+values ('chem.mole.molar-mass', 2, 'الكتلة المولية والتحويل بين الكتلة والمولات', 'الكتلة المولية كتلة مول واحد من المادة بوحدة $\text{g/mol}$، وتُستعمل للتحويل بين الكتلة وعدد المولات.', 'core', array['chem1:5-2']::text[], array['5:3']::text[], 39)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('chem.stoich.equation-calcs', 2, 'حسابات المعادلات الكيميائية', 'التحويل من مولات أو كتلة مادة إلى مولات أو كتلة مادة أخرى في التفاعل عبر النسبة المولية.', 'core', array['chem2-1:5-4']::text[], array['5:4']::text[], 40)
+values ('chem.mole.compound-moles', 2, 'مولات المركبات', 'الكتلة المولية للمركب، وعدد مولات كل عنصر في مول واحد من المركب.', 'core', array['chem1:5-3']::text[], array['5:3']::text[], 40)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('chem.stoich.limiting', 2, 'المادة المحددة للتفاعل والمادة الفائضة', 'المادة المحددة تنفد أولًا وتحدد كمية الناتج، وما يتبقى من غيرها هو المادة الفائضة.', 'core', array['chem2-1:5-5']::text[], array['5:6']::text[], 41)
+values ('chem.mole.percent-composition', 2, 'التركيب النسبي المئوي', 'النسبة المئوية بالكتلة لكل عنصر في المركب.', 'core', array['chem1:5-4', 'chem2-1:5-1']::text[], array['5:8']::text[], 41)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('chem.stoich.yield', 2, 'المردود النظري والفعلي ونسبة المردود المئوية', 'المردود النظري يُحسب من المادة المحددة، ونسبة المردود المئوية $= \dfrac{\text{الفعلي}}{\text{النظري}}\times100$.', 'core', array['chem2-1:5-6']::text[], array['5:7']::text[], 42)
+values ('chem.mole.empirical-molecular', 2, 'الصيغة الأولية والصيغة الجزيئية', 'الصيغة الأولية أبسط نسبة عددية صحيحة بين الذرات، والجزيئية عدد صحيح من مضاعفاتها.', 'core', array['chem1:5-4', 'chem2-1:5-1']::text[], array['5:5']::text[], 42)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('chem.redox.balancing', 2, 'وزن معادلات الأكسدة والاختزال', null, 'stub', array['chem3:3-2']::text[], array['4:3']::text[], 43)
+values ('chem.mole.hydrates', 2, 'صيغ الأملاح المائية', 'تحديد عدد جزيئات ماء التبلور من نسبة مولات الماء إلى مولات الملح اللامائي.', 'core', array['chem1:5-5', 'chem2-1:5-2']::text[], array['5:9']::text[], 43)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('chem.stoich.mole-ratio', 2, 'النسبة المولية', 'النسبة بين مولات أي مادتين في معادلة موزونة، وتؤخذ من المعاملات.', 'core', array['chem2-1:5-3']::text[], array['5:10']::text[], 44)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('chem.stoich.equation-calcs', 2, 'حسابات المعادلات الكيميائية', 'التحويل من مولات أو كتلة مادة إلى مولات أو كتلة مادة أخرى في التفاعل عبر النسبة المولية.', 'core', array['chem2-1:5-4']::text[], array['5:4']::text[], 45)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('chem.stoich.limiting', 2, 'المادة المحددة للتفاعل والمادة الفائضة', 'المادة المحددة تنفد أولًا وتحدد كمية الناتج، وما يتبقى من غيرها هو المادة الفائضة.', 'core', array['chem2-1:5-5']::text[], array['5:6']::text[], 46)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('chem.stoich.yield', 2, 'المردود النظري والفعلي ونسبة المردود المئوية', 'المردود النظري يُحسب من المادة المحددة، ونسبة المردود المئوية $= \dfrac{\text{الفعلي}}{\text{النظري}}\times100$.', 'core', array['chem2-1:5-6']::text[], array['5:7']::text[], 47)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('chem.redox.balancing', 2, 'وزن معادلات الأكسدة والاختزال', null, 'stub', array['chem3:3-2']::text[], array['4:3']::text[], 48)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 
@@ -210,6 +230,12 @@ insert into public.foundation_prereqs (concept_id, prereq_id) values
 ('chem.electrons.configuration', 'chem.electrons.configuration-rules'),
 ('chem.electrons.configuration', 'chem.atom.numbers'),
 ('chem.electrons.valence-lewis', 'chem.electrons.configuration'),
+('chem.periodic.table', 'chem.atom.numbers'),
+('chem.periodic.families', 'chem.periodic.table'),
+('chem.periodic.classification', 'chem.periodic.table'),
+('chem.periodic.classification', 'chem.electrons.valence-lewis'),
+('chem.periodic.atomic-radius', 'chem.periodic.classification'),
+('chem.periodic.ionization-electronegativity', 'chem.periodic.atomic-radius'),
 ('chem.mole.molar-mass', 'chem.mole.mole'),
 ('chem.mole.molar-mass', 'chem.atom.atomic-mass'),
 ('chem.mole.compound-moles', 'chem.mole.molar-mass'),
@@ -728,6 +754,124 @@ select q.id, v.concept, v.prim from (values
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
+delete from public.question_concepts qc using public.questions q where q.id = qc.question_id and q.objective_id in (5020801, 5020802);
+insert into public.question_concepts (question_id, concept_id, is_primary)
+select q.id, v.concept, v.prim from (values
+(5020801, 1, 'chem.periodic.table', true),
+(5020801, 2, 'chem.periodic.table', true),
+(5020801, 3, 'chem.periodic.table', true),
+(5020801, 4, 'chem.periodic.table', true),
+(5020801, 5, 'chem.periodic.table', true),
+(5020801, 6, 'chem.periodic.table', true),
+(5020801, 6, 'chem.periodic.classification', false),
+(5020801, 7, 'chem.periodic.table', true),
+(5020801, 7, 'chem.periodic.classification', false),
+(5020801, 8, 'chem.periodic.table', true),
+(5020801, 9, 'chem.periodic.table', true),
+(5020801, 10, 'chem.periodic.table', true),
+(5020801, 11, 'chem.periodic.table', true),
+(5020802, 1, 'chem.periodic.families', true),
+(5020802, 2, 'chem.periodic.families', true),
+(5020802, 2, 'chem.periodic.table', false),
+(5020802, 3, 'chem.periodic.families', true),
+(5020802, 4, 'chem.periodic.families', true),
+(5020802, 5, 'chem.periodic.families', true),
+(5020802, 6, 'chem.periodic.families', true),
+(5020802, 7, 'chem.periodic.families', true),
+(5020802, 7, 'chem.periodic.table', false),
+(5020802, 8, 'chem.periodic.families', true),
+(5020802, 9, 'chem.periodic.families', true),
+(5020802, 10, 'chem.periodic.families', true),
+(5020802, 11, 'chem.periodic.families', true),
+(5020802, 12, 'chem.periodic.table', true),
+(5020802, 12, 'chem.periodic.classification', false),
+(5020802, 13, 'chem.periodic.families', true),
+(5020802, 14, 'chem.periodic.families', true),
+(5020802, 15, 'chem.periodic.families', true),
+(5020802, 16, 'chem.periodic.table', true),
+(5020802, 17, 'chem.periodic.table', true),
+(5020802, 17, 'chem.periodic.classification', false),
+(5020802, 18, 'chem.periodic.families', true)
+) as v(obj, num, concept, prim)
+join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
+on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
+delete from public.question_concepts qc using public.questions q where q.id = qc.question_id and q.objective_id in (5020901, 5020902, 5020903, 5020904);
+insert into public.question_concepts (question_id, concept_id, is_primary)
+select q.id, v.concept, v.prim from (values
+(5020901, 1, 'chem.periodic.classification', true),
+(5020901, 2, 'chem.periodic.classification', true),
+(5020901, 3, 'chem.periodic.classification', true),
+(5020901, 4, 'chem.periodic.classification', true),
+(5020901, 5, 'chem.periodic.classification', true),
+(5020901, 6, 'chem.periodic.classification', true),
+(5020901, 7, 'chem.periodic.classification', true),
+(5020901, 8, 'chem.periodic.classification', true),
+(5020901, 9, 'chem.periodic.classification', true),
+(5020901, 10, 'chem.periodic.classification', true),
+(5020901, 11, 'chem.periodic.classification', true),
+(5020901, 12, 'chem.periodic.classification', true),
+(5020901, 13, 'chem.periodic.classification', true),
+(5020901, 14, 'chem.periodic.classification', true),
+(5020901, 15, 'chem.periodic.classification', true),
+(5020901, 16, 'chem.periodic.classification', true),
+(5020901, 17, 'chem.periodic.table', true),
+(5020901, 18, 'chem.periodic.classification', true),
+(5020901, 19, 'chem.periodic.classification', true),
+(5020901, 20, 'chem.periodic.classification', true),
+(5020901, 21, 'chem.periodic.classification', true),
+(5020901, 22, 'chem.periodic.classification', true),
+(5020901, 23, 'chem.periodic.classification', true),
+(5020901, 24, 'chem.periodic.classification', true),
+(5020901, 25, 'chem.periodic.classification', true),
+(5020901, 26, 'chem.periodic.classification', true),
+(5020901, 27, 'chem.periodic.classification', true),
+(5020901, 28, 'chem.periodic.classification', true),
+(5020901, 29, 'chem.periodic.classification', true),
+(5020901, 30, 'chem.periodic.classification', true),
+(5020902, 1, 'chem.periodic.atomic-radius', true),
+(5020902, 2, 'chem.periodic.atomic-radius', true),
+(5020902, 3, 'chem.periodic.atomic-radius', true),
+(5020902, 4, 'chem.periodic.atomic-radius', true),
+(5020902, 5, 'chem.periodic.atomic-radius', true),
+(5020902, 6, 'chem.periodic.atomic-radius', true),
+(5020902, 7, 'chem.periodic.atomic-radius', true),
+(5020902, 8, 'chem.periodic.atomic-radius', true),
+(5020903, 1, 'chem.periodic.ionization-electronegativity', true),
+(5020903, 2, 'chem.periodic.ionization-electronegativity', true),
+(5020903, 3, 'chem.periodic.ionization-electronegativity', true),
+(5020903, 4, 'chem.periodic.ionization-electronegativity', true),
+(5020903, 5, 'chem.periodic.ionization-electronegativity', true),
+(5020903, 6, 'chem.periodic.ionization-electronegativity', true),
+(5020903, 7, 'chem.periodic.ionization-electronegativity', true),
+(5020903, 8, 'chem.periodic.ionization-electronegativity', true),
+(5020903, 9, 'chem.periodic.ionization-electronegativity', true),
+(5020903, 10, 'chem.periodic.ionization-electronegativity', true),
+(5020903, 11, 'chem.periodic.ionization-electronegativity', true),
+(5020903, 12, 'chem.periodic.ionization-electronegativity', true),
+(5020903, 13, 'chem.periodic.ionization-electronegativity', true),
+(5020903, 14, 'chem.periodic.ionization-electronegativity', true),
+(5020903, 15, 'chem.periodic.ionization-electronegativity', true),
+(5020903, 16, 'chem.periodic.ionization-electronegativity', true),
+(5020903, 17, 'chem.periodic.ionization-electronegativity', true),
+(5020903, 18, 'chem.periodic.ionization-electronegativity', true),
+(5020903, 19, 'chem.periodic.ionization-electronegativity', true),
+(5020903, 20, 'chem.periodic.ionization-electronegativity', true),
+(5020903, 21, 'chem.periodic.ionization-electronegativity', true),
+(5020903, 22, 'chem.periodic.ionization-electronegativity', true),
+(5020903, 23, 'chem.periodic.ionization-electronegativity', true),
+(5020903, 24, 'chem.periodic.ionization-electronegativity', true),
+(5020904, 1, 'chem.periodic.ionization-electronegativity', true),
+(5020904, 2, 'chem.periodic.ionization-electronegativity', true),
+(5020904, 3, 'chem.periodic.ionization-electronegativity', true),
+(5020904, 3, 'chem.periodic.families', false),
+(5020904, 4, 'chem.periodic.ionization-electronegativity', true),
+(5020904, 5, 'chem.periodic.classification', true),
+(5020904, 6, 'chem.periodic.classification', true),
+(5020904, 7, 'chem.periodic.ionization-electronegativity', true),
+(5020904, 8, 'chem.periodic.ionization-electronegativity', true)
+) as v(obj, num, concept, prim)
+join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
+on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
 
 -- الدروس: الجديد مسودة، والموجود يُحدَّث محتواه وتزيد نسخته إن تغيّر، وتبقى حالة اعتماده
 insert into public.foundation_lessons (concept_id, content) values ('chem.atom.atomic-mass', '{"minutes":6,"warm":{"id":"warm","level":"فهم","stem":"$^{12}_{6}\\text{C}$ و $^{13}_{6}\\text{C}$ كلاهما كربون. بماذا يختلفان؟","options":["عدد البروتونات","عدد النيوترونات","عدد الإلكترونات","نوع العنصر"],"correct":1,"explanation":"العدد الذري نفسه ($6$ بروتونات)، والعدد الكتلي مختلف: فيهما $6$ و $7$ نيوترونات. هذه نظائر.","why":["كلاهما $6$ بروتونات.","","كلاهما $6$ إلكترونات.","كلاهما كربون."]},"discover":{"blocks":["نظائر العنصر الواحد لها الخواص الكيميائية نفسها، لكنها تختلف في الكتلة. وتوجد في الطبيعة بنسب مختلفة؛ لذلك نستعمل للعنصر **متوسطًا موزونًا** لكتل نظائره."],"after":"مثال: البورون نظيران تقريبًا: كتلة $10$ بنسبة $20\\%$، وكتلة $11$ بنسبة $80\\%$. متوسطهما الموزون $10.8$، أقرب إلى $11$ لأنه الأكثر وفرة."},"cards":[{"title":"النظائر","body":"ذرات للعنصر نفسه لها **العدد الذري نفسه** (البروتونات والإلكترونات)، وتختلف في **عدد النيوترونات** فيختلف عددها الكتلي."},{"title":"وحدة الكتل الذرية","body":"تساوي $\\dfrac{1}{12}$ كتلة ذرة الكربون-12، وتساوي تقريبًا **كتلة بروتون** أو نيوترون واحد. رمزها $\\text{amu}$."},{"title":"الكتلة الذرية","body":"**المتوسط الموزون لكتل نظائر العنصر** حسب وفرتها في الطبيعة. وهي الرقم العشري في الجدول الدوري."},{"title":"انتبه: الخطأ الشائع","body":"العدد الكتلي عدد صحيح لذرة واحدة، والكتلة الذرية متوسط لكل النظائر."}],"example":{"question":"عنصر له نظيران: كتلة $10$ بنسبة $20\\%$، وكتلة $11$ بنسبة $80\\%$. ما كتلته الذرية؟","steps":[{"title":"اضرب كل كتلة في نسبتها","body":"$10\\times0.2 = 2$ و $11\\times0.8 = 8.8$"},{"title":"اجمع","body":"$2 + 8.8 = 10.8\\,\\text{amu}$"},{"title":"تحقّق من المنطقية","body":"الناتج بين $10$ و $11$، وأقرب إلى $11$ الأكثر وفرة ✓"}]},"check":[{"id":"c1","level":"فهم","stem":"النظائر ذرات للعنصر نفسه تختلف في:","options":["عدد البروتونات","عدد الإلكترونات","عدد النيوترونات","العدد الذري"],"correct":2,"explanation":"العدد الذري واحد، والنيوترونات مختلفة.","why":["البروتونات هوية العنصر فلا تختلف.","الإلكترونات تساوي البروتونات في الذرة المتعادلة.","","العدد الذري واحد للنظائر."]},{"id":"c2","level":"تذكر","stem":"متوسط كتل نظائر العنصر في الطبيعة يسمى:","options":["العدد الكتلي","العدد الذري","الكتلة الذرية","وحدة الكتل الذرية"],"correct":2,"explanation":"الكتلة الذرية متوسط موزون لكتل النظائر.","why":["العدد الكتلي لذرة واحدة.","العدد الذري عدد البروتونات.","","هذه وحدة القياس لا المتوسط."]},{"id":"c3","level":"تذكر","stem":"وحدة الكتل الذرية تساوي تقريبًا كتلة:","options":["إلكترون","بروتون","ذرة كربون","نواة"],"correct":1,"explanation":"$1\\,\\text{amu}$ يساوي تقريبًا كتلة بروتون أو نيوترون.","why":["كتلة الإلكترون أصغر بكثير.","","ذرة الكربون-12 كتلتها $12\\,\\text{amu}$.","النوى تختلف كتلها."]}],"tahsili":{"count":3},"card":{"idea":"النظائر: العدد الذري نفسه وعدد نيوترونات مختلف. الكتلة الذرية: متوسط موزون لكتل النظائر.","method":"اضرب كتلة كل نظير في نسبته (كسرًا عشريًا) ثم اجمع.","formula":"$\\text{الكتلة الذرية} = \\sum (\\text{كتلة النظير}\\times\\text{نسبته})$","when":"أسئلة تعريف النظائر والكتلة الذرية ووحدة الكتل الذرية.","mistake":"القول إن النظائر تختلف في البروتونات، أو الخلط بين العدد الكتلي والكتلة الذرية.","links":["chem.mole.molar-mass"]}}'::jsonb)
@@ -859,6 +1003,26 @@ on conflict (concept_id) do update set content = excluded.content, updated_at = 
   version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
 where public.foundation_lessons.content is distinct from excluded.content;
 insert into public.foundation_lessons (concept_id, content) values ('chem.mole.percent-composition', '{"minutes":5,"warm":{"id":"warm","level":"فهم","stem":"في صف $20$ طالبًا، يلبس $5$ منهم نظارات. ما نسبتهم المئوية؟","options":["$25\\%$","$20\\%$","$5\\%$","$75\\%$"],"correct":0,"explanation":"$\\dfrac{5}{20}\\times100 = 25\\%$. النسبة بالكتلة في المركب تُحسب بالطريقة نفسها.","why":["","هذا عدد طلاب الصف لا النسبة.","هذا عدد من يلبسون نظارات لا النسبة.","هذه نسبة من لا يلبسون نظارات."]},"discover":{"blocks":["يحلل الكيميائي مركبًا مجهولًا فيعرف كتلة كل عنصر فيه.","التركيب النسبي المئوي يصف المركب بنسبة كل عنصر من كتلته الكلية."]},"cards":[{"title":"الفكرة","body":"النسبة المئوية بالكتلة للعنصر = (كتلة العنصر ÷ كتلة المركب) × $100$"},{"title":"من الصيغة","body":"في مول واحد من المركب: كتلة العنصر = عدد ذراته × كتلته الذرية.\n\nفي الميثان $\\text{CH}_4$ ($\\text{C} = 12$، $\\text{H} = 1$): نسبة الهيدروجين $= \\dfrac{4}{16}\\times100 = 25\\%$"},{"title":"المجموع 100%","body":"مجموع نسب العناصر في المركب $100\\%$. إذا عرفت نسب كل العناصر إلا واحدًا، فاطرحها من $100\\%$."},{"title":"انتبه: الخطأ الشائع","body":"قسمة كتلة العنصر على كتلة عنصر آخر، بدل قسمتها على كتلة **المركب كله**."}],"example":{"question":"ما النسبة المئوية للمغنيسيوم في $\\text{MgO}$؟ ($\\text{Mg} = 24$، $\\text{O} = 16$)","steps":[{"title":"الخطوة 1: الكتلة المولية","body":"$M = 24 + 16 = 40\\,\\text{g/mol}$"},{"title":"الخطوة 2: كتلة المغنيسيوم في المول","body":"$24\\,\\text{g}$"},{"title":"الخطوة 3: النسبة","body":"$\\dfrac{24}{40}\\times100 = 60\\%$"},{"title":"تحقّق من المنطقية","body":"نسبة الأكسجين $\\dfrac{16}{40}\\times100 = 40\\%$، والمجموع $100\\%$ ✓"}]},"check":[{"id":"c1","level":"تطبيق","stem":"عينة كتلتها $50\\,\\text{g}$ فيها $20\\,\\text{g}$ من الكالسيوم. ما النسبة المئوية للكالسيوم؟","options":["$40\\%$","$60\\%$","$250\\%$","$20\\%$"],"correct":0,"explanation":"$\\dfrac{20}{50}\\times100 = 40\\%$","why":["","هذه نسبة بقية العناصر.","هذا قسمة $50\\div20$: القسمة مقلوبة.","هذه كتلة الكالسيوم لا نسبته."]},{"id":"c2","level":"فهم","stem":"عينتان نقيتان من الماء، كتلة الأولى $9\\,\\text{g}$ والثانية $90\\,\\text{g}$. ماذا تستنتج عن النسبة المئوية للهيدروجين فيهما؟","options":["متساوية في العينتين","في الثانية عشرة أضعاف الأولى","في الأولى عشرة أضعاف الثانية","لا يمكن المقارنة دون الكتلة المولية"],"correct":0,"explanation":"المركب النقي تركيبه ثابت (قانون النسب الثابتة)، فنسبة كل عنصر فيه لا تتغير بتغير كتلة العينة.","why":["","تزيد كتلة الهيدروجين عشرة أضعاف، لكن كتلة العينة تزيد أيضًا، فتبقى النسبة نفسها.","النسبة لا تتأثر بكتلة العينة.","النسبة ثابتة في المركب النقي مهما كانت كتلة العينة، فلا نحتاج إلى حساب."]},{"id":"c3","level":"تحليل","stem":"مركب فيه $40\\%$ كربون و $6.7\\%$ هيدروجين، والباقي أكسجين. ما النسبة المئوية للأكسجين؟","options":["$46.7\\%$","$53.3\\%$","$60\\%$","$33.3\\%$"],"correct":1,"explanation":"$100 - 40 - 6.7 = 53.3\\%$","why":["هذا مجموع نسبتي الكربون والهيدروجين.","","طُرحت نسبة الكربون فقط.","لا علاقة له بالمعطيات."]}],"tahsili":{"count":2},"card":{"idea":"نسبة العنصر = كتلته ÷ كتلة المركب × $100$.","method":"احسب الكتلة المولية، ثم كتلة العنصر في المول، ثم اقسم واضرب في $100$.","formula":"$\\%\\,\\text{H}(\\text{CH}_4) = \\dfrac{4}{16}\\times100 = 25\\%$","when":"عندما يسأل عن نسبة عنصر، أو يعطي نسبًا ويطلب الصيغة الأولية.","mistake":"القسمة على كتلة عنصر آخر بدل كتلة المركب.","links":["chem.mole.empirical-molecular"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('chem.periodic.atomic-radius', '{"minutes":6,"warm":{"id":"warm","level":"فهم","stem":"تضيف كل دورة جديدة مستوى طاقة جديدًا للذرة. ماذا تتوقع لحجم الذرات كلما نزلت في المجموعة؟","options":["يقل","يزداد","لا يتغير","يتساوى مع النواة"],"correct":1,"explanation":"كل مستوى طاقة إضافي يُبعد الإلكترونات الخارجية عن النواة، فيزداد نصف القطر.","why":["هذا عكس الاتجاه.","","المستويات تزيد.","الذرة أكبر بكثير من النواة."]},"discover":{"blocks":["**نزولًا في المجموعة**: يزيد عدد مستويات الطاقة، فيزداد نصف القطر.\n\n**عبر الدورة من اليسار إلى اليمين**: عدد المستويات ثابت، لكن عدد البروتونات يزيد، فتزيد **الشحنة الموجبة** للنواة وتجذب الإلكترونات أكثر، فيقل نصف القطر."],"after":"لذلك أكبر الذرات في أسفل يسار الجدول، وأصغرها في أعلى يمينه."},"cards":[{"title":"في المجموعة","body":"يزداد نصف القطر من الأعلى إلى الأسفل.\n\nفي المجموعة $1$: $\\text{Li} < \\text{Na} < \\text{K} < \\text{Rb} < \\text{Cs}$.\n\nفي المجموعة $17$: $\\text{F} < \\text{Cl} < \\text{Br} < \\text{I}$."},{"title":"في الدورة","body":"يقل نصف القطر من اليسار إلى اليمين بسبب **زيادة الشحنة الموجبة للنواة** مع ثبات عدد المستويات."},{"title":"نصف القطر الأيوني","body":"**الأيون الموجب أصغر** من ذرته: فقد إلكترونات، وغالبًا مستوى طاقة كاملًا.\n\n**الأيون السالب أكبر** من ذرته: زادت الإلكترونات فزاد التنافر بينها."},{"title":"المقارنة بين دورتين","body":"العنصر في دورة أعلى رقمًا له مستويات أكثر، فهو أكبر غالبًا: $_{12}\\text{Mg}$ (الدورة $3$) أكبر من $_{8}\\text{O}$ (الدورة $2$)."}],"example":{"question":"رتّب تصاعديًا حسب نصف القطر: $_{19}\\text{K}$ و $_{3}\\text{Li}$ و $_{11}\\text{Na}$.","steps":[{"title":"الموقع","body":"كلها في المجموعة $1$: الليثيوم في الدورة $2$، والصوديوم في الدورة $3$، والبوتاسيوم في الدورة $4$."},{"title":"الاتجاه","body":"نزولًا في المجموعة يزداد نصف القطر."},{"title":"الجواب","body":"$\\text{Li} < \\text{Na} < \\text{K}$"}]},"check":[{"id":"c1","level":"فهم","stem":"عند الانتقال من أعلى إلى أسفل في المجموعة الواحدة، فإن نصف قطر الذرة:","options":["يقل","يزداد","لا يتغير","يقل ثم يزداد"],"correct":1,"explanation":"تزيد مستويات الطاقة فيزداد نصف القطر.","why":["هذا عكس الاتجاه.","","عدد المستويات يتغير.","الاتجاه ثابت في المجموعة."]},{"id":"c2","level":"فهم","stem":"يتناقص نصف قطر الذرة عبر الدورة من اليسار إلى اليمين بسبب:","options":["زيادة مستويات الطاقة","زيادة الشحنة الموجبة للنواة","نقص الشحنة الموجبة للنواة","نقص عدد الإلكترونات"],"correct":1,"explanation":"البروتونات تزيد والمستويات ثابتة، فيقوى الجذب.","why":["المستويات ثابتة في الدورة.","","الشحنة تزيد.","الإلكترونات تزيد."]},{"id":"c3","level":"تطبيق","stem":"أي العناصر الآتية أصغر نصف قطر؟","options":["$_{9}\\text{F}$","$_{17}\\text{Cl}$","$_{35}\\text{Br}$","$_{53}\\text{I}$"],"correct":0,"explanation":"كلها في المجموعة $17$، والفلور أعلاها.","why":["","الكلور أسفل الفلور.","البروم أكبر.","اليود أكبرها."]}],"tahsili":{"count":4},"card":{"idea":"نصف القطر يزداد نزولًا في المجموعة، ويقل عبر الدورة نحو اليمين.","method":"أكبر الذرات أسفل اليسار وأصغرها أعلى اليمين. والسبب: المستويات نزولًا، والشحنة الموجبة عبر الدورة.","when":"أسئلة أصغر أو أكبر نصف قطر، وسبب التدرج، والمقارنة بين عنصرين.","mistake":"الظن أن نصف القطر يزداد عبر الدورة لزيادة الإلكترونات.","links":["chem.periodic.classification","chem.periodic.ionization-electronegativity"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('chem.periodic.classification', '{"minutes":8,"warm":{"id":"warm","level":"فهم","stem":"توزيع الصوديوم $[\\text{Ne}]\\,3\\text{s}^{1}$. ماذا يخبرك الرقم $3$؟","options":["رقم المجموعة","رقم الدورة","عدد إلكترونات التكافؤ","العدد الذري"],"correct":1,"explanation":"أعلى مستوى طاقة مشغول ($n = 3$) هو رقم الدورة، وإلكترون التكافؤ الواحد يضعه في المجموعة $1$.","why":["المجموعة تتحدد من عدد إلكترونات التكافؤ.","","عدد إلكترونات التكافؤ هو الأس $1$.","العدد الذري $11$."]},"discover":{"blocks":["التوزيع الإلكتروني يكشف موقع العنصر:\n\n**الدورة** = أعلى مستوى طاقة رئيس مشغول.\n\n**الفئة** = المستوى الثانوي الذي ينتهي به التوزيع: s أو p أو d أو f.\n\n**المجموعة** (للعناصر الممثلة) من عدد إلكترونات التكافؤ: في الفئة s رقم المجموعة = عددها، وفي الفئة p رقم المجموعة = $10 +$ عددها."],"after":"وعناصر المجموعة الواحدة لها العدد نفسه من إلكترونات التكافؤ، **فتتشابه في خواصها الكيميائية**، مثل الليثيوم والصوديوم."},"cards":[{"title":"الفئة s","body":"المجموعتان $1$ و $2$ والهيليوم. ينتهي التوزيع بـ $\\text{s}^{1}$ أو $\\text{s}^{2}$."},{"title":"الفئة p","body":"المجموعات من $13$ إلى $18$ (ست مجموعات، لأن p يتسع لـ $6$ إلكترونات)."},{"title":"الفئتان d و f","body":"**d**: المجموعات $3$–$12$، العناصر الانتقالية (عشر مجموعات).\n\n**f**: العناصر الانتقالية الداخلية."},{"title":"التشابه في الخواص","body":"العناصر في **المجموعة نفسها** تتشابه في الخواص الكيميائية، لا العناصر في الدورة نفسها. فالنيون أقرب إلى الأرجون منه إلى الصوديوم."}],"example":{"question":"حدد الدورة والفئة والمجموعة للعنصر $[\\text{Ar}]\\,4\\text{s}^{2}\\,3\\text{d}^{10}\\,4\\text{p}^{4}$.","steps":[{"title":"الدورة","body":"أعلى مستوى رئيس $n = 4$: الدورة $4$."},{"title":"الفئة","body":"ينتهي بـ 4p: الفئة p."},{"title":"المجموعة","body":"إلكترونات التكافؤ $2 + 4 = 6$، فالمجموعة $10 + 6 = 16$."}]},"check":[{"id":"c1","level":"تطبيق","stem":"عنصر عدده الذري $11$ يقع في:","options":["المجموعة $1$، الدورة $3$","المجموعة $3$، الدورة $1$","المجموعة $1$، الدورة $2$","المجموعة $2$، الدورة $3$"],"correct":0,"explanation":"$[\\text{Ne}]\\,3\\text{s}^{1}$: إلكترون تكافؤ واحد في $n = 3$.","why":["","بدّلت المجموعة والدورة.","أعلى مستوى $n = 3$.","له إلكترون تكافؤ واحد."]},{"id":"c2","level":"فهم","stem":"عنصر ينتهي توزيعه الإلكتروني بـ 3d ينتمي إلى العناصر:","options":["الممثلة","الانتقالية","الانتقالية الداخلية","القلويات الأرضية"],"correct":1,"explanation":"الفئة d هي العناصر الانتقالية.","why":["الممثلة في الفئتين s و p.","","الانتقالية الداخلية في الفئة f.","القلويات الأرضية في الفئة s."]},{"id":"c3","level":"فهم","stem":"أقرب عنصر إلى الصوديوم $_{11}\\text{Na}$ في الخواص الكيميائية:","options":["$_{3}\\text{Li}$","$_{12}\\text{Mg}$","$_{13}\\text{Al}$","$_{17}\\text{Cl}$"],"correct":0,"explanation":"الليثيوم في المجموعة نفسها، وله إلكترون تكافؤ واحد مثل الصوديوم.","why":["","المغنيسيوم في الدورة نفسها لا المجموعة.","الألومنيوم في الدورة نفسها لا المجموعة.","الكلور في الدورة نفسها، وخواصه مختلفة جدًا."]}],"tahsili":{"count":5},"card":{"idea":"الدورة = أعلى n، والفئة = آخر مستوى ثانوي، والمجموعة من إلكترونات التكافؤ.","method":"اكتب التوزيع: أعلى n للدورة، وآخر حرف للفئة، ثم المجموعة: s ← عدد الإلكترونات، p ← $10 +$ عدد إلكترونات s و p.","when":"أسئلة موقع العنصر من توزيعه أو عدده الذري، والفئات، والعناصر المتشابهة في الخواص.","mistake":"أخذ رقم المجموعة من أس p وحده، أو عدّ عناصر الدورة الواحدة متشابهة الخواص.","links":["chem.periodic.table","chem.periodic.atomic-radius","chem.electrons.configuration"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('chem.periodic.families', '{"minutes":6,"warm":{"id":"warm","level":"فهم","stem":"سلك كهربائي من النحاس، وبالون مملوء بالهيليوم. أيهما فلز وأيهما غاز نبيل؟","options":["النحاس فلز والهيليوم غاز نبيل","كلاهما فلز","النحاس لافلز والهيليوم فلز","كلاهما غاز نبيل"],"correct":0,"explanation":"النحاس يوصل الكهرباء ويُسحب أسلاكًا، فهو فلز. والهيليوم من المجموعة $18$.","why":["","الهيليوم غاز.","النحاس يوصل الكهرباء.","النحاس صلب."]},"discover":{"blocks":["قسّم الجدول بخط متدرج:\n\n**يساره الفلزات**: لامعة، موصلة للحرارة والكهرباء، قابلة للطرق والسحب، ومعظمها صلب.\n\n**أعلى يمينه اللافلزات**: معظمها غازات أو مواد صلبة هشة، والبروم سائل.\n\n**على الخط أشباه الفلزات**: خواصها بين الفلزات واللافلزات، مثل السيليكون."],"after":"الفلزات **نشطة لأنها تفقد إلكتروناتها بسهولة**، أما الغازات النبيلة فمستواها الأخير ممتلئ، لذا هي **خاملة** ولا تكوّن روابط غالبًا."},"cards":[{"title":"الفلزات","body":"أكثر العناصر. لامعة، موصلة، قابلة للطرق والسحب. تشمل الفلزات القلوية والقلوية الأرضية والانتقالية مثل الذهب $\\text{Au}$ والحديد $\\text{Fe}$."},{"title":"اللافلزات","body":"أعلى يمين الجدول، معظمها غازات أو صلبة هشة، وموصليتها رديئة. منها الهالوجينات ($\\text{F}$ و $\\text{Cl}$ و $\\text{Br}$ و $\\text{I}$) والأكسجين والنيتروجين."},{"title":"أشباه الفلزات","body":"على جانبي الخط المتدرج، مثل البورون والسيليكون والجرمانيوم، ولها خواص فيزيائية وكيميائية من الفلزات واللافلزات."},{"title":"النشاط الكيميائي","body":"**الأنشط**: الفلزات القلوية (تفقد إلكترونًا واحدًا بسهولة) والهالوجينات (تكتسب إلكترونًا بسهولة).\n\n**الأقل نشاطًا**: الغازات النبيلة $\\text{He}$ و $\\text{Ne}$ و $\\text{Ar}$ و $\\text{Kr}$."}],"example":{"question":"أي العناصر الآتية أقل نشاطًا: $_{11}\\text{Na}$ أم $_{17}\\text{Cl}$ أم $_{18}\\text{Ar}$؟","steps":[{"title":"الصوديوم","body":"فلز قلوي نشط جدًا."},{"title":"الكلور","body":"هالوجين نشط."},{"title":"الجواب","body":"الأرجون: غاز نبيل خامل."}]},"check":[{"id":"c1","level":"تذكر","stem":"العناصر في الجزء العلوي الأيمن من الجدول، ومعظمها غازات أو مواد صلبة هشة:","options":["الفلزات القلوية","العناصر الانتقالية","اللافلزات","الفلزات القلوية الأرضية"],"correct":2,"explanation":"اللافلزات أعلى يمين الجدول.","why":["الفلزات القلوية يسار الجدول.","الانتقالية وسط الجدول.","","القلوية الأرضية يسار الجدول."]},{"id":"c2","level":"فهم","stem":"ذرات الفلزات نشطة كيميائيًا بسبب:","options":["سهولة فقدها للإلكترونات","سهولة اكتسابها للإلكترونات","كبر كهروسالبيتها","امتلاء مستواها الأخير"],"correct":0,"explanation":"إلكترونات تكافؤ الفلزات قليلة وتُفقد بسهولة.","why":["","الاكتساب صفة اللافلزات.","كهروسالبية الفلزات منخفضة.","هذا وصف الغازات النبيلة الخاملة."]},{"id":"c3","level":"فهم","stem":"أي العناصر الآتية فلز انتقالي؟","options":["$\\text{Na}$","$\\text{Mg}$","$\\text{Au}$","$\\text{Cl}$"],"correct":2,"explanation":"الذهب في المجموعة $11$ من العناصر الانتقالية.","why":["الصوديوم فلز قلوي.","المغنيسيوم فلز قلوي أرضي.","","الكلور هالوجين لافلز."]}],"tahsili":{"count":4},"card":{"idea":"الفلزات يسارًا وتفقد إلكتروناتها بسهولة، واللافلزات أعلى اليمين، والغازات النبيلة خاملة.","method":"حدد موقع العنصر: يسار ← فلز نشط، أعلى يمين ← لافلز، المجموعة 18 ← خامل.","when":"أسئلة أنشط عنصر وأقل عنصر نشاطًا، وانتماء عنصر إلى عائلة، وخواص الفلزات واللافلزات.","mistake":"عدّ الكلور غازًا نبيلًا لأنه غاز، أو الظن أن الفلزات نشطة لأنها تكتسب الإلكترونات.","links":["chem.periodic.table","chem.periodic.ionization-electronegativity"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('chem.periodic.ionization-electronegativity', '{"minutes":9,"warm":{"id":"warm","level":"فهم","stem":"أيهما أسهل: نزع إلكترون بعيد عن النواة أم إلكترون قريب منها؟","options":["القريب","البعيد","متساويان","لا يمكن نزع أي منهما"],"correct":1,"explanation":"الإلكترون البعيد أضعف ارتباطًا بالنواة، فنزعه يحتاج طاقة أقل. هذه فكرة طاقة التأين.","why":["القريب أشد ارتباطًا.","","الجذب يختلف بالبعد.","يمكن نزع الإلكترونات بطاقة كافية."]},"discover":{"blocks":["**طاقة التأين**: الطاقة اللازمة لانتزاع إلكترون من ذرة في الحالة الغازية.\n\n**الكهروسالبية**: قدرة ذرات العنصر على جذب الإلكترونات في الرابطة الكيميائية.\n\nكلتاهما تزيد كلما **صغرت الذرة**، لأن الإلكترونات تكون أقرب إلى النواة."],"after":"فتزدادان **عبر الدورة** نحو اليمين، وتقلان **نزولًا في المجموعة**، أي عكس اتجاه نصف القطر."},"cards":[{"title":"تدرج طاقة التأين","body":"تزداد عبر الدورة، وتقل نزولًا في المجموعة.\n\n**أعلاها** الغازات النبيلة (مستواها ممتلئ)، و**أقلها** الفلزات القلوية.\n\nفي المجموعة $17$: الفلور أعلاها واليود أقلها."},{"title":"طاقات التأين المتتالية","body":"طاقة التأين الثاني أكبر من الأول، والثالث أكبر من الثاني؛ لأن الشحنة الموجبة تجذب عددًا أقل من الإلكترونات فيزيد جذبها لكل منها."},{"title":"الكهروسالبية","body":"تزداد عبر الدورة وتقل نزولًا في المجموعة.\n\n**الفلور أعلى العناصر كهروسالبية**، والهالوجينات أعلى المجموعات. والغازات النبيلة لا تُحسب لها غالبًا لأنها لا تكوّن روابط."},{"title":"قاعدة الثمانية","body":"تفقد الذرات الإلكترونات أو تكتسبها أو تشارك بها لتصل إلى **ثمانية إلكترونات** في مستوى التكافؤ.\n\nالفلزات تفقد فتصبح موجبة (المجموعة $2$ ← $+2$)، واللافلزات تكتسب فتصبح سالبة، والغازات النبيلة تكافؤها **صفر** لأنها مستقرة أصلًا."}],"example":{"question":"أي العناصر الآتية أكبر طاقة تأين: $_{11}\\text{Na}$ أم $_{9}\\text{F}$ أم $_{10}\\text{Ne}$؟","steps":[{"title":"الموقع","body":"الفلور والنيون في الدورة $2$، والصوديوم في الدورة $3$."},{"title":"الاتجاه","body":"طاقة التأين تزيد عبر الدورة وأعلاها الغاز النبيل."},{"title":"الجواب","body":"النيون أكبرها، والصوديوم أقلها."}]},"check":[{"id":"c1","level":"تذكر","stem":"الطاقة اللازمة لانتزاع إلكترون من ذرة في الحالة الغازية:","options":["طاقة التأين","الكهروسالبية","طاقة الرابطة","طاقة الحركة"],"correct":0,"explanation":"هذا تعريف طاقة التأين.","why":["","الكهروسالبية جذب الإلكترونات في الرابطة.","طاقة الرابطة لكسر رابطة.","طاقة الحركة لا علاقة لها."]},{"id":"c2","level":"تذكر","stem":"أعلى العناصر كهروسالبية:","options":["الكلور","الفلور","الأكسجين","السيزيوم"],"correct":1,"explanation":"الفلور أعلى العناصر كهروسالبية.","why":["الكلور أقل من الفلور لأنه أسفله.","","الأكسجين أقل من الفلور.","السيزيوم من أقلها."]},{"id":"c3","level":"فهم","stem":"بالانتقال إلى أسفل المجموعة في الجدول الدوري:","options":["تزداد طاقة التأين","تقل الكهروسالبية","يقل نصف القطر","تزداد الكهروسالبية"],"correct":1,"explanation":"كبر الحجم يُبعد الإلكترونات عن النواة، فتقل الكهروسالبية وطاقة التأين.","why":["طاقة التأين تقل نزولًا.","","نصف القطر يزداد نزولًا.","الكهروسالبية تقل نزولًا."]},{"id":"c4","level":"فهم","stem":"تُعد ذرة العنصر خاملة كيميائيًا إذا:","options":["كانت طاقة تأينها منخفضة","وصلت إلى التركيب الثماني في مستواها الأخير","كانت كهروسالبيتها عالية","كانت في المجموعة $1$"],"correct":1,"explanation":"التركيب الثماني مستقر، فلا تميل الذرة إلى الفقد أو الكسب.","why":["طاقة التأين المنخفضة تعني نشاطًا.","","الكهروسالبية العالية تعني نشاطًا في جذب الإلكترونات.","المجموعة $1$ أنشط الفلزات."]}],"tahsili":{"count":5},"card":{"idea":"طاقة التأين والكهروسالبية تزدادان عبر الدورة وتقلان نزولًا، عكس نصف القطر.","method":"أصغر ذرة ← أعلى طاقة تأين وكهروسالبية. الغازات النبيلة أعلى طاقة تأين، والفلور أعلى كهروسالبية، والقلويات أقلها.","when":"أسئلة أعلى أو أقل طاقة تأين وكهروسالبية، والتأين المتتالي، وقاعدة الثمانية والتكافؤ.","mistake":"الظن أن طاقة التأين تزداد نزولًا في المجموعة، أو نسيان أن الفلور أعلى من الكلور.","links":["chem.periodic.atomic-radius","chem.periodic.families"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('chem.periodic.table', '{"minutes":7,"warm":{"id":"warm","level":"فهم","stem":"في مكتبة تُرتب الكتب حسب رقم تسلسلي فريد لكل كتاب. ما الرقم الذي رُتبت به العناصر في الجدول الدوري الحديث؟","options":["العدد الكتلي","العدد الذري","الكتلة الذرية","عدد النيوترونات"],"correct":1,"explanation":"العدد الذري (عدد البروتونات) فريد لكل عنصر، وعليه رتب موزلي الجدول الحديث.","why":["العدد الكتلي يختلف بين النظائر.","","مندليف رتّب بالكتلة الذرية، ثم عُدّل الترتيب.","النيوترونات تختلف بين النظائر."]},"discover":{"blocks":["مرّ الجدول بمراحل:\n\n**نيولاندز**: رتّب العناصر بالكتلة الذرية، فلاحظ تكرار الخواص كل ثمانية عناصر (قانون الثمانيات).\n\n**مندليف**: رتّبها بالكتلة الذرية، وترك فراغات لعناصر لم تُكتشف وتنبأ بخواصها.\n\n**موزلي**: رتّبها حسب **العدد الذري**، فصار الترتيب كما هو اليوم."],"after":"**القانون الدوري**: تتكرر الخواص الكيميائية والفيزيائية للعناصر بصورة دورية عند ترتيبها تصاعديًا حسب أعدادها الذرية."},"cards":[{"title":"الدورات والمجموعات","body":"**الدورات**: الصفوف الأفقية، وعددها $7$.\n\n**المجموعات**: الأعمدة الرأسية، وعددها $18$."},{"title":"العناصر الممثلة","body":"المجموعات $1$ و $2$ ومن $13$ إلى $18$. تمثل مدى واسعًا من الخواص الفيزيائية والكيميائية."},{"title":"العناصر الانتقالية","body":"المجموعات من $3$ إلى $12$.\n\nومنها **الانتقالية الداخلية**: سلسلتا اللانثانيدات والأكتينيدات أسفل الجدول."},{"title":"أسماء المجموعات","body":"المجموعة $1$ (عدا الهيدروجين): **الفلزات القلوية**.\n\nالمجموعة $2$: **الفلزات القلوية الأرضية**.\n\nالمجموعة $17$: **الهالوجينات**.\n\nالمجموعة $18$: **الغازات النبيلة**، وكلها غازات."},{"title":"مربع العنصر","body":"فيه العدد الذري، والرمز، والاسم، و**متوسط الكتلة الذرية** (العدد العشري)، مثل الأكسجين: العدد الذري $8$، والرمز $\\text{O}$، ومتوسط الكتلة الذرية نحو $16$."}],"example":{"question":"إلى أي قسم تنتمي عناصر المجموعة $7$؟ وهل للمجموعة $2$ اسم خاص؟","steps":[{"title":"المجموعة $7$","body":"بين $3$ و $12$: عناصر انتقالية."},{"title":"المجموعة $2$","body":"عناصر ممثلة، واسمها الفلزات القلوية الأرضية."},{"title":"القاعدة","body":"$1$ و $2$ و $13$–$18$ ممثلة، و $3$–$12$ انتقالية."}]},"check":[{"id":"c1","level":"تذكر","stem":"رُتبت العناصر في الجدول الدوري الحديث حسب:","options":["الكتلة الذرية","العدد الذري","النشاط الكيميائي","الحجم الذري"],"correct":1,"explanation":"رتّبها موزلي تصاعديًا حسب العدد الذري.","why":["هذا ترتيب مندليف ونيولاندز.","","النشاط لا يحدد الترتيب.","الحجم لا يحدد الترتيب."]},{"id":"c2","level":"تذكر","stem":"عناصر المجموعات من $3$ إلى $12$ تسمى:","options":["الممثلة","الانتقالية","الفلزات القلوية","الهالوجينات"],"correct":1,"explanation":"المجموعات $3$–$12$ هي العناصر الانتقالية.","why":["الممثلة $1$ و $2$ و $13$–$18$.","","الفلزات القلوية المجموعة $1$.","الهالوجينات المجموعة $17$."]},{"id":"c3","level":"تذكر","stem":"يحتوي الجدول الدوري الحديث على:","options":["$7$ دورات و $18$ مجموعة","$18$ دورة و $7$ مجموعات","$8$ دورات و $16$ مجموعة","$6$ دورات و $17$ مجموعة"],"correct":0,"explanation":"الدورات صفوف ($7$)، والمجموعات أعمدة ($18$).","why":["","بدّلت الدورات والمجموعات.","العددان غير صحيحين.","العددان غير صحيحين."]},{"id":"c4","level":"فهم","stem":"تسمى عناصر المجموعة $1$ عدا الهيدروجين:","options":["الفلزات القلوية","الفلزات القلوية الأرضية","الغازات النبيلة","الهالوجينات"],"correct":0,"explanation":"المجموعة $1$ الفلزات القلوية، والهيدروجين لافلز رغم وجوده فيها.","why":["","هذه المجموعة $2$.","هذه المجموعة $18$.","هذه المجموعة $17$."]}],"tahsili":{"count":4},"card":{"idea":"الجدول الحديث مرتب حسب العدد الذري: $7$ دورات و $18$ مجموعة.","method":"احفظ: $1$ قلوية، $2$ قلوية أرضية، $3$–$12$ انتقالية، $17$ هالوجينات، $18$ غازات نبيلة، و $1$ و $2$ و $13$–$18$ ممثلة.","when":"أسئلة أساس الترتيب، وعدد الدورات والمجموعات، وأسماء المجموعات وأقسام الجدول.","mistake":"عدّ الكتلة الذرية أساس الترتيب الحديث، أو عدّ الهيدروجين فلزًا قلويًا.","links":["chem.periodic.families","chem.periodic.classification"]}}'::jsonb)
 on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
   version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
 where public.foundation_lessons.content is distinct from excluded.content;

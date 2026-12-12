@@ -12,7 +12,7 @@
     "6":  { "lessons": ["chem2-1:1-1", "chem2-1:1-2"], "verified": true },
     "7":  { "lessons": ["chem2-1:1-3"], "verified": true },
     "8":  { "lessons": ["chem2-1:2-1", "chem2-1:2-2"], "verified": true },
-    "9":  { "lessons": ["chem2-1:2-2", "chem2-1:2-3"], "verified": true, "note": "موضوع «الجدول الدوري وأعداد التأكسد» يحتاج تحديد درسه." },
+    "9":  { "lessons": ["chem2-1:2-2", "chem2-1:2-3"], "verified": true, "note": "أسئلة موضوع «الجدول الدوري وأعداد التأكسد» رُبطت بمفاهيم الدرسين 2-2 و2-3 كلٌّ بحسب محتواه." },
     "10": { "lessons": ["chem2-1:3-1", "chem2-1:3-2", "chem2-1:3-3"], "verified": true },
     "11": { "lessons": ["chem2-1:3-4", "chem2-1:4-1", "chem2-1:4-2"], "verified": true },
     "12": { "lessons": ["chem2-1:4-3", "chem2-1:4-4"], "verified": true },

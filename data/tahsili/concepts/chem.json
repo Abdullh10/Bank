@@ -515,6 +515,88 @@
    "verified": false
   },
   {
+   "id": "chem.periodic.table",
+   "scope": "core",
+   "title": "تطور الجدول الدوري الحديث وتركيبه",
+   "summary": "رُتبت العناصر في الجدول الدوري الحديث حسب العدد الذري في $7$ دورات و $18$ مجموعة، منها العناصر الممثلة والانتقالية.",
+   "books": [
+    "chem2-1:2-1"
+   ],
+   "tahsili": [
+    "8:1"
+   ],
+   "prereqs": [
+    "chem.atom.numbers"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.periodic.families",
+   "scope": "core",
+   "title": "الفلزات واللافلزات وأشباه الفلزات وعائلات العناصر",
+   "summary": "الفلزات يسار الجدول وتفقد إلكتروناتها بسهولة، واللافلزات أعلى يمينه، والغازات النبيلة خاملة، ولكل مجموعة رئيسة اسم خاص.",
+   "books": [
+    "chem2-1:2-1"
+   ],
+   "tahsili": [
+    "8:2"
+   ],
+   "prereqs": [
+    "chem.periodic.table"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.periodic.classification",
+   "scope": "core",
+   "title": "تصنيف العناصر حسب توزيعها الإلكتروني",
+   "summary": "رقم الدورة هو أعلى مستوى طاقة مشغول، والمجموعة تتحدد من إلكترونات التكافؤ، والفئة من المستوى الثانوي الأخير: s أو p أو d أو f.",
+   "books": [
+    "chem2-1:2-2"
+   ],
+   "tahsili": [
+    "9:1"
+   ],
+   "prereqs": [
+    "chem.periodic.table",
+    "chem.electrons.valence-lewis"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.periodic.atomic-radius",
+   "scope": "core",
+   "title": "نصف القطر الذري والأيوني",
+   "summary": "يقل نصف القطر الذري عبر الدورة لزيادة شحنة النواة، ويزداد نزولًا في المجموعة لزيادة مستويات الطاقة.",
+   "books": [
+    "chem2-1:2-3"
+   ],
+   "tahsili": [
+    "9:2"
+   ],
+   "prereqs": [
+    "chem.periodic.classification"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.periodic.ionization-electronegativity",
+   "scope": "core",
+   "title": "طاقة التأين والكهروسالبية وقاعدة الثمانية",
+   "summary": "طاقة التأين والكهروسالبية تزدادان عبر الدورة وتقلان نزولًا في المجموعة، والفلور أعلى العناصر كهروسالبية، والذرات تميل إلى التركيب الثماني.",
+   "books": [
+    "chem2-1:2-3"
+   ],
+   "tahsili": [
+    "9:3",
+    "9:4"
+   ],
+   "prereqs": [
+    "chem.periodic.atomic-radius"
+   ],
+   "verified": false
+  },
+  {
    "id": "chem.mole.mole",
    "scope": "core",
    "title": "المول وعدد أفوجادرو",
