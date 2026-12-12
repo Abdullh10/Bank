@@ -138,6 +138,9 @@ try {
   ok('map: readiness shown as level, with Qiyas disclaimer', mapText.includes('جاهزيتي للتحصيلي') && mapText.includes('في البداية') && mapText.includes('ليس درجة رسمية'));
   ok('map: draft lessons hidden from student', (await p.locator(`a[href="#/foundation/chem.mole.mole"]`).count()) === 0 && mapText.includes('الدرس قيد الإعداد'));
   ok('map: all states start «لم يبدأ»', (await p.locator('.fd-node .fd-st.s0').count()) === (await p.locator('.fd-node:not(.fd-todo)').count()));
+  const link = p.locator('.fd-link', { hasText: 'صيغ الأملاح المائية' });
+  ok('map: lesson covered by an earlier book links to it (not «in preparation»)', (await link.count()) === 1 && (await link.innerText()).includes('مشروح في')
+    && (await link.locator('a.btn').count()) === 0 && (await p.locator('.fd-todo', { hasText: 'صيغ الأملاح المائية' }).count()) === 0);
   ok('map: full book index (85 lessons, books in order)', (await p.locator('.fd-book').count()) === 4 && (await p.locator('.fd-book summary').first().innerText()).includes('كيمياء')
     && (await p.locator('.fd-todo', { hasText: 'نظرية التصادم وسرعة التفاعل الكيميائي' }).count()) === 1);
   ok('map: unready lesson has no buttons', (await p.locator('.fd-todo a.btn, .fd-todo button').count()) === 0);
@@ -242,6 +245,8 @@ try {
   await login(r, 'fdrev');
   await r.goto(BASE + '#/foundation'); await r.waitForSelector('.fd-book');
   ok('reviewer: sees all lessons incl. drafts', (await r.locator('.fd-node .badge.warn').count()) === 77 && (await r.locator('.fd-node .badge.ok').count()) === 3);
+  ok('reviewer: covered-lesson card opens the lesson in the earlier book', (await r.locator('.fd-link', { hasText: 'صيغ الأملاح المائية' }).locator('a.btn[href="#/foundation/chem.mole.hydrates"]').count()) === 1);
+  await r.locator('ol.fd-map', { has: r.locator('.fd-link', { hasText: 'صيغ الأملاح المائية' }) }).screenshot({ path: `${OUT}/fd-linked.png` });
   await r.screenshot({ path: `${OUT}/fd-review.png`, fullPage: true });
   await r.click('[data-status="chem.mole.mole"]');
   await r.waitForSelector('.fd-node:has([data-status="chem.mole.mole"][data-to="draft"])');
