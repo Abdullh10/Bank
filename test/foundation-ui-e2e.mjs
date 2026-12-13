@@ -142,7 +142,7 @@ try {
   ok('map: lesson covered by an earlier book links to it (not «in preparation»)', (await link.count()) === 1 && (await link.innerText()).includes('مشروح في')
     && (await link.locator('a.btn').count()) === 0 && (await p.locator('.fd-todo', { hasText: 'صيغ الأملاح المائية' }).count()) === 0);
   ok('map: full book index (85 lessons, books in order)', (await p.locator('.fd-book').count()) === 4 && (await p.locator('.fd-book summary').first().innerText()).includes('كيمياء')
-    && (await p.locator('.fd-todo', { hasText: 'مقدمة إلى الهيدروكربونات' }).count()) === 1);
+    && (await p.locator('.fd-todo', { hasText: 'هاليدات الألكيل وهاليدات الأريل' }).count()) === 1);
   ok('map: unready lesson has no buttons', (await p.locator('.fd-todo a.btn, .fd-todo button').count()) === 0);
   await p.screenshot({ path: `${OUT}/fd-map.png`, fullPage: true });
 
@@ -244,7 +244,7 @@ try {
   const r = await newPage({ viewport: { width: 1280, height: 900 } });
   await login(r, 'fdrev');
   await r.goto(BASE + '#/foundation'); await r.waitForSelector('.fd-book');
-  ok('reviewer: sees all lessons incl. drafts', (await r.locator('.fd-node .badge.warn').count()) === 88 && (await r.locator('.fd-node .badge.ok').count()) === 3);
+  ok('reviewer: sees all lessons incl. drafts', (await r.locator('.fd-node .badge.warn').count()) === 97 && (await r.locator('.fd-node .badge.ok').count()) === 3);
   ok('reviewer: covered-lesson card opens the lesson in the earlier book', (await r.locator('.fd-link', { hasText: 'صيغ الأملاح المائية' }).locator('a.btn[href="#/foundation/chem.mole.hydrates"]').count()) === 1);
   await r.locator('ol.fd-map', { has: r.locator('.fd-link', { hasText: 'صيغ الأملاح المائية' }) }).screenshot({ path: `${OUT}/fd-linked.png` });
   await r.screenshot({ path: `${OUT}/fd-review.png`, fullPage: true });
@@ -254,6 +254,11 @@ try {
   await r.goto(BASE + '#/foundation/chem.mole.mole'); await r.waitForSelector('.fd-run');
   ok('reviewer: preview lesson with status badge', (await r.locator('.fd-meta').innerText()).includes('معتمد'));
   await r.screenshot({ path: `${OUT}/fd-review-lesson.png`, fullPage: true });
+  // مرحلة الاكتشاف: الفقرات والقوائم تُعرض منفصلة لا في سطر واحد
+  await r.goto(BASE + '#/foundation/chem.hydrocarbons.alkane-naming'); await r.waitForSelector('.fd-run .fd-q');
+  await answerAll(r); await r.click('#fd-next'); await r.waitForSelector('.fd-after');
+  ok('discover: blocks keep paragraphs and lists', (await r.locator('main .card ul li').count()) === 3 && (await r.locator('main .card > p').count()) >= 1);
+  await r.screenshot({ path: `${OUT}/fd-discover-list.png`, fullPage: false });
   // الطالب يراه الآن
   await p.reload(); await p.waitForSelector('.fd-book');
   ok('student: newly approved lesson appears', await p.locator('a[href="#/foundation/chem.mole.mole"]').count() === 1);

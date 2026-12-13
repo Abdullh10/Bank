@@ -1507,6 +1507,156 @@
    "verified": false
   },
   {
+   "id": "chem.hydrocarbons.intro",
+   "scope": "core",
+   "title": "المركبات العضوية والهيدروكربونات ومصادرها",
+   "summary": "الكيمياء العضوية تدرس مركبات الكربون، والكربون يكوّن أربع روابط تساهمية فيبني سلاسل وحلقات، والهيدروكربونات أبسطها لاحتوائها على الكربون والهيدروجين فقط، ومصدرها الرئيس النفط الذي يُفصل بالتقطير التجزيئي ويُكسَّر حراريًا.",
+   "books": [
+    "chem2-2:4-1"
+   ],
+   "tahsili": [
+    "20:1"
+   ],
+   "prereqs": [
+    "chem.covalent.bond"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.hydrocarbons.saturation",
+   "scope": "core",
+   "title": "الهيدروكربونات المشبعة وغير المشبعة",
+   "summary": "الهيدروكربون المشبع روابطه بين ذرات الكربون أحادية فقط (سيجما)، وغير المشبع فيه رابطة ثنائية أو ثلاثية على الأقل (فيها روابط باي).",
+   "books": [
+    "chem2-2:4-1"
+   ],
+   "tahsili": [
+    "20:2"
+   ],
+   "prereqs": [
+    "chem.hydrocarbons.intro",
+    "chem.covalent.bond"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.hydrocarbons.alkanes",
+   "scope": "core",
+   "title": "الألكانات: صيغتها وأسماؤها وخواصها",
+   "summary": "الألكانات هيدروكربونات مشبعة صيغتها العامة $\\text{C}_n\\text{H}_{2n+2}$، تُسمى بمقطع يدل على عدد ذرات الكربون مع النهاية «ان»، وهي غير قطبية فلا تذوب في الماء.",
+   "books": [
+    "chem2-2:4-2"
+   ],
+   "tahsili": [
+    "20:3"
+   ],
+   "prereqs": [
+    "chem.hydrocarbons.saturation",
+    "chem.polarity.molecule"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.hydrocarbons.alkane-naming",
+   "scope": "core",
+   "title": "تسمية الألكانات المتفرعة",
+   "summary": "لتسمية الألكان المتفرع نختار أطول سلسلة، ونرقمها من الطرف الأقرب إلى التفرع، ونكتب موقع كل تفرع واسمه قبل اسم السلسلة.",
+   "books": [
+    "chem2-2:4-2"
+   ],
+   "tahsili": [
+    "20:3"
+   ],
+   "prereqs": [
+    "chem.hydrocarbons.alkanes"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.hydrocarbons.cycloalkanes",
+   "scope": "core",
+   "title": "الألكانات الحلقية",
+   "summary": "الألكانات الحلقية هيدروكربونات مشبعة ذراتها الكربونية في حلقة، صيغتها العامة $\\text{C}_n\\text{H}_{2n}$، وتُسمى بإضافة كلمة «حلقي» إلى اسم الألكان.",
+   "books": [
+    "chem2-2:4-2"
+   ],
+   "tahsili": [
+    "20:4"
+   ],
+   "prereqs": [
+    "chem.hydrocarbons.alkane-naming"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.hydrocarbons.alkenes",
+   "scope": "core",
+   "title": "الألكينات",
+   "summary": "الألكينات هيدروكربونات غير مشبعة فيها رابطة ثنائية واحدة على الأقل، صيغتها العامة $\\text{C}_n\\text{H}_{2n}$، وتُسمى بالنهاية «ين» مع رقم يحدد موقع الرابطة الثنائية.",
+   "books": [
+    "chem2-2:4-3"
+   ],
+   "tahsili": [
+    "20:5"
+   ],
+   "prereqs": [
+    "chem.hydrocarbons.alkane-naming",
+    "chem.hydrocarbons.saturation"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.hydrocarbons.alkynes",
+   "scope": "core",
+   "title": "الألكاينات",
+   "summary": "الألكاينات هيدروكربونات غير مشبعة فيها رابطة ثلاثية واحدة على الأقل، صيغتها العامة $\\text{C}_n\\text{H}_{2n-2}$، وتُسمى بالنهاية «اين»، وأبسطها الإيثاين (الأسيتيلين).",
+   "books": [
+    "chem2-2:4-3"
+   ],
+   "tahsili": [
+    "20:6"
+   ],
+   "prereqs": [
+    "chem.hydrocarbons.alkenes"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.hydrocarbons.isomers",
+   "scope": "core",
+   "title": "المتشكلات البنائية والفراغية",
+   "summary": "المتشكلات مركبات لها الصيغة الجزيئية نفسها وتختلف في تركيبها: البنائية تختلف في ترتيب ارتباط الذرات، والفراغية تختلف في ترتيب الذرات في الفراغ، ومنها الهندسية (سيس وترانس) والضوئية.",
+   "books": [
+    "chem2-2:4-4"
+   ],
+   "tahsili": [
+    "21:1",
+    "21:2"
+   ],
+   "prereqs": [
+    "chem.hydrocarbons.alkane-naming",
+    "chem.hydrocarbons.alkenes"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.hydrocarbons.aromatic",
+   "scope": "core",
+   "title": "الهيدروكربونات الأروماتية",
+   "summary": "المركبات الأروماتية تحوي حلقة بنزين أو أكثر، والبنزين حلقة سداسية إلكترونات باي فيها غير متمركزة فهو أكثر ثباتًا من الألكينات، وتُسمى مشتقاته بأسماء التفرعات قبل كلمة «بنزين».",
+   "books": [
+    "chem2-2:4-5"
+   ],
+   "tahsili": [
+    "21:3"
+   ],
+   "prereqs": [
+    "chem.hydrocarbons.alkenes",
+    "chem.hydrocarbons.cycloalkanes"
+   ],
+   "verified": false
+  },
+  {
    "id": "chem.redox.balancing",
    "scope": "stub",
    "title": "وزن معادلات الأكسدة والاختزال",
