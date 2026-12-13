@@ -1657,6 +1657,165 @@
    "verified": false
   },
   {
+   "id": "chem.derivatives.halides",
+   "scope": "core",
+   "title": "المجموعات الوظيفية وهاليدات الألكيل والأريل",
+   "summary": "المجموعة الوظيفية ذرة أو مجموعة ذرات تحدد خواص المركب، وأبسطها الهالوجين، وهاليد الألكيل $\\text{R}-\\text{X}$ يرتبط فيه الهالوجين بسلسلة، وهاليد الأريل يرتبط فيه بحلقة بنزين، ويُسمى بالبادئة فلورو أو كلورو أو برومو أو يودو.",
+   "books": [
+    "chem2-2:5-1"
+   ],
+   "tahsili": [
+    "22:1"
+   ],
+   "prereqs": [
+    "chem.hydrocarbons.alkane-naming",
+    "chem.hydrocarbons.aromatic"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.derivatives.alcohols",
+   "scope": "core",
+   "title": "الكحولات",
+   "summary": "الكحول $\\text{R}-\\text{OH}$ فيه مجموعة الهيدروكسيل، ويُسمى بالنهاية «ول» مع رقم موقعها، ويكوّن روابط هيدروجينية فترتفع درجة غليانه وتذوب الكحولات الصغيرة في الماء.",
+   "books": [
+    "chem2-2:5-2"
+   ],
+   "tahsili": [
+    "22:2"
+   ],
+   "prereqs": [
+    "chem.derivatives.halides",
+    "chem.forces.hydrogen-bond"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.derivatives.ethers-amines",
+   "scope": "core",
+   "title": "الإيثرات والأمينات",
+   "summary": "الإيثر $\\text{R}-\\text{O}-\\text{R}^{\\prime}$ ذرة أكسجين بين مجموعتي ألكيل ويُسمى باسميهما ثم «إيثر»، والأمين $\\text{R}-\\text{NH}_2$ فيه مجموعة الأمين ويُسمى باسم الألكيل ثم «أمين».",
+   "books": [
+    "chem2-2:5-2"
+   ],
+   "tahsili": [
+    "22:3",
+    "22:4"
+   ],
+   "prereqs": [
+    "chem.derivatives.alcohols"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.derivatives.aldehydes-ketones",
+   "scope": "core",
+   "title": "مجموعة الكربونيل: الألدهيدات والكيتونات",
+   "summary": "مجموعة الكربونيل ذرة كربون مرتبطة بذرة أكسجين برابطة ثنائية، وتكون في طرف السلسلة في الألدهيد $\\text{R}-\\text{CHO}$ (النهاية «ال»)، ووسطها في الكيتون $\\text{R}-\\text{CO}-\\text{R}^{\\prime}$ (النهاية «ون»).",
+   "books": [
+    "chem2-2:5-3"
+   ],
+   "tahsili": [
+    "22:5"
+   ],
+   "prereqs": [
+    "chem.derivatives.alcohols"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.derivatives.acids-esters-amides",
+   "scope": "core",
+   "title": "الأحماض الكربوكسيلية والإسترات والأميدات",
+   "summary": "الحمض الكربوكسيلي $\\text{R}-\\text{COOH}$ فيه مجموعة الكربوكسيل، والإستر $\\text{R}-\\text{COO}-\\text{R}^{\\prime}$ ينتج من حمض وكحول وله روائح الفواكه، والأميد $\\text{R}-\\text{CO}-\\text{NH}_2$ ترتبط فيه مجموعة الكربونيل بذرة نيتروجين.",
+   "books": [
+    "chem2-2:5-3"
+   ],
+   "tahsili": [
+    "22:5"
+   ],
+   "prereqs": [
+    "chem.derivatives.aldehydes-ketones"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.derivatives.properties",
+   "scope": "core",
+   "title": "درجات الغليان والذوبانية في المركبات العضوية",
+   "summary": "المركبات التي تكوّن روابط هيدروجينية (الأحماض الكربوكسيلية والكحولات) أعلى درجة غليان وأكثر ذوبانًا في الماء من الألدهيدات والكيتونات والإيثرات المقاربة لها في الكتلة، وأقلها الألكانات.",
+   "books": [
+    "chem2-2:5-2",
+    "chem2-2:5-3"
+   ],
+   "tahsili": [
+    "22:6"
+   ],
+   "prereqs": [
+    "chem.derivatives.acids-esters-amides",
+    "chem.derivatives.ethers-amines",
+    "chem.forces.hydrogen-bond"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.derivatives.reactions-basic",
+   "scope": "core",
+   "title": "تفاعلات الاستبدال والحذف والإضافة",
+   "summary": "في الاستبدال تحل ذرة أو مجموعة محل أخرى، وفي الحذف تُنزع ذرات من ذرتي كربون متجاورتين فتتكون رابطة ثنائية، وفي الإضافة ترتبط ذرات بذرتي الرابطة الثنائية أو الثلاثية فتنكسر رابطة باي.",
+   "books": [
+    "chem2-2:5-4"
+   ],
+   "tahsili": [
+    "23:1",
+    "23:2",
+    "23:3"
+   ],
+   "prereqs": [
+    "chem.derivatives.halides",
+    "chem.derivatives.alcohols",
+    "chem.hydrocarbons.alkenes"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.derivatives.reactions-oxidation-condensation",
+   "scope": "core",
+   "title": "تفاعلات الأكسدة والاختزال والتكثف العضوية",
+   "summary": "أكسدة المركب العضوي اكتسابه أكسجين أو فقده هيدروجين: الكحول الأولي يتأكسد إلى ألدهيد ثم حمض كربوكسيلي، والثانوي إلى كيتون، والاختزال عكس ذلك، وفي التكثف يتحد جزيئان مع فقد جزيء صغير كالماء، كتكوين الإستر.",
+   "books": [
+    "chem2-2:5-4"
+   ],
+   "tahsili": [
+    "23:4",
+    "23:5"
+   ],
+   "prereqs": [
+    "chem.derivatives.reactions-basic",
+    "chem.derivatives.aldehydes-ketones",
+    "chem.derivatives.acids-esters-amides"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.derivatives.polymers",
+   "scope": "core",
+   "title": "البوليمرات",
+   "summary": "البوليمر جزيء كبير جدًا يتكون من وحدات بنائية صغيرة متكررة (مونمرات) بتفاعل الإضافة أو التكثف، ومعظم البوليمرات الصناعية غير نشطة كيميائيًا ولا تذوب في الماء ورديئة التوصيل للكهرباء.",
+   "books": [
+    "chem2-2:5-5"
+   ],
+   "tahsili": [
+    "24:1",
+    "24:2"
+   ],
+   "prereqs": [
+    "chem.derivatives.reactions-basic",
+    "chem.derivatives.reactions-oxidation-condensation"
+   ],
+   "verified": false
+  },
+  {
    "id": "chem.redox.balancing",
    "scope": "stub",
    "title": "وزن معادلات الأكسدة والاختزال",
