@@ -1816,6 +1816,110 @@
    "verified": false
   },
   {
+   "id": "chem.biomolecules.amino-acids-peptides",
+   "scope": "core",
+   "title": "الأحماض الأمينية والرابطة الببتيدية",
+   "summary": "الحمض الأميني فيه مجموعة أمين $-\\text{NH}_2$ ومجموعة كربوكسيل $-\\text{COOH}$ وسلسلة جانبية على ذرة كربون واحدة، ويرتبط حمضان أمينيان بتفاعل تكثف يُطلق الماء فتتكون رابطة ببتيدية $-\\text{CO}-\\text{NH}-$، والبروتين بوليمر من سلسلة طويلة من الأحماض الأمينية.",
+   "books": [
+    "chem2-2:6-1"
+   ],
+   "tahsili": [
+    "25:1"
+   ],
+   "prereqs": [
+    "chem.derivatives.ethers-amines",
+    "chem.derivatives.acids-esters-amides",
+    "chem.derivatives.polymers"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.biomolecules.protein-functions",
+   "scope": "core",
+   "title": "وظائف البروتينات والإنزيمات",
+   "summary": "للبروتينات وظائف: تسريع التفاعلات (الإنزيمات)، ونقل المواد (الهيموجلوبين)، والدعم البنائي (الكولاجين والكيراتين)، والإشارات الخلوية (هرمونات كالأنسولين)، والإنزيم ترتبط المادة الخاضعة لفعله بموقعه النشط، والحرارة وتغير الوسط الحمضي تُفقد البروتين شكله ووظيفته.",
+   "books": [
+    "chem2-2:6-1"
+   ],
+   "tahsili": [
+    "25:1"
+   ],
+   "prereqs": [
+    "chem.biomolecules.amino-acids-peptides",
+    "chem.rates.catalysts"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.biomolecules.carbohydrates",
+   "scope": "core",
+   "title": "الكربوهيدرات",
+   "summary": "الكربوهيدرات مركبات فيها عدة مجموعات هيدروكسيل ومجموعة كربونيل، وصيغتها العامة $(\\text{CH}_2\\text{O})_n$، وتكون سكريات أحادية (الجلوكوز والفركتوز والجلاكتوز) أو ثنائية (السكروز واللاكتوز) أو عديدة التسكر (النشا والجلايكوجين والسليلوز).",
+   "books": [
+    "chem2-2:6-2"
+   ],
+   "tahsili": [
+    "25:2"
+   ],
+   "prereqs": [
+    "chem.derivatives.alcohols",
+    "chem.derivatives.aldehydes-ketones",
+    "chem.derivatives.polymers"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.biomolecules.fatty-acids-triglycerides",
+   "scope": "core",
+   "title": "الأحماض الدهنية والجليسريدات الثلاثية والتصبن",
+   "summary": "الحمض الدهني حمض كربوكسيلي طويل السلسلة، مشبع إن كانت روابطه أحادية، وغير مشبع إن كان فيه رابطة ثنائية أو أكثر، والجليسريد الثلاثي إستر من الجليسرول وثلاثة أحماض دهنية يخزن الطاقة، وتميّهه بقاعدة قوية يسمى التصبن وينتج الصابون والجليسرول.",
+   "books": [
+    "chem2-2:6-3"
+   ],
+   "tahsili": [
+    "25:3"
+   ],
+   "prereqs": [
+    "chem.derivatives.acids-esters-amides",
+    "chem.hydrocarbons.saturation"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.biomolecules.lipid-types",
+   "scope": "core",
+   "title": "الليبيدات الفوسفورية والشموع والستيرويدات",
+   "summary": "الليبيدات جزيئات حيوية كبيرة غير قطبية، منها الليبيدات الفوسفورية التي تكوّن الأغشية الخلوية، والشموع (إستر حمض دهني وكحول طويل السلسلة)، والستيرويدات ذات الحلقات الأربع الملتحمة مثل الكولسترول.",
+   "books": [
+    "chem2-2:6-3"
+   ],
+   "tahsili": [
+    "25:3"
+   ],
+   "prereqs": [
+    "chem.biomolecules.fatty-acids-triglycerides",
+    "chem.hydrocarbons.cycloalkanes"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.biomolecules.nucleic-acids",
+   "scope": "core",
+   "title": "الأحماض النووية",
+   "summary": "الأحماض النووية بوليمرات حيوية فيها نيتروجين تخزن المعلومات الوراثية وتنقلها، ووحدتها النيوكليوتيد (فوسفات وسكر خماسي وقاعدة نيتروجينية)، وفي DNA شريطان ملتفان تتزاوج قواعدهما A مع T و G مع C، وفي RNA شريط واحد واليوراسيل بدل الثايمين.",
+   "books": [
+    "chem2-2:6-4"
+   ],
+   "tahsili": [
+    "25:4"
+   ],
+   "prereqs": [
+    "chem.biomolecules.carbohydrates",
+    "chem.forces.hydrogen-bond"
+   ],
+   "verified": false
+  },
+  {
    "id": "chem.redox.balancing",
    "scope": "stub",
    "title": "وزن معادلات الأكسدة والاختزال",

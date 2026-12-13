@@ -102,8 +102,11 @@ try {
   ok('خمس صحيحة من جلسة واحدة لا تكفي للإتقان', (await stateOf(STU)).state === 'learning');
   await answerSession(2, true);
   ok('أداء صحيح من جلستين وبمستويين: «متقن»', (await stateOf(STU)).state === 'mastered');
+  // نقصر الوزن على أسئلة المفهوم (داخل المعاملة) لأن مفهومًا صغيرًا بين مئات الأسئلة يُقرَّب إلى 0%
+  await c.query(`update public.questions set status = 'in_review' where status = 'approved' and id in (select question_id from public.question_concepts where concept_id <> $1)
+    and id not in (select question_id from public.question_concepts where concept_id = $1)`, [C]);
   const rd = (await one(STU, 'select public.foundation_map(2::smallint) r')).readiness;
-  ok('الجاهزية تحسب المفهوم المتقن', rd.mastered === 1 && rd.pct > 0, JSON.stringify(rd));
+  ok('الجاهزية تحسب المفهوم المتقن', rd.mastered === 1 && rd.pct === 100, JSON.stringify(rd));
 
   // خطأ في آخر إجابتين بعد أداء جيد: «يحتاج مراجعة» (نجعل وقتهما بعد ما سبق لأن المعاملة واحدة)
   await age(30);
