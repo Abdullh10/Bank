@@ -171,6 +171,7 @@ export function checkLesson(les, conceptIds) {
       if (unbalanced(v)) errs.push(`${at} (${path.join('.')}): علامة $ بلا نظير`);
       for (const e of checkBidi(v)) errs.push(`${at} (${path.join('.')}): ${e}`);
       for (const e of checkNoCalculator(v)) errs.push(`${at} (${path.join('.')}): ${e}`);
+      if (/\\n(?![a-zA-Z])/.test(v.replace(/\$[^$]*\$/g, ''))) errs.push(`${at} (${path.join('.')}): «\\n» حرفية بدل سطر جديد`);
       if (/[\u0000-\u0009\u000b-\u001f]/.test(v)) errs.push(`${at} (${path.join('.')}): محرف تحكم في النص (مثل \\t بدل \\text)`);
     } else if (Array.isArray(v)) v.forEach((x, i) => walk(x, [...path, i]));
     else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walk(x, [...path, k]);
