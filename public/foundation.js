@@ -28,6 +28,8 @@ const bookRef = (b, esc) => {
   return `${bookName(k, esc)} · الدرس ${ltr(l, esc)}`;
 };
 const BOOK_ORDER = Object.keys(BOOKS);
+// لون كل كتاب في رفّ الكتب (ألوان أيقونات الموقع نفسها)
+const BOOK_TONE = { chem1: 'teal', 'chem2-1': 'navy', 'chem2-2': 'green', chem3: 'gold' };
 // فهارس الكتب (data/curriculum/chem.json): الخريطة مرتبة بالمقررات ثم الفصول ثم الدروس كما في الكتاب
 let curriculum = null;
 const loadCurriculum = () => (curriculum ||= fetch(new URL('../data/curriculum/chem.json', location.href))
@@ -76,13 +78,25 @@ export async function foundationEntry(ctx, box) {
   box.hidden = false;
 }
 
-// ---------- الصفحة: الخريطة أو الدرس ----------
-export async function pageFoundation(ctx, arg) {
+// ---------- الصفحة: الكتب، أو كتاب واحد، أو الدرس ----------
+// #/foundation: بطاقات الكتب الأربعة · #/foundation/book/chem2-1: فصول كتاب واحد · #/foundation/<المفهوم>: الدرس
+export async function pageFoundation(ctx, arg, sub) {
+  if (arg === 'book') return mapPage(ctx, sub ? decodeURIComponent(sub) : null);
   if (arg) return lessonPage(ctx, arg);
-  return mapPage(ctx);
+  return mapPage(ctx, null);
 }
+export const bookHref = k => `#/foundation/book/${encodeURIComponent(k)}`;
 
-async function mapPage(ctx) {
+// «درس واحد · درسان · 3 دروس · 11 درسًا» (العدد مع المعدود كما يُكتب بالعربية)
+const count = (n, [one, two, few, many]) => (n === 1 ? one : n === 2 ? two : `${n} ${n >= 3 && n <= 10 ? few : many}`);
+const LESSONS = ['درس واحد', 'درسان', 'دروس', 'درسًا'];
+const CHAPTERS = ['فصل واحد', 'فصلان', 'فصول', 'فصلًا'];
+// الفصول المفتوحة في كل كتاب تبقى كما تركها المستخدم حين يعود إليه (أو بعد اعتماد درس)
+const opened = {};
+let lastConcept = null; // آخر درس فُتح: يُفتح فصله عند العودة إلى كتابه
+let focusTitle = false; // الانتقال بين الكتب: ينتقل التركيز إلى عنوان الكتاب لقارئ الشاشة
+
+async function mapPage(ctx, bookId) {
   const { api, esc, $app, fail, toast } = ctx;
   const reviewer = !!ctx.reviewer;
   const [m, admin] = await Promise.all([api(`/foundation/map?subject=${SUBJECT}`), reviewer ? api('/foundation/admin').catch(() => null) : null]);
@@ -96,97 +110,199 @@ async function mapPage(ctx) {
   const lessonTitle = ref => book(ref.split(':')[0])?.chapters.flatMap(ch => ch.lessons).find(l => l.id === ref)?.title;
   const placed = (core.length ? m.concepts : []).map(c => ({ c, p: placeOf(c) })).filter(x => x.p)
     .sort((x, y) => x.p.i - y.p.i || x.p.ch - y.p.ch || x.p.n - y.p.n);
-  const books = BOOK_ORDER.filter(k => placed.some(x => x.p.k === k));
+  // الكتب بترتيبها: من الفهرس إن وُجد، وإلا من مواضع المفاهيم
+  const books = cur ? BOOK_ORDER.filter(k => book(k)) : BOOK_ORDER.filter(k => placed.some(x => x.p.k === k));
+  if (bookId && !books.includes(bookId)) { location.replace('#/foundation'); return; }
+  const going = c => c.lesson && c.stage > 0 && !c.completed;
+  // ملخص مجموعة مفاهيم: المتاح منها، وما أكمله الطالب، وما أتقنه (الإكمال غير الإتقان)، وحالة الاعتماد للفريق
+  const tally = cs => ({
+    ready: cs.filter(c => c.lesson).length, done: cs.filter(c => c.lesson && c.completed).length, going: cs.filter(going).length,
+    mastered: cs.filter(c => c.state === 'mastered').length, started: cs.some(c => c.state !== 'new' || c.stage > 0),
+    approved: cs.filter(c => status[c.id]?.status === 'approved').length, draft: cs.filter(c => status[c.id]?.status === 'draft').length,
+  });
+  const inBook = k => placed.filter(x => x.p.k === k).map(x => x.c);
   const prereqNote = c => {
     const weak = c.prereqs.map(id => byId[id]).filter(p => p && p.scope === 'core' && p.state !== 'mastered');
     return weak.length ? `<span class="small muted">يُستحسن قبله: ${weak.map(p => esc(p.title)).join('، ')}</span>` : '';
   };
-  const row = c => {
+  const stBadge = st => (m.preview ? '' : `<span class="fd-st ${st.cls}">${st.t}</span>`);
+  // here: الدرس المعروض فيه المفهوم، فلا يتكرر في السطر (تُذكر مواضعه الأخرى فقط)
+  const row = (c, here) => {
     const st = STATES[c.state] || STATES.new;
     const a = status[c.id];
-    const go = c.lesson ? `<a class="btn ${c.state === 'review' || (c.stage > 0 && !c.completed) ? 'primary' : ''}" href="#/foundation/${encodeURIComponent(c.id)}">${
-      m.preview ? 'معاينة' : c.stage > 0 && !c.completed ? 'أكمل الدرس' : c.state === 'review' ? 'راجع الدرس' : c.completed ? 'افتح الدرس' : 'ابدأ الدرس'}</a>` : '<span class="small muted">الدرس قيد الإعداد</span>';
-    return `<li class="fd-node">
+    const refs = (c.books || []).filter(r => r !== here);
+    const go = c.lesson ? `<a class="btn ${c.state === 'review' || going(c) ? 'primary' : ''}" href="#/foundation/${encodeURIComponent(c.id)}">${
+      m.preview ? 'معاينة' : going(c) ? 'أكمل الدرس' : c.state === 'review' ? 'راجع الدرس' : c.completed ? 'افتح الدرس' : 'ابدأ الدرس'}</a>` : '<span class="small muted">الدرس قيد الإعداد</span>';
+    return `<li class="fd-node" data-concept="${esc(c.id)}">
       <span class="fd-dot ${st.cls}" aria-hidden="true"></span>
       <div class="fd-node-body"><b>${esc(c.title)}</b>
-        ${placeOf(c) ? `<span class="small muted">${(c.books || []).map(r => `${bookRef(r, esc)}${lessonTitle(r) ? `: ${esc(lessonTitle(r))}` : ''}`).join('، ')}</span>` : ''}
+        ${refs.length ? `<span class="small muted">${here ? 'يرد أيضًا في ' : ''}${refs.map(r => `${bookRef(r, esc)}${lessonTitle(r) ? `: ${esc(lessonTitle(r))}` : ''}`).join('، ')}</span>` : ''}
         <span class="small muted">${c.scope === 'stub' ? 'مفهوم سابق تعتمد عليه الدروس التالية · ' : ''}${c.minutes ? `نحو ${c.minutes} دقائق · ` : ''}${c.questions ? `${c.questions} سؤالًا في التجميعات` : 'لا أسئلة مربوطة بعد'}${c.completed ? ' · أكملت الدرس' : ''}</span>
         ${m.preview ? '' : prereqNote(c)}
         ${a?.status ? `<span class="small">${a.status === 'approved' ? '<span class="badge ok">معتمد</span>' : '<span class="badge warn">مسودة</span>'} النسخة ${a.version} · ${a.learners ? `بدأه ${a.learners} من الطلاب` : 'لم يبدأه طالب بعد'}</span>` : ''}</div>
-      <div class="fd-node-acts">${m.preview ? '' : `<span class="fd-st ${st.cls}">${st.t}</span>`}
+      <div class="fd-node-acts">${stBadge(st)}
         ${go}
         ${!m.preview && c.questions ? `<button type="button" class="fd-quick" data-quick="${esc(c.id)}">${line('next', 15)}تحدٍّ سريع</button>` : ''}
         ${a?.status ? `<button type="button" data-status="${esc(c.id)}" data-to="${a.status === 'approved' ? 'draft' : 'approved'}">${a.status === 'approved' ? 'إرجاع إلى مسودة' : 'اعتماد الدرس'}</button>` : ''}</div>
     </li>`;
   };
-  const linked = (c, l) => {
+  // درس يغطيه مفهوم شُرح في كتاب سابق (مثل التركيب النسبي في كيمياء 1 و 2-1): بطاقة إحالة بحالة الإتقان نفسها وزر يفتح الدرس
+  const linked = c => {
     const st = STATES[c.state] || STATES.new, p = placeOf(c);
-    return `<li class="fd-node fd-link">
+    return `<li class="fd-node fd-link" data-concept="${esc(c.id)}">
       <span class="fd-dot ${st.cls}" aria-hidden="true"></span>
       <div class="fd-node-body"><b>${esc(c.title)}</b>
-        <span class="small muted">الدرس ${ltr(l.id.split(':')[1], esc)}: ${esc(l.title)}</span>
         <span class="small fd-where">${line('book', 14)}مشروح في ${bookName(p.k, esc)} · الفصل ${ltr(String(p.ch), esc)} · الإتقان مشترك بين الكتابين</span></div>
-      <div class="fd-node-acts">${m.preview ? '' : `<span class="fd-st ${st.cls}">${st.t}</span>`}
+      <div class="fd-node-acts">${stBadge(st)}
         ${c.lesson ? `<a class="btn" href="#/foundation/${encodeURIComponent(c.id)}">${m.preview ? 'معاينة' : c.completed ? 'افتح الدرس' : 'اذهب إلى الدرس'}</a>` : '<span class="small muted">الدرس قيد الإعداد</span>'}</div>
     </li>`;
   };
-  // الفهرس كاملًا: كل دروس الكتب بترتيبها؛ الدرس الذي لم يُكتب تأسيسه «قيد الإعداد» بلا أزرار
-  // يُفتح الكتاب الذي فيه دروس جاهزة؛ وإن لم يوجد فأول كتاب فيه مفاهيم
-  const openBooks = new Set(placed.filter(x => x.c.lesson).map(x => x.p.k));
-  if (!openBooks.size && placed.length) openBooks.add(placed[0].p.k);
-  const fullIndex = () => BOOK_ORDER.map(k => book(k)).filter(Boolean).map(bk => {
-    const here = placed.filter(x => x.p.k === bk.id);
-    const ready = here.filter(x => x.c.lesson).length;
-    const total = bk.chapters.reduce((n, ch) => n + ch.lessons.length, 0);
-    const open = openBooks.has(bk.id);
-    return `<details class="card fd-book" ${open ? 'open' : ''}><summary>${ttl('book', `${bookName(bk.id, esc)} <span class="small muted">· ${esc(bk.grade || '')}</span>`)}
-        <span class="small muted">${ready ? `${ready} ${ready === 1 ? 'درس جاهز' : ready === 2 ? 'درسان جاهزان' : 'دروس جاهزة'} · ` : ''}${total} درسًا في الكتاب</span></summary>
-      ${bk.chapters.map(ch => `<h3 class="fd-ch">الفصل <bdi>${ch.number}</bdi>: ${esc(ch.title)}</h3>
-        <ol class="fd-map">${ch.lessons.map(l => {
-          const own = here.filter(x => x.p.b === l.id).map(x => row(x.c)).join('');
-          if (own) return own;
-          // درس يغطيه مفهوم شُرح في كتاب سابق (مثل التركيب النسبي في كيمياء 1 و 2-1): بطاقة إحالة بحالة الإتقان نفسها وزر يفتح الدرس
-          const also = m.concepts.filter(c => (c.books || []).includes(l.id) && placeOf(c)?.b !== l.id);
-          if (also.length) return also.map(c => linked(c, l)).join('');
-          return `<li class="fd-node fd-todo"><span class="fd-dot s0" aria-hidden="true"></span>
-            <div class="fd-node-body"><b>${esc(l.title)}</b><span class="small muted">الدرس ${ltr(l.id.split(':')[1], esc)}</span></div>
-            <span class="small muted">قيد الإعداد</span></li>`;
-        }).join('')}</ol>`).join('')}
-    </details>`;
-  }).join('');
-  $app.innerHTML = `<div class="crumbs">${m.preview ? 'التأسيس (معاينة الفريق)' : '<a href="#/tahsili">الاستعداد للتحصيلي</a> ‹ التأسيس'}</div>
-    <section class="hero banner"><div class="hero-ic">${icon('layers', 64)}<div>
-      <span class="eyebrow">${icon('spark', 18)} اختياري لمن يحتاج بناء الأساس</span>
-      <h1>التأسيس · الكيمياء</h1>
-      <p class="muted">لكل مفهوم درس قصير بسبع مراحل، ثم أسئلة من التجميعات. حالة المفهوم تتغير بأدائك في الأسئلة، لا بمجرد إكمال الدرس.</p></div></div></section>
-    ${m.preview ? `<p class="notice info">معاينة: يرى الفريق كل الدروس ومنها المسودات، ولا تُحفظ إجاباته. الطالب لا يرى الدرس حتى يُعتمد.${reviewer ? '' : ' الاعتماد للمراجع العلمي ومالك المشروع.'}</p>` : ''}
-    ${!m.preview && !visible.length ? '<p class="notice info">لم تُنشر دروس التأسيس بعد؛ ستظهر هنا حين يعتمدها المراجع.</p>' : ''}
-    ${m.preview ? '' : `<div class="grid2 fd-top">
-      <section class="card fd-ready">${ttl('target', 'جاهزيتي للتحصيلي')}
-        <div class="fd-ready-row"><span class="fd-level big ${lv.cls}">${esc(lv.t)}</span>
-          <div><b>${m.readiness.pct}%</b> <span class="small muted">تقديري</span><div class="bar"><span style="width:${m.readiness.pct}%"></span></div>
-          <span class="small">أتقنت ${m.readiness.mastered} من ${m.readiness.total} مفاهيم أساسية</span></div></div>
-        <p class="small muted">تقدير داخلي في «إتقان» يزن كل مفهوم بعدد أسئلته في التجميعات، وليس درجة رسمية ولا توقعًا لدرجة هيئة تقويم التعليم (قياس).</p>
+  // سطر الملخص: للطالب المتاح والمكتمل والمتقن، وللفريق المعتمد والمسودات. أرقام حقيقية فقط، وبلا «0 من …» محبط قبل البدء
+  const summary = (t, short) => {
+    if (m.preview) return `${t.approved ? `<span class="badge ok">${t.approved} معتمد</span>` : ''}${t.draft ? `<span class="badge warn">${t.draft} مسودة</span>` : ''}${!t.approved && !t.draft ? '<span class="small muted">لا دروس بعد</span>' : ''}`;
+    if (!t.ready) return '<span class="small muted">دروس التأسيس قيد الإعداد</span>';
+    const avail = `<span class="small">دروس التأسيس المتاحة: <b>${t.ready}</b></span>`;
+    if (!t.started && !t.done) return `${avail}${short ? '' : '<span class="small muted">لم تبدأ بعد</span>'}`;
+    return `${avail}<span class="small">أكملت ${t.done} من ${t.ready}</span>${t.mastered ? `<span class="fd-st s3">أتقنت ${t.mastered}</span>` : ''}${
+      short ? '' : `<span class="bar ok fd-bar-mini" role="img" aria-label="أكملت ${t.done} من ${t.ready} دروس متاحة"><span style="width:${Math.round(100 * t.done / t.ready)}%"></span></span>`}`;
+  };
+  const crumbs = bookId
+    ? `<div class="crumbs">${m.preview ? '' : '<a href="#/tahsili">الاستعداد للتحصيلي</a> ‹ '}<a href="#/foundation">التأسيس${m.preview ? ' (معاينة الفريق)' : ''}</a> ‹ ${bookName(bookId, esc)}</div>`
+    : `<div class="crumbs">${m.preview ? 'التأسيس (معاينة الفريق)' : '<a href="#/tahsili">الاستعداد للتحصيلي</a> ‹ التأسيس'}</div>`;
+  const previewNote = m.preview ? `<p class="notice info">معاينة: يرى الفريق كل الدروس ومنها المسودات، ولا تُحفظ إجاباته. الطالب لا يرى الدرس حتى يُعتمد.${reviewer ? '' : ' الاعتماد للمراجع العلمي ومالك المشروع.'}</p>` : '';
+
+  if (!bookId) {
+    // ---------- بطاقات الكتب ----------
+    const tile = k => {
+      const bk = book(k), t = tally(inBook(k));
+      const chs = bk?.chapters.length, total = bk?.chapters.reduce((n, ch) => n + ch.lessons.length, 0);
+      return `<li><a class="card fd-tile t-${BOOK_TONE[k] || 'navy'}" href="${bookHref(k)}" data-book="${esc(k)}">
+        <span class="fd-tile-top">${icon('book', 44, BOOK_TONE[k] || 'navy')}${bk?.grade ? `<span class="fd-tile-grade small">${esc(bk.grade)}</span>` : ''}</span>
+        <h3 class="fd-tile-name">${bookName(k, esc)}</h3>
+        ${bk ? `<span class="small muted">${count(chs, CHAPTERS)} · ${count(total, LESSONS)}</span>` : ''}
+        <span class="fd-tile-sum">${summary(t)}</span>
+        <span class="fd-tile-go small">افتح الكتاب ${line('next', 15)}</span>
+      </a></li>`;
+    };
+    $app.innerHTML = `${crumbs}
+      <section class="hero banner fd-hero"><div class="hero-ic">${icon('layers', 64)}<div>
+        <span class="eyebrow">${icon('spark', 18)} اختياري لمن يحتاج بناء الأساس</span>
+        <h1>التأسيس · الكيمياء</h1>
+        <p class="muted">لكل مفهوم درس قصير بسبع مراحل، ثم أسئلة من التجميعات. حالة المفهوم تتغير بأدائك في الأسئلة، لا بمجرد إكمال الدرس.</p></div></div></section>
+      ${previewNote}
+      ${!m.preview && !visible.length ? '<p class="notice info">لم تُنشر دروس التأسيس بعد؛ ستظهر هنا حين يعتمدها المراجع.</p>' : ''}
+      ${m.resume && !m.preview ? `<section class="card fd-resume"><span>${icon('history', 28)} أكمل من حيث توقفت: <b>${esc(m.resume.title)}</b> · ${esc(STAGES[Math.min(m.resume.stage, 7) - 1] || '')}</span>
+        <a class="btn primary" href="#/foundation/${encodeURIComponent(m.resume.id)}">أكمل ←</a></section>` : ''}
+      <section class="fd-shelf" aria-labelledby="fd-shelf-h">
+        <div class="section-title"><h2 id="fd-shelf-h" class="ttl">${icon('book', 30)}<span>اختر الكتاب</span></h2></div>
+        <ul class="fd-books">${books.map(tile).join('')}</ul>
       </section>
-      <section class="card">${ttl('chart', 'كيف تتغير حالة المفهوم؟')}
-        <ul class="fd-legend">${Object.entries(STATES).map(([k, s]) => `<li><span class="fd-dot ${s.cls}"></span><b>${s.t}</b> <span class="small muted">${{
-          new: 'لم تجب عن أسئلته بعد.', learning: 'بدأت، والأداء لم يثبت بعد.',
-          review: 'أخطأت في آخر إجابتين بعد أداء جيد، أو مضى 21 يومًا على إتقانه.',
-          mastered: '4 صحيحة على الأقل من آخر 5 إجابات، في جلستين مختلفتين وبمستويين مختلفين.' }[k]}</span></li>`).join('')}</ul>
-      </section></div>`}
-    ${m.resume && !m.preview ? `<section class="card fd-resume"><span>${icon('history', 28)} أكمل من حيث توقفت: <b>${esc(m.resume.title)}</b> · ${esc(STAGES[Math.min(m.resume.stage, 7) - 1] || '')}</span>
-      <a class="btn primary" href="#/foundation/${encodeURIComponent(m.resume.id)}">أكمل ←</a></section>` : ''}
-    ${cur ? fullIndex() : books.map(k => {
-      const items = placed.filter(x => x.p.k === k);
-      return `<section class="card fd-book">${ttl('book', bookName(k, esc))}
-        <ol class="fd-map">${items.map(x => row(x.c)).join('')}</ol></section>`;
-    }).join('')}`;
+      ${m.preview ? '' : `<div class="grid2 fd-top">
+        <section class="card fd-ready">${ttl('target', 'جاهزيتي للتحصيلي')}
+          <div class="fd-ready-row"><span class="fd-level big ${lv.cls}">${esc(lv.t)}</span>
+            <div><b>${m.readiness.pct}%</b> <span class="small muted">تقديري</span><div class="bar"><span style="width:${m.readiness.pct}%"></span></div>
+            <span class="small">أتقنت ${m.readiness.mastered} من ${m.readiness.total} مفاهيم أساسية</span></div></div>
+          <p class="small muted">تقدير داخلي في «إتقان» يزن كل مفهوم بعدد أسئلته في التجميعات، وليس درجة رسمية ولا توقعًا لدرجة هيئة تقويم التعليم (قياس).</p>
+        </section>
+        <section class="card">${ttl('chart', 'كيف تتغير حالة المفهوم؟')}
+          <ul class="fd-legend">${Object.entries(STATES).map(([k, s]) => `<li><span class="fd-dot ${s.cls}"></span><b>${s.t}</b> <span class="small muted">${{
+            new: 'لم تجب عن أسئلته بعد.', learning: 'بدأت، والأداء لم يثبت بعد.',
+            review: 'أخطأت في آخر إجابتين بعد أداء جيد، أو مضى 21 يومًا على إتقانه.',
+            mastered: '4 صحيحة على الأقل من آخر 5 إجابات، في جلستين مختلفتين وبمستويين مختلفين.' }[k]}</span></li>`).join('')}</ul>
+        </section></div>`}`;
+    $app.querySelectorAll('.fd-tile').forEach(a => { a.addEventListener('click', () => { focusTitle = true; }); });
+    return;
+  }
+
+  // ---------- كتاب واحد: فصوله قابلة للطي، وكل درس من الكتاب بمفاهيمه ----------
+  const bk = book(bookId), inThis = placed.filter(x => x.p.k === bookId), t = tally(inThis.map(x => x.c));
+  const bi = books.indexOf(bookId), prevB = books[bi - 1], nextB = books[bi + 1];
+  const chId = n => `fd-ch-${bookId}-${n}`;
+  const lessonItems = l => {
+    // المفهوم المشروح في هذا الدرس، وإلا مفهوم شُرح في كتاب سابق، وإلا «قيد الإعداد» بلا أزرار
+    const own = inThis.filter(x => x.p.b === l.id).map(x => row(x.c, l.id)).join('');
+    if (own) return own;
+    const also = m.concepts.filter(c => (c.books || []).includes(l.id) && placeOf(c)?.b !== l.id);
+    if (also.length) return also.map(linked).join('');
+    return `<li class="fd-node fd-todo"><span class="fd-dot s0" aria-hidden="true"></span>
+      <div class="fd-node-body"><span class="small muted">درس التأسيس قيد الإعداد</span></div></li>`;
+  };
+  let chapters = [];
+  if (bk) {
+    chapters = bk.chapters.map(ch => ({ ch, t: tally(inThis.filter(x => x.p.ch === ch.number).map(x => x.c)), cs: inThis.filter(x => x.p.ch === ch.number).map(x => x.c) }));
+    if (!opened[bookId]) {
+      // يُفتح فصل آخر درس زاره، أو فصل الدرس الجاري، أو أول فصل فيه درس متاح لم يكمله، وإلا الفصل الأول
+      const pick = chapters.find(x => x.cs.some(c => c.id === lastConcept)) || chapters.find(x => x.cs.some(c => c.id === m.resume?.id))
+        || chapters.find(x => x.cs.some(going)) || (m.preview ? null : chapters.find(x => x.cs.some(c => c.lesson && !c.completed))) || chapters[0];
+      opened[bookId] = new Set(pick ? [pick.ch.number] : []);
+    } else if (lastConcept) {
+      const back = chapters.find(x => x.cs.some(c => c.id === lastConcept));
+      if (back) opened[bookId].add(back.ch.number);
+    }
+  }
+  const open = opened[bookId] || new Set();
+  const allOpen = () => chapters.length && chapters.every(x => open.has(x.ch.number));
+  const chapter = ({ ch, t: ct }) => {
+    const isOpen = open.has(ch.number);
+    return `<section class="card fd-chap" data-ch="${ch.number}">
+      <h2 class="fd-chap-h"><button type="button" class="fd-chap-btn" aria-expanded="${isOpen}" aria-controls="${chId(ch.number)}" data-toggle="${ch.number}">
+        <span class="fd-chap-n" aria-hidden="true">${ltr(String(ch.number), esc)}</span>
+        <span class="fd-chap-txt"><span class="fd-chap-k small">الفصل ${ltr(String(ch.number), esc)}</span><span class="fd-chap-t">${esc(ch.title)}</span>
+          <span class="fd-chap-meta"><span class="small muted">${count(ch.lessons.length, LESSONS)}</span>${summary(ct, true)}</span></span>
+        ${line('chev', 22, 'fd-chev')}
+      </button></h2>
+      <div class="fd-chap-body" id="${chId(ch.number)}" ${isOpen ? '' : 'hidden'}>
+        <ol class="fd-lessons">${ch.lessons.map(l => `<li class="fd-les">
+          <h3 class="fd-les-h"><span class="fd-les-n">${ltr(l.id.split(':')[1], esc)}</span><span>${esc(l.title)}</span></h3>
+          <ul class="fd-map">${lessonItems(l)}</ul></li>`).join('')}</ol>
+      </div></section>`;
+  };
+  const sw = k => `<a href="${bookHref(k)}" class="${k === bookId ? 'on' : ''}" ${k === bookId ? 'aria-current="page"' : ''} data-book="${esc(k)}"><span>${bookName(k, esc)}</span></a>`;
+  $app.innerHTML = `${crumbs}
+    <nav class="fd-switch" aria-label="كتب الكيمياء">${books.map(sw).join('')}</nav>
+    ${previewNote}
+    <header class="card fd-bookhead">
+      ${icon('book', 56, BOOK_TONE[bookId] || 'navy')}
+      <div class="fd-bookhead-txt">
+        <h1 id="fd-book-title" tabindex="-1">${bookName(bookId, esc)}</h1>
+        <p class="small muted">${bk?.grade ? `${esc(bk.grade)} · ` : ''}${bk ? `${count(bk.chapters.length, CHAPTERS)} · ${count(bk.chapters.reduce((n, ch) => n + ch.lessons.length, 0), LESSONS)}` : ''}</p>
+        <div class="fd-bookhead-sum">${summary(t)}</div>
+      </div>
+    </header>
+    ${bk ? `<div class="fd-chaps-bar"><span class="small muted">اضغط على الفصل لعرض دروسه</span>
+      <button type="button" id="fd-all" aria-controls="${chapters.map(x => chId(x.ch.number)).join(' ')}">${allOpen() ? 'اطوِ كل الفصول' : 'افتح كل الفصول'}</button></div>
+      ${chapters.map(chapter).join('')}`
+    : `<section class="card"><ul class="fd-map">${inThis.map(x => row(x.c)).join('')}</ul></section>`}
+    <nav class="fd-pager" aria-label="الكتاب السابق والتالي">
+      ${prevB ? `<a class="btn" href="${bookHref(prevB)}" data-book="${esc(prevB)}">${line('prev', 16)}<span>${bookName(prevB, esc)}</span></a>` : '<span></span>'}
+      <a class="btn" href="#/foundation">كل الكتب</a>
+      ${nextB ? `<a class="btn" href="${bookHref(nextB)}" data-book="${esc(nextB)}"><span>${bookName(nextB, esc)}</span>${line('next', 16)}</a>` : '<span></span>'}
+    </nav>`;
+  lastConcept = null;
+  const setOpen = (btn, on) => {
+    const n = Number(btn.dataset.toggle);
+    btn.setAttribute('aria-expanded', String(on));
+    document.getElementById(chId(n)).hidden = !on;
+    if (on) open.add(n); else open.delete(n);
+  };
+  const allBtn = document.getElementById('fd-all');
+  const syncAll = () => { if (allBtn) allBtn.textContent = allOpen() ? 'اطوِ كل الفصول' : 'افتح كل الفصول'; };
+  $app.querySelectorAll('[data-toggle]').forEach(b => { b.onclick = () => { setOpen(b, b.getAttribute('aria-expanded') !== 'true'); syncAll(); }; });
+  if (allBtn) allBtn.onclick = () => { const on = !allOpen(); $app.querySelectorAll('[data-toggle]').forEach(b => setOpen(b, on)); syncAll(); };
+  $app.querySelectorAll('a[data-book]').forEach(a => { a.addEventListener('click', () => { focusTitle = true; }); });
+  if (focusTitle) { focusTitle = false; document.getElementById('fd-book-title')?.focus({ preventScroll: true }); }
   $app.querySelectorAll('[data-quick]').forEach(b => { b.onclick = () => startConceptPractice(ctx, b.dataset.quick, b); });
   $app.querySelectorAll('[data-status]').forEach(b => {
     b.onclick = async () => {
       b.disabled = true;
-      try { await api('/foundation/status', { method: 'POST', body: { concept: b.dataset.status, status: b.dataset.to } }); toast(b.dataset.to === 'approved' ? 'اعتُمد الدرس وصار يظهر للطلاب' : 'أُرجع الدرس إلى مسودة'); await mapPage(ctx); }
-      catch (e) { fail(e); b.disabled = false; }
+      const id = b.dataset.status;
+      try {
+        await api('/foundation/status', { method: 'POST', body: { concept: id, status: b.dataset.to } });
+        toast(b.dataset.to === 'approved' ? 'اعتُمد الدرس وصار يظهر للطلاب' : 'أُرجع الدرس إلى مسودة');
+        await mapPage(ctx, bookId);
+        // يبقى التركيز على زر الدرس نفسه بعد إعادة الرسم (لوحة المفاتيح وقارئ الشاشة)
+        $app.querySelector(`[data-status="${CSS.escape(id)}"]`)?.focus({ preventScroll: true });
+      } catch (e) { fail(e); b.disabled = false; }
     };
   });
 }
@@ -196,6 +312,7 @@ let L = null; // الدرس الجاري
 
 async function lessonPage(ctx, id) {
   const { api } = ctx;
+  lastConcept = id;
   if (!L || L.id !== id) {
     const [data, map] = await Promise.all([api(`/foundation/lesson?id=${encodeURIComponent(id)}`), api(`/foundation/map?subject=${SUBJECT}`)]);
     const saved = data.progress && !data.progress.completed ? Math.max(0, Math.min(6, data.progress.stage - 1)) : 0;
@@ -206,6 +323,8 @@ async function lessonPage(ctx, id) {
 
 const titleOf = (id) => L.map.concepts.find(c => c.id === id)?.title || id;
 const mine = () => L.map.concepts.find(c => c.id === L.id);
+// كتاب الدرس: أول موضع له في ترتيب الكتب، وإليه تعود روابط «فصول الكتاب»
+const homeBook = () => placeOf(L.data.concept)?.k || null;
 
 function save(ctx) {
   const st = L.stage + 1;
@@ -226,8 +345,9 @@ function render(ctx) {
   const { esc, $app } = ctx;
   const d = L.data, c = d.content;
   const books = (d.concept.books || []).map(b => bookRef(b, esc)).join(' · ');
+  const home = homeBook();
   $app.innerHTML = `<div class="fd-run">
-    <div class="crumbs"><a href="#/tahsili">الاستعداد للتحصيلي</a> ‹ <a href="#/foundation">التأسيس</a> ‹ الكيمياء</div>
+    <div class="crumbs">${d.preview ? '' : '<a href="#/tahsili">الاستعداد للتحصيلي</a> ‹ '}<a href="#/foundation">التأسيس</a> ‹ ${home ? `<a href="${bookHref(home)}">${bookName(home, esc)}</a>` : 'الكيمياء'}</div>
     <header class="fd-head">
       <h1>${esc(d.concept.title)}</h1>
       <div class="small fd-meta">${books}${c.minutes ? ` · نحو ${c.minutes} دقائق` : ''}${d.preview ? ` · <span class="badge ${d.status === 'approved' ? 'ok' : 'warn'}">${d.status === 'approved' ? 'معتمد' : 'مسودة'} · النسخة ${d.version}</span>` : ''}</div>
@@ -236,7 +356,7 @@ function render(ctx) {
     </header>
     <div class="fd-body" id="fd-body">${stageHtml(ctx)}</div>
     <nav class="fd-bar"><div>
-      ${L.stage > 0 ? `<button type="button" id="fd-back">${line('prev', 17)}السابق</button>` : '<a class="btn" href="#/foundation">الخريطة</a>'}
+      ${L.stage > 0 ? `<button type="button" id="fd-back">${line('prev', 17)}السابق</button>` : `<a class="btn" href="${home ? bookHref(home) : '#/foundation'}">${home ? 'فصول الكتاب' : 'الخريطة'}</a>`}
       ${L.stage < 6 ? `<button type="button" class="primary" id="fd-next" ${canNext() ? '' : 'disabled'}>${L.stage === 1 && c.discover?.sim && !simDone() ? 'تخطَّ' : L.stage === 3 && L.step < c.example.steps.length ? 'الخطوة التالية' : 'التالي'}${line('next', 17)}</button>` : ''}
     </div></nav>
   </div>`;
@@ -453,7 +573,7 @@ async function cardStage(ctx) {
       <p class="small muted">إكمال الدرس خطوة، والإتقان يُقاس بأدائك في الأسئلة.</p>
       <div class="actions">
         ${me?.questions ? `<button type="button" class="primary" id="fd-quick">${line('next', 16)}تحدٍّ سريع (5 أسئلة)</button>` : ''}
-        <a class="btn" href="#/foundation">خريطة التأسيس</a></div>
+        <a class="btn" href="${homeBook() ? bookHref(homeBook()) : '#/foundation'}">${homeBook() ? 'العودة إلى فصول الكتاب' : 'خريطة التأسيس'}</a></div>
     </section>`}
     ${next.length || links.length ? `<section class="card">${ttl('next', 'بعد هذا المفهوم')}<ul class="fd-next">${
       next.map(n => `<li><a href="#/foundation/${encodeURIComponent(n.id)}">${esc(n.title)}</a></li>`).join('')}${

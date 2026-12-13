@@ -1078,7 +1078,7 @@ async function route() {
       else if (page === 'balance' && state.supabase) await pageStudentBalance(ctx);
       else if (page === 'inbox' && state.supabase) { await pageStudentInbox(ctx); setInboxBadge(0); inboxAt = Date.now(); }
       else if (page === 'tahsili' || page === 'nasmo') await pageStudentHome(ctx, page);
-      else if (page === 'foundation' && state.supabase) await pageFoundation(ctx, arg ? decodeURIComponent(arg) : null);
+      else if (page === 'foundation' && state.supabase) await pageFoundation(ctx, arg ? decodeURIComponent(arg) : null, hash.split('/')[3]);
       else if (page === 'prep' && state.supabase) await pageStudentPrep(ctx);
       else {
         if (page) location.replace('#/');
@@ -1118,7 +1118,7 @@ async function route() {
     else if (!page) { pageCourses({ esc, $app, courses: state.courses, current: state.course, isOwner: can('edit'), select: setCourse }); homeTop(true); }
     else if (page === 'subject' && can('edit') && state.subjects?.length) await pageSubject(sctx, decodeURIComponent(arg || ''));
     else if (page === 'compare' && can('edit') && state.subjects?.length) await pageCompare(sctx);
-    else if (page === 'foundation' && isReviewer() && state.supabase) await pageFoundation({ ...ctx, reviewer: true }, arg ? decodeURIComponent(arg) : null);
+    else if (page === 'foundation' && isReviewer() && state.supabase) await pageFoundation({ ...ctx, reviewer: true }, arg ? decodeURIComponent(arg) : null, hash.split('/')[3]);
     else if (page === 'course') await pageHome();
     else if (page === 'chapters') await pageChapters();
     else if (page === 'chapter') await pageChapter(arg);
