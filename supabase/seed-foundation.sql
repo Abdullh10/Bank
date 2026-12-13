@@ -403,7 +403,43 @@ values ('chem.hydrocarbons.aromatic', 2, 'الهيدروكربونات الأر�
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('chem.redox.balancing', 2, 'وزن معادلات الأكسدة والاختزال', null, 'stub', array['chem3:3-2']::text[], array['4:3']::text[], 101)
+values ('chem.derivatives.halides', 2, 'المجموعات الوظيفية وهاليدات الألكيل والأريل', 'المجموعة الوظيفية ذرة أو مجموعة ذرات تحدد خواص المركب، وأبسطها الهالوجين، وهاليد الألكيل $\text{R}-\text{X}$ يرتبط فيه الهالوجين بسلسلة، وهاليد الأريل يرتبط فيه بحلقة بنزين، ويُسمى بالبادئة فلورو أو كلورو أو برومو أو يودو.', 'core', array['chem2-2:5-1']::text[], array['22:1']::text[], 101)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('chem.derivatives.alcohols', 2, 'الكحولات', 'الكحول $\text{R}-\text{OH}$ فيه مجموعة الهيدروكسيل، ويُسمى بالنهاية «ول» مع رقم موقعها، ويكوّن روابط هيدروجينية فترتفع درجة غليانه وتذوب الكحولات الصغيرة في الماء.', 'core', array['chem2-2:5-2']::text[], array['22:2']::text[], 102)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('chem.derivatives.ethers-amines', 2, 'الإيثرات والأمينات', 'الإيثر $\text{R}-\text{O}-\text{R}^{\prime}$ ذرة أكسجين بين مجموعتي ألكيل ويُسمى باسميهما ثم «إيثر»، والأمين $\text{R}-\text{NH}_2$ فيه مجموعة الأمين ويُسمى باسم الألكيل ثم «أمين».', 'core', array['chem2-2:5-2']::text[], array['22:3', '22:4']::text[], 103)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('chem.derivatives.aldehydes-ketones', 2, 'مجموعة الكربونيل: الألدهيدات والكيتونات', 'مجموعة الكربونيل ذرة كربون مرتبطة بذرة أكسجين برابطة ثنائية، وتكون في طرف السلسلة في الألدهيد $\text{R}-\text{CHO}$ (النهاية «ال»)، ووسطها في الكيتون $\text{R}-\text{CO}-\text{R}^{\prime}$ (النهاية «ون»).', 'core', array['chem2-2:5-3']::text[], array['22:5']::text[], 104)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('chem.derivatives.acids-esters-amides', 2, 'الأحماض الكربوكسيلية والإسترات والأميدات', 'الحمض الكربوكسيلي $\text{R}-\text{COOH}$ فيه مجموعة الكربوكسيل، والإستر $\text{R}-\text{COO}-\text{R}^{\prime}$ ينتج من حمض وكحول وله روائح الفواكه، والأميد $\text{R}-\text{CO}-\text{NH}_2$ ترتبط فيه مجموعة الكربونيل بذرة نيتروجين.', 'core', array['chem2-2:5-3']::text[], array['22:5']::text[], 105)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('chem.derivatives.properties', 2, 'درجات الغليان والذوبانية في المركبات العضوية', 'المركبات التي تكوّن روابط هيدروجينية (الأحماض الكربوكسيلية والكحولات) أعلى درجة غليان وأكثر ذوبانًا في الماء من الألدهيدات والكيتونات والإيثرات المقاربة لها في الكتلة، وأقلها الألكانات.', 'core', array['chem2-2:5-2', 'chem2-2:5-3']::text[], array['22:6']::text[], 106)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('chem.derivatives.reactions-basic', 2, 'تفاعلات الاستبدال والحذف والإضافة', 'في الاستبدال تحل ذرة أو مجموعة محل أخرى، وفي الحذف تُنزع ذرات من ذرتي كربون متجاورتين فتتكون رابطة ثنائية، وفي الإضافة ترتبط ذرات بذرتي الرابطة الثنائية أو الثلاثية فتنكسر رابطة باي.', 'core', array['chem2-2:5-4']::text[], array['23:1', '23:2', '23:3']::text[], 107)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('chem.derivatives.reactions-oxidation-condensation', 2, 'تفاعلات الأكسدة والاختزال والتكثف العضوية', 'أكسدة المركب العضوي اكتسابه أكسجين أو فقده هيدروجين: الكحول الأولي يتأكسد إلى ألدهيد ثم حمض كربوكسيلي، والثانوي إلى كيتون، والاختزال عكس ذلك، وفي التكثف يتحد جزيئان مع فقد جزيء صغير كالماء، كتكوين الإستر.', 'core', array['chem2-2:5-4']::text[], array['23:4', '23:5']::text[], 108)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('chem.derivatives.polymers', 2, 'البوليمرات', 'البوليمر جزيء كبير جدًا يتكون من وحدات بنائية صغيرة متكررة (مونمرات) بتفاعل الإضافة أو التكثف، ومعظم البوليمرات الصناعية غير نشطة كيميائيًا ولا تذوب في الماء ورديئة التوصيل للكهرباء.', 'core', array['chem2-2:5-5']::text[], array['24:1', '24:2']::text[], 109)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('chem.redox.balancing', 2, 'وزن معادلات الأكسدة والاختزال', null, 'stub', array['chem3:3-2']::text[], array['4:3']::text[], 110)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 
@@ -547,6 +583,24 @@ insert into public.foundation_prereqs (concept_id, prereq_id) values
 ('chem.hydrocarbons.isomers', 'chem.hydrocarbons.alkenes'),
 ('chem.hydrocarbons.aromatic', 'chem.hydrocarbons.alkenes'),
 ('chem.hydrocarbons.aromatic', 'chem.hydrocarbons.cycloalkanes'),
+('chem.derivatives.halides', 'chem.hydrocarbons.alkane-naming'),
+('chem.derivatives.halides', 'chem.hydrocarbons.aromatic'),
+('chem.derivatives.alcohols', 'chem.derivatives.halides'),
+('chem.derivatives.alcohols', 'chem.forces.hydrogen-bond'),
+('chem.derivatives.ethers-amines', 'chem.derivatives.alcohols'),
+('chem.derivatives.aldehydes-ketones', 'chem.derivatives.alcohols'),
+('chem.derivatives.acids-esters-amides', 'chem.derivatives.aldehydes-ketones'),
+('chem.derivatives.properties', 'chem.derivatives.acids-esters-amides'),
+('chem.derivatives.properties', 'chem.derivatives.ethers-amines'),
+('chem.derivatives.properties', 'chem.forces.hydrogen-bond'),
+('chem.derivatives.reactions-basic', 'chem.derivatives.halides'),
+('chem.derivatives.reactions-basic', 'chem.derivatives.alcohols'),
+('chem.derivatives.reactions-basic', 'chem.hydrocarbons.alkenes'),
+('chem.derivatives.reactions-oxidation-condensation', 'chem.derivatives.reactions-basic'),
+('chem.derivatives.reactions-oxidation-condensation', 'chem.derivatives.aldehydes-ketones'),
+('chem.derivatives.reactions-oxidation-condensation', 'chem.derivatives.acids-esters-amides'),
+('chem.derivatives.polymers', 'chem.derivatives.reactions-basic'),
+('chem.derivatives.polymers', 'chem.derivatives.reactions-oxidation-condensation'),
 ('chem.redox.balancing', 'chem.reactions.balancing');
 
 -- ربط الأسئلة بالمفاهيم: السؤال يُعرَّف بموضوعه ورقمه داخل الموضوع. يُستبدل الربط لأسئلة كل وحدة مربوطة.
@@ -1283,6 +1337,211 @@ select q.id, v.concept, v.prim from (values
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
+delete from public.question_concepts qc using public.questions q where q.id = qc.question_id and q.objective_id in (5022201, 5022202, 5022203, 5022204, 5022205, 5022206);
+insert into public.question_concepts (question_id, concept_id, is_primary)
+select q.id, v.concept, v.prim from (values
+(5022201, 1, 'chem.derivatives.halides', true),
+(5022201, 2, 'chem.derivatives.halides', true),
+(5022201, 3, 'chem.derivatives.halides', true),
+(5022201, 4, 'chem.derivatives.halides', true),
+(5022201, 5, 'chem.derivatives.halides', true),
+(5022201, 6, 'chem.derivatives.halides', true),
+(5022201, 7, 'chem.derivatives.halides', true),
+(5022201, 8, 'chem.derivatives.halides', true),
+(5022201, 9, 'chem.derivatives.halides', true),
+(5022201, 10, 'chem.derivatives.halides', true),
+(5022201, 11, 'chem.derivatives.halides', true),
+(5022201, 12, 'chem.derivatives.halides', true),
+(5022201, 13, 'chem.derivatives.halides', true),
+(5022201, 14, 'chem.derivatives.halides', true),
+(5022201, 15, 'chem.derivatives.halides', true),
+(5022201, 16, 'chem.derivatives.halides', true),
+(5022201, 16, 'chem.hydrocarbons.alkenes', false),
+(5022201, 17, 'chem.derivatives.halides', true),
+(5022201, 18, 'chem.derivatives.halides', true),
+(5022201, 19, 'chem.derivatives.halides', true),
+(5022201, 20, 'chem.derivatives.halides', true),
+(5022201, 21, 'chem.derivatives.halides', true),
+(5022201, 22, 'chem.derivatives.halides', true),
+(5022201, 23, 'chem.derivatives.halides', true),
+(5022201, 24, 'chem.derivatives.halides', true),
+(5022201, 25, 'chem.derivatives.halides', true),
+(5022201, 26, 'chem.derivatives.halides', true),
+(5022202, 1, 'chem.derivatives.alcohols', true),
+(5022202, 2, 'chem.derivatives.alcohols', true),
+(5022202, 3, 'chem.derivatives.alcohols', true),
+(5022202, 4, 'chem.derivatives.alcohols', true),
+(5022202, 5, 'chem.derivatives.alcohols', true),
+(5022202, 6, 'chem.derivatives.alcohols', true),
+(5022202, 7, 'chem.derivatives.alcohols', true),
+(5022202, 8, 'chem.derivatives.alcohols', true),
+(5022202, 9, 'chem.derivatives.alcohols', true),
+(5022202, 10, 'chem.derivatives.alcohols', true),
+(5022202, 11, 'chem.derivatives.alcohols', true),
+(5022202, 12, 'chem.derivatives.alcohols', true),
+(5022202, 12, 'chem.derivatives.properties', false),
+(5022202, 13, 'chem.derivatives.alcohols', true),
+(5022202, 13, 'chem.derivatives.properties', false),
+(5022202, 14, 'chem.derivatives.alcohols', true),
+(5022202, 15, 'chem.derivatives.alcohols', true),
+(5022202, 16, 'chem.derivatives.alcohols', true),
+(5022203, 1, 'chem.derivatives.ethers-amines', true),
+(5022203, 2, 'chem.derivatives.ethers-amines', true),
+(5022203, 3, 'chem.derivatives.ethers-amines', true),
+(5022203, 4, 'chem.derivatives.ethers-amines', true),
+(5022203, 5, 'chem.derivatives.ethers-amines', true),
+(5022203, 6, 'chem.derivatives.ethers-amines', true),
+(5022203, 7, 'chem.derivatives.ethers-amines', true),
+(5022203, 8, 'chem.derivatives.ethers-amines', true),
+(5022203, 9, 'chem.derivatives.ethers-amines', true),
+(5022204, 1, 'chem.derivatives.ethers-amines', true),
+(5022204, 2, 'chem.derivatives.ethers-amines', true),
+(5022204, 3, 'chem.derivatives.ethers-amines', true),
+(5022204, 4, 'chem.derivatives.ethers-amines', true),
+(5022204, 5, 'chem.derivatives.ethers-amines', true),
+(5022204, 6, 'chem.derivatives.ethers-amines', true),
+(5022205, 1, 'chem.derivatives.aldehydes-ketones', true),
+(5022205, 1, 'chem.derivatives.acids-esters-amides', false),
+(5022205, 2, 'chem.derivatives.aldehydes-ketones', true),
+(5022205, 3, 'chem.derivatives.aldehydes-ketones', true),
+(5022205, 4, 'chem.derivatives.aldehydes-ketones', true),
+(5022205, 5, 'chem.derivatives.aldehydes-ketones', true),
+(5022205, 6, 'chem.derivatives.aldehydes-ketones', true),
+(5022205, 6, 'chem.derivatives.properties', false),
+(5022205, 7, 'chem.derivatives.aldehydes-ketones', true),
+(5022205, 8, 'chem.derivatives.aldehydes-ketones', true),
+(5022205, 9, 'chem.derivatives.aldehydes-ketones', true),
+(5022205, 10, 'chem.derivatives.aldehydes-ketones', true),
+(5022205, 11, 'chem.derivatives.acids-esters-amides', true),
+(5022205, 12, 'chem.derivatives.acids-esters-amides', true),
+(5022205, 13, 'chem.derivatives.acids-esters-amides', true),
+(5022205, 14, 'chem.derivatives.acids-esters-amides', true),
+(5022205, 15, 'chem.derivatives.acids-esters-amides', true),
+(5022205, 16, 'chem.derivatives.acids-esters-amides', true),
+(5022205, 17, 'chem.derivatives.acids-esters-amides', true),
+(5022205, 18, 'chem.derivatives.acids-esters-amides', true),
+(5022205, 19, 'chem.derivatives.acids-esters-amides', true),
+(5022205, 20, 'chem.derivatives.acids-esters-amides', true),
+(5022205, 21, 'chem.derivatives.acids-esters-amides', true),
+(5022205, 22, 'chem.derivatives.acids-esters-amides', true),
+(5022205, 23, 'chem.derivatives.acids-esters-amides', true),
+(5022205, 24, 'chem.derivatives.acids-esters-amides', true),
+(5022205, 25, 'chem.derivatives.acids-esters-amides', true),
+(5022205, 26, 'chem.derivatives.acids-esters-amides', true),
+(5022205, 27, 'chem.derivatives.acids-esters-amides', true),
+(5022205, 28, 'chem.derivatives.acids-esters-amides', true),
+(5022205, 29, 'chem.derivatives.acids-esters-amides', true),
+(5022205, 30, 'chem.derivatives.acids-esters-amides', true),
+(5022205, 31, 'chem.derivatives.aldehydes-ketones', true),
+(5022205, 32, 'chem.derivatives.aldehydes-ketones', true),
+(5022205, 33, 'chem.derivatives.aldehydes-ketones', true),
+(5022205, 34, 'chem.derivatives.aldehydes-ketones', true),
+(5022205, 35, 'chem.derivatives.aldehydes-ketones', true),
+(5022205, 36, 'chem.derivatives.aldehydes-ketones', true),
+(5022205, 37, 'chem.derivatives.aldehydes-ketones', true),
+(5022205, 38, 'chem.derivatives.aldehydes-ketones', true),
+(5022205, 39, 'chem.derivatives.acids-esters-amides', true),
+(5022205, 40, 'chem.derivatives.acids-esters-amides', true),
+(5022205, 41, 'chem.derivatives.acids-esters-amides', true),
+(5022205, 42, 'chem.derivatives.acids-esters-amides', true),
+(5022205, 43, 'chem.derivatives.acids-esters-amides', true),
+(5022205, 44, 'chem.derivatives.acids-esters-amides', true),
+(5022205, 45, 'chem.derivatives.acids-esters-amides', true),
+(5022205, 46, 'chem.derivatives.acids-esters-amides', true),
+(5022205, 47, 'chem.derivatives.acids-esters-amides', true),
+(5022205, 48, 'chem.derivatives.acids-esters-amides', true),
+(5022205, 49, 'chem.derivatives.aldehydes-ketones', true),
+(5022205, 49, 'chem.derivatives.acids-esters-amides', false),
+(5022205, 50, 'chem.derivatives.acids-esters-amides', true),
+(5022206, 1, 'chem.derivatives.properties', true),
+(5022206, 1, 'chem.forces.hydrogen-bond', false),
+(5022206, 2, 'chem.derivatives.properties', true),
+(5022206, 3, 'chem.derivatives.properties', true),
+(5022206, 4, 'chem.derivatives.properties', true),
+(5022206, 5, 'chem.derivatives.properties', true),
+(5022206, 6, 'chem.derivatives.properties', true),
+(5022206, 7, 'chem.derivatives.properties', true),
+(5022206, 8, 'chem.derivatives.properties', true),
+(5022206, 9, 'chem.derivatives.properties', true),
+(5022206, 10, 'chem.derivatives.properties', true),
+(5022206, 11, 'chem.derivatives.properties', true),
+(5022206, 12, 'chem.derivatives.properties', true),
+(5022206, 13, 'chem.derivatives.properties', true),
+(5022206, 13, 'chem.forces.hydrogen-bond', false),
+(5022206, 14, 'chem.derivatives.properties', true)
+) as v(obj, num, concept, prim)
+join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
+on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
+delete from public.question_concepts qc using public.questions q where q.id = qc.question_id and q.objective_id in (5022301, 5022302, 5022303, 5022304, 5022305);
+insert into public.question_concepts (question_id, concept_id, is_primary)
+select q.id, v.concept, v.prim from (values
+(5022301, 1, 'chem.derivatives.reactions-basic', true),
+(5022301, 2, 'chem.derivatives.reactions-basic', true),
+(5022301, 3, 'chem.derivatives.reactions-basic', true),
+(5022301, 4, 'chem.derivatives.reactions-basic', true),
+(5022301, 5, 'chem.derivatives.reactions-basic', true),
+(5022302, 1, 'chem.derivatives.reactions-basic', true),
+(5022302, 2, 'chem.derivatives.reactions-basic', true),
+(5022302, 3, 'chem.derivatives.reactions-basic', true),
+(5022302, 4, 'chem.derivatives.reactions-basic', true),
+(5022302, 5, 'chem.derivatives.reactions-basic', true),
+(5022302, 6, 'chem.derivatives.reactions-basic', true),
+(5022302, 7, 'chem.derivatives.reactions-basic', true),
+(5022302, 8, 'chem.derivatives.reactions-basic', true),
+(5022302, 9, 'chem.derivatives.reactions-basic', true),
+(5022302, 10, 'chem.derivatives.reactions-basic', true),
+(5022303, 1, 'chem.derivatives.reactions-basic', true),
+(5022303, 2, 'chem.derivatives.reactions-basic', true),
+(5022303, 3, 'chem.derivatives.reactions-basic', true),
+(5022303, 4, 'chem.derivatives.reactions-basic', true),
+(5022303, 5, 'chem.derivatives.reactions-basic', true),
+(5022303, 6, 'chem.derivatives.reactions-basic', true),
+(5022303, 7, 'chem.derivatives.reactions-basic', true),
+(5022303, 8, 'chem.derivatives.reactions-basic', true),
+(5022303, 9, 'chem.derivatives.reactions-basic', true),
+(5022304, 1, 'chem.derivatives.reactions-oxidation-condensation', true),
+(5022304, 2, 'chem.derivatives.reactions-oxidation-condensation', true),
+(5022304, 3, 'chem.derivatives.reactions-oxidation-condensation', true),
+(5022304, 4, 'chem.derivatives.reactions-oxidation-condensation', true),
+(5022304, 5, 'chem.derivatives.reactions-oxidation-condensation', true),
+(5022304, 6, 'chem.derivatives.reactions-oxidation-condensation', true),
+(5022304, 7, 'chem.derivatives.reactions-oxidation-condensation', true),
+(5022304, 8, 'chem.derivatives.reactions-oxidation-condensation', true),
+(5022304, 9, 'chem.derivatives.reactions-oxidation-condensation', true),
+(5022304, 10, 'chem.derivatives.reactions-oxidation-condensation', true),
+(5022304, 11, 'chem.derivatives.reactions-oxidation-condensation', true),
+(5022304, 12, 'chem.derivatives.reactions-oxidation-condensation', true),
+(5022304, 13, 'chem.derivatives.reactions-oxidation-condensation', true),
+(5022305, 1, 'chem.derivatives.reactions-oxidation-condensation', true),
+(5022305, 2, 'chem.derivatives.reactions-oxidation-condensation', true),
+(5022305, 3, 'chem.derivatives.reactions-oxidation-condensation', true),
+(5022305, 4, 'chem.derivatives.reactions-oxidation-condensation', true),
+(5022305, 5, 'chem.derivatives.reactions-oxidation-condensation', true),
+(5022305, 6, 'chem.derivatives.reactions-oxidation-condensation', true),
+(5022305, 7, 'chem.derivatives.reactions-oxidation-condensation', true)
+) as v(obj, num, concept, prim)
+join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
+on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
+delete from public.question_concepts qc using public.questions q where q.id = qc.question_id and q.objective_id in (5022401, 5022402);
+insert into public.question_concepts (question_id, concept_id, is_primary)
+select q.id, v.concept, v.prim from (values
+(5022401, 1, 'chem.derivatives.polymers', true),
+(5022401, 2, 'chem.derivatives.polymers', true),
+(5022401, 3, 'chem.derivatives.polymers', true),
+(5022401, 4, 'chem.derivatives.polymers', true),
+(5022401, 5, 'chem.derivatives.polymers', true),
+(5022402, 1, 'chem.derivatives.polymers', true),
+(5022402, 2, 'chem.derivatives.polymers', true),
+(5022402, 3, 'chem.derivatives.polymers', true),
+(5022402, 4, 'chem.derivatives.polymers', true),
+(5022402, 5, 'chem.derivatives.polymers', true),
+(5022402, 6, 'chem.derivatives.polymers', true),
+(5022402, 7, 'chem.derivatives.polymers', true),
+(5022402, 8, 'chem.derivatives.polymers', true),
+(5022402, 9, 'chem.derivatives.polymers', true)
+) as v(obj, num, concept, prim)
+join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
+on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
 delete from public.question_concepts qc using public.questions q where q.id = qc.question_id and q.objective_id in (5022601, 5022602, 5022603, 5022604, 5022605, 5022606);
 insert into public.question_concepts (question_id, concept_id, is_primary)
 select q.id, v.concept, v.prim from (values
@@ -1870,6 +2129,42 @@ on conflict (concept_id) do update set content = excluded.content, updated_at = 
   version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
 where public.foundation_lessons.content is distinct from excluded.content;
 insert into public.foundation_lessons (concept_id, content) values ('chem.covalent.shapes', '{"minutes":10,"warm":{"id":"warm","level":"فهم","stem":"ربطت بالونين معًا من طرفيهما. كيف يترتبان تلقائيًا؟","options":["متلاصقين في اتجاه واحد","في اتجاهين متعاكسين على خط مستقيم","متعامدين","بلا ترتيب"],"correct":1,"explanation":"يتباعدان أقصى ما يمكن. وأزواج الإلكترونات حول الذرة المركزية تتنافر وتتباعد بالطريقة نفسها: زوجان ← خط مستقيم بزاوية $180^{\\circ}$.","why":["يدفع كل منهما الآخر بعيدًا.","","الزاوية $90^{\\circ}$ ليست أقصى تباعد لاثنين.","يتخذان ترتيبًا ثابتًا."]},"discover":{"blocks":["**نموذج تنافر أزواج إلكترونات التكافؤ (VSEPR)**: أزواج الإلكترونات حول الذرة المركزية (الرابطة وغير الرابطة) تتنافر فتتباعد أقصى ما يمكن، فيتحدد **شكل الجزيء** و**زاوية الرابطة**.\n\nوالزوج غير الرابط يشغل حيزًا أكبر، فيضغط الروابط ويصغّر زواياها."],"after":"**التهجين**: خلط المستويات الفرعية لتكوين مستويات مهجنة جديدة متماثلة، وعدد المستويات المهجنة = عدد أزواج الإلكترونات حول الذرة المركزية."},"cards":[{"title":"زوجان: $\\text{sp}$","body":"شكل **خطي** بزاوية $180^{\\circ}$.\n\nأمثلة: $\\text{BeCl}_2$ و $\\text{BeF}_2$."},{"title":"ثلاثة أزواج: $\\text{sp}^{2}$","body":"**مثلث مستوٍ** بزاوية $120^{\\circ}$.\n\nأمثلة: $\\text{BF}_3$ و $\\text{AlCl}_3$."},{"title":"أربعة أزواج: $\\text{sp}^{3}$","body":"كلها رابطة ← **رباعي الأوجه منتظم** $109.5^{\\circ}$: $\\text{CH}_4$\n\nزوج غير رابط ← **هرمي ثلاثي** $107.3^{\\circ}$: $\\text{NH}_3$ و $\\text{PH}_3$\n\nزوجان غير رابطين ← **منحنٍ** $104.5^{\\circ}$: $\\text{H}_2\\text{O}$"},{"title":"أكثر من أربعة","body":"خمسة أزواج ($\\text{PCl}_5$): $\\text{sp}^{3}\\text{d}$ ثنائي الهرم المثلثي.\n\nستة أزواج ($\\text{SF}_6$): $\\text{sp}^{3}\\text{d}^{2}$ ثماني الأوجه."}],"example":{"question":"ما شكل جزيء $\\text{BF}_3$ ونوع تهجين البورون، علمًا بأن $_{5}\\text{B}$؟","steps":[{"title":"الأزواج حول المركز","body":"للبورون $3$ إلكترونات تكافؤ، فيكوّن $3$ روابط بلا أزواج غير رابطة."},{"title":"التهجين","body":"$3$ أزواج ← $\\text{sp}^{2}$"},{"title":"الجواب","body":"مثلث مستوٍ بزاوية $120^{\\circ}$."}]},"check":[{"id":"c1","level":"تذكر","stem":"عملية خلط المستويات الفرعية لتكوين مستويات جديدة متماثلة:","options":["التأين","التهجين","الرنين","التسامي"],"correct":1,"explanation":"هذا تعريف التهجين.","why":["التأين فقد إلكترون.","","الرنين أكثر من تركيب لويس للجزيء.","التسامي تحول من صلب إلى غاز."]},{"id":"c2","level":"فهم","stem":"شكل جزيء الماء $\\text{H}_2\\text{O}$:","options":["خطي","منحنٍ","مثلث مستوٍ","رباعي الأوجه منتظم"],"correct":1,"explanation":"أربعة أزواج حول الأكسجين منها زوجان غير رابطين، فيظهر الشكل منحنيًا بزاوية $104.5^{\\circ}$.","why":["الزوجان غير الرابطين يثنيان الجزيء.","","حول الأكسجين أربعة أزواج لا ثلاثة.","الشكل رباعي الأوجه لو كانت الأزواج كلها رابطة."]},{"id":"c3","level":"تطبيق","stem":"نوع التهجين في جزيء $\\text{CH}_4$:","options":["$\\text{sp}$","$\\text{sp}^{2}$","$\\text{sp}^{3}$","$\\text{sp}^{3}\\text{d}$"],"correct":2,"explanation":"أربعة أزواج رابطة حول الكربون ← $\\text{sp}^{3}$ رباعي الأوجه.","why":["هذا لزوجين.","هذا لثلاثة أزواج.","","هذا لخمسة أزواج."]},{"id":"c4","level":"تذكر","stem":"الشكل الذي زاوية الرابطة فيه $180^{\\circ}$:","options":["مثلث مستوٍ","خطي","منحنٍ","هرمي ثلاثي"],"correct":1,"explanation":"زوجان حول الذرة المركزية يتعاكسان: خطي بتهجين $\\text{sp}$.","why":["زاويته $120^{\\circ}$.","","زاويته في الماء $104.5^{\\circ}$.","زاويته في الأمونيا $107.3^{\\circ}$."]}],"tahsili":{"count":5},"card":{"idea":"عدد الأزواج حول الذرة المركزية يحدد التهجين، والأزواج غير الرابطة تحدد الشكل النهائي.","method":"عُدّ الأزواج (روابط + غير رابطة): $2$ ← $\\text{sp}$ خطي، $3$ ← $\\text{sp}^{2}$ مثلث مستوٍ، $4$ ← $\\text{sp}^{3}$: رباعي الأوجه، أو هرمي ثلاثي بزوج غير رابط، أو منحنٍ بزوجين.","when":"شكل جزيء، ونوع التهجين، وزاوية الرابطة، والجزيء ذو الشكل المطلوب.","mistake":"إهمال الأزواج غير الرابطة، فيُعدّ الماء خطيًا أو الأمونيا مثلثًا مستويًا.","links":["chem.covalent.lewis","chem.polarity.molecule"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('chem.derivatives.acids-esters-amides', '{"minutes":10,"warm":{"id":"warm","level":"فهم","stem":"الخل طعمه حمضي، ومادته الفعالة $\\text{CH}_3\\text{COOH}$. ما المجموعة التي تجمع في هذه الصيغة الكربونيل والهيدروكسيل؟","options":["الكربوكسيل","الأمين","الإيثر","الهاليد"],"correct":0,"explanation":"$-\\text{COOH}$ = كربونيل + هيدروكسيل.","why":["","الأمين فيه نيتروجين.","الإيثر لا كربونيل فيه.","لا هالوجين في الصيغة."]},"discover":{"blocks":["**الحمض الكربوكسيلي**: فيه مجموعة **الكربوكسيل** $-\\text{COOH}$ (كربونيل وهيدروكسيل على ذرة الكربون نفسها)، وصيغته العامة $\\text{R}-\\text{COOH}$، ويُسمى «حمض» + اسم الألكان مع النهاية «ويك»."],"after":"$\\text{HCOOH}$: حمض الميثانويك (الفورميك) يفرزه النمل.\n\n$\\text{CH}_3\\text{COOH}$: حمض الإيثانويك (الأسيتيك أو الخليك) وهو حمض الخل."},"cards":[{"title":"خواص الأحماض الكربوكسيلية","body":"أحماض ضعيفة، وتتفاعل مع صودا الخبز فيتصاعد غاز $\\text{CO}_2$.\n\nالأحماض التي فيها مجموعتا كربوكسيل مثل **الأكساليك** و**الأديبيك** تُسمى أحماضًا ثنائية الكربوكسيل."},{"title":"الإسترات","body":"صيغتها العامة $\\text{R}-\\text{COO}-\\text{R}^{\\prime}$، وتنتج من تفاعل حمض كربوكسيلي مع كحول، وروابطها تساهمية، وتعطي الفواكه **نكهاتها وروائحها**.\n\nالتسمية: اسم الحمض بالنهاية «وات» ثم اسم ألكيل الكحول: بيوتانوات الإيثيل $\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{COOCH}_2\\text{CH}_3$ (نكهة الأناناس)."},{"title":"الأميدات","body":"ترتبط مجموعة الكربونيل فيها بذرة **نيتروجين**: $\\text{R}-\\text{CO}-\\text{NH}_2$ أو $\\text{R}-\\text{CO}-\\text{NH}-\\text{R}^{\\prime}$.\n\nالتسمية: اسم الألكان ثم «أميد»: $\\text{CH}_3(\\text{CH}_2)_4\\text{CONH}_2$ هكسان أميد.\n\nوالرابطة الأميدية هي التي تربط الأحماض الأمينية في البروتينات."},{"title":"لا تخلط","body":"أمين $\\text{R}-\\text{NH}_2$: لا كربونيل فيه.\n\nأميد $\\text{R}-\\text{CO}-\\text{NH}_2$: فيه كربونيل.\n\nالإيثرات هي المجموعة الوحيدة هنا التي لا كربونيل فيها."}],"example":{"question":"اكتب صيغة $3$-برومو حمض البنتانويك.","steps":[{"title":"السلسلة","body":"بنتانويك: خمس ذرات، والذرة $1$ هي كربون الكربوكسيل."},{"title":"البروم","body":"على الذرة $3$ من جهة الكربوكسيل."},{"title":"الصيغة","body":"$\\text{CH}_3\\text{CH}_2\\text{CH}(\\text{Br})\\text{CH}_2\\text{COOH}$"}]},"check":[{"id":"c1","level":"تذكر","stem":"الحمض الموجود في الخل:","options":["حمض الإيثانويك","حمض الميثانويك","حمض البروبانويك","حمض الأكساليك"],"correct":0,"explanation":"حمض الخل $\\text{CH}_3\\text{COOH}$.","why":["","هذا حمض النمل.","ليس حمض الخل.","هذا ثنائي الكربوكسيل."]},{"id":"c2","level":"فهم","stem":"المركب $\\text{CH}_3\\text{COOCH}_3$ من:","options":["الإسترات","الأحماض الكربوكسيلية","الإيثرات","الكيتونات"],"correct":0,"explanation":"$-\\text{COO}-$ بين مجموعتين كربونيتين: إستر.","why":["","الحمض ينتهي بـ $-\\text{COOH}$.","الإيثر لا كربونيل فيه.","الكيتون فيه $-\\text{CO}-$ فقط."]},{"id":"c3","level":"فهم","stem":"المركب $\\text{CH}_3-\\text{CO}-\\text{NH}_2$ يُصنف:","options":["أميد","أمين","كيتون","حمض كربوكسيلي"],"correct":0,"explanation":"كربونيل مرتبط بنيتروجين.","why":["","الأمين لا كربونيل فيه.","الكيتون لا نيتروجين فيه.","لا هيدروكسيل فيه."]}],"tahsili":{"count":5},"card":{"idea":"حمض $\\text{R}-\\text{COOH}$ «حمض ...ويك»، إستر $\\text{R}-\\text{COO}-\\text{R}^{\\prime}$ روائح الفواكه «...وات الألكيل»، أميد $\\text{R}-\\text{CO}-\\text{NH}_2$ «...أميد».","method":"انظر ما يرتبط بالكربونيل: $\\text{OH}$ حمض، $\\text{O}-\\text{R}$ إستر، $\\text{N}$ أميد.","when":"تمييز الأحماض الكربوكسيلية والإسترات والأميدات، وأسماؤها الشائعة واستعمالاتها.","mistake":"الخلط بين الأمين والأميد، أو بين الإستر والإيثر.","links":["chem.derivatives.aldehydes-ketones","chem.derivatives.reactions-oxidation-condensation"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('chem.derivatives.alcohols', '{"minutes":8,"warm":{"id":"warm","level":"فهم","stem":"الإيثان $\\text{C}_2\\text{H}_6$ غاز لا يذوب في الماء، والإيثانول $\\text{C}_2\\text{H}_5\\text{OH}$ سائل يذوب فيه. ما سبب الفرق؟","options":["مجموعة $\\text{OH}$ تكوّن روابط هيدروجينية","الإيثانول أيوني","الإيثان أثقل","لا يوجد سبب"],"correct":0,"explanation":"روابط الهيدروجين بين جزيئات الكحول ومع الماء.","why":["","الكحول تساهمي.","الإيثانول أثقل لا أخف.","السبب مجموعة الهيدروكسيل."]},"discover":{"blocks":["**الكحول**: مركب عضوي فيه مجموعة **الهيدروكسيل** $-\\text{OH}$ مرتبطة بذرة كربون، وصيغته العامة $\\text{R}-\\text{OH}$. وأبسطها الميثانول $\\text{CH}_3\\text{OH}$."],"after":"**التسمية**: نستبدل بالنهاية «ان» في اسم الألكان المقابل النهاية **«انول»**: ميثانول، إيثانول، بروبانول. فالألكان المقابل للبيوتانول هو البيوتان."},"cards":[{"title":"موقع الهيدروكسيل","body":"نختار أطول سلسلة تحوي $-\\text{OH}$ ونرقمها من الطرف الأقرب إليه:\n\n$\\text{CH}_3\\text{CH}(\\text{OH})\\text{CH}_3$: $2$-بروبانول\n\n$\\text{CH}_3\\text{CH}(\\text{C}_2\\text{H}_5)\\text{CH}_2\\text{CH}_2\\text{OH}$: $3$-ميثيل-$1$-بنتانول"},{"title":"الحلقات وتعدد الهيدروكسيل","body":"هكسانول حلقي: حلقة سداسية مشبعة عليها $-\\text{OH}$.\n\nالكحول الذي فيه أكثر من مجموعة هيدروكسيل مثل **الجليسرول** (ثلاث مجموعات)."},{"title":"الخواص","body":"جزيئات الكحول **قطبية** وتكوّن **روابط هيدروجينية**، فدرجات غليانها أعلى من الألكانات المقاربة لها في الكتلة، والكحولات الصغيرة تذوب في الماء، ويقل الذوبان كلما طالت السلسلة."},{"title":"استعمالات","body":"الإيثانول مذيب ومطهر ويُضاف إلى الوقود، والميثانول سام."}],"example":{"question":"ما الصيغة البنائية للإيثانول، وما اسم $\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{OH}$؟","steps":[{"title":"الإيثانول","body":"إيثان + هيدروكسيل: $\\text{CH}_3\\text{CH}_2\\text{OH}$"},{"title":"السلسلة الثانية","body":"ثلاث ذرات و $-\\text{OH}$ على الذرة الطرفية $1$."},{"title":"الاسم","body":"$1$-بروبانول"}]},"check":[{"id":"c1","level":"تذكر","stem":"المركبات التي صيغتها العامة $\\text{R}-\\text{OH}$:","options":["الكحولات","الكيتونات","الأمينات","الإيثرات"],"correct":0,"explanation":"مجموعة الهيدروكسيل تميز الكحولات.","why":["","الكيتون $\\text{R}-\\text{CO}-\\text{R}^{\\prime}$.","الأمين $\\text{R}-\\text{NH}_2$.","الإيثر $\\text{R}-\\text{O}-\\text{R}^{\\prime}$."]},{"id":"c2","level":"تطبيق","stem":"اسم المركب $\\text{CH}_3\\text{CH}(\\text{OH})\\text{CH}_3$:","options":["$2$-بروبانول","$2$-بروبانون","$1$-بروبانول","بروبانال"],"correct":0,"explanation":"الهيدروكسيل على الذرة الوسطى.","why":["","النهاية «ون» للكيتون.","الهيدروكسيل ليس على الطرف.","النهاية «ال» للألدهيد."]},{"id":"c3","level":"فهم","stem":"أي العبارات الآتية **لا** تنطبق على الكحولات الصغيرة؟","options":["لا تذوب في الماء","تكوّن روابط هيدروجينية","قطبية","درجة غليانها أعلى من الألكان المقارب"],"correct":0,"explanation":"الكحولات الصغيرة تذوب في الماء بفضل الروابط الهيدروجينية.","why":["","هذه من خواصها.","هذه من خواصها.","هذه من خواصها."]}],"tahsili":{"count":5},"card":{"idea":"كحول $\\text{R}-\\text{OH}$، والنهاية «ول» مع رقم الهيدروكسيل، وروابط هيدروجينية ترفع الغليان وتزيد الذوبان.","method":"حدد السلسلة التي تحمل الهيدروكسيل، ورقّم من الطرف الأقرب إليه، وأضف «ول» إلى اسم الألكان.","when":"تمييز الكحول وتسميته، وخواصه، والكحولات متعددة الهيدروكسيل.","mistake":"الخلط بين النهايات «ول» و«ون» و«ال».","links":["chem.derivatives.ethers-amines","chem.derivatives.aldehydes-ketones"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('chem.derivatives.aldehydes-ketones', '{"minutes":8,"warm":{"id":"warm","level":"فهم","stem":"في المركب $\\text{CH}_3-\\text{C}(=\\text{O})-\\text{CH}_3$ ترتبط ذرة الكربون الوسطى بذرة أكسجين. ما نوع الرابطة بينهما؟","options":["ثنائية","أحادية","ثلاثية","أيونية"],"correct":0,"explanation":"الرمز $=$ يعني رابطة ثنائية، وهذه مجموعة الكربونيل.","why":["","الأحادية تُكتب بشرطة.","الثلاثية تُكتب بثلاثة خطوط.","الرابطة تساهمية."]},"discover":{"blocks":["**مجموعة الكربونيل**: ذرة **كربون** مرتبطة بذرة **أكسجين** برابطة **ثنائية** $\\text{C}=\\text{O}$، وتوجد في الألدهيدات والكيتونات والأحماض الكربوكسيلية والإسترات والأميدات، ولا توجد في الكحولات والإيثرات."],"after":"**الألدهيد**: الكربونيل في **طرف** السلسلة $\\text{R}-\\text{CHO}$.\n\n**الكيتون**: الكربونيل **داخل** السلسلة $\\text{R}-\\text{CO}-\\text{R}^{\\prime}$."},"cards":[{"title":"تسمية الألدهيدات","body":"النهاية **«ال»**:\n\n$\\text{HCHO}$: ميثانال (الفورمالدهيد)\n\n$\\text{CH}_3\\text{CHO}$: إيثانال (الأسيتالدهيد)\n\n$\\text{CH}_3\\text{CH}_2\\text{CHO}$: بروبانال\n\n$\\text{C}_6\\text{H}_5\\text{CHO}$: بنزالدهيد"},{"title":"تسمية الكيتونات","body":"النهاية **«ون»** مع رقم موقع الكربونيل:\n\n$\\text{CH}_3\\text{COCH}_3$: $2$-بروبانون، واسمه الشائع **الأسيتون**، وهو أبسط الكيتونات."},{"title":"استعمالات","body":"**الفورمالين** (محلول الفورمالدهيد في الماء) يحفظ العينات والأنسجة الحيوية ويمنع تعفنها.\n\n**الأسيتون** مذيب شائع، ويُستعمل في إزالة طلاء الأظافر."},{"title":"الخواص","body":"الكربونيل قطبي، لكن لا ترتبط فيه ذرة هيدروجين بالأكسجين، فلا تكوّن الألدهيدات والكيتونات روابط هيدروجينية بين جزيئاتها، والكيتونات مذيبات جيدة."}],"example":{"question":"صنّف وسمِّ: $\\text{CH}_3\\text{CH}_2\\text{CHO}$ و $\\text{CH}_3\\text{COCH}_3$.","steps":[{"title":"الأول","body":"$-\\text{CHO}$ في الطرف: ألدهيد."},{"title":"اسمه","body":"ثلاث ذرات كربون: بروبانال."},{"title":"الثاني","body":"الكربونيل في الوسط: كيتون، اسمه $2$-بروبانون (الأسيتون)."}]},"check":[{"id":"c1","level":"تذكر","stem":"مجموعة الكربونيل هي ذرة كربون مرتبطة بذرة:","options":["أكسجين برابطة ثنائية","أكسجين برابطة أحادية","نيتروجين برابطة ثنائية","هيدروجين برابطة ثنائية"],"correct":0,"explanation":"$\\text{C}=\\text{O}$","why":["","هذه في الكحولات والإيثرات.","الكربونيل فيه أكسجين.","الهيدروجين لا يكوّن رابطة ثنائية."]},{"id":"c2","level":"فهم","stem":"أي المجموعات الآتية **لا** تحوي مجموعة الكربونيل؟","options":["الكحولات","الألدهيدات","الكيتونات","الإسترات"],"correct":0,"explanation":"الكحول فيه أكسجين برابطة أحادية فقط.","why":["","فيها كربونيل في الطرف.","فيها كربونيل في الوسط.","فيها كربونيل."]},{"id":"c3","level":"تطبيق","stem":"اسم المركب $\\text{CH}_3\\text{CHO}$:","options":["إيثانال","إيثانول","إيثانون","إيثان"],"correct":0,"explanation":"ألدهيد من ذرتي كربون.","why":["","النهاية «ول» للكحول.","لا يوجد كيتون بذرتي كربون.","الإيثان ألكان."]}],"tahsili":{"count":5},"card":{"idea":"كربونيل $\\text{C}=\\text{O}$: في الطرف ألدهيد «ال»، وفي الوسط كيتون «ون». الفورمالين للحفظ، والأسيتون مذيب.","method":"ابحث عن $\\text{C}=\\text{O}$: إن كانت على ذرة طرفية معها $\\text{H}$ فهو ألدهيد، وإن كانت بين ذرتي كربون فهو كيتون.","when":"تعريف الكربونيل وتمييز الألدهيد من الكيتون وتسميتهما، واستعمالات الفورمالدهيد والأسيتون.","mistake":"الخلط بين النهايات «ال» و«ول» و«ون».","links":["chem.derivatives.acids-esters-amides","chem.derivatives.alcohols"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('chem.derivatives.ethers-amines', '{"minutes":8,"warm":{"id":"warm","level":"فهم","stem":"الإيثانول $\\text{CH}_3\\text{CH}_2\\text{OH}$ وثنائي ميثيل إيثر $\\text{CH}_3-\\text{O}-\\text{CH}_3$ لهما الصيغة الجزيئية نفسها. ما الفرق؟","options":["في الإيثر ترتبط ذرة الأكسجين بذرتي كربون","لا فرق بينهما","الإيثر فيه رابطة ثنائية","الإيثر أيوني"],"correct":0,"explanation":"هما متشكلان بنائيان مختلفان في المجموعة الوظيفية.","why":["","ترتيب الذرات مختلف.","لا رابطة ثنائية فيه.","الإيثر تساهمي."]},"discover":{"blocks":["**الإيثر**: مركب فيه ذرة **أكسجين** مرتبطة بمجموعتي ألكيل، وصيغته العامة $\\text{R}-\\text{O}-\\text{R}^{\\prime}$."],"after":"**الأمين**: مركب فيه ذرة **نيتروجين** مرتبطة بسلسلة كربونية، وصيغته العامة $\\text{R}-\\text{NH}_2$."},"cards":[{"title":"تسمية الإيثرات","body":"نكتب اسمي مجموعتي الألكيل بالترتيب الأبجدي الإنجليزي ثم كلمة «إيثر»، ونستعمل «ثنائي» إذا تشابهتا:\n\n$\\text{CH}_3-\\text{O}-\\text{CH}_3$: ثنائي ميثيل إيثر\n\n$\\text{CH}_3\\text{CH}_2-\\text{O}-\\text{CH}_2\\text{CH}_2\\text{CH}_2\\text{CH}_3$: بيوتيل إيثيل إيثر"},{"title":"خواص الإيثرات واستعمالها","body":"لا ترتبط فيها ذرة هيدروجين بالأكسجين، فلا تكوّن روابط هيدروجينية بين جزيئاتها، لذلك درجات غليانها أقل من الكحولات. واستُعمل **ثنائي إيثيل إيثر** قديمًا مخدرًا في العمليات الجراحية."},{"title":"تسمية الأمينات","body":"اسم مجموعة الألكيل ثم «أمين»:\n\n$\\text{CH}_3-\\text{NH}_2$: ميثيل أمين\n\n$\\text{CH}_3\\text{CH}_2-\\text{NH}_2$: إيثيل أمين"},{"title":"الأمينات من حولنا","body":"الأمينات مسؤولة عن الرائحة الكريهة للكائنات الميتة المتحللة، ولذلك تُدرَّب الكلاب على اكتشافها للعثور على المفقودين في الكوارث."}],"example":{"question":"صنّف المركبات: $\\text{CH}_3-\\text{O}-\\text{C}_2\\text{H}_5$ و $\\text{CH}_3\\text{CH}_2\\text{OH}$ و $\\text{CH}_3\\text{NH}_2$.","steps":[{"title":"الأول","body":"أكسجين بين مجموعتي ألكيل: إيثر (إيثيل ميثيل إيثر)."},{"title":"الثاني","body":"هيدروكسيل: كحول (إيثانول)."},{"title":"الثالث","body":"مجموعة أمين: ميثيل أمين."}]},"check":[{"id":"c1","level":"تذكر","stem":"الصيغة العامة للأمينات:","options":["$\\text{R}-\\text{NH}_2$","$\\text{R}-\\text{OH}$","$\\text{R}-\\text{O}-\\text{R}^{\\prime}$","$\\text{R}-\\text{CO}-\\text{R}^{\\prime}$"],"correct":0,"explanation":"الأمين فيه نيتروجين.","why":["","هذه الكحولات.","هذه الإيثرات.","هذه الكيتونات."]},{"id":"c2","level":"تطبيق","stem":"اسم المركب $\\text{CH}_3\\text{CH}_2-\\text{O}-\\text{CH}_2\\text{CH}_3$:","options":["ثنائي إيثيل إيثر","إيثيل ميثيل إيثر","بيوتانول","ثنائي ميثيل إيثر"],"correct":0,"explanation":"مجموعتا إيثيل متشابهتان.","why":["","لا ميثيل فيه.","ليس فيه هيدروكسيل.","المجموعتان إيثيل."]},{"id":"c3","level":"فهم","stem":"لماذا درجة غليان الإيثر أقل من الكحول المقارب له في الكتلة؟","options":["لأن الإيثر لا يكوّن روابط هيدروجينية بين جزيئاته","لأن الإيثر أيوني","لأن الإيثر أثقل","لأن الإيثر فيه نيتروجين"],"correct":0,"explanation":"لا توجد رابطة $\\text{O}-\\text{H}$ في الإيثر.","why":["","الإيثر تساهمي.","الكتلة متقاربة.","الإيثر ليس فيه نيتروجين."]}],"tahsili":{"count":5},"card":{"idea":"إيثر $\\text{R}-\\text{O}-\\text{R}^{\\prime}$: اسما الألكيل ثم «إيثر». أمين $\\text{R}-\\text{NH}_2$: اسم الألكيل ثم «أمين».","method":"ابحث عن الذرة المميزة: أكسجين بين ذرتي كربون (إيثر)، أو نيتروجين (أمين).","when":"تمييز الإيثرات والأمينات وتسميتها، واستعمال ثنائي إيثيل إيثر، ورائحة الأمينات.","mistake":"الخلط بين الإيثر والكحول لأن كليهما فيه أكسجين.","links":["chem.derivatives.alcohols","chem.derivatives.properties"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('chem.derivatives.halides', '{"minutes":9,"warm":{"id":"warm","level":"فهم","stem":"استبدلنا ذرة كلور بذرة هيدروجين في الميثان $\\text{CH}_4$ فنتج $\\text{CH}_3\\text{Cl}$. ماذا تتوقع؟","options":["تتغير خواص المركب لأن الكلور مجموعة وظيفية","تبقى الخواص كما هي تمامًا","يصبح المركب أيونيًا","يصبح المركب غير عضوي"],"correct":0,"explanation":"ذرة الهالوجين مجموعة وظيفية تغيّر خواص المركب.","why":["","الهالوجين يغير القطبية ودرجة الغليان.","الرابطة تبقى تساهمية.","ما زال مركبًا من مركبات الكربون."]},"discover":{"blocks":["**المجموعة الوظيفية**: ذرة أو مجموعة ذرات في الجزيء العضوي تتفاعل بطريقة مميزة وتحدد خواصه، وأبسطها ذرة **الهالوجين**."],"after":"**هاليد الألكيل**: هالوجين $\\text{X}$ مرتبط بسلسلة كربونية، وصيغته العامة $\\text{R}-\\text{X}$.\n\n**هاليد الأريل**: هالوجين مرتبط بحلقة **بنزين**."},"cards":[{"title":"التسمية","body":"نضيف بادئة الهالوجين إلى اسم الألكان: **فلورو، كلورو، برومو، يودو**، مع رقم موقعه من الطرف الأقرب:\n\n$\\text{CH}_3\\text{CH}(\\text{Cl})\\text{CH}_2\\text{CH}_3$: $2$-كلورو بيوتان"},{"title":"أكثر من هالوجين","body":"«ثنائي» للمكرر، وترتيب أبجدي إنجليزي (برومو قبل كلورو قبل فلورو):\n\n$\\text{CH}_3\\text{CH}(\\text{Cl})\\text{CH}(\\text{Br})\\text{CH}_3$: $2$-برومو-$3$-كلورو بيوتان"},{"title":"الحلقات","body":"في الحلقة المشبعة: $1{,}2$-ثنائي كلورو هكسان حلقي.\n\nعلى البنزين: كلورو بنزين، $1{,}3$-ثنائي برومو بنزين.\n\nفي الحلقة غير المشبعة تأخذ ذرتا الرابطة الثنائية الرقمين $1$ و $2$ أولًا."},{"title":"درجة الغليان","body":"تزداد بزيادة حجم الهالوجين: $\\text{F} < \\text{Cl} < \\text{Br} < \\text{I}$، فأعلاها $1$-يودو بنتان بين هاليدات البنتان، وهاليد الألكيل أعلى غليانًا من الألكان المقابل."}],"example":{"question":"سمِّ المركب $\\text{CH}_3\\text{CH}(\\text{CH}_3)\\text{CH}(\\text{Br})\\text{CH}_3$.","steps":[{"title":"السلسلة","body":"أطول سلسلة $4$ ذرات: بيوتان، عليها برومو وميثيل."},{"title":"الترقيم","body":"من أي طرف تكون المواقع $2$ و $3$، فيأخذ البرومو (الأسبق أبجديًا) الرقم الأصغر."},{"title":"الاسم","body":"$2$-برومو-$3$-ميثيل بيوتان"}]},"check":[{"id":"c1","level":"تذكر","stem":"الصيغة العامة لهاليدات الألكيل:","options":["$\\text{R}-\\text{X}$","$\\text{R}-\\text{OH}$","$\\text{R}-\\text{O}-\\text{R}^{\\prime}$","$\\text{R}-\\text{COOH}$"],"correct":0,"explanation":"$\\text{X}$ رمز الهالوجين.","why":["","هذه الكحولات.","هذه الإيثرات.","هذه الأحماض الكربوكسيلية."]},{"id":"c2","level":"تطبيق","stem":"اسم المركب $\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{Br}$:","options":["$1$-برومو بروبان","$3$-برومو بروبان","برومو بيوتان","$1$-بروميد البروبان"],"correct":0,"explanation":"ثلاث ذرات كربون، والبروم على الذرة الأولى من الطرف الأقرب.","why":["","رقّمت من الطرف الأبعد.","السلسلة ثلاث ذرات.","التسمية النظامية بالبادئة «برومو»."]},{"id":"c3","level":"فهم","stem":"أي الآتية أعلى درجة غليان؟","options":["$1$-يودو بنتان","$1$-كلورو بنتان","$1$-فلورو بنتان","$1$-برومو بنتان"],"correct":0,"explanation":"اليود أكبر الهالوجينات فقوى التشتت أكبر.","why":["","الكلور أصغر من اليود.","الفلور أصغرها.","البروم أصغر من اليود."]}],"tahsili":{"count":5},"card":{"idea":"هاليد ألكيل $\\text{R}-\\text{X}$، وهاليد أريل على البنزين، والاسم: رقم-بادئة الهالوجين ثم الأصل، والغليان يزداد من الفلور إلى اليود.","method":"سمِّ الأصل (سلسلة أو حلقة)، وأعط الهالوجينات أصغر أرقام، ورتبها أبجديًا بالإنجليزية.","when":"تعريف المجموعة الوظيفية، وتسمية هاليدات الألكيل والأريل من الصيغ والأشكال، ودرجة الغليان.","mistake":"الخلط بين هكسان حلقي وبنزين في الأشكال، أو نسيان «ثنائي».","links":["chem.derivatives.alcohols","chem.hydrocarbons.aromatic"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('chem.derivatives.polymers', '{"minutes":8,"warm":{"id":"warm","level":"فهم","stem":"سلسلة طويلة من آلاف الحلقات المتشابهة المتصلة. أي المواد الآتية تُبنى بهذه الطريقة؟","options":["البلاستيك","الماء","ملح الطعام","الأكسجين"],"correct":0,"explanation":"البلاستيك بوليمر من وحدات متكررة.","why":["","الماء جزيء صغير.","الملح شبكة أيونية لا سلسلة متكررة.","الأكسجين جزيء ثنائي الذرة."]},"discover":{"blocks":["**البوليمر**: جزيء كبير جدًا يتكون من **وحدات بنائية متكررة**، وكل وحدة أصلها جزيء صغير يسمى **المونمر**، وتسمى العملية **البلمرة**."],"after":"**البلمرة بالإضافة**: ترتبط مونمرات فيها روابط ثنائية دون فقد ذرات، مثل الإيثيلين إلى البولي إيثيلين.\n\n**البلمرة بالتكثف**: ترتبط المونمرات مع فقد جزيء صغير كالماء، مثل النايلون والبوليستر."},"cards":[{"title":"خواص البوليمرات الصناعية","body":"معظمها **لا يذوب في الماء**، و**غير نشط كيميائيًا**، و**رديء التوصيل للكهرباء**، وسهل التشكيل، وله استعمالات صناعية كثيرة. والبولي إيثيلين مثلًا شمعي الملمس."},{"title":"اعرف البوليمر من وحدته","body":"بولي إيثيلين: $-[\\text{CH}_2-\\text{CH}_2]_n-$\n\nبولي بروبلين: $-[\\text{CH}_2-\\text{CH}(\\text{CH}_3)]_n-$\n\nبولي كلوريد الفينيل (PVC): $-[\\text{CH}_2-\\text{CHCl}]_n-$\n\nبولي ستايرين: $-[\\text{CH}_2-\\text{CH}(\\text{C}_6\\text{H}_5)]_n-$"},{"title":"بوليمرات واستعمالاتها","body":"**PVC**: الأنابيب البلاستيكية وخراطيم المياه.\n\n**بولي أكريلونيتريل**: الأقمشة والملابس والسجاد.\n\n**بولي ميثيل ميثاكريلات**: ألواح شفافة بديلة للزجاج.\n\n**التيفلون**: طلاء أواني الطبخ غير اللاصقة."},{"title":"بوليمرات طبيعية وصناعية","body":"النشا والبروتينات والأحماض النووية بوليمرات **طبيعية**، أما البلاستيك فبوليمر **صناعي**."}],"example":{"question":"ما البوليمر الذي وحدته $-[\\text{CH}_2-\\text{CHCl}]_n-$، وما المونمر الذي يتكون منه؟","steps":[{"title":"الوحدة","body":"فيها ذرة كلور على ذرة كربون من ذرتي الوحدة."},{"title":"الاسم","body":"بولي كلوريد الفينيل (PVC)."},{"title":"المونمر","body":"كلوريد الفينيل $\\text{CH}_2=\\text{CHCl}$، يتبلمر بالإضافة فتنكسر رابطته الثنائية."}]},"check":[{"id":"c1","level":"تذكر","stem":"الجزيئات الكبيرة المكونة من وحدات بنائية متكررة:","options":["البوليمرات","المونمرات","الكيتونات","الأميدات"],"correct":0,"explanation":"المونمر هو الوحدة، والبوليمر هو السلسلة كلها.","why":["","المونمر الوحدة الصغيرة.","الكيتونات جزيئات صغيرة.","الأميدات مجموعة وظيفية."]},{"id":"c2","level":"فهم","stem":"أي الآتية **ليست** من خواص معظم البوليمرات الصناعية؟","options":["تذوب في الماء","غير نشطة كيميائيًا","رديئة التوصيل للكهرباء","سهلة التشكيل"],"correct":0,"explanation":"معظم البوليمرات الصناعية لا تذوب في الماء.","why":["","هذه من خواصها.","هذه من خواصها.","هذه من خواصها."]},{"id":"c3","level":"تطبيق","stem":"البوليمر $-[\\text{CH}_2-\\text{CH}_2]_n-$ هو:","options":["بولي إيثيلين","بولي بروبلين","بولي كلوريد الفينيل","بولي ستايرين"],"correct":0,"explanation":"الوحدة من الإيثيلين دون تفرعات.","why":["","فيه $\\text{CH}_3$.","فيه كلور.","فيه حلقة بنزين."]}],"tahsili":{"count":5},"card":{"idea":"بوليمر = وحدات متكررة (مونمرات) بالإضافة أو التكثف. لا يذوب في الماء، وغير نشط، وعازل. PVC للأنابيب، والأكريلونيتريل للأقمشة.","method":"لمعرفة البوليمر انظر إلى ما يتصل بذرة الكربون الثانية في الوحدة: $\\text{H}$ إيثيلين، $\\text{CH}_3$ بروبلين، $\\text{Cl}$ كلوريد الفينيل، $\\text{C}_6\\text{H}_5$ ستايرين.","when":"تعريف البوليمر والمونمر، ونوعا البلمرة، وخواص البوليمرات، وتمييز البوليمرات الشائعة واستعمالاتها.","mistake":"الخلط بين المونمر والبوليمر، أو الظن أن البوليمرات تذوب في الماء.","links":["chem.derivatives.reactions-basic","chem.derivatives.reactions-oxidation-condensation"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('chem.derivatives.properties', '{"minutes":7,"warm":{"id":"warm","level":"فهم","stem":"الإيثانول $\\text{C}_2\\text{H}_5\\text{OH}$ وثنائي ميثيل إيثر $\\text{CH}_3\\text{OCH}_3$ لهما الكتلة المولية نفسها. أيهما أعلى درجة غليان؟","options":["الإيثانول","الإيثر","متساويان","لا يمكن المقارنة"],"correct":0,"explanation":"الإيثانول يكوّن روابط هيدروجينية بين جزيئاته.","why":["","الإيثر لا يكوّن روابط هيدروجينية بين جزيئاته.","القوى بين الجزيئات مختلفة.","نقارن بنوع القوى."]},"discover":{"blocks":["تعتمد درجة الغليان والذوبان في الماء على **قوى التجاذب** بين الجزيئات. والمجموعات التي فيها ذرة هيدروجين مرتبطة بأكسجين أو نيتروجين ($-\\text{OH}$ و $-\\text{COOH}$ و $-\\text{NH}_2$) تكوّن **روابط هيدروجينية**."],"after":"لمركبات متقاربة في الكتلة، تقريبًا:\n\n- الألكانات: الأقل غليانًا ولا تذوب في الماء.\n- الإيثرات والألدهيدات والكيتونات: أعلى قليلًا.\n- الكحولات: أعلى لروابطها الهيدروجينية.\n- الأحماض الكربوكسيلية: الأعلى."},"cards":[{"title":"الذوبان في الماء","body":"يذوب المركب في الماء إذا كوّن معه روابط هيدروجينية، فالأحماض الكربوكسيلية والكحولات الصغيرة أكثر ذوبانًا من الألدهيدات والكيتونات والإيثرات، والألكانات لا تذوب."},{"title":"طول السلسلة","body":"كلما طالت السلسلة الكربونية غير القطبية قلّ الذوبان في الماء، فالميثانول يذوب أكثر من البيوتانول."},{"title":"من لا يكوّن روابط هيدروجينية بين جزيئاته؟","body":"الإيثرات والألدهيدات والكيتونات والإسترات: فيها أكسجين، لكن لا ترتبط به ذرة هيدروجين، مثل $\\text{CH}_3-\\text{O}-\\text{CH}_3$."},{"title":"الزيوت","body":"الزيوت غير قطبية فلا تذوب في الماء، وتذوب في المذيبات غير القطبية أو ضعيفة القطبية كالإيثرات."}],"example":{"question":"رتّب حسب درجة الغليان: $\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{CH}_3$ و $\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{CH}_2\\text{OH}$ و $\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{CHO}$.","steps":[{"title":"الألكان","body":"قوى تشتت فقط: الأقل."},{"title":"الألدهيد","body":"قطبي بلا روابط هيدروجينية: في الوسط."},{"title":"الكحول","body":"روابط هيدروجينية: الأعلى، وهو $1$-بيوتانول."}]},"check":[{"id":"c1","level":"فهم","stem":"أي المركبات الآتية **لا** يكوّن روابط هيدروجينية بين جزيئاته؟","options":["$\\text{CH}_3-\\text{O}-\\text{CH}_3$","$\\text{CH}_3\\text{CH}_2\\text{OH}$","$\\text{CH}_3\\text{COOH}$","$\\text{CH}_3\\text{CH}_2\\text{NH}_2$"],"correct":0,"explanation":"لا هيدروجين مرتبط بالأكسجين في الإيثر.","why":["","فيه $\\text{O}-\\text{H}$.","فيه $\\text{O}-\\text{H}$.","فيه $\\text{N}-\\text{H}$."]},{"id":"c2","level":"فهم","stem":"أي المجموعات الآتية أعلى درجة غليان (لكتل متقاربة)؟","options":["الأحماض الكربوكسيلية","الألكانات","الإيثرات","الكيتونات"],"correct":0,"explanation":"روابطها الهيدروجينية أقوى وأكثر.","why":["","الأقل غليانًا.","لا روابط هيدروجينية بين جزيئاتها.","لا روابط هيدروجينية بين جزيئاتها."]},{"id":"c3","level":"فهم","stem":"لماذا يقل ذوبان الكحولات في الماء كلما طالت سلسلتها؟","options":["لأن الجزء غير القطبي يكبر","لأن مجموعة الهيدروكسيل تختفي","لأنها تصبح أيونية","لأن الماء غير قطبي"],"correct":0,"explanation":"السلسلة الهيدروكربونية غير قطبية.","why":["","الهيدروكسيل باقٍ.","الكحولات تساهمية.","الماء قطبي."]}],"tahsili":{"count":5},"card":{"idea":"روابط هيدروجينية (حمض، كحول، أمين) = غليان أعلى وذوبان أكثر. لا روابط (إيثر، ألدهيد، كيتون، إستر) = أقل. الألكان أقلها.","method":"ابحث عن $\\text{O}-\\text{H}$ أو $\\text{N}-\\text{H}$ في الجزيء: وجودها يعني روابط هيدروجينية، ثم قارن طول السلسلة.","when":"مقارنة درجات الغليان والذوبان في الماء بين مشتقات الهيدروكربونات.","mistake":"الظن أن كل مركب فيه أكسجين يكوّن روابط هيدروجينية بين جزيئاته.","links":["chem.derivatives.alcohols","chem.forces.hydrogen-bond"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('chem.derivatives.reactions-basic', '{"minutes":9,"warm":{"id":"warm","level":"فهم","stem":"في التفاعل $\\text{CH}_4 + \\text{Cl}_2 \\rightarrow \\text{CH}_3\\text{Cl} + \\text{HCl}$ ماذا حدث لإحدى ذرات الهيدروجين في الميثان؟","options":["حلت محلها ذرة كلور","أُضيفت إليها ذرة كلور","تكونت رابطة ثنائية","لم يتغير شيء"],"correct":0,"explanation":"هذا تفاعل استبدال.","why":["","عدد الروابط حول الكربون بقي أربعًا.","لا رابطة ثنائية في الناتج.","تغيرت الصيغة."]},"discover":{"blocks":["**الاستبدال**: تحل ذرة أو مجموعة محل ذرة أو مجموعة أخرى.\n\n$\\text{CH}_4 + \\text{Cl}_2 \\rightarrow \\text{CH}_3\\text{Cl} + \\text{HCl}$ (هلجنة الألكان)\n\n$\\text{C}_2\\text{H}_5\\text{Cl} + \\text{NaOH} \\rightarrow \\text{C}_2\\text{H}_5\\text{OH} + \\text{NaCl}$"],"after":"**الحذف**: تُنزع ذرات من ذرتي كربون متجاورتين فتتكون **رابطة ثنائية**.\n\n$\\text{CH}_3\\text{CH}_2\\text{OH} \\rightarrow \\text{CH}_2=\\text{CH}_2 + \\text{H}_2\\text{O}$"},"cards":[{"title":"أنواع الحذف","body":"نزع الهيدروجين: ألكان $\\rightarrow$ ألكين $+ \\text{H}_2$\n\nنزع الماء: كحول $\\rightarrow$ ألكين $+ \\text{H}_2\\text{O}$\n\nنزع هاليد الهيدروجين: هاليد ألكيل $\\rightarrow$ ألكين $+ \\text{HX}$"},{"title":"الإضافة","body":"ترتبط ذرات بذرتي الرابطة **الثنائية** أو الثلاثية فتنكسر رابطة باي:\n\nإضافة الماء: $\\text{CH}_2=\\text{CH}_2 + \\text{H}_2\\text{O} \\rightarrow \\text{CH}_3\\text{CH}_2\\text{OH}$\n\nإضافة الهيدروجين (الهدرجة): ألكين $+ \\text{H}_2 \\rightarrow$ ألكان"},{"title":"كيف تميز النوع؟","body":"عدد المواد المتفاعلة والناتجة:\n\n- استبدال: مادتان تعطيان مادتين.\n- حذف: مادة تعطي مادتين، وتظهر رابطة ثنائية.\n- إضافة: مادتان تعطيان مادة واحدة، وتختفي الرابطة الثنائية."},{"title":"الحذف والإضافة متعاكسان","body":"حذف الماء من الإيثانول يعطي الإيثين، وإضافة الماء إلى الإيثين تعطي الإيثانول. وإضافة الماء إلى أي ألكين تعطي كحولًا."}],"example":{"question":"صنّف: $\\text{C}_2\\text{H}_6 + \\text{Cl}_2 \\rightarrow \\text{C}_2\\text{H}_5\\text{Cl} + \\text{HCl}$ و $\\text{CH}_3\\text{CH}_3 \\rightarrow \\text{CH}_2=\\text{CH}_2 + \\text{H}_2$.","steps":[{"title":"الأول","body":"ذرة كلور حلت محل ذرة هيدروجين: استبدال (هلجنة)."},{"title":"الثاني","body":"مادة واحدة أعطت مادتين وظهرت رابطة ثنائية: حذف."},{"title":"عكس الثاني","body":"إضافة $\\text{H}_2$ إلى الإيثين تعطي الإيثان: إضافة (هدرجة)."}]},"check":[{"id":"c1","level":"فهم","stem":"التفاعل الذي يحول الكحول إلى ألكين:","options":["حذف","إضافة","استبدال","تكثف"],"correct":0,"explanation":"يُنزع جزيء ماء فتتكون رابطة ثنائية.","why":["","الإضافة تكسر الرابطة الثنائية.","الاستبدال لا يكوّن رابطة ثنائية.","التكثف يربط جزيئين."]},{"id":"c2","level":"تطبيق","stem":"ناتج إضافة الماء إلى الإيثين $\\text{C}_2\\text{H}_4$:","options":["$\\text{C}_2\\text{H}_5\\text{OH}$","$\\text{C}_2\\text{H}_6$","$\\text{CH}_3\\text{CHO}$","$\\text{CH}_3\\text{COOH}$"],"correct":0,"explanation":"إضافة الماء إلى ألكين تعطي كحولًا.","why":["","هذا ناتج إضافة الهيدروجين.","هذا ألدهيد.","هذا حمض."]},{"id":"c3","level":"فهم","stem":"تحويل البيوتين إلى بيوتان تفاعل:","options":["إضافة","حذف","استبدال","أكسدة"],"correct":0,"explanation":"يُضاف الهيدروجين إلى الرابطة الثنائية.","why":["","الحذف يكوّن الرابطة الثنائية.","لا تحل ذرة محل أخرى.","هذا اكتساب هيدروجين لا أكسجين."]}],"tahsili":{"count":5},"card":{"idea":"استبدال: ذرة محل ذرة. حذف: تنزع ذرات فتتكون رابطة ثنائية. إضافة: تُضاف ذرات إلى رابطة ثنائية فتنكسر.","method":"قارن المتفاعلات بالنواتج: هل ظهرت رابطة ثنائية (حذف) أم اختفت (إضافة) أم بقيت الروابط وتبدلت ذرة (استبدال)؟","when":"تمييز نوع التفاعل من معادلته، وتوقع نواتج الهلجنة ونزع الماء وإضافة الماء والهدرجة.","mistake":"الخلط بين حذف الماء وإضافته.","links":["chem.derivatives.reactions-oxidation-condensation","chem.derivatives.alcohols"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('chem.derivatives.reactions-oxidation-condensation', '{"minutes":9,"warm":{"id":"warm","level":"فهم","stem":"تحوّل الإيثانول $\\text{CH}_3\\text{CH}_2\\text{OH}$ إلى الإيثانال $\\text{CH}_3\\text{CHO}$. ماذا فقد الجزيء؟","options":["ذرتي هيدروجين","ذرة أكسجين","ذرة كربون","لم يفقد شيئًا"],"correct":0,"explanation":"فقد الهيدروجين في الكيمياء العضوية أكسدة.","why":["","ما زال فيه أكسجين واحد.","ما زال فيه ذرتا كربون.","نقصت ذرتا $\\text{H}$."]},"discover":{"blocks":["في الكيمياء العضوية:\n\n- **الأكسدة**: اكتساب أكسجين أو فقد هيدروجين.\n- **الاختزال**: اكتساب هيدروجين أو فقد أكسجين."],"after":"**أكسدة الكحولات**:\n\n- الكحول **الأولي** ($-\\text{OH}$ على ذرة طرفية) يتأكسد إلى **ألدهيد**، وبالأكسدة القوية إلى **حمض كربوكسيلي**.\n- الكحول **الثانوي** ($-\\text{OH}$ على ذرة داخلية) يتأكسد إلى **كيتون**."},"cards":[{"title":"أمثلة الأكسدة","body":"الإيثانول $\\rightarrow$ الإيثانال $\\rightarrow$ حمض الإيثانويك\n\nالميثانول $\\rightarrow$ الميثانال (الفورمالدهيد) $\\text{HCHO}$\n\n$2$-بروبانول $\\rightarrow$ $2$-بروبانون (الأسيتون)\n\nوالأكسدة الجزئية للميثان تعطي الميثانول."},{"title":"الاختزال","body":"عكس الأكسدة: اختزال الكيتون يعطي كحولًا ثانويًا، فاختزال الأسيتون يعطي $2$-بروبانول، واختزال الألدهيد يعطي كحولًا أوليًا."},{"title":"التكثف","body":"يتحد جزيئان صغيران لتكوين جزيء أكبر مع **فقد جزيء صغير** كالماء.\n\nأشهره تكوين الإستر: حمض كربوكسيلي + كحول $\\rightarrow$ إستر + ماء"},{"title":"مثال على التكثف","body":"$\\text{CH}_3\\text{COOH} + \\text{CH}_3\\text{CH}_2\\text{OH} \\rightarrow \\text{CH}_3\\text{COOCH}_2\\text{CH}_3 + \\text{H}_2\\text{O}$\n\nحمض الأسيتيك + الإيثانول = إيثانوات الإيثيل + ماء."}],"example":{"question":"ما ناتج أكسدة كل من: $1$-بروبانول و $2$-بروبانول؟","steps":[{"title":"الأول","body":"كحول أولي: يتأكسد إلى بروبانال، ثم بالأكسدة القوية إلى حمض البروبانويك."},{"title":"الثاني","body":"كحول ثانوي: يتأكسد إلى كيتون."},{"title":"الناتج","body":"$2$-بروبانون (الأسيتون)."}]},"check":[{"id":"c1","level":"تذكر","stem":"أكسدة الكحول الثانوي تنتج:","options":["كيتونًا","ألدهيدًا","حمضًا كربوكسيليًا","إسترًا"],"correct":0,"explanation":"الهيدروكسيل على ذرة داخلية فيصبح الكربونيل داخل السلسلة.","why":["","هذا من الكحول الأولي.","هذا من الأكسدة القوية للكحول الأولي.","الإستر من التكثف."]},{"id":"c2","level":"فهم","stem":"تفاعل الحمض الكربوكسيلي مع الكحول ينتج:","options":["إسترًا وماء","إيثرًا","ألدهيدًا","أمينًا"],"correct":0,"explanation":"تفاعل تكثف يفقد فيه جزيء ماء.","why":["","الإيثر لا يتكون هكذا.","لا ينتج ألدهيد.","لا نيتروجين في المتفاعلات."]},{"id":"c3","level":"تطبيق","stem":"ناتج أكسدة الإيثانال $\\text{CH}_3\\text{CHO}$:","options":["$\\text{CH}_3\\text{COOH}$","$\\text{CH}_3\\text{CH}_2\\text{OH}$","$\\text{CH}_3\\text{OCH}_3$","$\\text{CH}_3\\text{COCH}_3$"],"correct":0,"explanation":"الألدهيد يتأكسد إلى حمض كربوكسيلي.","why":["","هذا ناتج الاختزال.","هذا إيثر.","هذا كيتون من ثلاث ذرات."]}],"tahsili":{"count":5},"card":{"idea":"أكسدة: +O أو −H. كحول أولي → ألدهيد → حمض، كحول ثانوي → كيتون، والاختزال عكسها. تكثف: جزيئان → جزيء أكبر + ماء.","method":"حدد موقع الهيدروكسيل (طرفي أم داخلي) لتعرف ناتج الأكسدة، وابحث عن جزيء ماء ناتج لتعرف التكثف.","when":"نواتج أكسدة الكحولات والألدهيدات واختزال الكيتونات، وتكوين الإستر بالتكثف.","mistake":"الظن أن الكحول الثانوي يعطي ألدهيدًا، أو الخلط بين التكثف والإضافة.","links":["chem.derivatives.reactions-basic","chem.derivatives.polymers"]}}'::jsonb)
 on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
   version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
 where public.foundation_lessons.content is distinct from excluded.content;
