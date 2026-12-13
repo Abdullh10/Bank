@@ -106,6 +106,15 @@ async function newPage(opts) {
   return p;
 }
 const BASE = 'http://localhost:8767/Bank/public/';
+const BOOKS = ['chem1', 'chem2-1', 'chem2-2', 'chem3'];
+// يمر على صفحات الكتب الأربعة (#/foundation/book/<الكتاب>) ويجمع منها
+async function eachBook(pg, fn) {
+  for (const k of BOOKS) {
+    await pg.goto(BASE + '#/foundation/book/' + k);
+    await pg.waitForSelector(`.fd-switch a[aria-current="page"][data-book="${k}"]`);
+    await fn(k);
+  }
+}
 const login = async (p, user) => { await p.goto(BASE + '#/'); await p.waitForSelector('#l-user'); await p.fill('#l-user', user); await p.fill('#l-pass', 'x'); await p.click('button[type=submit]'); await p.waitForSelector('.topbar', { state: 'visible' }); };
 // الأرقام والوحدات مكتوبة ‎$…$‎: لا يبقى في الصفحة علامة دولار غير مرسومة
 const plain = t => t.replace(/[\u2066-\u2069\u200e\u200f]/g, '');
@@ -133,21 +142,78 @@ try {
   ok('tahsili home: foundation entry card shown', (await p.locator('#fd-entry').innerText()).includes('التأسيس'));
   await p.screenshot({ path: `${OUT}/fd-entry.png`, fullPage: false });
   await p.click('#fd-entry a.btn');
-  await p.waitForSelector('.fd-book');
+  await p.waitForSelector('.fd-books');
   const mapText = await p.locator('#app').innerText();
   ok('map: readiness shown as level, with Qiyas disclaimer', mapText.includes('جاهزيتي للتحصيلي') && mapText.includes('في البداية') && mapText.includes('ليس درجة رسمية'));
-  ok('map: draft lessons hidden from student', (await p.locator(`a[href="#/foundation/chem.mole.mole"]`).count()) === 0 && mapText.includes('الدرس قيد الإعداد'));
-  ok('map: all states start «لم يبدأ»', (await p.locator('.fd-node .fd-st.s0').count()) === (await p.locator('.fd-node:not(.fd-todo)').count()));
-  const link = p.locator('.fd-link', { hasText: 'صيغ الأملاح المائية' });
-  ok('map: lesson covered by an earlier book links to it (not «in preparation»)', (await link.count()) === 1 && (await link.innerText()).includes('مشروح في')
-    && (await link.locator('a.btn').count()) === 0 && (await p.locator('.fd-todo', { hasText: 'صيغ الأملاح المائية' }).count()) === 0);
-  ok('map: full book index (85 lessons, books in order, all covered)', (await p.locator('.fd-book').count()) === 4 && (await p.locator('.fd-book summary').first().innerText()).includes('كيمياء')
-    && (await p.locator('.fd-todo').count()) === 0);
-  ok('map: unready lesson has no buttons', (await p.locator('.fd-todo a.btn, .fd-todo button').count()) === 0);
+  // رفّ الكتب: أربع بطاقات بترتيب المقررات، لكل منها عدد فصوله ودروسه من الفهرس
+  const tiles = await p.locator('.fd-tile').evaluateAll(es => es.map(e => ({ k: e.dataset.book, t: e.innerText, href: e.getAttribute('href') })));
+  ok('shelf: 4 book tiles in order, with chapters and lessons', JSON.stringify(tiles.map(x => x.k)) === JSON.stringify(BOOKS)
+    && plain(tiles[0].t).includes('5 فصول') && plain(tiles[0].t).includes('20 درسًا') && plain(tiles[1].t).includes('28 درسًا')
+    && tiles.every(x => x.href === `#/foundation/book/${x.k}`), JSON.stringify(tiles.map(x => x.k)));
+  ok('shelf: only real progress (3 ready lessons in 2-1, none elsewhere)', plain(tiles[1].t).includes('دروس التأسيس المتاحة: 3') && tiles.filter(x => x.t.includes('قيد الإعداد')).length === 3);
+  ok('shelf: book number isolated LTR in tile', await p.locator('.fd-tile[data-book="chem2-1"] .fd-tile-name bdi[dir="ltr"]').innerText() === '2-1');
+  ok('shelf: tiles 2×2 on phone', await p.locator('.fd-tile').evaluateAll(es => { const r = es.map(e => e.getBoundingClientRect()); return Math.abs(r[0].top - r[1].top) < 2 && r[2].top > r[0].bottom - 1 && r.every(x => x.height >= 44); }));
   await p.screenshot({ path: `${OUT}/fd-map.png`, fullPage: true });
+  // فتح كتاب: صفحة الكتاب وحده، والتركيز على عنوانه، والمبدّل يشير إليه
+  await p.click('.fd-tile[data-book="chem2-1"]');
+  await p.waitForSelector('.fd-switch a[aria-current="page"][data-book="chem2-1"]');
+  ok('book: opens only that book (deep-linkable hash)', (await p.evaluate(() => location.hash)) === '#/foundation/book/chem2-1'
+    && plain(await p.locator('h1').innerText()) === 'كيمياء 2-1' && (await p.locator('.fd-chap').count()) === 7 && (await p.locator('.fd-tile').count()) === 0);
+  ok('book: focus moves to the book title', (await p.evaluate(() => document.activeElement?.id)) === 'fd-book-title');
+  const expanded = await p.locator('.fd-chap-btn[aria-expanded="true"]').evaluateAll(es => es.map(e => e.dataset.toggle));
+  ok('book: only the chapter with ready lessons is expanded', JSON.stringify(expanded) === '["5"]', JSON.stringify(expanded));
+  ok('book: collapsed chapters hide their panels', (await p.locator('.fd-chap-body[hidden]').count()) === 6 && !(await p.locator('#fd-ch-chem2-1-1').isVisible()));
+  // الطي بلوحة المفاتيح: Enter يفتح، والمسافة تطوي، وaria-controls يشير إلى اللوحة نفسها
+  const t1 = p.locator('[data-toggle="1"]');
+  ok('chapter toggle: aria-controls names its panel', (await t1.getAttribute('aria-controls')) === 'fd-ch-chem2-1-1' && (await t1.evaluate(b => b.tagName)) === 'BUTTON');
+  await t1.focus(); await p.keyboard.press('Enter');
+  ok('chapter toggle: Enter expands', (await t1.getAttribute('aria-expanded')) === 'true' && await p.locator('#fd-ch-chem2-1-1').isVisible());
+  await p.keyboard.press('Space');
+  ok('chapter toggle: Space collapses, focus stays', (await t1.getAttribute('aria-expanded')) === 'false' && !(await p.locator('#fd-ch-chem2-1-1').isVisible())
+    && (await p.evaluate(() => document.activeElement?.dataset.toggle)) === '1');
+  ok('chapter toggle: 44px touch target', (await t1.boundingBox()).height >= 44);
+  await p.click('#fd-all');
+  ok('expand all: every chapter open', (await p.locator('.fd-chap-btn[aria-expanded="false"]').count()) === 0 && (await p.locator('#fd-all').innerText()).includes('اطوِ'));
+  await p.click('#fd-all');
+  ok('collapse all: every chapter closed', (await p.locator('.fd-chap-btn[aria-expanded="true"]').count()) === 0);
+  // التبديل بين الكتب، والرابط المباشر، وزر الرجوع
+  await p.click('.fd-switch a[data-book="chem3"]');
+  await p.waitForSelector('.fd-switch a[aria-current="page"][data-book="chem3"]');
+  ok('switch: book tabs move to كيمياء 3', plain(await p.locator('h1').innerText()) === 'كيمياء 3' && (await p.locator('.fd-chap').count()) === 4);
+  await p.goBack();
+  await p.waitForSelector('.fd-switch a[aria-current="page"][data-book="chem2-1"]');
+  ok('back button returns to the previous book', plain(await p.locator('h1').innerText()) === 'كيمياء 2-1');
+  await p.goto(BASE + '#/foundation/book/chem2-2'); await p.waitForSelector('.fd-switch a[aria-current="page"][data-book="chem2-2"]');
+  ok('deep link opens a book directly', (await p.locator('.fd-chap').count()) === 6);
+  await p.goto(BASE + '#/foundation/book/nope'); await p.waitForSelector('.fd-books');
+  ok('unknown book falls back to the shelf', (await p.evaluate(() => location.hash)) === '#/foundation');
+  // الفهرس كاملًا عبر الكتب الأربعة: كل دروس الكتاب مغطاة، ولا درس «قيد الإعداد» بلا تأسيس
+  const cov = { lessons: 0, todo: 0, todoBtns: 0, drafts: 0, s0: 0, nodes: 0 };
+  let linkOk = false;
+  await eachBook(p, async () => {
+    cov.lessons += await p.locator('.fd-les').count();
+    cov.todo += await p.locator('.fd-todo').count();
+    cov.todoBtns += await p.locator('.fd-todo a.btn, .fd-todo button').count();
+    cov.drafts += await p.locator('a[href="#/foundation/chem.mole.mole"]').count();
+    cov.s0 += await p.locator('.fd-node .fd-st.s0').count();
+    cov.nodes += await p.locator('.fd-node:not(.fd-todo)').count();
+    const link = p.locator('.fd-link', { hasText: 'صيغ الأملاح المائية' });
+    if (await link.count()) linkOk = (await link.count()) === 1 && (await link.innerText()).includes('مشروح في') && (await link.locator('a.btn').count()) === 0
+      && (await p.locator('.fd-todo', { hasText: 'صيغ الأملاح المائية' }).count()) === 0;
+  });
+  ok('map: full book index (85 lessons across 4 books, all covered)', cov.lessons === 85 && cov.todo === 0, JSON.stringify(cov));
+  ok('map: draft lessons hidden from student', cov.drafts === 0 && mapText.includes('قيد الإعداد'));
+  ok('map: all states start «لم يبدأ»', cov.s0 === cov.nodes && cov.nodes > 0, JSON.stringify(cov));
+  ok('map: lesson covered by an earlier book links to it (not «in preparation»)', linkOk);
+  ok('map: unready lesson has no buttons', cov.todoBtns === 0);
+  await p.goto(BASE + '#/foundation/book/chem2-1'); await p.waitForSelector('.fd-switch a[aria-current="page"][data-book="chem2-1"]');
+  ok('book: open/closed chapters are remembered when returning', (await p.locator('.fd-chap-btn[aria-expanded="true"]').count()) === 0);
+  await p.click('[data-toggle="5"]');
+  await p.screenshot({ path: `${OUT}/fd-book.png`, fullPage: true });
 
   await p.click(`a.btn[href="#/foundation/${C}"]`);
   await p.waitForSelector('.fd-run .fd-q');
+  ok('lesson: crumb links back to its book', (await p.locator('.fd-run .crumbs a[href="#/foundation/book/chem2-1"]').count()) === 1);
   ok('lesson: stage 1 diagnostic', (await p.locator('.fd-stagename').innerText()).includes('اكتشف ما تعرفه'));
   ok('lesson: next disabled before answering', await p.locator('#fd-next').isDisabled());
   ok('lesson: prereq hint (equation calcs)', (await p.locator('.fd-pre').innerText()).includes('حسابات المعادلات'));
@@ -236,21 +302,33 @@ try {
   await p.click('#st-fd');
   await p.waitForSelector('.fd-state');
   ok('back on mastery card after challenge', (await p.locator('.fd-stagename').innerText()).includes('بطاقة الإتقان'));
-  await p.goto(BASE + '#/foundation'); await p.waitForSelector('.fd-book');
+  await p.goto(BASE + '#/foundation/book/chem2-1'); await p.waitForSelector('.fd-chap');
+  ok('book: chapter of the last lesson opens on return', await p.locator(`.fd-node[data-concept="${C}"]`).isVisible());
   ok('map: concept now not «لم يبدأ»', !(await p.locator(`.fd-node:has(a[href="#/foundation/${C}"]) .fd-st.s0`).count()));
   await p.screenshot({ path: `${OUT}/fd-map-after.png`, fullPage: true });
 
   // ---------- المراجع على الحاسب ----------
   const r = await newPage({ viewport: { width: 1280, height: 900 } });
   await login(r, 'fdrev');
-  await r.goto(BASE + '#/foundation'); await r.waitForSelector('.fd-book');
-  ok('reviewer: sees all lessons incl. drafts', (await r.locator('.fd-node .badge.warn').count()) === 144 && (await r.locator('.fd-node .badge.ok').count()) === 3);
-  ok('reviewer: covered-lesson card opens the lesson in the earlier book', (await r.locator('.fd-link', { hasText: 'صيغ الأملاح المائية' }).locator('a.btn[href="#/foundation/chem.mole.hydrates"]').count()) === 1);
-  await r.locator('ol.fd-map', { has: r.locator('.fd-link', { hasText: 'صيغ الأملاح المائية' }) }).screenshot({ path: `${OUT}/fd-linked.png` });
+  await r.goto(BASE + '#/foundation'); await r.waitForSelector('.fd-books');
+  ok('reviewer: shelf tiles show approval status', (await r.locator('.fd-tile[data-book="chem2-1"] .badge.ok').innerText()).includes('3')
+    && (await r.locator('.fd-tile .badge.warn').count()) === 4 && (await r.locator('.fd-tile .fd-st').count()) === 0);
+  ok('reviewer: tiles 4 across on desktop', await r.locator('.fd-tile').evaluateAll(es => { const t = es.map(e => e.getBoundingClientRect().top); return es.length === 4 && Math.max(...t) - Math.min(...t) < 8; }));
   await r.screenshot({ path: `${OUT}/fd-review.png`, fullPage: true });
+  const rev = { warn: 0, ok: 0 };
+  await eachBook(r, async () => { rev.warn += await r.locator('.fd-node .badge.warn').count(); rev.ok += await r.locator('.fd-node .badge.ok').count(); }, BASE);
+  ok('reviewer: sees all lessons incl. drafts', rev.warn === 144 && rev.ok === 3, JSON.stringify(rev));
+  await r.goto(BASE + '#/foundation/book/chem2-1'); await r.waitForSelector('.fd-switch a[aria-current="page"][data-book="chem2-1"]');
+  await r.click('#fd-all');
+  ok('reviewer: covered-lesson card opens the lesson in the earlier book', (await r.locator('.fd-link', { hasText: 'صيغ الأملاح المائية' }).locator('a.btn[href="#/foundation/chem.mole.hydrates"]').count()) === 1);
+  await r.locator('ul.fd-map', { has: r.locator('.fd-link', { hasText: 'صيغ الأملاح المائية' }) }).screenshot({ path: `${OUT}/fd-linked.png` });
+  await r.goto(BASE + '#/foundation/book/chem1'); await r.waitForSelector('.fd-switch a[aria-current="page"][data-book="chem1"]');
+  await r.locator('.fd-chap', { has: r.locator('[data-status="chem.mole.mole"]') }).locator('.fd-chap-btn').click();
   await r.click('[data-status="chem.mole.mole"]');
   await r.waitForSelector('.fd-node:has([data-status="chem.mole.mole"][data-to="draft"])');
   ok('reviewer: approve lesson from map', (await pool.query(`select status from public.foundation_lessons where concept_id = 'chem.mole.mole'`)).rows[0].status === 'approved');
+  ok('reviewer: chapter stays open and focus returns to the button after approving', await r.locator('[data-status="chem.mole.mole"]').isVisible()
+    && (await r.evaluate(() => document.activeElement?.dataset.status)) === 'chem.mole.mole');
   await r.goto(BASE + '#/foundation/chem.mole.mole'); await r.waitForSelector('.fd-run');
   ok('reviewer: preview lesson with status badge', (await r.locator('.fd-meta').innerText()).includes('معتمد'));
   await r.screenshot({ path: `${OUT}/fd-review-lesson.png`, fullPage: true });
@@ -260,7 +338,7 @@ try {
   ok('discover: blocks keep paragraphs and lists', (await r.locator('main .card ul li').count()) === 3 && (await r.locator('main .card > p').count()) >= 1);
   await r.screenshot({ path: `${OUT}/fd-discover-list.png`, fullPage: false });
   // الطالب يراه الآن
-  await p.reload(); await p.waitForSelector('.fd-book');
+  await p.goto(BASE + '#/foundation/book/chem1'); await p.waitForSelector('.fd-switch a[aria-current="page"][data-book="chem1"]');
   ok('student: newly approved lesson appears', await p.locator('a[href="#/foundation/chem.mole.mole"]').count() === 1);
   // الوضع الليلي على الحاسب
   const d = await newPage({ viewport: { width: 1280, height: 900 }, colorScheme: 'dark' });
