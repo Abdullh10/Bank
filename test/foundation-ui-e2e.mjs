@@ -248,8 +248,18 @@ try {
   await p.click('#fd-next');
   // البطاقات
   await p.waitForSelector('.fd-deck');
+  // التنقل بين البطاقات يحرّك شريطها وحده، ولا تقفز الصفحة ولو كان جزء من البطاقة خارج الشاشة
+  const pos = () => p.evaluate(() => ({ x: scrollX, y: scrollY }));
+  await p.evaluate(() => { document.body.style.paddingBottom = '900px'; scrollTo(0, document.querySelector('.fd-deck').getBoundingClientRect().top + scrollY + 120); }); await p.waitForTimeout(300);
+  const pos0 = await pos();
   await p.click('#fd-cnext'); await p.waitForTimeout(600);
   ok('cards: arrows move to card 2', await p.locator('.fd-dots span').nth(1).evaluate(e => e.classList.contains('on')));
+  const pos1 = await pos();
+  await p.click('#fd-cprev'); await p.waitForTimeout(600);
+  const pos2 = await pos();
+  ok('cards: arrows do not move the page', JSON.stringify([pos1, pos2]) === JSON.stringify([pos0, pos0]) && await p.locator('.fd-dots span').nth(0).evaluate(e => e.classList.contains('on')), JSON.stringify([pos0, pos1, pos2]));
+  await p.click('#fd-cnext'); await p.waitForTimeout(600);
+  await p.evaluate(() => { document.body.style.paddingBottom = ''; scrollTo(0, 0); });
   await p.screenshot({ path: `${OUT}/fd-s3-cards.png` });
   await p.click('#fd-next');
   // المثال خطوة خطوة
