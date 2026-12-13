@@ -79,8 +79,11 @@ try {
     || (await c.query('select count(*)::int n from public.foundation_progress where user_id = $1', [ADMIN])).rows[0].n === 0);
 
   // --- تحدٍّ سريع: جلسة تدريب عادية مقيدة بأسئلة المفهوم ---
-  const answerSession = async (n, right) => {
-    const p = await one(STU, 'select public.foundation_practice($1, $2) r', [C, n]);
+  // mixed: نعيد السحب (الجلسة بلا إجابات لا تُحتسب) حتى تجمع مستويين، لأن السحب العشوائي قد يجعل آخر 5 إجابات بمستوى واحد
+  const groupsOf = async (qs) => new Set((await c.query('select public._level_group(thinking_level) g from public.questions where id = any($1)', [qs.map((q) => q.id)])).rows.map((r) => r.g)).size;
+  const answerSession = async (n, right, mixed = false) => {
+    let p = await one(STU, 'select public.foundation_practice($1, $2) r', [C, n]);
+    for (let t = 0; mixed && t < 50 && (await groupsOf(p.questions)) < 2; t++) p = await one(STU, 'select public.foundation_practice($1, $2) r', [C, n]);
     const linked = (await c.query('select question_id from public.question_concepts where concept_id = $1', [C])).rows.map((r) => String(r.question_id));
     ok(`جلسة التحدي أسئلتها من المفهوم فقط (${p.questions.length})`, p.questions.every((q) => linked.includes(String(q.id))));
     for (const q of p.questions) {
@@ -100,7 +103,7 @@ try {
   await age(60);
   // آخر خمس إجابات صحيحة لكنها من جلسة واحدة: لا إتقان بعد
   ok('خمس صحيحة من جلسة واحدة لا تكفي للإتقان', (await stateOf(STU)).state === 'learning');
-  await answerSession(2, true);
+  await answerSession(2, true, true);
   ok('أداء صحيح من جلستين وبمستويين: «متقن»', (await stateOf(STU)).state === 'mastered');
   // نقصر الوزن على أسئلة المفهوم (داخل المعاملة) لأن مفهومًا صغيرًا بين مئات الأسئلة يُقرَّب إلى 0%
   await c.query(`update public.questions set status = 'in_review' where status = 'approved' and id in (select question_id from public.question_concepts where concept_id <> $1)

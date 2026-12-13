@@ -82,8 +82,9 @@ test('فحص الدرس يكتشف الأخطاء', () => {
   l.check[0].why[l.check[0].correct] = 'سبب';
   l.check[1].options[1] = l.check[1].options[0];
   l.card.links = ['chem.nope'];
+  l.cards[1].body = 'السطر الأول.\\n- بند';
   const errs = checkLesson(l, ids).join('\n');
-  for (const re of [/بلا نظير/, /رقم مع وحدة/, /صيغة كيميائية/, /فارغ للبديل الصحيح/, /متطابقان/, /chem.nope/]) assert.match(errs, re);
+  for (const re of [/بلا نظير/, /رقم مع وحدة/, /صيغة كيميائية/, /فارغ للبديل الصحيح/, /متطابقان/, /chem.nope/, /حرفية/]) assert.match(errs, re);
 });
 test('التحصيلي بلا آلة حاسبة: يكتشف التقريب والأرقام الطويلة', () => {
   assert.deepEqual([sigDigits('0.050'), sigDigits('1200'), sigDigits('63.5'), sigDigits('159.6'), sigDigits('6.02')], [2, 2, 3, 4, 3]);
