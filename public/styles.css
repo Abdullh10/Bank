@@ -744,9 +744,6 @@ body.booting .boot-splash { min-height: 80vh; display: grid; place-items: center
   background: linear-gradient(90deg, transparent, var(--sand), transparent);
 }
 .login-logo { width: 172px; height: auto; margin: 0 auto .9rem; display: block; }
-/* وصف المنصة تحت الشعار: نص لا صورة، ليبقى عامًا لكل المواد ويسهل تعديله */
-.login-tag { margin: -.35rem 0 1.1rem; font-size: .95rem; font-weight: 600; color: var(--brand-2); line-height: 1.5; }
-.login-tag span { display: block; font-size: .7rem; font-weight: 500; letter-spacing: .04em; color: var(--ink-2); }
 .login-card h1 { font-size: 1.2rem; margin: 0 0 1.2rem; color: var(--brand-2); display: flex; align-items: center; justify-content: center; gap: .5rem; }
 .login-card form { text-align: start; }
 .login-card .field { margin-bottom: .95rem; }
