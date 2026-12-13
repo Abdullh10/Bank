@@ -260,6 +260,14 @@ try {
   ok('cards: arrows do not move the page', JSON.stringify([pos1, pos2]) === JSON.stringify([pos0, pos0]) && await p.locator('.fd-dots span').nth(0).evaluate(e => e.classList.contains('on')), JSON.stringify([pos0, pos1, pos2]));
   await p.click('#fd-cnext'); await p.waitForTimeout(600);
   await p.evaluate(() => { document.body.style.paddingBottom = ''; scrollTo(0, 0); });
+  // الصفحة لا تتمرر أفقيًا ولو حاول سكربت أو سحب تحريكها (إزاحة سفاري على الآيباد)
+  for (const vw of [820, 1000]) { await p.setViewportSize({ width: vw, height: 750 }); await p.waitForTimeout(300);
+    const r = await p.evaluate(() => { scrollTo(-200, scrollY); const x = scrollX; document.documentElement.scrollLeft = -200; return { x, x2: document.documentElement.scrollLeft, sw: document.documentElement.scrollWidth, W: document.documentElement.clientWidth, ox: getComputedStyle(document.documentElement).overflowX, bx: getComputedStyle(document.body).overflowX }; });
+    const st = await p.evaluate(async () => { document.body.style.paddingBottom = '1500px'; scrollTo(0, 400); await new Promise(r => setTimeout(r, 100));
+      const t = document.querySelector('.topbar'), o = { y: scrollY, pos: getComputedStyle(t).position, top: Math.round(t.getBoundingClientRect().top) }; document.body.style.paddingBottom = ''; scrollTo(0, 0); return o; });
+    ok(`layout: vertical scroll and sticky topbar intact (${vw}px)`, st.y === 400 && (st.pos !== 'sticky' || st.top === 0), JSON.stringify(st));
+    ok(`cards: page never scrolls sideways (${vw}px)`, r.x === 0 && r.x2 === 0 && r.sw === r.W && r.ox === 'hidden' && r.bx === 'clip', JSON.stringify(r)); }
+  await p.setViewportSize({ width: 390, height: 844 });
   await p.screenshot({ path: `${OUT}/fd-s3-cards.png` });
   await p.click('#fd-next');
   // المثال خطوة خطوة

@@ -126,11 +126,14 @@
 
 /* ---------- الأساس ---------- */
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+/* لا تتحرك الصفحة أفقيًا أبدًا (سفاري على الآيباد كان يزيحها جانبًا عند التنقل بين البطاقات):
+   hidden على html ينتقل إلى نافذة العرض، وclip على body لا ينشئ حاوية تمرير فيبقى sticky يعمل */
+html { -webkit-text-size-adjust: 100%; overflow-x: hidden; }
 body {
   margin: 0; background: var(--bg); color: var(--ink);
   font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
   font-size: 16px; line-height: 1.75; min-height: 100vh; position: relative; isolation: isolate;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 /* خلفية ناعمة: توهج رملي وسماوي مع نقش سداسي خفيف (حلقات البنزين) يتلاشى نحو الأسفل */
