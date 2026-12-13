@@ -1920,6 +1920,157 @@
    "verified": false
   },
   {
+   "id": "chem.solutions.mixture-types",
+   "scope": "core",
+   "title": "أنواع المخاليط: المعلق والغروي والمحلول",
+   "summary": "المخلوط المعلق جسيماته كبيرة تترسب وتُفصل بالترويق أو الترشيح، والغروي جسيماته بين المعلق والمحلول لا تترسب بسبب الحركة البراونية ويُظهر تأثير تندال، والمحلول مخلوط متجانس لا يشتت الضوء.",
+   "books": [
+    "chem3:1-1"
+   ],
+   "tahsili": [
+    "27:1"
+   ],
+   "prereqs": [
+    "chem.matter.mixtures"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.solutions.percent",
+   "scope": "core",
+   "title": "تركيز المحلول بالنسبة المئوية",
+   "summary": "التركيز مقياس لكمية المذاب في كمية محددة من المذيب أو المحلول، والنسبة المئوية بدلالة الكتلة $=$ كتلة المذاب ÷ كتلة المحلول $\\times 100\\%$، وبدلالة الحجم $=$ حجم المذاب ÷ حجم المحلول $\\times 100\\%$.",
+   "books": [
+    "chem3:1-2"
+   ],
+   "tahsili": [
+    "27:2"
+   ],
+   "prereqs": [
+    "chem.solutions.mixture-types"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.solutions.molarity",
+   "scope": "core",
+   "title": "المولارية",
+   "summary": "المولارية $M$ عدد مولات المذاب في لتر من المحلول $M = \\dfrac{n}{V}$ ووحدتها $\\text{mol/L}$ أو $\\text{M}$، والمحلول القياسي محلول تركيزه معروف بدقة يُحضَّر في دورق حجمي.",
+   "books": [
+    "chem3:1-2"
+   ],
+   "tahsili": [
+    "27:3"
+   ],
+   "prereqs": [
+    "chem.solutions.percent",
+    "chem.mole.molar-mass"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.solutions.dilution",
+   "scope": "core",
+   "title": "تخفيف المحاليل",
+   "summary": "عند تخفيف المحلول بإضافة المذيب يزداد الحجم ويقل التركيز ويبقى عدد مولات المذاب ثابتًا، لذلك $M_1V_1 = M_2V_2$.",
+   "books": [
+    "chem3:1-2"
+   ],
+   "tahsili": [
+    "27:3"
+   ],
+   "prereqs": [
+    "chem.solutions.molarity"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.solutions.molality-mole-fraction",
+   "scope": "core",
+   "title": "المولالية والكسر المولي",
+   "summary": "المولالية $m$ عدد مولات المذاب في $1\\,\\text{kg}$ من المذيب ووحدتها $\\text{mol/kg}$، والكسر المولي لمكوّن عدد مولاته ÷ مجموع مولات مكونات المحلول، ومجموع الكسور المولية $1$.",
+   "books": [
+    "chem3:1-2"
+   ],
+   "tahsili": [
+    "27:4"
+   ],
+   "prereqs": [
+    "chem.solutions.molarity"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.solutions.solubility-factors",
+   "scope": "core",
+   "title": "الذوبان والعوامل المؤثرة فيه والذائبية",
+   "summary": "الذوبان إحاطة جسيمات المذاب بجسيمات المذيب، والمذيب يذيب شبيهه، والتحريك وزيادة مساحة السطح ورفع درجة الحرارة تسرّع الذوبان، والذائبية أقصى كمية تذوب عند درجة حرارة معينة، وتزداد ذائبية معظم المواد الصلبة بالتسخين وتقل ذائبية الغازات.",
+   "books": [
+    "chem3:1-3"
+   ],
+   "tahsili": [
+    "28:1"
+   ],
+   "prereqs": [
+    "chem.solutions.mixture-types",
+    "chem.polarity.molecule",
+    "chem.ionic.bond"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.solutions.henry",
+   "scope": "core",
+   "title": "قانون هنري وذائبية الغازات",
+   "summary": "ذائبية الغاز في سائل تتناسب طرديًا مع ضغط الغاز فوق السائل عند ثبوت درجة الحرارة: $\\dfrac{S_1}{P_1} = \\dfrac{S_2}{P_2}$، ولذلك يندفع $\\text{CO}_2$ عند فتح علبة المشروب الغازي.",
+   "books": [
+    "chem3:1-3"
+   ],
+   "tahsili": [
+    "28:2"
+   ],
+   "prereqs": [
+    "chem.solutions.solubility-factors",
+    "chem.gases.pressure"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.solutions.colligative",
+   "scope": "core",
+   "title": "الخواص الجامعة والضغط البخاري والضغط الأسموزي",
+   "summary": "الخواص الجامعة تعتمد على عدد جسيمات المذاب لا على نوعها، وهي الانخفاض في الضغط البخاري والارتفاع في درجة الغليان والانخفاض في درجة التجمد والضغط الأسموزي، والمادة المتأينة تعطي جسيمات أكثر فأثرها أكبر.",
+   "books": [
+    "chem3:1-4"
+   ],
+   "tahsili": [
+    "28:3"
+   ],
+   "prereqs": [
+    "chem.solutions.molality-mole-fraction",
+    "chem.solutions.solubility-factors",
+    "chem.phase.changes"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.solutions.boiling-freezing",
+   "scope": "core",
+   "title": "الارتفاع في درجة الغليان والانخفاض في درجة التجمد",
+   "summary": "المذاب غير المتطاير يرفع درجة غليان المحلول ويخفض درجة تجمده: $\\Delta T_b = K_b\\,m$ و $\\Delta T_f = K_f\\,m$، والثابتان يعتمدان على المذيب، ولذلك يُرش الملح على الجليد ليذوب.",
+   "books": [
+    "chem3:1-4"
+   ],
+   "tahsili": [
+    "28:3"
+   ],
+   "prereqs": [
+    "chem.solutions.colligative",
+    "chem.solutions.molality-mole-fraction"
+   ],
+   "verified": false
+  },
+  {
    "id": "chem.redox.balancing",
    "scope": "stub",
    "title": "وزن معادلات الأكسدة والاختزال",
