@@ -2071,6 +2071,193 @@
    "verified": false
   },
   {
+   "id": "chem.acids.properties",
+   "scope": "core",
+   "title": "خواص الأحماض والقواعد",
+   "summary": "الأحماض طعمها لاذع وتحمّر ورقة تباع الشمس الزرقاء وتتفاعل مع الفلزات النشطة فينطلق $\\text{H}_2$ ومع الكربونات فينطلق $\\text{CO}_2$، والقواعد طعمها مر وملمسها زلق وتزرّق ورقة تباع الشمس الحمراء، ومحاليل كليهما موصلة للكهرباء. في المحلول الحمضي $[\\text{H}^+] > [\\text{OH}^-]$، وفي القاعدي $[\\text{OH}^-] > [\\text{H}^+]$، وفي المتعادل يتساويان.",
+   "books": [
+    "chem3:2-1"
+   ],
+   "tahsili": [
+    "29:1"
+   ],
+   "prereqs": [
+    "chem.reactions.aqueous"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.acids.arrhenius",
+   "scope": "core",
+   "title": "نظرية أرهينيوس وأيون الهيدرونيوم والتأين الذاتي للماء",
+   "summary": "حمض أرهينيوس مادة تحتوي على الهيدروجين وتتأين في الماء منتجة $\\text{H}^+$، وقاعدة أرهينيوس مادة تحتوي على مجموعة الهيدروكسيد وتتفكك في الماء منتجة $\\text{OH}^-$. يرتبط $\\text{H}^+$ بجزيء ماء فيتكون أيون الهيدرونيوم $\\text{H}_3\\text{O}^+$، والماء النقي يتأين ذاتيًا بكميات متساوية من $\\text{H}_3\\text{O}^+$ و $\\text{OH}^-$ فهو متعادل.",
+   "books": [
+    "chem3:2-1",
+    "chem3:2-3"
+   ],
+   "tahsili": [
+    "29:2"
+   ],
+   "prereqs": [
+    "chem.acids.properties",
+    "chem.ionic.ions"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.acids.bronsted-lowry",
+   "scope": "core",
+   "title": "نظرية برونستد-لوري والأزواج المترافقة والمواد المترددة",
+   "summary": "حمض برونستد-لوري مادة مانحة لأيون الهيدروجين $\\text{H}^+$، والقاعدة مادة مستقبلة له. القاعدة المرافقة هي ما يبقى بعد أن يمنح الحمض $\\text{H}^+$، والحمض المرافق ما يتكون بعد أن تستقبل القاعدة $\\text{H}^+$. والمادة المترددة كالماء تسلك سلوك الحمض والقاعدة.",
+   "books": [
+    "chem3:2-1"
+   ],
+   "tahsili": [
+    "29:3"
+   ],
+   "prereqs": [
+    "chem.acids.arrhenius"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.acids.lewis",
+   "scope": "core",
+   "title": "نظرية لويس",
+   "summary": "حمض لويس مادة تستقبل زوجًا من الإلكترونات كـ $\\text{BF}_3$ والأيونات الفلزية الموجبة، وقاعدة لويس مادة تمنح زوجًا من الإلكترونات كـ $\\text{NH}_3$ و $\\text{F}^-$ و $\\text{H}_2\\text{O}$، وهي أشمل النظريات الثلاث.",
+   "books": [
+    "chem3:2-1"
+   ],
+   "tahsili": [
+    "29:4"
+   ],
+   "prereqs": [
+    "chem.acids.bronsted-lowry",
+    "chem.covalent.lewis"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.acids.polyprotic-anhydrides",
+   "scope": "core",
+   "title": "الأحماض أحادية البروتون ومتعددة البروتونات والأنهيدريدات",
+   "summary": "الحمض أحادي البروتون يمنح أيون هيدروجين واحدًا كـ $\\text{HCl}$، ومتعدد البروتونات يحتوي على أكثر من ذرة هيدروجين قابلة للتأين كـ $\\text{H}_2\\text{SO}_4$ (ثنائي) و $\\text{H}_3\\text{PO}_4$ (ثلاثي). والأنهيدريد أكسيد يتحد مع الماء: أكسيد اللافلز ينتج حمضًا وأكسيد الفلز ينتج قاعدة.",
+   "books": [
+    "chem3:2-1"
+   ],
+   "tahsili": [
+    "29:5"
+   ],
+   "prereqs": [
+    "chem.acids.arrhenius"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.acids.strength",
+   "scope": "core",
+   "title": "قوة الأحماض والقواعد",
+   "summary": "الحمض القوي يتأين كليًا في الماء كـ $\\text{HCl}$ و $\\text{HNO}_3$، والضعيف يتأين جزئيًا كـ $\\text{CH}_3\\text{COOH}$ و $\\text{HF}$، فمحلول الحمض القوي أكثر توصيلًا للكهرباء عند التركيز نفسه. والقواعد القوية كـ $\\text{NaOH}$ تتفكك كليًا، والضعيفة كـ $\\text{NH}_3$ جزئيًا، وكلما كبر ثابت التأين كان الحمض أو القاعدة أقوى.",
+   "books": [
+    "chem3:2-2"
+   ],
+   "tahsili": [
+    "29:5"
+   ],
+   "prereqs": [
+    "chem.acids.bronsted-lowry",
+    "chem.equilibrium.constant"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.acids.ph-scale",
+   "scope": "core",
+   "title": "ثابت تأين الماء ومقياس الرقم الهيدروجيني",
+   "summary": "في المحاليل المائية المخففة عند $25^{\\circ}\\text{C}$: $K_w = [\\text{H}^+][\\text{OH}^-] = 1.0 \\times 10^{-14}$. الرقم الهيدروجيني $\\text{pH} = -\\log[\\text{H}^+]$: أقل من $7$ حمضي، و $7$ متعادل، وأكبر من $7$ قاعدي، و $\\text{pH} + \\text{pOH} = 14$، ويقاس بجهاز قياس الرقم الهيدروجيني أو بالكواشف.",
+   "books": [
+    "chem3:2-3"
+   ],
+   "tahsili": [
+    "29:6"
+   ],
+   "prereqs": [
+    "chem.acids.properties",
+    "chem.acids.arrhenius"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.acids.ph-calc",
+   "scope": "core",
+   "title": "حساب الرقم الهيدروجيني والهيدروكسيدي",
+   "summary": "إذا كان $[\\text{H}^+] = 10^{-n}\\,\\text{M}$ فإن $\\text{pH} = n$، وإذا كان $[\\text{OH}^-] = 10^{-n}\\,\\text{M}$ فإن $\\text{pOH} = n$ و $\\text{pH} = 14 - n$. والحمض القوي أحادي البروتون يعطي $[\\text{H}^+]$ مساويًا لتركيزه، والقاعدة القوية أحادية الهيدروكسيد تعطي $[\\text{OH}^-]$ مساويًا لتركيزها.",
+   "books": [
+    "chem3:2-3"
+   ],
+   "tahsili": [
+    "29:6"
+   ],
+   "prereqs": [
+    "chem.acids.ph-scale",
+    "chem.acids.strength",
+    "chem.solutions.molarity"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.acids.neutralization",
+   "scope": "core",
+   "title": "التعادل والمعايرة والكواشف",
+   "summary": "تفاعل التعادل تفاعل إحلال مزدوج: حمض $+$ قاعدة $\\rightarrow$ ملح $+$ ماء. والمعايرة استعمال محلول قياسي معلوم التركيز لتعيين تركيز محلول آخر، وعند نقطة التكافؤ تتساوى مولات $\\text{H}^+$ ومولات $\\text{OH}^-$، وعند نقطة النهاية يتغير لون الكاشف.",
+   "books": [
+    "chem3:2-4"
+   ],
+   "tahsili": [
+    "29:7"
+   ],
+   "prereqs": [
+    "chem.acids.ph-scale",
+    "chem.solutions.molarity",
+    "chem.reactions.types"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.acids.salts",
+   "scope": "core",
+   "title": "الأملاح وتميهها",
+   "summary": "الملح مركب أيوني من أيون موجب من قاعدة وأيون سالب من حمض. ملح الحمض القوي والقاعدة القوية كـ $\\text{NaCl}$ محلوله متعادل، وملح القاعدة القوية والحمض الضعيف كـ $\\text{CH}_3\\text{COONa}$ محلوله قاعدي، وملح القاعدة الضعيفة والحمض القوي كـ $\\text{NH}_4\\text{Cl}$ محلوله حمضي، بسبب تميه أيوناته مع الماء.",
+   "books": [
+    "chem3:2-4"
+   ],
+   "tahsili": [
+    "29:7"
+   ],
+   "prereqs": [
+    "chem.acids.neutralization",
+    "chem.acids.strength"
+   ],
+   "verified": false
+  },
+  {
+   "id": "chem.acids.buffers",
+   "scope": "core",
+   "title": "المحلول المنظم",
+   "summary": "المحلول المنظم يقاوم التغير في $\\text{pH}$ عند إضافة كميات محدودة من حمض أو قاعدة، ويتكون من حمض ضعيف وقاعدته المرافقة كـ $\\text{H}_2\\text{CO}_3$ و $\\text{HCO}_3^-$، أو قاعدة ضعيفة وحمضها المرافق كـ $\\text{NH}_3$ و $\\text{NH}_4^+$. وسعته تزيد بزيادة تراكيز مكوناته.",
+   "books": [
+    "chem3:2-4"
+   ],
+   "tahsili": [
+    "29:8"
+   ],
+   "prereqs": [
+    "chem.acids.salts",
+    "chem.equilibrium.lechatelier"
+   ],
+   "verified": false
+  },
+  {
    "id": "chem.redox.balancing",
    "scope": "stub",
    "title": "وزن معادلات الأكسدة والاختزال",
