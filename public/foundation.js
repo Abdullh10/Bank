@@ -330,9 +330,9 @@ function stageHtml(ctx) {
       ${qHtml(c.warm, 'warm', esc)}
       ${weakPrereqs(esc)}</section>`;
     case 1: return `<section class="card">
-      ${(c.discover?.blocks || []).map(b => `<p>${inline(b, esc)}</p>`).join('')}
+      ${(c.discover?.blocks || []).map(b => rich(b, esc)).join('')}
       ${c.discover?.sim ? `<div id="fd-sim">${simHtml(esc)}</div>` : ''}
-      ${c.discover?.after && (!c.discover.sim || simDone()) ? `<p class="fd-after">${inline(c.discover.after, esc)}</p>` : ''}
+      ${c.discover?.after && (!c.discover.sim || simDone()) ? `<div class="fd-after">${rich(c.discover.after, esc)}</div>` : ''}
       ${c.discover?.sim ? '<p class="small muted">هذه المرحلة اختيارية: يمكنك التخطي إلى شرح المفهوم.</p>' : ''}</section>`;
     case 2: return `<div class="fd-deck" id="fd-deck">${c.cards.map((k, i) => `<section class="card fd-cardx" aria-label="${i + 1} من ${c.cards.length}"><h3>${esc(k.title)}</h3>${rich(k.body, esc)}</section>`).join('')}</div>
       <div class="fd-dots"><button type="button" id="fd-cprev" aria-label="البطاقة السابقة">${line('prev', 17)}</button>
