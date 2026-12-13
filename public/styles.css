@@ -2135,7 +2135,7 @@ td.nowrap { white-space: nowrap; }
 .fd-simmsg { font-weight: 500; }
 @media (prefers-reduced-motion: no-preference) { .fd-mol { transition: opacity .35s; } .fd-deck { scroll-behavior: smooth; } }
 /* البطاقات */
-.fd-deck { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: .8rem; padding-bottom: .3rem; scrollbar-width: none; }
+.fd-deck { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; gap: .8rem; padding-bottom: .3rem; scrollbar-width: none; }
 .fd-deck::-webkit-scrollbar { display: none; }
 .fd-deck > .card { flex: 0 0 100%; scroll-snap-align: center; margin: 0; min-height: 240px; }
 .fd-deck h3 { margin: 0 0 .5rem; color: var(--brand); }

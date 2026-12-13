@@ -529,14 +529,17 @@ function bindDeck() {
   const deck = document.getElementById('fd-deck');
   if (!deck) return;
   const cards = [...deck.children], dots = [...document.querySelectorAll('.fd-dots span')];
-  const show = i => { L.card = Math.max(0, Math.min(cards.length - 1, i)); cards[L.card].scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); };
+  // نحرّك شريط البطاقات وحده: scrollIntoView كان يحرّك الصفحة كلها معه فتقفز الشاشة
+  const center = (c, behavior) => { const d = deck.getBoundingClientRect(), r = c.getBoundingClientRect();
+    deck.scrollTo({ left: deck.scrollLeft + (r.left + r.width / 2) - (d.left + d.width / 2), behavior }); };
+  const show = i => { L.card = Math.max(0, Math.min(cards.length - 1, i)); center(cards[L.card], 'smooth'); };
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting && e.intersectionRatio > .6) { L.card = cards.indexOf(e.target); dots.forEach((d, j) => d.classList.toggle('on', j === L.card)); }
   }), { root: deck, threshold: [.6] });
   cards.forEach(c => io.observe(c));
   document.getElementById('fd-cprev').onclick = () => show(L.card - 1);
   document.getElementById('fd-cnext').onclick = () => show(L.card + 1);
-  if (L.card) cards[L.card].scrollIntoView({ inline: 'center', block: 'nearest' });
+  if (L.card) center(cards[L.card], 'instant');
 }
 
 // ---------- بطاقة الإتقان ----------
