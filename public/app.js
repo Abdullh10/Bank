@@ -966,7 +966,7 @@ async function pageReports() {
 }
 
 // ---------- تسجيل الدخول ----------
-const LOGO = '<img class="login-logo logo-light" src="assets/itqan-logo.svg" alt="إتقان — منصة بنك الأسئلة والتدريب" width="520" height="517"><img class="login-logo logo-dark" src="assets/itqan-logo-dark.svg" alt="إتقان — منصة بنك الأسئلة والتدريب" width="520" height="517">';
+const LOGO = '<img class="login-logo logo-light" src="assets/itqan-logo.svg" alt="إتقان" width="520" height="422"><img class="login-logo logo-dark" src="assets/itqan-logo-dark.svg" alt="إتقان" width="520" height="422"><p class="login-tag">منصة بنك الأسئلة والتدريب<span dir="ltr">Question Bank &amp; Training Platform</span></p>';
 
 function pageLogin() {
   $app.innerHTML = `<div class="login-wrap"><div class="login-card">
