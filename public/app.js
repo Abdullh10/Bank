@@ -241,7 +241,7 @@ function bar(value, total, cls = '') {
 // سنة ورود السؤال في اختبار التحصيل الدراسي (أسئلة التجميعات)
 const yearBadge = q => (q.examYear ? ` <span class="badge year" title="سنة ورود السؤال في اختبار التحصيل الدراسي">ورد في تحصيلي ${q.examYear}</span>` : '');
 // في قسم «الاستعداد للتحصيلي» الفصل مادة (الأحياء، الكيمياء، …)
-const chWord = () => (state.course?.kind === 'tahsili' ? 'المادة' : 'الفصل');
+const chWord = () => (state.course?.kind === 'tahsili' ? 'المادة' : state.course?.kind === 'olympiad' ? 'المجال' : 'الفصل');
 // أسئلة التحصيلي اختيار من متعدد فقط (لا مقالي فيه)
 const noEssay = () => isProgram(state.course);
 
@@ -323,7 +323,7 @@ function chapterCard(c) {
 async function pageChapters() {
   const chapters = await api('/chapters');
   $app.innerHTML = `<div class="crumbs"><a href="#/course">المقرر</a> ‹ الفصول</div>
-    <div class="hero"><div class="hero-ic">${icon('chapters', 52)}<div><h1>${state.course?.kind === 'tahsili' ? 'مواد الاختبار ووحداتها' : 'فصول المقرر'}</h1><p class="muted">مرتبة وفق ملف أهداف المقرر المعتمد في المشروع.</p></div></div></div>
+    <div class="hero"><div class="hero-ic">${icon('chapters', 52)}<div><h1>${state.course?.kind === 'tahsili' ? 'مواد الاختبار ووحداتها' : state.course?.kind === 'olympiad' ? 'مجالات الأولمبياد وموضوعاتها' : 'فصول المقرر'}</h1><p class="muted">مرتبة وفق ملف أهداف المقرر المعتمد في المشروع.</p></div></div></div>
     ${state.course?.kind === 'tahsili' && isReviewer() && state.supabase ? `<section class="card fd-resume"><span>${icon('layers', 28)} <b>التأسيس</b>: دروس المفاهيم ومراجعتها واعتمادها قبل ظهورها للطلاب</span><a class="btn primary" href="#/foundation">معاينة ومراجعة ←</a></section>` : ''}
     <div class="grid cards">${chapters.map(chapterCard).join('')}</div>`;
 }
@@ -335,7 +335,7 @@ async function pageChapter(n) {
     ${ch.lessons.map(l => `
       <section class="card lesson" id="lesson-${l.number}">
         <div class="lesson-head">
-          ${ttl('lessons', `${state.course?.kind === 'tahsili' ? `الوحدة ${l.number}` : `الدرس ${ch.number}-${l.number}`}: ${esc(l.title)}`, 'h2', 32)}
+          ${ttl('lessons', `${state.course?.kind === 'tahsili' ? `الوحدة ${l.number}` : state.course?.kind === 'olympiad' ? `الموضوع ${ch.number}-${l.number}` : `الدرس ${ch.number}-${l.number}`}: ${esc(l.title)}`, 'h2', 32)}
           <span class="meta-row">${badge(`${l.objectives.length} هدفًا`)}
             ${badge(`${l.objectives.filter(o => o.reviewStatus === 'approved').length} معتمد`, 'ok')}</span>
         </div>
@@ -1062,7 +1062,7 @@ async function route() {
   document.querySelectorAll('[data-perm]').forEach(a => {
     const p = a.dataset.perm;
     a.hidden = !(p === 'student' ? isStudent && (!['rank', 'balance', 'inbox'].includes(a.dataset.nav) || state.supabase)
-      && (a.dataset.nav !== 'tahsili' || (state.user.courses || []).some(c => c.kind === a.dataset.nav))
+      && (!['tahsili', 'olympiad'].includes(a.dataset.nav) || (state.user.courses || []).some(c => c.kind === a.dataset.nav))
       && (a.dataset.nav !== 'prep' || (state.supabase && prepOpen))
       : p === 'staff' ? !isStudent : staffAllowed(a.dataset.nav, p));
   });
@@ -1077,7 +1077,7 @@ async function route() {
       else if (page === 'rank' && state.supabase) await pageStudentRank(ctx);
       else if (page === 'balance' && state.supabase) await pageStudentBalance(ctx);
       else if (page === 'inbox' && state.supabase) { await pageStudentInbox(ctx); setInboxBadge(0); inboxAt = Date.now(); }
-      else if (page === 'tahsili') await pageStudentHome(ctx, page);
+      else if (page === 'tahsili' || page === 'olympiad') await pageStudentHome(ctx, page);
       else if (page === 'foundation' && state.supabase) await pageFoundation(ctx, arg ? decodeURIComponent(arg) : null, hash.split('/')[3]);
       else if (page === 'prep' && state.supabase) await pageStudentPrep(ctx);
       else {

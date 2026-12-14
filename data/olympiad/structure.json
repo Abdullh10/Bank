@@ -1,0 +1,27 @@
+{
+  "fields": [
+    { "number": 1, "title": "الكيمياء العامة", "description": "المول والحسابات الكيميائية، والكيمياء النووية، والتركيب الذري والخواص الدورية",
+      "topics": [
+        { "number": 1, "title": "المول والحسابات الكيميائية", "en": "Stoichiometry" },
+        { "number": 2, "title": "الكيمياء النووية", "en": "Nuclear chemistry" },
+        { "number": 3, "title": "التركيب الذري والخواص الدورية", "en": "Atomic structure and periodicity" }
+      ] },
+    { "number": 2, "title": "الكيمياء الفيزيائية", "description": "الاتزان والذائبية، والكيمياء الحرارية، والكيمياء الكهربائية",
+      "topics": [
+        { "number": 1, "title": "الاتزان الكيميائي والذائبية", "en": "Chemical equilibrium and solubility" },
+        { "number": 2, "title": "الكيمياء الحرارية", "en": "Thermochemistry" },
+        { "number": 3, "title": "الكيمياء الكهربائية", "en": "Electrochemistry" }
+      ] },
+    { "number": 3, "title": "الكيمياء التحليلية", "description": "الأحماض والقواعد والمعايرة، والاستخلاص، والتحليل الطيفي",
+      "topics": [
+        { "number": 1, "title": "الأحماض والقواعد والمعايرة", "en": "Acids, bases and titrations" },
+        { "number": 2, "title": "الاستخلاص والتوزيع بين طورين", "en": "Solvent extraction" },
+        { "number": 3, "title": "التحليل الطيفي", "en": "Spectroscopy" }
+      ] },
+    { "number": 4, "title": "الكيمياء غير العضوية", "description": "الحالة الصلبة والبلورات، وخواص العناصر ومركباتها",
+      "topics": [
+        { "number": 1, "title": "الحالة الصلبة والبلورات", "en": "Solid state and crystals" },
+        { "number": 2, "title": "خواص العناصر ومركباتها", "en": "Descriptive inorganic chemistry" }
+      ] }
+  ]
+}

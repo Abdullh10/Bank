@@ -107,7 +107,8 @@ export function pageStudentConfirm(ctx) {
   };
 }
 
-// kind: «course» صفحة «تدرّب» للمقرر الدراسي، و«tahsili» قسم «الاستعداد للتحصيلي» (المواد الأربع ووحداتها)؛ لكل منهما دروسه فقط
+// kind: «course» صفحة «تدرّب» للمقرر الدراسي، و«tahsili» قسم «الاستعداد للتحصيلي» (المواد الأربع ووحداتها)،
+// و«olympiad» قسم «أولمبياد الكيمياء» (المجالات وموضوعاتها)؛ لكل منها دروسه فقط
 let homeKind = 'course';
 const SUBJECT_ICONS = { 1: 'drop', 2: 'molecule', 3: 'atom', 4: 'calc' };
 // مواد التحصيلي المفتوحة للطالب (رقم المادة في المقرر): الكيمياء فقط حتى يجهز محتوى الأحياء والفيزياء والرياضيات
@@ -115,15 +116,15 @@ const TAHSILI_OPEN = [2];
 export async function pageStudentHome(ctx, kind = 'course') {
   const { state, esc, $app, api, fail } = ctx;
   homeKind = kind;
-  const tahsili = kind === 'tahsili', program = tahsili;
+  const tahsili = kind === 'tahsili', olympiad = kind === 'olympiad', program = tahsili || olympiad;
   if (session?.prep) session = null; // جولة الاستعداد محفوظة إجاباتها، ويُكملها الطالب من قسمها
   if (session && !session.summary) return renderQuestion(ctx); // جلسة جارية
   const catalog = (await api('/student/catalog')).filter(c => (c.kind || 'course') === kind && (kind !== 'course' || inSubject(ctx, c.courseId))
     && (kind !== 'tahsili' || TAHSILI_OPEN.includes(c.number)));
   const tabs = program ? '' : await subjectTabs(ctx, () => pageStudentHome(ctx, kind).catch(fail));
   if (!catalog.length && program) {
-    $app.innerHTML = `<section class="hero banner"><div class="hero-ic">${icon('exam', 64)}<div>
-      <h1>الاستعداد للتحصيلي</h1>
+    $app.innerHTML = `<section class="hero banner"><div class="hero-ic">${icon(olympiad ? 'trophy' : 'exam', 64)}<div>
+      <h1>${olympiad ? 'أولمبياد الكيمياء' : 'الاستعداد للتحصيلي'}</h1>
       <p class="muted">لم يُفتح لك هذا القسم بعد؛ يفتحه معلمك حين يجهز محتواه.</p></div></div></section>`;
     return;
   }
@@ -138,7 +139,12 @@ export async function pageStudentHome(ctx, kind = 'course') {
   const chosen = new Set(prefs.lessons);
   const multi = new Set(catalog.map(c => c.courseId)).size > 1;
   $app.innerHTML = `${tabs}
-    ${tahsili ? `<section class="hero banner"><div class="hero-ic">${icon('exam', 64)}<div>
+    ${olympiad ? `<section class="hero banner"><div class="hero-ic">${icon('trophy', 64)}<div>
+      <span class="eyebrow">${icon('spark', 18)} مسائل الأولمبياد الدولي للكيمياء (IChO) مترجمة إلى العربية</span>
+      <h1>أولمبياد الكيمياء</h1>
+      <p class="daily-line">${esc(dailyLine('student'))}</p>
+      <p class="muted">أسئلة بمستوى المسابقات الدولية، مستقلة عن مقررك الدراسي. اختر الموضوعات ثم ابدأ؛ التصحيح والتفسير بعد كل سؤال.</p></div></div></section>`
+    : tahsili ? `<section class="hero banner"><div class="hero-ic">${icon('exam', 64)}<div>
       <span class="eyebrow">${icon('spark', 18)} أسئلة تدريبية على نمط اختبار التحصيل الدراسي</span>
       <h1>الاستعداد للتحصيلي</h1>
       <p class="daily-line">${esc(dailyLine('student'))}</p>
@@ -153,9 +159,10 @@ export async function pageStudentHome(ctx, kind = 'course') {
     <section class="card st-task" id="st-task" hidden></section>
     <ol class="st-steps"><li><b>١</b> ${tahsili ? 'اختر الوحدات' : 'اختر الدروس'}</li><li><b>٢</b> اضبط الجلسة</li><li><b>٣</b> ابدأ التدريب</li></ol>
     <div class="grid2 st-setup">
-      <section class="card">${ttl('lessons', tahsili ? 'المواد والوحدات' : 'الدروس')}
+      <section class="card">${ttl('lessons', tahsili ? 'المواد والوحدات' : olympiad ? 'المجالات والموضوعات' : 'الدروس')}
         ${catalog.map(c => `<details class="st-ch" ${catalog.length === 1 || c.lessons.some(l => chosen.has(l.id)) ? 'open' : ''}>
           <summary>${tahsili ? `${icon(SUBJECT_ICONS[c.number] || 'chapters', 30)}<span><b>${esc(c.title)}</b></span>`
+            : olympiad ? `${icon('chapters', 30)}<span><b>${esc(c.title)}</b></span>`
             : `${icon(CHAPTER_ICONS[c.number] || 'chapters', 30)}<span>${multi && c.course ? `<small class="muted">${esc(c.course)} · </small>` : ''}<b>الفصل ${c.number}:</b> ${esc(c.title)}</span>`}</summary>
           ${c.lessons.map((l, i) => {
             const n = l.basic + l.apply + l.higher;

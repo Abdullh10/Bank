@@ -1,0 +1,48 @@
+{
+ "meta": {
+  "source": "الأولمبياد الدولي للكيمياء 35 (أثينا 2003) · القسم A",
+  "batch": "IChO 35 · القسم A"
+ },
+ "questions": [
+  {
+   "stem": "يودات الثوريوم(IV) $\\text{Th(IO}_3)_4$ ملح شحيح الذوبان. ما العلاقة التي تعطي ذائبيته المولارية s (بوحدة mol/L) بدلالة حاصل الإذابة $K_{sp}$؟",
+   "options": [
+    "$s = \\left(\\dfrac{K_{sp}}{256}\\right)^{1/5}$",
+    "$s = \\left(\\dfrac{K_{sp}}{128}\\right)^{1/4}$",
+    "$s = \\left(256\\,K_{sp}\\right)^{1/5}$",
+    "$s = \\dfrac{1}{2}\\left(\\dfrac{K_{sp}}{128}\\right)^{1/5}$"
+   ],
+   "correct_index": 0,
+   "explanation": "يتفكك الملح: $\\text{Th(IO}_3)_4(s) \\rightleftharpoons \\text{Th}^{4+}(aq) + 4\\,\\text{IO}_3^-(aq)$. إذا كانت الذائبية s فإن $[\\text{Th}^{4+}] = s$ و$[\\text{IO}_3^-] = 4s$، فإن $K_{sp} = s\\,(4s)^4 = 256\\,s^5$، ومنه $s = (K_{sp}/256)^{1/5}$.",
+   "distractor_notes": [
+    "",
+    "الأس خاطئ: ينتج من الملح خمسة أيونات فالجذر خامس، والمعامل $4^4 = 256$ لا 128.",
+    "ضُرب $K_{sp}$ في 256 بدل القسمة عليه.",
+    "هذه العلاقة تساوي $(K_{sp}/4096)^{1/5}$، ولا تنتج من تعبير حاصل الإذابة الصحيح."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "الأولمبياد الدولي للكيمياء 35 (أثينا 2003) · القسم A · السؤال 1"
+  },
+  {
+   "stem": "ما ثابت الاتزان K للتفاعل الآتي بدلالة حاصلي الإذابة؟ $$\\text{Ag}_2\\text{CrO}_4(s) + 2\\,\\text{Cl}^-(aq) \\rightleftharpoons 2\\,\\text{AgCl}(s) + \\text{CrO}_4^{2-}(aq)$$",
+   "options": [
+    "$K = \\dfrac{K_{sp}(\\text{Ag}_2\\text{CrO}_4)}{K_{sp}(\\text{AgCl})^2}$",
+    "$K = K_{sp}(\\text{Ag}_2\\text{CrO}_4)\\times K_{sp}(\\text{AgCl})^2$",
+    "$K = \\dfrac{K_{sp}(\\text{AgCl})^2}{K_{sp}(\\text{Ag}_2\\text{CrO}_4)}$",
+    "$K = \\dfrac{K_{sp}(\\text{Ag}_2\\text{CrO}_4)}{K_{sp}(\\text{AgCl})}$"
+   ],
+   "correct_index": 0,
+   "explanation": "التفاعل مجموع تفاعلين: ذوبان $\\text{Ag}_2\\text{CrO}_4 \\rightleftharpoons 2\\,\\text{Ag}^+ + \\text{CrO}_4^{2-}$ (ثابته $K_{sp}(\\text{Ag}_2\\text{CrO}_4)$)، وعكس ذوبان AgCl مرتين $2\\,\\text{Ag}^+ + 2\\,\\text{Cl}^- \\rightleftharpoons 2\\,\\text{AgCl}$ (ثابته $1/K_{sp}(\\text{AgCl})^2$). ثابت التفاعل الكلي حاصل ضربهما: $K = \\dfrac{[\\text{CrO}_4^{2-}]}{[\\text{Cl}^-]^2} = \\dfrac{K_{sp}(\\text{Ag}_2\\text{CrO}_4)}{K_{sp}(\\text{AgCl})^2}$.",
+   "distractor_notes": [
+    "",
+    "تكوين AgCl عكس ذوبانه، فثابته مقلوب $K_{sp}$ لا $K_{sp}$ نفسه.",
+    "هذا ثابت التفاعل العكسي (تحول AgCl إلى $\\text{Ag}_2\\text{CrO}_4$).",
+    "نُسي تربيع $K_{sp}(\\text{AgCl})$: المعادلة فيها مولان من AgCl."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "source_ref": "الأولمبياد الدولي للكيمياء 35 (أثينا 2003) · القسم A · السؤال 5"
+  }
+ ]
+}

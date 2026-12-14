@@ -82,7 +82,7 @@ alter table public.courses add constraint courses_status_check check (status in 
 -- نوع المقرر (2026-10-29): مقرر دراسي، أو «الاستعداد للتحصيلي» (فصوله المواد الأربع ودروسه وحداتها، وأسئلته بأربعة بدائل دائمًا)
 alter table public.courses add column if not exists kind text not null default 'course';
 alter table public.courses drop constraint if exists courses_kind_check;
-alter table public.courses add constraint courses_kind_check check (kind in ('course', 'tahsili'));
+alter table public.courses add constraint courses_kind_check check (kind in ('course', 'tahsili', 'olympiad'));
 update public.courses set sort_order = 20 where id = 1 and sort_order = 100;
 insert into public.courses (id, code, title, subject, grade, term, country, status, sort_order) values
   (2, 'كيمياء 1', 'الكيمياء 1', 'الكيمياء', 'الأول الثانوي', 'الأول', 'السعودية', 'preparing', 10),
@@ -422,8 +422,8 @@ create or replace function public._check_tahsili_options(p_objective bigint, p_t
 language plpgsql stable security definer set search_path = public, pg_temp as $$
 begin
   if not exists (select 1 from objectives o join lessons l on l.id = o.lesson_id join chapters ch on ch.id = l.chapter_id
-                 join courses c on c.id = ch.course_id where o.id = p_objective and c.kind = 'tahsili') then return; end if;
-  -- التحصيلي اختيار من متعدد فقط: لا أسئلة مقالية فيه
+                 join courses c on c.id = ch.course_id where o.id = p_objective and c.kind in ('tahsili', 'olympiad')) then return; end if;
+  -- التحصيلي و«أولمبياد الكيمياء» اختيار من متعدد فقط: لا أسئلة مقالية فيهما
   if p_type <> 'mcq' then
     raise exception 'أسئلة هذا القسم اختيار من متعدد فقط (لا مقالي فيه)' using errcode = '22023';
   end if;
@@ -5542,3 +5542,16 @@ revoke execute on function public.foundation_map(smallint), public.foundation_le
   public.foundation_save(text, int), public.foundation_practice(text, int), public.foundation_admin_list(), public.foundation_set_status(text, text) from anon, public;
 grant execute on function public.foundation_map(smallint), public.foundation_lesson(text), public.foundation_answer(text, text, bigint, int),
   public.foundation_save(text, int), public.foundation_practice(text, int), public.foundation_admin_list(), public.foundation_set_status(text, text) to authenticated;
+
+-- =====================================================================
+-- 2026-12-14: «أولمبياد الكيمياء» (مسائل الأولمبياد الدولي للكيمياء IChO مترجمة إلى العربية)
+--   برنامج مشترك مستقل عن المقررات (نوع olympiad، المقرر 7، بلا مادة) مثل التحصيلي: الفصول مجالات الكيمياء،
+--   والدروس موضوعاتها، ولكل موضوع هدف واحد «أسئلة الموضوع». الأسئلة اختيار من متعدد بأربعة بدائل فقط،
+--   وكل سؤال يذكر مصدره (رقم الأولمبياد وسنته ورقم المسألة) في source_ref.
+--   المعرفات: الفصول 700+المجال، والدروس 70000 + 100×المجال + الموضوع، والأهداف 7000000 + 10000×المجال + 100×الموضوع + 1.
+--   المحتوى من data/olympiad عبر scripts/build-olympiad-seed.js.
+-- =====================================================================
+insert into public.courses (id, code, title, subject, grade, term, country, content_source, status, sort_order, kind) values
+  (7, 'الأولمبياد', 'أولمبياد الكيمياء', 'الكيمياء', 'الثانوية', 'الأول', 'السعودية',
+   'The Competition Problems from the International Chemistry Olympiads (ed. A. Sirota, icho.sk) — مترجمة إلى العربية', 'preparing', 96, 'olympiad')
+on conflict (id) do update set kind = 'olympiad';
