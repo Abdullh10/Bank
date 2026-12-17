@@ -11,6 +11,8 @@ const num = n => Number(n || 0).toLocaleString('ar-SA-u-nu-latn');
 const ttl = (ic, html, tag = 'h2', size = 30) => `<${tag} class="ttl">${icon(ic, size)}<span>${html}</span></${tag}>`;
 const ROLE = { student: 'نشط', pending: 'موقوف' };
 
+// ترتيب جدول تقدم الطلاب: يبقى عند تغيير الشعبة
+let tpSort = 'rank';
 export async function pageTeacherProgress(ctx, section = '') {
   const { esc, $app, api } = ctx;
   const d = await api('/teacher/progress' + (section ? '?section=' + encodeURIComponent(section) : ''));
@@ -25,17 +27,34 @@ export async function pageTeacherProgress(ctx, section = '') {
     const [t, k] = QUALITY[q.quality] || ['—', ''];
     return `<td><span class="badge ${k}">${t}</span> <span class="small muted">${q.score} نقطة</span></td>`;
   };
+  // الترتيب في الشعبة (قراءة فقط): نفس ترتيب «قائمة التميّز» التي يراها الطالب؛ يُحذف العمود بصمت إن لم تتوفر الدالة بعد
+  const rl = await api('/teacher/ranks').catch(() => null);
+  const ranks = rl ? Object.fromEntries(rl.map(r => [r.username, r])) : null;
+  const rCell = st => {
+    const r = ranks[st.username];
+    if (!r) return '<td class="muted">—</td>';
+    if (r.rank) return `<td><span class="badge ${r.rank <= 3 ? 'ok' : ''}">${r.rank <= 3 ? ['🥇', '🥈', '🥉'][r.rank - 1] + ' ' : ''}${r.rank} من ${r.of}</span></td>`;
+    const why = r.fast ? 'إجابات سريعة جدًا (أكثر من 40% في أقل من 3 ثوانٍ)'
+      : [r.needValid ? `${r.needValid} إجابة محتسبة` : '', r.needDays ? (r.needDays === 1 ? 'يوم تدريب واحد' : `${r.needDays} أيام تدريب`) : ''].filter(Boolean).join(' و') || '';
+    return `<td><span class="badge" title="${esc(why)}">غير مؤهل بعد</span>${why ? `<div class="small muted">${r.fast ? '' : 'يحتاج '}${esc(why)}</div>` : ''}</td>`;
+  };
+  const ar = (a, b) => String(a || '').localeCompare(String(b || ''), 'ar');
+  const rankOf = st => ranks?.[st.username]?.rank ?? Infinity;
+  const students = ranks && tpSort === 'rank'
+    ? [...d.students].sort((a, b) => ar(a.section, b.section) || rankOf(a) - rankOf(b) || ar(a.name, b.name)) : d.students;
   $app.innerHTML = `
     <section class="hero"><div class="hero-ic">${icon('progress', 52)}<div><h1>تقدم الطلاب</h1><p class="muted">نتائج التدريب الذاتي (لا تدخل في الدرجات).</p></div></div>
       <div class="actions"><label for="tp-sec" class="small">الشعبة</label>
-        <select id="tp-sec"><option value="">كل الشعب</option>${d.sections.map(s => `<option ${s === section ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></div></section>
+        <select id="tp-sec"><option value="">كل الشعب</option>${d.sections.map(s => `<option ${s === section ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select>
+        ${ranks ? `<label for="tp-sort" class="small">الترتيب</label><select id="tp-sort"><option value="rank" ${tpSort === 'rank' ? 'selected' : ''}>الترتيب في الشعبة</option><option value="name" ${tpSort === 'name' ? 'selected' : ''}>الشعبة ثم الاسم</option></select>` : ''}</div></section>
     <section class="card">${ttl('students', 'الطلاب')}
-      ${d.students.length ? `<div class="table-wrap"><table class="list"><thead><tr><th>الطالب</th><th>الصف</th><th>الشعبة</th><th>الجلسات</th><th>الأسئلة</th><th>نسبة الصحة</th><th>جودة التدريب</th><th>آخر نشاط</th></tr></thead><tbody>
-        ${d.students.map(s => `<tr><td>${esc(s.name)} <span class="small muted ltr">${esc(s.username)}</span></td><td>${esc(s.grade || '—')}</td><td>${esc(s.section || '—')}</td>
-          <td>${s.sessions}</td><td>${s.answered}</td><td>${s.answered ? pct(s.correct, s.answered) + '%' : '—'}</td>
+      ${d.students.length ? `<div class="table-wrap"><table class="list"><thead><tr><th>الطالب</th><th>الصف</th><th>الشعبة</th>${ranks ? '<th>الترتيب في الشعبة</th>' : ''}<th>الجلسات</th><th>الأسئلة</th><th>نسبة الصحة</th><th>جودة التدريب</th><th>آخر نشاط</th></tr></thead><tbody>
+        ${students.map(s => `<tr><td>${esc(s.name)} <span class="small muted ltr">${esc(s.username)}</span></td><td>${esc(s.grade || '—')}</td><td>${esc(s.section || '—')}</td>
+          ${ranks ? rCell(s) : ''}<td>${s.sessions}</td><td>${s.answered}</td><td>${s.answered ? pct(s.correct, s.answered) + '%' : '—'}</td>
           ${qCell(s)}<td class="small">${esc(hijri(s.lastActive))}</td></tr>`).join('')}
       </tbody></table></div>
-      <p class="small muted">«جودة التدريب» تقرأ سرعة الإجابات وانتظامها: «متدرب جيد» تدريب منتظم بإجابات متأنية، «يحتاج متابعة» إجابات سريعة جدًا أو نسبة قريبة من التخمين (40% فأقل لأسئلة البدائل الثلاثة، و30% فأقل لأسئلة الأربعة)، «تدريب قليل» أجاب أقل من 30 إجابة محتسبة، و«لم يبدأ التدريب» لم يجب عن أي سؤال بعد.</p>` : `<div class="empty">${ctx.state?.user?.role === 'viewer' ? 'لا يوجد طلاب مسندون لك على هذا المقرر بعد؛ يسندهم لك مالك المشروع.' : 'لا يوجد طلاب بعد.'}</div>`}
+      <p class="small muted">«جودة التدريب» تقرأ سرعة الإجابات وانتظامها: «متدرب جيد» تدريب منتظم بإجابات متأنية، «يحتاج متابعة» إجابات سريعة جدًا أو نسبة قريبة من التخمين (40% فأقل لأسئلة البدائل الثلاثة، و30% فأقل لأسئلة الأربعة)، «تدريب قليل» أجاب أقل من 30 إجابة محتسبة، و«لم يبدأ التدريب» لم يجب عن أي سؤال بعد.</p>
+      ${ranks ? '<p class="small muted">«الترتيب في الشعبة» هو ترتيب «قائمة التميّز» نفسه الذي يراه الطالب: بالنقاط ثم نسبة الصحة ثم أيام التدريب، بين كل طلاب الشعبة في هذا المقرر. يدخل الترتيب من أجاب 30 إجابة محتسبة فأكثر في 3 أيام تدريب فأكثر، دون إجابات سريعة جدًا.</p>' : ''}` : `<div class="empty">${ctx.state?.user?.role === 'viewer' ? 'لا يوجد طلاب مسندون لك على هذا المقرر بعد؛ يسندهم لك مالك المشروع.' : 'لا يوجد طلاب بعد.'}</div>`}
     </section>
     <section class="card">${ttl('objectives', 'الأهداف الأضعف')}
       <p class="small muted">أهداف أُجيب عن 5 أسئلة منها على الأقل، مرتبة من الأقل نسبة صحيحة.</p>
@@ -44,6 +63,7 @@ export async function pageTeacherProgress(ctx, section = '') {
       </tbody></table></div>` : '<div class="empty">لا توجد بيانات كافية بعد.</div>'}
     </section>`;
   document.getElementById('tp-sec').onchange = e => pageTeacherProgress(ctx, e.target.value).catch(ctx.fail);
+  document.getElementById('tp-sort')?.addEventListener('change', e => { tpSort = e.target.value; pageTeacherProgress(ctx, section).catch(ctx.fail); });
 }
 
 // رصيد الدرجات: ما استبدله طلاب المعلم المسندون من نقاط التميّز، ليرصدها لهم
