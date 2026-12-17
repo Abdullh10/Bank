@@ -44,9 +44,9 @@ export async function pageTeacherProgress(ctx, section = '') {
     ? [...d.students].sort((a, b) => ar(a.section, b.section) || rankOf(a) - rankOf(b) || ar(a.name, b.name)) : d.students;
   $app.innerHTML = `
     <section class="hero"><div class="hero-ic">${icon('progress', 52)}<div><h1>تقدم الطلاب</h1><p class="muted">نتائج التدريب الذاتي (لا تدخل في الدرجات).</p></div></div>
-      <div class="actions"><label for="tp-sec" class="small">الشعبة</label>
-        <select id="tp-sec"><option value="">كل الشعب</option>${d.sections.map(s => `<option ${s === section ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select>
-        ${ranks ? `<label for="tp-sort" class="small">الترتيب</label><select id="tp-sort"><option value="rank" ${tpSort === 'rank' ? 'selected' : ''}>الترتيب في الشعبة</option><option value="name" ${tpSort === 'name' ? 'selected' : ''}>الشعبة ثم الاسم</option></select>` : ''}</div></section>
+      <div class="tp-filters"><label class="small">الشعبة
+        <select id="tp-sec"><option value="">كل الشعب</option>${d.sections.map(s => `<option ${s === section ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></label>
+        ${ranks ? `<label class="small">الترتيب<select id="tp-sort"><option value="rank" ${tpSort === 'rank' ? 'selected' : ''}>الترتيب في الشعبة</option><option value="name" ${tpSort === 'name' ? 'selected' : ''}>الشعبة ثم الاسم</option></select></label>` : ''}</div></section>
     <section class="card">${ttl('students', 'الطلاب')}
       ${d.students.length ? `<div class="table-wrap"><table class="list"><thead><tr><th>الطالب</th><th>الصف</th><th>الشعبة</th>${ranks ? '<th>الترتيب في الشعبة</th>' : ''}<th>الجلسات</th><th>الأسئلة</th><th>نسبة الصحة</th><th>جودة التدريب</th><th>آخر نشاط</th></tr></thead><tbody>
         ${students.map(s => `<tr><td>${esc(s.name)} <span class="small muted ltr">${esc(s.username)}</span></td><td>${esc(s.grade || '—')}</td><td>${esc(s.section || '—')}</td>
