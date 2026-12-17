@@ -851,6 +851,7 @@ select q.id, v.concept, v.prim from (values
 (5020103, 5, 'chem.intro.matter-mass', true),
 (5020103, 6, 'chem.intro.matter-mass', true),
 (5020103, 7, 'chem.intro.matter-mass', true),
+(5020103, 8, 'chem.intro.matter-mass', true),
 (5020104, 1, 'chem.intro.theory-law', true),
 (5020104, 2, 'chem.intro.scientific-method', true),
 (5020104, 3, 'chem.intro.scientific-method', true),
@@ -948,7 +949,8 @@ select q.id, v.concept, v.prim from (values
 (5021003, 19, 'chem.formulas.writing', true),
 (5021003, 20, 'chem.formulas.writing', true),
 (5021003, 21, 'chem.formulas.writing', true),
-(5021003, 22, 'chem.formulas.writing', true)
+(5021003, 22, 'chem.formulas.writing', true),
+(5021003, 23, 'chem.formulas.writing', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -993,7 +995,8 @@ select q.id, v.concept, v.prim from (values
 (5021104, 5, 'chem.covalent.naming', true),
 (5021104, 6, 'chem.covalent.naming', true),
 (5021104, 7, 'chem.covalent.naming', true),
-(5021104, 8, 'chem.covalent.naming', true)
+(5021104, 8, 'chem.covalent.naming', true),
+(5021104, 9, 'chem.covalent.naming', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -1025,7 +1028,8 @@ select q.id, v.concept, v.prim from (values
 (5021203, 15, 'chem.covalent.shapes', true),
 (5021203, 16, 'chem.covalent.shapes', true),
 (5021203, 17, 'chem.covalent.shapes', true),
-(5021203, 18, 'chem.covalent.shapes', true)
+(5021203, 18, 'chem.covalent.shapes', true),
+(5021203, 19, 'chem.covalent.shapes', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -1156,7 +1160,8 @@ select q.id, v.concept, v.prim from (values
 (5021503, 6, 'chem.solids.types', true),
 (5021503, 7, 'chem.solids.types', true),
 (5021503, 8, 'chem.solids.types', true),
-(5021503, 9, 'chem.solids.types', true)
+(5021503, 9, 'chem.solids.types', true),
+(5021503, 10, 'chem.solids.types', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -1313,9 +1318,22 @@ select q.id, v.concept, v.prim from (values
 (5021901, 8, 'chem.equilibrium.constant', true),
 (5021901, 9, 'chem.equilibrium.dynamic', true),
 (5021901, 10, 'chem.equilibrium.constant', true),
+(5021901, 11, 'chem.equilibrium.dynamic', true),
+(5021901, 12, 'chem.equilibrium.dynamic', true),
+(5021901, 13, 'chem.equilibrium.constant', true),
+(5021901, 14, 'chem.equilibrium.constant', true),
+(5021901, 15, 'chem.equilibrium.constant', true),
+(5021901, 16, 'chem.equilibrium.constant', true),
 (5021902, 1, 'chem.equilibrium.lechatelier', true),
 (5021902, 2, 'chem.equilibrium.lechatelier', true),
 (5021902, 3, 'chem.equilibrium.lechatelier', true),
+(5021902, 4, 'chem.equilibrium.lechatelier', true),
+(5021902, 5, 'chem.equilibrium.lechatelier', true),
+(5021902, 6, 'chem.equilibrium.lechatelier', true),
+(5021902, 7, 'chem.equilibrium.lechatelier', true),
+(5021902, 8, 'chem.equilibrium.lechatelier', true),
+(5021902, 9, 'chem.equilibrium.lechatelier', true),
+(5021902, 10, 'chem.equilibrium.lechatelier', true),
 (5021903, 1, 'chem.equilibrium.temperature-catalyst', true),
 (5021903, 1, 'chem.equilibrium.lechatelier', false),
 (5021903, 2, 'chem.equilibrium.temperature-catalyst', true),
@@ -1339,6 +1357,8 @@ select q.id, v.concept, v.prim from (values
 (5021903, 13, 'chem.equilibrium.temperature-catalyst', true),
 (5021903, 14, 'chem.equilibrium.temperature-catalyst', true),
 (5021903, 14, 'chem.equilibrium.lechatelier', false),
+(5021903, 15, 'chem.equilibrium.temperature-catalyst', true),
+(5021903, 16, 'chem.equilibrium.temperature-catalyst', true),
 (5021904, 1, 'chem.equilibrium.ksp', true),
 (5021904, 2, 'chem.equilibrium.ksp', true),
 (5021904, 3, 'chem.equilibrium.ksp', true),
@@ -1386,6 +1406,9 @@ select q.id, v.concept, v.prim from (values
 (5020201, 29, 'chem.matter.properties', true),
 (5020201, 30, 'chem.matter.changes', true),
 (5020201, 31, 'chem.matter.changes', true),
+(5020201, 32, 'chem.matter.properties', true),
+(5020201, 33, 'chem.matter.changes', true),
+(5020201, 34, 'chem.matter.changes', true),
 (5020202, 1, 'chem.matter.mixtures', true),
 (5020202, 2, 'chem.matter.mixtures', true),
 (5020202, 3, 'chem.matter.mixtures', true),
@@ -1414,7 +1437,10 @@ select q.id, v.concept, v.prim from (values
 (5020202, 26, 'chem.matter.mixtures', true),
 (5020202, 27, 'chem.matter.separation', true),
 (5020202, 28, 'chem.matter.separation', true),
-(5020202, 29, 'chem.matter.mixtures', true)
+(5020202, 29, 'chem.matter.mixtures', true),
+(5020202, 30, 'chem.matter.mixtures', true),
+(5020202, 31, 'chem.matter.mixtures', true),
+(5020202, 32, 'chem.matter.separation', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -1893,6 +1919,7 @@ select q.id, v.concept, v.prim from (values
 (5022605, 3, 'chem.gaslaws.combined-ideal', true),
 (5022605, 4, 'chem.gaslaws.combined-ideal', true),
 (5022605, 5, 'chem.gaslaws.combined-ideal', true),
+(5022605, 6, 'chem.gaslaws.combined-ideal', true),
 (5022606, 1, 'chem.gaslaws.avogadro', true),
 (5022606, 2, 'chem.gaslaws.avogadro', true),
 (5022606, 3, 'chem.gaslaws.avogadro', true),
@@ -1904,7 +1931,8 @@ select q.id, v.concept, v.prim from (values
 (5022606, 6, 'chem.gaslaws.avogadro', true),
 (5022606, 6, 'chem.stoich.mole-ratio', false),
 (5022606, 7, 'chem.gaslaws.avogadro', true),
-(5022606, 8, 'chem.gaslaws.avogadro', true)
+(5022606, 8, 'chem.gaslaws.avogadro', true),
+(5022606, 9, 'chem.gaslaws.avogadro', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -2191,6 +2219,7 @@ select q.id, v.concept, v.prim from (values
 (5020301, 2, 'chem.atom.history', true),
 (5020301, 3, 'chem.atom.history', true),
 (5020301, 4, 'chem.atom.history', true),
+(5020301, 5, 'chem.atom.history', true),
 (5020302, 1, 'chem.atom.structure', true),
 (5020302, 2, 'chem.atom.structure', true),
 (5020302, 3, 'chem.atom.structure', true),
@@ -2208,6 +2237,7 @@ select q.id, v.concept, v.prim from (values
 (5020302, 15, 'chem.atom.structure', true),
 (5020302, 16, 'chem.atom.structure', true),
 (5020302, 17, 'chem.atom.structure', true),
+(5020302, 18, 'chem.atom.structure', true),
 (5020303, 1, 'chem.atom.numbers', true),
 (5020303, 1, 'chem.atom.structure', false),
 (5020303, 2, 'chem.atom.numbers', true),
@@ -2232,6 +2262,7 @@ select q.id, v.concept, v.prim from (values
 (5020304, 6, 'chem.atom.atomic-mass', true),
 (5020304, 7, 'chem.atom.atomic-mass', true),
 (5020304, 8, 'chem.atom.atomic-mass', true),
+(5020304, 9, 'chem.atom.atomic-mass', true),
 (5020305, 1, 'chem.atom.radioactivity', true),
 (5020305, 2, 'chem.atom.radioactivity', true),
 (5020305, 3, 'chem.atom.radioactivity', true),
@@ -2408,6 +2439,7 @@ select q.id, v.concept, v.prim from (values
 (5020401, 10, 'chem.matter.elements-compounds', true),
 (5020401, 11, 'chem.matter.elements-compounds', true),
 (5020401, 11, 'chem.formulas.writing', false),
+(5020401, 12, 'chem.matter.elements-compounds', true),
 (5020402, 2, 'chem.matter.proportions', true),
 (5020402, 3, 'chem.matter.proportions', true),
 (5020402, 4, 'chem.matter.conservation-mass', true),
@@ -2467,9 +2499,11 @@ select q.id, v.concept, v.prim from (values
 (5020404, 33, 'chem.reactions.types', true),
 (5020404, 34, 'chem.reactions.types', true),
 (5020404, 35, 'chem.reactions.types', true),
+(5020404, 36, 'chem.reactions.types', true),
 (5020405, 1, 'chem.reactions.aqueous', true),
 (5020405, 2, 'chem.reactions.aqueous', true),
-(5020405, 3, 'chem.reactions.aqueous', true)
+(5020405, 3, 'chem.reactions.aqueous', true),
+(5020405, 4, 'chem.reactions.aqueous', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -2554,6 +2588,7 @@ select q.id, v.concept, v.prim from (values
 (5020506, 4, 'chem.stoich.limiting', true),
 (5020506, 5, 'chem.stoich.limiting', true),
 (5020506, 6, 'chem.stoich.limiting', true),
+(5020506, 7, 'chem.stoich.limiting', true),
 (5020507, 1, 'chem.stoich.yield', true),
 (5020507, 2, 'chem.stoich.yield', true),
 (5020507, 3, 'chem.stoich.yield', true),
@@ -2561,6 +2596,7 @@ select q.id, v.concept, v.prim from (values
 (5020508, 1, 'chem.mole.percent-composition', true),
 (5020508, 2, 'chem.mole.percent-composition', true),
 (5020508, 3, 'chem.mole.percent-composition', true),
+(5020508, 4, 'chem.mole.percent-composition', true),
 (5020509, 1, 'chem.mole.hydrates', true),
 (5020509, 2, 'chem.mole.hydrates', true),
 (5020509, 4, 'chem.mole.hydrates', true),
@@ -2596,6 +2632,7 @@ select q.id, v.concept, v.prim from (values
 (5020601, 14, 'chem.electrons.waves', true),
 (5020601, 15, 'chem.electrons.waves', true),
 (5020601, 16, 'chem.electrons.waves', true),
+(5020601, 17, 'chem.electrons.waves', true),
 (5020602, 1, 'chem.electrons.quantum-photon', true),
 (5020602, 2, 'chem.electrons.quantum-photon', true),
 (5020602, 3, 'chem.electrons.quantum-photon', true),
@@ -2644,7 +2681,8 @@ select q.id, v.concept, v.prim from (values
 (5020605, 21, 'chem.electrons.quantum-photon', true),
 (5020605, 22, 'chem.electrons.orbitals', true),
 (5020605, 24, 'chem.electrons.configuration-rules', true),
-(5020605, 24, 'chem.electrons.orbitals', false)
+(5020605, 24, 'chem.electrons.orbitals', false),
+(5020605, 25, 'chem.electrons.orbitals', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -2732,7 +2770,9 @@ select q.id, v.concept, v.prim from (values
 (5020802, 16, 'chem.periodic.table', true),
 (5020802, 17, 'chem.periodic.table', true),
 (5020802, 17, 'chem.periodic.classification', false),
-(5020802, 18, 'chem.periodic.families', true)
+(5020802, 18, 'chem.periodic.families', true),
+(5020802, 19, 'chem.periodic.classification', true),
+(5020802, 19, 'chem.periodic.families', false)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -2801,6 +2841,10 @@ select q.id, v.concept, v.prim from (values
 (5020903, 22, 'chem.periodic.ionization-electronegativity', true),
 (5020903, 23, 'chem.periodic.ionization-electronegativity', true),
 (5020903, 24, 'chem.periodic.ionization-electronegativity', true),
+(5020903, 25, 'chem.periodic.ionization-electronegativity', true),
+(5020903, 26, 'chem.periodic.ionization-electronegativity', true),
+(5020903, 27, 'chem.periodic.ionization-electronegativity', true),
+(5020903, 27, 'chem.periodic.atomic-radius', false),
 (5020904, 1, 'chem.periodic.ionization-electronegativity', true),
 (5020904, 2, 'chem.periodic.ionization-electronegativity', true),
 (5020904, 3, 'chem.periodic.ionization-electronegativity', true),

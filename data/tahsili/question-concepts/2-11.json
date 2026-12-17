@@ -38,6 +38,7 @@
   {"topic": 4, "number": 5, "concepts": ["chem.covalent.naming"]},
   {"topic": 4, "number": 6, "concepts": ["chem.covalent.naming"]},
   {"topic": 4, "number": 7, "concepts": ["chem.covalent.naming"]},
-  {"topic": 4, "number": 8, "concepts": ["chem.covalent.naming"]}
+  {"topic": 4, "number": 8, "concepts": ["chem.covalent.naming"]},
+  {"topic": 4, "number": 9, "concepts": ["chem.covalent.naming"]}
  ]
 }

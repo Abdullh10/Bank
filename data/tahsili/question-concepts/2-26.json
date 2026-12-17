@@ -44,6 +44,7 @@
   {"topic": 5, "number": 3, "concepts": ["chem.gaslaws.combined-ideal"]},
   {"topic": 5, "number": 4, "concepts": ["chem.gaslaws.combined-ideal"]},
   {"topic": 5, "number": 5, "concepts": ["chem.gaslaws.combined-ideal"]},
+  {"topic": 5, "number": 6, "concepts": ["chem.gaslaws.combined-ideal"]},
   {"topic": 6, "number": 1, "concepts": ["chem.gaslaws.avogadro"]},
   {"topic": 6, "number": 2, "concepts": ["chem.gaslaws.avogadro"]},
   {"topic": 6, "number": 3, "concepts": ["chem.gaslaws.avogadro", "chem.stoich.mole-ratio"]},
@@ -51,6 +52,7 @@
   {"topic": 6, "number": 5, "concepts": ["chem.gaslaws.avogadro", "chem.stoich.mole-ratio"]},
   {"topic": 6, "number": 6, "concepts": ["chem.gaslaws.avogadro", "chem.stoich.mole-ratio"]},
   {"topic": 6, "number": 7, "concepts": ["chem.gaslaws.avogadro"]},
-  {"topic": 6, "number": 8, "concepts": ["chem.gaslaws.avogadro"]}
+  {"topic": 6, "number": 8, "concepts": ["chem.gaslaws.avogadro"]},
+  {"topic": 6, "number": 9, "concepts": ["chem.gaslaws.avogadro"]}
  ]
 }

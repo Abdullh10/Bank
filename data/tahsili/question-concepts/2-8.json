@@ -29,6 +29,7 @@
   {"topic": 2, "number": 15, "concepts": ["chem.periodic.families"]},
   {"topic": 2, "number": 16, "concepts": ["chem.periodic.table"]},
   {"topic": 2, "number": 17, "concepts": ["chem.periodic.table", "chem.periodic.classification"]},
-  {"topic": 2, "number": 18, "concepts": ["chem.periodic.families"]}
+  {"topic": 2, "number": 18, "concepts": ["chem.periodic.families"]},
+  {"topic": 2, "number": 19, "concepts": ["chem.periodic.classification", "chem.periodic.families"]}
  ]
 }
