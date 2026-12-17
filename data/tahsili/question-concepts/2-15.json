@@ -29,6 +29,7 @@
   {"topic": 3, "number": 6, "concepts": ["chem.solids.types"]},
   {"topic": 3, "number": 7, "concepts": ["chem.solids.types"]},
   {"topic": 3, "number": 8, "concepts": ["chem.solids.types"]},
-  {"topic": 3, "number": 9, "concepts": ["chem.solids.types"]}
+  {"topic": 3, "number": 9, "concepts": ["chem.solids.types"]},
+  {"topic": 3, "number": 10, "concepts": ["chem.solids.types"]}
  ]
 }

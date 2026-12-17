@@ -29,6 +29,7 @@
   {"topic": 3, "number": 5, "concepts": ["chem.intro.matter-mass"]},
   {"topic": 3, "number": 6, "concepts": ["chem.intro.matter-mass"]},
   {"topic": 3, "number": 7, "concepts": ["chem.intro.matter-mass"]},
+  {"topic": 3, "number": 8, "concepts": ["chem.intro.matter-mass"]},
   {"topic": 4, "number": 1, "concepts": ["chem.intro.theory-law"]},
   {"topic": 4, "number": 2, "concepts": ["chem.intro.scientific-method"]},
   {"topic": 4, "number": 3, "concepts": ["chem.intro.scientific-method"]},

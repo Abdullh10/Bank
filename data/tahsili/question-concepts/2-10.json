@@ -64,6 +64,7 @@
   {"topic": 3, "number": 19, "concepts": ["chem.formulas.writing"]},
   {"topic": 3, "number": 20, "concepts": ["chem.formulas.writing"]},
   {"topic": 3, "number": 21, "concepts": ["chem.formulas.writing"]},
-  {"topic": 3, "number": 22, "concepts": ["chem.formulas.writing"]}
+  {"topic": 3, "number": 22, "concepts": ["chem.formulas.writing"]},
+  {"topic": 3, "number": 23, "concepts": ["chem.formulas.writing"]}
  ]
 }
