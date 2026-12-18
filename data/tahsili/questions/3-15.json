@@ -486,7 +486,7 @@
     "$\\dfrac{2L}{3}$",
     "$\\dfrac{3L}{4}$",
     "$\\dfrac{L}{2}$",
-    "$2L$"
+    "$\\dfrac{2L}{1}$"
    ],
    "correct_index": 0,
    "explanation": "في الوتر ثلاث حلقات: $L=3\\dfrac{\\lambda}{2}\\Rightarrow\\lambda=\\dfrac{2L}{3}$.",
