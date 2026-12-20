@@ -119,3 +119,30 @@ test('كل صيغة في دروس التأسيس تُعرض في KaTeX بالن�
   }
   assert.deepEqual(bad, []);
 });
+
+// الفيزياء: البنية نفسها بملفات المادة 3
+test('الفيزياء: المقرر والمفاهيم والربط والدروس سليمة', async () => {
+  const phys = loadAll('phys');
+  assert.deepEqual(checkAll(phys), []);
+  const ids = [...lessonIndex(phys.curriculum).keys()];
+  const count = b => ids.filter(i => i.startsWith(b + ':')).length;
+  assert.deepEqual([count('phys1'), count('phys3-2')], [18, 19]);
+  const cids = new Set(phys.concepts.concepts.map(c => c.id));
+  assert.ok([...cids].every(id => id.startsWith('phys.')));
+  const maps = loadMappings('phys');
+  assert.ok(maps.every(m => m.file.startsWith('3-')));
+  for (const m of maps) assert.deepEqual(checkMapping(m.mapping, m.questions, cids), [], m.file);
+  assert.deepEqual(uncoveredTopics(phys, maps), []);
+  const lessons = loadLessons('phys');
+  assert.equal(lessons.length, phys.concepts.concepts.filter(c => c.scope === 'core').length);
+  for (const { file, lesson } of lessons) assert.deepEqual(checkLesson(lesson, cids), [], file);
+  // لا تختلط المادتان: ربط الكيمياء لا يقرأ ملفات 3-*
+  assert.ok(loadMappings().every(m => m.file.startsWith('2-')));
+  const fs = await import('node:fs');
+  const sql = fs.readFileSync(new URL('../supabase/seed-foundation.sql', import.meta.url), 'utf8');
+  assert.match(sql, /\(5030101, 1, 'phys\.intro\.equations', true\)/);
+});
+test('وحدات الفيزياء تُفحص في دروس الفيزياء فقط (4s في الكيمياء مدار لا زمن)', () => {
+  assert.deepEqual(checkBidi('المدار 4s'), []);
+  assert.match(checkBidi('الزمن 4 s', undefined).join() + checkBidi('السرعة 4 N', 'kHz|N').join(), /وحدة/);
+});
