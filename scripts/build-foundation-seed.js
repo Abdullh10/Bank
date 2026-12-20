@@ -1,6 +1,6 @@
 // يولّد ملف «التأسيس» لـ Supabase: supabase/seed-foundation.sql
-// المصدر: data/tahsili/concepts/chem.json (المفاهيم والمتطلبات)، data/tahsili/question-concepts/*.json (ربط الأسئلة)،
-//         data/tahsili/foundation/chem/*.json (الدروس).
+// المصدر لكل مادة (chem، phys): data/tahsili/concepts/<المادة>.json (المفاهيم والمتطلبات)،
+//         data/tahsili/question-concepts/<رقم المادة>-*.json (ربط الأسئلة)، data/tahsili/foundation/<المادة>/*.json (الدروس).
 // يفحص كل شيء أولًا (scripts/concepts-lib.js) ولا يكتب شيئًا إن وُجد خطأ.
 // آمن للتكرار. الدرس الجديد يُرفع «مسودة»، والدرس الموجود يُحدَّث محتواه مع زيادة رقم نسخته إن تغيّر، وتبقى حالة اعتماده كما هي.
 // يتطلب تنفيذ supabase/foundation-2026-12-12.sql وملفات supabase/seed-tahsili/ أولًا (الأسئلة يجب أن تكون موجودة).
@@ -9,7 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkAll, uncoveredTopics, checkMapping, checkLesson, loadAll, loadMappings, loadLessons } from './concepts-lib.js';
+import { checkAll, uncoveredTopics, checkMapping, checkLesson, loadAll, loadMappings, loadLessons, SUBJECTS } from './concepts-lib.js';
 import { topicId } from './tahsili-lib.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -17,18 +17,21 @@ const lit = v => v === null || v === undefined ? 'null' : typeof v === 'number' 
 const arr = a => `array[${a.map(lit).join(', ')}]::text[]`;
 const js = v => `${lit(JSON.stringify(v))}::jsonb`;
 
-const data = loadAll();
-const ids = new Set(data.concepts.concepts.map(c => c.id));
-const maps = loadMappings();
-const lessons = loadLessons();
-const errs = [...checkAll(data), ...uncoveredTopics(data, maps).map(r => `الموضوع ${r} بلا مفهوم أساسي`),
-  ...maps.flatMap(m => checkMapping(m.mapping, m.questions, ids)), ...lessons.flatMap(l => checkLesson(l.lesson, ids))];
+const subjects = Object.keys(SUBJECTS).filter(k => fs.existsSync(path.join(root, `data/tahsili/concepts/${k}.json`)));
+const all = subjects.map(k => {
+  const data = loadAll(k);
+  return { k, data, ids: new Set(data.concepts.concepts.map(c => c.id)), maps: loadMappings(k), lessons: loadLessons(k) };
+});
+const errs = all.flatMap(({ data, ids, maps, lessons }) => [...checkAll(data), ...uncoveredTopics(data, maps).map(r => `الموضوع ${r} بلا مفهوم أساسي`),
+  ...maps.flatMap(m => checkMapping(m.mapping, m.questions, ids)), ...lessons.flatMap(l => checkLesson(l.lesson, ids))]);
 if (errs.length) { console.error(`أخطاء (${errs.length})؛ لم يُكتب شيء:\n` + errs.map(e => '  - ' + e).join('\n')); process.exit(1); }
-console.log(`المفاهيم ${ids.size}، والأسئلة المربوطة ${maps.reduce((n, m) => n + m.mapping.items.filter(x => !x.exclude).length, 0)} (المستبعدة ${maps.reduce((n, m) => n + m.mapping.items.filter(x => x.exclude).length, 0)})، والدروس ${lessons.length}.`);
+for (const { k, ids, maps, lessons } of all) console.log(`${k}: المفاهيم ${ids.size}، والأسئلة المربوطة ${maps.reduce((n, m) => n + m.mapping.items.filter(x => !x.exclude).length, 0)} (المستبعدة ${maps.reduce((n, m) => n + m.mapping.items.filter(x => x.exclude).length, 0)})، والدروس ${lessons.length}.`);
 if (process.argv.includes('--check')) process.exit(0);
 
-const subj = data.concepts.meta.subject;
 const sql = [];
+for (const { k, data, maps, lessons } of all) {
+const subj = data.concepts.meta.subject;
+sql.push(`\n-- ===== ${k} (المادة ${subj}) =====`);
 sql.push('-- المفاهيم');
 data.concepts.concepts.forEach((c, i) => sql.push(`insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
 values (${lit(c.id)}, ${subj}, ${lit(c.title)}, ${lit(c.summary ?? null)}, ${lit(c.scope)}, ${arr(c.books)}, ${arr(c.tahsili || [])}, ${i + 1})
@@ -60,6 +63,8 @@ for (const { lesson } of lessons) {
 on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
   version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
 where public.foundation_lessons.content is distinct from excluded.content;`);
+}
+
 }
 
 const out = path.join(root, 'supabase', 'seed-foundation.sql');

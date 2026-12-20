@@ -1,19 +1,24 @@
-// فحص خريطة المقرر ومفاهيم التأسيس (data/curriculum و data/tahsili/concepts و data/tahsili/unit-books.json)
-// لا يكتب شيئًا: يعيد قائمة أخطاء بالعربية. الاستعمال: node scripts/concepts-lib.js
+// فحص خريطة المقرر ومفاهيم التأسيس لكل مادة (data/curriculum/<المادة>.json و data/tahsili/concepts/<المادة>.json
+// و data/tahsili/unit-books/<المادة>.json). لا يكتب شيئًا: يعيد قائمة أخطاء بالعربية. الاستعمال: node scripts/concepts-lib.js
+// المواد: المفتاح في المعرّفات والملفات ← رقم المادة في قسم التحصيلي (data/tahsili/units.json)
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+export const SUBJECTS = { chem: 2, phys: 3 };
 const read = rel => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 
 // اتجاه النص: الأرقام مع الوحدات والصيغ والعمليات الحسابية تُكتب داخل $…$
 // وإلا عكس المتصفح ترتيبها داخل الجملة العربية (مثل «mol 2» بدل «2 mol»).
 const UNITS = 'mol|g|kg|mg|L|mL|K|kPa|atm|J|kJ|Hz|nm|M|m';
-export function checkBidi(text) {
+// وحدات الفيزياء تُفحص في محتوى الفيزياء وحده: «4s» في الكيمياء اسم مجال لا رقم بوحدة الثانية
+const PHYS_UNITS = 'kHz|MHz|cm|mm|km|s|ms|N|W|kW|V|kV|A|mA|Pa|C|F|T|eV';
+const unitsFor = id => (String(id).startsWith('phys.') ? `${UNITS}|${PHYS_UNITS}` : UNITS);
+export function checkBidi(text, units = UNITS) {
   const plain = String(text ?? '').replace(/\$\$[\s\S]*?\$\$|\$[^$]*\$/g, ' ');
   const errs = [];
-  if (new RegExp(`\\d\\s*(?:${UNITS})(?![A-Za-z])`).test(plain)) errs.push('رقم مع وحدة خارج $…$');
+  if (new RegExp(`\\d\\s*(?:${units})(?![A-Za-z])`).test(plain)) errs.push('رقم مع وحدة خارج $…$');
   if (/[A-Z][a-z]?\d|\d[A-Z]/.test(plain)) errs.push('صيغة كيميائية خارج $…$');
   if (/\d\s*[÷×=+−:^]\s*\d/.test(plain)) errs.push('عملية حسابية أو نسبة خارج $…$');
   return errs;
@@ -43,6 +48,13 @@ export function checkAll({ curriculum, units, unitBooks, concepts }) {
     for (const l of m.lessons) if (!lessons.has(l)) errs.push(`unit-books: الوحدة ${u} تشير إلى درس غير موجود ${l}`);
   }
   for (const x of subj.units) if (x.number !== 99 && !unitBooks.units[x.number]) errs.push(`unit-books: الوحدة ${x.number} بلا ربط بالكتب`);
+  // pending: فهرس كتاب الوحدة لم يصل بعد، فتبقى بلا دروس حتى يُضاف (ولا يُربط بها مفهوم)
+  for (const [u, m] of Object.entries(unitBooks.units)) {
+    if (!m.lessons.length && !String(m.pending || '').trim()) errs.push(`unit-books: الوحدة ${u} بلا دروس ولا سبب (pending)`);
+  }
+  if (concepts.meta.subject !== unitBooks.meta.subject) errs.push('unit-books: رقم المادة لا يطابق ملف المفاهيم');
+  const prefix = Object.entries(SUBJECTS).find(([, n]) => n === concepts.meta.subject)?.[0];
+  for (const c of concepts.concepts) if (prefix && !c.id.startsWith(`${prefix}.`)) errs.push(`${c.id}: معرّف المفهوم يبدأ بـ ${prefix}.`);
 
   const byId = new Map();
   for (const c of concepts.concepts) {
@@ -53,7 +65,7 @@ export function checkAll({ curriculum, units, unitBooks, concepts }) {
     if (!c.books?.length) errs.push(`${c.id}: لا يرتبط بأي درس من الكتب`);
     for (const l of c.books || []) if (!lessons.has(l)) errs.push(`${c.id}: درس غير موجود ${l}`);
     for (const t of c.tahsili || []) if (!topicOk(t)) errs.push(`${c.id}: موضوع تحصيلي غير موجود ${t}`);
-    for (const f of ['title', 'summary']) for (const e of checkBidi(c[f])) errs.push(`${c.id} (${f}): ${e}`);
+    for (const f of ['title', 'summary']) for (const e of checkBidi(c[f], unitsFor(c.id))) errs.push(`${c.id} (${f}): ${e}`);
   }
   for (const c of concepts.concepts) for (const p of c.prereqs || []) {
     if (!byId.has(p)) errs.push(`${c.id}: متطلب سابق غير موجود ${p}`);
@@ -169,7 +181,7 @@ export function checkLesson(les, conceptIds) {
     if (typeof v === 'string') {
       if (['concept', 'id', 'f', 'type', 'level'].includes(path.at(-1)) || path.includes('links')) return;
       if (unbalanced(v)) errs.push(`${at} (${path.join('.')}): علامة $ بلا نظير`);
-      for (const e of checkBidi(v)) errs.push(`${at} (${path.join('.')}): ${e}`);
+      for (const e of checkBidi(v, unitsFor(les.concept))) errs.push(`${at} (${path.join('.')}): ${e}`);
       for (const e of checkNoCalculator(v)) errs.push(`${at} (${path.join('.')}): ${e}`);
       if (/\\n(?![a-zA-Z])/.test(v.replace(/\$[^$]*\$/g, ''))) errs.push(`${at} (${path.join('.')}): «\\n» حرفية بدل سطر جديد`);
       if (/[\u0000-\u0009\u000b-\u001f]/.test(v)) errs.push(`${at} (${path.join('.')}): محرف تحكم في النص (مثل \\t بدل \\text)`);
@@ -180,41 +192,50 @@ export function checkLesson(les, conceptIds) {
   return errs;
 }
 export function loadLessons(subject = 'chem') {
+  if (!(subject in SUBJECTS)) throw new Error(`مادة غير معروفة ${subject}`);
   const dir = path.join(ROOT, 'data/tahsili/foundation', subject);
   if (!fs.existsSync(dir)) return [];
   return fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort().map(f => ({ file: f, lesson: read(`data/tahsili/foundation/${subject}/${f}`) }));
 }
 
-export function loadMappings() {
+export function loadMappings(subject = 'chem') {
   const dir = path.join(ROOT, 'data/tahsili/question-concepts');
   if (!fs.existsSync(dir)) return [];
-  return fs.readdirSync(dir).filter(f => /^\d-\d+\.json$/.test(f)).sort().map(f => ({
+  return fs.readdirSync(dir).filter(f => new RegExp(`^${SUBJECTS[subject]}-\\d+\\.json$`).test(f)).sort().map(f => ({
     file: f, mapping: read(`data/tahsili/question-concepts/${f}`), questions: read(`data/tahsili/questions/${f}`).questions,
   }));
 }
 
-export const loadAll = () => ({
-  curriculum: read('data/curriculum/chem.json'),
-  units: read('data/tahsili/units.json'),
-  unitBooks: read('data/tahsili/unit-books.json'),
-  concepts: read('data/tahsili/concepts/chem.json'),
-});
+export const loadAll = (subject = 'chem') => {
+  if (!(subject in SUBJECTS)) throw new Error(`مادة غير معروفة ${subject}`);
+  return {
+    curriculum: read(`data/curriculum/${subject}.json`),
+    units: read('data/tahsili/units.json'),
+    unitBooks: read(`data/tahsili/unit-books/${subject}.json`),
+    concepts: read(`data/tahsili/concepts/${subject}.json`),
+  };
+};
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const data = loadAll();
-  const ids = new Set(data.concepts.concepts.map(c => c.id));
-  const maps = loadMappings();
-  const errs = [...checkAll(data), ...uncoveredTopics(data, maps).map(r => `الموضوع ${r} بلا مفهوم أساسي`),
-    ...maps.flatMap(m => checkMapping(m.mapping, m.questions, ids))];
-  const lessons = loadLessons();
-  for (const { file, lesson } of lessons) {
-    if (file !== `${lesson.concept}.json`) errs.push(`${file}: اسم الملف يجب أن يكون معرّف المفهوم`);
-    errs.push(...checkLesson(lesson, ids));
+  let bad = 0;
+  for (const subject of Object.keys(SUBJECTS)) {
+    if (!fs.existsSync(path.join(ROOT, `data/tahsili/concepts/${subject}.json`))) continue;
+    const data = loadAll(subject);
+    const ids = new Set(data.concepts.concepts.map(c => c.id));
+    const maps = loadMappings(subject);
+    const errs = [...checkAll(data), ...uncoveredTopics(data, maps).map(r => `الموضوع ${r} بلا مفهوم أساسي`),
+      ...maps.flatMap(m => checkMapping(m.mapping, m.questions, ids))];
+    const lessons = loadLessons(subject);
+    for (const { file, lesson } of lessons) {
+      if (file !== `${lesson.concept}.json`) errs.push(`${file}: اسم الملف يجب أن يكون معرّف المفهوم`);
+      errs.push(...checkLesson(lesson, ids));
+    }
+    console.log(`— ${subject} — دروس التأسيس: ${lessons.length}`);
+    for (const m of maps) console.log(`ربط ${m.file}: ${m.mapping.items.length} سؤالًا، ${m.mapping.items.filter(x => x.review).length} للمراجعة، ${m.mapping.items.filter(x => x.exclude).length} مستبعدًا`);
+    const n = data.concepts.concepts;
+    console.log(`الدروس: ${lessonIndex(data.curriculum).size} · المفاهيم: ${n.length} (أساسية ${n.filter(c => c.scope === 'core').length})`);
+    if (errs.length) { console.error(errs.map(e => '✗ ' + e).join('\n')); bad++; }
   }
-  console.log(`دروس التأسيس: ${lessons.length}`);
-  for (const m of maps) console.log(`ربط ${m.file}: ${m.mapping.items.length} سؤالًا، ${m.mapping.items.filter(x => x.review).length} للمراجعة، ${m.mapping.items.filter(x => x.exclude).length} مستبعدًا`);
-  const n = data.concepts.concepts;
-  console.log(`الدروس: ${lessonIndex(data.curriculum).size} · المفاهيم: ${n.length} (أساسية ${n.filter(c => c.scope === 'core').length})`);
-  if (errs.length) { console.error(errs.map(e => '✗ ' + e).join('\n')); process.exit(1); }
+  if (bad) process.exit(1);
   console.log('✓ لا أخطاء');
 }

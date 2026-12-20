@@ -191,7 +191,9 @@ try {
   await p.goto(BASE + '#/foundation/book/chem2-2'); await p.waitForSelector('.fd-switch a[aria-current="page"][data-book="chem2-2"]');
   ok('deep link opens a book directly', (await p.locator('.fd-chap').count()) === 6);
   await p.goto(BASE + '#/foundation/book/nope'); await p.waitForSelector('.fd-books');
-  ok('unknown book falls back to the shelf', (await p.evaluate(() => location.hash)) === '#/foundation');
+  ok('unknown book falls back to the shelf', (await p.evaluate(() => location.hash)) === '#/foundation/subject/chem');
+  // الفيزياء دروسها مسودات: لا يراها الطالب، ولا يظهر له مبدّل المواد
+  ok('student: no subject switcher while physics has no approved lesson', (await p.locator('.fd-subj').count()) === 0);
   // الفهرس كاملًا عبر الكتب الأربعة: كل دروس الكتاب مغطاة، ولا درس «قيد الإعداد» بلا تأسيس
   const cov = { lessons: 0, todo: 0, todoBtns: 0, drafts: 0, s0: 0, nodes: 0 };
   let linkOk = false;
@@ -341,6 +343,22 @@ try {
   const rev = { warn: 0, ok: 0 };
   await eachBook(r, async () => { rev.warn += await r.locator('.fd-node .badge.warn').count(); rev.ok += await r.locator('.fd-node .badge.ok').count(); }, BASE);
   ok('reviewer: sees all lessons incl. drafts', rev.warn === 144 && rev.ok === 3, JSON.stringify(rev));
+  // الفيزياء: مادة ثانية بالبنية نفسها
+  await r.goto(BASE + '#/foundation'); await r.waitForSelector('.fd-subj');
+  ok('reviewer: subject switcher shows chemistry and physics', (await r.locator('.fd-subj a').allInnerTexts()).join() === 'الكيمياء,الفيزياء'
+    && (await r.locator('.fd-subj a[aria-current="page"]').getAttribute('data-subject')) === 'chem');
+  await r.click('.fd-subj a[data-subject="phys"]');
+  await r.waitForSelector('.fd-subj a[aria-current="page"][data-subject="phys"]');
+  ok('physics shelf: books with a known index (phys1, phys3-2)', (await r.locator('.fd-tile').evaluateAll(es => es.map(e => e.dataset.book).join())) === 'phys1,phys3-2'
+    && (await r.locator('.fd-tile[data-book="phys1"] .badge.warn').innerText()).includes('7'), JSON.stringify([await r.locator('.fd-tile').evaluateAll(es => es.map(e => e.dataset.book)), await r.locator('.fd-tile .fd-tile-sum').allInnerTexts()]));
+  await r.click('.fd-tile[data-book="phys1"]');
+  await r.waitForSelector('.fd-switch a[aria-current="page"][data-book="phys1"]');
+  ok('physics book: chapters and crumbs name physics', (await r.locator('.fd-chap').count()) === 6 && (await r.locator('nav.crumbs, .crumbs').first().innerText()).includes('الفيزياء'));
+  await r.goto(BASE + '#/foundation/phys.intro.measurement'); await r.waitForSelector('.fd-meta');
+  ok('physics lesson preview opens', (await r.locator('h1').innerText()).includes('القياس'));
+  await r.goto(BASE + '#/foundation'); await r.waitForSelector('.fd-subj');
+  ok('foundation remembers the last subject', (await r.locator('.fd-subj a[aria-current="page"]').getAttribute('data-subject')) === 'phys');
+  await r.goto(BASE + '#/foundation/subject/chem'); await r.waitForSelector('.fd-subj a[aria-current="page"][data-subject="chem"]');
   await r.goto(BASE + '#/foundation/book/chem2-1'); await r.waitForSelector('.fd-switch a[aria-current="page"][data-book="chem2-1"]');
   await r.click('#fd-all');
   ok('reviewer: covered-lesson card opens the lesson in the earlier book', (await r.locator('.fd-link', { hasText: 'صيغ الأملاح المائية' }).locator('a.btn[href="#/foundation/chem.mole.hydrates"]').count()) === 1);

@@ -1,0 +1,197 @@
+{
+ "meta": {
+  "subject": 3,
+  "note": "ربط وحدات الفيزياء في قسم التحصيلي (data/tahsili/units.json) بدروس الكتب (data/curriculum/phys.json). الوحدات 1–6 تطابق فصول «فيزياء 1» الستة بالترتيب، والوحدات 22–30 تطابق فصول «فيزياء 3-2» التسعة. الوحدات 7–12 من «فيزياء 2» و13–21 من «فيزياء 3-1» تنتظر فهرسيهما (pending). verified: اعتماد المعلم."
+ },
+ "units": {
+  "1": {
+   "lessons": [
+    "phys1:1-1",
+    "phys1:1-2",
+    "phys1:2-2"
+   ],
+   "verified": false,
+   "note": "موضوع «الكميات القياسية والمتجهة» يُدرَّس في درس «الموقع والزمن» من فصل تمثيل الحركة."
+  },
+  "2": {
+   "lessons": [
+    "phys1:2-1",
+    "phys1:2-2",
+    "phys1:2-3",
+    "phys1:2-4"
+   ],
+   "verified": false
+  },
+  "3": {
+   "lessons": [
+    "phys1:3-1",
+    "phys1:3-2",
+    "phys1:3-3"
+   ],
+   "verified": false
+  },
+  "4": {
+   "lessons": [
+    "phys1:4-1",
+    "phys1:4-2",
+    "phys1:4-3"
+   ],
+   "verified": false
+  },
+  "5": {
+   "lessons": [
+    "phys1:5-1",
+    "phys1:5-2",
+    "phys1:5-3"
+   ],
+   "verified": false
+  },
+  "6": {
+   "lessons": [
+    "phys1:6-1",
+    "phys1:6-2",
+    "phys1:6-3"
+   ],
+   "verified": false
+  },
+  "7": {
+   "lessons": [],
+   "pending": "فهرس «فيزياء 2» لم يصل بعد",
+   "verified": false
+  },
+  "8": {
+   "lessons": [],
+   "pending": "فهرس «فيزياء 2» لم يصل بعد",
+   "verified": false
+  },
+  "9": {
+   "lessons": [],
+   "pending": "فهرس «فيزياء 2» لم يصل بعد",
+   "verified": false
+  },
+  "10": {
+   "lessons": [],
+   "pending": "فهرس «فيزياء 2» لم يصل بعد",
+   "verified": false
+  },
+  "11": {
+   "lessons": [],
+   "pending": "فهرس «فيزياء 2» لم يصل بعد",
+   "verified": false
+  },
+  "12": {
+   "lessons": [],
+   "pending": "فهرس «فيزياء 2» لم يصل بعد",
+   "verified": false
+  },
+  "13": {
+   "lessons": [],
+   "pending": "فهرس «فيزياء 3-1» لم يصل بعد",
+   "verified": false
+  },
+  "14": {
+   "lessons": [],
+   "pending": "فهرس «فيزياء 3-1» لم يصل بعد",
+   "verified": false
+  },
+  "15": {
+   "lessons": [],
+   "pending": "فهرس «فيزياء 3-1» لم يصل بعد",
+   "verified": false
+  },
+  "16": {
+   "lessons": [],
+   "pending": "فهرس «فيزياء 3-1» لم يصل بعد",
+   "verified": false
+  },
+  "17": {
+   "lessons": [],
+   "pending": "فهرس «فيزياء 3-1» لم يصل بعد",
+   "verified": false
+  },
+  "18": {
+   "lessons": [],
+   "pending": "فهرس «فيزياء 3-1» لم يصل بعد",
+   "verified": false
+  },
+  "19": {
+   "lessons": [],
+   "pending": "فهرس «فيزياء 3-1» لم يصل بعد",
+   "verified": false
+  },
+  "20": {
+   "lessons": [],
+   "pending": "فهرس «فيزياء 3-1» لم يصل بعد",
+   "verified": false
+  },
+  "21": {
+   "lessons": [],
+   "pending": "فهرس «فيزياء 3-1» لم يصل بعد",
+   "verified": false
+  },
+  "22": {
+   "lessons": [
+    "phys3-2:1-1",
+    "phys3-2:1-2"
+   ],
+   "verified": false
+  },
+  "23": {
+   "lessons": [
+    "phys3-2:2-1",
+    "phys3-2:2-2"
+   ],
+   "verified": false
+  },
+  "24": {
+   "lessons": [
+    "phys3-2:3-1",
+    "phys3-2:3-2"
+   ],
+   "verified": false
+  },
+  "25": {
+   "lessons": [
+    "phys3-2:4-1",
+    "phys3-2:4-2"
+   ],
+   "verified": false
+  },
+  "26": {
+   "lessons": [
+    "phys3-2:5-1",
+    "phys3-2:5-2"
+   ],
+   "verified": false
+  },
+  "27": {
+   "lessons": [
+    "phys3-2:6-1",
+    "phys3-2:6-2"
+   ],
+   "verified": false
+  },
+  "28": {
+   "lessons": [
+    "phys3-2:7-1",
+    "phys3-2:7-2"
+   ],
+   "verified": false
+  },
+  "29": {
+   "lessons": [
+    "phys3-2:8-1",
+    "phys3-2:8-2"
+   ],
+   "verified": false
+  },
+  "30": {
+   "lessons": [
+    "phys3-2:9-1",
+    "phys3-2:9-2",
+    "phys3-2:9-3"
+   ],
+   "verified": false
+  }
+ }
+}

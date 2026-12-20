@@ -2201,6 +2201,7 @@ td.nowrap { white-space: nowrap; }
 .fd-switch { display: flex; gap: 4px; padding: 4px; margin-bottom: 1rem; border: 1px solid var(--line-2); border-radius: var(--radius-sm); background: var(--surface-3);
   overflow-x: auto; scrollbar-width: none; }
 .fd-switch::-webkit-scrollbar { display: none; }
+.fd-switch.fd-subj { max-width: 26rem; }
 .fd-switch a { flex: 1 0 auto; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: .25rem .9rem; border-radius: 8px;
   color: var(--ink-2); font-weight: 500; white-space: nowrap; }
 .fd-switch a:hover { background: var(--surface); color: var(--brand-2); text-decoration: none; }

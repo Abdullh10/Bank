@@ -1,0 +1,493 @@
+{
+ "meta": {
+  "subject": 3,
+  "unit": 1,
+  "note": "ربط أسئلة الوحدة 1 بالمفاهيم. السؤال يُعرَّف بـ (topic, number) = موضوعه وترتيبه داخل موضوعه. أول مفهوم هو الأساسي. review: ملاحظة تحتاج قرار المعلم."
+ },
+ "items": [
+  {
+   "topic": 1,
+   "number": 1,
+   "concepts": [
+    "phys.intro.equations"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 2,
+   "concepts": [
+    "phys.intro.scientific-method"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 3,
+   "concepts": [
+    "phys.intro.scientific-method"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 4,
+   "concepts": [
+    "phys.intro.scientific-method"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 5,
+   "concepts": [
+    "phys.intro.scientific-method"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 6,
+   "concepts": [
+    "phys.intro.scientific-method"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 7,
+   "concepts": [
+    "phys.intro.scientific-method"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 8,
+   "concepts": [
+    "phys.intro.scientific-method"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 9,
+   "concepts": [
+    "phys.intro.scientific-method"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 10,
+   "concepts": [
+    "phys.intro.scientific-method"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 11,
+   "concepts": [
+    "phys.intro.law-theory"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 12,
+   "concepts": [
+    "phys.intro.law-theory"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 13,
+   "concepts": [
+    "phys.intro.law-theory"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 14,
+   "concepts": [
+    "phys.intro.law-theory"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 15,
+   "concepts": [
+    "phys.intro.law-theory"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 16,
+   "concepts": [
+    "phys.intro.law-theory"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 17,
+   "concepts": [
+    "phys.intro.scientific-method"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 1,
+   "concepts": [
+    "phys.intro.measurement"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 2,
+   "concepts": [
+    "phys.intro.measurement"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 3,
+   "concepts": [
+    "phys.intro.measurement"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 4,
+   "concepts": [
+    "phys.intro.measurement"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 5,
+   "concepts": [
+    "phys.intro.measurement"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 6,
+   "concepts": [
+    "phys.intro.measurement"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 7,
+   "concepts": [
+    "phys.intro.measurement"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 8,
+   "concepts": [
+    "phys.intro.measurement"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 1,
+   "concepts": [
+    "phys.intro.scalar-vector"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 2,
+   "concepts": [
+    "phys.intro.scalar-vector"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 3,
+   "concepts": [
+    "phys.intro.scalar-vector"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 4,
+   "concepts": [
+    "phys.intro.scalar-vector"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 5,
+   "concepts": [
+    "phys.intro.scalar-vector"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 6,
+   "concepts": [
+    "phys.intro.scalar-vector"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 7,
+   "concepts": [
+    "phys.intro.scalar-vector"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 8,
+   "concepts": [
+    "phys.intro.scalar-vector"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 9,
+   "concepts": [
+    "phys.intro.scalar-vector"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 10,
+   "concepts": [
+    "phys.intro.scalar-vector"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 11,
+   "concepts": [
+    "phys.intro.scalar-vector"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 12,
+   "concepts": [
+    "phys.intro.scalar-vector"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 13,
+   "concepts": [
+    "phys.intro.prefixes"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 1,
+   "concepts": [
+    "phys.intro.si-units"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 2,
+   "concepts": [
+    "phys.intro.si-units"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 3,
+   "concepts": [
+    "phys.intro.si-units"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 4,
+   "concepts": [
+    "phys.intro.si-units"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 5,
+   "concepts": [
+    "phys.intro.si-units"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 6,
+   "concepts": [
+    "phys.intro.si-units"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 7,
+   "concepts": [
+    "phys.intro.si-units"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 8,
+   "concepts": [
+    "phys.intro.si-units"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 9,
+   "concepts": [
+    "phys.intro.si-units"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 10,
+   "concepts": [
+    "phys.intro.si-units"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 11,
+   "concepts": [
+    "phys.intro.si-units"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 12,
+   "concepts": [
+    "phys.intro.prefixes"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 13,
+   "concepts": [
+    "phys.intro.prefixes"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 14,
+   "concepts": [
+    "phys.intro.prefixes"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 15,
+   "concepts": [
+    "phys.intro.prefixes"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 16,
+   "concepts": [
+    "phys.intro.prefixes"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 17,
+   "concepts": [
+    "phys.intro.prefixes"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 18,
+   "concepts": [
+    "phys.intro.prefixes"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 19,
+   "concepts": [
+    "phys.intro.prefixes"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 20,
+   "concepts": [
+    "phys.intro.prefixes"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 21,
+   "concepts": [
+    "phys.intro.prefixes"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 22,
+   "concepts": [
+    "phys.intro.prefixes"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 23,
+   "concepts": [
+    "phys.intro.prefixes"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 24,
+   "concepts": [
+    "phys.intro.prefixes"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 25,
+   "concepts": [
+    "phys.intro.prefixes"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 26,
+   "concepts": [
+    "phys.intro.prefixes"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 27,
+   "concepts": [
+    "phys.intro.prefixes"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 28,
+   "concepts": [
+    "phys.intro.prefixes"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 29,
+   "concepts": [
+    "phys.intro.equations"
+   ],
+   "review": "المفتاح $\\text{kg/m}\\cdot\\text{s}^2$ يُقصد به $\\dfrac{\\text{kg}}{\\text{m}\\,\\text{s}^2}$؛ الكتابة بلا أقواس ملتبسة، ويُستحسن كتابتها $\\text{kg/(m}\\cdot\\text{s}^2)$."
+  },
+  {
+   "topic": 4,
+   "number": 30,
+   "concepts": [
+    "phys.intro.si-units"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 31,
+   "concepts": [
+    "phys.intro.prefixes"
+   ]
+  }
+ ]
+}
