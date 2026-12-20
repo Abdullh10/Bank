@@ -66,8 +66,12 @@ export function cleanQuestion(input, type) {
   return q;
 }
 
+// أهداف بنك التحصيلي رموزها تبدأ بـ T- (مثل T-S4-U01-T01).
+export const isTahsiliCode = code => /^T-/.test(String(code ?? ''));
+
 // فحوص آلية بنيوية/لغوية — تُعرض للمراجع كتنبيهات، ولا تُغني عن المراجعة البشرية.
-export function autoCheck(q, siblings = []) {
+// skipLength: لا يُفحص تقارب أطوال البدائل (يُطبق في التحصيلي، حيث البدائل أعداد وصيغ تتفاوت أطوالها بطبيعتها).
+export function autoCheck(q, siblings = [], { skipLength = false } = {}) {
   const checks = [];
   const add = (ok, label) => checks.push({ ok, label });
   if (q.type === 'mcq') {
@@ -77,7 +81,7 @@ export function autoCheck(q, siblings = []) {
     add(q.correct_index >= 0 && q.correct_index < opts.length, 'إجابة صحيحة واحدة محددة');
     const lens = opts.map(o => norm(o).length).filter(Boolean);
     const ratio = lens.length ? Math.max(...lens) / Math.max(1, Math.min(...lens)) : 99;
-    add(ratio <= 2.5, 'أطوال البدائل متقاربة');
+    if (!skipLength) add(ratio <= 2.5, 'أطوال البدائل متقاربة');
     add(!opts.some(o => /جميع ما (سبق|ذكر)|لا شيء مما|كل ما سبق/.test(o)), 'لا توجد بدائل من نوع «جميع ما سبق»');
     add(!!norm(q.explanation), 'تفسير الإجابة موجود');
   } else {

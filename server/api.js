@@ -1,7 +1,7 @@
 import express from 'express';
 import { getDb, tx, J } from './db.js';
 import { login, logout, requireRole } from './auth.js';
-import { cleanQuestion, autoCheck, cleanObjectiveEdit, ValidationError, similarPairs } from './validate.js';
+import { cleanQuestion, autoCheck, isTahsiliCode, cleanObjectiveEdit, ValidationError, similarPairs } from './validate.js';
 
 export const api = express.Router();
 const db = () => getDb();
@@ -224,8 +224,9 @@ function siblingsOf(objectiveId) {
 
 function saveAutoCheck(id) {
   const q = db().prepare('SELECT * FROM questions WHERE id = ?').get(id);
+  const code = db().prepare('SELECT code FROM objectives WHERE id = ?').get(q.objective_id)?.code;
   const ac = autoCheck({ ...q, options: J.parse(q.options, []), marks: J.parse(q.marks, []), rubric: J.parse(q.rubric, []) },
-    siblingsOf(q.objective_id));
+    siblingsOf(q.objective_id), { skipLength: isTahsiliCode(code) });
   db().prepare('UPDATE questions SET auto_check = ? WHERE id = ?').run(J.str(ac), id);
   return ac;
 }

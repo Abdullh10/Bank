@@ -68,7 +68,7 @@ for (const f of files) {
   });
   for (const [t, qs] of byTopic) {
     const obj = topicId(unit.s, unit.u, t);
-    const rows = qs.map((q, i) => ({ n: i + 1, q, ac: autoCheck({ ...q, type: 'mcq' }, []) }));
+    const rows = qs.map((q, i) => ({ n: i + 1, q, ac: autoCheck({ ...q, type: 'mcq' }, [], { skipLength: true }) }));
     total += rows.length;
     blocks.push(`-- ${f} · الموضوع ${t} (${rows.length} سؤالًا)
 insert into public.questions (objective_id, type, number, stem, stimulus, images, exam_year, options, thinking_level, question_kind, difficulty, source_ref, status, origin)
