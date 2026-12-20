@@ -349,11 +349,14 @@ try {
     && (await r.locator('.fd-subj a[aria-current="page"]').getAttribute('data-subject')) === 'chem');
   await r.click('.fd-subj a[data-subject="phys"]');
   await r.waitForSelector('.fd-subj a[aria-current="page"][data-subject="phys"]');
-  ok('physics shelf: books with a known index (phys1, phys2, phys3-2)', (await r.locator('.fd-tile').evaluateAll(es => es.map(e => e.dataset.book).join())) === 'phys1,phys2,phys3-2'
+  ok('physics shelf: four physics books', (await r.locator('.fd-tile').evaluateAll(es => es.map(e => e.dataset.book).join())) === 'phys1,phys2,phys3-1,phys3-2'
     && (await r.locator('.fd-tile[data-book="phys1"] .badge.warn').innerText()).includes('7'), JSON.stringify([await r.locator('.fd-tile').evaluateAll(es => es.map(e => e.dataset.book)), await r.locator('.fd-tile .fd-tile-sum').allInnerTexts()]));
   await r.click('.fd-tile[data-book="phys1"]');
   await r.waitForSelector('.fd-switch a[aria-current="page"][data-book="phys1"]');
   ok('physics book: chapters and crumbs name physics', (await r.locator('.fd-chap').count()) === 6 && (await r.locator('nav.crumbs, .crumbs').first().innerText()).includes('الفيزياء'));
+  await r.goto(BASE + '#/foundation/book/phys3-1'); await r.waitForSelector('.fd-switch a[aria-current="page"][data-book="phys3-1"]');
+  ok('book with chapter titles only: no invented lessons', (await r.locator('.fd-chap').count()) === 9 && (await r.locator('.fd-les').count()) === 0
+    && (await r.locator('.fd-chap-meta', { hasText: 'عناوين الدروس لم تُدرج بعد' }).count()) === 9 && !/فصول\S*\s*·/.test(await r.locator('.fd-bookhead').innerText()));
   await r.goto(BASE + '#/foundation/phys.intro.measurement'); await r.waitForSelector('.fd-meta');
   ok('physics lesson preview opens', (await r.locator('h1').innerText()).includes('القياس'));
   await r.goto(BASE + '#/foundation'); await r.waitForSelector('.fd-subj');

@@ -126,7 +126,8 @@ test('الفيزياء: المقرر والمفاهيم والربط والدر�
   assert.deepEqual(checkAll(phys), []);
   const ids = [...lessonIndex(phys.curriculum).keys()];
   const count = b => ids.filter(i => i.startsWith(b + ':')).length;
-  assert.deepEqual([count('phys1'), count('phys2'), count('phys3-2')], [18, 13, 19]);
+  assert.deepEqual([count('phys1'), count('phys2'), count('phys3-1'), count('phys3-2')], [18, 13, 0, 19]);
+  assert.equal(phys.curriculum.books.find(b => b.id === 'phys3-1').chapters.length, 9);
   const cids = new Set(phys.concepts.concepts.map(c => c.id));
   assert.ok([...cids].every(id => id.startsWith('phys.')));
   const maps = loadMappings('phys');
