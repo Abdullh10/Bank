@@ -1,0 +1,422 @@
+{
+ "meta": {
+  "subject": 3,
+  "unit": 12,
+  "note": "ربط أسئلة الوحدة 12 بالمفاهيم. السؤال يُعرَّف بـ (topic, number) = موضوعه وترتيبه داخل موضوعه. أول مفهوم هو الأساسي. review: ملاحظة تحتاج قرار المعلم. exclude: سؤال لا يُبنى عليه الإتقان مع السبب."
+ },
+ "items": [
+  {
+   "topic": 1,
+   "number": 1,
+   "concepts": [
+    "phys.thermal.temperature"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 2,
+   "concepts": [
+    "phys.thermal.temperature"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 3,
+   "concepts": [
+    "phys.thermal.temperature"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 4,
+   "concepts": [
+    "phys.thermal.temperature"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 5,
+   "concepts": [
+    "phys.thermal.specific-heat"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 6,
+   "concepts": [
+    "phys.thermal.scales"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 7,
+   "concepts": [
+    "phys.thermal.scales"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 8,
+   "concepts": [
+    "phys.thermal.scales"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 9,
+   "concepts": [
+    "phys.thermal.scales"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 10,
+   "concepts": [
+    "phys.thermal.scales"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 11,
+   "concepts": [
+    "phys.thermal.transfer"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 12,
+   "concepts": [
+    "phys.thermal.transfer"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 13,
+   "concepts": [
+    "phys.thermal.transfer"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 14,
+   "concepts": [
+    "phys.thermal.specific-heat"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 15,
+   "concepts": [
+    "phys.thermal.specific-heat"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 16,
+   "concepts": [
+    "phys.thermal.specific-heat"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 17,
+   "concepts": [
+    "phys.thermal.specific-heat"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 18,
+   "concepts": [
+    "phys.thermal.specific-heat"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 19,
+   "concepts": [
+    "phys.thermal.specific-heat"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 20,
+   "concepts": [
+    "phys.thermal.specific-heat"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 21,
+   "concepts": [
+    "phys.thermal.specific-heat"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 22,
+   "concepts": [
+    "phys.thermal.specific-heat"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 23,
+   "concepts": [
+    "phys.thermal.specific-heat"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 24,
+   "concepts": [
+    "phys.thermal.temperature"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 25,
+   "concepts": [
+    "phys.thermal.scales"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 26,
+   "concepts": [
+    "phys.thermal.transfer"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 27,
+   "concepts": [
+    "phys.thermal.specific-heat"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 28,
+   "concepts": [
+    "phys.thermal.specific-heat"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 29,
+   "concepts": [
+    "phys.thermal.specific-heat"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 30,
+   "concepts": [
+    "phys.thermal.temperature"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 31,
+   "concepts": [
+    "phys.thermal.specific-heat"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 32,
+   "concepts": [
+    "phys.thermal.temperature"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 33,
+   "concepts": [
+    "phys.thermal.scales"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 34,
+   "concepts": [
+    "phys.thermal.specific-heat"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 35,
+   "concepts": [
+    "phys.thermal.specific-heat"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 1,
+   "concepts": [
+    "phys.thermal.state-changes"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 2,
+   "concepts": [
+    "phys.thermal.state-changes"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 3,
+   "concepts": [
+    "phys.thermal.state-changes"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 4,
+   "concepts": [
+    "phys.thermal.state-changes"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 5,
+   "concepts": [
+    "phys.thermal.state-changes"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 6,
+   "concepts": [
+    "phys.thermal.state-changes"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 7,
+   "concepts": [
+    "phys.thermal.first-law"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 8,
+   "concepts": [
+    "phys.thermal.first-law"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 9,
+   "concepts": [
+    "phys.thermal.first-law"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 10,
+   "concepts": [
+    "phys.thermal.second-law"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 11,
+   "concepts": [
+    "phys.thermal.second-law"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 12,
+   "concepts": [
+    "phys.thermal.second-law"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 13,
+   "concepts": [
+    "phys.thermal.second-law"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 14,
+   "concepts": [
+    "phys.thermal.second-law"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 15,
+   "concepts": [
+    "phys.thermal.first-law"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 16,
+   "concepts": [
+    "phys.thermal.state-changes"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 17,
+   "concepts": [
+    "phys.thermal.first-law"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 18,
+   "concepts": [
+    "phys.thermal.first-law"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 19,
+   "concepts": [
+    "phys.thermal.second-law"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 20,
+   "concepts": [
+    "phys.thermal.first-law"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 21,
+   "concepts": [
+    "phys.thermal.first-law"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 22,
+   "concepts": [
+    "phys.thermal.state-changes"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 23,
+   "concepts": [
+    "phys.thermal.first-law"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 24,
+   "concepts": [
+    "phys.thermal.scales"
+   ]
+  }
+ ]
+}

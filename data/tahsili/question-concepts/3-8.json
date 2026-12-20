@@ -1,0 +1,388 @@
+{
+ "meta": {
+  "subject": 3,
+  "unit": 8,
+  "note": "ربط أسئلة الوحدة 8 بالمفاهيم. السؤال يُعرَّف بـ (topic, number) = موضوعه وترتيبه داخل موضوعه. أول مفهوم هو الأساسي. review: ملاحظة تحتاج قرار المعلم. exclude: سؤال لا يُبنى عليه الإتقان مع السبب."
+ },
+ "items": [
+  {
+   "topic": 1,
+   "number": 1,
+   "concepts": [
+    "phys.rotation.angular-linear"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 2,
+   "concepts": [
+    "phys.rotation.angular"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 3,
+   "concepts": [
+    "phys.rotation.angular"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 4,
+   "concepts": [
+    "phys.rotation.angular"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 5,
+   "concepts": [
+    "phys.rotation.angular-linear"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 6,
+   "concepts": [
+    "phys.rotation.angular"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 7,
+   "concepts": [
+    "phys.rotation.angular"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 8,
+   "concepts": [
+    "phys.rotation.angular-linear"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 9,
+   "concepts": [
+    "phys.rotation.angular"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 10,
+   "concepts": [
+    "phys.rotation.angular"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 11,
+   "concepts": [
+    "phys.rotation.angular-linear"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 12,
+   "concepts": [
+    "phys.rotation.angular"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 13,
+   "concepts": [
+    "phys.rotation.angular-linear"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 14,
+   "concepts": [
+    "phys.rotation.angular"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 15,
+   "concepts": [
+    "phys.rotation.angular-linear"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 16,
+   "concepts": [
+    "phys.rotation.angular-linear"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 17,
+   "concepts": [
+    "phys.rotation.angular-linear"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 18,
+   "concepts": [
+    "phys.rotation.angular"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 19,
+   "concepts": [
+    "phys.rotation.angular"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 20,
+   "concepts": [
+    "phys.rotation.angular"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 21,
+   "concepts": [
+    "phys.rotation.angular"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 22,
+   "concepts": [
+    "phys.rotation.angular-linear"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 23,
+   "concepts": [
+    "phys.rotation.angular-linear"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 24,
+   "concepts": [
+    "phys.rotation.angular"
+   ],
+   "review": "عدد الدورات في الثانية يسمى في الفيزياء «التردد» f، أما «التردد الزاوي» فهو ω = 2πf ووحدته rad/s. المفتاح (التردد الزاوي) أقرب البدائل؛ يُستحسن تعديل البديل إلى «التردد» إن لم يكن هذا مصطلح الكتاب."
+  },
+  {
+   "topic": 1,
+   "number": 25,
+   "concepts": [
+    "phys.rotation.angular"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 1,
+   "concepts": [
+    "phys.rotation.torque"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 2,
+   "concepts": [
+    "phys.rotation.torque"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 3,
+   "concepts": [
+    "phys.rotation.torque"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 4,
+   "concepts": [
+    "phys.rotation.torque"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 5,
+   "concepts": [
+    "phys.rotation.rotating-frames"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 6,
+   "concepts": [
+    "phys.rotation.torque"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 7,
+   "concepts": [
+    "phys.rotation.torque"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 8,
+   "concepts": [
+    "phys.rotation.torque"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 9,
+   "concepts": [
+    "phys.rotation.torque"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 10,
+   "concepts": [
+    "phys.rotation.torque"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 11,
+   "concepts": [
+    "phys.rotation.torque"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 12,
+   "concepts": [
+    "phys.rotation.torque"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 13,
+   "concepts": [
+    "phys.rotation.torque"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 14,
+   "concepts": [
+    "phys.rotation.torque"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 15,
+   "concepts": [
+    "phys.rotation.torque"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 16,
+   "concepts": [
+    "phys.rotation.torque"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 17,
+   "concepts": [
+    "phys.rotation.torque"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 1,
+   "concepts": [
+    "phys.rotation.equilibrium"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 2,
+   "concepts": [
+    "phys.rotation.equilibrium"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 3,
+   "concepts": [
+    "phys.rotation.equilibrium"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 4,
+   "concepts": [
+    "phys.rotation.equilibrium"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 5,
+   "concepts": [
+    "phys.rotation.equilibrium"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 6,
+   "concepts": [
+    "phys.rotation.equilibrium"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 7,
+   "concepts": [
+    "phys.rotation.equilibrium"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 8,
+   "concepts": [
+    "phys.rotation.equilibrium"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 9,
+   "concepts": [
+    "phys.rotation.equilibrium"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 10,
+   "concepts": [
+    "phys.rotation.equilibrium"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 11,
+   "concepts": [
+    "phys.rotation.stability"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 12,
+   "concepts": [
+    "phys.rotation.rotating-frames"
+   ]
+  }
+ ]
+}
