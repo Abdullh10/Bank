@@ -1,0 +1,2440 @@
+{
+ "meta": {
+  "source": "تجميعات منصة يلو للرياضيات، وتجميعات منصة أينشتاين الإضافية",
+  "lesson": "حساب المثلثات"
+ },
+ "questions": [
+  {
+   "topic": 1,
+   "year": 2024,
+   "stem": "كم تساوي $3\\pi$ بالدرجات؟",
+   "options": [
+    "$540^\\circ$",
+    "$720^\\circ$",
+    "$180^\\circ$",
+    "$360^\\circ$"
+   ],
+   "correct_index": 0,
+   "explanation": "$3\\pi\\times\\frac{180^\\circ}{\\pi}=540^\\circ$.",
+   "distractor_notes": [
+    "",
+    "هذه $4\\pi$.",
+    "هذه $\\pi$.",
+    "هذه $2\\pi$."
+   ],
+   "thinking_level": "تذكر",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص90 س1"
+  },
+  {
+   "topic": 1,
+   "year": 2023,
+   "stem": "دارت الأرض حول نفسها لمدة 4 ساعات، ما قياس زاوية الدوران بالراديان؟",
+   "options": [
+    "$\\frac{\\pi}{4}$",
+    "$\\frac{\\pi}{3}$",
+    "$3\\pi$",
+    "$4\\pi$"
+   ],
+   "correct_index": 1,
+   "explanation": "الأرض تدور $2\\pi$ في 24 ساعة: $\\frac{4}{24}\\times2\\pi=\\frac{\\pi}{3}$.",
+   "distractor_notes": [
+    "خطأ.",
+    "",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص90 س2"
+  },
+  {
+   "topic": 1,
+   "year": 2025,
+   "stem": "أوجد الزاوية المتممة للزاوية $\\frac{5\\pi}{12}$.",
+   "options": [
+    "$105^\\circ$",
+    "$75^\\circ$",
+    "$15^\\circ$",
+    "$12.5^\\circ$"
+   ],
+   "correct_index": 2,
+   "explanation": "$\\frac{5\\pi}{12}=75^\\circ$، ومتممتها $90^\\circ-75^\\circ=15^\\circ$.",
+   "distractor_notes": [
+    "هذه الزاوية المكملة.",
+    "هذه الزاوية نفسها بالدرجات.",
+    "",
+    "خطأ."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص90 س3"
+  },
+  {
+   "topic": 2,
+   "year": 2021,
+   "stem": "العبارة $\\frac{\\cos\\theta}{\\tan\\theta\\times\\csc\\theta}$ تكافئ ...",
+   "options": [
+    "$\\cos\\theta$",
+    "$\\sin\\theta$",
+    "$\\cos^2\\theta$",
+    "$\\sin^2\\theta$"
+   ],
+   "correct_index": 2,
+   "explanation": "$\\tan\\theta\\csc\\theta=\\frac{\\sin\\theta}{\\cos\\theta}\\cdot\\frac{1}{\\sin\\theta}=\\frac{1}{\\cos\\theta}$، إذن العبارة $\\cos^2\\theta$.",
+   "distractor_notes": [
+    "نسي أن المقام يساوي $\\frac{1}{\\cos\\theta}$.",
+    "خطأ.",
+    "",
+    "خطأ."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص90 س4"
+  },
+  {
+   "topic": 3,
+   "year": 2025,
+   "stem": "مقلوب $\\cos\\theta=\\frac45$ يساوي ..",
+   "options": [
+    "$\\cos\\theta=\\frac54$",
+    "$\\sec\\theta=\\frac54$",
+    "$\\sec\\theta=\\frac45$",
+    "$\\csc\\theta=\\frac54$"
+   ],
+   "correct_index": 1,
+   "explanation": "$\\sec\\theta=\\frac{1}{\\cos\\theta}=\\frac54$.",
+   "distractor_notes": [
+    "المقلوب دالة أخرى هي القاطع.",
+    "",
+    "لم يقلب القيمة.",
+    "القاطع تمام مقلوب الجيب."
+   ],
+   "thinking_level": "تذكر",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص90 س5"
+  },
+  {
+   "topic": 3,
+   "year": 2024,
+   "stem": "إذا كان $\\sin x=\\frac{\\sqrt3}{2}$، فما قيمة $\\csc x$؟",
+   "options": [
+    "$\\sqrt3$",
+    "$\\frac{\\sqrt3}{2}$",
+    "$\\frac{1}{\\sqrt3}$",
+    "$\\frac{2}{\\sqrt3}$"
+   ],
+   "correct_index": 3,
+   "explanation": "$\\csc x=\\frac{1}{\\sin x}=\\frac{2}{\\sqrt3}$.",
+   "distractor_notes": [
+    "خطأ.",
+    "هذه قيمة الجيب نفسه.",
+    "خطأ.",
+    ""
+   ],
+   "thinking_level": "تذكر",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص90 س6"
+  },
+  {
+   "topic": 3,
+   "year": 2024,
+   "stem": "في الشكل، أوجد مساحة المستطيل إذا علمت أن $\\sin\\theta=\\frac35$ وطول قطره 5.",
+   "options": [
+    "$12$",
+    "$6$",
+    "$20$",
+    "$18$"
+   ],
+   "correct_index": 0,
+   "explanation": "الارتفاع $5\\times\\frac35=3$ والقاعدة $4$، فالمساحة $3\\times4=12$.",
+   "distractor_notes": [
+    "",
+    "هذه مساحة المثلث.",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص90 س7",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y90-q7.png",
+     "alt": "مستطيل مرسوم فيه قطر يصنع زاوية θ مع القاعدة"
+    }
+   ]
+  },
+  {
+   "topic": 4,
+   "year": 2025,
+   "stem": "المقدار $\\frac{\\sin\\theta}{\\tan\\theta}$ موجبًا في الربعين ..",
+   "options": [
+    "الأول والثاني",
+    "الثاني والثالث",
+    "الثالث والرابع",
+    "الأول والرابع"
+   ],
+   "correct_index": 3,
+   "explanation": "$\\frac{\\sin\\theta}{\\tan\\theta}=\\cos\\theta$، وهو موجب في الربعين الأول والرابع.",
+   "distractor_notes": [
+    "هذان ربعا الجيب الموجب.",
+    "جيب التمام سالب فيهما.",
+    "خطأ.",
+    ""
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص90 س8"
+  },
+  {
+   "topic": 3,
+   "year": 2025,
+   "stem": "إذا كان $\\cos x=\\frac34$، ما قيمة $\\sec x$ في الربع الأول؟",
+   "options": [
+    "$\\frac43$",
+    "$-\\frac43$",
+    "$4$",
+    "$-\\frac34$"
+   ],
+   "correct_index": 0,
+   "explanation": "$\\sec x=\\frac{1}{\\cos x}=\\frac43$.",
+   "distractor_notes": [
+    "",
+    "القاطع موجب في الربع الأول.",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص90 س9"
+  },
+  {
+   "topic": 3,
+   "year": 2023,
+   "stem": "إذا كانت قيمة $\\tan\\theta=\\frac34$ فما قيمة $\\sin\\theta$ في الربع الأول؟",
+   "options": [
+    "$\\frac35$",
+    "$\\frac53$",
+    "$\\frac34$",
+    "$\\frac43$"
+   ],
+   "correct_index": 0,
+   "explanation": "المقابل 3 والمجاور 4 فالوتر 5: $\\sin\\theta=\\frac35$.",
+   "distractor_notes": [
+    "",
+    "هذه قيمة $\\csc\\theta$.",
+    "هذه قيمة الظل.",
+    "هذه قيمة $\\cot\\theta$."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص90 س11"
+  },
+  {
+   "topic": 3,
+   "year": 2023,
+   "stem": "إذا كانت $\\cos\\theta=\\frac13$ و $270^\\circ<\\theta<360^\\circ$ فما القيمة الدقيقة لـ $\\sin\\theta$؟",
+   "options": [
+    "$-\\frac89$",
+    "$-\\frac{2\\sqrt2}{3}$",
+    "$\\frac{\\sqrt2}{3}$",
+    "$\\frac{2\\sqrt2}{3}$"
+   ],
+   "correct_index": 1,
+   "explanation": "$\\sin\\theta=-\\sqrt{1-\\frac19}=-\\frac{2\\sqrt2}{3}$.",
+   "distractor_notes": [
+    "نسي الجذر.",
+    "",
+    "خطأ.",
+    "الجيب سالب في الربع الرابع."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص90 س12"
+  },
+  {
+   "topic": 3,
+   "year": 2023,
+   "stem": "إذا كانت قيمة $\\sin x=-\\frac13$ و $270^\\circ<x<360^\\circ$ فما القيمة الدقيقة لـ $\\cos x$؟",
+   "options": [
+    "$\\frac{2\\sqrt2}{3}$",
+    "$\\frac89$",
+    "$-\\frac{\\sqrt2}{3}$",
+    "$-\\frac{2\\sqrt2}{3}$"
+   ],
+   "correct_index": 0,
+   "explanation": "$\\cos x=\\sqrt{1-\\frac19}=\\frac{2\\sqrt2}{3}$.",
+   "distractor_notes": [
+    "",
+    "نسي الجذر.",
+    "خطأ.",
+    "جيب التمام موجب في الربع الرابع."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص90 س13"
+  },
+  {
+   "topic": 3,
+   "year": 2024,
+   "stem": "إذا كانت $\\cos\\theta=\\frac27$ و $270^\\circ<\\theta<360^\\circ$ فأوجد $\\tan\\theta$.",
+   "options": [
+    "$\\frac{3\\sqrt5}{2}$",
+    "$-\\frac{3\\sqrt5}{2}$",
+    "$\\frac27$",
+    "$-\\frac27$"
+   ],
+   "correct_index": 1,
+   "explanation": "$\\sin\\theta=-\\frac{\\sqrt{45}}{7}=-\\frac{3\\sqrt5}{7}$، إذن $\\tan\\theta=\\frac{-3\\sqrt5/7}{2/7}=-\\frac{3\\sqrt5}{2}$.",
+   "distractor_notes": [
+    "الظل سالب في الربع الرابع.",
+    "",
+    "هذه قيمة جيب التمام.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص90 س14"
+  },
+  {
+   "topic": 3,
+   "year": 2021,
+   "stem": "إذا كانت قيمة $\\tan\\theta=\\frac{12}{8}$ فما قيمة $\\sin\\theta$ في الربع الأول:",
+   "options": [
+    "$\\frac{12}{15}$",
+    "$\\frac{3\\sqrt{13}}{13}$",
+    "$\\frac{1}{\\sqrt{13}}$",
+    "$\\frac{15}{12}$"
+   ],
+   "correct_index": 1,
+   "explanation": "$\\tan\\theta=\\frac32$ فالوتر $\\sqrt{13}$ و $\\sin\\theta=\\frac{3}{\\sqrt{13}}=\\frac{3\\sqrt{13}}{13}$.",
+   "distractor_notes": [
+    "خطأ في حساب الوتر.",
+    "",
+    "خطأ.",
+    "أكبر من 1."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص90 س15"
+  },
+  {
+   "topic": 5,
+   "year": 2024,
+   "stem": "إذا كان ضلع الانتهاء للزاوية في الوضع القياسي يمر بالنقطة $(-1,1)$ فإن الزاوية تكون...",
+   "options": [
+    "منفرجة",
+    "قائمة",
+    "حادة",
+    "عمودية"
+   ],
+   "correct_index": 0,
+   "explanation": "النقطة في الربع الثاني، فالزاوية $135^\\circ$ منفرجة.",
+   "distractor_notes": [
+    "",
+    "الزاوية القائمة ضلع انتهائها على محور $y$.",
+    "النقطة في الربع الثاني.",
+    "خطأ."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص90 س16"
+  },
+  {
+   "topic": 5,
+   "year": 2024,
+   "stem": "في الشكل $\\sec\\theta$ تساوي ..",
+   "options": [
+    "$-\\frac54$",
+    "$-\\frac45$",
+    "$-\\frac53$",
+    "$-\\frac35$"
+   ],
+   "correct_index": 0,
+   "explanation": "$r=\\sqrt{64+36}=10$، و $\\sec\\theta=\\frac{r}{x}=\\frac{10}{-8}=-\\frac54$.",
+   "distractor_notes": [
+    "",
+    "هذه قيمة جيب التمام.",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص91 س17",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y91-q17.png",
+     "alt": "ضلع انتهاء الزاوية θ يمر بالنقطة (−8, 6)"
+    }
+   ]
+  },
+  {
+   "topic": 6,
+   "year": 2025,
+   "stem": "ما قيمة $\\cot30^\\circ$؟",
+   "options": [
+    "$\\frac{\\sqrt3}{3}$",
+    "$3$",
+    "$\\frac{1}{\\sqrt3}$",
+    "$\\sqrt3$"
+   ],
+   "correct_index": 3,
+   "explanation": "$\\cot30^\\circ=\\frac{1}{\\tan30^\\circ}=\\sqrt3$.",
+   "distractor_notes": [
+    "هذه قيمة $\\tan30^\\circ$.",
+    "خطأ.",
+    "هذه قيمة $\\tan30^\\circ$.",
+    ""
+   ],
+   "thinking_level": "تذكر",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص91 س18"
+  },
+  {
+   "topic": 6,
+   "year": 2020,
+   "stem": "أي التالي يُعد مثالًا مضادًا للعلاقة $\\sin\\theta+\\cos\\theta=1$",
+   "options": [
+    "$0^\\circ$",
+    "$90^\\circ$",
+    "$180^\\circ$",
+    "$360^\\circ$"
+   ],
+   "correct_index": 2,
+   "explanation": "$\\sin180^\\circ+\\cos180^\\circ=0-1=-1\\neq1$.",
+   "distractor_notes": [
+    "تحقق العلاقة.",
+    "تحقق العلاقة.",
+    "",
+    "تحقق العلاقة."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص91 س19"
+  },
+  {
+   "topic": 6,
+   "year": 2025,
+   "stem": "ما القيمة الدقيقة للعبارة: $\\tan45^\\circ(1-\\tan\\theta)+\\tan45^\\circ(1+\\tan\\theta)$",
+   "options": [
+    "$-2$",
+    "$-1$",
+    "$2$",
+    "$1$"
+   ],
+   "correct_index": 2,
+   "explanation": "$\\tan45^\\circ=1$، فالعبارة $1-\\tan\\theta+1+\\tan\\theta=2$.",
+   "distractor_notes": [
+    "خطأ في الإشارة.",
+    "خطأ.",
+    "",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص91 س20"
+  },
+  {
+   "topic": 7,
+   "year": 2024,
+   "stem": "في الشكل التالي، XZ تساوي:",
+   "options": [
+    "$4$",
+    "$5$",
+    "$6$",
+    "$7$"
+   ],
+   "correct_index": 0,
+   "explanation": "$XZ=8\\sin30^\\circ=4$.",
+   "distractor_notes": [
+    "",
+    "خطأ.",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص91 س21",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y91-q21.png",
+     "alt": "مثلث قائم في Z، وتره XY = 8 والزاوية Y = 30°"
+    }
+   ]
+  },
+  {
+   "topic": 7,
+   "year": 2023,
+   "stem": "احسب قيمة الوتر في الشكل المجاور.",
+   "options": [
+    "$150$",
+    "$170$",
+    "$180$",
+    "$200$"
+   ],
+   "correct_index": 3,
+   "explanation": "الوتر $=\\frac{100}{\\sin30^\\circ}=200$.",
+   "distractor_notes": [
+    "خطأ.",
+    "خطأ.",
+    "خطأ.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص91 س22",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y91-q22.png",
+     "alt": "مثلث قائم ساقاه 100√3 و 100، وزاوية 30°"
+    }
+   ]
+  },
+  {
+   "topic": 7,
+   "year": 2025,
+   "stem": "أوجد قيمة $\\theta$؟",
+   "options": [
+    "$2\\pi$",
+    "$\\frac{\\pi}{2}$",
+    "$\\frac{\\pi}{4}$",
+    "$\\sqrt2\\,\\pi$"
+   ],
+   "correct_index": 2,
+   "explanation": "$\\cos\\theta=\\frac{1}{\\sqrt2}$ إذن $\\theta=\\frac{\\pi}{4}$.",
+   "distractor_notes": [
+    "خطأ.",
+    "هذه الزاوية القائمة.",
+    "",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص91 س23",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y91-q23.png",
+     "alt": "مثلث قائم فيه الضلع المجاور للزاوية θ طوله 1 والوتر √2"
+    }
+   ]
+  },
+  {
+   "topic": 7,
+   "year": 2025,
+   "stem": "في الشكل التالي ما قيمة $b$؟",
+   "options": [
+    "$2a$",
+    "$a\\times b$",
+    "$\\sqrt a$",
+    "$a\\sqrt3$"
+   ],
+   "correct_index": 3,
+   "explanation": "$\\tan30^\\circ=\\frac ab$ إذن $b=\\frac{a}{\\tan30^\\circ}=a\\sqrt3$.",
+   "distractor_notes": [
+    "هذا طول الوتر.",
+    "خطأ.",
+    "خطأ.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص91 س24",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y91-q24.png",
+     "alt": "مثلث قائم ساقاه a (رأسي) و b (أفقي)، والزاوية المقابلة للضلع a قياسها 30°"
+    }
+   ]
+  },
+  {
+   "topic": 7,
+   "year": 2025,
+   "stem": "ما طول $\\overline{AD}$ في الشكل؟",
+   "options": [
+    "$4$",
+    "$4\\sqrt3$",
+    "$8$",
+    "$8\\sqrt3$"
+   ],
+   "correct_index": 1,
+   "explanation": "$\\tan30^\\circ=\\frac{BD}{AD}$ إذن $AD=\\frac{4}{1/\\sqrt3}=4\\sqrt3$.",
+   "distractor_notes": [
+    "خطأ.",
+    "",
+    "هذا طول AB.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص91 س25",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y91-q25.png",
+     "alt": "مثلث ABC فيه AD عمودي على BC، BD = 4، والزاوية BAD = 30°، والزاوية C = 60°"
+    }
+   ]
+  },
+  {
+   "topic": 8,
+   "year": 2021,
+   "stem": "قياس الزاوية $\\sin^{-1}\\left(\\frac{5\\sqrt3}{10}\\right)$ يساوي ..",
+   "options": [
+    "$20^\\circ$",
+    "$45^\\circ$",
+    "$60^\\circ$",
+    "$90^\\circ$"
+   ],
+   "correct_index": 2,
+   "explanation": "$\\frac{5\\sqrt3}{10}=\\frac{\\sqrt3}{2}$ إذن الزاوية $60^\\circ$.",
+   "distractor_notes": [
+    "خطأ.",
+    "خطأ.",
+    "",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص91 س26"
+  },
+  {
+   "topic": 8,
+   "year": 2025,
+   "stem": "إذا كان $\\sin^{-1}(\\cos x)=\\frac{\\pi}{6}$ فما قيمة $x$؟",
+   "options": [
+    "$\\frac{\\pi}{6}$",
+    "$\\frac12$",
+    "$\\frac{\\pi}{3}$",
+    "$\\frac{\\sqrt3}{3}$"
+   ],
+   "correct_index": 2,
+   "explanation": "$\\cos x=\\sin\\frac{\\pi}{6}=\\frac12$ إذن $x=\\frac{\\pi}{3}$.",
+   "distractor_notes": [
+    "خطأ.",
+    "هذه قيمة $\\cos x$.",
+    "",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص91 س27"
+  },
+  {
+   "topic": 8,
+   "year": 2021,
+   "stem": "إذا كان $\\cos\\theta=\\frac12$، علمًا أن $0^\\circ\\le\\theta\\le180^\\circ$، فإن $\\theta$ تساوي...",
+   "options": [
+    "$30^\\circ$",
+    "$60^\\circ$",
+    "$90^\\circ$",
+    "$180^\\circ$"
+   ],
+   "correct_index": 1,
+   "explanation": "$\\theta=\\cos^{-1}\\frac12=60^\\circ$.",
+   "distractor_notes": [
+    "خطأ.",
+    "",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص91 س28"
+  },
+  {
+   "topic": 8,
+   "year": 2022,
+   "stem": "إذا كان $\\sin^{-1}(\\cos\\theta)=\\frac{\\pi}{3}$ وكانت $0\\le\\theta\\le\\frac{\\pi}{2}$ فإن $\\theta$ تساوي:",
+   "options": [
+    "$\\frac{\\pi}{3}$",
+    "$\\frac{\\pi}{6}$",
+    "$\\frac{\\pi}{4}$",
+    "$\\frac{5\\pi}{4}$"
+   ],
+   "correct_index": 1,
+   "explanation": "$\\cos\\theta=\\sin\\frac{\\pi}{3}=\\frac{\\sqrt3}{2}$ إذن $\\theta=\\frac{\\pi}{6}$.",
+   "distractor_notes": [
+    "خطأ.",
+    "",
+    "خطأ.",
+    "خارج الفترة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص91 س29"
+  },
+  {
+   "topic": 9,
+   "year": 2023,
+   "stem": "$\\cos135^\\circ$ يساوي ...",
+   "options": [
+    "$\\sqrt2$",
+    "$-\\frac{\\sqrt2}{2}$",
+    "$\\frac{\\sqrt2}{2}$",
+    "$-\\sqrt2$"
+   ],
+   "correct_index": 1,
+   "explanation": "الزاوية المرجعية $45^\\circ$ وجيب التمام سالب في الربع الثاني: $-\\frac{\\sqrt2}{2}$.",
+   "distractor_notes": [
+    "خطأ.",
+    "",
+    "جيب التمام سالب في الربع الثاني.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص91 س30"
+  },
+  {
+   "topic": 9,
+   "year": 2025,
+   "stem": "ما الزاوية المرجعية لـ $480^\\circ$؟",
+   "options": [
+    "$60^\\circ$",
+    "$90^\\circ$",
+    "$120^\\circ$",
+    "$180^\\circ$"
+   ],
+   "correct_index": 0,
+   "explanation": "$480^\\circ-360^\\circ=120^\\circ$، وزاويتها المرجعية $180^\\circ-120^\\circ=60^\\circ$.",
+   "distractor_notes": [
+    "",
+    "خطأ.",
+    "هذه الزاوية المشتركة في ضلع الانتهاء.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص91 س31"
+  },
+  {
+   "topic": 9,
+   "year": 2025,
+   "stem": "ما قيمة $\\sin240^\\circ$؟",
+   "options": [
+    "$-\\frac{\\sqrt3}{2}$",
+    "$\\frac{\\sqrt2}{2}$",
+    "$\\sqrt2$",
+    "$\\frac12$"
+   ],
+   "correct_index": 0,
+   "explanation": "الزاوية المرجعية $60^\\circ$ والجيب سالب في الربع الثالث: $-\\frac{\\sqrt3}{2}$.",
+   "distractor_notes": [
+    "",
+    "خطأ.",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص91 س32"
+  },
+  {
+   "topic": 9,
+   "year": 2025,
+   "stem": "ما القيمة الدقيقة لـ $\\cos420^\\circ$؟",
+   "options": [
+    "$\\frac{\\sqrt3}{2}$",
+    "$\\frac12$",
+    "$-\\frac12$",
+    "$-\\frac{\\sqrt3}{2}$"
+   ],
+   "correct_index": 1,
+   "explanation": "$\\cos420^\\circ=\\cos60^\\circ=\\frac12$.",
+   "distractor_notes": [
+    "هذه قيمة الجيب.",
+    "",
+    "خطأ في الإشارة.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص91 س33"
+  },
+  {
+   "topic": 9,
+   "year": 2025,
+   "stem": "$\\sin(-300^\\circ)=\\cdots$",
+   "options": [
+    "$\\frac{\\sqrt3}{2}$",
+    "$\\frac12$",
+    "$1$",
+    "$0$"
+   ],
+   "correct_index": 0,
+   "explanation": "$-300^\\circ+360^\\circ=60^\\circ$، إذن $\\sin60^\\circ=\\frac{\\sqrt3}{2}$.",
+   "distractor_notes": [
+    "",
+    "هذه قيمة جيب التمام.",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص92 س34"
+  },
+  {
+   "topic": 9,
+   "year": 2025,
+   "stem": "المقدار $\\sin480^\\circ$ يساوي...",
+   "options": [
+    "$\\frac{\\sqrt3}{2}$",
+    "$-\\frac{\\sqrt3}{2}$",
+    "$\\frac12$",
+    "$-\\frac12$"
+   ],
+   "correct_index": 0,
+   "explanation": "$\\sin480^\\circ=\\sin120^\\circ=\\frac{\\sqrt3}{2}$.",
+   "distractor_notes": [
+    "",
+    "الجيب موجب في الربع الثاني.",
+    "خطأ.",
+    "هذه قيمة $\\cos480^\\circ$."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص92 س35"
+  },
+  {
+   "topic": 9,
+   "year": 2025,
+   "stem": "ما القيمة الدقيقة لـ $\\cos480^\\circ$؟",
+   "options": [
+    "$\\frac{\\sqrt2}{2}$",
+    "$-\\frac12$",
+    "$\\frac12$",
+    "$-\\frac{\\sqrt2}{2}$"
+   ],
+   "correct_index": 1,
+   "explanation": "$\\cos480^\\circ=\\cos120^\\circ=-\\frac12$.",
+   "distractor_notes": [
+    "خطأ.",
+    "",
+    "جيب التمام سالب في الربع الثاني.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص92 س36"
+  },
+  {
+   "topic": 9,
+   "year": 2025,
+   "stem": "أوجد قيمة $\\sin840^\\circ$.",
+   "options": [
+    "$\\frac{\\sqrt3}{2}$",
+    "$-\\frac{\\sqrt3}{2}$",
+    "$\\frac{\\sqrt2}{3}$",
+    "$\\frac12$"
+   ],
+   "correct_index": 0,
+   "explanation": "$840^\\circ-720^\\circ=120^\\circ$، إذن $\\sin120^\\circ=\\frac{\\sqrt3}{2}$.",
+   "distractor_notes": [
+    "",
+    "الجيب موجب في الربع الثاني.",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص92 س37"
+  },
+  {
+   "topic": 10,
+   "year": 2024,
+   "stem": "ABC مثلث فيه $AB=3cm$ و $BC=4cm$، وقياس الزاوية بينهما $30^\\circ$، ما مساحته؟",
+   "options": [
+    "$12$",
+    "$6$",
+    "$4$",
+    "$3$"
+   ],
+   "correct_index": 3,
+   "explanation": "$\\frac12\\times3\\times4\\times\\sin30^\\circ=3$.",
+   "distractor_notes": [
+    "نسي ضرب النصف والجيب.",
+    "نسي ضرب الجيب.",
+    "خطأ.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص92 س38"
+  },
+  {
+   "topic": 10,
+   "year": 2023,
+   "stem": "من الشكل، ما مساحة المثلث $ABC$؟",
+   "options": [
+    "$40$",
+    "$80$",
+    "$160$",
+    "$320$"
+   ],
+   "correct_index": 1,
+   "explanation": "$\\frac12\\times16\\times20\\times\\sin30^\\circ=80$.",
+   "distractor_notes": [
+    "خطأ.",
+    "",
+    "نسي ضرب الجيب.",
+    "نسي ضرب النصف والجيب."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص92 س39",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y92-q39.png",
+     "alt": "مثلث ABC فيه AC = 16 cm و AB = 20 cm والزاوية A = 30°"
+    }
+   ]
+  },
+  {
+   "topic": 10,
+   "year": 2023,
+   "stem": "إذا كانت مساحة المثلث في الشكل تساوي $27cm^2$ و $AB=6cm$ فما قيمة $\\tan\\theta$؟",
+   "options": [
+    "$\\frac23$",
+    "$\\frac34$",
+    "$\\frac43$",
+    "$\\frac32$"
+   ],
+   "correct_index": 0,
+   "explanation": "$\\frac12\\times6\\times BC=27$ إذن $BC=9$، و $\\tan\\theta=\\frac69=\\frac23$.",
+   "distractor_notes": [
+    "",
+    "خطأ.",
+    "خطأ.",
+    "هذه قيمة $\\cot\\theta$."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص92 س40",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y92-q40.png",
+     "alt": "مثلث قائم في B، AB = 6، والزاوية θ عند C"
+    }
+   ]
+  },
+  {
+   "topic": 10,
+   "year": 2025,
+   "stem": "من الشكل التالي أوجد مساحة المثلث.",
+   "options": [
+    "$120$",
+    "$120\\sqrt2$",
+    "$30\\sqrt2$",
+    "$30$"
+   ],
+   "correct_index": 2,
+   "explanation": "$\\frac12\\times10\\times12\\times\\sin135^\\circ=60\\times\\frac{\\sqrt2}{2}=30\\sqrt2$.",
+   "distractor_notes": [
+    "نسي ضرب النصف والجيب.",
+    "خطأ.",
+    "",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص92 س41",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y92-q41.png",
+     "alt": "مثلث ضلعاه 10 و 12 والزاوية بينهما 135°"
+    }
+   ]
+  },
+  {
+   "topic": 10,
+   "year": 2025,
+   "stem": "من الشكل أوجد مساحة المثلث.",
+   "options": [
+    "$6$",
+    "$12$",
+    "$24$",
+    "$48$"
+   ],
+   "correct_index": 2,
+   "explanation": "$\\frac12\\times8\\times12\\times\\sin30^\\circ=24$.",
+   "distractor_notes": [
+    "خطأ.",
+    "خطأ.",
+    "",
+    "نسي ضرب النصف."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص92 س42",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y92-q42.png",
+     "alt": "مثلث ضلعاه 8 و 12 والزاوية بينهما 30°"
+    }
+   ]
+  },
+  {
+   "topic": 11,
+   "year": 2023,
+   "stem": "ما طول $\\overline{AC}$ في الشكل؟",
+   "options": [
+    "$4$",
+    "$8$",
+    "$9$",
+    "$8\\sqrt2$"
+   ],
+   "correct_index": 3,
+   "explanation": "بقانون الجيوب: $\\frac{AC}{\\sin45^\\circ}=\\frac{8}{\\sin30^\\circ}$ إذن $AC=16\\times\\frac{\\sqrt2}{2}=8\\sqrt2$.",
+   "distractor_notes": [
+    "خطأ.",
+    "خطأ.",
+    "خطأ.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص92 س43",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y92-q43.png",
+     "alt": "مثلث ABC فيه BC = 8 والزاوية A = 30° والزاوية B = 45°"
+    }
+   ]
+  },
+  {
+   "topic": 12,
+   "year": 2025,
+   "stem": "أوجد طول الضلع الثالث AC.",
+   "options": [
+    "$3.6$",
+    "$5$",
+    "$25$",
+    "$7$"
+   ],
+   "correct_index": 0,
+   "explanation": "$AC^2=16+9-2\\times4\\times3\\times\\frac12=13$، إذن $AC=\\sqrt{13}\\approx3.6$.",
+   "distractor_notes": [
+    "",
+    "هذا الوتر لو كانت الزاوية قائمة.",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص92 س44",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y92-q44.png",
+     "alt": "مثلث ABC فيه AB = 4 و BC = 3 والزاوية B = 60°"
+    }
+   ]
+  },
+  {
+   "topic": 13,
+   "year": 2025,
+   "stem": "ما الدالة الممثلة في الشكل المجاور؟",
+   "options": [
+    "$y=4\\cos\\theta$",
+    "$y=4\\sin\\theta$",
+    "$y=2\\sin\\theta$",
+    "$y=2\\cos\\theta$"
+   ],
+   "correct_index": 2,
+   "explanation": "المنحنى يبدأ من الأصل وسعته 2، فهو دالة جيب: $y=2\\sin\\theta$.",
+   "distractor_notes": [
+    "السعة 2 والمنحنى يمر بالأصل.",
+    "السعة 2 لا 4.",
+    "",
+    "جيب التمام لا يمر بنقطة الأصل."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص92 س45",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y92-q45.png",
+     "alt": "منحنى جيبي يمر بنقطة الأصل متزايدًا، قيمته العظمى 2 والصغرى −2"
+    }
+   ]
+  },
+  {
+   "topic": 1,
+   "year": null,
+   "stem": "الزاوية $\\frac{3\\pi}{2}$ rad بالقياس الستيني تساوي ...",
+   "options": [
+    "$90^\\circ$",
+    "$180^\\circ$",
+    "$270^\\circ$",
+    "$360^\\circ$"
+   ],
+   "correct_index": 2,
+   "explanation": "$\\frac{3\\pi}{2}\\times\\frac{180^\\circ}{\\pi}=270^\\circ$.",
+   "distractor_notes": [
+    "هذه $\\frac{\\pi}{2}$.",
+    "هذه $\\pi$.",
+    "",
+    "هذه $2\\pi$."
+   ],
+   "thinking_level": "تذكر",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص93 س46"
+  },
+  {
+   "topic": 1,
+   "year": null,
+   "stem": "إذا دارت الكرة الأرضية دورة كاملة فما قياس زاوية الدوران بالراديان؟",
+   "options": [
+    "$\\frac{\\pi}{2}$",
+    "$\\pi$",
+    "$\\frac{3\\pi}{2}$",
+    "$2\\pi$"
+   ],
+   "correct_index": 3,
+   "explanation": "الدورة الكاملة $360^\\circ=2\\pi$.",
+   "distractor_notes": [
+    "هذا ربع دورة.",
+    "هذا نصف دورة.",
+    "هذه ثلاثة أرباع دورة.",
+    ""
+   ],
+   "thinking_level": "تذكر",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص93 س47"
+  },
+  {
+   "topic": 1,
+   "year": null,
+   "stem": "إذا دارت الأرض حول نفسها لمدة 6 ساعات، فما قياس زاوية الدوران بالراديان؟",
+   "options": [
+    "$\\frac{\\pi}{4}$",
+    "$\\frac{\\pi}{2}$",
+    "$\\frac{\\pi}{8}$",
+    "$2\\pi$"
+   ],
+   "correct_index": 1,
+   "explanation": "$\\frac{6}{24}\\times2\\pi=\\frac{\\pi}{2}$.",
+   "distractor_notes": [
+    "هذا لمدة 3 ساعات.",
+    "",
+    "خطأ.",
+    "هذا لمدة 24 ساعة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص93 س48"
+  },
+  {
+   "topic": 1,
+   "year": null,
+   "stem": "$\\frac54\\pi$ بالدرجات تساوي:",
+   "options": [
+    "$135^\\circ$",
+    "$225^\\circ$",
+    "$320^\\circ$",
+    "$345^\\circ$"
+   ],
+   "correct_index": 1,
+   "explanation": "$\\frac54\\times180^\\circ=225^\\circ$.",
+   "distractor_notes": [
+    "هذه $\\frac34\\pi$.",
+    "",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تذكر",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص93 س49"
+  },
+  {
+   "topic": 2,
+   "year": null,
+   "stem": "العبارة $\\sin\\theta\\times\\frac{\\cos\\theta}{\\sin\\theta}$ تكافئ ...",
+   "options": [
+    "$\\sin\\theta$",
+    "$\\sec\\theta$",
+    "$\\cos\\theta$",
+    "$\\csc\\theta$"
+   ],
+   "correct_index": 2,
+   "explanation": "يُختصر $\\sin\\theta$ فيبقى $\\cos\\theta$.",
+   "distractor_notes": [
+    "خطأ.",
+    "خطأ.",
+    "",
+    "خطأ."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص93 س50"
+  },
+  {
+   "topic": 2,
+   "year": null,
+   "stem": "العبارة $\\frac{\\frac{\\cos\\theta}{\\sin\\theta}\\times\\tan\\theta}{\\cot\\theta}$ تكافئ ..",
+   "options": [
+    "$\\tan\\theta$",
+    "$\\csc\\theta$",
+    "$\\cot\\theta$",
+    "$\\sin\\theta\\times\\cos\\theta$"
+   ],
+   "correct_index": 0,
+   "explanation": "$\\frac{\\cos\\theta}{\\sin\\theta}\\times\\tan\\theta=1$، فالعبارة $\\frac{1}{\\cot\\theta}=\\tan\\theta$.",
+   "distractor_notes": [
+    "",
+    "خطأ.",
+    "هذا مقلوب الناتج.",
+    "خطأ."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص93 س51"
+  },
+  {
+   "topic": 3,
+   "year": null,
+   "stem": "إذا كان $\\sec\\theta=\\frac{13}{12}$ فإن $\\sin\\theta=\\cdots$",
+   "options": [
+    "$\\frac{5}{13}$",
+    "$\\frac{13}{5}$",
+    "$\\frac{12}{5}$",
+    "$\\frac{5}{12}$"
+   ],
+   "correct_index": 0,
+   "explanation": "$\\cos\\theta=\\frac{12}{13}$ فالمقابل 5: $\\sin\\theta=\\frac{5}{13}$.",
+   "distractor_notes": [
+    "",
+    "هذه قيمة $\\csc\\theta$.",
+    "هذه قيمة $\\cot\\theta$.",
+    "هذه قيمة $\\tan\\theta$."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص93 س53"
+  },
+  {
+   "topic": 3,
+   "year": null,
+   "stem": "إذا كان $\\sin\\theta=\\frac35$ و $\\cos\\theta=\\frac45$ فإن $\\tan\\theta$",
+   "options": [
+    "$\\frac43$",
+    "$\\frac34$",
+    "$\\frac75$",
+    "$\\frac15$"
+   ],
+   "correct_index": 1,
+   "explanation": "$\\tan\\theta=\\frac{\\sin\\theta}{\\cos\\theta}=\\frac34$.",
+   "distractor_notes": [
+    "هذه قيمة $\\cot\\theta$.",
+    "",
+    "هذا مجموع القيمتين.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص93 س54"
+  },
+  {
+   "topic": 3,
+   "year": null,
+   "stem": "ABC مثلث قائم الزاوية في C، $\\sin A=\\frac45$ فإن $\\cos A=$",
+   "options": [
+    "$\\frac35$",
+    "$-\\frac35$",
+    "$\\frac45$",
+    "$-\\frac45$"
+   ],
+   "correct_index": 0,
+   "explanation": "$\\cos A=\\sqrt{1-\\frac{16}{25}}=\\frac35$.",
+   "distractor_notes": [
+    "",
+    "الزاوية حادة.",
+    "هذه قيمة الجيب.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص93 س55"
+  },
+  {
+   "topic": 3,
+   "year": null,
+   "stem": "إذا كانت $\\theta$ زاوية حادة و $\\tan\\theta$ تساوي $\\frac35$ فإن $\\cos\\theta$ تساوي:",
+   "options": [
+    "$\\frac{5}{\\sqrt{34}}$",
+    "$\\frac53$",
+    "$\\frac{5}{34}$",
+    "$\\frac{\\sqrt{34}}{3}$"
+   ],
+   "correct_index": 0,
+   "explanation": "المقابل 3 والمجاور 5 فالوتر $\\sqrt{34}$: $\\cos\\theta=\\frac{5}{\\sqrt{34}}$.",
+   "distractor_notes": [
+    "",
+    "هذه قيمة $\\cot\\theta$.",
+    "نسي الجذر.",
+    "هذه قيمة $\\csc\\theta$."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص93 س56"
+  },
+  {
+   "topic": 3,
+   "year": null,
+   "stem": "مقلوب $\\sec(x)=\\frac54$ هو؟",
+   "options": [
+    "$\\cos(x)=\\frac45$",
+    "$\\sec(x)=\\frac54$",
+    "$\\cos(x)=\\frac54$",
+    "$\\sec(x)=\\frac45$"
+   ],
+   "correct_index": 0,
+   "explanation": "$\\cos x=\\frac{1}{\\sec x}=\\frac45$.",
+   "distractor_notes": [
+    "",
+    "هذه القيمة نفسها.",
+    "لم يقلب القيمة.",
+    "خطأ."
+   ],
+   "thinking_level": "تذكر",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص93 س57"
+  },
+  {
+   "topic": 3,
+   "year": null,
+   "stem": "إذا كان $\\csc\\theta=2$، فإن $\\tan\\theta$ تساوي...",
+   "options": [
+    "$\\frac{\\sqrt3}{3}$",
+    "$\\sqrt3$",
+    "$1$",
+    "$\\frac{\\sqrt2}{2}$"
+   ],
+   "correct_index": 0,
+   "explanation": "$\\sin\\theta=\\frac12$ إذن $\\theta=30^\\circ$ و $\\tan30^\\circ=\\frac{\\sqrt3}{3}$.",
+   "distractor_notes": [
+    "",
+    "هذه قيمة $\\cot\\theta$.",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص93 س58"
+  },
+  {
+   "topic": 3,
+   "year": null,
+   "stem": "من الشكل المجاور، $\\sec\\theta-\\tan\\theta$ تساوي...",
+   "options": [
+    "$\\frac34$",
+    "$\\frac12$",
+    "$\\frac54$",
+    "$2$"
+   ],
+   "correct_index": 1,
+   "explanation": "$\\sec\\theta=\\frac54$ و $\\tan\\theta=\\frac34$، والفرق $\\frac24=\\frac12$.",
+   "distractor_notes": [
+    "هذه قيمة الظل.",
+    "",
+    "هذه قيمة القاطع.",
+    "هذا المجموع."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص93 س59",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y93-q59.png",
+     "alt": "مثلث قائم أضلاعه 3 و 4 والوتر 5، والزاوية θ مقابلة للضلع 3"
+    }
+   ]
+  },
+  {
+   "topic": 4,
+   "year": null,
+   "stem": "ما الربع الذي فيه قيمة $\\sin\\theta,\\cos\\theta$ سالبتين؟",
+   "options": [
+    "الأول",
+    "الثاني",
+    "الثالث",
+    "الرابع"
+   ],
+   "correct_index": 2,
+   "explanation": "في الربع الثالث يكون $x<0$ و $y<0$.",
+   "distractor_notes": [
+    "كلتاهما موجبتان.",
+    "جيب التمام وحده سالب.",
+    "",
+    "الجيب وحده سالب."
+   ],
+   "thinking_level": "تذكر",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص93 س60"
+  },
+  {
+   "topic": 4,
+   "year": 2020,
+   "stem": "أي الزوايا التالية يكون الجيب والظل له سالبين؟",
+   "options": [
+    "$65^\\circ$",
+    "$310^\\circ$",
+    "$120^\\circ$",
+    "$256^\\circ$"
+   ],
+   "correct_index": 1,
+   "explanation": "الجيب والظل سالبان في الربع الرابع، و $310^\\circ$ فيه.",
+   "distractor_notes": [
+    "في الربع الأول كلاهما موجب.",
+    "",
+    "الجيب موجب في الربع الثاني.",
+    "الظل موجب في الربع الثالث."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص93 س61"
+  },
+  {
+   "topic": 4,
+   "year": null,
+   "stem": "المقدار $\\frac{\\sin\\theta}{\\tan\\theta}$ سالبًا في الربعين ..",
+   "options": [
+    "الأول والثاني",
+    "الثاني والثالث",
+    "الثالث والرابع",
+    "الأول والرابع"
+   ],
+   "correct_index": 1,
+   "explanation": "$\\frac{\\sin\\theta}{\\tan\\theta}=\\cos\\theta$، وهو سالب في الربعين الثاني والثالث.",
+   "distractor_notes": [
+    "خطأ.",
+    "",
+    "خطأ.",
+    "فيهما يكون موجبًا."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص93 س62"
+  },
+  {
+   "topic": 4,
+   "year": null,
+   "stem": "أي الدوال الآتية موجبة في الربع الرابع؟",
+   "options": [
+    "$\\cos$",
+    "$\\tan$",
+    "$\\sin$",
+    "$\\csc$"
+   ],
+   "correct_index": 0,
+   "explanation": "في الربع الرابع جيب التمام ومقلوبه موجبان فقط.",
+   "distractor_notes": [
+    "",
+    "سالبة في الربع الرابع.",
+    "سالبة في الربع الرابع.",
+    "سالبة في الربع الرابع."
+   ],
+   "thinking_level": "تذكر",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص93 س64"
+  },
+  {
+   "topic": 3,
+   "year": null,
+   "stem": "إذا كانت $270^\\circ<\\theta<360^\\circ$ و $\\cos\\theta=\\frac12$ أوجد $\\sin\\theta$",
+   "options": [
+    "$-\\frac{\\sqrt3}{2}$",
+    "$\\frac{\\sqrt3}{2}$",
+    "$-\\frac{\\sqrt2}{2}$",
+    "$\\frac12$"
+   ],
+   "correct_index": 0,
+   "explanation": "$\\sin\\theta=-\\sqrt{1-\\frac14}=-\\frac{\\sqrt3}{2}$.",
+   "distractor_notes": [
+    "",
+    "الجيب سالب في الربع الرابع.",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص94 س65"
+  },
+  {
+   "topic": 3,
+   "year": null,
+   "stem": "إذا كان $\\cos\\theta=-\\frac45$ حيث $90^\\circ<\\theta<180^\\circ$ فإن قيمة $\\sin\\theta$ تساوي:",
+   "options": [
+    "$\\frac{\\sqrt3}{2}$",
+    "$-\\frac35$",
+    "$\\frac35$",
+    "$-\\frac53$"
+   ],
+   "correct_index": 2,
+   "explanation": "$\\sin\\theta=\\sqrt{1-\\frac{16}{25}}=\\frac35$.",
+   "distractor_notes": [
+    "خطأ.",
+    "الجيب موجب في الربع الثاني.",
+    "",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص94 س66"
+  },
+  {
+   "topic": 3,
+   "year": null,
+   "stem": "إذا كان $\\sin t=\\frac{\\sqrt3}{2}$، فما قيمة $\\sec t$ حيث $\\left(\\frac{\\pi}{2}<t<\\pi\\right)$؟",
+   "options": [
+    "$-2$",
+    "$2$",
+    "$-\\frac{\\sqrt3}{2}$",
+    "$-2\\sqrt3$"
+   ],
+   "correct_index": 0,
+   "explanation": "$\\cos t=-\\frac12$ إذن $\\sec t=-2$.",
+   "distractor_notes": [
+    "",
+    "القاطع سالب في الربع الثاني.",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص94 س67"
+  },
+  {
+   "topic": 3,
+   "year": null,
+   "stem": "إذا كانت $\\sin\\theta=-\\frac12$ و $180^\\circ\\le\\theta\\le270^\\circ$، أوجد $\\sec\\theta$؟",
+   "options": [
+    "$-\\frac{2\\sqrt3}{3}$",
+    "$\\frac{2\\sqrt3}{3}$",
+    "$\\frac{\\sqrt3}{2}$",
+    "$\\sqrt3$"
+   ],
+   "correct_index": 0,
+   "explanation": "$\\cos\\theta=-\\frac{\\sqrt3}{2}$ إذن $\\sec\\theta=-\\frac{2}{\\sqrt3}=-\\frac{2\\sqrt3}{3}$.",
+   "distractor_notes": [
+    "",
+    "القاطع سالب في الربع الثالث.",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص94 س68"
+  },
+  {
+   "topic": 3,
+   "year": null,
+   "stem": "إذا كانت $\\sec\\theta=-\\frac{13}{12}$ حيث $\\theta\\in\\left(\\pi,\\frac{3\\pi}{2}\\right)$ فإن $\\cot\\theta$ تساوي:",
+   "options": [
+    "$\\frac{5}{12}$",
+    "$\\frac{12}{5}$",
+    "$\\frac{12}{13}$",
+    "$\\frac{5}{13}$"
+   ],
+   "correct_index": 1,
+   "explanation": "$\\cos\\theta=-\\frac{12}{13}$ و $\\sin\\theta=-\\frac{5}{13}$، إذن $\\cot\\theta=\\frac{12}{5}$.",
+   "distractor_notes": [
+    "هذه قيمة $\\tan\\theta$.",
+    "",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص94 س69"
+  },
+  {
+   "topic": 3,
+   "year": null,
+   "stem": "إذا كان $\\sin\\theta=\\frac{-2}{3}$، $180^\\circ<\\theta<270^\\circ$ فإن $\\cos\\theta$ هي",
+   "options": [
+    "$-\\frac{\\sqrt5}{3}$",
+    "$-\\frac13$",
+    "$\\frac13$",
+    "$\\frac{\\sqrt5}{3}$"
+   ],
+   "correct_index": 0,
+   "explanation": "$\\cos\\theta=-\\sqrt{1-\\frac49}=-\\frac{\\sqrt5}{3}$.",
+   "distractor_notes": [
+    "",
+    "خطأ.",
+    "خطأ.",
+    "جيب التمام سالب في الربع الثالث."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص94 س70"
+  },
+  {
+   "topic": 5,
+   "year": null,
+   "stem": "إذا كان ضلع الانتهاء للزاوية $\\theta$ المرسومة في الوضع القياسي يمر بالنقطة $(-3,4)$، فإن $\\cos\\theta$ تساوي...",
+   "options": [
+    "$-\\frac45$",
+    "$-\\frac35$",
+    "$\\frac35$",
+    "$\\frac45$"
+   ],
+   "correct_index": 1,
+   "explanation": "$r=5$ و $\\cos\\theta=\\frac{x}{r}=-\\frac35$.",
+   "distractor_notes": [
+    "خطأ.",
+    "",
+    "خطأ في الإشارة.",
+    "هذه قيمة الجيب."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص94 س71"
+  },
+  {
+   "topic": 6,
+   "year": null,
+   "stem": "ما هي قيمة $\\sin90^\\circ$؟",
+   "options": [
+    "$\\frac12$",
+    "$\\frac{\\sqrt3}{2}$",
+    "$0$",
+    "$1$"
+   ],
+   "correct_index": 3,
+   "explanation": "$\\sin90^\\circ=1$.",
+   "distractor_notes": [
+    "هذه قيمة $\\sin30^\\circ$.",
+    "هذه قيمة $\\sin60^\\circ$.",
+    "هذه قيمة $\\cos90^\\circ$.",
+    ""
+   ],
+   "thinking_level": "تذكر",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص94 س72"
+  },
+  {
+   "topic": 6,
+   "year": null,
+   "stem": "أي زاويتين تكون قيمة $\\sin\\theta$ و $\\tan\\theta$ تساوي صفر",
+   "options": [
+    "$90^\\circ,180^\\circ$",
+    "$90^\\circ,270^\\circ$",
+    "$270^\\circ,360^\\circ$",
+    "$180^\\circ,360^\\circ$"
+   ],
+   "correct_index": 3,
+   "explanation": "الجيب والظل صفر عندما $y=0$: عند $180^\\circ$ و $360^\\circ$.",
+   "distractor_notes": [
+    "$\\sin90^\\circ=1$.",
+    "الجيب لا يساوي صفرًا فيهما.",
+    "$\\sin270^\\circ=-1$.",
+    ""
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص94 س73"
+  },
+  {
+   "topic": 6,
+   "year": 2020,
+   "stem": "ما المثال المضاد للدالة التالية: $\\sin\\theta-\\cos\\theta=1$",
+   "options": [
+    "$0^\\circ$",
+    "$180^\\circ$",
+    "$90^\\circ$",
+    "$-270^\\circ$"
+   ],
+   "correct_index": 0,
+   "explanation": "$\\sin0^\\circ-\\cos0^\\circ=0-1=-1\\neq1$.",
+   "distractor_notes": [
+    "",
+    "تحقق العلاقة.",
+    "تحقق العلاقة.",
+    "تحقق العلاقة."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص94 س74"
+  },
+  {
+   "topic": 6,
+   "year": 2020,
+   "stem": "ما قيمة $x$ التي تجعل $\\cot x$ غير معرفة؟",
+   "options": [
+    "$0^\\circ$",
+    "$60^\\circ$",
+    "$90^\\circ$",
+    "$135^\\circ$"
+   ],
+   "correct_index": 0,
+   "explanation": "$\\cot x=\\frac{\\cos x}{\\sin x}$ غير معرفة عندما $\\sin x=0$.",
+   "distractor_notes": [
+    "",
+    "معرفة.",
+    "$\\cot90^\\circ=0$.",
+    "معرفة."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص94 س75"
+  },
+  {
+   "topic": 6,
+   "year": null,
+   "stem": "إذا كانت $\\theta=\\frac{\\pi}{4}$ فإن $\\tan\\theta$ تساوي ..",
+   "options": [
+    "$\\frac{1}{\\sqrt2}$",
+    "$\\sqrt2$",
+    "$1$",
+    "$-1$"
+   ],
+   "correct_index": 2,
+   "explanation": "$\\tan45^\\circ=1$.",
+   "distractor_notes": [
+    "هذه قيمة الجيب.",
+    "خطأ.",
+    "",
+    "خطأ في الإشارة."
+   ],
+   "thinking_level": "تذكر",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص94 س76"
+  },
+  {
+   "topic": 7,
+   "year": null,
+   "stem": "ما قيمة $x$؟",
+   "options": [
+    "$8$",
+    "$6$",
+    "$5$",
+    "$10$"
+   ],
+   "correct_index": 2,
+   "explanation": "$x=10\\sin30^\\circ=5$.",
+   "distractor_notes": [
+    "خطأ.",
+    "خطأ.",
+    "",
+    "هذا الوتر."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص94 س77",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y94-q77.png",
+     "alt": "مثلث قائم وتره 10، والضلع x مقابل للزاوية 30°"
+    }
+   ]
+  },
+  {
+   "topic": 7,
+   "year": null,
+   "stem": "يطير صقر على ارتفاع 100 متر فرصد أرنب على الأرض بزاوية انخفاض $30^\\circ$، أوجد بُعد الصقر عن الأرنب؟",
+   "options": [
+    "$120m$",
+    "$200m$",
+    "$180m$",
+    "$100m$"
+   ],
+   "correct_index": 1,
+   "explanation": "$\\sin30^\\circ=\\frac{100}{d}$ إذن $d=200m$.",
+   "distractor_notes": [
+    "خطأ.",
+    "",
+    "خطأ.",
+    "هذا الارتفاع."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص94 س78"
+  },
+  {
+   "topic": 7,
+   "year": null,
+   "stem": "في الشكل ما قيمة $x$؟",
+   "options": [
+    "$5\\sqrt3$",
+    "$10$",
+    "$2$",
+    "$5$"
+   ],
+   "correct_index": 0,
+   "explanation": "$x=10\\sqrt3\\sin30^\\circ=5\\sqrt3$.",
+   "distractor_notes": [
+    "",
+    "خطأ.",
+    "خطأ.",
+    "نسي ضرب $\\sqrt3$."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص94 س79",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y94-q79.png",
+     "alt": "مثلث قائم وتره 10√3، والضلع x مقابل للزاوية 30°"
+    }
+   ]
+  },
+  {
+   "topic": 7,
+   "year": 2020,
+   "stem": "متوازي أضلاع طول قاعدته $9cm$، وطول ضلعه المائل $6cm$، وقياس إحدى زاويتي قاعدته $30^\\circ$، ما مساحته؟",
+   "options": [
+    "$108cm^2$",
+    "$54cm^2$",
+    "$36cm^2$",
+    "$27cm^2$"
+   ],
+   "correct_index": 3,
+   "explanation": "$h=6\\sin30^\\circ=3$، والمساحة $9\\times3=27cm^2$.",
+   "distractor_notes": [
+    "خطأ.",
+    "نسي ضرب الجيب.",
+    "خطأ.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص94 س80",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y94-q80.png",
+     "alt": "متوازي أضلاع قاعدته 9 cm وضلعه المائل 6 cm وزاويته 30° وارتفاعه h"
+    }
+   ]
+  },
+  {
+   "topic": 7,
+   "year": null,
+   "stem": "أوجد طول BC في الشكل؟",
+   "options": [
+    "$4+4\\sqrt3$",
+    "$4+4\\sqrt2$",
+    "$8\\sqrt3$",
+    "$12\\sqrt5$"
+   ],
+   "correct_index": 0,
+   "explanation": "$BD=4\\sqrt2\\cos45^\\circ=4$ و $DC=8\\cos30^\\circ=4\\sqrt3$، إذن $BC=4+4\\sqrt3$.",
+   "distractor_notes": [
+    "",
+    "خطأ.",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص94 س81",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y94-q81.png",
+     "alt": "مثلث ABC فيه AD عمودي على BC، AB = 4√2 والزاوية B = 45°، AC = 8 والزاوية C = 30°"
+    }
+   ]
+  },
+  {
+   "topic": 7,
+   "year": null,
+   "stem": "برج زاوية ارتفاعه من نقطة تبعد $200m$ عن قاعدته $60^\\circ$، ما ارتفاعه؟",
+   "options": [
+    "$100m$",
+    "$200\\sqrt2\\,m$",
+    "$200\\sqrt3\\,m$",
+    "$400m$"
+   ],
+   "correct_index": 2,
+   "explanation": "الارتفاع $=200\\tan60^\\circ=200\\sqrt3\\,m$.",
+   "distractor_notes": [
+    "استعمل $\\cos60^\\circ$.",
+    "خطأ.",
+    "",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص94 س82"
+  },
+  {
+   "topic": 7,
+   "year": null,
+   "stem": "أوجد طول مبنى إذا كان طول الظل $350m$ وكانت الشمس تميل بزاوية 30 درجة مع الأرض:",
+   "options": [
+    "$\\frac{350}{\\sqrt3}$",
+    "$\\frac{\\sqrt3}{350}$",
+    "$\\frac{30}{\\sqrt3}$",
+    "$\\frac{1}{350}$"
+   ],
+   "correct_index": 0,
+   "explanation": "الطول $=350\\tan30^\\circ=\\frac{350}{\\sqrt3}$.",
+   "distractor_notes": [
+    "",
+    "مقلوب الناتج.",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص95 س83"
+  },
+  {
+   "topic": 8,
+   "year": null,
+   "stem": "إذا كان $\\tan^{-1}1=x$ فما قيمة $x$؟",
+   "options": [
+    "$45^\\circ$",
+    "$30^\\circ$",
+    "$90^\\circ$",
+    "$180^\\circ$"
+   ],
+   "correct_index": 0,
+   "explanation": "$\\tan45^\\circ=1$ إذن $x=45^\\circ$.",
+   "distractor_notes": [
+    "",
+    "خطأ.",
+    "الظل غير معرف عندها.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص95 س84"
+  },
+  {
+   "topic": 8,
+   "year": null,
+   "stem": "إذا كان $\\sec\\theta=-2$ حيث $0^\\circ\\le\\theta\\le180^\\circ$ فإن $\\theta$ تساوي...",
+   "options": [
+    "$60^\\circ$",
+    "$120^\\circ$",
+    "$30^\\circ$",
+    "$150^\\circ$"
+   ],
+   "correct_index": 1,
+   "explanation": "$\\cos\\theta=-\\frac12$ إذن $\\theta=120^\\circ$.",
+   "distractor_notes": [
+    "جيب التمام موجب عندها.",
+    "",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص95 س85"
+  },
+  {
+   "topic": 8,
+   "year": null,
+   "stem": "إذا كانت $\\theta=2\\cos^{-1}0$ فإن الزاوية $\\theta$ تساوي:",
+   "options": [
+    "$30^\\circ$",
+    "$45^\\circ$",
+    "$180^\\circ$",
+    "$330^\\circ$"
+   ],
+   "correct_index": 2,
+   "explanation": "$\\cos^{-1}0=90^\\circ$ إذن $\\theta=180^\\circ$.",
+   "distractor_notes": [
+    "خطأ.",
+    "خطأ.",
+    "",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص95 س86"
+  },
+  {
+   "topic": 8,
+   "year": null,
+   "stem": "إذا كان $\\theta=\\cos^{-1}1$، $0^\\circ\\le\\theta\\le180^\\circ$ فما قيمة $\\theta$؟",
+   "options": [
+    "$270^\\circ$",
+    "$90^\\circ$",
+    "$180^\\circ$",
+    "$0^\\circ$"
+   ],
+   "correct_index": 3,
+   "explanation": "$\\cos0^\\circ=1$ إذن $\\theta=0^\\circ$.",
+   "distractor_notes": [
+    "خارج الفترة.",
+    "$\\cos90^\\circ=0$.",
+    "$\\cos180^\\circ=-1$.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص95 س87"
+  },
+  {
+   "topic": 8,
+   "year": null,
+   "stem": "إذا كان $\\sin^{-1}(\\cos\\theta)=\\frac{\\pi}{2}$ حيث $0^\\circ\\le\\theta\\le\\pi$ فما قيمة $\\theta$؟",
+   "options": [
+    "$0^\\circ$",
+    "$90^\\circ$",
+    "$180^\\circ$",
+    "$270^\\circ$"
+   ],
+   "correct_index": 0,
+   "explanation": "$\\cos\\theta=\\sin\\frac{\\pi}{2}=1$ إذن $\\theta=0^\\circ$.",
+   "distractor_notes": [
+    "",
+    "خطأ.",
+    "$\\cos180^\\circ=-1$.",
+    "خارج الفترة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص95 س88"
+  },
+  {
+   "topic": 8,
+   "year": null,
+   "stem": "قياس الزاوية $\\sin^{-1}\\left(\\frac{\\sqrt2}{2}\\right)$ يساوي...",
+   "options": [
+    "$-45^\\circ$",
+    "$45^\\circ$",
+    "$90^\\circ$",
+    "$180^\\circ$"
+   ],
+   "correct_index": 1,
+   "explanation": "$\\sin45^\\circ=\\frac{\\sqrt2}{2}$.",
+   "distractor_notes": [
+    "خطأ في الإشارة.",
+    "",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص95 س89"
+  },
+  {
+   "topic": 9,
+   "year": null,
+   "stem": "$\\cos120^\\circ$ تساوي ..",
+   "options": [
+    "$\\frac12$",
+    "$-\\frac12$",
+    "$-\\frac{\\sqrt2}{2}$",
+    "$-\\sqrt2$"
+   ],
+   "correct_index": 1,
+   "explanation": "الزاوية المرجعية $60^\\circ$: $\\cos120^\\circ=-\\frac12$.",
+   "distractor_notes": [
+    "جيب التمام سالب في الربع الثاني.",
+    "",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص95 س90"
+  },
+  {
+   "topic": 9,
+   "year": null,
+   "stem": "ما قيمة $\\sin135^\\circ$؟",
+   "options": [
+    "$\\frac{\\sqrt2}{2}$",
+    "$-\\frac{\\sqrt2}{2}$",
+    "$\\frac12$",
+    "$\\frac{\\sqrt3}{2}$"
+   ],
+   "correct_index": 0,
+   "explanation": "الزاوية المرجعية $45^\\circ$: $\\sin135^\\circ=\\frac{\\sqrt2}{2}$.",
+   "distractor_notes": [
+    "",
+    "الجيب موجب في الربع الثاني.",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص95 س91"
+  },
+  {
+   "topic": 9,
+   "year": null,
+   "stem": "إذا كان $m\\angle\\theta=300^\\circ$ فإن قياس زاويتها المرجعية $\\theta'$ هي...",
+   "options": [
+    "$15^\\circ$",
+    "$30^\\circ$",
+    "$45^\\circ$",
+    "$60^\\circ$"
+   ],
+   "correct_index": 3,
+   "explanation": "$360^\\circ-300^\\circ=60^\\circ$.",
+   "distractor_notes": [
+    "خطأ.",
+    "خطأ.",
+    "خطأ.",
+    ""
+   ],
+   "thinking_level": "تذكر",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص95 س92"
+  },
+  {
+   "topic": 9,
+   "year": null,
+   "stem": "ما قيمة $\\sin510^\\circ$؟",
+   "options": [
+    "$\\frac12$",
+    "$\\sqrt2$",
+    "$\\frac{\\sqrt2}{2}$",
+    "$-\\sqrt2$"
+   ],
+   "correct_index": 0,
+   "explanation": "$510^\\circ-360^\\circ=150^\\circ$، و $\\sin150^\\circ=\\frac12$.",
+   "distractor_notes": [
+    "",
+    "خطأ.",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص95 س93"
+  },
+  {
+   "topic": 9,
+   "year": null,
+   "stem": "$\\sin(-150^\\circ)=\\cdots$",
+   "options": [
+    "$\\frac12$",
+    "$-\\frac12$",
+    "$0$",
+    "$1$"
+   ],
+   "correct_index": 1,
+   "explanation": "$-150^\\circ$ في الربع الثالث وزاويتها المرجعية $30^\\circ$: $-\\frac12$.",
+   "distractor_notes": [
+    "خطأ في الإشارة.",
+    "",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص95 س94"
+  },
+  {
+   "topic": 9,
+   "year": null,
+   "stem": "الزاوية ......... تشترك مع الزاوية $420^\\circ$ في ضلع الانتهاء.",
+   "options": [
+    "$30^\\circ$",
+    "$45^\\circ$",
+    "$60^\\circ$",
+    "$120^\\circ$"
+   ],
+   "correct_index": 2,
+   "explanation": "$420^\\circ-360^\\circ=60^\\circ$.",
+   "distractor_notes": [
+    "خطأ.",
+    "خطأ.",
+    "",
+    "خطأ."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص95 س95"
+  },
+  {
+   "topic": 10,
+   "year": null,
+   "stem": "كم مساحة المثلث ABC؟",
+   "options": [
+    "$99$",
+    "$270$",
+    "$198$",
+    "$396$"
+   ],
+   "correct_index": 0,
+   "explanation": "$\\frac12\\times18\\times22\\times\\sin30^\\circ=99$.",
+   "distractor_notes": [
+    "",
+    "خطأ.",
+    "نسي ضرب النصف.",
+    "نسي ضرب النصف والجيب."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص95 س96",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y95-q96.png",
+     "alt": "مثلث ABC فيه AB = 18 cm و AC = 22 cm والزاوية A = 30°"
+    }
+   ]
+  },
+  {
+   "topic": 10,
+   "year": null,
+   "stem": "مثلث ABC فيه $AB=6cm$، $BC=8cm$ وقياس الزاوية بينهما $B=30^\\circ$ فإن مساحة المثلث تساوي ..",
+   "options": [
+    "$12$",
+    "$24$",
+    "$48$",
+    "$96$"
+   ],
+   "correct_index": 0,
+   "explanation": "$\\frac12\\times6\\times8\\times\\sin30^\\circ=12$.",
+   "distractor_notes": [
+    "",
+    "نسي ضرب الجيب.",
+    "نسي ضرب النصف والجيب.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص95 س97"
+  },
+  {
+   "topic": 11,
+   "year": null,
+   "stem": "أوجد قيمة $x$؟",
+   "options": [
+    "$4$",
+    "$4\\sqrt2$",
+    "$8\\sqrt2$",
+    "$8$"
+   ],
+   "correct_index": 1,
+   "explanation": "$\\frac{x}{\\sin30^\\circ}=\\frac{8}{\\sin45^\\circ}$ إذن $x=\\frac{8\\times\\frac12}{\\frac{\\sqrt2}{2}}=4\\sqrt2$.",
+   "distractor_notes": [
+    "خطأ.",
+    "",
+    "خطأ في قسمة الجيبين.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص95 س98",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y95-q98.png",
+     "alt": "مثلث فيه ضلع طوله 8 مقابل لزاوية 45°، والضلع x مقابل لزاوية 30°"
+    }
+   ]
+  },
+  {
+   "topic": 11,
+   "year": null,
+   "stem": "$m\\angle B$ الحادة في الشكل يساوي ...",
+   "options": [
+    "$15^\\circ$",
+    "$30^\\circ$",
+    "$45^\\circ$",
+    "$60^\\circ$"
+   ],
+   "correct_index": 2,
+   "explanation": "$\\frac{\\sin B}{150}=\\frac{\\sin30^\\circ}{75\\sqrt2}$ إذن $\\sin B=\\frac{1}{\\sqrt2}$ و $B=45^\\circ$.",
+   "distractor_notes": [
+    "خطأ.",
+    "خطأ.",
+    "",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص95 س99",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y95-q99.png",
+     "alt": "مثلث ABC فيه CA = 150 و AB = 75√2 والزاوية C = 30°"
+    }
+   ]
+  },
+  {
+   "topic": 12,
+   "year": null,
+   "stem": "قيمة $\\cos B$ من الشكل تساوي ..",
+   "options": [
+    "$-\\frac{3}{80}$",
+    "$-\\frac{22}{80}$",
+    "$-\\frac{32}{80}$",
+    "$\\frac{32}{80}$"
+   ],
+   "correct_index": 2,
+   "explanation": "$\\cos B=\\frac{8^2+5^2-11^2}{2\\times8\\times5}=-\\frac{32}{80}$.",
+   "distractor_notes": [
+    "خطأ.",
+    "خطأ.",
+    "",
+    "خطأ في الإشارة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص96 س100",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y96-q100.png",
+     "alt": "مثلث ABC فيه AC = 11 و AB = 8 و CB = 5"
+    }
+   ]
+  },
+  {
+   "topic": 12,
+   "year": 2020,
+   "stem": "ما طول $\\overline{BC}$ في الشكل؟",
+   "options": [
+    "$\\sqrt7$",
+    "$\\sqrt{48}$",
+    "$7$",
+    "$48$"
+   ],
+   "correct_index": 1,
+   "explanation": "$BC^2=16+64-2\\times4\\times8\\times\\frac12=48$.",
+   "distractor_notes": [
+    "خطأ.",
+    "",
+    "خطأ.",
+    "هذا مربع الطول."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص96 س101",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y96-q101.png",
+     "alt": "مثلث ABC فيه AC = 4 و AB = 8 والزاوية A = 60°"
+    }
+   ]
+  },
+  {
+   "topic": 13,
+   "year": 2020,
+   "stem": "أوجد السعة وطول الدورة على الترتيب للدالة $y=4\\sin5\\theta$؟",
+   "options": [
+    "$5,180^\\circ$",
+    "$4,50^\\circ$",
+    "$4,72^\\circ$",
+    "$5,90^\\circ$"
+   ],
+   "correct_index": 2,
+   "explanation": "السعة $4$ وطول الدورة $\\frac{360^\\circ}{5}=72^\\circ$.",
+   "distractor_notes": [
+    "خلط بين السعة والمعامل.",
+    "خطأ في طول الدورة.",
+    "",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص96 س102"
+  },
+  {
+   "topic": 13,
+   "year": 2020,
+   "stem": "أي الدوال المثلثية التالية سعته 3 وطول دورته $72^\\circ$؟",
+   "options": [
+    "$y=5\\cos3\\theta$",
+    "$y=5\\sin3\\theta$",
+    "$y=3\\cos5\\theta$",
+    "$y=3\\tan5\\theta$"
+   ],
+   "correct_index": 2,
+   "explanation": "السعة 3 و $\\frac{360^\\circ}{5}=72^\\circ$.",
+   "distractor_notes": [
+    "السعة 5.",
+    "السعة 5.",
+    "",
+    "دالة الظل ليس لها سعة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص96 س103"
+  },
+  {
+   "topic": 13,
+   "year": null,
+   "stem": "أوجد طول الدورة للدالة $y=\\frac12\\tan\\theta$.",
+   "options": [
+    "$90^\\circ$",
+    "$180^\\circ$",
+    "$360^\\circ$",
+    "$720^\\circ$"
+   ],
+   "correct_index": 1,
+   "explanation": "طول دورة الظل $\\frac{180^\\circ}{1}=180^\\circ$.",
+   "distractor_notes": [
+    "خطأ.",
+    "",
+    "هذا لدالتي الجيب وجيب التمام.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص96 س104"
+  },
+  {
+   "topic": 13,
+   "year": null,
+   "stem": "أي الدوال الآتية سعتها 3 و طول دورتها 720؟",
+   "options": [
+    "$y=5\\cot3\\theta$",
+    "$y=3\\cos\\frac{\\theta}{2}$",
+    "$y=5\\sin3\\theta$",
+    "$y=\\tan5\\theta$"
+   ],
+   "correct_index": 1,
+   "explanation": "السعة 3 وطول الدورة $\\frac{360^\\circ}{1/2}=720^\\circ$.",
+   "distractor_notes": [
+    "دالة ظل التمام ليس لها سعة.",
+    "",
+    "السعة 5.",
+    "ليس لها سعة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص96 س105"
+  },
+  {
+   "topic": 13,
+   "year": null,
+   "stem": "إذا كان طول دورة الدالة $f(x)=k\\cos kx$ يساوي $\\frac{\\pi}{2}$؛ فإن سعتها تساوي ..",
+   "options": [
+    "$1$",
+    "$2$",
+    "$4$",
+    "$8$"
+   ],
+   "correct_index": 2,
+   "explanation": "$\\frac{2\\pi}{k}=\\frac{\\pi}{2}$ إذن $k=4$ والسعة $4$.",
+   "distractor_notes": [
+    "خطأ.",
+    "خطأ.",
+    "",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص96 س106"
+  },
+  {
+   "topic": 14,
+   "year": null,
+   "stem": "حل المعادلة $\\sin x=2$ هو:",
+   "options": [
+    "$0$",
+    "$\\frac{\\pi}{3}$",
+    "$\\frac{\\pi}{2}$",
+    "$\\varnothing$"
+   ],
+   "correct_index": 3,
+   "explanation": "مدى دالة الجيب $[-1,1]$، فلا حل للمعادلة.",
+   "distractor_notes": [
+    "$\\sin0=0$.",
+    "خطأ.",
+    "$\\sin\\frac{\\pi}{2}=1$.",
+    ""
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · حساب المثلثات · ص96 س107"
+  }
+ ]
+}
