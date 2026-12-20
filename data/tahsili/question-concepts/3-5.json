@@ -1,0 +1,334 @@
+{
+ "meta": {
+  "subject": 3,
+  "unit": 5,
+  "note": "ربط أسئلة الوحدة 5 بالمفاهيم. السؤال يُعرَّف بـ (topic, number) = موضوعه وترتيبه داخل موضوعه. أول مفهوم هو الأساسي. review: ملاحظة تحتاج قرار المعلم. exclude: سؤال لا يُبنى عليه الإتقان مع السبب."
+ },
+ "items": [
+  {
+   "topic": 1,
+   "number": 1,
+   "concepts": [
+    "phys.forces2d.components"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 2,
+   "concepts": [
+    "phys.forces2d.components"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 3,
+   "concepts": [
+    "phys.forces2d.components"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 4,
+   "concepts": [
+    "phys.forces2d.components"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 5,
+   "concepts": [
+    "phys.forces2d.components"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 6,
+   "concepts": [
+    "phys.forces2d.incline"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 7,
+   "concepts": [
+    "phys.forces2d.incline"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 8,
+   "concepts": [
+    "phys.forces2d.incline"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 9,
+   "concepts": [
+    "phys.forces2d.components"
+   ],
+   "review": "الشكل المرفق منحنى موقع–زمن بأربعة خطوط (A وB وC وD) لا متجه بزاوية $28^\\circ$؛ النص يكفي للحل والمفتاح C صحيح، ويُستحسن حذف الشكل أو استبداله."
+  },
+  {
+   "topic": 1,
+   "number": 10,
+   "concepts": [
+    "phys.forces2d.components"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 11,
+   "concepts": [
+    "phys.forces2d.incline"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 12,
+   "concepts": [
+    "phys.forces2d.incline"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 13,
+   "concepts": [
+    "phys.forces2d.components"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 14,
+   "concepts": [
+    "phys.forces2d.components"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 1,
+   "concepts": [
+    "phys.forces2d.addition"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 2,
+   "concepts": [
+    "phys.forces2d.addition"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 3,
+   "concepts": [
+    "phys.forces2d.addition"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 4,
+   "concepts": [
+    "phys.forces2d.addition"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 5,
+   "concepts": [
+    "phys.forces2d.addition"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 6,
+   "concepts": [
+    "phys.forces2d.addition"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 7,
+   "concepts": [
+    "phys.forces2d.addition"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 8,
+   "concepts": [
+    "phys.forces2d.addition"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 9,
+   "concepts": [
+    "phys.forces2d.addition"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 10,
+   "concepts": [
+    "phys.forces2d.addition"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 11,
+   "concepts": [
+    "phys.forces2d.addition"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 12,
+   "concepts": [
+    "phys.forces2d.addition"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 13,
+   "concepts": [
+    "phys.forces2d.addition"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 14,
+   "concepts": [
+    "phys.forces2d.equilibrium"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 15,
+   "concepts": [
+    "phys.forces2d.equilibrium"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 16,
+   "concepts": [
+    "phys.forces2d.addition"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 1,
+   "concepts": [
+    "phys.forces2d.friction"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 2,
+   "concepts": [
+    "phys.forces2d.friction"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 3,
+   "concepts": [
+    "phys.forces2d.friction"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 4,
+   "concepts": [
+    "phys.forces2d.friction"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 5,
+   "concepts": [
+    "phys.forces2d.friction"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 6,
+   "concepts": [
+    "phys.forces2d.friction-calc"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 7,
+   "concepts": [
+    "phys.forces2d.friction-calc"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 8,
+   "concepts": [
+    "phys.forces2d.friction-calc"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 9,
+   "concepts": [
+    "phys.forces2d.friction-calc"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 10,
+   "concepts": [
+    "phys.forces2d.friction"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 11,
+   "concepts": [
+    "phys.forces2d.friction"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 12,
+   "concepts": [
+    "phys.forces2d.friction-calc"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 13,
+   "concepts": [
+    "phys.forces2d.friction"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 14,
+   "concepts": [
+    "phys.forces2d.friction"
+   ],
+   "review": "السؤال عن القوى التي تبذل شغلًا، والشغل من «فيزياء 2»؛ رُبط بالاحتكاك لأن المطلوب تمييز القوى الموازية للحركة (الشد والاحتكاك). المفتاح B صحيح."
+  },
+  {
+   "topic": 3,
+   "number": 15,
+   "concepts": [
+    "phys.forces2d.friction-calc",
+    "phys.forces2d.incline"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 16,
+   "concepts": [
+    "phys.forces2d.friction"
+   ]
+  }
+ ]
+}

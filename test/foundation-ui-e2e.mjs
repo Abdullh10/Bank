@@ -350,7 +350,7 @@ try {
   await r.click('.fd-subj a[data-subject="phys"]');
   await r.waitForSelector('.fd-subj a[aria-current="page"][data-subject="phys"]');
   ok('physics shelf: four physics books', (await r.locator('.fd-tile').evaluateAll(es => es.map(e => e.dataset.book).join())) === 'phys1,phys2,phys3-1,phys3-2'
-    && (await r.locator('.fd-tile[data-book="phys1"] .badge.warn').innerText()).includes('17'), JSON.stringify([await r.locator('.fd-tile').evaluateAll(es => es.map(e => e.dataset.book)), await r.locator('.fd-tile .fd-tile-sum').allInnerTexts()]));
+    && (await r.locator('.fd-tile[data-book="phys1"] .badge.warn').innerText()).includes('34'), JSON.stringify([await r.locator('.fd-tile').evaluateAll(es => es.map(e => e.dataset.book)), await r.locator('.fd-tile .fd-tile-sum').allInnerTexts()]));
   await r.click('.fd-tile[data-book="phys1"]');
   await r.waitForSelector('.fd-switch a[aria-current="page"][data-book="phys1"]');
   ok('physics book: chapters and crumbs name physics', (await r.locator('.fd-chap').count()) === 6 && (await r.locator('nav.crumbs, .crumbs').first().innerText()).includes('الفيزياء'));
