@@ -349,7 +349,7 @@ try {
     && (await r.locator('.fd-subj a[aria-current="page"]').getAttribute('data-subject')) === 'chem');
   await r.click('.fd-subj a[data-subject="phys"]');
   await r.waitForSelector('.fd-subj a[aria-current="page"][data-subject="phys"]');
-  ok('physics shelf: books with a known index (phys1, phys3-2)', (await r.locator('.fd-tile').evaluateAll(es => es.map(e => e.dataset.book).join())) === 'phys1,phys3-2'
+  ok('physics shelf: books with a known index (phys1, phys2, phys3-2)', (await r.locator('.fd-tile').evaluateAll(es => es.map(e => e.dataset.book).join())) === 'phys1,phys2,phys3-2'
     && (await r.locator('.fd-tile[data-book="phys1"] .badge.warn').innerText()).includes('7'), JSON.stringify([await r.locator('.fd-tile').evaluateAll(es => es.map(e => e.dataset.book)), await r.locator('.fd-tile .fd-tile-sum').allInnerTexts()]));
   await r.click('.fd-tile[data-book="phys1"]');
   await r.waitForSelector('.fd-switch a[aria-current="page"][data-book="phys1"]');
