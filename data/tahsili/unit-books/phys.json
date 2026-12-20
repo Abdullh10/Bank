@@ -1,7 +1,7 @@
 {
  "meta": {
   "subject": 3,
-  "note": "ربط وحدات الفيزياء في قسم التحصيلي (data/tahsili/units.json) بدروس الكتب (data/curriculum/phys.json). الوحدات 1–6 تطابق فصول «فيزياء 1» الستة بالترتيب، والوحدات 22–30 تطابق فصول «فيزياء 3-2» التسعة. الوحدات 7–12 من «فيزياء 2» و13–21 من «فيزياء 3-1» تنتظر فهرسيهما (pending). verified: اعتماد المعلم."
+  "note": "ربط وحدات الفيزياء في قسم التحصيلي (data/tahsili/units.json) بدروس الكتب (data/curriculum/phys.json). الوحدات 1–6 تطابق فصول «فيزياء 1» الستة بالترتيب، والوحدات 7–12 تطابق فصول «فيزياء 2» الستة بالترتيب، والوحدات 22–30 تطابق فصول «فيزياء 3-2» التسعة. الوحدات 13–21 من «فيزياء 3-1» تنتظر فهرسه (pending). verified: اعتماد المعلم."
  },
  "units": {
   "1": {
@@ -55,33 +55,46 @@
    "verified": false
   },
   "7": {
-   "lessons": [],
-   "pending": "فهرس «فيزياء 2» لم يصل بعد",
+   "lessons": [
+    "phys2:1-1",
+    "phys2:1-2"
+   ],
    "verified": false
   },
   "8": {
-   "lessons": [],
-   "pending": "فهرس «فيزياء 2» لم يصل بعد",
+   "lessons": [
+    "phys2:2-1",
+    "phys2:2-2",
+    "phys2:2-3"
+   ],
    "verified": false
   },
   "9": {
-   "lessons": [],
-   "pending": "فهرس «فيزياء 2» لم يصل بعد",
+   "lessons": [
+    "phys2:3-1",
+    "phys2:3-2"
+   ],
    "verified": false
   },
   "10": {
-   "lessons": [],
-   "pending": "فهرس «فيزياء 2» لم يصل بعد",
+   "lessons": [
+    "phys2:4-1",
+    "phys2:4-2"
+   ],
    "verified": false
   },
   "11": {
-   "lessons": [],
-   "pending": "فهرس «فيزياء 2» لم يصل بعد",
+   "lessons": [
+    "phys2:5-1",
+    "phys2:5-2"
+   ],
    "verified": false
   },
   "12": {
-   "lessons": [],
-   "pending": "فهرس «فيزياء 2» لم يصل بعد",
+   "lessons": [
+    "phys2:6-1",
+    "phys2:6-2"
+   ],
    "verified": false
   },
   "13": {
