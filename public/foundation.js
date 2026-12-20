@@ -106,6 +106,9 @@ export const bookHref = k => `#/foundation/book/${encodeURIComponent(k)}`;
 // «درس واحد · درسان · 3 دروس · 11 درسًا» (العدد مع المعدود كما يُكتب بالعربية)
 const count = (n, [one, two, few, many]) => (n === 1 ? one : n === 2 ? two : `${n} ${n >= 3 && n <= 10 ? few : many}`);
 const LESSONS = ['درس واحد', 'درسان', 'دروس', 'درسًا'];
+// فصل وصل عنوانه من الفهرس ولم تصل عناوين دروسه بعد: لا نخترع دروسًا
+const NO_LESSONS = 'عناوين الدروس لم تُدرج بعد';
+const totalLessons = bk => bk.chapters.reduce((n, ch) => n + ch.lessons.length, 0);
 const CHAPTERS = ['فصل واحد', 'فصلان', 'فصول', 'فصلًا'];
 // الفصول المفتوحة في كل كتاب تبقى كما تركها المستخدم حين يعود إليه (أو بعد اعتماد درس)
 const opened = {};
@@ -202,7 +205,7 @@ async function mapPage(ctx, bookId) {
       return `<li><a class="card fd-tile t-${tone(k)}" href="${bookHref(k)}" data-book="${esc(k)}">
         <span class="fd-tile-top">${icon('book', 44, tone(k))}${bk?.grade ? `<span class="fd-tile-grade small">${esc(bk.grade)}</span>` : ''}</span>
         <h3 class="fd-tile-name">${bookName(k, esc)}</h3>
-        ${bk ? `<span class="small muted">${count(chs, CHAPTERS)} · ${count(total, LESSONS)}</span>` : ''}
+        ${bk ? `<span class="small muted">${count(chs, CHAPTERS)}${total ? ` · ${count(total, LESSONS)}` : ''}</span>` : ''}
         <span class="fd-tile-sum">${summary(t)}</span>
         <span class="fd-tile-go small">افتح الكتاب ${line('next', 15)}</span>
       </a></li>`;
@@ -272,11 +275,11 @@ async function mapPage(ctx, bookId) {
       <h2 class="fd-chap-h"><button type="button" class="fd-chap-btn" aria-expanded="${isOpen}" aria-controls="${chId(ch.number)}" data-toggle="${ch.number}">
         <span class="fd-chap-n" aria-hidden="true">${ltr(String(ch.number), esc)}</span>
         <span class="fd-chap-txt"><span class="fd-chap-k small">الفصل ${ltr(String(ch.number), esc)}</span><span class="fd-chap-t">${esc(ch.title)}</span>
-          <span class="fd-chap-meta"><span class="small muted">${count(ch.lessons.length, LESSONS)}</span>${summary(ct, true)}</span></span>
+          <span class="fd-chap-meta"><span class="small muted">${ch.lessons.length ? count(ch.lessons.length, LESSONS) : NO_LESSONS}</span>${summary(ct, true)}</span></span>
         ${line('chev', 22, 'fd-chev')}
       </button></h2>
       <div class="fd-chap-body" id="${chId(ch.number)}" ${isOpen ? '' : 'hidden'}>
-        <ol class="fd-lessons">${ch.lessons.map(l => `<li class="fd-les">
+        ${ch.lessons.length ? '' : `<p class="small muted fd-nolessons">${NO_LESSONS}</p>`}<ol class="fd-lessons">${ch.lessons.map(l => `<li class="fd-les">
           <h3 class="fd-les-h"><span class="fd-les-n">${ltr(l.id.split(':')[1], esc)}</span><span>${esc(l.title)}</span></h3>
           <ul class="fd-map">${lessonItems(l)}</ul></li>`).join('')}</ol>
       </div></section>`;
@@ -289,7 +292,7 @@ async function mapPage(ctx, bookId) {
       ${icon('book', 56, tone(bookId))}
       <div class="fd-bookhead-txt">
         <h1 id="fd-book-title" tabindex="-1">${bookName(bookId, esc)}</h1>
-        <p class="small muted">${bk?.grade ? `${esc(bk.grade)} · ` : ''}${bk ? `${count(bk.chapters.length, CHAPTERS)} · ${count(bk.chapters.reduce((n, ch) => n + ch.lessons.length, 0), LESSONS)}` : ''}</p>
+        <p class="small muted">${bk?.grade ? `${esc(bk.grade)} · ` : ''}${bk ? `${count(bk.chapters.length, CHAPTERS)}${totalLessons(bk) ? ` · ${count(totalLessons(bk), LESSONS)}` : ''}` : ''}</p>
         <div class="fd-bookhead-sum">${summary(t)}</div>
       </div>
     </header>
