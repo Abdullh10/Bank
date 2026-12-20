@@ -472,8 +472,7 @@
    "number": 29,
    "concepts": [
     "phys.intro.equations"
-   ],
-   "review": "المفتاح $\\text{kg/m}\\cdot\\text{s}^2$ يُقصد به $\\dfrac{\\text{kg}}{\\text{m}\\,\\text{s}^2}$؛ الكتابة بلا أقواس ملتبسة، ويُستحسن كتابتها $\\text{kg/(m}\\cdot\\text{s}^2)$."
+   ]
   },
   {
    "topic": 4,

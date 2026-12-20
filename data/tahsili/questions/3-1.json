@@ -1417,7 +1417,7 @@
    "stem": "إذا كان $A=XYZ$، ووحدة $X=\\text{kg/m}^3$، ووحدة $Y=\\text{m/s}^2$، ووحدة $Z=\\text{m}$، فما وحدة A؟",
    "options": [
     "$\\text{kg}\\cdot\\text{m/s}^2$",
-    "$\\text{kg/m}\\cdot\\text{s}^2$",
+    "$\\dfrac{\\text{kg}}{\\text{m}\\cdot\\text{s}^2}$",
     "$\\text{kg}\\cdot\\text{m}^3/\\text{s}$",
     "$\\text{kg/m}^3\\cdot\\text{s}^2$"
    ],
