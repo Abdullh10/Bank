@@ -1,0 +1,515 @@
+{
+ "meta": {
+  "subject": 3,
+  "unit": 3,
+  "note": "ربط أسئلة الوحدة 3 بالمفاهيم. السؤال يُعرَّف بـ (topic, number) = موضوعه وترتيبه داخل موضوعه. أول مفهوم هو الأساسي. review: ملاحظة تحتاج قرار المعلم. exclude: سؤال لا يُبنى عليه الإتقان مع السبب."
+ },
+ "items": [
+  {
+   "topic": 1,
+   "number": 1,
+   "concepts": [
+    "phys.accel.acceleration"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 2,
+   "concepts": [
+    "phys.accel.acceleration"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 3,
+   "concepts": [
+    "phys.accel.acceleration"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 4,
+   "concepts": [
+    "phys.accel.acceleration"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 5,
+   "concepts": [
+    "phys.accel.acceleration"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 6,
+   "concepts": [
+    "phys.accel.acceleration"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 7,
+   "concepts": [
+    "phys.accel.acceleration"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 8,
+   "concepts": [
+    "phys.accel.acceleration"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 9,
+   "concepts": [
+    "phys.accel.acceleration"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 10,
+   "concepts": [
+    "phys.accel.acceleration"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 11,
+   "concepts": [
+    "phys.accel.acceleration"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 12,
+   "concepts": [
+    "phys.accel.acceleration"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 13,
+   "concepts": [
+    "phys.accel.acceleration"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 14,
+   "concepts": [
+    "phys.accel.acceleration"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 15,
+   "concepts": [
+    "phys.accel.acceleration"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 16,
+   "concepts": [
+    "phys.accel.acceleration"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 17,
+   "concepts": [
+    "phys.accel.acceleration"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 18,
+   "concepts": [
+    "phys.accel.acceleration"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 1,
+   "concepts": [
+    "phys.accel.vt-graph"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 2,
+   "concepts": [
+    "phys.accel.vt-graph"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 3,
+   "concepts": [
+    "phys.accel.vt-graph"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 4,
+   "concepts": [
+    "phys.accel.vt-graph"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 5,
+   "concepts": [
+    "phys.accel.vt-graph"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 6,
+   "concepts": [
+    "phys.accel.vt-graph"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 7,
+   "concepts": [
+    "phys.accel.vt-graph"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 8,
+   "concepts": [
+    "phys.accel.vt-graph"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 9,
+   "concepts": [
+    "phys.accel.vt-graph"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 10,
+   "concepts": [
+    "phys.accel.vt-graph"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 11,
+   "concepts": [
+    "phys.accel.vt-graph"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 12,
+   "concepts": [
+    "phys.accel.vt-graph"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 13,
+   "concepts": [
+    "phys.accel.vt-graph"
+   ],
+   "exclude": "السؤال يطلب الإزاحة من منحنى السرعة–الزمن، والشكل المرفق مخطط مسارات بين النقاط a وb وc (وهو شكل السؤال 12 من الموضوع 1 في الوحدة 2)، فلا يمكن التحقق من المفتاح."
+  },
+  {
+   "topic": 2,
+   "number": 14,
+   "concepts": [
+    "phys.accel.vt-graph"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 1,
+   "concepts": [
+    "phys.accel.equations"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 2,
+   "concepts": [
+    "phys.accel.equations"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 3,
+   "concepts": [
+    "phys.accel.equations"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 4,
+   "concepts": [
+    "phys.accel.equations"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 5,
+   "concepts": [
+    "phys.accel.equations"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 6,
+   "concepts": [
+    "phys.accel.equations"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 7,
+   "concepts": [
+    "phys.accel.equations"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 8,
+   "concepts": [
+    "phys.accel.equations"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 9,
+   "concepts": [
+    "phys.accel.equations"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 10,
+   "concepts": [
+    "phys.accel.equations"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 11,
+   "concepts": [
+    "phys.accel.equations"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 1,
+   "concepts": [
+    "phys.accel.free-fall"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 2,
+   "concepts": [
+    "phys.accel.free-fall"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 3,
+   "concepts": [
+    "phys.accel.free-fall"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 4,
+   "concepts": [
+    "phys.accel.free-fall"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 5,
+   "concepts": [
+    "phys.accel.free-fall"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 6,
+   "concepts": [
+    "phys.accel.free-fall"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 7,
+   "concepts": [
+    "phys.accel.free-fall-calc"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 8,
+   "concepts": [
+    "phys.accel.free-fall"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 9,
+   "concepts": [
+    "phys.accel.free-fall"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 10,
+   "concepts": [
+    "phys.accel.free-fall"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 11,
+   "concepts": [
+    "phys.accel.free-fall-calc"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 12,
+   "concepts": [
+    "phys.accel.free-fall-calc"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 13,
+   "concepts": [
+    "phys.accel.free-fall-calc"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 14,
+   "concepts": [
+    "phys.accel.free-fall-calc"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 15,
+   "concepts": [
+    "phys.accel.free-fall-calc"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 16,
+   "concepts": [
+    "phys.accel.free-fall-calc"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 17,
+   "concepts": [
+    "phys.accel.free-fall-calc"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 18,
+   "concepts": [
+    "phys.accel.free-fall-calc"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 19,
+   "concepts": [
+    "phys.accel.free-fall-calc"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 20,
+   "concepts": [
+    "phys.accel.free-fall"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 21,
+   "concepts": [
+    "phys.accel.free-fall"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 22,
+   "concepts": [
+    "phys.accel.free-fall"
+   ],
+   "review": "الكرة المركولة إلى أعلى وإلى الأمام تبقى لها سرعة أفقية، فمقدار سرعتها لا يصل إلى صفر عند القمة؛ المفتاح B (ينزل إلى صفر ثم يصعد) أقرب البدائل لكنه غير دقيق: يُستحسن أن يكون الركل رأسيًا أو أن يُعدَّل الشكل."
+  },
+  {
+   "topic": 4,
+   "number": 23,
+   "concepts": [
+    "phys.accel.free-fall"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 24,
+   "concepts": [
+    "phys.accel.free-fall"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 25,
+   "concepts": [
+    "phys.accel.free-fall-calc"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 26,
+   "concepts": [
+    "phys.accel.free-fall"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 27,
+   "concepts": [
+    "phys.accel.free-fall"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 28,
+   "concepts": [
+    "phys.accel.free-fall"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 29,
+   "concepts": [
+    "phys.accel.free-fall-calc"
+   ]
+  }
+ ]
+}
