@@ -355,8 +355,8 @@ try {
   await r.waitForSelector('.fd-switch a[aria-current="page"][data-book="phys1"]');
   ok('physics book: chapters and crumbs name physics', (await r.locator('.fd-chap').count()) === 6 && (await r.locator('nav.crumbs, .crumbs').first().innerText()).includes('الفيزياء'));
   await r.goto(BASE + '#/foundation/book/phys3-1'); await r.waitForSelector('.fd-switch a[aria-current="page"][data-book="phys3-1"]');
-  ok('book with chapter titles only: no invented lessons', (await r.locator('.fd-chap').count()) === 9 && (await r.locator('.fd-les').count()) === 0
-    && (await r.locator('.fd-chap-meta', { hasText: 'عناوين الدروس لم تُدرج بعد' }).count()) === 9 && !/فصول\S*\s*·/.test(await r.locator('.fd-bookhead').innerText()));
+  ok('phys3-1 book: 9 chapters, 22 lessons from the index', (await r.locator('.fd-chap').count()) === 9 && (await r.locator('.fd-les').count()) === 22
+    && (await r.locator('.fd-bookhead').innerText()).includes('22'));
   await r.goto(BASE + '#/foundation/phys.intro.measurement'); await r.waitForSelector('.fd-meta');
   ok('physics lesson preview opens', (await r.locator('h1').innerText()).includes('القياس'));
   await r.goto(BASE + '#/foundation'); await r.waitForSelector('.fd-subj');
