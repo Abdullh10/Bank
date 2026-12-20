@@ -1,0 +1,1652 @@
+{
+ "meta": {
+  "source": "تجميعات منصة يلو للرياضيات، وتجميعات منصة أينشتاين الإضافية",
+  "lesson": "المتجهات"
+ },
+ "questions": [
+  {
+   "topic": 1,
+   "year": 2023,
+   "stem": "يتحرك خالد بسرعة $3km/h$ باتجاه مسجد الحي، فيقطع مسافة $550m$ جنوبًا ثم يواصل المشي $200m$ شرقًا فيصل إلى المسجد بعد 15 دقيقة، ما الكمية القياسية؟",
+   "options": [
+    "$200m$ شرقًا",
+    "$3km/h$ باتجاه المسجد",
+    "$550m$ جنوبًا",
+    "$15$ دقيقة"
+   ],
+   "correct_index": 3,
+   "explanation": "الزمن كمية قياسية لها مقدار فقط.",
+   "distractor_notes": [
+    "كمية متجهة لها اتجاه.",
+    "سرعة متجهة.",
+    "إزاحة متجهة.",
+    ""
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص131 س1"
+  },
+  {
+   "topic": 2,
+   "year": 2025,
+   "stem": "إذا كان اتجاه متجه $120^\\circ$ فإن زاوية الاتجاه الربعي له:",
+   "options": [
+    "$N\\,30^\\circ\\,W$",
+    "$N\\,30^\\circ\\,E$",
+    "$N\\,60^\\circ\\,W$",
+    "$N\\,60^\\circ\\,E$"
+   ],
+   "correct_index": 0,
+   "explanation": "الزاوية $120^\\circ$ تبعد $30^\\circ$ عن الشمال باتجاه الغرب.",
+   "distractor_notes": [
+    "",
+    "المتجه في الربع الثاني فهو غربي.",
+    "الزاوية مع الشمال 30 لا 60.",
+    "خطأ."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص131 س2"
+  },
+  {
+   "topic": 2,
+   "year": 2023,
+   "stem": "في الشكل، زاوية الاتجاه الربعي للمتجه هي..",
+   "options": [
+    "$S\\,60^\\circ\\,W$",
+    "$E\\,60^\\circ\\,S$",
+    "$W\\,60^\\circ\\,S$",
+    "$S\\,240^\\circ\\,W$"
+   ],
+   "correct_index": 0,
+   "explanation": "$240^\\circ-180^\\circ=60^\\circ$ غرب الجنوب.",
+   "distractor_notes": [
+    "",
+    "الاتجاه الربعي يبدأ من الشمال أو الجنوب.",
+    "الاتجاه الربعي يبدأ من الشمال أو الجنوب.",
+    "زاوية الاتجاه الربعي أقل من $90^\\circ$."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص131 س3",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y131-q3.png",
+     "alt": "متجه v في الربع الثالث بزاوية 240°"
+    }
+   ]
+  },
+  {
+   "topic": 3,
+   "year": 2023,
+   "stem": "إذا كان $A,B,C$ ثلاث نقاط في المستوى، فإن $\\overrightarrow{AB}+\\overrightarrow{BC}=\\cdots$",
+   "options": [
+    "$AB$",
+    "$AC$",
+    "$\\overrightarrow{AB}$",
+    "$\\overrightarrow{AC}$"
+   ],
+   "correct_index": 3,
+   "explanation": "قاعدة المثلث في جمع المتجهات.",
+   "distractor_notes": [
+    "طول وليس متجهًا.",
+    "طول وليس متجهًا.",
+    "خطأ.",
+    ""
+   ],
+   "thinking_level": "تذكر",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص131 س4"
+  },
+  {
+   "topic": 3,
+   "year": 2025,
+   "stem": "المتجهان $5xy$، $8xy$ متوازيان ومتعاكسان، محصلتهما هي...",
+   "options": [
+    "$13xy$",
+    "$3xy$",
+    "$5xy$",
+    "$8xy$"
+   ],
+   "correct_index": 1,
+   "explanation": "المتعاكسان تُطرح مقاديرهما.",
+   "distractor_notes": [
+    "هذا إذا كانا في الاتجاه نفسه.",
+    "",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص131 س5"
+  },
+  {
+   "topic": 3,
+   "year": 2021,
+   "stem": "إذا كان المتجه $\\mathbf b$ يوازي المتجه $\\mathbf a=\\langle3,5\\rangle$ وعكس اتجاهه، فإن $\\mathbf b$ يساوي",
+   "options": [
+    "$\\langle-3,-5\\rangle$",
+    "$\\langle0,3\\rangle$",
+    "$\\left\\langle\\frac13,\\frac15\\right\\rangle$",
+    "$\\langle6,10\\rangle$"
+   ],
+   "correct_index": 0,
+   "explanation": "المعاكس يُضرب في عدد سالب.",
+   "distractor_notes": [
+    "",
+    "لا يوازيه.",
+    "لا يوازيه.",
+    "في الاتجاه نفسه."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص131 س6"
+  },
+  {
+   "topic": 4,
+   "year": 2023,
+   "stem": "إذا كان الشكل يُمثل المتجهين $x,y$، فأي التالي يُمثل المتجه $2x-\\frac12y$؟",
+   "options": [
+    "الشكل (1)",
+    "الشكل (2)",
+    "الشكل (3)",
+    "الشكل (4)"
+   ],
+   "correct_index": 0,
+   "explanation": "نرسم $2x$ ثم نضيف $-\\frac12y$ (عكس اتجاه $y$) والمحصلة من البداية إلى النهاية.",
+   "distractor_notes": [
+    "",
+    "استخدم $+\\frac12y$.",
+    "خطأ في الاتجاه.",
+    "خطأ."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص131 س7",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y131-q7.png",
+     "alt": "المتجه x أفقي والمتجه y مائل"
+    },
+    {
+     "src": "qimg/tahsili/math-y131-q7-2.png",
+     "alt": "أربعة مثلثات متجهات مرقمة: (1) 2x أفقي ثم −½y والمحصلة 2x−½y، (2) و(4) فيهما +½y، (3) ترتيب الرسم معكوس"
+    }
+   ]
+  },
+  {
+   "topic": 4,
+   "year": 2024,
+   "stem": "في الشكل، إذا كانت قيمة المتجه $A$ تساوي 5، وقيمة المتجه $B$ تساوي 6، فأي مما يلي يمثل قيمة المحصلة $R$؟",
+   "options": [
+    "$\\sqrt{61}$",
+    "$\\sqrt{40}$",
+    "$\\sqrt{13}$",
+    "$\\sqrt{11}$"
+   ],
+   "correct_index": 0,
+   "explanation": "$R=\\sqrt{25+36}$.",
+   "distractor_notes": [
+    "",
+    "خطأ.",
+    "خطأ.",
+    "جمع لا تربيع."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص131 س8",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y131-q8.png",
+     "alt": "متجهان متعامدان A أفقي و B رأسي والمحصلة R وتر"
+    }
+   ]
+  },
+  {
+   "topic": 5,
+   "year": 2023,
+   "stem": "عند تحليل المتجه إلى مركبتيه، فإن مقدار المتجه الأساسي يساوي...",
+   "options": [
+    "قسمة احدى مركبتيه",
+    "حاصل جمع مركبتيه",
+    "حاصل ضرب مركبتيه",
+    "متوسط قيمة مركبتيه"
+   ],
+   "correct_index": 1,
+   "explanation": "المتجه هو المحصلة (الجمع الاتجاهي) لمركبتيه.",
+   "distractor_notes": [
+    "خطأ.",
+    "",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تذكر",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص131 س9"
+  },
+  {
+   "topic": 5,
+   "year": 2023,
+   "stem": "أطلقت قذيفة بزاوية $45^\\circ$ مع الأفقي، وبسرعة ابتدائية $80m/s$، وبالتالي فإن سرعتها الأفقية بوحدة $m/s$ تساوي:",
+   "options": [
+    "$80\\sqrt2$",
+    "$80$",
+    "$40\\sqrt2$",
+    "$40$"
+   ],
+   "correct_index": 2,
+   "explanation": "$80\\cos45^\\circ=40\\sqrt2$.",
+   "distractor_notes": [
+    "خطأ.",
+    "هذا المقدار الكلي.",
+    "",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص131 س10"
+  },
+  {
+   "topic": 5,
+   "year": 2021,
+   "stem": "يدفع علي عربة قص العشب بقوة مقدارها $450N$ وبزاوية $60^\\circ$ مع سطح الأرض. ما مقدار المركبة الأفقية؟",
+   "options": [
+    "$450\\sqrt3N$",
+    "$225\\sqrt3N$",
+    "$225N$",
+    "$250N$"
+   ],
+   "correct_index": 2,
+   "explanation": "$450\\cos60^\\circ=225$.",
+   "distractor_notes": [
+    "خطأ.",
+    "هذه المركبة الرأسية.",
+    "",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص131 س11"
+  },
+  {
+   "topic": 5,
+   "year": 2021,
+   "stem": "أي المتجهات التالية له مركبة أفقية أكبر؟",
+   "options": [
+    "الشكل (1)",
+    "الشكل (2)",
+    "الشكل (3)",
+    "الشكل (4)"
+   ],
+   "correct_index": 1,
+   "explanation": "المتجه الأفقي كله مركبة أفقية بطول 4 وحدات.",
+   "distractor_notes": [
+    "مركبته الأفقية 3.",
+    "",
+    "مركبته الأفقية صغيرة.",
+    "مركبته الأفقية أقل من 4."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص131 س12",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y131-q12.png",
+     "alt": "أربعة متجهات على شبكات مرقمة: (1) مائل لأسفل يمين، (2) أفقي طوله 4، (3) مائل لأعلى يسار، (4) مائل لأعلى يمين"
+    }
+   ]
+  },
+  {
+   "topic": 6,
+   "year": 2025,
+   "stem": "إذا كانت نقطة بداية المتجه $(3,5)$، وطوله 3 فما هي نقطة نهايته؟",
+   "options": [
+    "$(3,1)$",
+    "$(3,2)$",
+    "$(1,2)$",
+    "$(2,1)$"
+   ],
+   "correct_index": 1,
+   "explanation": "البعد بين $(3,5)$ و $(3,2)$ يساوي 3.",
+   "distractor_notes": [
+    "الطول 4.",
+    "",
+    "الطول $\\sqrt{13}$.",
+    "الطول $\\sqrt{17}$."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص131 س13"
+  },
+  {
+   "topic": 6,
+   "year": 2023,
+   "stem": "ما الصورة الإحداثية لـ $\\overrightarrow{AB}$، حيث $A(-4,1)$، $B(2,-5)$؟",
+   "options": [
+    "$\\langle-8,-5\\rangle$",
+    "$\\langle-4,1\\rangle$",
+    "$\\langle6,-6\\rangle$",
+    "$\\langle2,-5\\rangle$"
+   ],
+   "correct_index": 2,
+   "explanation": "$\\langle2-(-4),-5-1\\rangle$.",
+   "distractor_notes": [
+    "خطأ.",
+    "هذه النقطة A.",
+    "",
+    "هذه النقطة B."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص131 س14"
+  },
+  {
+   "topic": 6,
+   "year": 2023,
+   "stem": "إذا كانت الصورة الإحداثية للمتجه $\\overrightarrow{AB}=\\langle7,4\\rangle$، وكانت $A(d,1)$ و $B(4,5)$ فإن $d$ تساوي...",
+   "options": [
+    "$-3$",
+    "$0$",
+    "$3$",
+    "$7$"
+   ],
+   "correct_index": 0,
+   "explanation": "$4-d=7$ إذن $d=-3$.",
+   "distractor_notes": [
+    "",
+    "خطأ.",
+    "خطأ في الإشارة.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص132 س15"
+  },
+  {
+   "topic": 6,
+   "year": 2023,
+   "stem": "طول المتجه $C=\\langle0,6\\rangle$ يساوي..",
+   "options": [
+    "$8$",
+    "$6$",
+    "$4$",
+    "$2$"
+   ],
+   "correct_index": 1,
+   "explanation": "$\\sqrt{0^2+6^2}=6$.",
+   "distractor_notes": [
+    "خطأ.",
+    "",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص132 س17"
+  },
+  {
+   "topic": 6,
+   "year": 2024,
+   "stem": "إذا كان $V=\\langle\\sqrt2,4,\\sqrt3\\rangle$ فإن $|V|$ يساوي...",
+   "options": [
+    "$\\sqrt{17}$",
+    "$\\sqrt{19}$",
+    "$\\sqrt{21}$",
+    "$\\sqrt{29}$"
+   ],
+   "correct_index": 2,
+   "explanation": "$\\sqrt{2+16+3}=\\sqrt{21}$.",
+   "distractor_notes": [
+    "خطأ.",
+    "خطأ.",
+    "",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص132 س18"
+  },
+  {
+   "topic": 6,
+   "year": 2023,
+   "stem": "إذا كان طول المتجه $\\overrightarrow{AB}$ يساوي 5، وكان $A(x,1)$، $B(2,5)$، فما قيمة $x$؟",
+   "options": [
+    "$2$",
+    "$-1$",
+    "$1$",
+    "$-5$"
+   ],
+   "correct_index": 1,
+   "explanation": "$(2-x)^2+16=25$ إذن $2-x=\\pm3$، و $x=-1$ (أو 5).",
+   "distractor_notes": [
+    "خطأ.",
+    "",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص132 س19"
+  },
+  {
+   "topic": 6,
+   "year": 2021,
+   "stem": "من التمثيل البياني، إذا كان طول المتجه $A=3$، فما طول المتجه $\\overrightarrow{AY}$؟",
+   "options": [
+    "$0$",
+    "$5$",
+    "$3$",
+    "$6$"
+   ],
+   "correct_index": 2,
+   "explanation": "$6-3=3$.",
+   "distractor_notes": [
+    "خطأ.",
+    "خطأ.",
+    "",
+    "هذا طول المتجه من الأصل إلى Y."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص132 س20",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y132-q20.png",
+     "alt": "متجه رأسي من الأصل يمر بالنقطة A عند 3 وينتهي عند Y عند 6"
+    }
+   ]
+  },
+  {
+   "topic": 6,
+   "year": 2025,
+   "stem": "إذا كان لدينا المتجهين $A=\\langle3,4\\rangle$ و $B=\\langle2,-1\\rangle$؛ فأوجد $3A-B$.",
+   "options": [
+    "$\\langle7,13\\rangle$",
+    "$\\langle1,5\\rangle$",
+    "$\\langle11,13\\rangle$",
+    "$\\langle7,3\\rangle$"
+   ],
+   "correct_index": 0,
+   "explanation": "$\\langle9-2,12+1\\rangle$.",
+   "distractor_notes": [
+    "",
+    "نسي ضرب A في 3.",
+    "جمع بدل الطرح في المركبة الأولى.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص132 س21"
+  },
+  {
+   "topic": 7,
+   "year": 2023,
+   "stem": "متجه الوحدة الذي له نفس اتجاه المتجه $v=\\langle\\sqrt2,\\sqrt2\\rangle$",
+   "options": [
+    "$\\left\\langle\\frac{\\sqrt2}{2},\\frac{\\sqrt2}{2}\\right\\rangle$",
+    "$\\langle-1,-1\\rangle$",
+    "$\\left\\langle\\frac12,\\frac12\\right\\rangle$",
+    "$\\left\\langle-\\frac12,-\\frac12\\right\\rangle$"
+   ],
+   "correct_index": 0,
+   "explanation": "$|v|=2$ فنقسم كل مركبة على 2.",
+   "distractor_notes": [
+    "",
+    "عكس الاتجاه.",
+    "طوله ليس 1.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص132 س22"
+  },
+  {
+   "topic": 7,
+   "year": 2023,
+   "stem": "المتجه $\\overrightarrow{AB}$ حيث $A(-2,7)$ و $B(6,3)$؛ يُكتب بدلالة متجهي الوحدة على الصورة...",
+   "options": [
+    "$8i-4j$",
+    "$-8i-4j$",
+    "$4i-4j$",
+    "$-4i+4j$"
+   ],
+   "correct_index": 0,
+   "explanation": "$\\langle6+2,3-7\\rangle=\\langle8,-4\\rangle$.",
+   "distractor_notes": [
+    "",
+    "خطأ في الإشارة.",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص132 س23"
+  },
+  {
+   "topic": 7,
+   "year": 2021,
+   "stem": "أي التالي يُعبر عن المتجه في الشكل؟",
+   "options": [
+    "$3i+j$",
+    "$-3i+j$",
+    "$2i+j$",
+    "$-2i+2j$"
+   ],
+   "correct_index": 2,
+   "explanation": "الإزاحة الأفقية 2 والرأسية 1.",
+   "distractor_notes": [
+    "الإزاحة الأفقية 2.",
+    "خطأ.",
+    "",
+    "خطأ."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص132 س24",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y132-q24.png",
+     "alt": "متجه على شبكة يتحرك وحدتين يمينًا ووحدة لأعلى"
+    }
+   ]
+  },
+  {
+   "topic": 8,
+   "year": 2025,
+   "stem": "ما الصورة الإحداثية لمتجه طوله 6 وزاوية اتجاهه مع الأفقي $150^\\circ$؟",
+   "options": [
+    "$\\langle-3\\sqrt3,3\\rangle$",
+    "$\\langle3,-3\\sqrt3\\rangle$",
+    "$\\langle3,3\\sqrt3\\rangle$",
+    "$\\langle3\\sqrt3,-3\\rangle$"
+   ],
+   "correct_index": 0,
+   "explanation": "$\\langle6\\cos150^\\circ,6\\sin150^\\circ\\rangle$.",
+   "distractor_notes": [
+    "",
+    "خطأ.",
+    "خطأ.",
+    "الإشارتان معكوستان."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص132 س25"
+  },
+  {
+   "topic": 8,
+   "year": 2025,
+   "stem": "ما الصورة الإحداثية للمتجه $|v|=20$ وزاوية اتجاهه مع الأفقي $135^\\circ$؟",
+   "options": [
+    "$\\langle-20\\sqrt2,20\\sqrt2\\rangle$",
+    "$\\langle-10\\sqrt2,10\\sqrt2\\rangle$",
+    "$\\langle-10,10\\rangle$",
+    "$\\langle-20,20\\rangle$"
+   ],
+   "correct_index": 1,
+   "explanation": "$\\langle20\\cos135^\\circ,20\\sin135^\\circ\\rangle$.",
+   "distractor_notes": [
+    "خطأ.",
+    "",
+    "خطأ.",
+    "طوله ليس 20."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص132 س26"
+  },
+  {
+   "topic": 9,
+   "year": 2024,
+   "stem": "إذا تم ضرب متجهان متعامدان فإن الزاوية بينهما...",
+   "options": [
+    "منفرجة",
+    "قائمة",
+    "مستقيمة",
+    "حادة"
+   ],
+   "correct_index": 1,
+   "explanation": "التعامد يعني زاوية $90^\\circ$.",
+   "distractor_notes": [
+    "خطأ.",
+    "",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تذكر",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص132 س27"
+  },
+  {
+   "topic": 9,
+   "year": 2023,
+   "stem": "ناتج ضرب متجهان عموديان غير صفريان يساوي:",
+   "options": [
+    "$1$",
+    "$2$",
+    "$-1$",
+    "$0$"
+   ],
+   "correct_index": 3,
+   "explanation": "الضرب الداخلي لمتجهين متعامدين صفر.",
+   "distractor_notes": [
+    "خطأ.",
+    "خطأ.",
+    "خطأ.",
+    ""
+   ],
+   "thinking_level": "تذكر",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص132 س29"
+  },
+  {
+   "topic": 9,
+   "year": 2023,
+   "stem": "المتجه العمودي على المتجه $v=\\langle4,-1\\rangle$ هو..",
+   "options": [
+    "$\\langle-1,4\\rangle$",
+    "$\\langle8,2\\rangle$",
+    "$\\langle2,8\\rangle$",
+    "$\\langle1,-4\\rangle$"
+   ],
+   "correct_index": 2,
+   "explanation": "$4(2)+(-1)(8)=0$.",
+   "distractor_notes": [
+    "الضرب الداخلي $-8$.",
+    "خطأ.",
+    "",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص132 س30"
+  },
+  {
+   "topic": 9,
+   "year": 2023,
+   "stem": "إذا كان $a=\\langle-9,k\\rangle$، $b=\\langle-5,-15\\rangle$، فإن قيمة $k$ التي تجعل المتجهين متعامدين هي...",
+   "options": [
+    "$\\frac13$",
+    "$3$",
+    "$\\frac{25}{3}$",
+    "$7$"
+   ],
+   "correct_index": 1,
+   "explanation": "$45-15k=0$.",
+   "distractor_notes": [
+    "خطأ.",
+    "",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص132 س31"
+  },
+  {
+   "topic": 10,
+   "year": 2025,
+   "stem": "أي العبارات التالية خاطئة؟",
+   "options": [
+    "$3i+4j$",
+    "$|V|=5$",
+    "$\\theta=\\tan^{-1}\\left(\\frac43\\right)$",
+    "$\\langle4,3\\rangle$"
+   ],
+   "correct_index": 3,
+   "explanation": "الصورة الصحيحة $\\langle3,4\\rangle$.",
+   "distractor_notes": [
+    "صحيحة.",
+    "صحيحة.",
+    "صحيحة.",
+    ""
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص132 س32",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y132-q32.png",
+     "alt": "متجه من نقطة الأصل إلى النقطة (3,4) يصنع زاوية θ مع المحور x"
+    }
+   ]
+  },
+  {
+   "topic": 10,
+   "year": 2025,
+   "stem": "إذا كان المتجهان $u=\\langle\\sqrt3,1\\rangle$، $v=\\langle0,4\\rangle$، فما قياس الزاوية بين المتجهين $u,v$؟",
+   "options": [
+    "$30^\\circ$",
+    "$60^\\circ$",
+    "$120^\\circ$",
+    "$240^\\circ$"
+   ],
+   "correct_index": 1,
+   "explanation": "$\\cos\\theta=\\frac{4}{2\\times4}=\\frac12$.",
+   "distractor_notes": [
+    "زاوية u مع المحور x.",
+    "",
+    "خطأ.",
+    "الزاوية بين متجهين لا تتجاوز $180^\\circ$."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص132 س33"
+  },
+  {
+   "topic": 10,
+   "year": 2023,
+   "stem": "الزاوية بين المتجهين $\\langle3,-3\\rangle$، $\\langle2,2\\rangle$ تساوي...",
+   "options": [
+    "$90^\\circ$",
+    "$180^\\circ$",
+    "$60^\\circ$",
+    "$30^\\circ$"
+   ],
+   "correct_index": 0,
+   "explanation": "الضرب الداخلي $6-6=0$.",
+   "distractor_notes": [
+    "",
+    "ليسا متعاكسين.",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص133 س34"
+  },
+  {
+   "topic": 10,
+   "year": 2024,
+   "stem": "ما قياس الزاوية بين المتجهين $\\langle3,3\\rangle$، $\\langle2,0\\rangle$؟",
+   "options": [
+    "$30^\\circ$",
+    "$45^\\circ$",
+    "$120^\\circ$",
+    "$135^\\circ$"
+   ],
+   "correct_index": 1,
+   "explanation": "$\\cos\\theta=\\frac{6}{3\\sqrt2\\times2}=\\frac{\\sqrt2}2$.",
+   "distractor_notes": [
+    "خطأ.",
+    "",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص133 س35"
+  },
+  {
+   "topic": 11,
+   "year": 2022,
+   "stem": "إذا كان $A(-5,0,2)$، $B(3,6,2)$ فإن متجه الوحدة الذي له اتجاه $\\overrightarrow{AB}$ هو ...",
+   "options": [
+    "$\\left\\langle\\frac45,\\frac35,0\\right\\rangle$",
+    "$\\left\\langle2,\\frac32,0\\right\\rangle$",
+    "$\\langle-1,3,2\\rangle$",
+    "$\\left\\langle\\frac{-4}5,\\frac{-3}5,0\\right\\rangle$"
+   ],
+   "correct_index": 0,
+   "explanation": "$\\overrightarrow{AB}=\\langle8,6,0\\rangle$ وطوله 10.",
+   "distractor_notes": [
+    "",
+    "قسم على 4 لا على الطول.",
+    "خطأ.",
+    "عكس الاتجاه."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص133 س36"
+  },
+  {
+   "topic": 12,
+   "year": 2024,
+   "stem": "إذا كان $u=\\langle b,-3,1\\rangle$، $v=\\langle-2,-1,3\\rangle$، فما قيمة $b$ التي تجعل المتجهين $u,v$ متعامدين؟",
+   "options": [
+    "$-6$",
+    "$-3$",
+    "$3$",
+    "$6$"
+   ],
+   "correct_index": 2,
+   "explanation": "$-2b+3+3=0$.",
+   "distractor_notes": [
+    "خطأ.",
+    "خطأ في الإشارة.",
+    "",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص133 س37"
+  },
+  {
+   "topic": 12,
+   "year": 2024,
+   "stem": "إذا كان $u=\\langle4,x,2\\rangle$، $v=\\langle2,-3,5\\rangle$، فما قيمة $x$ التي تجعل المتجهين متعامدين؟",
+   "options": [
+    "$5$",
+    "$6$",
+    "$7$",
+    "$8$"
+   ],
+   "correct_index": 1,
+   "explanation": "$8-3x+10=0$.",
+   "distractor_notes": [
+    "خطأ.",
+    "",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص133 س38"
+  },
+  {
+   "topic": 13,
+   "year": 2021,
+   "stem": "إذا كان $u=\\langle1,-1,0\\rangle$، $v=\\langle0,2,1\\rangle$ متجهين، فإن $u\\times v$ يساوي..",
+   "options": [
+    "$\\langle-1,-1,2\\rangle$",
+    "$\\langle1,1,-2\\rangle$",
+    "$\\langle-1,1,2\\rangle$",
+    "$\\langle1,-1,-2\\rangle$"
+   ],
+   "correct_index": 0,
+   "explanation": "بالمحدد: $\\langle(-1)(1)-0,\\ 0-1,\\ 2-0\\rangle$.",
+   "distractor_notes": [
+    "",
+    "هذا $v\\times u$.",
+    "خطأ في المركبة الثانية.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص133 س40"
+  },
+  {
+   "topic": 13,
+   "year": 2022,
+   "stem": "إذا كان $u=\\langle2,1,-2\\rangle$، $v=\\langle-2,5,3\\rangle$ فما ناتج ضرب المتجهين $u\\times v$؟",
+   "options": [
+    "$\\langle-4,5,-6\\rangle$",
+    "$\\langle13,2,12\\rangle$",
+    "$\\langle13,-2,12\\rangle$",
+    "$\\langle-7,-2,5\\rangle$"
+   ],
+   "correct_index": 2,
+   "explanation": "$\\langle3+10,\\ 4-6,\\ 10+2\\rangle$.",
+   "distractor_notes": [
+    "ضرب المركبات المتناظرة.",
+    "خطأ في إشارة المركبة الثانية.",
+    "",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص133 س41"
+  },
+  {
+   "topic": 1,
+   "year": null,
+   "stem": "أي الكميات التالية كمية متجهة؟",
+   "options": [
+    "سيارة تسير بسرعة $30km/h$",
+    "دفع عربة بقوة مقدارها $70N$",
+    "سقوط حجر رأسيًا لأسفل بسرعة $9m/s$",
+    "سباح قطع مسافة قدرها $800m$"
+   ],
+   "correct_index": 2,
+   "explanation": "ذُكر المقدار والاتجاه معًا.",
+   "distractor_notes": [
+    "لا اتجاه لها.",
+    "لم يُحدد اتجاه.",
+    "",
+    "المسافة كمية قياسية."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص134 س43"
+  },
+  {
+   "topic": 2,
+   "year": null,
+   "stem": "قياس زاوية الاتجاه الحقيقي للمتجه..",
+   "options": [
+    "$35^\\circ$",
+    "$035^\\circ$",
+    "$055^\\circ$",
+    "$090^\\circ$"
+   ],
+   "correct_index": 2,
+   "explanation": "يقاس من الشمال مع عقارب الساعة: $90^\\circ-35^\\circ=55^\\circ$.",
+   "distractor_notes": [
+    "هذه الزاوية مع الشرق.",
+    "الاتجاه الحقيقي يقاس من الشمال.",
+    "",
+    "خطأ."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص134 س44",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y134-q44.png",
+     "alt": "متجه a يصنع زاوية 35° فوق المحور x الموجب"
+    }
+   ]
+  },
+  {
+   "topic": 2,
+   "year": null,
+   "stem": "زاوية الاتجاه الربعي للمتجه في الشكل:",
+   "options": [
+    "$N\\,35^\\circ\\,E$",
+    "$N\\,55^\\circ\\,E$",
+    "$W\\,55^\\circ\\,S$",
+    "$N\\,35^\\circ\\,W$"
+   ],
+   "correct_index": 0,
+   "explanation": "الزاوية $35^\\circ$ من الشمال باتجاه الشرق.",
+   "distractor_notes": [
+    "",
+    "الزاوية مع الشمال 35.",
+    "خطأ.",
+    "المتجه شرقي."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص134 س45",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y134-q45.png",
+     "alt": "متجه v يميل 35° عن الشمال نحو الشرق"
+    }
+   ]
+  },
+  {
+   "topic": 2,
+   "year": null,
+   "stem": "إذا كان اتجاه متجه $180^\\circ$ فإن قياس زاوية اتجاهه الحقيقي...",
+   "options": [
+    "$90^\\circ$",
+    "$180^\\circ$",
+    "$270^\\circ$",
+    "$300^\\circ$"
+   ],
+   "correct_index": 2,
+   "explanation": "الزاوية $180^\\circ$ القياسية تشير إلى الغرب، والغرب اتجاهه الحقيقي $270^\\circ$.",
+   "distractor_notes": [
+    "خطأ.",
+    "هذا الجنوب في الاتجاه الحقيقي.",
+    "",
+    "خطأ."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص134 س46"
+  },
+  {
+   "topic": 2,
+   "year": null,
+   "stem": "إذا كان قياس زاوية الاتجاه الحقيقي لمتجه هي $155^\\circ$، فإن اتجاهه الربعي..",
+   "options": [
+    "$N\\,55^\\circ\\,E$",
+    "$S\\,25^\\circ\\,E$",
+    "$W\\,55^\\circ\\,S$",
+    "$N\\,35^\\circ\\,E$"
+   ],
+   "correct_index": 1,
+   "explanation": "$180^\\circ-155^\\circ=25^\\circ$ شرق الجنوب.",
+   "distractor_notes": [
+    "خطأ.",
+    "",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص134 س47"
+  },
+  {
+   "topic": 3,
+   "year": null,
+   "stem": "في الشكل، أي الخيارات التالية يمثل العلاقة بين المتجهين $a,b$؟",
+   "options": [
+    "متطابقان",
+    "متساويان",
+    "$a$ معكوس لـ $b$",
+    "متوازيان"
+   ],
+   "correct_index": 3,
+   "explanation": "لهما خطا عمل متوازيان.",
+   "distractor_notes": [
+    "خطأ.",
+    "ليسا في الاتجاه نفسه.",
+    "ليس لهما الطول نفسه.",
+    ""
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص134 س48",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y134-q48.png",
+     "alt": "متجهان متوازيان a لأعلى و b لأسفل"
+    }
+   ]
+  },
+  {
+   "topic": 4,
+   "year": null,
+   "stem": "في الشكل، إذا كانت قيمة المتجه $A=8$، والمتجه $B=6$، فكم قيمة المحصلة R؟",
+   "options": [
+    "$2$",
+    "$14$",
+    "$10$",
+    "$16$"
+   ],
+   "correct_index": 2,
+   "explanation": "$\\sqrt{64+36}=10$.",
+   "distractor_notes": [
+    "طرح المقدارين.",
+    "جمع المقدارين.",
+    "",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص134 س50",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y134-q50.png",
+     "alt": "متجهان متعامدان A رأسي و B أفقي والمحصلة R"
+    }
+   ]
+  },
+  {
+   "topic": 4,
+   "year": null,
+   "stem": "المتجه الذي يمثل محصلة المتجهين الآخرين في الشكل هو...",
+   "options": [
+    "$w$",
+    "$u$",
+    "$v$",
+    "$w+v$"
+   ],
+   "correct_index": 1,
+   "explanation": "$u=v+w$ من بداية الأول إلى نهاية الثاني.",
+   "distractor_notes": [
+    "خطأ.",
+    "",
+    "خطأ.",
+    "هذا وصف المحصلة لا اسمها."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص134 س51",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y134-q51.png",
+     "alt": "مثلث متجهات v ثم w والمتجه u من بداية v إلى نهاية w"
+    }
+   ]
+  },
+  {
+   "topic": 4,
+   "year": null,
+   "stem": "كلما نقصت الزاوية المحصورة بين متجهين ..",
+   "options": [
+    "تنقص قيمة المحصلة",
+    "تزيد قيمة المحصلة",
+    "لا تتأثر قيمة المحصلة",
+    "تثبت المحصلة"
+   ],
+   "correct_index": 1,
+   "explanation": "أكبر محصلة عند الزاوية صفر.",
+   "distractor_notes": [
+    "العكس.",
+    "",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص134 س52"
+  },
+  {
+   "topic": 5,
+   "year": null,
+   "stem": "في الشكل $100N$ لمركبتين أفقية ورأسية، أي العبارات التالية صحيح مهما كانت قيمة $\\theta$؟",
+   "options": [
+    "المركبة الأفقية أكبر من $50N$",
+    "المجموع المتجهي للمركبة الأفقية والمركبة الرأسية $=100N$",
+    "المركبة الأفقية $=$ المركبة الرأسية $=25N$",
+    "المركبة الرأسية أكبر من $50N$"
+   ],
+   "correct_index": 1,
+   "explanation": "المركبتان تجمعان اتجاهيًا لتعطيا المتجه الأصلي.",
+   "distractor_notes": [
+    "يعتمد على الزاوية.",
+    "",
+    "خطأ.",
+    "يعتمد على الزاوية."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص134 س54",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y134-q54.png",
+     "alt": "متجه 100N يصنع زاوية θ مع المحور x"
+    }
+   ]
+  },
+  {
+   "topic": 5,
+   "year": null,
+   "stem": "لاعب يركل كرة قدم فوق سطح الأرض بسرعة مقدارها $40ft/s$، وبزاوية $30^\\circ$ مع الأرض، ما مقدار المركبة الرأسية؟",
+   "options": [
+    "$20\\,ft/s$",
+    "$20\\sqrt3\\,ft/s$",
+    "$40\\,ft/s$",
+    "$40\\sqrt3\\,ft/s$"
+   ],
+   "correct_index": 0,
+   "explanation": "$40\\sin30^\\circ=20$.",
+   "distractor_notes": [
+    "",
+    "هذه المركبة الأفقية.",
+    "هذا المقدار الكلي.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص135 س55"
+  },
+  {
+   "topic": 6,
+   "year": null,
+   "stem": "أوجد طول المتجه $\\overrightarrow{AB}$ الذي بدايته $A(-2,3)$ ونهايته $B(-1,-3)$",
+   "options": [
+    "$\\sqrt{30}$",
+    "$\\sqrt{37}$",
+    "$12$",
+    "$\\sqrt{87}$"
+   ],
+   "correct_index": 1,
+   "explanation": "$\\sqrt{1^2+(-6)^2}=\\sqrt{37}$.",
+   "distractor_notes": [
+    "خطأ.",
+    "",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص135 س56"
+  },
+  {
+   "topic": 6,
+   "year": null,
+   "stem": "إذا كان $A=\\langle1,2\\rangle$، $B=\\langle-3,5\\rangle$، $C=\\langle4,0\\rangle$ فأوجد: $C-2A+B$",
+   "options": [
+    "$\\langle1,-1\\rangle$",
+    "$\\langle-1,1\\rangle$",
+    "$\\langle0,-14\\rangle$",
+    "$\\langle-14,0\\rangle$"
+   ],
+   "correct_index": 1,
+   "explanation": "$\\langle4-2-3,\\ 0-4+5\\rangle$.",
+   "distractor_notes": [
+    "الإشارتان معكوستان.",
+    "",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص135 س57"
+  },
+  {
+   "topic": 6,
+   "year": null,
+   "stem": "إذا كانت النقطتان $A(2,2)$، $B(5,6)$، فإن البعد بينهما يساوي..",
+   "options": [
+    "$5$",
+    "$\\sqrt5$",
+    "$4$",
+    "$\\sqrt6$"
+   ],
+   "correct_index": 0,
+   "explanation": "$\\sqrt{9+16}=5$.",
+   "distractor_notes": [
+    "",
+    "نسي التربيع.",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص135 س60"
+  },
+  {
+   "topic": 6,
+   "year": null,
+   "stem": "أي المتجهات التالية طوله 6 وحدات؟",
+   "options": [
+    "$\\langle2,4\\rangle$",
+    "$\\langle\\sqrt5,1\\rangle$",
+    "$\\langle3\\sqrt3,3\\rangle$",
+    "$\\langle2,\\sqrt3\\rangle$"
+   ],
+   "correct_index": 2,
+   "explanation": "$\\sqrt{27+9}=6$.",
+   "distractor_notes": [
+    "طوله $\\sqrt{20}$.",
+    "طوله $\\sqrt6$.",
+    "",
+    "طوله $\\sqrt7$."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص135 س61"
+  },
+  {
+   "topic": 6,
+   "year": null,
+   "stem": "إذا كانت نقطة البداية لمتجه هي $(3,5)$، وطوله 4 فما هي نقطة النهاية؟",
+   "options": [
+    "$(0,\\sqrt7+5)$",
+    "$(\\sqrt7+5,0)$",
+    "$(2,1)$",
+    "$(0,0)$"
+   ],
+   "correct_index": 0,
+   "explanation": "$\\sqrt{9+7}=4$.",
+   "distractor_notes": [
+    "",
+    "طوله ليس 4.",
+    "طوله $\\sqrt{17}$.",
+    "طوله $\\sqrt{34}$."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص135 س63"
+  },
+  {
+   "topic": 14,
+   "year": null,
+   "stem": "إذا كان $-\\frac12v=\\langle-4,12\\rangle$ فإن $v$ يساوي...",
+   "options": [
+    "$\\langle2,-6\\rangle$",
+    "$\\langle-2,6\\rangle$",
+    "$\\langle-8,24\\rangle$",
+    "$\\langle8,-24\\rangle$"
+   ],
+   "correct_index": 3,
+   "explanation": "نضرب في $-2$.",
+   "distractor_notes": [
+    "ضرب في $-\\frac12$ بدل القسمة.",
+    "خطأ.",
+    "نسي الإشارة السالبة.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص135 س64"
+  },
+  {
+   "topic": 14,
+   "year": null,
+   "stem": "إذا كانت $a=\\langle6,3\\rangle$، $b=\\langle7,3\\rangle$، فما قيمة $a-b$؟",
+   "options": [
+    "$\\langle-1,0\\rangle$",
+    "$\\langle-1,3\\rangle$",
+    "$\\langle1,3\\rangle$",
+    "$\\langle3,4\\rangle$"
+   ],
+   "correct_index": 0,
+   "explanation": "$\\langle6-7,3-3\\rangle$.",
+   "distractor_notes": [
+    "",
+    "خطأ.",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص135 س65"
+  },
+  {
+   "topic": 14,
+   "year": null,
+   "stem": "إذا كان $u=\\langle-1,4\\rangle$ و $u+v=\\langle4,5\\rangle$، فإن $v$ يساوي...",
+   "options": [
+    "$\\langle3,9\\rangle$",
+    "$\\langle5,1\\rangle$",
+    "$\\langle-5,-1\\rangle$",
+    "$\\langle3,1\\rangle$"
+   ],
+   "correct_index": 1,
+   "explanation": "$v=\\langle4+1,5-4\\rangle$.",
+   "distractor_notes": [
+    "جمع بدل الطرح.",
+    "",
+    "عكس الإشارة.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص135 س66"
+  },
+  {
+   "topic": 14,
+   "year": null,
+   "stem": "إذا كان $y=\\langle1,3\\rangle$، $w=\\langle-1,2\\rangle$، فما ناتج: $y+3w$",
+   "options": [
+    "$\\langle1,3\\rangle$",
+    "$\\langle2,5\\rangle$",
+    "$\\langle2,11\\rangle$",
+    "$\\langle-2,9\\rangle$"
+   ],
+   "correct_index": 3,
+   "explanation": "$\\langle1-3,3+6\\rangle$.",
+   "distractor_notes": [
+    "خطأ.",
+    "خطأ.",
+    "خطأ.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص135 س68"
+  },
+  {
+   "topic": 7,
+   "year": null,
+   "stem": "ما متجه الوحدة $u$ الذي له نفس اتجاه المتجه $v=\\langle4,3\\rangle$",
+   "options": [
+    "$\\left\\langle\\frac45,\\frac35\\right\\rangle$",
+    "$\\left\\langle\\frac54,\\frac54\\right\\rangle$",
+    "$\\langle2,2\\rangle$",
+    "$\\langle4,3\\rangle$"
+   ],
+   "correct_index": 0,
+   "explanation": "نقسم على $|v|=5$.",
+   "distractor_notes": [
+    "",
+    "خطأ.",
+    "خطأ.",
+    "طوله 5."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص135 س69"
+  },
+  {
+   "topic": 7,
+   "year": null,
+   "stem": "المتجه $v=\\langle2,3\\rangle$ بدلالة متجهي الوحدة القياسيين يساوي...",
+   "options": [
+    "$2i+3j$",
+    "$2i-3j$",
+    "$5i+j$",
+    "$i+5j$"
+   ],
+   "correct_index": 0,
+   "explanation": "$\\langle a,b\\rangle=ai+bj$.",
+   "distractor_notes": [
+    "",
+    "خطأ في الإشارة.",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تذكر",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص135 س73"
+  },
+  {
+   "topic": 7,
+   "year": null,
+   "stem": "المتجه $v=5i-2j$ بالصورة الإحداثية يساوي...",
+   "options": [
+    "$\\langle5,2\\rangle$",
+    "$\\langle2,5\\rangle$",
+    "$\\langle5,-2\\rangle$",
+    "$\\langle-2,5\\rangle$"
+   ],
+   "correct_index": 2,
+   "explanation": "$ai+bj=\\langle a,b\\rangle$.",
+   "distractor_notes": [
+    "أهمل الإشارة.",
+    "خطأ.",
+    "",
+    "المركبتان معكوستان."
+   ],
+   "thinking_level": "تذكر",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص135 س74"
+  },
+  {
+   "topic": 8,
+   "year": null,
+   "stem": "ما الصورة الإحداثية لمتجه طوله 6 وزاوية اتجاهه $\\frac{2\\pi}{3}$",
+   "options": [
+    "$\\langle-3,-3\\sqrt3\\rangle$",
+    "$\\langle-3,3\\sqrt3\\rangle$",
+    "$\\langle3,-3\\sqrt3\\rangle$",
+    "$\\langle3,3\\sqrt3\\rangle$"
+   ],
+   "correct_index": 1,
+   "explanation": "$\\langle6\\cos120^\\circ,6\\sin120^\\circ\\rangle$.",
+   "distractor_notes": [
+    "الزاوية في الربع الثاني.",
+    "",
+    "خطأ.",
+    "هذا للزاوية $\\frac\\pi3$."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص136 س76"
+  },
+  {
+   "topic": 8,
+   "year": null,
+   "stem": "الصورة الإحداثية لمتجه $v$ طوله 14 وزاوية اتجاهه مع الأفقي $210^\\circ$:",
+   "options": [
+    "$\\langle7,7\\sqrt3\\rangle$",
+    "$\\langle-7\\sqrt3,-7\\rangle$",
+    "$\\langle-7\\sqrt3,7\\rangle$",
+    "$\\langle14,210\\rangle$"
+   ],
+   "correct_index": 1,
+   "explanation": "$\\langle14\\cos210^\\circ,14\\sin210^\\circ\\rangle$.",
+   "distractor_notes": [
+    "خطأ.",
+    "",
+    "الزاوية في الربع الثالث.",
+    "هذه الصورة القطبية."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص136 س79"
+  },
+  {
+   "topic": 15,
+   "year": null,
+   "stem": "ما زاوية المتجه $\\langle3,\\sqrt3\\rangle$ مع الاتجاه الأفقي؟",
+   "options": [
+    "$90^\\circ$",
+    "$60^\\circ$",
+    "$45^\\circ$",
+    "$30^\\circ$"
+   ],
+   "correct_index": 3,
+   "explanation": "$\\tan\\theta=\\frac{\\sqrt3}{3}$.",
+   "distractor_notes": [
+    "خطأ.",
+    "هذا $\\tan^{-1}\\sqrt3$.",
+    "خطأ.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص136 س81"
+  },
+  {
+   "topic": 9,
+   "year": null,
+   "stem": "إذا كان $y=\\langle1,3\\rangle$، $w=\\langle-1,2\\rangle$، فما ناتج $y\\cdot w$",
+   "options": [
+    "$1$",
+    "$5$",
+    "$3$",
+    "$15$"
+   ],
+   "correct_index": 1,
+   "explanation": "$-1+6=5$.",
+   "distractor_notes": [
+    "خطأ.",
+    "",
+    "خطأ.",
+    "هذا $y\\cdot3w$."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص136 س84"
+  },
+  {
+   "topic": 9,
+   "year": 2020,
+   "stem": "إذا كانت $A(7,3)$ و $B(3,4)$ و $O(0,0)$، أوجد $\\overrightarrow{BA}\\cdot\\overrightarrow{OA}$",
+   "options": [
+    "$28$",
+    "$5$",
+    "$25$",
+    "$0$"
+   ],
+   "correct_index": 2,
+   "explanation": "$\\overrightarrow{BA}=\\langle4,-1\\rangle$، $\\overrightarrow{OA}=\\langle7,3\\rangle$، $28-3=25$.",
+   "distractor_notes": [
+    "خطأ.",
+    "خطأ.",
+    "",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص136 س87"
+  },
+  {
+   "topic": 9,
+   "year": null,
+   "stem": "إذا كان $c=\\langle-2,7\\rangle$، $u=\\langle-3,6\\rangle$، $v=\\langle2,-5\\rangle$، $w=\\langle8,4\\rangle$، فإن المتجهين المتعامدين هما...",
+   "options": [
+    "$u,v$",
+    "$v,w$",
+    "$u,w$",
+    "$v,c$"
+   ],
+   "correct_index": 2,
+   "explanation": "$u\\cdot w=-24+24=0$.",
+   "distractor_notes": [
+    "الضرب الداخلي $-36$.",
+    "الضرب الداخلي $-4$.",
+    "",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص136 س88"
+  },
+  {
+   "topic": 10,
+   "year": null,
+   "stem": "ما قياس الزاوية بين المتجهين $\\langle-9,0\\rangle$، $\\langle-1,-1\\rangle$؟",
+   "options": [
+    "$0^\\circ$",
+    "$45^\\circ$",
+    "$90^\\circ$",
+    "$135^\\circ$"
+   ],
+   "correct_index": 1,
+   "explanation": "$\\cos\\theta=\\frac{9}{9\\sqrt2}=\\frac{1}{\\sqrt2}$.",
+   "distractor_notes": [
+    "خطأ.",
+    "",
+    "الضرب الداخلي ليس صفرًا.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص136 س91"
+  },
+  {
+   "topic": 10,
+   "year": null,
+   "stem": "الزاوية المحصورة بين المتجهين $A=3i+j$، $B=i-3j$ تساوي..",
+   "options": [
+    "$\\frac\\pi6$",
+    "$\\frac\\pi3$",
+    "$\\frac\\pi4$",
+    "$\\frac\\pi2$"
+   ],
+   "correct_index": 3,
+   "explanation": "$A\\cdot B=3-3=0$.",
+   "distractor_notes": [
+    "خطأ.",
+    "خطأ.",
+    "خطأ.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص136 س93"
+  },
+  {
+   "topic": 11,
+   "year": null,
+   "stem": "أي مما يلي يُمثل المتجه $\\overrightarrow{AB}$ إذا كان: $A(3,4,-4)$، $B(-5,2,1)$",
+   "options": [
+    "$\\langle-8,-2,5\\rangle$",
+    "$\\langle8,-2,3\\rangle$",
+    "$\\langle8,2,-3\\rangle$",
+    "$\\langle-8,-2,-3\\rangle$"
+   ],
+   "correct_index": 0,
+   "explanation": "$\\langle-5-3,2-4,1+4\\rangle$.",
+   "distractor_notes": [
+    "",
+    "خطأ.",
+    "إشارات المركبات معكوسة.",
+    "خطأ في المركبة الثالثة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص136 س94"
+  },
+  {
+   "topic": 11,
+   "year": null,
+   "stem": "إذا أرادت أسماء أن تشتري طاولة مثلثة للقهوة، وكانت إحداثيات رأسي أحد أضلاعها هي $(3,5,2)$، $(7,9,2)$، فما طول ضلعها؟",
+   "options": [
+    "$4\\sqrt2$",
+    "$\\frac12$",
+    "$\\sqrt3$",
+    "$2$"
+   ],
+   "correct_index": 0,
+   "explanation": "$\\sqrt{16+16+0}=4\\sqrt2$.",
+   "distractor_notes": [
+    "",
+    "خطأ.",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص136 س95"
+  }
+ ]
+}

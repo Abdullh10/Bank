@@ -1,0 +1,1238 @@
+{
+ "meta": {
+  "source": "تجميعات منصة يلو للرياضيات، وتجميعات منصة أينشتاين الإضافية",
+  "lesson": "الإحداثيات القطبية والأعداد المركبة"
+ },
+ "questions": [
+  {
+   "topic": 1,
+   "year": 2025,
+   "stem": "أي النقاط التالية يُعد تمثيلًا آخر للنقطة $\\left(-2,\\frac{7\\pi}{6}\\right)$ في المستوى القطبي؟",
+   "options": [
+    "$\\left(2,\\frac\\pi6\\right)$",
+    "$\\left(-2,\\frac\\pi6\\right)$",
+    "$\\left(2,\\frac{11\\pi}{6}\\right)$",
+    "$\\left(-2,\\frac{11\\pi}{6}\\right)$"
+   ],
+   "correct_index": 0,
+   "explanation": "$(-r,\\theta)=(r,\\theta\\pm\\pi)$، و $\\frac{7\\pi}6-\\pi=\\frac\\pi6$.",
+   "distractor_notes": [
+    "",
+    "غيّر الزاوية دون تغيير إشارة $r$.",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص138 س1"
+  },
+  {
+   "topic": 1,
+   "year": 2023,
+   "stem": "ما إحداثيات النقطة A؟",
+   "options": [
+    "$\\left(3,\\frac{2\\pi}{3}\\right)$",
+    "$\\left(-3,\\frac{5\\pi}{3}\\right)$",
+    "$\\left(-3,-\\frac{3\\pi}{2}\\right)$",
+    "$\\left(-3,\\frac{2\\pi}{3}\\right)$"
+   ],
+   "correct_index": 3,
+   "explanation": "النقطة A هي $\\left(3,\\frac{5\\pi}3\\right)$ وتكافئ $\\left(-3,\\frac{2\\pi}3\\right)$.",
+   "distractor_notes": [
+    "الاتجاه معاكس.",
+    "تقع عند $\\frac{2\\pi}3$.",
+    "خطأ.",
+    ""
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "صعب",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص138 س2",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y138-q2.png",
+     "alt": "مستوى قطبي فيه النقطة A على الدائرة الثالثة باتجاه الزاوية 5π/3"
+    }
+   ]
+  },
+  {
+   "topic": 1,
+   "year": 2025,
+   "stem": "ما النقطة التي إحداثياتها $(1,\\sqrt3)$ على المستوى القطبي؟",
+   "options": [
+    "$t$",
+    "$n$",
+    "$x$",
+    "$f$"
+   ],
+   "correct_index": 1,
+   "explanation": "$r=2$ و $\\theta=60^\\circ$.",
+   "distractor_notes": [
+    "خطأ.",
+    "",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص138 س3",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y138-q3.png",
+     "alt": "مستوى قطبي بالدرجات عليه النقاط t و n و f و x"
+    }
+   ]
+  },
+  {
+   "topic": 1,
+   "year": 2022,
+   "stem": "إحداثيات النقطة T الموضحة في الشكل هي....",
+   "options": [
+    "$\\left(6,\\frac{3\\pi}{5}\\right)$",
+    "$\\left(6,\\frac{3\\pi}{4}\\right)$",
+    "$\\left(6,\\frac{4\\pi}{3}\\right)$",
+    "$\\left(6,\\frac{5\\pi}{3}\\right)$"
+   ],
+   "correct_index": 3,
+   "explanation": "T على الدائرة السادسة في الربع الرابع بزاوية $300^\\circ$.",
+   "distractor_notes": [
+    "هذه في الربع الثاني.",
+    "هذه في الربع الثاني.",
+    "هذه في الربع الثالث.",
+    ""
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص138 س4",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y138-q4.png",
+     "alt": "مستوى قطبي فيه النقطة T على الدائرة السادسة باتجاه 5π/3"
+    }
+   ]
+  },
+  {
+   "topic": 1,
+   "year": 2021,
+   "stem": "تمثيل النقطة D في الشكل هو ...",
+   "options": [
+    "$\\left(-1,\\frac\\pi2\\right)$",
+    "$\\left(1,\\frac\\pi2\\right)$",
+    "$(-1,\\pi)$",
+    "$\\left(0,\\frac\\pi2\\right)$"
+   ],
+   "correct_index": 0,
+   "explanation": "الضلع $\\frac\\pi2$ ومسافة سالبة 1 تعطي نقطة تحت القطب.",
+   "distractor_notes": [
+    "",
+    "هذه فوق القطب.",
+    "خطأ.",
+    "هذا القطب."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص138 س5",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y138-q5.png",
+     "alt": "النقطة D تحت القطب بوحدة واحدة على امتداد الضلع π/2"
+    }
+   ]
+  },
+  {
+   "topic": 2,
+   "year": 2025,
+   "stem": "ما المسافة بين النقطتين القطبيتين $(6,2\\pi)$، $\\left(5,\\frac{3\\pi}{2}\\right)$ تقريبًا؟",
+   "options": [
+    "$5.8$",
+    "$6.8$",
+    "$7.8$",
+    "$8.8$"
+   ],
+   "correct_index": 2,
+   "explanation": "الفرق بين الزاويتين $\\frac\\pi2$ فالمسافة $\\sqrt{36+25}=\\sqrt{61}\\approx7.8$.",
+   "distractor_notes": [
+    "خطأ.",
+    "خطأ.",
+    "",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص138 س6"
+  },
+  {
+   "topic": 3,
+   "year": 2025,
+   "stem": "حول النقطة $\\left(100,\\frac{7\\pi}{6}\\right)$ إلى الصيغة الديكارتية ..",
+   "options": [
+    "$(50,50\\sqrt3)$",
+    "$(50\\sqrt3,50)$",
+    "$(-50,-50\\sqrt3)$",
+    "$(-50\\sqrt3,-50)$"
+   ],
+   "correct_index": 3,
+   "explanation": "$x=100\\cos210^\\circ$، $y=100\\sin210^\\circ$.",
+   "distractor_notes": [
+    "خطأ.",
+    "الإشارتان خطأ.",
+    "تبديل الجيب وجيب التمام.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص138 س8"
+  },
+  {
+   "topic": 3,
+   "year": 2024,
+   "stem": "الإحداثيات الديكارتية للنقطة $T(-4,60^\\circ)$ هي..",
+   "options": [
+    "$(-2,-2\\sqrt3)$",
+    "$(-2\\sqrt3,-2)$",
+    "$(2,2\\sqrt3)$",
+    "$(2\\sqrt3,2)$"
+   ],
+   "correct_index": 0,
+   "explanation": "$x=-4\\cos60^\\circ=-2$، $y=-4\\sin60^\\circ=-2\\sqrt3$.",
+   "distractor_notes": [
+    "",
+    "تبديل الجيب وجيب التمام.",
+    "أهمل إشارة $r$.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص138 س9"
+  },
+  {
+   "topic": 3,
+   "year": 2021,
+   "stem": "أي العبارات التالية يُمثل المتجه في الصورة الديكارتية؟",
+   "options": [
+    "$(-3,3\\sqrt3)$",
+    "$(-3,-3\\sqrt3)$",
+    "$(3,-3\\sqrt3)$",
+    "$(3,3\\sqrt3)$"
+   ],
+   "correct_index": 0,
+   "explanation": "$(6\\cos120^\\circ,6\\sin120^\\circ)$.",
+   "distractor_notes": [
+    "",
+    "المتجه في الربع الثاني.",
+    "خطأ.",
+    "هذا للزاوية $60^\\circ$."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص138 س11",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y138-q11.png",
+     "alt": "متجه طوله 6 بزاوية 120° مع المحور x"
+    }
+   ]
+  },
+  {
+   "topic": 3,
+   "year": 2024,
+   "stem": "ما الإحداثيات الديكارتية للنقطة $\\left(1,\\frac\\pi2\\right)$؟",
+   "options": [
+    "$(0,1)$",
+    "$(1,0)$",
+    "$(1,1)$",
+    "$(0,0)$"
+   ],
+   "correct_index": 0,
+   "explanation": "$(\\cos90^\\circ,\\sin90^\\circ)$.",
+   "distractor_notes": [
+    "",
+    "الإحداثيان معكوسان.",
+    "خطأ.",
+    "هذا القطب."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص138 س12"
+  },
+  {
+   "topic": 4,
+   "year": 2025,
+   "stem": "ما صورة المعادلة القطبية $2r=8$ في الصيغة الديكارتية؟",
+   "options": [
+    "$x+y=3$",
+    "$x^2+y^2=16$",
+    "$x^2+y^3=3\\sin\\theta$",
+    "$x^2=3y^2$"
+   ],
+   "correct_index": 1,
+   "explanation": "$r=4$ و $r^2=x^2+y^2$.",
+   "distractor_notes": [
+    "خطأ.",
+    "",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص139 س13"
+  },
+  {
+   "topic": 4,
+   "year": 2021,
+   "stem": "ما مركز الدائرة من المعادلة $r=2(\\cos\\theta-2\\sin\\theta)+\\frac4r$؟",
+   "options": [
+    "$(1,2)$",
+    "$(1,-2)$",
+    "$(-1,2)$",
+    "$(-1,-2)$"
+   ],
+   "correct_index": 1,
+   "explanation": "بالضرب في $r$: $x^2+y^2=2x-4y+4$، فـ $(x-1)^2+(y+2)^2=9$.",
+   "distractor_notes": [
+    "خطأ في إشارة الإحداثي الصادي.",
+    "",
+    "الإشارتان معكوستان.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص139 س14"
+  },
+  {
+   "topic": 4,
+   "year": 2024,
+   "stem": "الصورة الديكارتية للمعادلة $r=7$ هي...",
+   "options": [
+    "$x+y=49$",
+    "$x^2+y^2=49$",
+    "$x^2-y^2=49$",
+    "$x^2+y^2=7$"
+   ],
+   "correct_index": 1,
+   "explanation": "$r^2=x^2+y^2=49$.",
+   "distractor_notes": [
+    "خطأ.",
+    "",
+    "خطأ.",
+    "نسي التربيع."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص139 س15"
+  },
+  {
+   "topic": 4,
+   "year": 2024,
+   "stem": "عجلة ماء أدنى نقطة فيها $(0,0)$ وأعلى نقطة $(0,30)$، ما المعادلة القطبية التي تمثل العجلة؟",
+   "options": [
+    "$r=30\\cos\\theta$",
+    "$r=15\\cos\\theta$",
+    "$r=30\\sin\\theta$",
+    "$r=15\\sin\\theta$"
+   ],
+   "correct_index": 2,
+   "explanation": "دائرة قطرها 30 تمس القطب ومركزها على المحور $y$.",
+   "distractor_notes": [
+    "هذه دائرة على المحور x.",
+    "خطأ.",
+    "",
+    "قطرها 15 فقط."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص139 س16",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y139-q16.png",
+     "alt": "عجلة دائرية أدنى نقطة فيها (0,0) وأعلاها (0,30)"
+    }
+   ]
+  },
+  {
+   "topic": 4,
+   "year": 2024,
+   "stem": "حول المعادلة التالية للصورة الديكارتية $r=\\frac{7}{\\sec\\theta}$",
+   "options": [
+    "$x^2+y^2=7x$",
+    "$x^2+y^2=49$",
+    "$x^2-y^2=49$",
+    "$x^2+y^2=7y$"
+   ],
+   "correct_index": 0,
+   "explanation": "$r=7\\cos\\theta$ فـ $r^2=7r\\cos\\theta$.",
+   "distractor_notes": [
+    "",
+    "خطأ.",
+    "خطأ.",
+    "هذا من $7\\sin\\theta$."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص139 س18"
+  },
+  {
+   "topic": 5,
+   "year": 2024,
+   "stem": "ما الصورة القطبية للمعادلة $x=2$؟",
+   "options": [
+    "$r=2$",
+    "$\\theta=2$",
+    "$r=2\\tan\\theta$",
+    "$r=2\\sec\\theta$"
+   ],
+   "correct_index": 3,
+   "explanation": "$r\\cos\\theta=2$.",
+   "distractor_notes": [
+    "هذه دائرة.",
+    "خطأ.",
+    "خطأ.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص139 س19"
+  },
+  {
+   "topic": 5,
+   "year": 2025,
+   "stem": "المعادلة $(x-2)^2+(y-2)^2=8$ بالصيغة القطبية تساوي...",
+   "options": [
+    "$r=4(\\sin\\theta+\\cos\\theta)$",
+    "$r=\\sin^2\\theta+\\cos^2\\theta$",
+    "$r=4\\sin\\theta$",
+    "$r=4\\cos\\theta$"
+   ],
+   "correct_index": 0,
+   "explanation": "$x^2+y^2=4x+4y$ فـ $r^2=4r\\cos\\theta+4r\\sin\\theta$.",
+   "distractor_notes": [
+    "",
+    "خطأ.",
+    "نسي حد $x$.",
+    "نسي حد $y$."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص139 س21"
+  },
+  {
+   "topic": 5,
+   "year": 2024,
+   "stem": "ما الصورة القطبية لدائرة مركزها $(0,0)$ ونصف قطرها 4؟",
+   "options": [
+    "$r=4$",
+    "$r=2$",
+    "$r=16$",
+    "$r=1$"
+   ],
+   "correct_index": 0,
+   "explanation": "$x^2+y^2=16$ تعني $r=4$.",
+   "distractor_notes": [
+    "",
+    "خطأ.",
+    "هذه $r^2$.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص139 س22"
+  },
+  {
+   "topic": 6,
+   "year": 2021,
+   "stem": "أكتب العدد المركب $2+2i\\sqrt3$ بالصورة القطبية",
+   "options": [
+    "$4(\\cos120^\\circ+i\\sin120^\\circ)$",
+    "$4(\\cos60^\\circ+i\\sin60^\\circ)$",
+    "$4(\\cos300^\\circ+i\\sin300^\\circ)$",
+    "$4(\\cos240^\\circ+i\\sin60^\\circ)$"
+   ],
+   "correct_index": 1,
+   "explanation": "$r=\\sqrt{4+12}=4$، $\\tan\\theta=\\sqrt3$ في الربع الأول.",
+   "distractor_notes": [
+    "الجزء الحقيقي موجب.",
+    "",
+    "الجزء التخيلي موجب.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص139 س23"
+  },
+  {
+   "topic": 6,
+   "year": 2025,
+   "stem": "الصورة الديكارتية للعدد المركب: $2(\\cos45^\\circ+i\\sin45^\\circ)$",
+   "options": [
+    "$\\sqrt2+\\sqrt2i$",
+    "$2i\\sqrt2$",
+    "$2\\sqrt2+2i\\sqrt2$",
+    "$2+2i$"
+   ],
+   "correct_index": 0,
+   "explanation": "$2\\cdot\\frac{\\sqrt2}2+2\\cdot\\frac{\\sqrt2}2i$.",
+   "distractor_notes": [
+    "",
+    "خطأ.",
+    "نسي $\\frac{\\sqrt2}2$.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص139 س24"
+  },
+  {
+   "topic": 6,
+   "year": 2025,
+   "stem": "ما القيمة المطلقة لـ $Z=4-6i$؟",
+   "options": [
+    "$\\sqrt{4+6}$",
+    "$\\sqrt{4^2+6^2}$",
+    "$\\sqrt{4-6}$",
+    "$\\sqrt{(4+6)^2}$"
+   ],
+   "correct_index": 1,
+   "explanation": "$|a+bi|=\\sqrt{a^2+b^2}$.",
+   "distractor_notes": [
+    "نسي التربيع.",
+    "",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص139 س25"
+  },
+  {
+   "topic": 6,
+   "year": 2024,
+   "stem": "سعة العدد المركب $Z=1+\\sqrt3i$ تساوي..",
+   "options": [
+    "$\\frac\\pi6$",
+    "$\\frac\\pi3$",
+    "$\\pi$",
+    "$\\frac\\pi2$"
+   ],
+   "correct_index": 1,
+   "explanation": "$\\tan\\theta=\\sqrt3$ في الربع الأول.",
+   "distractor_notes": [
+    "خطأ.",
+    "",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص139 س26"
+  },
+  {
+   "topic": 7,
+   "year": 2022,
+   "stem": "إذا كان $z_1=2\\left(\\cos\\frac\\pi6+i\\sin\\frac\\pi6\\right)$، $z_2=5\\left(\\cos\\frac\\pi3+i\\sin\\frac\\pi3\\right)$، فما حاصل ضرب $z_1z_2$؟",
+   "options": [
+    "$10\\left(\\cos\\frac\\pi2+i\\sin\\frac\\pi2\\right)$",
+    "$10\\left(\\cos\\frac\\pi2-i\\sin\\frac\\pi2\\right)$",
+    "$10\\left(\\cos^2\\frac{\\pi^2}{18}+i\\sin\\frac{\\pi^2}{18}\\right)$",
+    "$10\\left(\\cos^2\\frac{\\pi^2}{18}-i\\sin\\frac{\\pi^2}{18}\\right)$"
+   ],
+   "correct_index": 0,
+   "explanation": "نضرب المقياسين ونجمع الزاويتين.",
+   "distractor_notes": [
+    "",
+    "الإشارة موجبة.",
+    "تضرب الزوايا بدل جمعها.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص139 س28"
+  },
+  {
+   "topic": 7,
+   "year": 2023,
+   "stem": "خارج قسمة العبارتين التاليتين هو... $12(\\cos80^\\circ+i\\sin80^\\circ)\\div4(\\cos20^\\circ+i\\sin20^\\circ)$",
+   "options": [
+    "$\\frac12+\\frac{\\sqrt3}2i$",
+    "$\\frac12-\\frac{\\sqrt3}2i$",
+    "$\\frac32+\\frac{3i\\sqrt3}2$",
+    "$\\frac32-\\frac{3i\\sqrt3}2$"
+   ],
+   "correct_index": 2,
+   "explanation": "$3(\\cos60^\\circ+i\\sin60^\\circ)$.",
+   "distractor_notes": [
+    "نسي قسمة المقياسين.",
+    "خطأ.",
+    "",
+    "خطأ في الإشارة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص139 س29"
+  },
+  {
+   "topic": 8,
+   "year": 2024,
+   "stem": "ما الصورة الديكارتية للمقدار: $\\left[2\\left(\\cos\\frac\\pi4+i\\sin\\frac\\pi4\\right)\\right]^2$",
+   "options": [
+    "$-4$",
+    "$4i$",
+    "$4$",
+    "$-4i$"
+   ],
+   "correct_index": 1,
+   "explanation": "$4\\left(\\cos\\frac\\pi2+i\\sin\\frac\\pi2\\right)=4i$.",
+   "distractor_notes": [
+    "خطأ.",
+    "",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص139 س30"
+  },
+  {
+   "topic": 8,
+   "year": 2021,
+   "stem": "قيمة المقدار $[2(\\cos22.5^\\circ+i\\sin22.5^\\circ)]^4$ تساوي ..",
+   "options": [
+    "$-16$",
+    "$-16i$",
+    "$16$",
+    "$16i$"
+   ],
+   "correct_index": 3,
+   "explanation": "$16(\\cos90^\\circ+i\\sin90^\\circ)$.",
+   "distractor_notes": [
+    "هذا للزاوية $180^\\circ$.",
+    "خطأ في الإشارة.",
+    "هذا للزاوية $0^\\circ$.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص140 س31"
+  },
+  {
+   "topic": 8,
+   "year": 2022,
+   "stem": "قيمة المقدار $(1+i\\sqrt3)^6$ تساوي ..",
+   "options": [
+    "$64$",
+    "$27$",
+    "$64\\sqrt3$",
+    "$27\\sqrt3$"
+   ],
+   "correct_index": 0,
+   "explanation": "$1+i\\sqrt3=2(\\cos60^\\circ+i\\sin60^\\circ)$، والأس 6 يعطي $64(\\cos360^\\circ+i\\sin360^\\circ)$.",
+   "distractor_notes": [
+    "",
+    "خطأ.",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص140 س32"
+  },
+  {
+   "topic": 9,
+   "year": 2023,
+   "stem": "عند إيجاد الجذور الرباعية للعدد واحد فإن مقياس الجذر الثالث يساوي ..",
+   "options": [
+    "$1$",
+    "$2$",
+    "$3$",
+    "$4$"
+   ],
+   "correct_index": 0,
+   "explanation": "مقياس كل جذر $\\sqrt[4]1=1$.",
+   "distractor_notes": [
+    "",
+    "خطأ.",
+    "ترتيب الجذر لا يؤثر في مقياسه.",
+    "خطأ."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص140 س33"
+  },
+  {
+   "topic": 1,
+   "year": null,
+   "stem": "في الإحداثيات القطبية، أي مما يلي لا يكافئ $(3,2\\pi)$؟",
+   "options": [
+    "$(3,360^\\circ)$",
+    "$(3,\\pi)$",
+    "$(3,0^\\circ)$",
+    "$(3,4\\pi)$"
+   ],
+   "correct_index": 1,
+   "explanation": "$(3,\\pi)$ في الاتجاه المعاكس.",
+   "distractor_notes": [
+    "يكافئها.",
+    "",
+    "يكافئها.",
+    "يكافئها."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص141 س34"
+  },
+  {
+   "topic": 1,
+   "year": null,
+   "stem": "تمثيل النقطة $(2,50^\\circ)$ في المستوى القطبي هو نفسه تمثيل النقطة ...",
+   "options": [
+    "$(50,2^\\circ)$",
+    "$(2,130^\\circ)$",
+    "$(-2,-50^\\circ)$",
+    "$(-2,230^\\circ)$"
+   ],
+   "correct_index": 3,
+   "explanation": "$(r,\\theta)=(-r,\\theta+180^\\circ)$.",
+   "distractor_notes": [
+    "الإحداثيان معكوسان.",
+    "خطأ.",
+    "خطأ.",
+    ""
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص141 س35"
+  },
+  {
+   "topic": 1,
+   "year": null,
+   "stem": "الشكل يُمثل المعادلة القطبية ..",
+   "options": [
+    "$r=2$",
+    "$r=3$",
+    "$r=4$",
+    "$r=6$"
+   ],
+   "correct_index": 1,
+   "explanation": "دائرة مركزها القطب ونصف قطرها 3.",
+   "distractor_notes": [
+    "خطأ.",
+    "",
+    "خطأ.",
+    "هذا القطر."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص141 س36",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y141-q36.png",
+     "alt": "دائرة مركزها القطب تمر بالعدد 3 على المحور القطبي"
+    }
+   ]
+  },
+  {
+   "topic": 1,
+   "year": null,
+   "stem": "المعادلة القطبية $r=4$ تمثيلها البياني عبارة عن دائرة طول قطرها ...",
+   "options": [
+    "$2$",
+    "$3$",
+    "$4$",
+    "$8$"
+   ],
+   "correct_index": 3,
+   "explanation": "القطر $2r=8$.",
+   "distractor_notes": [
+    "خطأ.",
+    "خطأ.",
+    "هذا نصف القطر.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص141 س37"
+  },
+  {
+   "topic": 1,
+   "year": null,
+   "stem": "التمثيل البياني للمعادلة القطبية $\\theta=30^\\circ$ عبارة عن..",
+   "options": [
+    "دائرة قطرها 15",
+    "دائرة قطرها 30",
+    "مستقيم ميله $\\frac{\\sqrt3}{3}$",
+    "مستقيم ميله $\\sqrt3$"
+   ],
+   "correct_index": 2,
+   "explanation": "مستقيم يمر بالقطب ميله $\\tan30^\\circ$.",
+   "distractor_notes": [
+    "خطأ.",
+    "خطأ.",
+    "",
+    "هذا للزاوية $60^\\circ$."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص141 س38"
+  },
+  {
+   "topic": 2,
+   "year": null,
+   "stem": "أوجد المسافة التقريبية بين النقطتين التاليتين: $(3,90^\\circ)$ و $(8,330^\\circ)$",
+   "options": [
+    "$3$",
+    "$8$",
+    "$5$",
+    "$10$"
+   ],
+   "correct_index": 3,
+   "explanation": "$d^2=9+64-48\\cos240^\\circ=97$، $d\\approx9.8$.",
+   "distractor_notes": [
+    "خطأ.",
+    "خطأ.",
+    "طرح المقياسين.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص141 س39"
+  },
+  {
+   "topic": 2,
+   "year": null,
+   "stem": "إحداثيين قطبيين عبارة عن $(3,0^\\circ)$ و $(4,\\theta)$، كم قيمة $\\theta$ التي تجعل المسافة بين النقطتين تساوي 5 وحدات؟",
+   "options": [
+    "$60^\\circ$",
+    "$30^\\circ$",
+    "$90^\\circ$",
+    "$180^\\circ$"
+   ],
+   "correct_index": 2,
+   "explanation": "$25=9+16-24\\cos\\theta$ إذن $\\cos\\theta=0$.",
+   "distractor_notes": [
+    "خطأ.",
+    "خطأ.",
+    "",
+    "المسافة 7."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص141 س40"
+  },
+  {
+   "topic": 2,
+   "year": null,
+   "stem": "المسافة بين النقطتين $(4,240^\\circ)$ و $(-3,60^\\circ)$ تساوي ..",
+   "options": [
+    "$-3$",
+    "$1$",
+    "$3$",
+    "$2$"
+   ],
+   "correct_index": 1,
+   "explanation": "$(-3,60^\\circ)=(3,240^\\circ)$ فالنقطتان على الشعاع نفسه.",
+   "distractor_notes": [
+    "المسافة لا تكون سالبة.",
+    "",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص141 س41"
+  },
+  {
+   "topic": 2,
+   "year": null,
+   "stem": "إذا كان $P_1=(0,40^\\circ)$ و $P_2=(3,60^\\circ)$ فإن المسافة بين النقطتين تساوي ..",
+   "options": [
+    "$0$",
+    "$3$",
+    "$40$",
+    "$60$"
+   ],
+   "correct_index": 1,
+   "explanation": "$P_1$ هي القطب فالمسافة هي $r$ للنقطة الثانية.",
+   "distractor_notes": [
+    "خطأ.",
+    "",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص141 س42"
+  },
+  {
+   "topic": 2,
+   "year": null,
+   "stem": "المسافة بين النقطتين $(-3,60^\\circ)$ و $(40,420^\\circ)$ في المستوى القطبي هي...",
+   "options": [
+    "$33$",
+    "$43$",
+    "$81$",
+    "$29$"
+   ],
+   "correct_index": 1,
+   "explanation": "$(-3,60^\\circ)=(3,240^\\circ)$ و $(40,420^\\circ)=(40,60^\\circ)$، الفرق $180^\\circ$ فالمسافة $3+40$.",
+   "distractor_notes": [
+    "خطأ.",
+    "",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص141 س44"
+  },
+  {
+   "topic": 3,
+   "year": null,
+   "stem": "الصورة القطبية للنقطة $(1,\\sqrt3)$؟",
+   "options": [
+    "$\\left(2,\\frac\\pi6\\right)$",
+    "$\\left(\\frac\\pi6,2\\right)$",
+    "$\\left(2,\\frac\\pi3\\right)$",
+    "$\\left(\\frac\\pi3,2\\right)$"
+   ],
+   "correct_index": 2,
+   "explanation": "$r=2$، $\\tan\\theta=\\sqrt3$.",
+   "distractor_notes": [
+    "خطأ.",
+    "الترتيب خطأ.",
+    "",
+    "الترتيب خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص141 س46"
+  },
+  {
+   "topic": 3,
+   "year": null,
+   "stem": "ما الصورة القطبية للنقطة $(-1,-1)$؟",
+   "options": [
+    "$(1,45^\\circ)$",
+    "$(\\sqrt2,225^\\circ)$",
+    "$(\\sqrt2,135^\\circ)$",
+    "$(\\sqrt2,315^\\circ)$"
+   ],
+   "correct_index": 1,
+   "explanation": "النقطة في الربع الثالث و $r=\\sqrt2$.",
+   "distractor_notes": [
+    "خطأ.",
+    "",
+    "الربع الثاني.",
+    "الربع الرابع."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص141 س49"
+  },
+  {
+   "topic": 5,
+   "year": null,
+   "stem": "ما الصورة القطبية للمعادلة $y^2=x$؟",
+   "options": [
+    "$r=\\cot\\theta\\csc\\theta$",
+    "$r=\\tan\\theta\\sec\\theta$",
+    "$r=\\sin\\theta\\sec\\theta$",
+    "$r=\\cot\\theta\\sin\\theta$"
+   ],
+   "correct_index": 0,
+   "explanation": "$r^2\\sin^2\\theta=r\\cos\\theta$.",
+   "distractor_notes": [
+    "",
+    "هذا من $x^2=y$.",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص141 س50"
+  },
+  {
+   "topic": 5,
+   "year": null,
+   "stem": "ما الصورة القطبية للمعادلة $x^2+(y-2)^2=4$؟",
+   "options": [
+    "$r=\\sin\\theta$",
+    "$r=2\\sin\\theta$",
+    "$r=4\\sin\\theta$",
+    "$r=8\\sin\\theta$"
+   ],
+   "correct_index": 2,
+   "explanation": "$x^2+y^2=4y$.",
+   "distractor_notes": [
+    "خطأ.",
+    "خطأ.",
+    "",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص141 س53"
+  },
+  {
+   "topic": 1,
+   "year": null,
+   "stem": "نصف قطر الدائرة التي معادلتها $r=4\\sin\\theta$ يساوي ..",
+   "options": [
+    "$8$",
+    "$1$",
+    "$2$",
+    "$4$"
+   ],
+   "correct_index": 2,
+   "explanation": "$x^2+(y-2)^2=4$ فنصف القطر 2.",
+   "distractor_notes": [
+    "خطأ.",
+    "خطأ.",
+    "",
+    "هذا القطر."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص142 س54"
+  },
+  {
+   "topic": 6,
+   "year": null,
+   "stem": "سعة العدد المركب $z=7\\left(\\cos\\frac\\pi3+i\\sin\\frac\\pi3\\right)$ هي:",
+   "options": [
+    "$30^\\circ$",
+    "$60^\\circ$",
+    "$90^\\circ$",
+    "$120^\\circ$"
+   ],
+   "correct_index": 1,
+   "explanation": "السعة هي الزاوية $\\frac\\pi3$.",
+   "distractor_notes": [
+    "خطأ.",
+    "",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تذكر",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص142 س56"
+  },
+  {
+   "topic": 6,
+   "year": null,
+   "stem": "مقياس العدد المركب $Z=-3-\\sqrt5i$ يساوي ..",
+   "options": [
+    "$\\sqrt{15}$",
+    "$\\sqrt3$",
+    "$\\sqrt5$",
+    "$\\sqrt{14}$"
+   ],
+   "correct_index": 3,
+   "explanation": "$\\sqrt{9+5}$.",
+   "distractor_notes": [
+    "ضرب بدل التربيع والجمع.",
+    "خطأ.",
+    "خطأ.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص142 س57"
+  },
+  {
+   "topic": 6,
+   "year": null,
+   "stem": "أوجد $(1+i)$ بالصورة القطبية.",
+   "options": [
+    "$2\\left(\\cos\\frac\\pi4+i\\sin\\frac\\pi4\\right)$",
+    "$2\\left(\\cos\\frac\\pi3+i\\sin\\frac\\pi3\\right)$",
+    "$\\sqrt2\\left(\\cos\\frac\\pi4+i\\sin\\frac\\pi4\\right)$",
+    "$\\sqrt2\\left(\\cos\\frac\\pi3+i\\sin\\frac\\pi3\\right)$"
+   ],
+   "correct_index": 2,
+   "explanation": "$r=\\sqrt2$ و $\\theta=\\frac\\pi4$.",
+   "distractor_notes": [
+    "المقياس $\\sqrt2$.",
+    "خطأ.",
+    "",
+    "الزاوية $\\frac\\pi4$."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص142 س58"
+  },
+  {
+   "topic": 6,
+   "year": null,
+   "stem": "الصيغة القطبية للعدد المركب $z=x+yi$ هي ...",
+   "options": [
+    "$\\sqrt{x^2+y^2}$",
+    "$|z|\\cos\\theta$",
+    "$r(\\cos\\theta+i\\sin\\theta)$",
+    "$|z|\\sin\\theta$"
+   ],
+   "correct_index": 2,
+   "explanation": "$x=r\\cos\\theta$، $y=r\\sin\\theta$.",
+   "distractor_notes": [
+    "هذا المقياس فقط.",
+    "هذا الجزء الحقيقي.",
+    "",
+    "هذا الجزء التخيلي."
+   ],
+   "thinking_level": "تذكر",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص142 س60"
+  },
+  {
+   "topic": 6,
+   "year": null,
+   "stem": "عدد مركب مقياسه 3 وسعته $30^\\circ$، ما الصورة القطبية لهذا العدد؟",
+   "options": [
+    "$\\cos90^\\circ-i\\sin90^\\circ$",
+    "$\\sin30^\\circ-i\\cos30^\\circ$",
+    "$3(\\cos30^\\circ+i\\sin30^\\circ)$",
+    "$3(\\sin30^\\circ-i\\cos30^\\circ)$"
+   ],
+   "correct_index": 2,
+   "explanation": "$r(\\cos\\theta+i\\sin\\theta)$.",
+   "distractor_notes": [
+    "خطأ.",
+    "خطأ.",
+    "",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص142 س61"
+  },
+  {
+   "topic": 6,
+   "year": null,
+   "stem": "الصورة القطبية للعدد المركب $z=i$ هي ..",
+   "options": [
+    "$\\left(\\cos\\frac\\pi2+i\\sin\\frac\\pi2\\right)$",
+    "$\\left(\\cos\\frac\\pi6+i\\sin\\frac\\pi6\\right)$",
+    "$\\left(\\cos\\frac\\pi4+i\\sin\\frac\\pi4\\right)$",
+    "$\\left(\\cos\\frac\\pi3+i\\sin\\frac\\pi3\\right)$"
+   ],
+   "correct_index": 0,
+   "explanation": "$i$ على المحور التخيلي الموجب بمقياس 1.",
+   "distractor_notes": [
+    "",
+    "خطأ.",
+    "هذا لـ $\\frac{1+i}{\\sqrt2}$.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص142 س62"
+  },
+  {
+   "topic": 8,
+   "year": null,
+   "stem": "قيمة المقدار $(\\cos15^\\circ+i\\cos75^\\circ)^6$ تساوي...",
+   "options": [
+    "$1$",
+    "$-1$",
+    "$i$",
+    "$-i$"
+   ],
+   "correct_index": 2,
+   "explanation": "$\\cos75^\\circ=\\sin15^\\circ$ فالمقدار $(\\cos15^\\circ+i\\sin15^\\circ)^6=\\cos90^\\circ+i\\sin90^\\circ$.",
+   "distractor_notes": [
+    "خطأ.",
+    "خطأ.",
+    "",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص142 س64"
+  },
+  {
+   "topic": 8,
+   "year": null,
+   "stem": "أوجد قيمة $(i-1)^8$.",
+   "options": [
+    "$16$",
+    "$-16$",
+    "$16i$",
+    "$-16i$"
+   ],
+   "correct_index": 0,
+   "explanation": "$i-1=\\sqrt2(\\cos135^\\circ+i\\sin135^\\circ)$ فالأس 8 يعطي $16(\\cos1080^\\circ+i\\sin1080^\\circ)=16$.",
+   "distractor_notes": [
+    "",
+    "خطأ.",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص142 س65"
+  },
+  {
+   "topic": 9,
+   "year": null,
+   "stem": "عند إيجاد الجذور التكعيبية للعدد المركب $8\\left(\\cos\\frac\\pi2+i\\sin\\frac\\pi2\\right)$، ما مقياس الجذر الثاني؟",
+   "options": [
+    "$1$",
+    "$2$",
+    "$4$",
+    "$8$"
+   ],
+   "correct_index": 1,
+   "explanation": "مقياس كل جذر $\\sqrt[3]8=2$.",
+   "distractor_notes": [
+    "خطأ.",
+    "",
+    "خطأ.",
+    "هذا مقياس العدد."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص142 س66"
+  },
+  {
+   "topic": 9,
+   "year": null,
+   "stem": "ما هو العدد المركب الذي قيمة أحد جذوره الرباعية هي $1+i$؟",
+   "options": [
+    "$4$",
+    "$-4$",
+    "$4i$",
+    "$-4i$"
+   ],
+   "correct_index": 1,
+   "explanation": "$(1+i)^4=(2i)^2=-4$.",
+   "distractor_notes": [
+    "خطأ في الإشارة.",
+    "",
+    "خطأ.",
+    "خطأ."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص142 س67"
+  },
+  {
+   "topic": 9,
+   "year": null,
+   "stem": "عند إيجاد الجذور الخماسية للعدد المركب $3(\\cos\\pi+i\\sin\\pi)$، ما سعة الجذر الأول؟",
+   "options": [
+    "$\\frac\\pi5$",
+    "$\\frac\\pi3$",
+    "$\\pi$",
+    "$5\\pi$"
+   ],
+   "correct_index": 0,
+   "explanation": "سعة الجذر الأول $\\frac\\pi5$.",
+   "distractor_notes": [
+    "",
+    "خطأ.",
+    "هذه سعة العدد.",
+    "ضرب بدل القسمة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · الإحداثيات القطبية والأعداد المركبة · ص142 س68"
+  }
+ ]
+}
