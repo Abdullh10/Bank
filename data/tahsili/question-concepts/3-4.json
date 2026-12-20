@@ -1,0 +1,566 @@
+{
+ "meta": {
+  "subject": 3,
+  "unit": 4,
+  "note": "ربط أسئلة الوحدة 4 بالمفاهيم. السؤال يُعرَّف بـ (topic, number) = موضوعه وترتيبه داخل موضوعه. أول مفهوم هو الأساسي. review: ملاحظة تحتاج قرار المعلم. exclude: سؤال لا يُبنى عليه الإتقان مع السبب."
+ },
+ "items": [
+  {
+   "topic": 1,
+   "number": 1,
+   "concepts": [
+    "phys.forces.types"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 2,
+   "concepts": [
+    "phys.forces.types"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 3,
+   "concepts": [
+    "phys.forces.types"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 4,
+   "concepts": [
+    "phys.forces.types"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 5,
+   "concepts": [
+    "phys.forces.types"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 6,
+   "concepts": [
+    "phys.forces.types"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 1,
+   "concepts": [
+    "phys.forces.newton1"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 2,
+   "concepts": [
+    "phys.forces.newton1"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 3,
+   "concepts": [
+    "phys.forces.newton1"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 4,
+   "concepts": [
+    "phys.forces.newton1"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 5,
+   "concepts": [
+    "phys.forces.newton1"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 6,
+   "concepts": [
+    "phys.forces.newton1"
+   ],
+   "review": "نص السؤال «تنعطف السيارة التي بجانبك نحو اليمين وتشعر أنك تنعطف معها» يصف إحساسًا بالحركة النسبية لا قصورًا ذاتيًا؛ المقصود غالبًا «تنعطف سيارتك نحو اليمين فتشعر أنك تندفع نحو اليسار». المفتاح D (القصور الذاتي) صحيح للصياغة المقصودة."
+  },
+  {
+   "topic": 2,
+   "number": 7,
+   "concepts": [
+    "phys.forces.newton1"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 8,
+   "concepts": [
+    "phys.forces.newton1"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 9,
+   "concepts": [
+    "phys.forces.newton1"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 10,
+   "concepts": [
+    "phys.forces.newton1"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 11,
+   "concepts": [
+    "phys.forces.newton1"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 1,
+   "concepts": [
+    "phys.forces.newton2"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 2,
+   "concepts": [
+    "phys.forces.newton2"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 3,
+   "concepts": [
+    "phys.forces.newton2"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 4,
+   "concepts": [
+    "phys.forces.newton2"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 5,
+   "concepts": [
+    "phys.forces.newton2"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 6,
+   "concepts": [
+    "phys.forces.newton2"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 7,
+   "concepts": [
+    "phys.forces.newton2"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 8,
+   "concepts": [
+    "phys.forces.newton2"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 9,
+   "concepts": [
+    "phys.forces.newton2"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 10,
+   "concepts": [
+    "phys.forces.newton2"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 11,
+   "concepts": [
+    "phys.forces.newton2"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 12,
+   "concepts": [
+    "phys.forces.newton2"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 13,
+   "concepts": [
+    "phys.forces.newton2"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 14,
+   "concepts": [
+    "phys.forces.newton2"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 15,
+   "concepts": [
+    "phys.forces.newton2"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 16,
+   "concepts": [
+    "phys.forces.newton2"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 17,
+   "concepts": [
+    "phys.forces.newton2"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 18,
+   "concepts": [
+    "phys.forces.newton2"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 19,
+   "concepts": [
+    "phys.forces.newton2"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 20,
+   "concepts": [
+    "phys.forces.newton2"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 21,
+   "concepts": [
+    "phys.forces.newton2"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 22,
+   "concepts": [
+    "phys.forces.newton2"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 23,
+   "concepts": [
+    "phys.forces.newton2"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 1,
+   "concepts": [
+    "phys.forces.weight"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 2,
+   "concepts": [
+    "phys.forces.weight"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 3,
+   "concepts": [
+    "phys.forces.weight"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 4,
+   "concepts": [
+    "phys.forces.weight"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 5,
+   "concepts": [
+    "phys.forces.weight"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 6,
+   "concepts": [
+    "phys.forces.weight"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 7,
+   "concepts": [
+    "phys.forces.weight"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 8,
+   "concepts": [
+    "phys.forces.weight"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 9,
+   "concepts": [
+    "phys.forces.weight"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 10,
+   "concepts": [
+    "phys.forces.apparent-weight"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 11,
+   "concepts": [
+    "phys.forces.apparent-weight"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 12,
+   "concepts": [
+    "phys.forces.normal-tension",
+    "phys.forces.weight"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 13,
+   "concepts": [
+    "phys.forces.normal-tension",
+    "phys.forces.apparent-weight"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 14,
+   "concepts": [
+    "phys.forces.apparent-weight"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 15,
+   "concepts": [
+    "phys.forces.apparent-weight"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 16,
+   "concepts": [
+    "phys.forces.weight"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 17,
+   "concepts": [
+    "phys.forces.apparent-weight"
+   ],
+   "review": "الرسم يبدأ بسرعة متناقصة حتى الثانية 3، وهذا لا يناسب قطة تسقط من السكون (تتزايد سرعتها حتى السرعة الحدية). المفتاح A (ثابتة بعد الثانية الثالثة) صحيح بقراءة الرسم."
+  },
+  {
+   "topic": 4,
+   "number": 18,
+   "concepts": [
+    "phys.forces.weight"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 19,
+   "concepts": [
+    "phys.forces.apparent-weight"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 1,
+   "concepts": [
+    "phys.forces.newton3"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 2,
+   "concepts": [
+    "phys.forces.newton3"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 3,
+   "concepts": [
+    "phys.forces.newton3"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 4,
+   "concepts": [
+    "phys.forces.normal-tension"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 5,
+   "concepts": [
+    "phys.forces.normal-tension"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 6,
+   "concepts": [
+    "phys.forces.normal-tension"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 7,
+   "concepts": [
+    "phys.forces.normal-tension"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 8,
+   "concepts": [
+    "phys.forces.normal-tension"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 9,
+   "concepts": [
+    "phys.forces.normal-tension"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 10,
+   "concepts": [
+    "phys.forces.normal-tension"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 11,
+   "concepts": [
+    "phys.forces.normal-tension"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 12,
+   "concepts": [
+    "phys.forces.normal-tension"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 13,
+   "concepts": [
+    "phys.forces.normal-tension"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 14,
+   "concepts": [
+    "phys.forces.normal-tension"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 15,
+   "concepts": [
+    "phys.forces.normal-tension"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 16,
+   "concepts": [
+    "phys.forces.normal-tension"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 17,
+   "concepts": [
+    "phys.forces.normal-tension"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 18,
+   "concepts": [
+    "phys.forces.normal-tension"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 19,
+   "concepts": [
+    "phys.forces.normal-tension"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 20,
+   "concepts": [
+    "phys.forces.normal-tension"
+   ]
+  }
+ ]
+}
