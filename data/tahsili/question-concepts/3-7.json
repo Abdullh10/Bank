@@ -1,0 +1,184 @@
+{
+ "meta": {
+  "subject": 3,
+  "unit": 7,
+  "note": "ربط أسئلة الوحدة 7 بالمفاهيم. السؤال يُعرَّف بـ (topic, number) = موضوعه وترتيبه داخل موضوعه. أول مفهوم هو الأساسي. review: ملاحظة تحتاج قرار المعلم. exclude: سؤال لا يُبنى عليه الإتقان مع السبب."
+ },
+ "items": [
+  {
+   "topic": 1,
+   "number": 1,
+   "concepts": [
+    "phys.gravity.universal"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 2,
+   "concepts": [
+    "phys.gravity.field"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 3,
+   "concepts": [
+    "phys.gravity.universal"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 4,
+   "concepts": [
+    "phys.gravity.universal"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 5,
+   "concepts": [
+    "phys.gravity.universal"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 6,
+   "concepts": [
+    "phys.gravity.universal"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 7,
+   "concepts": [
+    "phys.gravity.field"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 8,
+   "concepts": [
+    "phys.gravity.field"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 9,
+   "concepts": [
+    "phys.gravity.universal"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 10,
+   "concepts": [
+    "phys.gravity.mass-types"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 11,
+   "concepts": [
+    "phys.gravity.mass-types"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 12,
+   "concepts": [
+    "phys.gravity.mass-types"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 13,
+   "concepts": [
+    "phys.gravity.mass-types"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 14,
+   "concepts": [
+    "phys.gravity.mass-types"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 15,
+   "concepts": [
+    "phys.gravity.field"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 1,
+   "concepts": [
+    "phys.gravity.satellites"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 2,
+   "concepts": [
+    "phys.gravity.satellites"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 3,
+   "concepts": [
+    "phys.gravity.kepler"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 4,
+   "concepts": [
+    "phys.gravity.kepler"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 5,
+   "concepts": [
+    "phys.gravity.kepler"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 6,
+   "concepts": [
+    "phys.gravity.kepler"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 7,
+   "concepts": [
+    "phys.gravity.kepler"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 8,
+   "concepts": [
+    "phys.gravity.satellites"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 9,
+   "concepts": [
+    "phys.gravity.kepler"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 10,
+   "concepts": [
+    "phys.gravity.kepler"
+   ]
+  }
+ ]
+}
