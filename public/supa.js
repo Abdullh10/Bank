@@ -1,7 +1,7 @@
 // طبقة الربط مع Supabase: تحوّل مسارات الواجهة البرمجية التي تستخدمها الصفحات إلى استدعاءات دوال قاعدة البيانات،
 // فتبقى الصفحات كما هي سواء عملت على الخادم المحلي أو على Supabase.
 // كل الكتابة تمر عبر دوال محمية في قاعدة البيانات تتحقق من الدور وتسجل التعديل؛ التحقق هنا لتوضيح الأخطاء مبكرًا فقط.
-import { cleanQuestion, cleanObjectiveEdit, autoCheck, similarPairs, ValidationError } from './validate.js';
+import { cleanQuestion, cleanObjectiveEdit, autoCheck, isTahsiliCode, similarPairs, ValidationError } from './validate.js';
 
 const SDK = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm';
 let client;
@@ -59,7 +59,8 @@ const clean = (fn, ...a) => {
 // التحقق الآلي يُحسب بنفس قواعد الخادم المحلي، مع مقارنة نص السؤال بأسئلة الهدف نفسه.
 async function computeAutoCheck(q, objectiveCode) {
   const o = await rpc('get_objective', { p_code: objectiveCode });
-  return autoCheck(q, o.questions.filter(s => !s.excluded).map(s => ({ id: s.id, stem: s.stem })));
+  return autoCheck(q, o.questions.filter(s => !s.excluded).map(s => ({ id: s.id, stem: s.stem })),
+    { skipLength: isTahsiliCode(objectiveCode) });
 }
 async function objectiveCodeOf(questionId) {
   const { data, error } = await client.from('questions').select('objective_id, objectives(code)').eq('id', questionId).single();

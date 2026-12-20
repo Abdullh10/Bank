@@ -1,0 +1,1642 @@
+{
+ "meta": {
+  "source": "تجميعات منصة يلو للرياضيات، وتجميعات منصة أينشتاين الإضافية",
+  "lesson": "المصفوفات"
+ },
+ "questions": [
+  {
+   "topic": 1,
+   "year": 2024,
+   "stem": "ما رتبة المصفوفة $\\begin{bmatrix}1&2&3&4\\\\5&6&7&8\\\\9&10&11&12\\end{bmatrix}$؟",
+   "options": [
+    "$3\\times4$",
+    "$4\\times3$",
+    "$3\\times2$",
+    "$3\\times3$"
+   ],
+   "correct_index": 0,
+   "explanation": "للمصفوفة 3 صفوف و4 أعمدة، فرتبتها $3\\times4$.",
+   "distractor_notes": [
+    "",
+    "الرتبة تُكتب: عدد الصفوف × عدد الأعمدة.",
+    "عدد الأعمدة 4 لا 2.",
+    "عدد الأعمدة 4 لا 3."
+   ],
+   "thinking_level": "تذكر",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص52 س1"
+  },
+  {
+   "topic": 1,
+   "year": 2024,
+   "stem": "ما رتبة المصفوفة $\\begin{bmatrix}1&2\\\\3&4\\\\5&6\\\\7&8\\end{bmatrix}$؟",
+   "options": [
+    "$4\\times4$",
+    "$4\\times2$",
+    "$4\\times8$",
+    "$48\\times4$"
+   ],
+   "correct_index": 1,
+   "explanation": "للمصفوفة 4 صفوف وعمودان، فرتبتها $4\\times2$.",
+   "distractor_notes": [
+    "عدد الأعمدة 2 لا 4.",
+    "",
+    "8 عدد العناصر لا الأعمدة.",
+    "لا معنى لهذا العدد."
+   ],
+   "thinking_level": "تذكر",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص52 س2"
+  },
+  {
+   "topic": 1,
+   "year": 2025,
+   "stem": "ما رتبة المصفوفة $\\begin{bmatrix}2\\\\-1\\\\5\\end{bmatrix}$؟",
+   "options": [
+    "$1\\times3$",
+    "$3\\times3$",
+    "$3\\times1$",
+    "$1\\times1$"
+   ],
+   "correct_index": 2,
+   "explanation": "مصفوفة عمود فيها 3 صفوف وعمود واحد: $3\\times1$.",
+   "distractor_notes": [
+    "هذه رتبة مصفوفة الصف لا العمود.",
+    "للمصفوفة عمود واحد فقط.",
+    "",
+    "للمصفوفة 3 صفوف."
+   ],
+   "thinking_level": "تذكر",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص52 س3"
+  },
+  {
+   "topic": 1,
+   "year": null,
+   "stem": "ما رتبة المصفوفة $\\begin{bmatrix}0&4&3\\end{bmatrix}$؟",
+   "options": [
+    "$3\\times1$",
+    "$1\\times3$",
+    "$0\\times3$",
+    "$-3\\times0$"
+   ],
+   "correct_index": 1,
+   "explanation": "مصفوفة صف واحد فيه 3 عناصر: $1\\times3$.",
+   "distractor_notes": [
+    "هذه رتبة مصفوفة العمود.",
+    "",
+    "العنصر 0 لا يعني عدم وجود صف.",
+    "الرتبة لا تكون سالبة أو صفرية."
+   ],
+   "thinking_level": "تذكر",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص52 س4"
+  },
+  {
+   "topic": 1,
+   "year": 2021,
+   "stem": "إذا كانت $P$ مصفوفة من الرتبة $6\\times4$ و$Q$ مصفوفة من الرتبة $4\\times2$، فإن رتبة المصفوفة $P\\cdot Q$ هي:",
+   "options": [
+    "$8\\times24$",
+    "$2\\times6$",
+    "$24\\times8$",
+    "$6\\times2$"
+   ],
+   "correct_index": 3,
+   "explanation": "عدد صفوف الأولى × عدد أعمدة الثانية: $6\\times2$.",
+   "distractor_notes": [
+    "لا تُضرب أبعاد المصفوفتين.",
+    "الترتيب معكوس.",
+    "لا تُضرب أبعاد المصفوفتين.",
+    ""
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص52 س6"
+  },
+  {
+   "topic": 1,
+   "year": 2024,
+   "stem": "العنصر الواقع في الصف الثالث والعمود الرابع من المصفوفة $A$ يُرمز له بالرمز:",
+   "options": [
+    "$a_3$",
+    "$a_4$",
+    "$a_{34}$",
+    "$a_{43}$"
+   ],
+   "correct_index": 2,
+   "explanation": "يُكتب رقم الصف أولًا ثم رقم العمود: $a_{34}$.",
+   "distractor_notes": [
+    "يلزم ذكر رقم العمود.",
+    "يلزم ذكر رقم الصف.",
+    "",
+    "هذا عنصر الصف الرابع والعمود الثالث."
+   ],
+   "thinking_level": "تذكر",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص52 س7"
+  },
+  {
+   "topic": 1,
+   "year": 2024,
+   "stem": "في المصفوفة $\\begin{bmatrix}1&2&3\\\\4&5&0\\\\7&8&9\\end{bmatrix}$، العنصر $a_{23}$ يساوي:",
+   "options": [
+    "$0$",
+    "$2$",
+    "$4$",
+    "$8$"
+   ],
+   "correct_index": 0,
+   "explanation": "الصف الثاني، العمود الثالث: $a_{23}=0$.",
+   "distractor_notes": [
+    "",
+    "هذا العنصر $a_{12}$.",
+    "هذا العنصر $a_{21}$.",
+    "هذا العنصر $a_{32}$."
+   ],
+   "thinking_level": "تذكر",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص52 س8"
+  },
+  {
+   "topic": 1,
+   "year": 2025,
+   "stem": "إذا كانت $A=\\begin{bmatrix}9&5&0\\\\7&3&1\\\\4&2&8\\end{bmatrix}$ فإن العنصر $a_{21}$ يساوي:",
+   "options": [
+    "$1$",
+    "$3$",
+    "$5$",
+    "$7$"
+   ],
+   "correct_index": 3,
+   "explanation": "الصف الثاني، العمود الأول: $a_{21}=7$.",
+   "distractor_notes": [
+    "هذا العنصر $a_{23}$.",
+    "هذا العنصر $a_{22}$.",
+    "هذا العنصر $a_{12}$.",
+    ""
+   ],
+   "thinking_level": "تذكر",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص52 س9"
+  },
+  {
+   "topic": 1,
+   "year": 2024,
+   "stem": "في المصفوفة $\\begin{bmatrix}1&2&3\\\\4&5&0\\\\7&8&9\\end{bmatrix}$، العنصر $a_{32}$ يساوي:",
+   "options": [
+    "$0$",
+    "$2$",
+    "$4$",
+    "$8$"
+   ],
+   "correct_index": 3,
+   "explanation": "الصف الثالث، العمود الثاني: $a_{32}=8$.",
+   "distractor_notes": [
+    "هذا العنصر $a_{23}$.",
+    "هذا العنصر $a_{12}$.",
+    "هذا العنصر $a_{21}$.",
+    ""
+   ],
+   "thinking_level": "تذكر",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص52 س10"
+  },
+  {
+   "topic": 1,
+   "year": 2025,
+   "stem": "إذا كانت $a=\\begin{bmatrix}1\\\\-2\\\\5\\end{bmatrix}$ و$b=\\begin{bmatrix}-1&4\\\\3&6\\end{bmatrix}$ فإن $a_{31}-b_{22}$ يساوي:",
+   "options": [
+    "$-3$",
+    "$-1$",
+    "$1$",
+    "$2$"
+   ],
+   "correct_index": 1,
+   "explanation": "$a_{31}=5$ و$b_{22}=6$، فالناتج $5-6=-1$.",
+   "distractor_notes": [
+    "ناتج $3-6$، وليس $a_{31}$ هو 3.",
+    "",
+    "ناتج $6-5$ بعكس الترتيب.",
+    "خطأ في تحديد العنصرين."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص52 س11"
+  },
+  {
+   "topic": 2,
+   "year": 2024,
+   "stem": "ناتج $2\\begin{bmatrix}1&2\\\\0&3\\end{bmatrix}-\\begin{bmatrix}3&-1\\\\-3&1\\end{bmatrix}$ يساوي:",
+   "options": [
+    "$\\begin{bmatrix}5&5\\\\3&5\\end{bmatrix}$",
+    "$\\begin{bmatrix}-1&6\\\\6&4\\end{bmatrix}$",
+    "$\\begin{bmatrix}1&3\\\\-3&2\\end{bmatrix}$",
+    "$\\begin{bmatrix}-1&5\\\\3&5\\end{bmatrix}$"
+   ],
+   "correct_index": 3,
+   "explanation": "$\\begin{bmatrix}2&4\\\\0&6\\end{bmatrix}-\\begin{bmatrix}3&-1\\\\-3&1\\end{bmatrix}=\\begin{bmatrix}-1&5\\\\3&5\\end{bmatrix}$.",
+   "distractor_notes": [
+    "العنصر الأول $2-3=-1$.",
+    "أخطاء في الضرب والطرح.",
+    "لم تُضرب المصفوفة الأولى في 2.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص52 س12"
+  },
+  {
+   "topic": 2,
+   "year": 2024,
+   "stem": "إذا كانت $A=\\begin{bmatrix}2&1\\\\0&5\\end{bmatrix}$ و$B=\\begin{bmatrix}-1&3\\\\1&-2\\end{bmatrix}$ فإن $2A-B$ تساوي:",
+   "options": [
+    "$\\begin{bmatrix}-5&-1\\\\1&12\\end{bmatrix}$",
+    "$\\begin{bmatrix}5&1\\\\-1&-12\\end{bmatrix}$",
+    "$\\begin{bmatrix}0&4\\\\4&2\\end{bmatrix}$",
+    "$\\begin{bmatrix}5&-1\\\\-1&12\\end{bmatrix}$"
+   ],
+   "correct_index": 3,
+   "explanation": "$2A=\\begin{bmatrix}4&2\\\\0&10\\end{bmatrix}$، ثم $2A-B=\\begin{bmatrix}5&-1\\\\-1&12\\end{bmatrix}$.",
+   "distractor_notes": [
+    "أخطاء في الإشارات.",
+    "أخطاء في الإشارات.",
+    "هذا ناتج $2A+B$ تقريبًا دون ضرب صحيح.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص52 س13"
+  },
+  {
+   "topic": 2,
+   "year": 2023,
+   "stem": "إذا كانت $A=\\begin{bmatrix}2&0\\\\-3&1\\end{bmatrix}$ و$B=\\begin{bmatrix}-1&5\\\\-2&-7\\end{bmatrix}$ فإن $2A-B$ تساوي:",
+   "options": [
+    "$\\begin{bmatrix}3&5\\\\-8&-5\\end{bmatrix}$",
+    "$\\begin{bmatrix}5&-5\\\\-4&9\\end{bmatrix}$",
+    "$\\begin{bmatrix}5&5\\\\-4&8\\end{bmatrix}$",
+    "$\\begin{bmatrix}5&2\\\\-11&9\\end{bmatrix}$"
+   ],
+   "correct_index": 1,
+   "explanation": "$2A=\\begin{bmatrix}4&0\\\\-6&2\\end{bmatrix}$، ثم $2A-B=\\begin{bmatrix}5&-5\\\\-4&9\\end{bmatrix}$.",
+   "distractor_notes": [
+    "هذا ناتج $2A+B$ بأخطاء.",
+    "",
+    "خطأ في إشارة طرح 5.",
+    "أخطاء في العمليات."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص52 س14"
+  },
+  {
+   "topic": 2,
+   "year": 2024,
+   "stem": "إذا كانت $A=\\begin{bmatrix}1&0\\\\2&-2\\end{bmatrix}$ و$B=\\begin{bmatrix}4&5\\\\2&-2\\end{bmatrix}$ فإن $3A-B$ تساوي:",
+   "options": [
+    "$\\begin{bmatrix}-1&-5\\\\2&2\\end{bmatrix}$",
+    "$\\begin{bmatrix}-1&-5\\\\-4&-4\\end{bmatrix}$",
+    "$\\begin{bmatrix}1&5\\\\4&4\\end{bmatrix}$",
+    "$\\begin{bmatrix}-1&-5\\\\4&-4\\end{bmatrix}$"
+   ],
+   "correct_index": 3,
+   "explanation": "$3A=\\begin{bmatrix}3&0\\\\6&-6\\end{bmatrix}$، ثم $3A-B=\\begin{bmatrix}-1&-5\\\\4&-4\\end{bmatrix}$.",
+   "distractor_notes": [
+    "الصف الثاني خطأ.",
+    "$6-2=4$ لا $-4$.",
+    "أخطاء في الإشارات.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص52 س15"
+  },
+  {
+   "topic": 2,
+   "year": 2021,
+   "stem": "إذا كانت $A=\\begin{bmatrix}5&1\\\\8&3\\\\6&2\\end{bmatrix}$ و$B=\\begin{bmatrix}0&-5\\\\1&4\\\\-2&3\\end{bmatrix}$، فأي العمليات التالية ناتجها $\\begin{bmatrix}5&11\\\\6&-5\\\\10&-4\\end{bmatrix}$؟",
+   "options": [
+    "$A+2B$",
+    "$A-2B$",
+    "$2A+B$",
+    "$2A-B$"
+   ],
+   "correct_index": 1,
+   "explanation": "$A-2B=\\begin{bmatrix}5-0&1+10\\\\8-2&3-8\\\\6+4&2-6\\end{bmatrix}=\\begin{bmatrix}5&11\\\\6&-5\\\\10&-4\\end{bmatrix}$.",
+   "distractor_notes": [
+    "ناتجها $\\begin{bmatrix}5&-9\\\\10&11\\\\2&8\\end{bmatrix}$.",
+    "",
+    "ناتجها $\\begin{bmatrix}10&-3\\\\17&10\\\\10&7\\end{bmatrix}$.",
+    "ناتجها $\\begin{bmatrix}10&7\\\\15&2\\\\14&1\\end{bmatrix}$."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص52 س16"
+  },
+  {
+   "topic": 2,
+   "year": 2024,
+   "stem": "إذا كان $2\\begin{bmatrix}-3&0\\\\1&5\\end{bmatrix}-\\begin{bmatrix}x&4\\\\-6&0\\end{bmatrix}=\\begin{bmatrix}-8&-4\\\\8&10\\end{bmatrix}$ فإن قيمة $x$ تساوي:",
+   "options": [
+    "$2$",
+    "$-2$",
+    "$-3$",
+    "$-6$"
+   ],
+   "correct_index": 0,
+   "explanation": "$-6-x=-8$، إذن $x=2$.",
+   "distractor_notes": [
+    "",
+    "من $-6-x=-8$ نجد $x=2$ لا $-2$.",
+    "هذا عنصر في المصفوفة الأولى.",
+    "هذا عنصر في المصفوفة الثانية."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص52 س18"
+  },
+  {
+   "topic": 3,
+   "year": 2025,
+   "stem": "إذا كانت المصفوفتان $A,B$ من الرتبة $2\\times2$، فما رتبة المصفوفة الناتجة من عملية الطرح $3A-2B$؟",
+   "options": [
+    "$2\\times2$",
+    "$3\\times3$",
+    "$3\\times2$",
+    "$4\\times4$"
+   ],
+   "correct_index": 0,
+   "explanation": "الضرب في عدد والطرح لا يغيران الرتبة: $2\\times2$.",
+   "distractor_notes": [
+    "",
+    "الضرب في عدد ثابت لا يغير الرتبة.",
+    "المعاملات 3 و2 ليست أبعادًا.",
+    "الطرح لا يجمع الأبعاد."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص52 س17"
+  },
+  {
+   "topic": 3,
+   "year": 2024,
+   "stem": "إذا كانت $A=\\begin{bmatrix}2&-1\\\\1&2\\end{bmatrix}$ فإن $A\\cdot A$ تساوي:",
+   "options": [
+    "$\\begin{bmatrix}5&-4\\\\4&3\\end{bmatrix}$",
+    "$\\begin{bmatrix}4&1\\\\1&4\\end{bmatrix}$",
+    "$\\begin{bmatrix}4&-4\\\\4&5\\end{bmatrix}$",
+    "$\\begin{bmatrix}3&-4\\\\4&3\\end{bmatrix}$"
+   ],
+   "correct_index": 3,
+   "explanation": "$\\begin{bmatrix}4-1&-2-2\\\\2+2&-1+4\\end{bmatrix}=\\begin{bmatrix}3&-4\\\\4&3\\end{bmatrix}$.",
+   "distractor_notes": [
+    "العنصر الأول $4-1=3$.",
+    "هذا تربيع كل عنصر على حدة.",
+    "أخطاء في الضرب.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص53 س20"
+  },
+  {
+   "topic": 3,
+   "year": 2022,
+   "stem": "ناتج $\\begin{bmatrix}4&0&-2\\end{bmatrix}\\cdot\\begin{bmatrix}2&-1\\\\-3&0\\\\0&4\\end{bmatrix}$ هو:",
+   "options": [
+    "$\\begin{bmatrix}8&-12\\end{bmatrix}$",
+    "$\\begin{bmatrix}8\\\\-12\\end{bmatrix}$",
+    "$\\begin{bmatrix}8&-4\\\\0&0\\\\0&-8\\end{bmatrix}$",
+    "غير معرف"
+   ],
+   "correct_index": 0,
+   "explanation": "$\\begin{bmatrix}8+0+0&-4+0-8\\end{bmatrix}=\\begin{bmatrix}8&-12\\end{bmatrix}$.",
+   "distractor_notes": [
+    "",
+    "رتبة الناتج $1\\times2$ لا $2\\times1$.",
+    "هذا ضرب عنصري لا ضرب مصفوفات.",
+    "عدد أعمدة الأولى (3) يساوي عدد صفوف الثانية (3)."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص53 س21"
+  },
+  {
+   "topic": 3,
+   "year": 2023,
+   "stem": "يوضح الجدول عدد المحاضرات التي تقدمها سارة لبرنامجين تدريبيين خلال شهرين على شبكة الإنترنت: البرنامج 1: 21 محاضرة في الشهر الأول و13 في الشهر الثاني، والبرنامج 2: 18 محاضرة في الشهر الأول و15 في الشهر الثاني. إذا كانت تتقاضى عن كل مشاركة في البرنامج الأول 100 ريال وعن البرنامج الثاني 50 ريالًا، فأي التالي يعبر عن مجموع ما تتقاضاه خلال الشهرين؟",
+   "options": [
+    "$\\begin{bmatrix}13&15\\\\21&18\\end{bmatrix}\\cdot\\begin{bmatrix}100\\\\50\\end{bmatrix}$",
+    "$\\begin{bmatrix}100\\\\50\\end{bmatrix}\\cdot\\begin{bmatrix}13&21\\\\15&18\\end{bmatrix}$",
+    "$\\begin{bmatrix}13&21\\\\15&18\\end{bmatrix}\\cdot\\begin{bmatrix}100&50\\end{bmatrix}$",
+    "$\\begin{bmatrix}100&50\\end{bmatrix}\\cdot\\begin{bmatrix}13&15\\\\21&18\\end{bmatrix}$"
+   ],
+   "correct_index": 0,
+   "explanation": "كل صف شهر وكل عمود برنامج، ثم نضرب في مصفوفة الأجور: $\\begin{bmatrix}13&15\\\\21&18\\end{bmatrix}\\begin{bmatrix}100\\\\50\\end{bmatrix}=\\begin{bmatrix}2050\\\\3000\\end{bmatrix}$ لكل شهر.",
+   "distractor_notes": [
+    "",
+    "ضرب غير معرف ($2\\times1$ في $2\\times2$).",
+    "ضرب غير معرف ($2\\times2$ في $1\\times2$).",
+    "يضرب أجر البرنامج الأول في محاضرات الشهر الثاني."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "صعب",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص53 س22"
+  },
+  {
+   "topic": 4,
+   "year": 2024,
+   "stem": "قيمة المحددة $\\begin{vmatrix}0&6\\\\4&-11\\end{vmatrix}$ تساوي:",
+   "options": [
+    "$-28$",
+    "$24$",
+    "$-24$",
+    "$-35$"
+   ],
+   "correct_index": 2,
+   "explanation": "$0\\cdot(-11)-6\\cdot4=-24$.",
+   "distractor_notes": [
+    "خطأ حسابي.",
+    "خطأ في الإشارة.",
+    "",
+    "خطأ حسابي."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص53 س23"
+  },
+  {
+   "topic": 4,
+   "year": 2024,
+   "stem": "قيمة المحددة $\\begin{vmatrix}2&1\\\\-3&1\\end{vmatrix}$ تساوي:",
+   "options": [
+    "$5$",
+    "$6$",
+    "$7$",
+    "$8$"
+   ],
+   "correct_index": 0,
+   "explanation": "$2\\cdot1-1\\cdot(-3)=2+3=5$.",
+   "distractor_notes": [
+    "",
+    "خطأ حسابي.",
+    "خطأ حسابي.",
+    "خطأ حسابي."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص53 س24"
+  },
+  {
+   "topic": 4,
+   "year": 2025,
+   "stem": "قيمة المحددة $\\begin{vmatrix}0&-b\\\\b&a\\end{vmatrix}$ تساوي:",
+   "options": [
+    "$0$",
+    "$b^2$",
+    "$-b^2$",
+    "$2b$"
+   ],
+   "correct_index": 1,
+   "explanation": "$0\\cdot a-(-b)(b)=b^2$.",
+   "distractor_notes": [
+    "حاصل ضرب القطر الثانوي لا يساوي صفرًا.",
+    "",
+    "خطأ في الإشارة: $-(-b)(b)=b^2$.",
+    "خلط بين الجمع والضرب."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص53 س25"
+  },
+  {
+   "topic": 4,
+   "year": null,
+   "stem": "إذا كانت $\\begin{vmatrix}2x&6\\\\3&10\\end{vmatrix}=42$ فإن قيمة $x$ تساوي:",
+   "options": [
+    "$3$",
+    "$6$",
+    "$5$",
+    "$8$"
+   ],
+   "correct_index": 0,
+   "explanation": "$20x-18=42$، إذن $x=3$.",
+   "distractor_notes": [
+    "",
+    "تعطي $120-18=102$.",
+    "تعطي $100-18=82$.",
+    "تعطي $160-18=142$."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص53 س26"
+  },
+  {
+   "topic": 5,
+   "year": 2022,
+   "stem": "قيمة المحددة $\\begin{vmatrix}2&1&0\\\\0&3&-1\\\\-2&1&1\\end{vmatrix}$ تساوي:",
+   "options": [
+    "$-10$",
+    "$10$",
+    "$-16$",
+    "$16$"
+   ],
+   "correct_index": 1,
+   "explanation": "$2(3+1)-1(0-2)+0=8+2=10$.",
+   "distractor_notes": [
+    "خطأ في الإشارة.",
+    "",
+    "خطأ في حساب أحد المحيدات.",
+    "خطأ في حساب أحد المحيدات."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص53 س27"
+  },
+  {
+   "topic": 5,
+   "year": null,
+   "stem": "قيمة المحددة $\\begin{vmatrix}-6&-2&2\\\\5&0&1\\\\1&4&3\\end{vmatrix}$ تساوي:",
+   "options": [
+    "$64$",
+    "$92$",
+    "$-92$",
+    "$68$"
+   ],
+   "correct_index": 1,
+   "explanation": "$-6(0-4)+2(15-1)+2(20-0)=24+28+40=92$.",
+   "distractor_notes": [
+    "خطأ في حساب أحد المحيدات.",
+    "",
+    "خطأ في الإشارة.",
+    "خطأ في حساب أحد المحيدات."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص53 س28"
+  },
+  {
+   "topic": 6,
+   "year": 2025,
+   "stem": "مساحة المثلث الذي رؤوسه $(-1,3)$، $(0,1)$، $(5,5)$ تساوي:",
+   "options": [
+    "$5$",
+    "$7$",
+    "$14$",
+    "$28$"
+   ],
+   "correct_index": 1,
+   "explanation": "$\\tfrac12\\left|\\begin{vmatrix}-1&3&1\\\\0&1&1\\\\5&5&1\\end{vmatrix}\\right|=\\tfrac12|-14|=7$.",
+   "distractor_notes": [
+    "خطأ حسابي.",
+    "",
+    "هذه قيمة المحددة قبل الضرب في $\\tfrac12$.",
+    "ضعف المحددة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص53 س29"
+  },
+  {
+   "topic": 7,
+   "year": 2025,
+   "stem": "أي التالي غير صحيح بالنسبة للعبارة $A\\cdot B=B\\cdot A=I$؟",
+   "options": [
+    "جميع المصفوفات مربعة",
+    "للمصفوفتين نفس الرتبة",
+    "$A=B^{-1}$",
+    "$|A|=|B|=0$"
+   ],
+   "correct_index": 3,
+   "explanation": "المصفوفة التي لها نظير ضربي محددتها لا تساوي صفرًا، و$|A|\\cdot|B|=1$.",
+   "distractor_notes": [
+    "صحيح؛ النظير الضربي معرف للمصفوفات المربعة فقط.",
+    "صحيح؛ كلتاهما بنفس رتبة $I$.",
+    "صحيح؛ كل منهما نظير ضربي للأخرى.",
+    ""
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص53 س19"
+  },
+  {
+   "topic": 7,
+   "year": 2021,
+   "stem": "النظير الضربي للمصفوفة $\\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}$ هو:",
+   "options": [
+    "المصفوفة نفسها",
+    "المصفوفة الصفرية",
+    "$\\begin{bmatrix}0&2\\\\2&0\\end{bmatrix}$",
+    "$\\begin{bmatrix}1&1\\\\1&1\\end{bmatrix}$"
+   ],
+   "correct_index": 0,
+   "explanation": "$\\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}^2=I$، فالمصفوفة نظير نفسها.",
+   "distractor_notes": [
+    "",
+    "المصفوفة الصفرية ليس لها نظير ضربي ولا تحقق $AA^{-1}=I$.",
+    "ضربها في المصفوفة يعطي $2I$.",
+    "محددتها صفر فلا تكون نظيرًا."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص53 س30"
+  },
+  {
+   "topic": 7,
+   "year": 2024,
+   "stem": "النظير الضربي للمصفوفة $\\begin{bmatrix}2&-3\\\\0&1\\end{bmatrix}$ هو:",
+   "options": [
+    "$\\tfrac12\\begin{bmatrix}2&-3\\\\0&1\\end{bmatrix}$",
+    "$\\tfrac12\\begin{bmatrix}1&3\\\\0&2\\end{bmatrix}$",
+    "$\\tfrac12\\begin{bmatrix}1&-3\\\\0&2\\end{bmatrix}$",
+    "$\\tfrac12\\begin{bmatrix}-1&3\\\\0&-2\\end{bmatrix}$"
+   ],
+   "correct_index": 1,
+   "explanation": "المحددة $2$، فالنظير $\\tfrac12\\begin{bmatrix}1&3\\\\0&2\\end{bmatrix}$.",
+   "distractor_notes": [
+    "لم يُبدَّل عنصرا القطر الرئيس ولم تُعكس إشارات الثانوي.",
+    "",
+    "لم تُعكس إشارة $-3$.",
+    "عُكست إشارات القطر الرئيس."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص53 س31"
+  },
+  {
+   "topic": 7,
+   "year": 2025,
+   "stem": "قيمة $x$ التي تجعل المصفوفة $\\begin{bmatrix}4&3\\\\8&x\\end{bmatrix}$ ليس لها نظير ضربي هي:",
+   "options": [
+    "$-6$",
+    "$6$",
+    "$12$",
+    "$-3$"
+   ],
+   "correct_index": 1,
+   "explanation": "المحددة صفر: $4x-24=0$، إذن $x=6$.",
+   "distractor_notes": [
+    "تعطي محددة $-48$.",
+    "",
+    "تعطي محددة $24$.",
+    "تعطي محددة $-36$."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص53 س32"
+  },
+  {
+   "topic": 7,
+   "year": 2025,
+   "stem": "إذا كانت $A=\\begin{bmatrix}5&0\\\\0&1\\end{bmatrix}$ و$A^{-1}=\\begin{bmatrix}\\tfrac15&0\\\\0&x\\end{bmatrix}$ فإن قيمة $x$ تساوي:",
+   "options": [
+    "$-1$",
+    "$0$",
+    "$1$",
+    "$5$"
+   ],
+   "correct_index": 2,
+   "explanation": "للمصفوفة القطرية نأخذ مقلوب كل عنصر قطري: $x=\\tfrac11=1$.",
+   "distractor_notes": [
+    "$1\\cdot(-1)\\ne1$.",
+    "يجعل المصفوفة منفردة.",
+    "",
+    "$1\\cdot5\\ne1$."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص53 س33"
+  },
+  {
+   "topic": 7,
+   "year": 2024,
+   "stem": "النظير الضربي للمصفوفة $\\begin{bmatrix}2&-1\\\\-3&4\\end{bmatrix}$ هو:",
+   "options": [
+    "$\\begin{bmatrix}\\tfrac5{11}&\\tfrac1{11}\\\\\\tfrac3{11}&\\tfrac2{11}\\end{bmatrix}$",
+    "$\\begin{bmatrix}\\tfrac45&\\tfrac15\\\\\\tfrac35&\\tfrac25\\end{bmatrix}$",
+    "$\\begin{bmatrix}-\\tfrac45&-\\tfrac35\\\\-\\tfrac15&-\\tfrac25\\end{bmatrix}$",
+    "$\\begin{bmatrix}-\\tfrac5{11}&-\\tfrac3{11}\\\\-\\tfrac1{11}&-\\tfrac2{11}\\end{bmatrix}$"
+   ],
+   "correct_index": 1,
+   "explanation": "المحددة $8-3=5$، فالنظير $\\tfrac15\\begin{bmatrix}4&1\\\\3&2\\end{bmatrix}$.",
+   "distractor_notes": [
+    "المحددة 5 لا 11.",
+    "",
+    "خطأ في الإشارات والترتيب.",
+    "المحددة 5 لا 11."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص53 س34"
+  },
+  {
+   "topic": 7,
+   "year": 2024,
+   "stem": "قيمة $K$ التي تجعل المصفوفة $\\begin{bmatrix}K&-2\\\\6&3\\end{bmatrix}$ ليس لها نظير ضربي هي:",
+   "options": [
+    "$3$",
+    "$-4$",
+    "$1$",
+    "$-9$"
+   ],
+   "correct_index": 1,
+   "explanation": "$3K+12=0$، إذن $K=-4$.",
+   "distractor_notes": [
+    "تعطي محددة $21$.",
+    "",
+    "تعطي محددة $15$.",
+    "تعطي محددة $-15$."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص53 س35"
+  },
+  {
+   "topic": 7,
+   "year": 2025,
+   "stem": "قيمة $a$ التي تجعل المصفوفة $\\begin{bmatrix}2&3\\\\a&6\\end{bmatrix}$ ليس لها نظير ضربي هي:",
+   "options": [
+    "$4$",
+    "$0$",
+    "$-2$",
+    "$-4$"
+   ],
+   "correct_index": 0,
+   "explanation": "$12-3a=0$، إذن $a=4$.",
+   "distractor_notes": [
+    "",
+    "تعطي محددة $12$.",
+    "تعطي محددة $18$.",
+    "تعطي محددة $24$."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص54 س36"
+  },
+  {
+   "topic": 7,
+   "year": 2024,
+   "stem": "قيمة $x$ التي تجعل المصفوفة $\\begin{bmatrix}3&3\\\\x&6\\end{bmatrix}$ ليس لها نظير ضربي هي:",
+   "options": [
+    "$4$",
+    "$8$",
+    "$6$",
+    "$0$"
+   ],
+   "correct_index": 2,
+   "explanation": "$18-3x=0$، إذن $x=6$.",
+   "distractor_notes": [
+    "تعطي محددة $6$.",
+    "تعطي محددة $-6$.",
+    "",
+    "تعطي محددة $18$."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص54 س37"
+  },
+  {
+   "topic": 8,
+   "year": 2025,
+   "stem": "إذا كان $\\begin{bmatrix}-1&1\\\\-2&1\\end{bmatrix}\\begin{bmatrix}x\\\\y\\end{bmatrix}=\\begin{bmatrix}3\\\\6\\end{bmatrix}$ فإن قيمة $x$ تساوي:",
+   "options": [
+    "$-3$",
+    "$-1$",
+    "$1$",
+    "$3$"
+   ],
+   "correct_index": 0,
+   "explanation": "$-x+y=3$ و$-2x+y=6$؛ بالطرح $x=-3$.",
+   "distractor_notes": [
+    "",
+    "لا تحقق المعادلتين معًا.",
+    "لا تحقق المعادلتين معًا.",
+    "خطأ في الإشارة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص54 س38"
+  },
+  {
+   "topic": 7,
+   "year": 2024,
+   "stem": "إذا كان $\\begin{bmatrix}-3&2\\\\5&-3\\end{bmatrix}\\cdot\\begin{bmatrix}a&b\\\\5&3\\end{bmatrix}=\\begin{bmatrix}1&0\\\\0&1\\end{bmatrix}$ فإن $a+b$ يساوي:",
+   "options": [
+    "$-5$",
+    "$5$",
+    "$6$",
+    "$-1$"
+   ],
+   "correct_index": 1,
+   "explanation": "المصفوفة الثانية نظير الأولى: المحددة $9-10=-1$، فالنظير $\\begin{bmatrix}3&2\\\\5&3\\end{bmatrix}$، إذن $a=3$، $b=2$ و$a+b=5$.",
+   "distractor_notes": [
+    "خطأ في الإشارة.",
+    "",
+    "خطأ حسابي.",
+    "ناتج $a-b$ بإشارة خاطئة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص54 س39"
+  },
+  {
+   "topic": 8,
+   "year": 2025,
+   "stem": "حل المعادلة المصفوفية $\\begin{bmatrix}3&-4\\\\5&-1\\end{bmatrix}\\begin{bmatrix}x\\\\y\\end{bmatrix}=\\begin{bmatrix}5\\\\14\\end{bmatrix}$ هو:",
+   "options": [
+    "$(3,1)$",
+    "$(4,15)$",
+    "$(1,3)$",
+    "$(15,4)$"
+   ],
+   "correct_index": 0,
+   "explanation": "$3x-4y=5$ و$5x-y=14$؛ بالتعويض $x=3$، $y=1$.",
+   "distractor_notes": [
+    "",
+    "لا يحقق المعادلة الأولى.",
+    "تبديل $x$ و$y$.",
+    "لا يحقق المعادلتين."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص54 س40"
+  },
+  {
+   "topic": 1,
+   "year": null,
+   "stem": "العنصر $a_{23}$ في المصفوفة $\\begin{bmatrix}1&2&3\\\\4&6&9\\\\5&7&0\\end{bmatrix}$ يساوي:",
+   "options": [
+    "$0$",
+    "$5$",
+    "$7$",
+    "$9$"
+   ],
+   "correct_index": 3,
+   "explanation": "الصف الثاني، العمود الثالث: $9$.",
+   "distractor_notes": [
+    "هذا العنصر $a_{33}$.",
+    "هذا العنصر $a_{31}$.",
+    "هذا العنصر $a_{32}$.",
+    ""
+   ],
+   "thinking_level": "تذكر",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص55 س41"
+  },
+  {
+   "topic": 1,
+   "year": null,
+   "stem": "ما رتبة المصفوفة $\\begin{bmatrix}1&5&9&0\\\\2&6&8&9\\\\3&7&2&1\\end{bmatrix}$؟",
+   "options": [
+    "$3\\times4$",
+    "$4\\times3$",
+    "$3\\times2$",
+    "$4\\times2$"
+   ],
+   "correct_index": 0,
+   "explanation": "3 صفوف و4 أعمدة: $3\\times4$.",
+   "distractor_notes": [
+    "",
+    "الصفوف تُكتب أولًا.",
+    "عدد الأعمدة 4.",
+    "للمصفوفة 3 صفوف و4 أعمدة."
+   ],
+   "thinking_level": "تذكر",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص55 س42"
+  },
+  {
+   "topic": 1,
+   "year": null,
+   "stem": "ما رتبة المصفوفة $\\begin{bmatrix}2&5&6&9\\\\1&0&3&7\\end{bmatrix}$؟",
+   "options": [
+    "$3\\times4$",
+    "$2\\times4$",
+    "$2\\times3$",
+    "$3\\times3$"
+   ],
+   "correct_index": 1,
+   "explanation": "صفان و4 أعمدة: $2\\times4$.",
+   "distractor_notes": [
+    "للمصفوفة صفان فقط.",
+    "",
+    "عدد الأعمدة 4.",
+    "للمصفوفة صفان و4 أعمدة."
+   ],
+   "thinking_level": "تذكر",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص55 س43"
+  },
+  {
+   "topic": 1,
+   "year": null,
+   "stem": "في المصفوفة $\\begin{bmatrix}1&2&2&6\\\\3&5&0&4\\\\3&-1&2&0\\end{bmatrix}$ يساوي العنصر $a_{23}$:",
+   "options": [
+    "$0$",
+    "$-1$",
+    "$1$",
+    "$3$"
+   ],
+   "correct_index": 0,
+   "explanation": "الصف الثاني، العمود الثالث: $0$.",
+   "distractor_notes": [
+    "",
+    "هذا العنصر $a_{32}$.",
+    "ليس في المصفوفة في هذا الموقع.",
+    "هذا العنصر $a_{21}$."
+   ],
+   "thinking_level": "تذكر",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص55 س44"
+  },
+  {
+   "topic": 2,
+   "year": null,
+   "stem": "ناتج جمع المصفوفتين $\\begin{bmatrix}24\\\\-6\\\\-5\\end{bmatrix}+\\begin{bmatrix}7&-2&3\\end{bmatrix}$ هو:",
+   "options": [
+    "غير معرفة",
+    "$\\begin{bmatrix}27&-8&2\\end{bmatrix}$",
+    "$\\begin{bmatrix}27\\\\-8\\\\2\\end{bmatrix}$",
+    "$\\begin{bmatrix}27&-8\\end{bmatrix}$"
+   ],
+   "correct_index": 0,
+   "explanation": "رتبة الأولى $3\\times1$ ورتبة الثانية $1\\times3$، فالجمع غير معرف.",
+   "distractor_notes": [
+    "",
+    "لا تُجمع مصفوفتان مختلفتا الرتبة.",
+    "لا تُجمع مصفوفتان مختلفتا الرتبة.",
+    "لا تُجمع مصفوفتان مختلفتا الرتبة."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص55 س45"
+  },
+  {
+   "topic": 2,
+   "year": null,
+   "stem": "ناتج $\\begin{bmatrix}1&-1\\\\0&-2\\end{bmatrix}+2\\begin{bmatrix}3&-1\\\\2&0\\end{bmatrix}$ يساوي:",
+   "options": [
+    "$\\begin{bmatrix}7&-3\\\\4&-2\\end{bmatrix}$",
+    "$\\begin{bmatrix}7&1\\\\2&-2\\end{bmatrix}$",
+    "$\\begin{bmatrix}5&-3\\\\2&-4\\end{bmatrix}$",
+    "$\\begin{bmatrix}5&1\\\\4&-4\\end{bmatrix}$"
+   ],
+   "correct_index": 0,
+   "explanation": "$\\begin{bmatrix}1&-1\\\\0&-2\\end{bmatrix}+\\begin{bmatrix}6&-2\\\\4&0\\end{bmatrix}=\\begin{bmatrix}7&-3\\\\4&-2\\end{bmatrix}$.",
+   "distractor_notes": [
+    "",
+    "خطأ في العمود الثاني والصف الثاني.",
+    "ضُربت المصفوفة الأولى في 2 بدل الثانية.",
+    "أخطاء في الضرب والجمع."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص55 س46"
+  },
+  {
+   "topic": 2,
+   "year": 2020,
+   "stem": "ناتج $4\\begin{bmatrix}9&-1\\\\2&3\\end{bmatrix}+2\\begin{bmatrix}3&5\\\\-6&0\\end{bmatrix}$ يساوي:",
+   "options": [
+    "$\\begin{bmatrix}42&6\\\\-4&12\\end{bmatrix}$",
+    "$\\begin{bmatrix}42&7\\\\-7&1\\end{bmatrix}$",
+    "$\\begin{bmatrix}27&-5\\\\12&0\\end{bmatrix}$",
+    "$\\begin{bmatrix}17&6\\\\-4&12\\end{bmatrix}$"
+   ],
+   "correct_index": 0,
+   "explanation": "$\\begin{bmatrix}36&-4\\\\8&12\\end{bmatrix}+\\begin{bmatrix}6&10\\\\-12&0\\end{bmatrix}=\\begin{bmatrix}42&6\\\\-4&12\\end{bmatrix}$.",
+   "distractor_notes": [
+    "",
+    "أخطاء في الضرب.",
+    "أخطاء في الضرب والجمع.",
+    "العنصر الأول $36+6=42$."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص55 س47"
+  },
+  {
+   "topic": 2,
+   "year": null,
+   "stem": "إذا كانت $A=\\begin{bmatrix}2&1\\\\0&5\\end{bmatrix}$ و$B=\\begin{bmatrix}-1&3\\\\1&2\\end{bmatrix}$ فأوجد $2A-B$.",
+   "options": [
+    "$\\begin{bmatrix}-5&-1\\\\1&8\\end{bmatrix}$",
+    "$\\begin{bmatrix}5&1\\\\-1&-8\\end{bmatrix}$",
+    "$\\begin{bmatrix}5&-1\\\\-1&8\\end{bmatrix}$",
+    "$\\begin{bmatrix}0&4\\\\4&2\\end{bmatrix}$"
+   ],
+   "correct_index": 2,
+   "explanation": "$\\begin{bmatrix}4&2\\\\0&10\\end{bmatrix}-\\begin{bmatrix}-1&3\\\\1&2\\end{bmatrix}=\\begin{bmatrix}5&-1\\\\-1&8\\end{bmatrix}$.",
+   "distractor_notes": [
+    "خطأ في إشارتي الصف الأول والعنصر 1.",
+    "خطأ في الإشارات.",
+    "",
+    "أخطاء في العمليات."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص55 س48"
+  },
+  {
+   "topic": 2,
+   "year": 2020,
+   "stem": "ناتج $2\\begin{bmatrix}8&5\\\\0&2\\end{bmatrix}-\\begin{bmatrix}2&-4\\\\1&-4\\end{bmatrix}$ يساوي:",
+   "options": [
+    "$\\begin{bmatrix}10&1\\\\1&-2\\end{bmatrix}$",
+    "$\\begin{bmatrix}14&14\\\\-1&8\\end{bmatrix}$",
+    "$\\begin{bmatrix}10&-9\\\\1&-2\\end{bmatrix}$",
+    "$\\begin{bmatrix}10&9\\\\1&-2\\end{bmatrix}$"
+   ],
+   "correct_index": 1,
+   "explanation": "$\\begin{bmatrix}16&10\\\\0&4\\end{bmatrix}-\\begin{bmatrix}2&-4\\\\1&-4\\end{bmatrix}=\\begin{bmatrix}14&14\\\\-1&8\\end{bmatrix}$.",
+   "distractor_notes": [
+    "هذا ناتج جمع المصفوفتين دون ضرب.",
+    "",
+    "أخطاء في العمليات.",
+    "أخطاء في العمليات."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص55 س49"
+  },
+  {
+   "topic": 2,
+   "year": null,
+   "stem": "إذا كانت $A=\\begin{bmatrix}2&1\\\\6&5\\end{bmatrix}$ و$B=\\begin{bmatrix}-1&3\\\\1&-2\\end{bmatrix}$ فأوجد $2A-B$.",
+   "options": [
+    "$\\begin{bmatrix}-1&5\\\\11&12\\end{bmatrix}$",
+    "$\\begin{bmatrix}5&-1\\\\11&12\\end{bmatrix}$",
+    "$\\begin{bmatrix}3&-1\\\\6&-2\\end{bmatrix}$",
+    "$\\begin{bmatrix}5&-1\\\\12&11\\end{bmatrix}$"
+   ],
+   "correct_index": 1,
+   "explanation": "$\\begin{bmatrix}4&2\\\\12&10\\end{bmatrix}-\\begin{bmatrix}-1&3\\\\1&-2\\end{bmatrix}=\\begin{bmatrix}5&-1\\\\11&12\\end{bmatrix}$.",
+   "distractor_notes": [
+    "تبديل عنصري الصف الأول.",
+    "",
+    "أخطاء في العمليات.",
+    "تبديل عنصري الصف الثاني."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص55 س50"
+  },
+  {
+   "topic": 2,
+   "year": null,
+   "stem": "ناتج جمع المصفوفتين $\\begin{bmatrix}8&5\\\\0&2\\end{bmatrix}+\\begin{bmatrix}2&-4\\\\1&-4\\end{bmatrix}$ يساوي:",
+   "options": [
+    "$\\begin{bmatrix}10&1\\\\1&-2\\end{bmatrix}$",
+    "$\\begin{bmatrix}10&1\\\\1&6\\end{bmatrix}$",
+    "$\\begin{bmatrix}10&9\\\\1&-2\\end{bmatrix}$",
+    "$\\begin{bmatrix}10&9\\\\0&-2\\end{bmatrix}$"
+   ],
+   "correct_index": 0,
+   "explanation": "نجمع العناصر المتناظرة: $\\begin{bmatrix}10&1\\\\1&-2\\end{bmatrix}$.",
+   "distractor_notes": [
+    "",
+    "$2+(-4)=-2$.",
+    "$5+(-4)=1$.",
+    "أخطاء في الجمع."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص55 س51"
+  },
+  {
+   "topic": 2,
+   "year": null,
+   "stem": "ناتج $\\begin{bmatrix}1&2\\\\0&3\\end{bmatrix}-2\\begin{bmatrix}3&-1\\\\-3&1\\end{bmatrix}$ يساوي:",
+   "options": [
+    "$\\begin{bmatrix}2&5\\\\3&4\\end{bmatrix}$",
+    "$\\begin{bmatrix}-5&4\\\\6&1\\end{bmatrix}$",
+    "$\\begin{bmatrix}4&-5\\\\6&1\\end{bmatrix}$",
+    "$\\begin{bmatrix}3&2\\\\3&1\\end{bmatrix}$"
+   ],
+   "correct_index": 1,
+   "explanation": "$\\begin{bmatrix}1&2\\\\0&3\\end{bmatrix}-\\begin{bmatrix}6&-2\\\\-6&2\\end{bmatrix}=\\begin{bmatrix}-5&4\\\\6&1\\end{bmatrix}$.",
+   "distractor_notes": [
+    "أخطاء في الإشارات.",
+    "",
+    "تبديل عنصري الصف الأول.",
+    "أخطاء في العمليات."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص55 س52"
+  },
+  {
+   "topic": 2,
+   "year": null,
+   "stem": "إذا كانت $A=\\begin{bmatrix}2&1\\\\2&3\\end{bmatrix}$ و$B=\\begin{bmatrix}2&-1\\\\2&\\tfrac32\\end{bmatrix}$ فإن المصفوفة الناتجة عن $A-2B$ هي:",
+   "options": [
+    "$\\begin{bmatrix}-2&3\\\\-2&0\\end{bmatrix}$",
+    "$\\begin{bmatrix}2&-3\\\\-2&0\\end{bmatrix}$",
+    "$\\begin{bmatrix}-2&-2\\\\-2&0\\end{bmatrix}$",
+    "$\\begin{bmatrix}2&1\\\\-1&1\\end{bmatrix}$"
+   ],
+   "correct_index": 0,
+   "explanation": "$\\begin{bmatrix}2&1\\\\2&3\\end{bmatrix}-\\begin{bmatrix}4&-2\\\\4&3\\end{bmatrix}=\\begin{bmatrix}-2&3\\\\-2&0\\end{bmatrix}$.",
+   "distractor_notes": [
+    "",
+    "خطأ في إشارتي الصف الأول.",
+    "$1-(-2)=3$.",
+    "هذا قريب من $A-B$."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص55 س53"
+  },
+  {
+   "topic": 2,
+   "year": null,
+   "stem": "إذا كان $\\begin{bmatrix}2&3\\\\3&5\\end{bmatrix}+2\\begin{bmatrix}-1&4\\\\3&10\\end{bmatrix}=\\begin{bmatrix}0&2x+1\\\\y-1&25\\end{bmatrix}$ فما قيمة $x+y$؟",
+   "options": [
+    "$24$",
+    "$18$",
+    "$15$",
+    "$10$"
+   ],
+   "correct_index": 2,
+   "explanation": "$2x+1=3+8=11$ فـ$x=5$، و$y-1=3+6=9$ فـ$y=10$، إذن $x+y=15$.",
+   "distractor_notes": [
+    "خطأ حسابي.",
+    "خطأ حسابي.",
+    "",
+    "هذه قيمة $y$ وحدها."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص55 س54"
+  },
+  {
+   "topic": 3,
+   "year": null,
+   "stem": "إذا كانت $A,B$ مصفوفتين من الرتبة $3\\times2$، وكان $k$ عددًا حقيقيًا، فأي التالي غير معرف؟",
+   "options": [
+    "$A+B$",
+    "$A-B$",
+    "$kA$",
+    "$A\\cdot B$"
+   ],
+   "correct_index": 3,
+   "explanation": "عدد أعمدة $A$ (2) لا يساوي عدد صفوف $B$ (3)، فالضرب غير معرف.",
+   "distractor_notes": [
+    "معرف؛ للمصفوفتين الرتبة نفسها.",
+    "معرف؛ للمصفوفتين الرتبة نفسها.",
+    "الضرب في عدد معرف دائمًا.",
+    ""
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص55 س55"
+  },
+  {
+   "topic": 3,
+   "year": null,
+   "stem": "إذا كان $A=\\begin{bmatrix}3&1\\\\-1&2\\end{bmatrix}$ فإن $A\\cdot A$ يساوي:",
+   "options": [
+    "$\\begin{bmatrix}8&5\\\\-5&3\\end{bmatrix}$",
+    "$\\begin{bmatrix}9&1\\\\1&4\\end{bmatrix}$",
+    "$\\begin{bmatrix}6&2\\\\2&4\\end{bmatrix}$",
+    "$\\begin{bmatrix}8&5\\\\5&3\\end{bmatrix}$"
+   ],
+   "correct_index": 0,
+   "explanation": "$\\begin{bmatrix}9-1&3+2\\\\-3-2&-1+4\\end{bmatrix}=\\begin{bmatrix}8&5\\\\-5&3\\end{bmatrix}$.",
+   "distractor_notes": [
+    "",
+    "هذا تربيع كل عنصر على حدة.",
+    "هذا قريب من $2A$.",
+    "خطأ في إشارة $-3-2=-5$."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص55 س56"
+  },
+  {
+   "topic": 3,
+   "year": null,
+   "stem": "ناتج ضرب المصفوفتين $\\begin{bmatrix}1&2\\end{bmatrix}\\times\\begin{bmatrix}2&1\\\\-1&1\\end{bmatrix}$ هو المصفوفة:",
+   "options": [
+    "$\\begin{bmatrix}0\\\\3\\end{bmatrix}$",
+    "$\\begin{bmatrix}0&3\\end{bmatrix}$",
+    "$\\begin{bmatrix}0\\\\-3\\end{bmatrix}$",
+    "$\\begin{bmatrix}0&-3\\end{bmatrix}$"
+   ],
+   "correct_index": 1,
+   "explanation": "$\\begin{bmatrix}1\\cdot2+2\\cdot(-1)&1\\cdot1+2\\cdot1\\end{bmatrix}=\\begin{bmatrix}0&3\\end{bmatrix}$.",
+   "distractor_notes": [
+    "رتبة الناتج $1\\times2$.",
+    "",
+    "رتبة الناتج وإشارته خطأ.",
+    "$1+2=3$."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص55 س57"
+  },
+  {
+   "topic": 3,
+   "year": null,
+   "stem": "حاصل ضرب $\\begin{bmatrix}2&0&1\\end{bmatrix}\\times\\begin{bmatrix}0&8\\\\1&2\\\\3&0\\end{bmatrix}$ هو المصفوفة:",
+   "options": [
+    "$\\begin{bmatrix}3&16\\end{bmatrix}$",
+    "$\\begin{bmatrix}3&-16\\end{bmatrix}$",
+    "$\\begin{bmatrix}0&1\\\\7&2\\end{bmatrix}$",
+    "$\\begin{bmatrix}0&7\\\\1&2\\end{bmatrix}$"
+   ],
+   "correct_index": 0,
+   "explanation": "$\\begin{bmatrix}0+0+3&16+0+0\\end{bmatrix}=\\begin{bmatrix}3&16\\end{bmatrix}$.",
+   "distractor_notes": [
+    "",
+    "خطأ في الإشارة.",
+    "الناتج مصفوفة صف $1\\times2$.",
+    "الناتج مصفوفة صف $1\\times2$."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص55 س58"
+  },
+  {
+   "topic": 4,
+   "year": null,
+   "stem": "احسب قيمة المحددة $\\begin{vmatrix}4&-1\\\\2&10\\end{vmatrix}$.",
+   "options": [
+    "$14$",
+    "$-12$",
+    "$38$",
+    "$42$"
+   ],
+   "correct_index": 3,
+   "explanation": "$40-(-1)(2)=42$.",
+   "distractor_notes": [
+    "خطأ حسابي.",
+    "خطأ حسابي.",
+    "خطأ في الإشارة: $40-2$.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص55 س59"
+  },
+  {
+   "topic": 4,
+   "year": null,
+   "stem": "قيمة المحددة $\\begin{vmatrix}1&2\\\\2&1\\end{vmatrix}$ تساوي:",
+   "options": [
+    "$3$",
+    "$0$",
+    "$-3$",
+    "$5$"
+   ],
+   "correct_index": 2,
+   "explanation": "$1-4=-3$.",
+   "distractor_notes": [
+    "خطأ في الإشارة.",
+    "المصفوفة ليست منفردة.",
+    "",
+    "جُمع حاصلا الضرب بدل طرحهما."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص55 س60"
+  },
+  {
+   "topic": 4,
+   "year": null,
+   "stem": "قيمة المحددة $\\begin{vmatrix}2&3\\\\-2&3\\end{vmatrix}$ تساوي:",
+   "options": [
+    "$0$",
+    "$5$",
+    "$1$",
+    "$12$"
+   ],
+   "correct_index": 3,
+   "explanation": "$6-(3)(-2)=12$.",
+   "distractor_notes": [
+    "خطأ في الإشارة.",
+    "خطأ حسابي.",
+    "خطأ حسابي.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص56 س61"
+  },
+  {
+   "topic": 4,
+   "year": null,
+   "stem": "أوجد قيمة المحددة للمصفوفة $A=\\begin{bmatrix}3&-2\\\\1&2\\end{bmatrix}$.",
+   "options": [
+    "$-2$",
+    "$4$",
+    "$8$",
+    "$6$"
+   ],
+   "correct_index": 2,
+   "explanation": "$6-(-2)(1)=8$.",
+   "distractor_notes": [
+    "خطأ حسابي.",
+    "خطأ في الإشارة: $6-2$.",
+    "",
+    "حاصل ضرب القطر الرئيس فقط."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص56 س62"
+  },
+  {
+   "topic": 4,
+   "year": null,
+   "stem": "قيمة المحددة $\\begin{vmatrix}0&4\\\\3&-11\\end{vmatrix}$ تساوي:",
+   "options": [
+    "$-12$",
+    "$-24$",
+    "$12$",
+    "$24$"
+   ],
+   "correct_index": 0,
+   "explanation": "$0-12=-12$.",
+   "distractor_notes": [
+    "",
+    "خطأ حسابي.",
+    "خطأ في الإشارة.",
+    "خطأ حسابي."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص56 س63"
+  },
+  {
+   "topic": 4,
+   "year": null,
+   "stem": "إذا كانت $\\begin{vmatrix}2&4\\\\1&x\\end{vmatrix}$ تساوي صفرًا، فما قيمة $x$؟",
+   "options": [
+    "$2$",
+    "$-2$",
+    "$3$",
+    "$8$"
+   ],
+   "correct_index": 0,
+   "explanation": "$2x-4=0$، إذن $x=2$.",
+   "distractor_notes": [
+    "",
+    "تعطي $-8$.",
+    "تعطي $2$.",
+    "تعطي $12$."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص56 س64"
+  },
+  {
+   "topic": 5,
+   "year": null,
+   "stem": "قيمة المحددة $\\begin{vmatrix}1&2&2\\\\2&1&4\\\\3&1&6\\end{vmatrix}$ تساوي:",
+   "options": [
+    "$10$",
+    "$15$",
+    "$20$",
+    "$0$"
+   ],
+   "correct_index": 3,
+   "explanation": "$1(6-4)-2(12-12)+2(2-3)=2-0-2=0$.",
+   "distractor_notes": [
+    "خطأ في حساب المحيدات.",
+    "خطأ في حساب المحيدات.",
+    "خطأ في حساب المحيدات.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص56 س65"
+  },
+  {
+   "topic": 5,
+   "year": null,
+   "stem": "أوجد قيمة $\\begin{vmatrix}4&1&3\\\\-2&3&6\\\\0&5&-1\\end{vmatrix}$.",
+   "options": [
+    "$164$",
+    "$-164$",
+    "$30$",
+    "$42$"
+   ],
+   "correct_index": 1,
+   "explanation": "$4(-3-30)-1(2-0)+3(-10-0)=-132-2-30=-164$.",
+   "distractor_notes": [
+    "خطأ في الإشارة.",
+    "",
+    "خطأ في حساب المحيدات.",
+    "خطأ في حساب المحيدات."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص56 س66"
+  },
+  {
+   "topic": 6,
+   "year": null,
+   "stem": "أوجد مساحة المثلث بدلالة رؤوسه: $A=(0,0)$، $B=(-2,8)$، $C=(4,12)$.",
+   "options": [
+    "$30$",
+    "$20$",
+    "$28$",
+    "$38$"
+   ],
+   "correct_index": 2,
+   "explanation": "$\\tfrac12|(-2)(12)-(8)(4)|=\\tfrac12|-56|=28$.",
+   "distractor_notes": [
+    "خطأ حسابي.",
+    "خطأ حسابي.",
+    "",
+    "خطأ حسابي."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص56 س67"
+  },
+  {
+   "topic": 6,
+   "year": null,
+   "stem": "مساحة المثلث الذي رؤوسه $(1,3)$، $(5,5)$، $(-1,-6)$ في الشكل المجاور تساوي:",
+   "options": [
+    "$29$",
+    "$16$",
+    "$12$",
+    "$9$"
+   ],
+   "correct_index": 1,
+   "explanation": "$\\tfrac12|1(5+6)+5(-6-3)+(-1)(3-5)|=\\tfrac12|11-45+2|=16$.",
+   "distractor_notes": [
+    "خطأ حسابي.",
+    "",
+    "خطأ حسابي.",
+    "خطأ حسابي."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص56 س68",
+   "images": [
+    {
+     "src": "qimg/tahsili/math-y56-q68.png",
+     "alt": "مثلث رؤوسه (1,3) و(5,5) و(−1,−6) مرسوم في المستوى الإحداثي"
+    }
+   ]
+  },
+  {
+   "topic": 7,
+   "year": null,
+   "stem": "ما قيمة $c$ التي تجعل المصفوفة $\\begin{bmatrix}2&8\\\\-3&c\\end{bmatrix}$ ليس لها نظير ضربي؟",
+   "options": [
+    "$12$",
+    "$24$",
+    "$-12$",
+    "$10$"
+   ],
+   "correct_index": 2,
+   "explanation": "$2c+24=0$، إذن $c=-12$.",
+   "distractor_notes": [
+    "تعطي محددة $48$.",
+    "تعطي محددة $72$.",
+    "",
+    "تعطي محددة $44$."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص56 س70"
+  },
+  {
+   "topic": 7,
+   "year": null,
+   "stem": "قيمة $x$ التي تجعل المصفوفة $\\begin{bmatrix}2x&6\\\\x-1&4\\end{bmatrix}$ ليس لها نظير ضربي:",
+   "options": [
+    "$1$",
+    "$3$",
+    "$5$",
+    "$-3$"
+   ],
+   "correct_index": 3,
+   "explanation": "$8x-6(x-1)=2x+6=0$، إذن $x=-3$.",
+   "distractor_notes": [
+    "تعطي محددة $8$.",
+    "تعطي محددة $12$.",
+    "تعطي محددة $16$.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص56 س71"
+  },
+  {
+   "topic": 7,
+   "year": null,
+   "stem": "ما قيمة $x$ إذا لم يكن للمصفوفة $\\begin{bmatrix}x+1&x\\\\-2&8\\end{bmatrix}$ نظير ضربي؟",
+   "options": [
+    "$\\tfrac45$",
+    "$-\\tfrac45$",
+    "$2$",
+    "$3$"
+   ],
+   "correct_index": 1,
+   "explanation": "$8(x+1)+2x=10x+8=0$، إذن $x=-\\tfrac45$.",
+   "distractor_notes": [
+    "خطأ في الإشارة.",
+    "",
+    "تعطي محددة $28$.",
+    "تعطي محددة $38$."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص56 س72"
+  },
+  {
+   "topic": 7,
+   "year": null,
+   "stem": "ما النظير الضربي للمصفوفة $\\begin{bmatrix}2&-2\\\\0&1\\end{bmatrix}$؟",
+   "options": [
+    "$\\tfrac12\\begin{bmatrix}2&-2\\\\0&1\\end{bmatrix}$",
+    "$\\tfrac12\\begin{bmatrix}1&2\\\\0&2\\end{bmatrix}$",
+    "$\\tfrac12\\begin{bmatrix}1&-2\\\\0&2\\end{bmatrix}$",
+    "$\\tfrac12\\begin{bmatrix}-1&2\\\\0&-2\\end{bmatrix}$"
+   ],
+   "correct_index": 1,
+   "explanation": "المحددة $2$، فالنظير $\\tfrac12\\begin{bmatrix}1&2\\\\0&2\\end{bmatrix}$.",
+   "distractor_notes": [
+    "لم يُبدَّل عنصرا القطر الرئيس ولم تُعكس الإشارة.",
+    "",
+    "لم تُعكس إشارة $-2$.",
+    "عُكست إشارات القطر الرئيس."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص56 س73"
+  },
+  {
+   "topic": 7,
+   "year": null,
+   "stem": "ما النظير الضربي للمصفوفة $A=\\begin{bmatrix}1&3\\\\2&5\\end{bmatrix}$؟",
+   "options": [
+    "$\\begin{bmatrix}-1&3\\\\2&5\\end{bmatrix}$",
+    "$\\begin{bmatrix}-5&3\\\\2&-1\\end{bmatrix}$",
+    "$\\begin{bmatrix}1&-3\\\\-2&5\\end{bmatrix}$",
+    "$\\begin{bmatrix}-5&-3\\\\-2&-1\\end{bmatrix}$"
+   ],
+   "correct_index": 1,
+   "explanation": "المحددة $5-6=-1$، فالنظير $-1\\cdot\\begin{bmatrix}5&-3\\\\-2&1\\end{bmatrix}=\\begin{bmatrix}-5&3\\\\2&-1\\end{bmatrix}$.",
+   "distractor_notes": [
+    "عُكست إشارة عنصر واحد فقط.",
+    "",
+    "لم يُبدَّل القطر الرئيس ولم يُقسم على المحددة.",
+    "لم تُعكس إشارات القطر الثانوي."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص56 س74"
+  },
+  {
+   "topic": 7,
+   "year": 2020,
+   "stem": "إذا كانت المصفوفة $\\begin{bmatrix}2x&-2y\\\\y&x\\end{bmatrix}$ ليس لها نظير ضربي، فما قيمة $x^2+y^2$؟",
+   "options": [
+    "$0$",
+    "$1$",
+    "$2$",
+    "$4$"
+   ],
+   "correct_index": 0,
+   "explanation": "المحددة $2x^2+2y^2=0$، فـ$x^2+y^2=0$.",
+   "distractor_notes": [
+    "",
+    "لا يجعل المحددة صفرًا.",
+    "لا يجعل المحددة صفرًا.",
+    "لا يجعل المحددة صفرًا."
+   ],
+   "thinking_level": "فهم",
+   "difficulty": "صعب",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص56 س75"
+  },
+  {
+   "topic": 8,
+   "year": null,
+   "stem": "إذا كانت $\\begin{bmatrix}3&1\\\\-1&2\\end{bmatrix}\\times\\begin{bmatrix}x\\\\1\\end{bmatrix}=\\begin{bmatrix}1\\\\2\\end{bmatrix}$ فأوجد قيمة $x$.",
+   "options": [
+    "$0$",
+    "$1$",
+    "$2$",
+    "$3$"
+   ],
+   "correct_index": 0,
+   "explanation": "$3x+1=1$، إذن $x=0$ (وتتحقق $-x+2=2$).",
+   "distractor_notes": [
+    "",
+    "تعطي $3x+1=4\\ne1$.",
+    "تعطي $3x+1=7\\ne1$.",
+    "تعطي $3x+1=10\\ne1$."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص56 س76"
+  }
+ ]
+}
