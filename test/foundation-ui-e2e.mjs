@@ -18,11 +18,17 @@ const SDK = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm';
 const C = 'chem.stoich.limiting';
 
 // الإعداد: طالب جديد مسجل في التحصيلي، ومراجع، ودرس معتمد واحد على الأقل
-await pool.query(`delete from auth.users where email in ('fdstu@chem21.local', 'fdrev@chem21.local')`);
+await pool.query(`delete from auth.users where email in ('fdstu@chem21.local', 'fdrev@chem21.local', 'fdtch@chem21.local')`);
+// معلم التحصيلي: مسند له المقرر والطالبة، ومقرر كيمياء ليُفتح التأسيس على مادته
+await pool.query(`insert into auth.users (id, email) values (gen_random_uuid(), 'fdtch@chem21.local')`);
+await pool.query(`update public.profiles set role = 'viewer', display_name = 'المعلم' where email = 'fdtch@chem21.local'`);
+await pool.query(`insert into public.teacher_courses (teacher_id, course_id) select p.user_id, c.id from public.profiles p, public.courses c
+  where p.email = 'fdtch@chem21.local' and (c.kind = 'tahsili' or c.id = (select min(id) from public.courses where subject_id = 'chem' and status = 'ready'))`);
 await pool.query(`insert into auth.users (id, email) values (gen_random_uuid(), 'fdstu@chem21.local'), (gen_random_uuid(), 'fdrev@chem21.local')`);
 await pool.query(`update public.profiles set role = 'student', managed = true, display_name = 'سارة أحمد', section = '3/1', profile_confirmed = true where email = 'fdstu@chem21.local'`);
 await pool.query(`update public.profiles set role = 'reviewer', display_name = 'المراجع' where email = 'fdrev@chem21.local'`);
 await pool.query(`insert into public.course_enrollments (user_id, course_id) select p.user_id, c.id from public.profiles p, public.courses c where p.email = 'fdstu@chem21.local' and c.kind = 'tahsili'`);
+await pool.query(`insert into public.teacher_students (teacher_id, student_id) select t.user_id, s.user_id from public.profiles t, public.profiles s where t.email = 'fdtch@chem21.local' and s.email = 'fdstu@chem21.local'`);
 await pool.query(`update public.courses set status = 'ready' where kind = 'tahsili'`);
 await pool.query(`update public.questions set status = 'approved' where id in (select question_id from public.question_concepts)`);
 await pool.query(`update public.foundation_lessons set status = 'draft'`);
@@ -389,6 +395,38 @@ try {
   await login(d, 'fdstu');
   await d.goto(BASE + `#/foundation/${C}`); await d.waitForSelector('.fd-run');
   await d.screenshot({ path: `${OUT}/fd-dark-desktop.png`, fullPage: true });
+
+  // ---------- معلم التحصيلي: الدروس المعتمدة، والعرض في الحصة، وإتقان طلابه ----------
+  const t = await newPage({ viewport: { width: 1366, height: 820 } });
+  await login(t, 'fdtch');
+  await t.waitForSelector('.qa-card[href="#/foundation"]');
+  ok('teacher: home has foundation action', true);
+  await t.goto(BASE + '#/foundation'); await t.waitForSelector('.fd-books');
+  ok('teacher: map shows teacher note and no drafts', await t.locator('.fd-tnote').isVisible() && (await t.locator('.badge.warn').count()) === 0
+    && (await t.locator('.crumbs').innerText()).includes('عرض المعلم'));
+  await t.goto(BASE + '#/foundation/book/chem2-1'); await t.waitForSelector('.fd-chap');
+  ok('teacher: approved lesson has present link', await t.locator(`a[href="#/foundation/${C}/present"]`).count() === 1);
+  await t.goto(BASE + `#/foundation/${C}`); await t.waitForSelector('#fd-show');
+  ok('teacher: next stage open without answering', await t.locator('#fd-next').isEnabled());
+  await t.click('.fd-reveal'); await t.waitForSelector('.st-fb');
+  ok('teacher: reveal shows correct answer and reasons', (await t.locator('.st-fb').innerText()).includes('الإجابة الصحيحة') && await t.locator('.st-opt.ok').count() === 1);
+  await t.click('.fd-again'); await t.waitForSelector('.fd-reveal');
+  ok('teacher: question can be asked again', await t.locator('.st-fb').count() === 0);
+  await t.goto(BASE + `#/foundation/${C}/present`); await t.waitForSelector('.fd-present');
+  ok('teacher: present mode hides chrome', !(await t.locator('.topbar').isVisible()) && await t.evaluate(() => document.documentElement.classList.contains('fd-presenting')));
+  await t.keyboard.press('ArrowLeft'); await t.waitForFunction(() => document.querySelector('.fd-stagename b')?.textContent === '2/7');
+  ok('teacher: arrow key moves to next stage', true);
+  // مرحلة المثال: السهم يعرض خطوات الحل واحدة واحدة قبل الانتقال
+  for (let i = 0; i < 20 && plain(await t.locator('.fd-stagename b').innerText()) !== '5/7'; i++) { await t.keyboard.press('ArrowLeft'); await t.waitForTimeout(80); }
+  ok('teacher: arrows step through to the check questions', plain(await t.locator('.fd-stagename b').innerText()) === '5/7');
+  await t.click('.fd-q .fd-reveal'); await t.waitForSelector('.fd-q .st-fb');
+  await t.screenshot({ path: `${OUT}/fd-teacher-present.png` });
+  await t.click('#fd-endshow'); await t.waitForSelector('#fd-show');
+  ok('teacher: end show restores chrome', await t.locator('.topbar').isVisible() && !(await t.evaluate(() => document.documentElement.classList.contains('fd-presenting'))));
+  ok('teacher: answers not saved', (await pool.query(`select count(*)::int n from public.foundation_answers a join public.profiles p on p.user_id = a.user_id where p.email = 'fdtch@chem21.local'`)).rows[0].n === 0);
+  await t.goto(BASE + '#/foundation/class'); await t.waitForSelector('.fc-pick');
+  ok('teacher: class page lists own student and suggestions', (await t.locator('.fc-table').last().innerText()).includes('سارة أحمد') && await t.locator('.fc-pick > li').count() > 0);
+  await t.screenshot({ path: `${OUT}/fd-teacher-class.png`, fullPage: true });
 } catch (e) {
   results.push('FAIL exception ' + e.message);
 } finally {

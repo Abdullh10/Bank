@@ -87,6 +87,8 @@ export function pageTeacherHome(ctx) {
     ['prep', 'target', 'مجموعة استعداد للاختبار', '#/prep'],
     ['progress', 'trend', 'تقدم الطلاب', '#/progress'],
   ].filter(([nav]) => allowed(nav));
+  // معلم التحصيلي: دروس التأسيس للعرض في الحصة
+  if (state.supabase && (state.courses || []).some(c => c.kind === 'tahsili')) actions.push(['foundation', 'layers', 'التأسيس في الحصة', '#/foundation']);
   const cols = actions.length <= 4 ? Math.max(actions.length, 2) : 3;
   $app.innerHTML = `${head}
     <section class="th-sec" id="th-todo" aria-live="polite"><h2 class="sec-h">بانتظارك</h2><p class="muted th-loading">جارٍ التحقق…</p></section>

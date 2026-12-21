@@ -2253,3 +2253,38 @@ td.nowrap { white-space: nowrap; }
   .fd-switch a { flex: 1 1 auto; padding: .25rem .45rem; font-size: .92rem; }
 }
 @media print { .fd-switch, .fd-pager, .fd-chaps-bar, .fd-chev { display: none; } .fd-chap-body[hidden] { display: block; } }
+
+/* ---------- التأسيس: أدوات المعلم والعرض في الحصة ---------- */
+.fd-tnote { display: flex; gap: .8rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.fd-tools { display: flex; gap: .5rem; align-items: center; justify-content: flex-end; flex-wrap: wrap; margin-bottom: .6rem; }
+.fd-tools .btn, .fd-tools button { display: inline-flex; gap: .35rem; align-items: center; }
+.fd-qtools { margin-top: .6rem; display: flex; justify-content: flex-end; }
+.fd-reveal { display: inline-flex; gap: .35rem; align-items: center; }
+.fd-again { display: inline-flex; gap: .3rem; align-items: center; }
+/* وضع العرض: تختفي القوائم، ويتسع الدرس ويكبر خطه ليُقرأ من آخر الفصل */
+html.fd-presenting .topbar, html.fd-presenting .drawer, html.fd-presenting .drawer-bd, html.fd-presenting .footer,
+html.fd-presenting .fd-present > .crumbs, html.fd-presenting .side-toggle { display: none !important; }
+html.fd-presenting main { max-width: none !important; margin: 0 !important; padding: 1rem clamp(12px, 3vw, 40px) 1.5rem !important; }
+html.fd-presenting body { background: var(--bg, #f5f7fa); }
+.fd-present { max-width: 1180px; }
+.fd-present .fd-head h1 { font-size: 2.1rem; }
+.fd-present .fd-tools { margin-bottom: .4rem; }
+@media (min-width: 900px) {
+  html.fd-presenting { font-size: 128%; }
+  .fd-present .fd-deck > .card { min-height: 46vh; }
+  .fd-present .st-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+  .fd-present .fd-q .st-stem { font-size: 1.2rem; }
+}
+/* إتقان طلابي */
+.fc-filters { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; margin: .4rem 0 1rem; }
+.fc-pick { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); margin: 0 0 1rem; padding: 0; list-style: none; }
+.fc-pick > li { display: flex; flex-direction: column; gap: .45rem; }
+.fc-pick h3 { margin: 0; font-size: 1.05rem; }
+.fc-pick .actions { margin-top: auto; }
+.fc-dist { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--surface-3); }
+.fc-dist > span { display: block; height: 100%; }
+.fc-dist .s3 { background: var(--ok, #2e8b57); } .fc-dist .s2 { background: var(--warn, #d08a1e); } .fc-dist .s1 { background: #6aa7d8; }
+.fc-legend { display: flex; gap: .9rem; flex-wrap: wrap; font-size: .85rem; color: var(--ink-2); margin: .2rem 0 .8rem; }
+.fc-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-inline-end: .3rem; vertical-align: middle; }
+.fc-legend .s3 { background: var(--ok, #2e8b57); } .fc-legend .s2 { background: var(--warn, #d08a1e); } .fc-legend .s1 { background: #6aa7d8; } .fc-legend .s0 { background: var(--surface-3); border: 1px solid var(--line); }
+.fc-table td.num, .fc-table th.num { text-align: center; white-space: nowrap; }

@@ -25,11 +25,15 @@ const stateOf = async (uid) => (await one(uid, 'select public.foundation_map(2::
 
 try {
   await c.query('begin');
-  const ADMIN = randomUUID(), STU = randomUUID(), OUT = randomUUID(), TEACH = randomUUID();
+  const ADMIN = randomUUID(), STU = randomUUID(), OUT = randomUUID(), TEACH = randomUUID(), T2 = randomUUID();
   await c.query(`insert into auth.users (id, email) select u, 'fnd-' || left(u::text, 8) || '@chem21.local' from unnest($1::uuid[]) u`,
-    [[ADMIN, STU, OUT, TEACH]]);
+    [[ADMIN, STU, OUT, TEACH, T2]]);
   await c.query(`update public.profiles set role = 'admin' where user_id = $1`, [ADMIN]);
-  await c.query(`update public.profiles set role = 'viewer' where user_id = $1`, [TEACH]);
+  await c.query(`update public.profiles set role = 'viewer' where user_id = any($1)`, [[TEACH, T2]]);
+  // معلم التحصيلي: مسند له المقرر وطالبه؛ والمعلم الآخر بلا تحصيلي
+  await c.query(`update public.courses set status = 'ready' where kind = 'tahsili'`);
+  await c.query(`insert into public.teacher_courses (teacher_id, course_id) select $1, id from public.courses where kind = 'tahsili'`, [TEACH]);
+  await c.query(`insert into public.teacher_students (teacher_id, student_id) values ($1, $2)`, [TEACH, STU]);
   await c.query(`update public.profiles set role = 'student', managed = true where user_id = any($1)`, [[STU, OUT]]);
   await c.query(`insert into public.course_enrollments (user_id, course_id) select $1, id from public.courses where kind = 'tahsili'`, [STU]);
   // أسئلة المفهوم معتمدة داخل المعاملة فقط
@@ -43,7 +47,13 @@ try {
   ok('الطالب لا يرى درسًا مسودة', await refused(STU, 'select public.foundation_lesson($1)', /لم يُنشر/, [C]));
   ok('الطالب لا يعتمد درسًا', await refused(STU, `select public.foundation_set_status($1, 'approved')`, /للمراجع/, [C]));
   ok('المعلم لا يعتمد درسًا', await refused(TEACH, `select public.foundation_set_status($1, 'approved')`, /للمراجع/, [C]));
-  ok('المعلم يرى الخريطة (معاينة)', (await one(TEACH, 'select public.foundation_map(2::smallint) r')).preview === true);
+  const tm = await one(TEACH, 'select public.foundation_map(2::smallint) r');
+  ok('معلم التحصيلي يرى الخريطة (عرض المعلم)', tm.preview === true && tm.teacher === true);
+  ok('معلم التحصيلي لا يرى المسودات', !tm.concepts.find((x) => x.id === C).lesson);
+  ok('معلم التحصيلي لا يفتح درسًا مسودة', await refused(TEACH, 'select public.foundation_lesson($1)', /لم يُنشر/, [C]));
+  ok('معلم بلا تحصيلي لا يرى التأسيس', await refused(T2, 'select public.foundation_map(2::smallint)', /لمعلمي التحصيلي/));
+  ok('معلم بلا تحصيلي لا يرى إتقان الطلاب', await refused(T2, 'select public.teacher_foundation_class(2::smallint)', /./));
+  ok('الطالب لا يرى إتقان الصف', await refused(STU, 'select public.teacher_foundation_class(2::smallint)', /./));
   const list = await one(ADMIN, 'select public.foundation_admin_list() r');
   ok('قائمة المراجعة فيها الدروس العشرة', list.length >= 10, String(list.length));
   await one(ADMIN, `select public.foundation_set_status($1, 'approved') r`, [C]);
@@ -56,6 +66,12 @@ try {
   ok('الطالب لا يستلم مفاتيح ولا تفسيرات قبل الإجابة', !leaks, leaks?.join(','));
   ok('الدرس يحمل أسئلة من البنك', L.bank.length === 2);
   ok('الدرس يحمل المتطلبات السابقة', L.prereqs.length >= 1);
+  const TL = await one(TEACH, 'select public.foundation_lesson($1) r', [C]);
+  ok('المعلم يرى الدرس المعتمد بمفاتيحه وتفسيراته', TL.teacher === true && 'correct' in TL.content.check[0] && 'explanation' in TL.content.check[0]);
+  const ta = await one(TEACH, `select public.foundation_answer($1, 'c1', null, 0) r`, [C]);
+  const tb = await one(TEACH, 'select public.foundation_answer($1, null, $2, 0) r', [C, TL.bank[0].id]);
+  ok('إجابة المعلم تعيد المفتاح ولا تُحفظ', Number.isInteger(ta.correctIndex) && Number.isInteger(tb.correctIndex)
+    && (await c.query('select count(*)::int n from public.foundation_answers where user_id = $1', [TEACH])).rows[0].n === 0);
 
   // --- الإجابات ---
   const warm = await one(STU, `select public.foundation_answer($1, 'warm', null, 0) r`, [C]);
@@ -121,6 +137,14 @@ try {
   ok('بعد حذف الخطأ يعود «متقن»', (await stateOf(STU)).state === 'mastered');
   await age(22 * 24 * 60);
   ok('متقن مضى عليه 21 يومًا: «يحتاج مراجعة»', (await stateOf(STU)).state === 'review');
+
+  // --- إتقان طلابي: المعلم يرى طالبه المسند بحالته وإكماله، والمعلم لا يرى غير طلابه ---
+  const cl = await one(TEACH, 'select public.teacher_foundation_class(2::smallint) r');
+  const me = cl.students.find((x) => x.username === 'fnd-' + STU.slice(0, 8));
+  ok('إتقان طلابي: الطالب المسند بحالته وإكماله', me && me.states[C] === 'review' && me.done.includes(C), JSON.stringify(me));
+  await c.query('delete from public.teacher_students where teacher_id = $1', [TEACH]);
+  ok('إتقان طلابي: لا يظهر طالب غير مسند', !(await one(TEACH, 'select public.teacher_foundation_class(2::smallint) r')).students.length);
+  ok('مالك المشروع يرى طلاب التحصيلي', (await one(ADMIN, 'select public.teacher_foundation_class(2::smallint) r')).students.some((x) => x.username === me?.username));
 } catch (e) {
   fail++; console.log('FAIL exception — ' + e.message);
 } finally {
