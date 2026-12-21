@@ -1,0 +1,590 @@
+{
+ "meta": {
+  "subject": 3,
+  "unit": 30,
+  "note": "ربط أسئلة الوحدة 30 بالمفاهيم. السؤال يُعرَّف بـ (topic, number) = موضوعه وترتيبه داخل موضوعه. أول مفهوم هو الأساسي. review: ملاحظة تحتاج قرار المعلم. exclude: سؤال لا يُبنى عليه الإتقان مع السبب."
+ },
+ "items": [
+  {
+   "topic": 1,
+   "number": 1,
+   "concepts": [
+    "phys.nuclear.nucleus"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 2,
+   "concepts": [
+    "phys.nuclear.nucleus"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 3,
+   "concepts": [
+    "phys.nuclear.nucleus"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 4,
+   "concepts": [
+    "phys.nuclear.nucleus"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 5,
+   "concepts": [
+    "phys.nuclear.nucleus"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 6,
+   "concepts": [
+    "phys.nuclear.nucleus"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 7,
+   "concepts": [
+    "phys.nuclear.nucleus"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 8,
+   "concepts": [
+    "phys.nuclear.nucleus"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 9,
+   "concepts": [
+    "phys.nuclear.nucleus"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 10,
+   "concepts": [
+    "phys.nuclear.nucleus"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 11,
+   "concepts": [
+    "phys.nuclear.nucleus"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 12,
+   "concepts": [
+    "phys.nuclear.nucleus"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 13,
+   "concepts": [
+    "phys.nuclear.nucleus"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 14,
+   "concepts": [
+    "phys.nuclear.nucleus"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 15,
+   "concepts": [
+    "phys.nuclear.nucleus"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 16,
+   "concepts": [
+    "phys.nuclear.nucleus"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 17,
+   "concepts": [
+    "phys.nuclear.isotopes"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 18,
+   "concepts": [
+    "phys.nuclear.isotopes"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 19,
+   "concepts": [
+    "phys.nuclear.isotopes"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 20,
+   "concepts": [
+    "phys.nuclear.isotopes"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 21,
+   "concepts": [
+    "phys.nuclear.isotopes"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 22,
+   "concepts": [
+    "phys.nuclear.isotopes"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 23,
+   "concepts": [
+    "phys.nuclear.isotopes"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 24,
+   "concepts": [
+    "phys.nuclear.binding"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 25,
+   "concepts": [
+    "phys.nuclear.nucleus"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 26,
+   "concepts": [
+    "phys.nuclear.binding"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 27,
+   "concepts": [
+    "phys.nuclear.isotopes"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 28,
+   "concepts": [
+    "phys.nuclear.binding"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 1,
+   "concepts": [
+    "phys.nuclear.decay"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 2,
+   "concepts": [
+    "phys.nuclear.decay"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 3,
+   "concepts": [
+    "phys.nuclear.decay"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 4,
+   "concepts": [
+    "phys.nuclear.decay"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 5,
+   "concepts": [
+    "phys.nuclear.decay"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 6,
+   "concepts": [
+    "phys.nuclear.decay"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 7,
+   "concepts": [
+    "phys.nuclear.decay"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 8,
+   "concepts": [
+    "phys.nuclear.decay"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 9,
+   "concepts": [
+    "phys.nuclear.decay"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 10,
+   "concepts": [
+    "phys.nuclear.decay"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 11,
+   "concepts": [
+    "phys.nuclear.decay"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 12,
+   "concepts": [
+    "phys.nuclear.decay"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 13,
+   "concepts": [
+    "phys.nuclear.decay"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 14,
+   "concepts": [
+    "phys.nuclear.decay"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 15,
+   "concepts": [
+    "phys.nuclear.decay"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 16,
+   "concepts": [
+    "phys.nuclear.decay"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 17,
+   "concepts": [
+    "phys.nuclear.decay"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 18,
+   "concepts": [
+    "phys.nuclear.decay"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 19,
+   "concepts": [
+    "phys.nuclear.decay"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 20,
+   "concepts": [
+    "phys.nuclear.decay"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 21,
+   "concepts": [
+    "phys.nuclear.decay"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 22,
+   "concepts": [
+    "phys.nuclear.binding"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 23,
+   "concepts": [
+    "phys.nuclear.fission-fusion"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 24,
+   "concepts": [
+    "phys.nuclear.fission-fusion"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 25,
+   "concepts": [
+    "phys.nuclear.fission-fusion"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 26,
+   "concepts": [
+    "phys.nuclear.fission-fusion"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 27,
+   "concepts": [
+    "phys.nuclear.decay"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 28,
+   "concepts": [
+    "phys.nuclear.decay"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 29,
+   "concepts": [
+    "phys.nuclear.decay"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 30,
+   "concepts": [
+    "phys.nuclear.decay"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 31,
+   "concepts": [
+    "phys.nuclear.binding"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 32,
+   "concepts": [
+    "phys.nuclear.decay"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 33,
+   "concepts": [
+    "phys.nuclear.half-life"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 34,
+   "concepts": [
+    "phys.nuclear.half-life"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 35,
+   "concepts": [
+    "phys.nuclear.half-life"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 36,
+   "concepts": [
+    "phys.nuclear.half-life"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 37,
+   "concepts": [
+    "phys.nuclear.half-life"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 38,
+   "concepts": [
+    "phys.nuclear.half-life"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 39,
+   "concepts": [
+    "phys.nuclear.decay"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 40,
+   "concepts": [
+    "phys.nuclear.half-life"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 41,
+   "concepts": [
+    "phys.nuclear.half-life"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 42,
+   "concepts": [
+    "phys.nuclear.fission-fusion"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 43,
+   "concepts": [
+    "phys.nuclear.fission-fusion"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 1,
+   "concepts": [
+    "phys.nuclear.particles"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 2,
+   "concepts": [
+    "phys.nuclear.particles"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 3,
+   "concepts": [
+    "phys.nuclear.particles"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 4,
+   "concepts": [
+    "phys.nuclear.particles"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 5,
+   "concepts": [
+    "phys.nuclear.particles"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 6,
+   "concepts": [
+    "phys.nuclear.particles"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 7,
+   "concepts": [
+    "phys.nuclear.particles"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 8,
+   "concepts": [
+    "phys.nuclear.particles"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 9,
+   "concepts": [
+    "phys.nuclear.particles"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 10,
+   "concepts": [
+    "phys.nuclear.particles"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 11,
+   "concepts": [
+    "phys.nuclear.particles"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 12,
+   "concepts": [
+    "phys.nuclear.particles"
+   ]
+  }
+ ]
+}
