@@ -399,8 +399,11 @@ try {
   // ---------- معلم التحصيلي: الدروس المعتمدة، والعرض في الحصة، وإتقان طلابه ----------
   const t = await newPage({ viewport: { width: 1366, height: 820 } });
   await login(t, 'fdtch');
-  await t.waitForSelector('.qa-card[href="#/foundation"]');
-  ok('teacher: home has foundation action', true);
+  await t.waitForSelector('.th-class a[href="#/foundation"]');
+  ok('teacher: home starts with the classroom panel', true);
+  ok('teacher: sidebar shows foundation lessons', await t.locator('.nav a[data-nav="foundation"]').isVisible());
+  await t.goto(BASE + '#/course'); await t.waitForSelector('.th-class');
+  ok('teacher: tahsili course page hides content-team status', (await t.locator('.course-status').count()) === 0);
   await t.goto(BASE + '#/foundation'); await t.waitForSelector('.fd-books');
   ok('teacher: map shows teacher note and no drafts', await t.locator('.fd-tnote').isVisible() && (await t.locator('.badge.warn').count()) === 0
     && (await t.locator('.crumbs').innerText()).includes('عرض المعلم'));
@@ -414,7 +417,7 @@ try {
   ok('teacher: question can be asked again', await t.locator('.st-fb').count() === 0);
   await t.goto(BASE + `#/foundation/${C}/present`); await t.waitForSelector('.fd-present');
   ok('teacher: present mode hides chrome', !(await t.locator('.topbar').isVisible()) && await t.evaluate(() => document.documentElement.classList.contains('fd-presenting')));
-  await t.keyboard.press('ArrowLeft'); await t.waitForFunction(() => document.querySelector('.fd-stagename b')?.textContent === '2/7');
+  await t.keyboard.press('ArrowLeft'); await t.waitForFunction(() => document.querySelector('.fd-stagename b')?.textContent.replace(/[\u2066-\u2069]/g, '') === '2/7');
   ok('teacher: arrow key moves to next stage', true);
   // مرحلة المثال: السهم يعرض خطوات الحل واحدة واحدة قبل الانتقال
   for (let i = 0; i < 20 && plain(await t.locator('.fd-stagename b').innerText()) !== '5/7'; i++) { await t.keyboard.press('ArrowLeft'); await t.waitForTimeout(80); }

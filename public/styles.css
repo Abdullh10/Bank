@@ -2254,37 +2254,101 @@ td.nowrap { white-space: nowrap; }
 }
 @media print { .fd-switch, .fd-pager, .fd-chaps-bar, .fd-chev { display: none; } .fd-chap-body[hidden] { display: block; } }
 
-/* ---------- التأسيس: أدوات المعلم والعرض في الحصة ---------- */
+/* ---------- معلم التحصيلي: الحصة، والعرض، وإتقان طلابي ----------
+   الكحلي للتنقل، والفيروزي الداكن لأفعال الحصة وحدها («اعرض»)، والرملي لمساحة الحصة. */
+:root { --class-act: #0b7384; --class-act-ink: #fff; --class-sand: #f6f1e7; --class-sand-ink: #12305a;
+  --st-ok: #17703f; --st-ok-bg: #e3f4ea; --st-rv: #9a3412; --st-rv-bg: #fdeee4; --st-ln: #1d4a82; --st-ln-bg: #e3ecf6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --class-act: #62d2e0; --class-act-ink: #06182c; --class-sand: #0f2d3e; --class-sand-ink: #8fdbe6;
+  --st-ok: #62d394; --st-ok-bg: #10321f; --st-rv: #ffb4a8; --st-rv-bg: #3d1c1f; --st-ln: #9cc3f0; --st-ln-bg: #13284a; } }
+:root[data-theme="dark"] { --class-act: #62d2e0; --class-act-ink: #06182c; --class-sand: #0f2d3e; --class-sand-ink: #8fdbe6;
+  --st-ok: #62d394; --st-ok-bg: #10321f; --st-rv: #ffb4a8; --st-rv-bg: #3d1c1f; --st-ln: #9cc3f0; --st-ln-bg: #13284a; }
+.fd-show-btn, a.fd-show-btn { background: var(--class-act); color: var(--class-act-ink); border-color: transparent; display: inline-flex; gap: .35rem; align-items: center; justify-content: center; font-weight: 700; min-height: 44px; }
+.fd-show-btn:hover, a.btn.fd-show-btn:hover, button.fd-show-btn:hover, .fd-show-btn:focus-visible { background: var(--class-act); color: var(--class-act-ink); filter: brightness(1.1); text-decoration: none; }
+/* «حصة التحصيلي» في الرئيسية وصفحة المقرر */
+.th-class { background: var(--class-sand); border-color: color-mix(in srgb, var(--class-sand-ink) 14%, transparent); margin: 0 0 1rem; display: grid; gap: .9rem; }
+.th-class .ttl { color: var(--class-sand-ink); margin: 0; }
+.th-class p { margin: .3rem 0 0; }
+.th-class-acts { display: grid; gap: .7rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.th-go { display: flex; flex-direction: column; gap: .15rem; padding: .85rem 1rem; min-height: 64px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); }
+.th-go:hover { text-decoration: none; border-color: var(--class-act); }
+.th-go b { font-size: 1.05rem; }
+.th-go.primary { background: var(--class-act); color: var(--class-act-ink); border-color: transparent; }
+.th-go.primary .small { color: inherit; opacity: .85; }
+/* خريطة التأسيس للمعلم */
 .fd-tnote { display: flex; gap: .8rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-.fd-tools { display: flex; gap: .5rem; align-items: center; justify-content: flex-end; flex-wrap: wrap; margin-bottom: .6rem; }
+.fd-tbar { display: flex; justify-content: flex-end; margin: 0 0 .8rem; }
+.fd-tbar .btn, .fd-tnote .btn { display: inline-flex; gap: .35rem; align-items: center; }
+.fd-prep { font-weight: 600; }
+.fd-cls { color: var(--ink-2); }
+.fc-rv { color: var(--st-rv); font-weight: 600; }
+.fd-shown { display: inline-flex; align-items: center; gap: .3rem; color: var(--class-act); font-weight: 600; }
+.fd-shown::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+/* الدرس: تحضير المعلم أوسع، والأدوات تحت رأس الدرس، والشريط السفلي لا يغطي آخر المحتوى */
+.fd-run.fd-wide { max-width: 880px; }
+.fd-tools { display: flex; gap: .5rem; align-items: center; justify-content: flex-end; flex-wrap: wrap; margin: -.4rem 0 .8rem; }
 .fd-tools .btn, .fd-tools button { display: inline-flex; gap: .35rem; align-items: center; }
+.fd-tools .small { margin-inline-end: auto; }
+.fd-body { padding-bottom: .5rem; }
 .fd-qtools { margin-top: .6rem; display: flex; justify-content: flex-end; }
-.fd-reveal { display: inline-flex; gap: .35rem; align-items: center; }
+.fd-reveal { display: inline-flex; gap: .35rem; align-items: center; min-height: 44px; border-color: var(--class-act); color: var(--class-act); font-weight: 700; }
 .fd-again { display: inline-flex; gap: .3rem; align-items: center; }
-/* وضع العرض: تختفي القوائم، ويتسع الدرس ويكبر خطه ليُقرأ من آخر الفصل */
+/* ---------- وضع العرض (شاشة الفصل) ---------- */
 html.fd-presenting .topbar, html.fd-presenting .drawer, html.fd-presenting .drawer-bd, html.fd-presenting .footer,
-html.fd-presenting .fd-present > .crumbs, html.fd-presenting .side-toggle { display: none !important; }
-html.fd-presenting main { max-width: none !important; margin: 0 !important; padding: 1rem clamp(12px, 3vw, 40px) 1.5rem !important; }
-html.fd-presenting body { background: var(--bg, #f5f7fa); }
-.fd-present { max-width: 1180px; }
-.fd-present .fd-head h1 { font-size: 2.1rem; }
-.fd-present .fd-tools { margin-bottom: .4rem; }
-@media (min-width: 900px) {
-  html.fd-presenting { font-size: 128%; }
-  .fd-present .fd-deck > .card { min-height: 46vh; }
-  .fd-present .st-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
-  .fd-present .fd-q .st-stem { font-size: 1.2rem; }
-}
-/* إتقان طلابي */
+html.fd-presenting .fd-present > .crumbs, html.fd-presenting .side-toggle, html.fd-presenting .toast,
+.fd-present .fd-tip { display: none !important; }
+html.fd-presenting main { max-width: none !important; margin: 0 !important; padding: .8rem clamp(12px, 3vw, 40px) 0 !important; }
+html.fd-presenting body::before, html.fd-presenting body::after { display: none; }
+html.fd-presenting body { background: var(--surface); }
+.fd-present { max-width: 1280px; min-height: 100vh; display: flex; flex-direction: column; }
+.fd-present .fd-body { flex: 1; }
+.fd-present .fd-head { padding: .7rem 1.1rem .8rem; margin-bottom: .7rem; }
+.fd-present .fd-head h1 { font-size: 1.35rem; }
+.fd-present .fd-meta { display: none; }
+.fd-present .fd-tools { margin: 0 0 .7rem; }
+.fd-present .fd-keys { color: var(--ink-3); }
+.fd-present .card { box-shadow: none; }
+.fd-present .fd-body p, .fd-present .fd-body li { font-size: clamp(1.3rem, 2.1vw, 1.75rem); line-height: 1.75; }
+.fd-present .fd-q .st-stem { font-size: clamp(1.55rem, 2.8vw, 2.4rem); line-height: 1.6; }
+.fd-present .st-opt { font-size: clamp(1.35rem, 2.4vw, 2rem); min-height: 80px; }
+.fd-present .st-opt .letter { font-family: inherit; }
+.fd-present .fd-deck > .card { min-height: 52vh; }
+.fd-present .fd-deck h3 { font-size: clamp(1.4rem, 2.4vw, 2.2rem); }
+.fd-present .st-fb { font-size: clamp(1.05rem, 1.5vw, 1.45rem); }
+.fd-present .fd-bar > div > * { min-height: 64px; font-size: 1.2rem; }
+@media (min-width: 900px) { .fd-present .st-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; } }
+/* «قاعة معتمة»: خلفية داكنة عالية التباين للبروجكتر في قاعة مطفأة الإضاءة */
+.fd-present.fd-dim { --surface: #0a1a33; --surface-2: #0f2242; --surface-3: #16305a; --ink: #ffffff; --ink-2: #dbe6f3; --ink-3: #b3c3d8; --line: #27416a;
+  --ok: #86efac; --ok-soft: #0f3a26; --bad: #ff9a90; color: var(--ink); }
+html.fd-presenting:has(.fd-dim) body { background: #0a1a33; }
+.fd-present.fd-dim .card, .fd-present.fd-dim .fd-bar, .fd-present.fd-dim .st-opt { background: var(--surface-2); color: var(--ink); border-color: var(--line); }
+.fd-present.fd-dim .fd-lead, .fd-present.fd-dim .muted { color: var(--ink-2); }
+/* ---------- إتقان طلابي ---------- */
 .fc-filters { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; margin: .4rem 0 1rem; }
-.fc-pick { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); margin: 0 0 1rem; padding: 0; list-style: none; }
-.fc-pick > li { display: flex; flex-direction: column; gap: .45rem; }
-.fc-pick h3 { margin: 0; font-size: 1.05rem; }
-.fc-pick .actions { margin-top: auto; }
+.fc-filters select { width: auto; min-width: 14rem; }
+.fc-pick { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); margin: 0 0 1rem; padding: 0; list-style: none; }
+.fc-pick > li { display: flex; flex-direction: column; gap: .5rem; margin: 0; }
+.fc-pick h3 { margin: 0; font-size: 1.08rem; }
+.fc-acts { margin-top: auto; display: flex; gap: .9rem; align-items: center; padding-top: .3rem; }
+.fc-acts .fd-show-btn { flex: 1; }
+.fc-counts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .2rem .8rem; margin: 0; padding: 0; list-style: none; font-size: .88rem; color: var(--ink-2); }
+.fc-counts li::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-inline-end: .35rem; vertical-align: middle; background: var(--surface-3); border: 1px dashed #c2cedb; }
+.fc-counts .s3::before { background: var(--st-ok); border: 0; } .fc-counts .s2::before { background: var(--st-rv); border: 0; } .fc-counts .s1::before { background: var(--st-ln); border: 0; }
 .fc-dist { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--surface-3); }
 .fc-dist > span { display: block; height: 100%; }
-.fc-dist .s3 { background: var(--ok, #2e8b57); } .fc-dist .s2 { background: var(--warn, #d08a1e); } .fc-dist .s1 { background: #6aa7d8; }
+.fc-dist .s3 { background: var(--st-ok); } .fc-dist .s2 { background: var(--st-rv); } .fc-dist .s1 { background: var(--st-ln); }
 .fc-legend { display: flex; gap: .9rem; flex-wrap: wrap; font-size: .85rem; color: var(--ink-2); margin: .2rem 0 .8rem; }
 .fc-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-inline-end: .3rem; vertical-align: middle; }
-.fc-legend .s3 { background: var(--ok, #2e8b57); } .fc-legend .s2 { background: var(--warn, #d08a1e); } .fc-legend .s1 { background: #6aa7d8; } .fc-legend .s0 { background: var(--surface-3); border: 1px solid var(--line); }
-.fc-table td.num, .fc-table th.num { text-align: center; white-space: nowrap; }
+.fc-legend .s3 { background: var(--st-ok); } .fc-legend .s2 { background: var(--st-rv); } .fc-legend .s1 { background: var(--st-ln); } .fc-legend .s0 { background: var(--surface-3); border: 1px dashed #c2cedb; }
+.fc-table td.num, .fc-table th.num { text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fc-heat-wrap { max-height: 70vh; }
+.fc-heat { border-collapse: separate; border-spacing: 3px; font-size: .9rem; }
+.fc-heat thead th { position: sticky; top: 0; background: var(--surface); z-index: 1; vertical-align: bottom; height: 9.5rem; padding: 0; }
+.fc-heat thead th a { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); max-height: 9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; font-size: .82rem; color: var(--ink-2); }
+.fc-heat .fc-who { position: sticky; inset-inline-start: 0; background: var(--surface); z-index: 2; text-align: start; white-space: nowrap; padding-inline-end: .7rem; font-weight: 600; }
+.fc-heat td { width: 34px; min-width: 34px; height: 34px; text-align: center; border-radius: 7px; font-weight: 700; position: relative; }
+.fc-heat td i { position: absolute; top: 1px; inset-inline-end: 3px; font-style: normal; font-size: .55rem; opacity: .8; }
+.fc-heat td.s3 { background: var(--st-ok-bg); color: var(--st-ok); } .fc-heat td.s2 { background: var(--st-rv-bg); color: var(--st-rv); }
+.fc-heat td.s1 { background: var(--st-ln-bg); color: var(--st-ln); } .fc-heat td.s0 { border: 1px dashed #c2cedb; }
+/* القائمة الجانبية: لا حركة إلا بعد نقرة الطي، وأضيق قليلًا على iPad بالعرض (1024–1199) ليتسع المحتوى */
+html:not(.side-anim) .drawer, html:not(.side-anim) main, html:not(.side-anim) .footer { transition: none !important; }
+@media screen and (min-width: 1024px) and (max-width: 1199px) { :root:not(.side-collapsed) { --side-w: 224px; } }
