@@ -1,0 +1,129 @@
+{
+ "concept": "math.mat.add-scalar",
+ "minutes": 5,
+ "warm": {
+  "id": "warm",
+  "level": "تطبيق",
+  "stem": "$3 \\times (-2) - 4$ يساوي:",
+  "options": [
+   "$-10$",
+   "$-2$",
+   "$2$",
+   "$10$"
+  ],
+  "correct": 0,
+  "explanation": "$-6 - 4 = -10$",
+  "why": [
+   "",
+   "أخطأت في الإشارة.",
+   "أخطأت في الإشارتين.",
+   "أهملت الإشارة."
+  ]
+ },
+ "discover": {
+  "blocks": [
+   "**الجمع والطرح**: لمصفوفتين من **الرتبة نفسها** فقط، بجمع (طرح) العناصر المتناظرة.\n\n$\\begin{bmatrix} 1 & 2 \\\\ 0 & 3 \\end{bmatrix} + \\begin{bmatrix} 3 & -1 \\\\ -3 & 1 \\end{bmatrix} = \\begin{bmatrix} 4 & 1 \\\\ -3 & 4 \\end{bmatrix}$",
+   "**الضرب في عدد**: كل عنصر يُضرب في العدد.\n\n$2\\begin{bmatrix} 3 & -1 \\\\ 2 & 0 \\end{bmatrix} = \\begin{bmatrix} 6 & -2 \\\\ 4 & 0 \\end{bmatrix}$"
+  ],
+  "after": "إذا اختلفت الرتبتان، مثل $3 \\times 1$ و$1 \\times 3$، فالجمع غير معرف."
+ },
+ "cards": [
+  {
+   "title": "ضرب ثم طرح",
+   "body": "$2\\begin{bmatrix} 1 & 2 \\\\ 0 & 3 \\end{bmatrix} - \\begin{bmatrix} 3 & -1 \\\\ -3 & 1 \\end{bmatrix}$\n\n$= \\begin{bmatrix} 2 & 4 \\\\ 0 & 6 \\end{bmatrix} - \\begin{bmatrix} 3 & -1 \\\\ -3 & 1 \\end{bmatrix} = \\begin{bmatrix} -1 & 5 \\\\ 3 & 5 \\end{bmatrix}$"
+  },
+  {
+   "title": "مجهول داخل مصفوفة",
+   "body": "$2\\begin{bmatrix} -3 & 0 \\\\ 1 & 5 \\end{bmatrix} - \\begin{bmatrix} x & 4 \\\\ -6 & 0 \\end{bmatrix} = \\begin{bmatrix} -8 & -4 \\\\ 8 & 10 \\end{bmatrix}$\n\nالعنصر الأول: $-6 - x = -8$، إذن $x = 2$"
+  }
+ ],
+ "example": {
+  "question": "إذا كانت $A = \\begin{bmatrix} 2 & 1 \\\\ 0 & 5 \\end{bmatrix}$ و$B = \\begin{bmatrix} -1 & 3 \\\\ 1 & -2 \\end{bmatrix}$ فأوجد $2A - B$",
+  "steps": [
+   {
+    "title": "الضرب في العدد",
+    "body": "$\\begin{bmatrix} 4 & 2 \\\\ 0 & 10 \\end{bmatrix}$"
+   },
+   {
+    "title": "الطرح",
+    "body": "$\\begin{bmatrix} 4 + 1 & 2 - 3 \\\\ 0 - 1 & 10 + 2 \\end{bmatrix}$"
+   },
+   {
+    "title": "الناتج",
+    "body": "$\\begin{bmatrix} 5 & -1 \\\\ -1 & 12 \\end{bmatrix}$"
+   }
+  ]
+ },
+ "check": [
+  {
+   "id": "c1",
+   "level": "فهم",
+   "stem": "ناتج $\\begin{bmatrix} 24 \\\\ -6 \\\\ -5 \\end{bmatrix} + \\begin{bmatrix} 7 & -2 & 3 \\end{bmatrix}$:",
+   "options": [
+    "غير معرف",
+    "$\\begin{bmatrix} 31 \\\\ -8 \\\\ -2 \\end{bmatrix}$",
+    "$\\begin{bmatrix} 31 & -8 & -2 \\end{bmatrix}$",
+    "$\\begin{bmatrix} 0 \\end{bmatrix}$"
+   ],
+   "correct": 0,
+   "explanation": "الرتبتان $3 \\times 1$ و$1 \\times 3$ مختلفتان.",
+   "why": [
+    "",
+    "الرتبتان مختلفتان.",
+    "الرتبتان مختلفتان.",
+    "لا معنى له."
+   ]
+  },
+  {
+   "id": "c2",
+   "level": "تطبيق",
+   "stem": "$\\begin{bmatrix} 1 & -1 \\\\ 0 & -2 \\end{bmatrix} + 2\\begin{bmatrix} 3 & -1 \\\\ 2 & 0 \\end{bmatrix}$ يساوي:",
+   "options": [
+    "$\\begin{bmatrix} 7 & -3 \\\\ 4 & -2 \\end{bmatrix}$",
+    "$\\begin{bmatrix} 4 & -2 \\\\ 2 & -2 \\end{bmatrix}$",
+    "$\\begin{bmatrix} 8 & -4 \\\\ 4 & -4 \\end{bmatrix}$",
+    "$\\begin{bmatrix} 7 & 1 \\\\ 4 & -2 \\end{bmatrix}$"
+   ],
+   "correct": 0,
+   "explanation": "$\\begin{bmatrix} 1 + 6 & -1 - 2 \\\\ 0 + 4 & -2 + 0 \\end{bmatrix}$",
+   "why": [
+    "",
+    "لم تضرب في 2.",
+    "ضربت الناتج كله في 2.",
+    "أخطأت في إشارة عنصر."
+   ]
+  },
+  {
+   "id": "c3",
+   "level": "تذكر",
+   "stem": "تُجمع مصفوفتان إذا:",
+   "options": [
+    "كانتا من الرتبة نفسها",
+    "كانتا مربعتين",
+    "تساوى عدد صفوف الأولى وأعمدة الثانية",
+    "كان فيهما عناصر موجبة"
+   ],
+   "correct": 0,
+   "explanation": "الجمع عنصرًا بعنصر.",
+   "why": [
+    "",
+    "لا يلزم التربيع.",
+    "هذا شرط آخر.",
+    "لا علاقة."
+   ]
+  }
+ ],
+ "tahsili": {
+  "count": 5
+ },
+ "card": {
+  "idea": "الجمع والطرح للرتبة نفسها عنصرًا بعنصر، والضرب في عدد لكل العناصر.",
+  "method": "اضرب في الأعداد أولًا، ثم اجمع أو اطرح العناصر المتناظرة مع الانتباه للإشارات.",
+  "when": "عبارات مثل $2A - B$ أو معادلة مصفوفية فيها مجهول.",
+  "mistake": "طرح مصفوفتين مختلفتي الرتبة، أو نسيان أن طرح سالب يصبح جمعًا.",
+  "links": [
+   "math.mat.basics",
+   "math.mat.multiply"
+  ]
+ }
+}

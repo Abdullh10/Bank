@@ -1,0 +1,326 @@
+{
+ "meta": {
+  "subject": 4,
+  "unit": 15,
+  "note": "ربط أسئلة الوحدة 15 بالمفاهيم. السؤال يُعرَّف بـ (topic, number) = موضوعه وترتيبه داخل موضوعه. أول مفهوم هو الأساسي."
+ },
+ "items": [
+  {
+   "topic": 1,
+   "number": 1,
+   "concepts": [
+    "math.func.operations"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 2,
+   "concepts": [
+    "math.func.operations"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 3,
+   "concepts": [
+    "math.func.operations"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 4,
+   "concepts": [
+    "math.func.operations"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 5,
+   "concepts": [
+    "math.func.operations"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 1,
+   "concepts": [
+    "math.func.composition"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 2,
+   "concepts": [
+    "math.func.composition"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 3,
+   "concepts": [
+    "math.func.composition"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 4,
+   "concepts": [
+    "math.func.composition"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 5,
+   "concepts": [
+    "math.func.composition"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 6,
+   "concepts": [
+    "math.func.composition"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 7,
+   "concepts": [
+    "math.func.composition"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 8,
+   "concepts": [
+    "math.func.composition"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 9,
+   "concepts": [
+    "math.func.composition"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 10,
+   "concepts": [
+    "math.func.composition"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 11,
+   "concepts": [
+    "math.func.composition"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 12,
+   "concepts": [
+    "math.func.composition"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 13,
+   "concepts": [
+    "math.func.composition"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 14,
+   "concepts": [
+    "math.func.composition"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 15,
+   "concepts": [
+    "math.func.composition"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 1,
+   "concepts": [
+    "math.func.inverse"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 2,
+   "concepts": [
+    "math.func.inverse"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 3,
+   "concepts": [
+    "math.func.inverse"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 4,
+   "concepts": [
+    "math.func.inverse"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 5,
+   "concepts": [
+    "math.func.inverse"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 6,
+   "concepts": [
+    "math.func.inverse"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 7,
+   "concepts": [
+    "math.func.inverse",
+    "math.func.composition"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 8,
+   "concepts": [
+    "math.func.inverse"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 9,
+   "concepts": [
+    "math.func.inverse"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 10,
+   "concepts": [
+    "math.func.inverse"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 11,
+   "concepts": [
+    "math.func.inverse"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 12,
+   "concepts": [
+    "math.func.inverse"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 13,
+   "concepts": [
+    "math.func.inverse",
+    "math.func.composition"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 14,
+   "concepts": [
+    "math.func.inverse"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 15,
+   "concepts": [
+    "math.func.inverse"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 16,
+   "concepts": [
+    "math.func.inverse"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 17,
+   "concepts": [
+    "math.func.inverse"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 18,
+   "concepts": [
+    "math.func.inverse"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 19,
+   "concepts": [
+    "math.func.inverse"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 20,
+   "concepts": [
+    "math.func.inverse"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 21,
+   "concepts": [
+    "math.func.inverse"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 22,
+   "concepts": [
+    "math.func.inverse"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 23,
+   "concepts": [
+    "math.func.inverse"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 24,
+   "concepts": [
+    "math.func.inverse"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 25,
+   "concepts": [
+    "math.func.inverse"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,749 @@
+{
+ "meta": {
+  "subject": 4,
+  "unit": 21,
+  "note": "ربط أسئلة الوحدة 21 بالمفاهيم. السؤال يُعرَّف بـ (topic, number) = موضوعه وترتيبه داخل موضوعه. أول مفهوم هو الأساسي."
+ },
+ "items": [
+  {
+   "topic": 1,
+   "number": 1,
+   "concepts": [
+    "math.trig.angles"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 2,
+   "concepts": [
+    "math.trig.angles"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 3,
+   "concepts": [
+    "math.trig.angles"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 4,
+   "concepts": [
+    "math.trig.angles"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 5,
+   "concepts": [
+    "math.trig.angles"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 6,
+   "concepts": [
+    "math.trig.angles"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 7,
+   "concepts": [
+    "math.trig.angles"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 1,
+   "concepts": [
+    "math.trig.right"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 2,
+   "concepts": [
+    "math.trig.right"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 3,
+   "concepts": [
+    "math.trig.right"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 1,
+   "concepts": [
+    "math.trig.right"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 2,
+   "concepts": [
+    "math.trig.right"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 3,
+   "concepts": [
+    "math.trig.right",
+    "math.tri.pythagoras"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 4,
+   "concepts": [
+    "math.trig.right"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 5,
+   "concepts": [
+    "math.trig.right"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 6,
+   "concepts": [
+    "math.trig.right",
+    "math.trig.any-angle"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 7,
+   "concepts": [
+    "math.trig.right",
+    "math.trig.any-angle"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 8,
+   "concepts": [
+    "math.trig.right",
+    "math.trig.any-angle"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 9,
+   "concepts": [
+    "math.trig.right"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 10,
+   "concepts": [
+    "math.trig.right"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 11,
+   "concepts": [
+    "math.trig.right"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 12,
+   "concepts": [
+    "math.trig.right"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 13,
+   "concepts": [
+    "math.trig.right"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 14,
+   "concepts": [
+    "math.trig.right"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 15,
+   "concepts": [
+    "math.trig.right"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 16,
+   "concepts": [
+    "math.trig.right"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 17,
+   "concepts": [
+    "math.trig.right",
+    "math.trig.any-angle"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 18,
+   "concepts": [
+    "math.trig.right",
+    "math.trig.any-angle"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 19,
+   "concepts": [
+    "math.trig.right",
+    "math.trig.any-angle"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 20,
+   "concepts": [
+    "math.trig.right",
+    "math.trig.any-angle"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 21,
+   "concepts": [
+    "math.trig.right",
+    "math.trig.any-angle"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 22,
+   "concepts": [
+    "math.trig.right",
+    "math.trig.any-angle"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 1,
+   "concepts": [
+    "math.trig.any-angle"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 2,
+   "concepts": [
+    "math.trig.any-angle"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 3,
+   "concepts": [
+    "math.trig.any-angle"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 4,
+   "concepts": [
+    "math.trig.any-angle"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 5,
+   "concepts": [
+    "math.trig.any-angle"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 1,
+   "concepts": [
+    "math.trig.any-angle"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 2,
+   "concepts": [
+    "math.trig.any-angle"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 3,
+   "concepts": [
+    "math.trig.any-angle"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 1,
+   "concepts": [
+    "math.trig.special"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 2,
+   "concepts": [
+    "math.trig.special"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 3,
+   "concepts": [
+    "math.trig.special"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 4,
+   "concepts": [
+    "math.trig.special"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 5,
+   "concepts": [
+    "math.trig.special"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 6,
+   "concepts": [
+    "math.trig.special"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 7,
+   "concepts": [
+    "math.trig.special"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 8,
+   "concepts": [
+    "math.trig.special"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 1,
+   "concepts": [
+    "math.trig.solve-right"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 2,
+   "concepts": [
+    "math.trig.solve-right"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 3,
+   "concepts": [
+    "math.trig.solve-right"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 4,
+   "concepts": [
+    "math.trig.solve-right",
+    "math.tri.special-right"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 5,
+   "concepts": [
+    "math.trig.solve-right"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 6,
+   "concepts": [
+    "math.trig.solve-right"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 7,
+   "concepts": [
+    "math.trig.solve-right"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 8,
+   "concepts": [
+    "math.trig.solve-right"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 9,
+   "concepts": [
+    "math.trig.solve-right",
+    "math.quad.parallelogram"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 10,
+   "concepts": [
+    "math.trig.solve-right"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 11,
+   "concepts": [
+    "math.trig.solve-right"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 12,
+   "concepts": [
+    "math.trig.solve-right"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 1,
+   "concepts": [
+    "math.trig.inverse"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 2,
+   "concepts": [
+    "math.trig.inverse"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 3,
+   "concepts": [
+    "math.trig.inverse"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 4,
+   "concepts": [
+    "math.trig.inverse"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 5,
+   "concepts": [
+    "math.trig.inverse"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 6,
+   "concepts": [
+    "math.trig.inverse"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 7,
+   "concepts": [
+    "math.trig.inverse"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 8,
+   "concepts": [
+    "math.trig.inverse"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 9,
+   "concepts": [
+    "math.trig.inverse"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 10,
+   "concepts": [
+    "math.trig.inverse"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 1,
+   "concepts": [
+    "math.trig.any-angle"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 2,
+   "concepts": [
+    "math.trig.any-angle"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 3,
+   "concepts": [
+    "math.trig.any-angle"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 4,
+   "concepts": [
+    "math.trig.any-angle"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 5,
+   "concepts": [
+    "math.trig.any-angle"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 6,
+   "concepts": [
+    "math.trig.any-angle"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 7,
+   "concepts": [
+    "math.trig.any-angle"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 8,
+   "concepts": [
+    "math.trig.any-angle"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 9,
+   "concepts": [
+    "math.trig.any-angle"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 10,
+   "concepts": [
+    "math.trig.any-angle"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 11,
+   "concepts": [
+    "math.trig.any-angle"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 12,
+   "concepts": [
+    "math.trig.any-angle"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 13,
+   "concepts": [
+    "math.trig.any-angle"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 14,
+   "concepts": [
+    "math.trig.any-angle"
+   ]
+  },
+  {
+   "topic": 10,
+   "number": 1,
+   "concepts": [
+    "math.trig.law-sines"
+   ]
+  },
+  {
+   "topic": 10,
+   "number": 2,
+   "concepts": [
+    "math.trig.law-sines"
+   ]
+  },
+  {
+   "topic": 10,
+   "number": 3,
+   "concepts": [
+    "math.trig.law-sines"
+   ]
+  },
+  {
+   "topic": 10,
+   "number": 4,
+   "concepts": [
+    "math.trig.law-sines"
+   ]
+  },
+  {
+   "topic": 10,
+   "number": 5,
+   "concepts": [
+    "math.trig.law-sines"
+   ]
+  },
+  {
+   "topic": 10,
+   "number": 6,
+   "concepts": [
+    "math.trig.law-sines"
+   ]
+  },
+  {
+   "topic": 10,
+   "number": 7,
+   "concepts": [
+    "math.trig.law-sines"
+   ]
+  },
+  {
+   "topic": 11,
+   "number": 1,
+   "concepts": [
+    "math.trig.law-sines"
+   ]
+  },
+  {
+   "topic": 11,
+   "number": 2,
+   "concepts": [
+    "math.trig.law-sines"
+   ]
+  },
+  {
+   "topic": 11,
+   "number": 3,
+   "concepts": [
+    "math.trig.law-sines"
+   ]
+  },
+  {
+   "topic": 12,
+   "number": 1,
+   "concepts": [
+    "math.trig.law-cosines"
+   ]
+  },
+  {
+   "topic": 12,
+   "number": 2,
+   "concepts": [
+    "math.trig.law-cosines"
+   ]
+  },
+  {
+   "topic": 12,
+   "number": 3,
+   "concepts": [
+    "math.trig.law-cosines"
+   ]
+  },
+  {
+   "topic": 13,
+   "number": 1,
+   "concepts": [
+    "math.trig.graphs"
+   ]
+  },
+  {
+   "topic": 13,
+   "number": 2,
+   "concepts": [
+    "math.trig.graphs"
+   ]
+  },
+  {
+   "topic": 13,
+   "number": 3,
+   "concepts": [
+    "math.trig.graphs"
+   ]
+  },
+  {
+   "topic": 13,
+   "number": 4,
+   "concepts": [
+    "math.trig.graphs"
+   ]
+  },
+  {
+   "topic": 13,
+   "number": 5,
+   "concepts": [
+    "math.trig.graphs"
+   ]
+  },
+  {
+   "topic": 13,
+   "number": 6,
+   "concepts": [
+    "math.trig.graphs"
+   ]
+  },
+  {
+   "topic": 14,
+   "number": 1,
+   "concepts": [
+    "math.trig.graphs"
+   ]
+  }
+ ]
+}

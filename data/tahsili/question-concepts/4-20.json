@@ -1,0 +1,659 @@
+{
+ "meta": {
+  "subject": 4,
+  "unit": 20,
+  "note": "ربط أسئلة الوحدة 20 بالمفاهيم. السؤال يُعرَّف بـ (topic, number) = موضوعه وترتيبه داخل موضوعه. أول مفهوم هو الأساسي."
+ },
+ "items": [
+  {
+   "topic": 1,
+   "number": 1,
+   "concepts": [
+    "math.prob.counting"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 2,
+   "concepts": [
+    "math.prob.counting"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 3,
+   "concepts": [
+    "math.prob.counting"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 4,
+   "concepts": [
+    "math.prob.counting"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 5,
+   "concepts": [
+    "math.prob.counting"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 6,
+   "concepts": [
+    "math.prob.counting"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 7,
+   "concepts": [
+    "math.prob.counting"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 8,
+   "concepts": [
+    "math.prob.counting"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 9,
+   "concepts": [
+    "math.prob.counting"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 10,
+   "concepts": [
+    "math.prob.counting"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 11,
+   "concepts": [
+    "math.prob.counting"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 12,
+   "concepts": [
+    "math.prob.counting"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 1,
+   "concepts": [
+    "math.prob.basic"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 2,
+   "concepts": [
+    "math.prob.basic"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 3,
+   "concepts": [
+    "math.prob.basic",
+    "math.prob.counting"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 4,
+   "concepts": [
+    "math.prob.basic",
+    "math.prob.counting"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 5,
+   "concepts": [
+    "math.prob.basic"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 6,
+   "concepts": [
+    "math.prob.basic"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 1,
+   "concepts": [
+    "math.prob.permutations"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 2,
+   "concepts": [
+    "math.prob.permutations"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 3,
+   "concepts": [
+    "math.prob.permutations"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 4,
+   "concepts": [
+    "math.prob.permutations"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 5,
+   "concepts": [
+    "math.prob.permutations",
+    "math.prob.basic"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 6,
+   "concepts": [
+    "math.prob.permutations",
+    "math.prob.basic"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 7,
+   "concepts": [
+    "math.prob.permutations"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 8,
+   "concepts": [
+    "math.prob.permutations"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 9,
+   "concepts": [
+    "math.prob.permutations"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 10,
+   "concepts": [
+    "math.prob.permutations"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 11,
+   "concepts": [
+    "math.prob.permutations"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 12,
+   "concepts": [
+    "math.prob.permutations"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 13,
+   "concepts": [
+    "math.prob.permutations"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 14,
+   "concepts": [
+    "math.prob.permutations"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 1,
+   "concepts": [
+    "math.prob.permutations",
+    "math.prob.basic"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 1,
+   "concepts": [
+    "math.prob.permutations"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 2,
+   "concepts": [
+    "math.prob.permutations"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 3,
+   "concepts": [
+    "math.prob.permutations"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 4,
+   "concepts": [
+    "math.prob.permutations",
+    "math.prob.basic"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 5,
+   "concepts": [
+    "math.prob.permutations"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 6,
+   "concepts": [
+    "math.prob.permutations"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 1,
+   "concepts": [
+    "math.prob.combinations"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 2,
+   "concepts": [
+    "math.prob.combinations"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 3,
+   "concepts": [
+    "math.prob.combinations",
+    "math.prob.basic"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 4,
+   "concepts": [
+    "math.prob.combinations",
+    "math.prob.basic"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 1,
+   "concepts": [
+    "math.prob.geometric"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 2,
+   "concepts": [
+    "math.prob.geometric"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 3,
+   "concepts": [
+    "math.prob.geometric"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 4,
+   "concepts": [
+    "math.prob.geometric"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 5,
+   "concepts": [
+    "math.prob.geometric"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 6,
+   "concepts": [
+    "math.prob.geometric"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 7,
+   "concepts": [
+    "math.prob.geometric"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 8,
+   "concepts": [
+    "math.prob.geometric"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 9,
+   "concepts": [
+    "math.prob.geometric"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 10,
+   "concepts": [
+    "math.prob.geometric"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 11,
+   "concepts": [
+    "math.prob.geometric"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 1,
+   "concepts": [
+    "math.prob.independent"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 2,
+   "concepts": [
+    "math.prob.independent"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 3,
+   "concepts": [
+    "math.prob.independent"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 4,
+   "concepts": [
+    "math.prob.independent"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 5,
+   "concepts": [
+    "math.prob.independent"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 6,
+   "concepts": [
+    "math.prob.independent"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 7,
+   "concepts": [
+    "math.prob.independent"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 8,
+   "concepts": [
+    "math.prob.independent"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 9,
+   "concepts": [
+    "math.prob.independent"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 1,
+   "concepts": [
+    "math.prob.independent"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 2,
+   "concepts": [
+    "math.prob.independent"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 3,
+   "concepts": [
+    "math.prob.independent"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 4,
+   "concepts": [
+    "math.prob.independent"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 5,
+   "concepts": [
+    "math.prob.independent"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 6,
+   "concepts": [
+    "math.prob.independent",
+    "math.prob.combinations"
+   ]
+  },
+  {
+   "topic": 10,
+   "number": 1,
+   "concepts": [
+    "math.prob.conditional"
+   ]
+  },
+  {
+   "topic": 10,
+   "number": 2,
+   "concepts": [
+    "math.prob.conditional"
+   ]
+  },
+  {
+   "topic": 10,
+   "number": 3,
+   "concepts": [
+    "math.prob.conditional",
+    "math.prob.basic"
+   ]
+  },
+  {
+   "topic": 10,
+   "number": 4,
+   "concepts": [
+    "math.prob.conditional"
+   ]
+  },
+  {
+   "topic": 10,
+   "number": 5,
+   "concepts": [
+    "math.prob.conditional",
+    "math.prob.basic"
+   ]
+  },
+  {
+   "topic": 10,
+   "number": 6,
+   "concepts": [
+    "math.prob.conditional"
+   ]
+  },
+  {
+   "topic": 10,
+   "number": 7,
+   "concepts": [
+    "math.prob.conditional",
+    "math.prob.basic"
+   ]
+  },
+  {
+   "topic": 10,
+   "number": 8,
+   "concepts": [
+    "math.prob.conditional"
+   ]
+  },
+  {
+   "topic": 10,
+   "number": 9,
+   "concepts": [
+    "math.prob.conditional",
+    "math.tri.triangle-inequality"
+   ]
+  },
+  {
+   "topic": 10,
+   "number": 10,
+   "concepts": [
+    "math.prob.conditional"
+   ]
+  },
+  {
+   "topic": 10,
+   "number": 11,
+   "concepts": [
+    "math.prob.conditional"
+   ]
+  },
+  {
+   "topic": 11,
+   "number": 1,
+   "concepts": [
+    "math.prob.exclusive"
+   ]
+  },
+  {
+   "topic": 11,
+   "number": 2,
+   "concepts": [
+    "math.prob.exclusive"
+   ]
+  },
+  {
+   "topic": 11,
+   "number": 3,
+   "concepts": [
+    "math.prob.exclusive"
+   ]
+  },
+  {
+   "topic": 11,
+   "number": 4,
+   "concepts": [
+    "math.prob.exclusive"
+   ]
+  },
+  {
+   "topic": 11,
+   "number": 5,
+   "concepts": [
+    "math.prob.exclusive"
+   ]
+  },
+  {
+   "topic": 11,
+   "number": 6,
+   "concepts": [
+    "math.prob.exclusive"
+   ]
+  },
+  {
+   "topic": 12,
+   "number": 1,
+   "concepts": [
+    "math.prob.basic"
+   ]
+  },
+  {
+   "topic": 12,
+   "number": 2,
+   "concepts": [
+    "math.prob.basic"
+   ]
+  },
+  {
+   "topic": 12,
+   "number": 3,
+   "concepts": [
+    "math.prob.basic"
+   ]
+  },
+  {
+   "topic": 12,
+   "number": 4,
+   "concepts": [
+    "math.prob.basic"
+   ]
+  },
+  {
+   "topic": 12,
+   "number": 5,
+   "concepts": [
+    "math.prob.basic"
+   ]
+  }
+ ]
+}

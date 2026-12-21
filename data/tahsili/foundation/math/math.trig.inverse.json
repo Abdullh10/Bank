@@ -1,0 +1,133 @@
+{
+ "concept": "math.trig.inverse",
+ "minutes": 5,
+ "warm": {
+  "id": "warm",
+  "level": "تذكر",
+  "stem": "$\\sin 60^\\circ$:",
+  "options": [
+   "$\\dfrac{\\sqrt3}{2}$",
+   "$\\dfrac12$",
+   "$\\dfrac{\\sqrt2}{2}$",
+   "$\\sqrt3$"
+  ],
+  "correct": 0,
+  "explanation": "قيمة خاصة.",
+  "why": [
+   "",
+   "هذا sin 30.",
+   "هذا sin 45.",
+   "هذا tan 60."
+  ]
+ },
+ "discover": {
+  "blocks": [
+   "$\\sin^{-1}x$ الزاوية التي جيبها $x$، و$\\cos^{-1}x$ و$\\tan^{-1}x$ بالمثل.\n\n$\\sin^{-1}\\dfrac{\\sqrt3}{2} = 60^\\circ$ و$\\tan^{-1}1 = 45^\\circ$ و$\\cos^{-1}0 = 90^\\circ$",
+   "**المدى الرئيس**:\n\n- $\\sin^{-1}$: $[-90^\\circ, 90^\\circ]$\n- $\\cos^{-1}$: $[0^\\circ, 180^\\circ]$\n- $\\tan^{-1}$: $(-90^\\circ, 90^\\circ)$"
+  ],
+  "after": "في مثل $\\sin^{-1}(\\cos x) = \\dfrac{\\pi}{6}$: خذ الجيب للطرفين، $\\cos x = \\dfrac12$، إذن $x = \\dfrac{\\pi}{3}$"
+ },
+ "cards": [
+  {
+   "title": "بسّط أولًا",
+   "body": "$\\sin^{-1}\\left(\\dfrac{5\\sqrt3}{10}\\right) = \\sin^{-1}\\left(\\dfrac{\\sqrt3}{2}\\right) = 60^\\circ$"
+  },
+  {
+   "title": "مقلوب",
+   "body": "$\\sec\\theta = -2$ تعني $\\cos\\theta = -\\dfrac12$، وفي $[0^\\circ, 180^\\circ]$: $\\theta = 120^\\circ$"
+  },
+  {
+   "title": "ضعف",
+   "body": "$2\\cos^{-1}0 = 2 \\times 90^\\circ = 180^\\circ$"
+  }
+ ],
+ "example": {
+  "question": "إذا $\\sin^{-1}(\\cos\\theta) = \\dfrac{\\pi}{3}$ و$0 \\le \\theta \\le \\dfrac{\\pi}{2}$ فأوجد $\\theta$",
+  "steps": [
+   {
+    "title": "الجيب للطرفين",
+    "body": "$\\cos\\theta = \\sin\\dfrac{\\pi}{3} = \\dfrac{\\sqrt3}{2}$"
+   },
+   {
+    "title": "الزاوية",
+    "body": "$\\cos\\theta = \\dfrac{\\sqrt3}{2}$ عند $30^\\circ$"
+   },
+   {
+    "title": "النتيجة",
+    "body": "$\\theta = \\dfrac{\\pi}{6}$"
+   }
+  ]
+ },
+ "check": [
+  {
+   "id": "c1",
+   "level": "تطبيق",
+   "stem": "$\\tan^{-1}1$:",
+   "options": [
+    "$45^\\circ$",
+    "$90^\\circ$",
+    "$0^\\circ$",
+    "$60^\\circ$"
+   ],
+   "correct": 0,
+   "explanation": "$\\tan 45^\\circ = 1$",
+   "why": [
+    "",
+    "$\\tan 90^\\circ$ غير معرف.",
+    "$\\tan 0^\\circ = 0$",
+    "$\\tan 60^\\circ = \\sqrt3$"
+   ]
+  },
+  {
+   "id": "c2",
+   "level": "تطبيق",
+   "stem": "$\\cos\\theta = \\dfrac12$ و$0^\\circ \\le \\theta \\le 180^\\circ$:",
+   "options": [
+    "$60^\\circ$",
+    "$30^\\circ$",
+    "$120^\\circ$",
+    "$45^\\circ$"
+   ],
+   "correct": 0,
+   "explanation": "قيمة خاصة.",
+   "why": [
+    "",
+    "$\\cos 30^\\circ = \\dfrac{\\sqrt3}{2}$",
+    "cos سالب هناك.",
+    "$\\cos 45^\\circ = \\dfrac{\\sqrt2}{2}$"
+   ]
+  },
+  {
+   "id": "c3",
+   "level": "فهم",
+   "stem": "مدى $\\cos^{-1}x$:",
+   "options": [
+    "$[0^\\circ, 180^\\circ]$",
+    "$[-90^\\circ, 90^\\circ]$",
+    "$[0^\\circ, 360^\\circ]$",
+    "$R$"
+   ],
+   "correct": 0,
+   "explanation": "حتى تكون دالة.",
+   "why": [
+    "",
+    "هذا مدى $\\sin^{-1}$",
+    "ليست دالة على كل الدورة.",
+    "زاوية محدودة."
+   ]
+  }
+ ],
+ "tahsili": {
+  "count": 5
+ },
+ "card": {
+  "idea": "$\\sin^{-1}x$ الزاوية التي جيبها $x$، ضمن المدى الرئيس.",
+  "method": "بسّط العدد ثم ابحث عن الزاوية الخاصة، وإن كانت الدالة داخل المعكوس فطبّق الدالة على الطرفين.",
+  "when": "«$\\sin^{-1}$»، «$\\tan^{-1}$»، «أوجد الزاوية».",
+  "mistake": "كتابة $\\sin^{-1}x = \\frac{1}{\\sin x}$، أو إعطاء زاوية خارج المدى الرئيس.",
+  "links": [
+   "math.trig.special",
+   "math.trig.right"
+  ]
+ }
+}

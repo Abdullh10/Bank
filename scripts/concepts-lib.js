@@ -65,6 +65,10 @@ export function checkAll({ curriculum, units, unitBooks, concepts }) {
     byId.set(c.id, c);
     if (!/^[a-z0-9]+(\.[a-z0-9-]+)+$/.test(c.id)) errs.push(`${c.id}: صيغة المعرف غير صحيحة`);
     if (!['core', 'stub'].includes(c.scope)) errs.push(`${c.id}: scope يجب أن يكون core أو stub`);
+    // حدود قاعدة البيانات (foundation_concepts): العنوان 2–160 حرفًا، والملخص 600 حرف على الأكثر
+    const tl = String(c.title || '').trim().length;
+    if (tl < 2 || tl > 160) errs.push(`${c.id}: طول العنوان بين 2 و160 حرفًا`);
+    if (String(c.summary || '').length > 600) errs.push(`${c.id}: الملخص أطول من 600 حرف`);
     if (!c.books?.length) errs.push(`${c.id}: لا يرتبط بأي درس من الكتب`);
     for (const l of c.books || []) if (!lessons.has(l)) errs.push(`${c.id}: درس غير موجود ${l}`);
     for (const t of c.tahsili || []) if (!topicOk(t)) errs.push(`${c.id}: موضوع تحصيلي غير موجود ${t}`);

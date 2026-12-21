@@ -1,0 +1,133 @@
+{
+ "concept": "math.trig.special",
+ "minutes": 6,
+ "warm": {
+  "id": "warm",
+  "level": "تذكر",
+  "stem": "في المثلث $30^\\circ$–$60^\\circ$–$90^\\circ$ الضلع المقابل لـ $30^\\circ$:",
+  "options": [
+   "نصف الوتر",
+   "ضعف الوتر",
+   "يساوي الوتر",
+   "$\\sqrt3$ في الوتر"
+  ],
+  "correct": 0,
+  "explanation": "قاعدة المثلث الخاص.",
+  "why": [
+   "",
+   "الوتر أطول.",
+   "ليس كذلك.",
+   "ليس كذلك."
+  ]
+ },
+ "discover": {
+  "blocks": [
+   "**القيم الخاصة**:\n\n- $\\sin 30^\\circ = \\cos 60^\\circ = \\dfrac12$\n- $\\sin 60^\\circ = \\cos 30^\\circ = \\dfrac{\\sqrt3}{2}$\n- $\\sin 45^\\circ = \\cos 45^\\circ = \\dfrac{\\sqrt2}{2}$\n- $\\tan 30^\\circ = \\dfrac{\\sqrt3}{3}$ و$\\tan 45^\\circ = 1$ و$\\tan 60^\\circ = \\sqrt3$",
+   "**زوايا المحاور**:\n\n- $\\sin 0^\\circ = 0$ و$\\cos 0^\\circ = 1$\n- $\\sin 90^\\circ = 1$ و$\\cos 90^\\circ = 0$\n- $\\sin 180^\\circ = 0$ و$\\cos 180^\\circ = -1$"
+  ],
+  "after": "$\\cot 30^\\circ = \\dfrac{1}{\\tan 30^\\circ} = \\sqrt3$، و$\\cot x$ غير معرفة حيث $\\sin x = 0$ مثل $0^\\circ$"
+ },
+ "cards": [
+  {
+   "title": "المثال المضاد",
+   "body": "$\\sin\\theta + \\cos\\theta = 1$ تتحقق عند $0^\\circ$ و$90^\\circ$، لكن عند $180^\\circ$: $0 + (-1) = -1$، فهي مثال مضاد."
+  },
+  {
+   "title": "الجيب والظل صفر",
+   "body": "$\\sin\\theta = 0$ و$\\tan\\theta = 0$ عند $180^\\circ$ و$360^\\circ$"
+  },
+  {
+   "title": "عبارة",
+   "body": "$\\tan 45^\\circ(1 - \\tan\\theta) + \\tan 45^\\circ(1 + \\tan\\theta) = 1 - \\tan\\theta + 1 + \\tan\\theta = 2$"
+  }
+ ],
+ "example": {
+  "question": "أوجد $2\\sin 30^\\circ + \\tan 60^\\circ \\cos 30^\\circ$",
+  "steps": [
+   {
+    "title": "القيم",
+    "body": "$\\sin 30^\\circ = \\dfrac12$، $\\tan 60^\\circ = \\sqrt3$، $\\cos 30^\\circ = \\dfrac{\\sqrt3}{2}$"
+   },
+   {
+    "title": "التعويض",
+    "body": "$2 \\times \\dfrac12 + \\sqrt3 \\times \\dfrac{\\sqrt3}{2} = 1 + \\dfrac32$"
+   },
+   {
+    "title": "الناتج",
+    "body": "$\\dfrac52$"
+   }
+  ]
+ },
+ "check": [
+  {
+   "id": "c1",
+   "level": "تذكر",
+   "stem": "$\\cot 30^\\circ$:",
+   "options": [
+    "$\\sqrt3$",
+    "$\\dfrac{\\sqrt3}{3}$",
+    "$\\dfrac12$",
+    "$2$"
+   ],
+   "correct": 0,
+   "explanation": "مقلوب $\\tan 30^\\circ$",
+   "why": [
+    "",
+    "هذا $\\tan 30^\\circ$",
+    "هذا $\\sin 30^\\circ$",
+    "هذا $\\csc 30^\\circ$"
+   ]
+  },
+  {
+   "id": "c2",
+   "level": "تذكر",
+   "stem": "$\\sin 90^\\circ$:",
+   "options": [
+    "$1$",
+    "$0$",
+    "$\\dfrac12$",
+    "غير معرف"
+   ],
+   "correct": 0,
+   "explanation": "أعلى نقطة على دائرة الوحدة.",
+   "why": [
+    "",
+    "هذا $\\cos 90^\\circ$",
+    "هذا $\\sin 30^\\circ$",
+    "$\\tan 90^\\circ$ غير المعرف."
+   ]
+  },
+  {
+   "id": "c3",
+   "level": "فهم",
+   "stem": "أي زاوية مثال مضاد لـ $\\sin\\theta - \\cos\\theta = 1$؟",
+   "options": [
+    "$0^\\circ$",
+    "$90^\\circ$",
+    "$180^\\circ$",
+    "كلها تحققها"
+   ],
+   "correct": 0,
+   "explanation": "$0 - 1 = -1$",
+   "why": [
+    "",
+    "$1 - 0 = 1$ تتحقق.",
+    "$0 + 1 = 1$ تتحقق.",
+    "$0^\\circ$ لا تحققها."
+   ]
+  }
+ ],
+ "tahsili": {
+  "count": 5
+ },
+ "card": {
+  "idea": "$\\frac12, \\frac{\\sqrt2}{2}, \\frac{\\sqrt3}{2}$ للجيب عند $30^\\circ, 45^\\circ, 60^\\circ$، والجيب تمام بالعكس.",
+  "method": "ارسم المثلثين الخاصين أو تذكر الجدول، ثم عوّض.",
+  "when": "زوايا $0^\\circ, 30^\\circ, 45^\\circ, 60^\\circ, 90^\\circ, 180^\\circ$",
+  "mistake": "الخلط بين $\\sin 30^\\circ$ و$\\cos 30^\\circ$، أو بين $\\tan$ و$\\cot$",
+  "links": [
+   "math.trig.right",
+   "math.trig.any-angle"
+  ]
+ }
+}

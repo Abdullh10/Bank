@@ -1,0 +1,139 @@
+{
+ "concept": "math.trig.right",
+ "minutes": 6,
+ "warm": {
+  "id": "warm",
+  "level": "تطبيق",
+  "stem": "مثلث قائم ساقاه $3$ و$4$. طول وتره:",
+  "options": [
+   "$5$",
+   "$7$",
+   "$25$",
+   "$12$"
+  ],
+  "correct": 0,
+  "explanation": "$\\sqrt{9 + 16}$",
+  "why": [
+   "",
+   "جمعت.",
+   "نسيت الجذر.",
+   "ضربت."
+  ]
+ },
+ "discover": {
+  "blocks": [
+   "**للزاوية الحادة** $\\theta$ في المثلث القائم:\n\n- $\\sin\\theta$ = المقابل ÷ الوتر\n- $\\cos\\theta$ = المجاور ÷ الوتر\n- $\\tan\\theta$ = المقابل ÷ المجاور",
+   "**المقلوبات**: $\\csc\\theta = \\dfrac{1}{\\sin\\theta}$ و$\\sec\\theta = \\dfrac{1}{\\cos\\theta}$ و$\\cot\\theta = \\dfrac{1}{\\tan\\theta}$\n\nو$\\tan\\theta = \\dfrac{\\sin\\theta}{\\cos\\theta}$"
+  ],
+  "after": "إذا عُلمت نسبة واحدة: ارسم مثلثًا، أوجد الضلع الثالث بفيثاغورس، ثم بقية النسب.",
+  "images": [
+   {
+    "src": "qimg/fd/math/trig-sides.svg",
+    "alt": "مثلث قائم فيه الزاوية θ عند الرأس الأيسر: الضلع المجاور لها على القاعدة، والمقابل هو الضلع الرأسي، والوتر يقابل الزاوية القائمة"
+   }
+  ]
+ },
+ "cards": [
+  {
+   "title": "من نسبة إلى أخرى",
+   "body": "$\\tan\\theta = \\dfrac34$: المقابل $3$ والمجاور $4$ والوتر $5$\n\n$\\sin\\theta = \\dfrac35$"
+  },
+  {
+   "title": "تبسيط عبارة",
+   "body": "$\\dfrac{\\cos\\theta}{\\tan\\theta \\times \\csc\\theta} = \\dfrac{\\cos\\theta}{\\frac{\\sin\\theta}{\\cos\\theta} \\times \\frac{1}{\\sin\\theta}} = \\cos^2\\theta$"
+  },
+  {
+   "title": "مستطيل",
+   "body": "قطره $5$ و$\\sin\\theta = \\dfrac35$: البعدان $3$ و$4$، والمساحة $12$"
+  }
+ ],
+ "example": {
+  "question": "إذا كان $\\sec\\theta = \\dfrac{13}{12}$ لزاوية حادة فأوجد $\\sin\\theta$",
+  "steps": [
+   {
+    "title": "المقلوب",
+    "body": "$\\cos\\theta = \\dfrac{12}{13}$: المجاور $12$ والوتر $13$"
+   },
+   {
+    "title": "فيثاغورس",
+    "body": "المقابل $\\sqrt{169 - 144} = 5$"
+   },
+   {
+    "title": "النتيجة",
+    "body": "$\\sin\\theta = \\dfrac{5}{13}$"
+   }
+  ]
+ },
+ "check": [
+  {
+   "id": "c1",
+   "level": "تذكر",
+   "stem": "$\\cos\\theta$ في المثلث القائم:",
+   "options": [
+    "المجاور ÷ الوتر",
+    "المقابل ÷ الوتر",
+    "المقابل ÷ المجاور",
+    "الوتر ÷ المجاور"
+   ],
+   "correct": 0,
+   "explanation": "تعريف.",
+   "why": [
+    "",
+    "هذا $\\sin$",
+    "هذا $\\tan$",
+    "هذا $\\sec$"
+   ]
+  },
+  {
+   "id": "c2",
+   "level": "تطبيق",
+   "stem": "$\\sin x = \\dfrac{\\sqrt3}{2}$، فإن $\\csc x$:",
+   "options": [
+    "$\\dfrac{2}{\\sqrt3}$",
+    "$\\dfrac{\\sqrt3}{2}$",
+    "$\\dfrac12$",
+    "$2$"
+   ],
+   "correct": 0,
+   "explanation": "المقلوب.",
+   "why": [
+    "",
+    "هذا sin نفسه.",
+    "هذا cos.",
+    "خطأ."
+   ]
+  },
+  {
+   "id": "c3",
+   "level": "تطبيق",
+   "stem": "زاوية حادة و$\\tan\\theta = \\dfrac35$. ما $\\cos\\theta$؟",
+   "options": [
+    "$\\dfrac{5}{\\sqrt{34}}$",
+    "$\\dfrac{3}{\\sqrt{34}}$",
+    "$\\dfrac53$",
+    "$\\dfrac{5}{8}$"
+   ],
+   "correct": 0,
+   "explanation": "الوتر $\\sqrt{9 + 25}$",
+   "why": [
+    "",
+    "هذا sin.",
+    "هذا cot.",
+    "جمعت بدل فيثاغورس."
+   ]
+  }
+ ],
+ "tahsili": {
+  "count": 5
+ },
+ "card": {
+  "idea": "$\\sin$ مقابل/وتر، $\\cos$ مجاور/وتر، $\\tan$ مقابل/مجاور، والمقلوبات $\\csc, \\sec, \\cot$",
+  "method": "ارسم مثلثًا من النسبة المعطاة، أكمل الضلع الثالث بفيثاغورس، ثم اقرأ المطلوب.",
+  "when": "«$\\sin, \\cos, \\tan$» أو مقلوباتها في مثلث قائم.",
+  "mistake": "الخلط بين المقابل والمجاور، أو بين $\\sec$ (مقلوب $\\cos$) و$\\csc$ (مقلوب $\\sin$).",
+  "links": [
+   "math.trig.special",
+   "math.trig.solve-right"
+  ]
+ }
+}

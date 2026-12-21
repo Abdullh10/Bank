@@ -6759,7 +6759,7 @@ values ('math.quad.polygon-angles', 4, 'مجموع زوايا المضلع', 'م
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('math.quad.regular', 4, 'زوايا المضلع المنتظم', 'المضلع المنتظم أضلاعه متطابقة وزواياه متطابقة. قياس زاويته الخارجية $\frac{360^\circ}{n}$، وقياس زاويته الداخلية $\frac{(n - 2) \times 180^\circ}{n}$ أو $180^\circ$ ناقص الخارجية. ومن الزاوية الداخلية نجد عدد الأضلاع: $n = \frac{360^\circ}{180^\circ - \text{الداخلية}}$.', 'core', array['math1-2:5-1']::text[], array['5:2']::text[], 37)
+values ('math.quad.regular', 4, 'زوايا المضلع المنتظم', 'المضلع المنتظم أضلاعه متطابقة وزواياه متطابقة. قياس زاويته الخارجية $\frac{360^\circ}{n}$، وقياس زاويته الداخلية $\frac{(n - 2) \times 180^\circ}{n}$ أو $180^\circ$ ناقص الخارجية. ومن الزاوية الداخلية نجد عدد الأضلاع بقسمة $360^\circ$ على الزاوية الخارجية ($180^\circ$ ناقص الداخلية).', 'core', array['math1-2:5-1']::text[], array['5:2']::text[], 37)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
@@ -6819,7 +6819,7 @@ values ('math.trans.composition', 4, 'تركيب التحويلات الهندس
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
-values ('math.trans.symmetry', 4, 'التماثل', 'للشكل تماثل حول محور إذا انطبق نصفاه بالانعكاس حوله. وله تماثل دوراني إذا انطبق على نفسه بدوران أقل من $360^\circ$ حول مركزه. رتبة التماثل الدوراني عدد مرات الانطباق في دورة كاملة، ومقداره $\frac{360^\circ}{\text{الرتبة}}$. المضلع المنتظم الذي عدد أضلاعه $n$ له $n$ من محاور التماثل ورتبة تماثل دوراني $n$.', 'core', array['math1-2:7-5']::text[], array['7:5']::text[], 52)
+values ('math.trans.symmetry', 4, 'التماثل', 'للشكل تماثل حول محور إذا انطبق نصفاه بالانعكاس حوله. وله تماثل دوراني إذا انطبق على نفسه بدوران أقل من $360^\circ$ حول مركزه. رتبة التماثل الدوراني عدد مرات الانطباق في دورة كاملة، ومقداره $360^\circ$ مقسومًا على الرتبة. المضلع المنتظم الذي عدد أضلاعه $n$ له $n$ من محاور التماثل ورتبة تماثل دوراني $n$.', 'core', array['math1-2:7-5']::text[], array['7:5']::text[], 52)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
@@ -6860,6 +6860,262 @@ on conflict (id) do update set subject = excluded.subject, title = excluded.titl
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
 values ('math.circle.equation', 4, 'معادلة الدائرة', 'معادلة الدائرة التي مركزها $(h, k)$ ونصف قطرها $r$: $(x - h)^2 + (y - k)^2 = r^2$. ومركزها من المعادلة بعكس الإشارتين، ونصف قطرها الجذر التربيعي للطرف الأيمن. وتقع نقطة على الدائرة إذا حققت معادلتها، والدائرة التي مركزها نقطة الأصل معادلتها $x^2 + y^2 = r^2$.', 'core', array['math1-2:8-8']::text[], array['8:10']::text[], 62)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.func.real-sets', 4, 'تصنيف الأعداد الحقيقية والفترات', 'الأعداد الطبيعية $N = \{1, 2, 3, \dots\}$ جزء من الكلية $W = \{0, 1, 2, \dots\}$، وهذه جزء من الصحيحة $Z$، وهذه جزء من النسبية $Q$ (كل عدد يُكتب $\frac{a}{b}$ حيث $b \ne 0$). والأعداد غير النسبية $I$ كسورها العشرية غير منتهية وغير دورية مثل $\sqrt2$ و$\pi$. والنسبية مع غير النسبية تكوّن الحقيقية $R$. وتُكتب مجموعات الأعداد الحقيقية بالفترات، والقوس $[$ يعني أن الطرف داخل والقوس $($ أنه خارج، و$\cup$ للاتحاد (أو) و$\cap$ للتقاطع (و).', 'core', array['math2-1:1-1']::text[], array['9:1', '10:6']::text[], 63)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.func.real-props', 4, 'خصائص الأعداد الحقيقية', 'خصائص الجمع والضرب في $R$: الإبدال $a + b = b + a$، والتجميع، والعنصر المحايد ($0$ للجمع و$1$ للضرب)، والنظير الجمعي $-a$ ($a + (-a) = 0$)، والنظير الضربي $\frac{1}{a}$ لكل $a \ne 0$ ($a \times \frac1a = 1$)، والتوزيع $a(b + c) = ab + ac$. والنظير الضربي يحافظ على الإشارة، والنظير الجمعي يعكسها.', 'core', array['math2-1:1-1']::text[], array['9:2']::text[], 64)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.func.relations', 4, 'العلاقات والدوال', 'العلاقة مجموعة أزواج مرتبة، مجالها مجموعة المساقط الأولى ومداها مجموعة المساقط الثانية. والدالة علاقة يرتبط فيها كل عنصر من المجال بعنصر واحد فقط من المدى. وبيانيًا: يكون المنحنى دالة إذا لم يقطعه أي مستقيم رأسي في أكثر من نقطة (اختبار الخط الرأسي)، فالمستقيم الرأسي $x = 2$ ليس دالة. والدالة متباينة (واحد لواحد) إذا لم يتكرر فيها عنصر من المدى.', 'core', array['math2-1:1-2']::text[], array['9:3']::text[], 65)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.func.evaluate', 4, 'إيجاد قيمة الدالة', 'لإيجاد $f(a)$ يُعوَّض عن كل $x$ في قاعدة الدالة بـ $a$ بين قوسين ثم يُحسب الناتج. ويمكن أن يكون المعوَّض عبارة جبرية مثل $f(x - 1)$ أو $f(-2x)$ فتُفك الأقواس وتُبسط. وفي $f(x) = ax^4 + bx^2 + x + 5$ الحدود ذات الأسس الزوجية لا تتغير بتغيير إشارة $x$، وهذه الفكرة تختصر أسئلة $f(3)$ و$f(-3)$.', 'core', array['math2-1:1-2']::text[], array['9:4']::text[], 66)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.func.piecewise', 4, 'الدالة متعددة التعريف', 'الدالة متعددة التعريف تُكتب بأكثر من عبارة، لكل عبارة جزء من المجال. لإيجاد $f(a)$ نحدد أولًا الجزء الذي تنتمي إليه $a$ ثم نعوّض في عبارته فقط. وفي التمثيل البياني: النقطة المظللة تعني أن الطرف داخل (≤ أو ≥) والمفرغة أنه خارج (< أو >)، والمجال يُقرأ من امتداد الأجزاء أفقيًا والمدى رأسيًا.', 'core', array['math2-1:1-3']::text[], array['10:1', '10:2', '10:3']::text[], 67)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.func.step', 4, 'دالة أكبر عدد صحيح', '$[\![x]\!]$ هو أكبر عدد صحيح أصغر من أو يساوي $x$، فـ $[\![3.7]\!] = 3$ و$[\![-4.6]\!] = -5$ (وليس $-4$). تمثيلها البياني درجات، مجالها $R$ ومداها الأعداد الصحيحة $Z$. وإضافة ثابت إلى $[\![x]\!]$ تنقل الدرجات رأسيًا ويبقى المدى أعدادًا صحيحة.', 'core', array['math2-1:1-3']::text[], array['10:4']::text[], 68)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.func.abs', 4, 'دالة القيمة المطلقة', '$|x|$ بعد العدد عن الصفر، فهو لا يكون سالبًا: $|x| = x$ عندما $x \ge 0$ و$|x| = -x$ عندما $x < 0$. تمثيل $f(x) = |x - h| + k$ على شكل حرف V رأسه $(h, k)$، مجالها $R$ ومداها $[k, \infty)$. وإذا سبقت إشارة سالبة $-|x - h| + k$ انقلب الشكل وصار المدى $(-\infty, k]$. ولاحظ أن $\sqrt{x^2} = |x|$.', 'core', array['math2-1:1-3']::text[], array['10:5']::text[], 69)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.ineq.graph', 4, 'تمثيل المتباينات الخطية ومتباينات القيمة المطلقة بيانيًا', 'تمثيل متباينة بمتغيرين: نرسم الحد (المستقيم) متصلًا إذا كانت ≤ أو ≥ ومتقطعًا إذا كانت < أو >، ثم نختبر نقطة لا تقع عليه (غالبًا $(0, 0)$): إن حققت المتباينة ظللنا جهتها وإلا ظللنا الجهة الأخرى. والنقطة تنتمي لمنطقة الحل إذا حققت المتباينة بالتعويض. ومتباينة القيمة المطلقة مثل $y \ge |x| - 4$ حدها على شكل V وتظلل فوقه. وتُترجم المسائل اللفظية: «لا يزيد على» تعني ≤، و«على الأقل» تعني ≥.', 'core', array['math2-1:1-4']::text[], array['11:1', '11:2']::text[], 70)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.ineq.systems', 4, 'حل أنظمة المتباينات الخطية بيانيًا', 'حل نظام المتباينات هو المنطقة المشتركة (التقاطع) بين مناطق حل جميع متبايناته. نمثل كل متباينة على المستوى نفسه، والمنطقة المظللة بكل التظليلات هي الحل. وتنتمي نقطة إلى منطقة حل النظام إذا حققت كل متبايناته معًا، فإن خالفت واحدة لم تنتمِ.', 'core', array['math2-1:1-5']::text[], array['11:3']::text[], 71)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.ineq.lp', 4, 'البرمجة الخطية والحل الأمثل', 'في البرمجة الخطية تمثل القيود نظام متباينات، ومنطقة حله مضلع. رؤوس المضلع هي نقاط تقاطع مستقيمات الحدود مثنى مثنى (تُحل بالتعويض أو الحذف). والقيمة العظمى أو الصغرى لدالة الهدف $f(x, y) = ax + by$ تكون عند أحد الرؤوس، فنعوّض كل رأس ونقارن.', 'core', array['math2-1:1-6']::text[], array['11:4']::text[], 72)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.mat.basics', 4, 'المصفوفة: رتبتها وعناصرها', 'المصفوفة ترتيب مستطيل لأعداد في صفوف وأعمدة. رتبتها $m \times n$ حيث $m$ عدد الصفوف أولًا ثم $n$ عدد الأعمدة. والعنصر $a_{ij}$ يقع في الصف $i$ والعمود $j$ (الصف أولًا دائمًا). مصفوفة الصف رتبتها $1 \times n$، ومصفوفة العمود $m \times 1$، والمربعة عدد صفوفها يساوي عدد أعمدتها. وتتساوى مصفوفتان إذا تساوت رتبتاهما وعناصرهما المتناظرة.', 'core', array['math2-1:2-1']::text[], array['12:1']::text[], 73)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.mat.add-scalar', 4, 'جمع المصفوفات وطرحها وضربها في عدد', 'تُجمع مصفوفتان أو تُطرحان إذا كانتا من الرتبة نفسها فقط، بجمع (أو طرح) العناصر المتناظرة، وإلا فالعملية غير معرفة. وضرب مصفوفة في عدد $k$ يعني ضرب كل عنصر فيها في $k$. وفي عبارة مثل $2A - B$ نضرب أولًا ثم نطرح، ولحل معادلة مصفوفية نساوي العناصر المتناظرة.', 'core', array['math2-1:2-2']::text[], array['12:2']::text[], 74)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.mat.multiply', 4, 'ضرب المصفوفات', 'يُعرَّف $AB$ إذا كان عدد أعمدة $A$ يساوي عدد صفوف $B$: من $(m \times n)(n \times p)$ ينتج $m \times p$. والعنصر في الصف $i$ والعمود $j$ من الناتج = مجموع حواصل ضرب عناصر الصف $i$ من $A$ في العناصر المناظرة من العمود $j$ من $B$. وضرب المصفوفات ليس إبداليًا عمومًا: $AB \ne BA$.', 'core', array['math2-1:2-3']::text[], array['12:3']::text[], 75)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.mat.det', 4, 'المحددات', 'محددة المصفوفة $2 \times 2$: $\begin{vmatrix} a & b \\ c & d \end{vmatrix} = ad - bc$ (القطر الرئيس ناقص القطر الآخر). ومحددة $3 \times 3$ تُحسب بالفك على الصف الأول: $a_{11}$ في محددة ما يتبقى بعد حذف صفه وعموده، ناقص $a_{12}$ في محددتها، زائد $a_{13}$ في محددتها (الإشارات $+ - +$)، أو بقاعدة الأقطار. وإذا أعطيت قيمة المحددة وفيها مجهول نكوّن معادلة ونحلها.', 'core', array['math2-1:2-4']::text[], array['12:4', '12:5']::text[], 76)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.mat.det-area', 4, 'مساحة المثلث بالمحددات وقاعدة كرامر', 'مساحة المثلث الذي رؤوسه $(a, b)$ و$(c, d)$ و$(e, f)$ هي القيمة المطلقة لـ $\frac12 \begin{vmatrix} a & b & 1 \\ c & d & 1 \\ e & f & 1 \end{vmatrix}$. وقاعدة كرامر تحل نظام معادلتين: $x = \frac{|A_x|}{|A|}$ و$y = \frac{|A_y|}{|A|}$ حيث $|A|$ محددة المعاملات و$|A_x|$ نستبدل فيها عمود $x$ بعمود الثوابت، بشرط $|A| \ne 0$.', 'core', array['math2-1:2-4']::text[], array['12:6']::text[], 77)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.mat.inverse', 4, 'النظير الضربي للمصفوفة وأنظمة المعادلات', 'المصفوفتان $A$ و$B$ نظيرتان ضربيًا إذا كان $AB = BA = I$ (مصفوفة الوحدة). للمصفوفة $A = \begin{bmatrix} a & b \\ c & d \end{bmatrix}$ نظير ضربي إذا كانت $|A| \ne 0$، وهو $A^{-1} = \frac{1}{ad - bc} \begin{bmatrix} d & -b \\ -c & a \end{bmatrix}$ (نبدل عنصري القطر الرئيس ونغير إشارتي الآخرين). وإذا كانت $|A| = 0$ فلا نظير لها. والمعادلة المصفوفية $AX = B$ حلها $X = A^{-1}B$، أو نضرب ونساوي العناصر.', 'core', array['math2-1:2-5']::text[], array['12:7', '12:8']::text[], 78)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.cx.imaginary', 4, 'العدد التخيلي وقواه', 'العدد التخيلي $i = \sqrt{-1}$، أي $i^2 = -1$، والجذر التربيعي لعدد سالب: $\sqrt{-a} = i\sqrt{a}$ لكل $a > 0$، فـ $\sqrt{-36} = 6i$. وقوى $i$ تتكرر كل أربع: $i^1 = i$، $i^2 = -1$، $i^3 = -i$، $i^4 = 1$. لإيجاد $i^n$ نقسم $n$ على $4$ ونأخذ الباقي: الباقي $0$ يعطي $1$. ومجموع أي أربع قوى متتالية لـ $i$ يساوي $0$.', 'core', array['math2-1:3-1']::text[], array['13:1', '13:2']::text[], 79)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.cx.operations', 4, 'العمليات على الأعداد المركبة', 'العدد المركب $a + bi$ جزؤه الحقيقي $a$ والتخيلي $b$، ويتساوى عددان مركبان إذا تساوى الجزآن الحقيقيان والتخيليان. الجمع والطرح بجمع (طرح) الحقيقي مع الحقيقي والتخيلي مع التخيلي. والضرب بالتوزيع مع $i^2 = -1$. ومرافق $a + bi$ هو $a - bi$، وحاصل ضربهما $a^2 + b^2$ (عدد حقيقي). ولقسمة عددين مركبين نضرب البسط والمقام في مرافق المقام.', 'core', array['math2-1:3-1']::text[], array['13:3']::text[], 80)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.cx.discriminant', 4, 'القانون العام والمميز', 'حلا المعادلة $ax^2 + bx + c = 0$ بالقانون العام: $x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$، بعد كتابة المعادلة بالصورة القياسية (الطرف الأيمن صفر). والمميز $b^2 - 4ac$ يحدد نوع الجذرين: موجب يعني جذرين حقيقيين مختلفين، وصفر يعني جذرًا حقيقيًا مكررًا مرتين، وسالب يعني جذرين مركبين مترافقين.', 'core', array['math2-1:3-2']::text[], array['13:4']::text[], 81)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.cx.solve-quad', 4, 'حل المعادلة التربيعية', 'تُحل المعادلة التربيعية بالتحليل إلى عوامل ثم مساواة كل عامل بالصفر، أو بالجذر التربيعي للطرفين في مثل $x^2 = -9$ فيكون $x = \pm 3i$، أو بالقانون العام. وإذا كان مجموع الجذرين $s$ وحاصل ضربهما $p$ فالمعادلة $x^2 - sx + p = 0$، ولذا فالمعادلة التي جذراها $r_1$ و$r_2$ هي $(x - r_1)(x - r_2) = 0$.', 'core', array['math2-1:3-2']::text[], array['13:5']::text[], 82)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.poly.degree', 4, 'درجة كثيرة الحدود ومعاملها الرئيس', 'درجة وحيدة الحد مجموع أسس متغيراتها، فدرجة $7n^3m^2$ هي $5$. ودرجة كثيرة الحدود أكبر درجة لحدودها، والمعامل الرئيس معامل الحد ذي الدرجة الكبرى بعد ترتيبها تنازليًا. ودرجة حاصل ضرب كثيرتي حدود = مجموع درجتيهما، فدرجة $(x + 2)^3 (x^2 - 2)^2$ هي $3 + 4 = 7$.', 'core', array['math2-1:3-3', 'math2-1:3-5']::text[], array['14:1']::text[], 83)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.poly.operations', 4, 'العمليات على كثيرات الحدود', 'تُجمع كثيرات الحدود وتُطرح بجمع الحدود المتشابهة (المتغير نفسه بالأس نفسه)، ومع الطرح تتغير إشارة كل حدود المطروح. والضرب بالتوزيع: كل حد في الأول يضرب كل حد في الثاني. وقوانين الأسس: $a^m a^n = a^{m+n}$، و$\frac{a^m}{a^n} = a^{m-n}$، و$a^{-n} = \frac{1}{a^n}$، وتُبسط القسمة على وحيدة حد بقسمة المعاملات وطرح الأسس.', 'core', array['math2-1:3-3']::text[], array['14:2']::text[], 84)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.poly.factor', 4, 'تحليل كثيرات الحدود', 'أول خطوة في التحليل إخراج العامل المشترك الأكبر، ثم: الفرق بين مربعين $a^2 - b^2 = (a - b)(a + b)$، والثلاثي $x^2 + bx + c = (x + m)(x + n)$ حيث $m + n = b$ و$mn = c$، ومجموع مكعبين وفرقهما. وتفيد المتطابقة $a^2 - b^2 = (a - b)(a + b)$ في إيجاد $x - y$ إذا عُلم $x^2 - y^2$ و$x + y$. وكثيرة الحدود الأولية لا تُحلل إلى عوامل بمعاملات صحيحة.', 'core', array['math2-1:3-6']::text[], array['14:3']::text[], 85)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.poly.division', 4, 'قسمة كثيرات الحدود والقسمة التركيبية', 'تُقسم كثيرة حدود على أخرى بالقسمة الطويلة، أو بالقسمة التركيبية إذا كان المقسوم عليه على الصورة $x - r$: نكتب معاملات المقسوم مرتبة (صفر لكل حد ناقص)، وننزل المعامل الأول، ثم نضرب في $r$ ونجمع مع المعامل التالي ونكرر. الأعداد الأخيرة معاملات ناتج القسمة (درجته أقل بواحد)، والعدد الأخير الباقي. وللقسمة على $x + 2$ نستعمل $r = -2$.', 'core', array['math2-1:3-4']::text[], array['14:4']::text[], 86)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.poly.graphs', 4, 'دوال كثيرات الحدود وأصفارها بيانيًا', 'أصفار الدالة الحقيقية هي الإحداثيات $x$ لنقاط تقاطع منحناها مع المحور $x$، وعددها لا يزيد على درجة الدالة. إذا قطع المنحنى المحور فالصفر بسيط، وإذا مسّه وارتد فالصفر مكرر مرتين. وإذا تغيرت إشارة $f(x)$ بين $a$ و$b$ فيوجد صفر بينهما. وسلوك الطرفين: الدرجة الزوجية يتجه طرفاها في الاتجاه نفسه، والفردية في اتجاهين متعاكسين.', 'core', array['math2-1:3-5']::text[], array['14:5']::text[], 87)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.poly.remainder-factor', 4, 'نظريتا الباقي والعوامل', 'نظرية الباقي: باقي قسمة $f(x)$ على $x - r$ يساوي $f(r)$، فباقي القسمة على $x + 3$ هو $f(-3)$. ونظرية العوامل: $x - r$ عامل من عوامل $f(x)$ إذا وفقط إذا كان $f(r) = 0$. فلاختبار عامل نعوّض الصفر المقابل له، وإذا عُلم أن $x - r$ عامل وفي الدالة مجهول نحل $f(r) = 0$.', 'core', array['math2-1:3-7']::text[], array['14:6', '14:7']::text[], 88)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.poly.roots', 4, 'الجذور والأصفار', 'النظرية الأساسية في الجبر: لكل كثيرة حدود من الدرجة $n \ge 1$ عدد $n$ من الجذور المركبة (مع حساب التكرار)، منها الحقيقية والتخيلية. والجذور التخيلية تأتي أزواجًا مترافقة ($a + bi$ و$a - bi$) في كثيرات الحدود ذات المعاملات الحقيقية، فعدد الحقيقية = $n$ ناقص عدد التخيلية. ولإيجاد الأصفار نحلل ونساوي كل عامل بالصفر، فـ $x^4 - 16 = (x^2 - 4)(x^2 + 4)$ له صفران حقيقيان $\pm 2$ وصفران تخيليان $\pm 2i$. وقاعدة ديكارت تعطي العدد الممكن للأصفار الموجبة من تغيرات إشارة معاملات $f(x)$ وللسالبة من $f(-x)$.', 'core', array['math2-1:3-8']::text[], array['14:8', '14:9']::text[], 89)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.func.operations', 4, 'العمليات على الدوال', '$(f + g)(x) = f(x) + g(x)$، و$(f - g)(x) = f(x) - g(x)$، و$(f \cdot g)(x) = f(x) \cdot g(x)$، و$\left(\frac{f}{g}\right)(x) = \frac{f(x)}{g(x)}$ بشرط $g(x) \ne 0$. ولإيجاد قيمتها عند عدد نحسب قيمة كل دالة عنده ثم نجري العملية. ومجال الناتج تقاطع مجالي الدالتين (مع استبعاد أصفار المقام في القسمة).', 'core', array['math2-1:4-1']::text[], array['15:1']::text[], 90)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.func.composition', 4, 'تركيب دالتين', '$[f \circ g](x) = f(g(x))$: نطبق $g$ أولًا (الداخلية) ثم $f$ على الناتج. ولحساب $[f \circ g](2)$ نوجد $g(2)$ ثم نعوّض الناتج في $f$. والتركيب ليس إبداليًا عمومًا: $f \circ g \ne g \circ f$. وفي الدوال المعطاة أزواجًا مرتبة يُتتبع كل عنصر: من $g$ إلى $f$.', 'core', array['math2-1:4-1']::text[], array['15:2']::text[], 91)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.func.inverse', 4, 'العلاقات والدوال العكسية', 'الدالة العكسية $f^{-1}$ تعكس عمل $f$: إذا كان $f(a) = b$ فإن $f^{-1}(b) = a$. لإيجادها: نكتب $y = f(x)$، ونبدل $x$ و$y$، ثم نحل لـ $y$. والدالتان متعاكستان إذا وفقط إذا كان $[f \circ g](x) = [g \circ f](x) = x$. ولا يكون للدالة دالة عكسية إلا إذا كانت متباينة (تجتاز اختبار الخط الأفقي)، ولذا يُقيد مجال مثل $x^2$. وتمثيل $f^{-1}$ انعكاس تمثيل $f$ حول المستقيم $y = x$.', 'core', array['math2-1:4-2']::text[], array['15:3']::text[], 92)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.rad.sqrt-func', 4, 'دوال الجذر التربيعي ومجالها ومداها', 'دالة الجذر التربيعي معرفة عندما يكون ما تحت الجذر غير سالب، فمجال $f(x) = \sqrt{x - h} + k$ هو $x \ge h$ ومداها $f(x) \ge k$. ولإيجاد المجال نحل المتباينة «ما تحت الجذر $\ge 0$»، فمجال $\sqrt{2x - 6}$ هو $x \ge 3$، ومجال $\sqrt{9 - x^2}$ هو $[-3, 3]$. وتمثيل $\sqrt{x - h} + k$ يبدأ من النقطة $(h, k)$ ويتجه يمينًا وإلى أعلى.', 'core', array['math2-1:4-3']::text[], array['16:1']::text[], 93)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.rad.simplify', 4, 'الجذر النوني وتبسيط العبارات الجذرية', '$\sqrt[n]{a^n} = a$ إذا كان $n$ فرديًا، و$\sqrt[n]{a^n} = |a|$ إذا كان $n$ زوجيًا. ولتبسيط جذر نُخرج العوامل التي أسسها مضاعفات لدليل الجذر: $\sqrt{32} = \sqrt{16 \times 2} = 4\sqrt2$. و$\sqrt{a} \sqrt{b} = \sqrt{ab}$ و$\frac{\sqrt a}{\sqrt b} = \sqrt{\frac ab}$، ولا تُجمع الجذور إلا المتشابهة: $\sqrt{32} - \sqrt8 = 4\sqrt2 - 2\sqrt2 = 2\sqrt2$. ولإنطاق مقام مثل $\sqrt6 - 2$ نضرب البسط والمقام في مرافقه $\sqrt6 + 2$.', 'core', array['math2-1:4-4', 'math2-1:4-5']::text[], array['16:2']::text[], 94)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.rad.rational-exp', 4, 'الأسس النسبية', '$a^{\frac1n} = \sqrt[n]{a}$، و$a^{\frac mn} = \sqrt[n]{a^m} = (\sqrt[n]{a})^m$: البسط أس والمقام دليل الجذر. وتنطبق قوانين الأسس على الأسس النسبية، فيسهل الضرب بتوحيد الأساس: $\sqrt[4]{4} \cdot \sqrt8 = 2^{\frac12} \cdot 2^{\frac32} = 2^2 = 4$. والأس السالب مقلوب: $a^{-\frac mn} = \frac{1}{a^{\frac mn}}$.', 'core', array['math2-1:4-6']::text[], array['16:2']::text[], 95)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.rad.equations', 4, 'حل المعادلات والمتباينات الجذرية', 'لحل معادلة جذرية: نعزل الجذر في طرف، ثم نرفع الطرفين لأس يساوي دليل الجذر (نربع للتربيعي ونكعب للتكعيبي)، ثم نحل ونتحقق بالتعويض في المعادلة الأصلية لأن التربيع قد يُدخل حلولًا دخيلة. وفي المتباينة الجذرية نحل بالطريقة نفسها ونضيف شرط المجال (ما تحت الجذر الزوجي $\ge 0$).', 'core', array['math2-1:4-7']::text[], array['16:3']::text[], 96)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.rat.multiply', 4, 'تبسيط العبارات النسبية وضربها وقسمتها', 'العبارة النسبية نسبة بين كثيرتي حدود، وتكون غير معرفة عند القيم التي تجعل مقامها صفرًا (تُوجد بتحليل المقام قبل أي اختصار، وفي القسمة تُضاف أصفار بسط المقسوم عليه). ولتبسيطها نحلل البسط والمقام ونختصر العوامل المشتركة. وفي الضرب نحلل ونختصر ثم نضرب، وفي القسمة نضرب في مقلوب المقسوم عليه. ولاحظ أن $3z - x = -(x - 3z)$.', 'core', array['math2-2:5-1']::text[], array['17:1', '17:3']::text[], 97)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.rat.add', 4, 'جمع العبارات النسبية وطرحها', 'المضاعف المشترك الأصغر لوحيدات حد: أكبر معامل مشترك مضاعف (م.م.أ للمعاملات) مع أعلى أس لكل متغير، فـ م.م.أ لـ $4x^2y^6$ و$20x^3y^5$ هو $20x^3y^6$. ولجمع عبارتين نسبيتين أو طرحهما نوحد المقامات بالمضاعف المشترك الأصغر للمقامات، ثم نجمع البسوط أو نطرحها (مع توزيع الإشارة السالبة على البسط كله)، ثم نبسط. والكسر المركب يُبسط بتوحيد بسطه ومقامه ثم القسمة.', 'core', array['math2-2:5-2']::text[], array['17:2', '17:3']::text[], 98)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.rat.reciprocal', 4, 'مجال الدالة النسبية ودالة المقلوب', 'مجال الدالة النسبية جميع الأعداد الحقيقية ما عدا أصفار المقام: مجال $\frac{3x + 4}{5 - x}$ هو $R - \{5\}$. ودالة المقلوب $f(x) = \frac{a}{x - h} + k$ لها خط تقارب رأسي $x = h$ وأفقي $y = k$، مجالها $x \ne h$ ومداها $y \ne k$. وفي التركيب $f \circ g$ يُستبعد من المجال ما لا يقع في مجال $g$ أولًا.', 'core', array['math2-2:5-3']::text[], array['17:4']::text[], 99)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.rat.graphs', 4, 'تمثيل الدوال النسبية: عدم الاتصال وخطوط التقارب', 'بعد تحليل البسط والمقام: العامل الذي يُختصر يعطي نقطة انفصال (فجوة) عند صفره، والعامل الباقي في المقام يعطي خط تقارب رأسيًا. وخط التقارب الأفقي من درجتي البسط والمقام: إذا كانت درجة البسط أقل فهو $y = 0$، وإذا تساوتا فهو $y = $ نسبة المعاملين الرئيسين، وإذا كانت درجة البسط أكبر فلا يوجد. فـ $f(x) = \frac{x^2 + x - 6}{x + 3} = x - 2$ مع فجوة عند $(-3, -5)$.', 'core', array['math2-2:5-4']::text[], array['17:5', '17:6']::text[], 100)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.rat.variation', 4, 'دوال التغير', 'التغير الطردي $y = kx$: النسبة $\frac yx$ ثابتة، فإذا تضاعفت $x$ تضاعفت $y$. والتغير العكسي $y = \frac kx$: حاصل الضرب $xy$ ثابت. والتغير المشترك $y = kxz$، والتغير المركب مثل $y = \frac{kx}{z}$ (طرديًا مع $x$ وعكسيًا مع $z$). للحل نوجد ثابت التغير $k$ من المعطيات أولًا، أو نستعمل التناسب مباشرة: $\frac{y_1}{x_1} = \frac{y_2}{x_2}$ للطردي و$x_1y_1 = x_2y_2$ للعكسي.', 'core', array['math2-2:5-5']::text[], array['17:7']::text[], 101)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.rat.equations', 4, 'حل المعادلات النسبية', 'لحل معادلة نسبية نضرب الطرفين في المضاعف المشترك الأصغر للمقامات (وفي التناسب نضرب تبادليًا)، فنحصل على معادلة كثيرة حدود نحلها. ثم نستبعد كل حل يجعل أحد المقامات صفرًا لأنه حل دخيل. والكسر يساوي صفرًا إذا كان بسطه صفرًا ومقامه ليس صفرًا.', 'core', array['math2-2:5-6']::text[], array['17:8']::text[], 102)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.seq.arithmetic', 4, 'المتتابعات الحسابية وحدها النوني', 'المتتابعة دالة مجالها الأعداد الطبيعية، وحدها النوني $a_n$. وتكون حسابية إذا كان الفرق بين كل حد والحد الذي يسبقه ثابتًا، وهو الأساس $d = a_2 - a_1$. وحدها النوني $a_n = a_1 + (n - 1)d$، ومنه نوجد أي حد أو رتبة حد أو الأساس. والأوساط الحسابية بين عددين هي الحدود الواقعة بينهما، فإذا أُدرج $k$ وسطًا بين $a$ و$b$ كان عدد الحدود $k + 2$.', 'core', array['math2-2:6-1', 'math2-2:6-2']::text[], array['18:1', '18:2']::text[], 103)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.seq.arith-series', 4, 'المتسلسلات الحسابية', 'المتسلسلة مجموع حدود متتابعة. ومجموع أول $n$ حدًا من متسلسلة حسابية $S_n = \frac n2 (a_1 + a_n)$، أو $S_n = \frac n2 \big(2a_1 + (n - 1)d\big)$ إذا لم يُعلم الحد الأخير. فمجموع $1 + 2 + \dots + 200 = \frac{200}{2}(1 + 200) = 20100$، ومجموع أول $n$ عددًا فرديًا $n^2$.', 'core', array['math2-2:6-2']::text[], array['18:3']::text[], 104)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.seq.sigma', 4, 'رمز المجموع (سيجما)', '$\sum_{k=m}^{n} f(k)$ يعني جمع قيم $f(k)$ من $k = m$ إلى $k = n$. عدد حدوده $n - m + 1$، وحده الأول $f(m)$ وحده الأخير $f(n)$. وإذا كانت $f$ خطية فالمتسلسلة حسابية فمجموعها نصف عدد الحدود مضروبًا في (الحد الأول + الحد الأخير)، وإذا كانت أسية فهندسية.', 'core', array['math2-2:6-2']::text[], array['18:4']::text[], 105)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.seq.geometric', 4, 'المتتابعات الهندسية وحدها النوني', 'المتتابعة هندسية إذا كانت النسبة بين كل حد والحد الذي يسبقه ثابتة، وهي الأساس $r = \frac{a_2}{a_1}$. وحدها النوني $a_n = a_1 r^{n-1}$. والأوساط الهندسية بين عددين حدود هندسية بينهما، فبين $1$ و$27$ وسطان: $27 = 1 \cdot r^3$، إذن $r = 3$ والوسطان $3$ و$9$. والأساس قد يكون كسرًا أو سالبًا.', 'core', array['math2-2:6-3']::text[], array['18:5', '18:6']::text[], 106)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.seq.geo-series', 4, 'المتسلسلات الهندسية', 'مجموع أول $n$ حدًا من متسلسلة هندسية أساسها $r \ne 1$: $S_n = \frac{a_1(1 - r^n)}{1 - r}$ (أو $\frac{a_1(r^n - 1)}{r - 1}$). فمجموع $1 + 2 + 4 + \dots$ لستة حدود $= \frac{2^6 - 1}{2 - 1} = 63$. وفي $\sum$ الأسية نحدد الحد الأول والأساس وعدد الحدود ثم نعوّض.', 'core', array['math2-2:6-3']::text[], array['18:7']::text[], 107)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.seq.infinite', 4, 'المتسلسلات الهندسية اللانهائية', 'المتسلسلة الهندسية اللانهائية تكون متقاربة (لها مجموع) إذا كان $|r| < 1$، ومجموعها $S = \frac{a_1}{1 - r}$، وإذا كان $|r| \ge 1$ فهي متباعدة لا مجموع لها. ويُكتب الكسر العشري الدوري متسلسلة هندسية: $0.\overline{11} = \frac{11}{100} + \frac{11}{10000} + \dots = \frac{11}{99} = \frac19$.', 'core', array['math2-2:6-4']::text[], array['18:8', '18:9']::text[], 108)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.seq.binomial', 4, 'نظرية ذات الحدين', 'مفكوك $(a + b)^n$ فيه $n + 1$ حدًا، وأسس $a$ تتناقص من $n$ إلى $0$ وأسس $b$ تتزايد من $0$ إلى $n$، ومجموع الأسين في كل حد $n$. والمعاملات من مثلث باسكال أو من التوافيق ${}_nC_r = \frac{n!}{r!(n - r)!}$. والحد الذي رتبته $r + 1$ هو ${}_nC_r\, a^{n-r} b^{r}$، فالحد الرابع يأخذ $r = 3$. وإذا كان في ذات الحدين طرح فإن $b$ سالب وإشارة الحد تتبع أسه.', 'core', array['math2-2:6-5']::text[], array['19:1']::text[], 109)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.prob.counting', 4, 'فضاء العينة ومبدأ العد الأساسي', 'فضاء العينة مجموعة كل النواتج الممكنة للتجربة، ويُمثل بقائمة أو جدول أو شجرة بيانية. ومبدأ العد الأساسي: إذا كان لاختيار $m$ طريقة ولاختيار مستقل تالٍ $n$ طريقة فعدد طرق الاختيارين معًا $m \times n$ (تُضرب الخيارات إذا اختير واحد من كل نوع، وتُجمع إذا اختير نوع واحد فقط). فإلقاء قطعة نقد ومكعب مرقم معًا له $2 \times 6 = 12$ ناتجًا. والسحب مع الإرجاع يعطي $m \times m$ ودونه $m(m - 1)$.', 'core', array['math2-2:7-1']::text[], array['20:1']::text[], 110)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.prob.basic', 4, 'الاحتمال والحادثة المتممة', 'احتمال حادثة $A$ نواتجها متساوية الفرص: $P(A)$ = عدد النواتج المرغوبة ÷ عدد عناصر فضاء العينة، وهو بين $0$ و$1$. والحادثة المتممة $A''$ هي عدم وقوع $A$، و$P(A'') = 1 - P(A)$، فإذا كان احتمال المطر $75\%$ فاحتمال عدم هطوله $25\%$.', 'core', array['math2-2:7-1', 'math2-2:7-5']::text[], array['20:2', '20:12']::text[], 111)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.prob.permutations', 4, 'التباديل والاحتمال', 'المضروب $n! = n(n - 1)\cdots 2 \cdot 1$ و$0! = 1$. والتبديل ترتيب يهم فيه الترتيب، وعدد تباديل $r$ من $n$: ${}_nP_r = \frac{n!}{(n - r)!}$، فـ ${}_6P_2 = 6 \times 5 = 30$. والتباديل مع التكرار: إذا تكرر عنصر $a$ مرة وآخر $b$ مرة فعدد الترتيبات $\frac{n!}{a!\, b!}$. والتباديل الدائرية لـ $n$ عنصرًا حول طاولة $(n - 1)!$، فإذا ثُبتت نقطة مرجعية (باب أو مقعد مميز) صارت $n!$.', 'core', array['math2-2:7-2']::text[], array['20:3', '20:4', '20:5']::text[], 112)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.prob.combinations', 4, 'التوافيق والاحتمال', 'التوفيق اختيار لا يهم فيه الترتيب، وعدد توافيق $r$ من $n$: ${}_nC_r = \frac{n!}{r!(n - r)!}$، فـ ${}_6C_2 = \frac{6 \times 5}{2} = 15$. و${}_nC_r = {}_nC_{n-r}$، فإذا كان ${}_nC_a = {}_nC_b$ و$a \ne b$ فإن $a + b = n$. ولحساب احتمال بالتوافيق: عدد طرق اختيار المرغوب مقسومًا على عدد طرق الاختيار كلها.', 'core', array['math2-2:7-2']::text[], array['20:6']::text[], 113)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.prob.geometric', 4, 'الاحتمال الهندسي', 'إذا اختيرت نقطة عشوائيًا في منطقة فاحتمال وقوعها في جزء منها = مساحة الجزء ÷ مساحة المنطقة كلها، وعلى قطعة مستقيمة بنسبة الأطوال. وفي القرص الدوار بنسبة زاوية القطاع إلى $360^\circ$. وخارج الدائرة داخل المربع: (مساحة المربع − مساحة الدائرة) ÷ مساحة المربع.', 'core', array['math2-2:7-3']::text[], array['20:7']::text[], 114)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.prob.independent', 4, 'الحوادث المستقلة وغير المستقلة', 'الحادثتان مستقلتان إذا لم يؤثر وقوع إحداهما في احتمال الأخرى (رمي نرد مرتين، السحب مع الإرجاع، جنس المولود التالي)، و$P(A \cap B) = P(A) \cdot P(B)$. وغير مستقلتين إذا أثرت الأولى في الثانية (السحب دون إرجاع)، و$P(A \cap B) = P(A) \cdot P(B \mid A)$ حيث يُحسب الاحتمال الثاني بعد تعديل العدد الكلي وعدد المرغوب.', 'core', array['math2-2:7-4']::text[], array['20:8', '20:9']::text[], 115)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.prob.conditional', 4, 'الاحتمال المشروط', 'احتمال $B$ بشرط وقوع $A$: $P(B \mid A) = \frac{P(A \cap B)}{P(A)}$. وعمليًا: الشرط يصغّر فضاء العينة إلى نواتج $A$ فقط، ثم نعد منها ما يحقق $B$. فاحتمال ظهور عدد زوجي علمًا أنه أصغر من $4$: الفضاء الجديد $\{1, 2, 3\}$ والمرغوب $\{2\}$، إذن $\frac13$.', 'core', array['math2-2:7-4']::text[], array['20:10']::text[], 116)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.prob.exclusive', 4, 'الحوادث المتنافية وغير المتنافية', 'الحادثتان متنافيتان إذا استحال وقوعهما معًا، وعندها $P(A \cup B) = P(A) + P(B)$. وإذا لم تكونا متنافيتين نطرح المشترك حتى لا يُعد مرتين: $P(A \cup B) = P(A) + P(B) - P(A \cap B)$. فاحتمال ظهور عدد أقل من $3$ أو عدد فردي: $\frac26 + \frac36 - \frac16 = \frac46 = \frac23$.', 'core', array['math2-2:7-5']::text[], array['20:11']::text[], 117)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.trig.right', 4, 'الدوال المثلثية في المثلث القائم', 'في المثلث القائم بالنسبة للزاوية الحادة $\theta$: $\sin\theta$ = المقابل ÷ الوتر، و$\cos\theta$ = المجاور ÷ الوتر، و$\tan\theta$ = المقابل ÷ المجاور. ومقلوباتها: $\csc\theta = \frac{1}{\sin\theta}$ و$\sec\theta = \frac{1}{\cos\theta}$ و$\cot\theta = \frac{1}{\tan\theta}$. و$\tan\theta = \frac{\sin\theta}{\cos\theta}$. وإذا عُلمت نسبة واحدة نرسم مثلثًا ونوجد الضلع الثالث بفيثاغورس ثم بقية النسب.', 'core', array['math2-2:8-1']::text[], array['21:2', '21:3']::text[], 118)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.trig.special', 4, 'القيم الدقيقة للزوايا الخاصة', 'من المثلثين $30^\circ$–$60^\circ$–$90^\circ$ و$45^\circ$–$45^\circ$–$90^\circ$: $\sin 30^\circ = \cos 60^\circ = \frac12$، و$\sin 60^\circ = \cos 30^\circ = \frac{\sqrt3}{2}$، و$\sin 45^\circ = \cos 45^\circ = \frac{\sqrt2}{2}$، و$\tan 30^\circ = \frac{\sqrt3}{3}$ و$\tan 45^\circ = 1$ و$\tan 60^\circ = \sqrt3$. ومن دائرة الوحدة: $\sin 0^\circ = 0$ و$\cos 0^\circ = 1$ و$\sin 90^\circ = 1$ و$\cos 90^\circ = 0$ و$\sin 180^\circ = 0$ و$\cos 180^\circ = -1$. والمثال المضاد لعلاقة مثلثية زاوية واحدة لا تحققها.', 'core', array['math2-2:8-1', 'math2-2:8-3']::text[], array['21:6']::text[], 119)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.trig.solve-right', 4, 'حل المثلث القائم وزاويتا الارتفاع والانخفاض', 'لإيجاد ضلع مجهول في مثلث قائم نختار النسبة التي تربط الضلع المجهول بالضلع المعلوم والزاوية المعلومة، ثم نحل المعادلة. وزاوية الارتفاع بين خط النظر إلى أعلى والأفقي، وزاوية الانخفاض بين خط النظر إلى أسفل والأفقي، وهما متساويتان (متبادلتان داخليًا). فبرج تُرى قمته بزاوية ارتفاع $60^\circ$ من نقطة تبعد $200\,\text{m}$ ارتفاعه $200\tan 60^\circ = 200\sqrt3\,\text{m}$.', 'core', array['math2-2:8-1']::text[], array['21:7']::text[], 120)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.trig.angles', 4, 'الزوايا وقياسها بالراديان', 'الدورة الكاملة $360^\circ = 2\pi$ راديان، إذن $180^\circ = \pi$. للتحويل من راديان إلى درجات نضرب في $\frac{180^\circ}{\pi}$، ومن درجات إلى راديان نضرب في $\frac{\pi}{180^\circ}$. فـ $\frac{5\pi}{4} = 225^\circ$. والأرض تدور دورة كاملة $2\pi$ في $24$ ساعة، فتدور $\frac{\pi}{12}$ في الساعة. والزاويتان المتتامتان مجموعهما $90^\circ = \frac{\pi}{2}$.', 'core', array['math2-2:8-2']::text[], array['21:1']::text[], 121)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.trig.any-angle', 4, 'الدوال المثلثية لأي زاوية والزاوية المرجعية', 'إذا مر ضلع انتهاء الزاوية $\theta$ في الوضع القياسي بالنقطة $(x, y)$ و$r = \sqrt{x^2 + y^2}$ فإن $\sin\theta = \frac yr$ و$\cos\theta = \frac xr$ و$\tan\theta = \frac yx$. الإشارات: في الربع الأول الكل موجب، وفي الثاني $\sin$ فقط، وفي الثالث $\tan$ فقط، وفي الرابع $\cos$ فقط. والزاوية المرجعية هي الزاوية الحادة بين ضلع الانتهاء والمحور $x$: $180^\circ - \theta$ في الثاني، و$\theta - 180^\circ$ في الثالث، و$360^\circ - \theta$ في الرابع. وقيمة الدالة = قيمتها للزاوية المرجعية بإشارة الربع. والزاوية خارج الدورة نضيف إليها أو نطرح منها $360^\circ$', 'core', array['math2-2:8-3', 'math2-2:8-6']::text[], array['21:4', '21:5', '21:9']::text[], 122)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.trig.inverse', 4, 'الدوال المثلثية العكسية', '$\sin^{-1} x$ هي الزاوية التي جيبها $x$، ومداها الرئيس $[-90^\circ, 90^\circ]$، و$\cos^{-1} x$ مداها $[0^\circ, 180^\circ]$، و$\tan^{-1} x$ مداها $(-90^\circ, 90^\circ)$. فـ $\sin^{-1}\frac{\sqrt3}{2} = 60^\circ$ و$\cos^{-1}0 = 90^\circ$ و$\tan^{-1}1 = 45^\circ$. وفي مثل $\sin^{-1}(\cos x) = \frac{\pi}{6}$ نأخذ الجيب للطرفين: $\cos x = \frac12$.', 'core', array['math2-2:8-1', 'math2-2:8-8']::text[], array['21:8']::text[], 123)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.trig.law-sines', 4, 'مساحة المثلث وقانون الجيوب', 'مساحة المثلث بدلالة ضلعين والزاوية المحصورة بينهما: المساحة $= \frac12 ab\sin C$. وقانون الجيوب في أي مثلث: $\frac{\sin A}{a} = \frac{\sin B}{b} = \frac{\sin C}{c}$، حيث $a$ الضلع المقابل للزاوية $A$. يُستعمل إذا عُلمت زاويتان وضلع، أو ضلعان وزاوية غير محصورة بينهما.', 'core', array['math2-2:8-4']::text[], array['21:10', '21:11']::text[], 124)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.trig.law-cosines', 4, 'قانون جيوب التمام', 'في أي مثلث: $a^2 = b^2 + c^2 - 2bc\cos A$، وبالمثل لبقية الأضلاع. يُستعمل لإيجاد الضلع الثالث إذا عُلم ضلعان والزاوية المحصورة بينهما، ولإيجاد زاوية إذا عُلمت الأضلاع الثلاثة: $\cos A = \frac{b^2 + c^2 - a^2}{2bc}$. وإذا كانت $\cos A$ سالبة فالزاوية منفرجة. وعندما $A = 90^\circ$ يصبح نظرية فيثاغورس.', 'core', array['math2-2:8-5']::text[], array['21:12']::text[], 125)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('math.trig.graphs', 4, 'تمثيل الدوال المثلثية: السعة وطول الدورة', 'للدالتين $y = a\sin b\theta$ و$y = a\cos b\theta$: السعة $|a|$ وطول الدورة $\frac{360^\circ}{|b|}$ (أو $\frac{2\pi}{|b|}$). وللدالة $y = a\tan b\theta$ لا توجد سعة وطول الدورة $\frac{180^\circ}{|b|}$. مجال $\sin$ و$\cos$ هو $R$ ومداهما $[-1, 1]$، فالمعادلة $\sin x = 2$ لا حل لها. والسعة نصف المسافة بين القيمتين العظمى والصغرى في التمثيل.', 'core', array['math2-2:8-7', 'math2-2:8-6']::text[], array['21:13', '21:14']::text[], 126)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 
@@ -6938,7 +7194,78 @@ insert into public.foundation_prereqs (concept_id, prereq_id) values
 ('math.circle.secant-angles', 'math.circle.inscribed'),
 ('math.circle.secant-angles', 'math.circle.tangents'),
 ('math.circle.segments', 'math.circle.tangents'),
-('math.circle.equation', 'math.line.distance-midpoint');
+('math.circle.equation', 'math.line.distance-midpoint'),
+('math.func.real-props', 'math.func.real-sets'),
+('math.func.relations', 'math.func.real-sets'),
+('math.func.evaluate', 'math.func.relations'),
+('math.func.piecewise', 'math.func.evaluate'),
+('math.func.piecewise', 'math.func.real-sets'),
+('math.func.step', 'math.func.piecewise'),
+('math.func.abs', 'math.func.piecewise'),
+('math.ineq.graph', 'math.line.equations'),
+('math.ineq.graph', 'math.func.abs'),
+('math.ineq.systems', 'math.ineq.graph'),
+('math.ineq.lp', 'math.ineq.systems'),
+('math.mat.add-scalar', 'math.mat.basics'),
+('math.mat.multiply', 'math.mat.add-scalar'),
+('math.mat.det', 'math.mat.basics'),
+('math.mat.det-area', 'math.mat.det'),
+('math.mat.inverse', 'math.mat.det'),
+('math.mat.inverse', 'math.mat.multiply'),
+('math.cx.imaginary', 'math.func.real-sets'),
+('math.cx.operations', 'math.cx.imaginary'),
+('math.cx.discriminant', 'math.cx.imaginary'),
+('math.cx.solve-quad', 'math.cx.discriminant'),
+('math.poly.operations', 'math.poly.degree'),
+('math.poly.factor', 'math.poly.operations'),
+('math.poly.division', 'math.poly.operations'),
+('math.poly.graphs', 'math.poly.degree'),
+('math.poly.remainder-factor', 'math.poly.division'),
+('math.poly.roots', 'math.poly.factor'),
+('math.poly.roots', 'math.cx.solve-quad'),
+('math.func.operations', 'math.func.evaluate'),
+('math.func.composition', 'math.func.operations'),
+('math.func.inverse', 'math.func.composition'),
+('math.rad.sqrt-func', 'math.func.relations'),
+('math.rad.simplify', 'math.poly.operations'),
+('math.rad.rational-exp', 'math.rad.simplify'),
+('math.rad.equations', 'math.rad.sqrt-func'),
+('math.rad.equations', 'math.rad.simplify'),
+('math.rat.multiply', 'math.poly.factor'),
+('math.rat.add', 'math.rat.multiply'),
+('math.rat.reciprocal', 'math.rat.multiply'),
+('math.rat.reciprocal', 'math.func.composition'),
+('math.rat.graphs', 'math.rat.reciprocal'),
+('math.rat.variation', 'math.func.evaluate'),
+('math.rat.equations', 'math.rat.add'),
+('math.seq.arithmetic', 'math.func.evaluate'),
+('math.seq.arith-series', 'math.seq.arithmetic'),
+('math.seq.sigma', 'math.seq.arith-series'),
+('math.seq.geometric', 'math.seq.arithmetic'),
+('math.seq.geo-series', 'math.seq.geometric'),
+('math.seq.geo-series', 'math.seq.sigma'),
+('math.seq.infinite', 'math.seq.geo-series'),
+('math.seq.binomial', 'math.poly.operations'),
+('math.prob.basic', 'math.prob.counting'),
+('math.prob.permutations', 'math.prob.basic'),
+('math.prob.combinations', 'math.prob.permutations'),
+('math.prob.geometric', 'math.prob.basic'),
+('math.prob.geometric', 'math.circle.parts'),
+('math.prob.independent', 'math.prob.basic'),
+('math.prob.conditional', 'math.prob.independent'),
+('math.prob.exclusive', 'math.prob.basic'),
+('math.trig.right', 'math.tri.pythagoras'),
+('math.trig.special', 'math.trig.right'),
+('math.trig.special', 'math.tri.special-right'),
+('math.trig.solve-right', 'math.trig.special'),
+('math.trig.angles', 'math.circle.arc-length'),
+('math.trig.any-angle', 'math.trig.special'),
+('math.trig.any-angle', 'math.trig.angles'),
+('math.trig.inverse', 'math.trig.special'),
+('math.trig.law-sines', 'math.trig.special'),
+('math.trig.law-cosines', 'math.trig.law-sines'),
+('math.trig.law-cosines', 'math.tri.pythagoras'),
+('math.trig.graphs', 'math.trig.any-angle');
 
 -- ربط الأسئلة بالمفاهيم: السؤال يُعرَّف بموضوعه ورقمه داخل الموضوع. يُستبدل الربط لأسئلة كل وحدة مربوطة.
 delete from public.question_concepts qc using public.questions q where q.id = qc.question_id and q.objective_id in (5040101, 5040102, 5040103, 5040104, 5040105);
@@ -6984,6 +7311,663 @@ select q.id, v.concept, v.prim from (values
 (5040104, 5, 'math.reason.venn', true),
 (5040105, 1, 'math.reason.deductive', true),
 (5040105, 2, 'math.reason.deductive', true)
+) as v(obj, num, concept, prim)
+join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
+on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
+delete from public.question_concepts qc using public.questions q where q.id = qc.question_id and q.objective_id in (5041001, 5041002, 5041003, 5041004, 5041005, 5041006);
+insert into public.question_concepts (question_id, concept_id, is_primary)
+select q.id, v.concept, v.prim from (values
+(5041001, 1, 'math.func.piecewise', true),
+(5041001, 2, 'math.func.piecewise', true),
+(5041001, 3, 'math.func.piecewise', true),
+(5041001, 4, 'math.func.piecewise', true),
+(5041001, 5, 'math.func.piecewise', true),
+(5041001, 6, 'math.func.piecewise', true),
+(5041001, 7, 'math.func.piecewise', true),
+(5041001, 8, 'math.func.piecewise', true),
+(5041002, 1, 'math.func.piecewise', true),
+(5041002, 2, 'math.func.piecewise', true),
+(5041002, 3, 'math.func.piecewise', true),
+(5041002, 4, 'math.func.piecewise', true),
+(5041002, 5, 'math.func.piecewise', true),
+(5041002, 6, 'math.func.piecewise', true),
+(5041002, 7, 'math.func.piecewise', true),
+(5041003, 1, 'math.func.piecewise', true),
+(5041003, 2, 'math.func.piecewise', true),
+(5041003, 3, 'math.func.piecewise', true),
+(5041004, 1, 'math.func.step', true),
+(5041004, 2, 'math.func.step', true),
+(5041004, 3, 'math.func.step', true),
+(5041004, 4, 'math.func.step', true),
+(5041004, 5, 'math.func.step', true),
+(5041005, 1, 'math.func.abs', true),
+(5041005, 2, 'math.func.abs', true),
+(5041005, 3, 'math.func.abs', true),
+(5041005, 4, 'math.func.abs', true),
+(5041005, 4, 'math.func.step', false),
+(5041005, 5, 'math.func.abs', true),
+(5041005, 6, 'math.func.abs', true),
+(5041005, 7, 'math.func.abs', true),
+(5041005, 8, 'math.func.abs', true),
+(5041005, 9, 'math.func.abs', true),
+(5041005, 10, 'math.func.abs', true),
+(5041005, 11, 'math.func.abs', true),
+(5041005, 12, 'math.func.abs', true),
+(5041005, 13, 'math.func.abs', true),
+(5041006, 1, 'math.func.real-sets', true),
+(5041006, 2, 'math.func.real-sets', true)
+) as v(obj, num, concept, prim)
+join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
+on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
+delete from public.question_concepts qc using public.questions q where q.id = qc.question_id and q.objective_id in (5041101, 5041102, 5041103, 5041104);
+insert into public.question_concepts (question_id, concept_id, is_primary)
+select q.id, v.concept, v.prim from (values
+(5041101, 1, 'math.ineq.graph', true),
+(5041101, 2, 'math.ineq.graph', true),
+(5041101, 3, 'math.ineq.graph', true),
+(5041101, 3, 'math.func.real-sets', false),
+(5041102, 1, 'math.ineq.graph', true),
+(5041102, 2, 'math.ineq.systems', true),
+(5041102, 3, 'math.ineq.graph', true),
+(5041102, 4, 'math.ineq.graph', true),
+(5041103, 1, 'math.ineq.systems', true),
+(5041103, 2, 'math.ineq.graph', true),
+(5041103, 2, 'math.func.abs', false),
+(5041103, 3, 'math.ineq.systems', true),
+(5041104, 1, 'math.ineq.lp', true),
+(5041104, 2, 'math.ineq.lp', true),
+(5041104, 3, 'math.ineq.lp', true),
+(5041104, 4, 'math.ineq.lp', true),
+(5041104, 5, 'math.ineq.lp', true),
+(5041104, 6, 'math.ineq.lp', true)
+) as v(obj, num, concept, prim)
+join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
+on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
+delete from public.question_concepts qc using public.questions q where q.id = qc.question_id and q.objective_id in (5041201, 5041202, 5041203, 5041204, 5041205, 5041206, 5041207, 5041208);
+insert into public.question_concepts (question_id, concept_id, is_primary)
+select q.id, v.concept, v.prim from (values
+(5041201, 1, 'math.mat.basics', true),
+(5041201, 2, 'math.mat.basics', true),
+(5041201, 3, 'math.mat.basics', true),
+(5041201, 4, 'math.mat.basics', true),
+(5041201, 5, 'math.mat.basics', true),
+(5041201, 5, 'math.mat.multiply', false),
+(5041201, 6, 'math.mat.basics', true),
+(5041201, 7, 'math.mat.basics', true),
+(5041201, 8, 'math.mat.basics', true),
+(5041201, 9, 'math.mat.basics', true),
+(5041201, 10, 'math.mat.basics', true),
+(5041201, 11, 'math.mat.basics', true),
+(5041201, 12, 'math.mat.basics', true),
+(5041201, 13, 'math.mat.basics', true),
+(5041201, 14, 'math.mat.basics', true),
+(5041202, 1, 'math.mat.add-scalar', true),
+(5041202, 2, 'math.mat.add-scalar', true),
+(5041202, 3, 'math.mat.add-scalar', true),
+(5041202, 4, 'math.mat.add-scalar', true),
+(5041202, 5, 'math.mat.add-scalar', true),
+(5041202, 6, 'math.mat.add-scalar', true),
+(5041202, 7, 'math.mat.add-scalar', true),
+(5041202, 8, 'math.mat.add-scalar', true),
+(5041202, 9, 'math.mat.add-scalar', true),
+(5041202, 10, 'math.mat.add-scalar', true),
+(5041202, 11, 'math.mat.add-scalar', true),
+(5041202, 12, 'math.mat.add-scalar', true),
+(5041202, 13, 'math.mat.add-scalar', true),
+(5041202, 14, 'math.mat.add-scalar', true),
+(5041202, 15, 'math.mat.add-scalar', true),
+(5041202, 16, 'math.mat.add-scalar', true),
+(5041203, 1, 'math.mat.multiply', true),
+(5041203, 2, 'math.mat.multiply', true),
+(5041203, 3, 'math.mat.multiply', true),
+(5041203, 4, 'math.mat.multiply', true),
+(5041203, 5, 'math.mat.multiply', true),
+(5041203, 5, 'math.mat.add-scalar', false),
+(5041203, 6, 'math.mat.multiply', true),
+(5041203, 7, 'math.mat.multiply', true),
+(5041203, 8, 'math.mat.multiply', true),
+(5041204, 1, 'math.mat.det', true),
+(5041204, 2, 'math.mat.det', true),
+(5041204, 3, 'math.mat.det', true),
+(5041204, 4, 'math.mat.det', true),
+(5041204, 5, 'math.mat.det', true),
+(5041204, 6, 'math.mat.det', true),
+(5041204, 7, 'math.mat.det', true),
+(5041204, 8, 'math.mat.det', true),
+(5041204, 9, 'math.mat.det', true),
+(5041204, 10, 'math.mat.det', true),
+(5041205, 1, 'math.mat.det', true),
+(5041205, 2, 'math.mat.det', true),
+(5041205, 3, 'math.mat.det', true),
+(5041205, 4, 'math.mat.det', true),
+(5041206, 1, 'math.mat.det-area', true),
+(5041206, 1, 'math.mat.det', false),
+(5041206, 2, 'math.mat.det-area', true),
+(5041206, 2, 'math.mat.det', false),
+(5041206, 3, 'math.mat.det-area', true),
+(5041206, 3, 'math.mat.det', false),
+(5041207, 1, 'math.mat.inverse', true),
+(5041207, 2, 'math.mat.inverse', true),
+(5041207, 3, 'math.mat.inverse', true),
+(5041207, 4, 'math.mat.inverse', true),
+(5041207, 5, 'math.mat.inverse', true),
+(5041207, 6, 'math.mat.inverse', true),
+(5041207, 7, 'math.mat.inverse', true),
+(5041207, 8, 'math.mat.inverse', true),
+(5041207, 9, 'math.mat.inverse', true),
+(5041207, 10, 'math.mat.multiply', true),
+(5041207, 10, 'math.mat.add-scalar', false),
+(5041207, 11, 'math.mat.inverse', true),
+(5041207, 12, 'math.mat.inverse', true),
+(5041207, 13, 'math.mat.inverse', true),
+(5041207, 14, 'math.mat.inverse', true),
+(5041207, 15, 'math.mat.inverse', true),
+(5041207, 16, 'math.mat.inverse', true),
+(5041208, 1, 'math.mat.inverse', true),
+(5041208, 1, 'math.mat.multiply', false),
+(5041208, 2, 'math.mat.inverse', true),
+(5041208, 2, 'math.mat.multiply', false),
+(5041208, 3, 'math.mat.inverse', true),
+(5041208, 3, 'math.mat.multiply', false)
+) as v(obj, num, concept, prim)
+join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
+on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
+delete from public.question_concepts qc using public.questions q where q.id = qc.question_id and q.objective_id in (5041301, 5041302, 5041303, 5041304, 5041305);
+insert into public.question_concepts (question_id, concept_id, is_primary)
+select q.id, v.concept, v.prim from (values
+(5041301, 1, 'math.cx.imaginary', true),
+(5041301, 2, 'math.cx.imaginary', true),
+(5041301, 3, 'math.cx.imaginary', true),
+(5041302, 1, 'math.cx.imaginary', true),
+(5041302, 2, 'math.cx.imaginary', true),
+(5041302, 3, 'math.cx.imaginary', true),
+(5041302, 4, 'math.cx.imaginary', true),
+(5041302, 5, 'math.cx.imaginary', true),
+(5041302, 6, 'math.cx.imaginary', true),
+(5041302, 7, 'math.cx.imaginary', true),
+(5041302, 8, 'math.cx.imaginary', true),
+(5041302, 9, 'math.cx.imaginary', true),
+(5041302, 10, 'math.cx.imaginary', true),
+(5041303, 1, 'math.cx.operations', true),
+(5041303, 2, 'math.cx.operations', true),
+(5041303, 3, 'math.cx.operations', true),
+(5041303, 4, 'math.cx.operations', true),
+(5041303, 5, 'math.cx.operations', true),
+(5041303, 5, 'math.cx.imaginary', false),
+(5041303, 6, 'math.cx.operations', true),
+(5041303, 7, 'math.cx.operations', true),
+(5041303, 8, 'math.cx.operations', true),
+(5041303, 9, 'math.cx.operations', true),
+(5041303, 10, 'math.cx.operations', true),
+(5041303, 11, 'math.cx.operations', true),
+(5041303, 12, 'math.cx.operations', true),
+(5041303, 13, 'math.cx.operations', true),
+(5041303, 13, 'math.cx.imaginary', false),
+(5041303, 14, 'math.cx.operations', true),
+(5041303, 14, 'math.cx.imaginary', false),
+(5041303, 15, 'math.cx.operations', true),
+(5041303, 16, 'math.cx.operations', true),
+(5041303, 17, 'math.cx.operations', true),
+(5041303, 18, 'math.cx.operations', true),
+(5041303, 19, 'math.cx.operations', true),
+(5041303, 20, 'math.cx.operations', true),
+(5041304, 1, 'math.cx.discriminant', true),
+(5041304, 2, 'math.cx.discriminant', true),
+(5041304, 3, 'math.cx.discriminant', true),
+(5041304, 4, 'math.cx.discriminant', true),
+(5041304, 5, 'math.cx.discriminant', true),
+(5041304, 6, 'math.cx.discriminant', true),
+(5041304, 7, 'math.cx.discriminant', true),
+(5041304, 8, 'math.cx.discriminant', true),
+(5041305, 1, 'math.cx.solve-quad', true),
+(5041305, 2, 'math.cx.solve-quad', true),
+(5041305, 3, 'math.cx.solve-quad', true),
+(5041305, 3, 'math.cx.discriminant', false),
+(5041305, 4, 'math.cx.solve-quad', true),
+(5041305, 4, 'math.cx.discriminant', false),
+(5041305, 5, 'math.cx.solve-quad', true),
+(5041305, 5, 'math.cx.discriminant', false),
+(5041305, 6, 'math.cx.solve-quad', true),
+(5041305, 7, 'math.cx.solve-quad', true),
+(5041305, 8, 'math.cx.solve-quad', true)
+) as v(obj, num, concept, prim)
+join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
+on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
+delete from public.question_concepts qc using public.questions q where q.id = qc.question_id and q.objective_id in (5041401, 5041402, 5041403, 5041404, 5041405, 5041406, 5041407, 5041408, 5041409);
+insert into public.question_concepts (question_id, concept_id, is_primary)
+select q.id, v.concept, v.prim from (values
+(5041401, 1, 'math.poly.degree', true),
+(5041401, 2, 'math.poly.degree', true),
+(5041401, 3, 'math.poly.degree', true),
+(5041401, 4, 'math.poly.degree', true),
+(5041402, 1, 'math.poly.operations', true),
+(5041402, 2, 'math.poly.operations', true),
+(5041402, 3, 'math.poly.operations', true),
+(5041402, 4, 'math.poly.operations', true),
+(5041402, 5, 'math.poly.operations', true),
+(5041402, 6, 'math.poly.operations', true),
+(5041402, 7, 'math.poly.operations', true),
+(5041402, 8, 'math.poly.operations', true),
+(5041402, 9, 'math.poly.operations', true),
+(5041402, 10, 'math.poly.operations', true),
+(5041402, 11, 'math.poly.operations', true),
+(5041402, 12, 'math.poly.operations', true),
+(5041402, 13, 'math.poly.operations', true),
+(5041402, 14, 'math.poly.operations', true),
+(5041402, 15, 'math.poly.operations', true),
+(5041402, 16, 'math.poly.operations', true),
+(5041402, 17, 'math.poly.operations', true),
+(5041402, 18, 'math.poly.operations', true),
+(5041402, 19, 'math.poly.operations', true),
+(5041402, 20, 'math.poly.operations', true),
+(5041402, 21, 'math.poly.operations', true),
+(5041402, 22, 'math.poly.operations', true),
+(5041402, 23, 'math.poly.operations', true),
+(5041403, 1, 'math.poly.operations', true),
+(5041403, 2, 'math.poly.operations', true),
+(5041403, 3, 'math.poly.factor', true),
+(5041403, 3, 'math.poly.operations', false),
+(5041403, 4, 'math.poly.factor', true),
+(5041403, 5, 'math.poly.factor', true),
+(5041403, 6, 'math.poly.factor', true),
+(5041403, 7, 'math.poly.factor', true),
+(5041403, 8, 'math.poly.factor', true),
+(5041403, 9, 'math.poly.factor', true),
+(5041404, 1, 'math.poly.division', true),
+(5041404, 2, 'math.poly.division', true),
+(5041404, 3, 'math.poly.division', true),
+(5041404, 4, 'math.poly.division', true),
+(5041404, 5, 'math.poly.division', true),
+(5041404, 6, 'math.poly.division', true),
+(5041404, 7, 'math.poly.division', true),
+(5041404, 8, 'math.poly.division', true),
+(5041405, 1, 'math.poly.graphs', true),
+(5041405, 2, 'math.poly.graphs', true),
+(5041405, 3, 'math.poly.graphs', true),
+(5041405, 4, 'math.poly.graphs', true),
+(5041405, 5, 'math.poly.graphs', true),
+(5041405, 6, 'math.poly.graphs', true),
+(5041405, 7, 'math.poly.graphs', true),
+(5041405, 8, 'math.poly.graphs', true),
+(5041405, 9, 'math.poly.graphs', true),
+(5041405, 10, 'math.poly.graphs', true),
+(5041405, 11, 'math.poly.graphs', true),
+(5041405, 12, 'math.poly.graphs', true),
+(5041405, 13, 'math.poly.graphs', true),
+(5041405, 14, 'math.poly.graphs', true),
+(5041406, 1, 'math.poly.remainder-factor', true),
+(5041406, 2, 'math.poly.remainder-factor', true),
+(5041406, 3, 'math.poly.remainder-factor', true),
+(5041406, 4, 'math.poly.remainder-factor', true),
+(5041406, 5, 'math.poly.remainder-factor', true),
+(5041406, 6, 'math.poly.remainder-factor', true),
+(5041406, 7, 'math.poly.remainder-factor', true),
+(5041407, 1, 'math.poly.remainder-factor', true),
+(5041407, 1, 'math.poly.factor', false),
+(5041407, 2, 'math.poly.remainder-factor', true),
+(5041407, 3, 'math.poly.remainder-factor', true),
+(5041407, 4, 'math.poly.remainder-factor', true),
+(5041407, 5, 'math.poly.remainder-factor', true),
+(5041407, 6, 'math.poly.remainder-factor', true),
+(5041407, 7, 'math.poly.remainder-factor', true),
+(5041407, 7, 'math.poly.factor', false),
+(5041407, 8, 'math.poly.remainder-factor', true),
+(5041407, 9, 'math.poly.remainder-factor', true),
+(5041407, 10, 'math.poly.remainder-factor', true),
+(5041407, 11, 'math.poly.remainder-factor', true),
+(5041407, 11, 'math.poly.graphs', false),
+(5041408, 1, 'math.poly.roots', true),
+(5041408, 2, 'math.poly.roots', true),
+(5041408, 3, 'math.poly.roots', true),
+(5041408, 3, 'math.poly.factor', false),
+(5041408, 4, 'math.poly.roots', true),
+(5041408, 5, 'math.poly.roots', true),
+(5041408, 6, 'math.poly.roots', true),
+(5041408, 7, 'math.poly.roots', true),
+(5041408, 7, 'math.poly.factor', false),
+(5041408, 8, 'math.poly.roots', true),
+(5041408, 8, 'math.poly.factor', false),
+(5041408, 9, 'math.poly.roots', true),
+(5041408, 9, 'math.poly.graphs', false),
+(5041408, 10, 'math.poly.roots', true),
+(5041408, 11, 'math.poly.roots', true),
+(5041408, 11, 'math.poly.factor', false),
+(5041409, 1, 'math.poly.roots', true),
+(5041409, 2, 'math.poly.roots', true),
+(5041409, 3, 'math.poly.roots', true),
+(5041409, 4, 'math.poly.roots', true)
+) as v(obj, num, concept, prim)
+join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
+on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
+delete from public.question_concepts qc using public.questions q where q.id = qc.question_id and q.objective_id in (5041501, 5041502, 5041503);
+insert into public.question_concepts (question_id, concept_id, is_primary)
+select q.id, v.concept, v.prim from (values
+(5041501, 1, 'math.func.operations', true),
+(5041501, 2, 'math.func.operations', true),
+(5041501, 3, 'math.func.operations', true),
+(5041501, 4, 'math.func.operations', true),
+(5041501, 5, 'math.func.operations', true),
+(5041502, 1, 'math.func.composition', true),
+(5041502, 2, 'math.func.composition', true),
+(5041502, 3, 'math.func.composition', true),
+(5041502, 4, 'math.func.composition', true),
+(5041502, 5, 'math.func.composition', true),
+(5041502, 6, 'math.func.composition', true),
+(5041502, 7, 'math.func.composition', true),
+(5041502, 8, 'math.func.composition', true),
+(5041502, 9, 'math.func.composition', true),
+(5041502, 10, 'math.func.composition', true),
+(5041502, 11, 'math.func.composition', true),
+(5041502, 12, 'math.func.composition', true),
+(5041502, 13, 'math.func.composition', true),
+(5041502, 14, 'math.func.composition', true),
+(5041502, 15, 'math.func.composition', true),
+(5041503, 1, 'math.func.inverse', true),
+(5041503, 2, 'math.func.inverse', true),
+(5041503, 3, 'math.func.inverse', true),
+(5041503, 4, 'math.func.inverse', true),
+(5041503, 5, 'math.func.inverse', true),
+(5041503, 6, 'math.func.inverse', true),
+(5041503, 7, 'math.func.inverse', true),
+(5041503, 7, 'math.func.composition', false),
+(5041503, 8, 'math.func.inverse', true),
+(5041503, 9, 'math.func.inverse', true),
+(5041503, 10, 'math.func.inverse', true),
+(5041503, 11, 'math.func.inverse', true),
+(5041503, 12, 'math.func.inverse', true),
+(5041503, 13, 'math.func.inverse', true),
+(5041503, 13, 'math.func.composition', false),
+(5041503, 14, 'math.func.inverse', true),
+(5041503, 15, 'math.func.inverse', true),
+(5041503, 16, 'math.func.inverse', true),
+(5041503, 17, 'math.func.inverse', true),
+(5041503, 18, 'math.func.inverse', true),
+(5041503, 19, 'math.func.inverse', true),
+(5041503, 20, 'math.func.inverse', true),
+(5041503, 21, 'math.func.inverse', true),
+(5041503, 22, 'math.func.inverse', true),
+(5041503, 23, 'math.func.inverse', true),
+(5041503, 24, 'math.func.inverse', true),
+(5041503, 25, 'math.func.inverse', true)
+) as v(obj, num, concept, prim)
+join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
+on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
+delete from public.question_concepts qc using public.questions q where q.id = qc.question_id and q.objective_id in (5041601, 5041602, 5041603);
+insert into public.question_concepts (question_id, concept_id, is_primary)
+select q.id, v.concept, v.prim from (values
+(5041601, 1, 'math.rad.sqrt-func', true),
+(5041601, 2, 'math.rad.sqrt-func', true),
+(5041601, 3, 'math.rad.sqrt-func', true),
+(5041601, 4, 'math.rad.sqrt-func', true),
+(5041601, 5, 'math.rad.sqrt-func', true),
+(5041601, 6, 'math.rad.sqrt-func', true),
+(5041601, 7, 'math.rad.sqrt-func', true),
+(5041601, 8, 'math.rad.sqrt-func', true),
+(5041601, 9, 'math.rad.sqrt-func', true),
+(5041601, 10, 'math.rad.sqrt-func', true),
+(5041601, 11, 'math.rad.sqrt-func', true),
+(5041601, 12, 'math.rad.sqrt-func', true),
+(5041601, 13, 'math.rad.sqrt-func', true),
+(5041602, 1, 'math.rad.rational-exp', true),
+(5041602, 1, 'math.rad.simplify', false),
+(5041602, 2, 'math.rad.simplify', true),
+(5041602, 3, 'math.rad.simplify', true),
+(5041602, 4, 'math.rad.simplify', true),
+(5041602, 5, 'math.rad.simplify', true),
+(5041602, 6, 'math.rad.rational-exp', true),
+(5041602, 6, 'math.rad.simplify', false),
+(5041602, 7, 'math.rad.simplify', true),
+(5041602, 8, 'math.rad.simplify', true),
+(5041602, 9, 'math.rad.simplify', true),
+(5041602, 10, 'math.rad.simplify', true),
+(5041602, 11, 'math.rad.simplify', true),
+(5041602, 12, 'math.rad.simplify', true),
+(5041602, 13, 'math.rad.simplify', true),
+(5041602, 14, 'math.rad.simplify', true),
+(5041602, 15, 'math.rad.simplify', true),
+(5041602, 16, 'math.rad.simplify', true),
+(5041602, 17, 'math.rad.rational-exp', true),
+(5041602, 17, 'math.rad.simplify', false),
+(5041602, 18, 'math.rad.rational-exp', true),
+(5041602, 18, 'math.rad.simplify', false),
+(5041602, 19, 'math.rad.rational-exp', true),
+(5041602, 19, 'math.rad.simplify', false),
+(5041602, 20, 'math.rad.simplify', true),
+(5041602, 21, 'math.rad.simplify', true),
+(5041603, 1, 'math.rad.equations', true),
+(5041603, 2, 'math.rad.equations', true),
+(5041603, 2, 'math.poly.graphs', false),
+(5041603, 3, 'math.rad.equations', true),
+(5041603, 4, 'math.rad.equations', true),
+(5041603, 5, 'math.rad.equations', true),
+(5041603, 6, 'math.rad.equations', true),
+(5041603, 7, 'math.rad.equations', true),
+(5041603, 8, 'math.rad.equations', true),
+(5041603, 9, 'math.rad.equations', true),
+(5041603, 10, 'math.rad.equations', true)
+) as v(obj, num, concept, prim)
+join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
+on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
+delete from public.question_concepts qc using public.questions q where q.id = qc.question_id and q.objective_id in (5041701, 5041702, 5041703, 5041704, 5041705, 5041706, 5041707, 5041708);
+insert into public.question_concepts (question_id, concept_id, is_primary)
+select q.id, v.concept, v.prim from (values
+(5041701, 1, 'math.rat.multiply', true),
+(5041701, 2, 'math.rat.multiply', true),
+(5041701, 3, 'math.rat.multiply', true),
+(5041701, 4, 'math.rat.multiply', true),
+(5041701, 5, 'math.rat.multiply', true),
+(5041702, 1, 'math.rat.add', true),
+(5041702, 2, 'math.rat.add', true),
+(5041703, 1, 'math.rat.add', true),
+(5041703, 2, 'math.rat.add', true),
+(5041703, 3, 'math.rat.add', true),
+(5041703, 4, 'math.rat.multiply', true),
+(5041703, 5, 'math.rat.multiply', true),
+(5041703, 6, 'math.rat.multiply', true),
+(5041703, 7, 'math.rat.multiply', true),
+(5041703, 8, 'math.rat.multiply', true),
+(5041703, 9, 'math.rat.multiply', true),
+(5041703, 10, 'math.rat.multiply', true),
+(5041703, 10, 'math.poly.division', false),
+(5041703, 11, 'math.rat.multiply', true),
+(5041703, 12, 'math.rat.multiply', true),
+(5041703, 13, 'math.rat.multiply', true),
+(5041703, 14, 'math.rat.multiply', true),
+(5041703, 15, 'math.rat.multiply', true),
+(5041703, 15, 'math.poly.factor', false),
+(5041703, 16, 'math.rat.multiply', true),
+(5041703, 17, 'math.rat.add', true),
+(5041703, 18, 'math.rat.add', true),
+(5041704, 1, 'math.rat.reciprocal', true),
+(5041704, 2, 'math.rat.reciprocal', true),
+(5041704, 2, 'math.func.composition', false),
+(5041704, 3, 'math.rat.reciprocal', true),
+(5041704, 3, 'math.func.composition', false),
+(5041704, 4, 'math.rat.reciprocal', true),
+(5041704, 5, 'math.rat.reciprocal', true),
+(5041704, 5, 'math.rat.graphs', false),
+(5041704, 6, 'math.rat.reciprocal', true),
+(5041704, 7, 'math.rat.reciprocal', true),
+(5041704, 7, 'math.func.composition', false),
+(5041704, 8, 'math.rat.reciprocal', true),
+(5041704, 8, 'math.func.operations', false),
+(5041704, 9, 'math.rat.reciprocal', true),
+(5041704, 10, 'math.rat.reciprocal', true),
+(5041705, 1, 'math.rat.graphs', true),
+(5041705, 2, 'math.rat.graphs', true),
+(5041705, 3, 'math.rat.graphs', true),
+(5041705, 4, 'math.rat.graphs', true),
+(5041705, 5, 'math.rat.graphs', true),
+(5041705, 6, 'math.rat.graphs', true),
+(5041705, 7, 'math.rat.graphs', true),
+(5041705, 8, 'math.rat.graphs', true),
+(5041705, 9, 'math.rat.graphs', true),
+(5041705, 10, 'math.rat.graphs', true),
+(5041705, 11, 'math.rat.graphs', true),
+(5041705, 12, 'math.rat.graphs', true),
+(5041706, 1, 'math.rat.graphs', true),
+(5041706, 2, 'math.rat.graphs', true),
+(5041706, 3, 'math.rat.graphs', true),
+(5041706, 4, 'math.rat.graphs', true),
+(5041706, 5, 'math.rat.graphs', true),
+(5041706, 6, 'math.rat.graphs', true),
+(5041706, 7, 'math.rat.graphs', true),
+(5041706, 8, 'math.rat.graphs', true),
+(5041706, 9, 'math.rat.graphs', true),
+(5041706, 10, 'math.rat.graphs', true),
+(5041706, 11, 'math.rat.graphs', true),
+(5041707, 1, 'math.rat.variation', true),
+(5041707, 2, 'math.rat.variation', true),
+(5041707, 3, 'math.rat.variation', true),
+(5041707, 4, 'math.rat.variation', true),
+(5041707, 5, 'math.rat.variation', true),
+(5041707, 6, 'math.rat.variation', true),
+(5041707, 7, 'math.rat.variation', true),
+(5041707, 8, 'math.rat.variation', true),
+(5041707, 9, 'math.rat.variation', true),
+(5041707, 10, 'math.rat.variation', true),
+(5041707, 11, 'math.rat.variation', true),
+(5041707, 12, 'math.rat.variation', true),
+(5041707, 13, 'math.rat.variation', true),
+(5041707, 14, 'math.rat.variation', true),
+(5041707, 15, 'math.rat.variation', true),
+(5041707, 16, 'math.rat.variation', true),
+(5041707, 17, 'math.rat.variation', true),
+(5041707, 18, 'math.rat.variation', true),
+(5041707, 19, 'math.rat.variation', true),
+(5041707, 20, 'math.rat.variation', true),
+(5041708, 1, 'math.rat.equations', true),
+(5041708, 2, 'math.rat.equations', true),
+(5041708, 3, 'math.rat.equations', true),
+(5041708, 4, 'math.rat.equations', true),
+(5041708, 5, 'math.rat.equations', true),
+(5041708, 6, 'math.rat.equations', true),
+(5041708, 7, 'math.rat.equations', true),
+(5041708, 8, 'math.rat.equations', true),
+(5041708, 9, 'math.rat.equations', true),
+(5041708, 10, 'math.rat.equations', true),
+(5041708, 11, 'math.rat.equations', true),
+(5041708, 12, 'math.rat.equations', true),
+(5041708, 13, 'math.rat.equations', true),
+(5041708, 14, 'math.rat.equations', true)
+) as v(obj, num, concept, prim)
+join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
+on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
+delete from public.question_concepts qc using public.questions q where q.id = qc.question_id and q.objective_id in (5041801, 5041802, 5041803, 5041804, 5041805, 5041806, 5041807, 5041808, 5041809);
+insert into public.question_concepts (question_id, concept_id, is_primary)
+select q.id, v.concept, v.prim from (values
+(5041801, 1, 'math.seq.arithmetic', true),
+(5041801, 2, 'math.seq.arithmetic', true),
+(5041801, 3, 'math.seq.arithmetic', true),
+(5041801, 4, 'math.seq.arithmetic', true),
+(5041801, 5, 'math.seq.arithmetic', true),
+(5041801, 6, 'math.seq.arithmetic', true),
+(5041801, 7, 'math.seq.arithmetic', true),
+(5041801, 8, 'math.seq.arithmetic', true),
+(5041801, 9, 'math.seq.arithmetic', true),
+(5041801, 10, 'math.seq.arithmetic', true),
+(5041802, 1, 'math.seq.arithmetic', true),
+(5041802, 2, 'math.seq.arithmetic', true),
+(5041802, 3, 'math.seq.arithmetic', true),
+(5041802, 4, 'math.seq.arithmetic', true),
+(5041802, 5, 'math.seq.arithmetic', true),
+(5041802, 6, 'math.seq.arithmetic', true),
+(5041802, 7, 'math.seq.arithmetic', true),
+(5041802, 8, 'math.seq.arithmetic', true),
+(5041802, 9, 'math.seq.arithmetic', true),
+(5041802, 10, 'math.seq.arithmetic', true),
+(5041802, 11, 'math.seq.arithmetic', true),
+(5041802, 12, 'math.seq.arithmetic', true),
+(5041802, 13, 'math.seq.arithmetic', true),
+(5041802, 14, 'math.seq.arithmetic', true),
+(5041802, 15, 'math.seq.arithmetic', true),
+(5041802, 16, 'math.seq.arithmetic', true),
+(5041802, 17, 'math.seq.arithmetic', true),
+(5041802, 18, 'math.seq.arithmetic', true),
+(5041802, 19, 'math.seq.arithmetic', true),
+(5041802, 20, 'math.seq.arithmetic', true),
+(5041802, 21, 'math.seq.arithmetic', true),
+(5041803, 1, 'math.seq.arith-series', true),
+(5041803, 2, 'math.seq.arith-series', true),
+(5041803, 3, 'math.seq.arith-series', true),
+(5041803, 3, 'math.quad.polygon-angles', false),
+(5041803, 4, 'math.seq.arith-series', true),
+(5041803, 4, 'math.quad.polygon-angles', false),
+(5041803, 5, 'math.seq.arith-series', true),
+(5041803, 6, 'math.seq.arith-series', true),
+(5041803, 7, 'math.seq.arith-series', true),
+(5041803, 8, 'math.seq.arith-series', true),
+(5041803, 9, 'math.seq.arith-series', true),
+(5041803, 10, 'math.seq.arith-series', true),
+(5041803, 11, 'math.seq.arith-series', true),
+(5041803, 12, 'math.seq.arith-series', true),
+(5041803, 13, 'math.seq.arith-series', true),
+(5041803, 14, 'math.seq.arith-series', true),
+(5041803, 15, 'math.seq.arith-series', true),
+(5041804, 1, 'math.seq.sigma', true),
+(5041804, 1, 'math.seq.arith-series', false),
+(5041804, 2, 'math.seq.sigma', true),
+(5041804, 3, 'math.seq.sigma', true),
+(5041804, 4, 'math.seq.sigma', true),
+(5041804, 4, 'math.seq.arith-series', false),
+(5041804, 5, 'math.seq.sigma', true),
+(5041804, 5, 'math.seq.arith-series', false),
+(5041804, 6, 'math.seq.sigma', true),
+(5041804, 6, 'math.seq.arith-series', false),
+(5041804, 7, 'math.seq.sigma', true),
+(5041804, 7, 'math.seq.arith-series', false),
+(5041804, 8, 'math.seq.sigma', true),
+(5041804, 9, 'math.seq.sigma', true),
+(5041804, 10, 'math.seq.sigma', true),
+(5041805, 1, 'math.seq.geometric', true),
+(5041805, 2, 'math.seq.geometric', true),
+(5041805, 3, 'math.seq.geometric', true),
+(5041805, 4, 'math.seq.geometric', true),
+(5041805, 5, 'math.seq.geometric', true),
+(5041805, 6, 'math.seq.geometric', true),
+(5041806, 1, 'math.seq.geometric', true),
+(5041806, 2, 'math.seq.geometric', true),
+(5041806, 3, 'math.seq.geometric', true),
+(5041806, 4, 'math.seq.geometric', true),
+(5041806, 5, 'math.seq.geometric', true),
+(5041806, 6, 'math.seq.geometric', true),
+(5041806, 7, 'math.seq.geometric', true),
+(5041806, 8, 'math.seq.geometric', true),
+(5041806, 9, 'math.seq.geometric', true),
+(5041807, 1, 'math.seq.geo-series', true),
+(5041807, 2, 'math.seq.geo-series', true),
+(5041807, 3, 'math.seq.geo-series', true),
+(5041807, 3, 'math.seq.sigma', false),
+(5041807, 4, 'math.seq.geo-series', true),
+(5041807, 4, 'math.seq.sigma', false),
+(5041807, 5, 'math.seq.geo-series', true),
+(5041807, 6, 'math.seq.geo-series', true),
+(5041808, 1, 'math.seq.infinite', true),
+(5041808, 2, 'math.seq.infinite', true),
+(5041808, 3, 'math.seq.infinite', true),
+(5041808, 4, 'math.seq.infinite', true),
+(5041808, 5, 'math.seq.infinite', true),
+(5041808, 6, 'math.seq.infinite', true),
+(5041808, 7, 'math.seq.infinite', true),
+(5041808, 8, 'math.seq.infinite', true),
+(5041808, 9, 'math.seq.infinite', true),
+(5041808, 10, 'math.seq.infinite', true),
+(5041808, 11, 'math.seq.infinite', true),
+(5041808, 12, 'math.seq.infinite', true),
+(5041808, 13, 'math.seq.infinite', true),
+(5041809, 1, 'math.seq.infinite', true)
+) as v(obj, num, concept, prim)
+join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
+on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
+delete from public.question_concepts qc using public.questions q where q.id = qc.question_id and q.objective_id in (5041901);
+insert into public.question_concepts (question_id, concept_id, is_primary)
+select q.id, v.concept, v.prim from (values
+(5041901, 1, 'math.seq.binomial', true),
+(5041901, 2, 'math.seq.binomial', true),
+(5041901, 3, 'math.seq.binomial', true),
+(5041901, 4, 'math.seq.binomial', true),
+(5041901, 5, 'math.seq.binomial', true),
+(5041901, 6, 'math.seq.binomial', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -7047,6 +8031,238 @@ select q.id, v.concept, v.prim from (values
 (5040206, 21, 'math.geo.parallel-angles', true),
 (5040206, 22, 'math.geo.parallel-angles', true),
 (5040206, 23, 'math.geo.parallel-angles', true)
+) as v(obj, num, concept, prim)
+join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
+on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
+delete from public.question_concepts qc using public.questions q where q.id = qc.question_id and q.objective_id in (5042001, 5042002, 5042003, 5042004, 5042005, 5042006, 5042007, 5042008, 5042009, 5042010, 5042011, 5042012);
+insert into public.question_concepts (question_id, concept_id, is_primary)
+select q.id, v.concept, v.prim from (values
+(5042001, 1, 'math.prob.counting', true),
+(5042001, 2, 'math.prob.counting', true),
+(5042001, 3, 'math.prob.counting', true),
+(5042001, 4, 'math.prob.counting', true),
+(5042001, 5, 'math.prob.counting', true),
+(5042001, 6, 'math.prob.counting', true),
+(5042001, 7, 'math.prob.counting', true),
+(5042001, 8, 'math.prob.counting', true),
+(5042001, 9, 'math.prob.counting', true),
+(5042001, 10, 'math.prob.counting', true),
+(5042001, 11, 'math.prob.counting', true),
+(5042001, 12, 'math.prob.counting', true),
+(5042002, 1, 'math.prob.basic', true),
+(5042002, 2, 'math.prob.basic', true),
+(5042002, 3, 'math.prob.basic', true),
+(5042002, 3, 'math.prob.counting', false),
+(5042002, 4, 'math.prob.basic', true),
+(5042002, 4, 'math.prob.counting', false),
+(5042002, 5, 'math.prob.basic', true),
+(5042002, 6, 'math.prob.basic', true),
+(5042003, 1, 'math.prob.permutations', true),
+(5042003, 2, 'math.prob.permutations', true),
+(5042003, 3, 'math.prob.permutations', true),
+(5042003, 4, 'math.prob.permutations', true),
+(5042003, 5, 'math.prob.permutations', true),
+(5042003, 5, 'math.prob.basic', false),
+(5042003, 6, 'math.prob.permutations', true),
+(5042003, 6, 'math.prob.basic', false),
+(5042003, 7, 'math.prob.permutations', true),
+(5042003, 8, 'math.prob.permutations', true),
+(5042003, 9, 'math.prob.permutations', true),
+(5042003, 10, 'math.prob.permutations', true),
+(5042003, 11, 'math.prob.permutations', true),
+(5042003, 12, 'math.prob.permutations', true),
+(5042003, 13, 'math.prob.permutations', true),
+(5042003, 14, 'math.prob.permutations', true),
+(5042004, 1, 'math.prob.permutations', true),
+(5042004, 1, 'math.prob.basic', false),
+(5042005, 1, 'math.prob.permutations', true),
+(5042005, 2, 'math.prob.permutations', true),
+(5042005, 3, 'math.prob.permutations', true),
+(5042005, 4, 'math.prob.permutations', true),
+(5042005, 4, 'math.prob.basic', false),
+(5042005, 5, 'math.prob.permutations', true),
+(5042005, 6, 'math.prob.permutations', true),
+(5042006, 1, 'math.prob.combinations', true),
+(5042006, 2, 'math.prob.combinations', true),
+(5042006, 3, 'math.prob.combinations', true),
+(5042006, 3, 'math.prob.basic', false),
+(5042006, 4, 'math.prob.combinations', true),
+(5042006, 4, 'math.prob.basic', false),
+(5042007, 1, 'math.prob.geometric', true),
+(5042007, 2, 'math.prob.geometric', true),
+(5042007, 3, 'math.prob.geometric', true),
+(5042007, 4, 'math.prob.geometric', true),
+(5042007, 5, 'math.prob.geometric', true),
+(5042007, 6, 'math.prob.geometric', true),
+(5042007, 7, 'math.prob.geometric', true),
+(5042007, 8, 'math.prob.geometric', true),
+(5042007, 9, 'math.prob.geometric', true),
+(5042007, 10, 'math.prob.geometric', true),
+(5042007, 11, 'math.prob.geometric', true),
+(5042008, 1, 'math.prob.independent', true),
+(5042008, 2, 'math.prob.independent', true),
+(5042008, 3, 'math.prob.independent', true),
+(5042008, 4, 'math.prob.independent', true),
+(5042008, 5, 'math.prob.independent', true),
+(5042008, 6, 'math.prob.independent', true),
+(5042008, 7, 'math.prob.independent', true),
+(5042008, 8, 'math.prob.independent', true),
+(5042008, 9, 'math.prob.independent', true),
+(5042009, 1, 'math.prob.independent', true),
+(5042009, 2, 'math.prob.independent', true),
+(5042009, 3, 'math.prob.independent', true),
+(5042009, 4, 'math.prob.independent', true),
+(5042009, 5, 'math.prob.independent', true),
+(5042009, 6, 'math.prob.independent', true),
+(5042009, 6, 'math.prob.combinations', false),
+(5042010, 1, 'math.prob.conditional', true),
+(5042010, 2, 'math.prob.conditional', true),
+(5042010, 3, 'math.prob.conditional', true),
+(5042010, 3, 'math.prob.basic', false),
+(5042010, 4, 'math.prob.conditional', true),
+(5042010, 5, 'math.prob.conditional', true),
+(5042010, 5, 'math.prob.basic', false),
+(5042010, 6, 'math.prob.conditional', true),
+(5042010, 7, 'math.prob.conditional', true),
+(5042010, 7, 'math.prob.basic', false),
+(5042010, 8, 'math.prob.conditional', true),
+(5042010, 9, 'math.prob.conditional', true),
+(5042010, 9, 'math.tri.triangle-inequality', false),
+(5042010, 10, 'math.prob.conditional', true),
+(5042010, 11, 'math.prob.conditional', true),
+(5042011, 1, 'math.prob.exclusive', true),
+(5042011, 2, 'math.prob.exclusive', true),
+(5042011, 3, 'math.prob.exclusive', true),
+(5042011, 4, 'math.prob.exclusive', true),
+(5042011, 5, 'math.prob.exclusive', true),
+(5042011, 6, 'math.prob.exclusive', true),
+(5042012, 1, 'math.prob.basic', true),
+(5042012, 2, 'math.prob.basic', true),
+(5042012, 3, 'math.prob.basic', true),
+(5042012, 4, 'math.prob.basic', true),
+(5042012, 5, 'math.prob.basic', true)
+) as v(obj, num, concept, prim)
+join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
+on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
+delete from public.question_concepts qc using public.questions q where q.id = qc.question_id and q.objective_id in (5042101, 5042102, 5042103, 5042104, 5042105, 5042106, 5042107, 5042108, 5042109, 5042110, 5042111, 5042112, 5042113, 5042114);
+insert into public.question_concepts (question_id, concept_id, is_primary)
+select q.id, v.concept, v.prim from (values
+(5042101, 1, 'math.trig.angles', true),
+(5042101, 2, 'math.trig.angles', true),
+(5042101, 3, 'math.trig.angles', true),
+(5042101, 4, 'math.trig.angles', true),
+(5042101, 5, 'math.trig.angles', true),
+(5042101, 6, 'math.trig.angles', true),
+(5042101, 7, 'math.trig.angles', true),
+(5042102, 1, 'math.trig.right', true),
+(5042102, 2, 'math.trig.right', true),
+(5042102, 3, 'math.trig.right', true),
+(5042103, 1, 'math.trig.right', true),
+(5042103, 2, 'math.trig.right', true),
+(5042103, 3, 'math.trig.right', true),
+(5042103, 3, 'math.tri.pythagoras', false),
+(5042103, 4, 'math.trig.right', true),
+(5042103, 5, 'math.trig.right', true),
+(5042103, 6, 'math.trig.right', true),
+(5042103, 6, 'math.trig.any-angle', false),
+(5042103, 7, 'math.trig.right', true),
+(5042103, 7, 'math.trig.any-angle', false),
+(5042103, 8, 'math.trig.right', true),
+(5042103, 8, 'math.trig.any-angle', false),
+(5042103, 9, 'math.trig.right', true),
+(5042103, 10, 'math.trig.right', true),
+(5042103, 11, 'math.trig.right', true),
+(5042103, 12, 'math.trig.right', true),
+(5042103, 13, 'math.trig.right', true),
+(5042103, 14, 'math.trig.right', true),
+(5042103, 15, 'math.trig.right', true),
+(5042103, 16, 'math.trig.right', true),
+(5042103, 17, 'math.trig.right', true),
+(5042103, 17, 'math.trig.any-angle', false),
+(5042103, 18, 'math.trig.right', true),
+(5042103, 18, 'math.trig.any-angle', false),
+(5042103, 19, 'math.trig.right', true),
+(5042103, 19, 'math.trig.any-angle', false),
+(5042103, 20, 'math.trig.right', true),
+(5042103, 20, 'math.trig.any-angle', false),
+(5042103, 21, 'math.trig.right', true),
+(5042103, 21, 'math.trig.any-angle', false),
+(5042103, 22, 'math.trig.right', true),
+(5042103, 22, 'math.trig.any-angle', false),
+(5042104, 1, 'math.trig.any-angle', true),
+(5042104, 2, 'math.trig.any-angle', true),
+(5042104, 3, 'math.trig.any-angle', true),
+(5042104, 4, 'math.trig.any-angle', true),
+(5042104, 5, 'math.trig.any-angle', true),
+(5042105, 1, 'math.trig.any-angle', true),
+(5042105, 2, 'math.trig.any-angle', true),
+(5042105, 3, 'math.trig.any-angle', true),
+(5042106, 1, 'math.trig.special', true),
+(5042106, 2, 'math.trig.special', true),
+(5042106, 3, 'math.trig.special', true),
+(5042106, 4, 'math.trig.special', true),
+(5042106, 5, 'math.trig.special', true),
+(5042106, 6, 'math.trig.special', true),
+(5042106, 7, 'math.trig.special', true),
+(5042106, 8, 'math.trig.special', true),
+(5042107, 1, 'math.trig.solve-right', true),
+(5042107, 2, 'math.trig.solve-right', true),
+(5042107, 3, 'math.trig.solve-right', true),
+(5042107, 4, 'math.trig.solve-right', true),
+(5042107, 4, 'math.tri.special-right', false),
+(5042107, 5, 'math.trig.solve-right', true),
+(5042107, 6, 'math.trig.solve-right', true),
+(5042107, 7, 'math.trig.solve-right', true),
+(5042107, 8, 'math.trig.solve-right', true),
+(5042107, 9, 'math.trig.solve-right', true),
+(5042107, 9, 'math.quad.parallelogram', false),
+(5042107, 10, 'math.trig.solve-right', true),
+(5042107, 11, 'math.trig.solve-right', true),
+(5042107, 12, 'math.trig.solve-right', true),
+(5042108, 1, 'math.trig.inverse', true),
+(5042108, 2, 'math.trig.inverse', true),
+(5042108, 3, 'math.trig.inverse', true),
+(5042108, 4, 'math.trig.inverse', true),
+(5042108, 5, 'math.trig.inverse', true),
+(5042108, 6, 'math.trig.inverse', true),
+(5042108, 7, 'math.trig.inverse', true),
+(5042108, 8, 'math.trig.inverse', true),
+(5042108, 9, 'math.trig.inverse', true),
+(5042108, 10, 'math.trig.inverse', true),
+(5042109, 1, 'math.trig.any-angle', true),
+(5042109, 2, 'math.trig.any-angle', true),
+(5042109, 3, 'math.trig.any-angle', true),
+(5042109, 4, 'math.trig.any-angle', true),
+(5042109, 5, 'math.trig.any-angle', true),
+(5042109, 6, 'math.trig.any-angle', true),
+(5042109, 7, 'math.trig.any-angle', true),
+(5042109, 8, 'math.trig.any-angle', true),
+(5042109, 9, 'math.trig.any-angle', true),
+(5042109, 10, 'math.trig.any-angle', true),
+(5042109, 11, 'math.trig.any-angle', true),
+(5042109, 12, 'math.trig.any-angle', true),
+(5042109, 13, 'math.trig.any-angle', true),
+(5042109, 14, 'math.trig.any-angle', true),
+(5042110, 1, 'math.trig.law-sines', true),
+(5042110, 2, 'math.trig.law-sines', true),
+(5042110, 3, 'math.trig.law-sines', true),
+(5042110, 4, 'math.trig.law-sines', true),
+(5042110, 5, 'math.trig.law-sines', true),
+(5042110, 6, 'math.trig.law-sines', true),
+(5042110, 7, 'math.trig.law-sines', true),
+(5042111, 1, 'math.trig.law-sines', true),
+(5042111, 2, 'math.trig.law-sines', true),
+(5042111, 3, 'math.trig.law-sines', true),
+(5042112, 1, 'math.trig.law-cosines', true),
+(5042112, 2, 'math.trig.law-cosines', true),
+(5042112, 3, 'math.trig.law-cosines', true),
+(5042113, 1, 'math.trig.graphs', true),
+(5042113, 2, 'math.trig.graphs', true),
+(5042113, 3, 'math.trig.graphs', true),
+(5042113, 4, 'math.trig.graphs', true),
+(5042113, 5, 'math.trig.graphs', true),
+(5042113, 6, 'math.trig.graphs', true),
+(5042114, 1, 'math.trig.graphs', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -7528,6 +8744,63 @@ select q.id, v.concept, v.prim from (values
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
+delete from public.question_concepts qc using public.questions q where q.id = qc.question_id and q.objective_id in (5040901, 5040902, 5040903, 5040904);
+insert into public.question_concepts (question_id, concept_id, is_primary)
+select q.id, v.concept, v.prim from (values
+(5040901, 1, 'math.func.real-sets', true),
+(5040901, 2, 'math.func.real-sets', true),
+(5040901, 3, 'math.func.real-sets', true),
+(5040901, 4, 'math.func.real-sets', true),
+(5040901, 5, 'math.func.real-sets', true),
+(5040901, 5, 'math.tri.pythagoras', false),
+(5040901, 6, 'math.func.real-sets', true),
+(5040901, 7, 'math.func.real-sets', true),
+(5040901, 8, 'math.func.real-sets', true),
+(5040901, 9, 'math.func.real-sets', true),
+(5040901, 10, 'math.func.real-sets', true),
+(5040902, 1, 'math.func.real-props', true),
+(5040902, 2, 'math.func.real-props', true),
+(5040902, 3, 'math.func.real-props', true),
+(5040902, 4, 'math.func.real-props', true),
+(5040902, 5, 'math.func.real-props', true),
+(5040902, 6, 'math.func.real-props', true),
+(5040902, 7, 'math.func.real-props', true),
+(5040902, 8, 'math.func.real-props', true),
+(5040902, 9, 'math.func.real-props', true),
+(5040902, 10, 'math.func.real-props', true),
+(5040902, 11, 'math.func.real-props', true),
+(5040902, 12, 'math.func.real-props', true),
+(5040902, 13, 'math.func.real-props', true),
+(5040902, 14, 'math.func.real-props', true),
+(5040902, 14, 'math.func.real-sets', false),
+(5040903, 1, 'math.func.relations', true),
+(5040903, 2, 'math.func.relations', true),
+(5040903, 3, 'math.func.relations', true),
+(5040903, 4, 'math.func.relations', true),
+(5040903, 5, 'math.func.relations', true),
+(5040903, 6, 'math.func.relations', true),
+(5040903, 7, 'math.func.relations', true),
+(5040904, 1, 'math.func.evaluate', true),
+(5040904, 2, 'math.func.evaluate', true),
+(5040904, 3, 'math.func.evaluate', true),
+(5040904, 4, 'math.func.evaluate', true),
+(5040904, 5, 'math.func.evaluate', true),
+(5040904, 6, 'math.func.evaluate', true),
+(5040904, 7, 'math.func.evaluate', true),
+(5040904, 8, 'math.func.evaluate', true),
+(5040904, 9, 'math.func.evaluate', true),
+(5040904, 10, 'math.func.evaluate', true),
+(5040904, 11, 'math.func.evaluate', true),
+(5040904, 12, 'math.func.evaluate', true),
+(5040904, 13, 'math.func.evaluate', true),
+(5040904, 14, 'math.func.evaluate', true),
+(5040904, 15, 'math.func.evaluate', true),
+(5040904, 16, 'math.func.evaluate', true),
+(5040904, 17, 'math.func.evaluate', true),
+(5040904, 18, 'math.func.evaluate', true)
+) as v(obj, num, concept, prim)
+join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
+on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
 
 -- الدروس: الجديد مسودة، والموجود يُحدَّث محتواه وتزيد نسخته إن تغيّر، وتبقى حالة اعتماده
 insert into public.foundation_lessons (concept_id, content) values ('math.circle.arc-length', '{"minutes":5,"warm":{"id":"warm","level":"فهم","stem":"زاوية مركزية $90^\\circ$ تقابل أي جزء من محيط الدائرة؟","options":["$\\dfrac14$","$\\dfrac12$","$\\dfrac13$","$\\dfrac{1}{90}$"],"correct":0,"explanation":"$\\dfrac{90}{360} = \\dfrac14$","why":["","هذا للزاوية $180^\\circ$","هذا للزاوية $120^\\circ$","القسمة على 360."]},"discover":{"blocks":["**طول القوس** جزء من المحيط بنسبة زاويته المركزية:\n\n$\\ell = \\dfrac{\\theta}{360^\\circ} \\times 2\\pi r$","وإذا كانت الزاوية بالراديان: $\\ell = r\\theta$"],"after":"قياس القوس بالدرجات، وطوله بوحدات الطول: لا تخلط بينهما."},"cards":[{"title":"مثال","body":"$r = 12$ والزاوية $240^\\circ$:\n\n$\\ell = \\dfrac{240}{360} \\times 24\\pi = 16\\pi$"},{"title":"بالراديان","body":"$r = 5\\,\\text{cm}$ والزاوية $\\dfrac{4\\pi}{5}$: $\\ell = 5 \\times \\dfrac{4\\pi}{5} = 4\\pi\\,\\text{cm}$"},{"title":"القطر من طول القوس","body":"قوس طوله $88$ وزاويته $\\dfrac{2\\pi}{3}$، بأخذ $\\pi = \\dfrac{22}{7}$:\n\n$r = 88 \\div \\dfrac{2\\pi}{3} = 42$، فالقطر $84$"}],"example":{"question":"دائرة قطرها $3$ وزاوية مركزية $60^\\circ$. أوجد طول القوس المقابل.","steps":[{"title":"نصف القطر","body":"$r = 1.5$"},{"title":"النسبة","body":"$\\dfrac{60}{360} = \\dfrac16$"},{"title":"الطول","body":"$\\ell = \\dfrac16 \\times 2\\pi \\times 1.5 = \\dfrac{\\pi}{2}$"}]},"check":[{"id":"c1","level":"تذكر","stem":"طول القوس الذي زاويته المركزية $\\theta$ بالدرجات في دائرة نصف قطرها $r$:","options":["$\\dfrac{\\theta}{360^\\circ} \\times 2\\pi r$","$\\dfrac{\\theta}{360^\\circ} \\times \\pi r^2$","$\\theta \\times r$","$\\dfrac{\\theta}{180^\\circ} \\times r$"],"correct":0,"explanation":"جزء من المحيط بنسبة الزاوية.","why":["","هذه مساحة القطاع.","هذه للراديان فقط.","ليست صيغة صحيحة."]},{"id":"c2","level":"تطبيق","stem":"دائرة نصف قطرها $8$ وزاوية مركزية $45^\\circ$. ما طول القوس؟","options":["$2\\pi$","$4\\pi$","$8\\pi$","$45$"],"correct":0,"explanation":"$\\dfrac{45}{360} \\times 16\\pi = 2\\pi$","why":["","استعملت النسبة $\\dfrac14$","استعملت النسبة $\\dfrac12$","هذا قياس القوس بالدرجات."]},{"id":"c3","level":"تحليل","stem":"مثلث $ABC$ محاط بدائرة نصف قطرها $6$، و$m\\angle C = 50^\\circ$. ما طول $\\widehat{AB}$ المقابل لها؟","options":["$\\dfrac{10\\pi}{3}$","$\\dfrac{5\\pi}{3}$","$100^\\circ$","$\\dfrac{10\\pi}{6}$"],"correct":0,"explanation":"القوس $= 2 \\times 50 = 100^\\circ$، والطول $\\dfrac{100}{360} \\times 12\\pi = \\dfrac{10\\pi}{3}$","why":["","استعملت $50^\\circ$ قياسًا للقوس.","هذا قياس القوس لا طوله.","خطأ في التبسيط."]}],"tahsili":{"count":5},"card":{"idea":"$\\ell = \\frac{\\theta}{360^\\circ} \\times 2\\pi r$، وبالراديان $\\ell = r\\theta$","method":"حدد نصف القطر والزاوية المركزية (أو حوّل الزاوية المحيطية إلى قوس)، ثم عوّض.","when":"«طول القوس»، «أوجد القطر من طول القوس».","mistake":"إعطاء قياس القوس بالدرجات بدل طوله، أو استعمال القطر مكان نصف القطر.","links":["math.circle.arc-measure","math.circle.parts"]}}'::jsonb)
@@ -7558,11 +8831,67 @@ insert into public.foundation_lessons (concept_id, content) values ('math.circle
 on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
   version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
 where public.foundation_lessons.content is distinct from excluded.content;
-insert into public.foundation_lessons (concept_id, content) values ('math.circle.segments', '{"minutes":6,"warm":{"id":"warm","level":"تطبيق","stem":"حل $9x = 18$","options":["$x = 2$","$x = 9$","$x = 162$","$x = 27$"],"correct":0,"explanation":"$x = \\dfrac{18}{9} = 2$","why":["","هذا المعامل.","ضربت.","جمعت."]},"discover":{"blocks":["**وتران متقاطعان داخل الدائرة**: حاصل ضرب جزأي أحدهما = حاصل ضرب جزأي الآخر:\n\n$a \\times b = c \\times d$","**من نقطة خارج الدائرة**:\n\n- قاطعان: الخارجي × الكامل = الخارجي × الكامل.\n- مماس وقاطع: $(\\text{المماس})^2 =$ الخارجي × الكامل."],"after":"انتبه: في القاطع يُستعمل طوله كاملًا (الخارجي + الداخلي)، لا الجزء الداخلي.","images":[{"src":"qimg/fd/math/chords-intersect.svg","alt":"وتران متقاطعان داخل دائرة: أجزاء الأول a و b وأجزاء الثاني c و d، و a × b = c × d"}]},"cards":[{"title":"وتران","body":"أجزاء الأول $x + 3$ و$2$، والثاني $x + 1$ و$3$:\n\n$2(x + 3) = 3(x + 1)$، إذن $x = 3$"},{"title":"مماس وقاطع","body":"الجزء الخارجي $5$ والداخلي $4$ (الكامل $9$):\n\n$x^2 = 5 \\times 9 = 45$، إذن $x = 3\\sqrt5$"},{"title":"قاطع يمر بالمركز","body":"مماس $4$، والجزء الخارجي $2$، والداخلي قطر $2r$:\n\n$16 = 2(2 + 2r)$، إذن $r = 3$ والمساحة $9\\pi$"}],"example":{"question":"وتران متقاطعان: أجزاء الأول $x$ و$9$، وأجزاء الثاني $3$ و$6$. أوجد $x$","steps":[{"title":"القاعدة","body":"$x \\times 9 = 3 \\times 6$"},{"title":"التبسيط","body":"$9x = 18$"},{"title":"الحل","body":"$x = 2$"}]},"check":[{"id":"c1","level":"تذكر","stem":"وتران متقاطعان داخل دائرة، جزءا الأول $a$ و$b$ وجزءا الثاني $c$ و$d$. أي العلاقات صحيحة؟","options":["$ab = cd$","$a + b = c + d$","$\\dfrac{a}{b} = \\dfrac{d}{c}$","$a^2 = cd$"],"correct":0,"explanation":"نظرية الأوتار المتقاطعة.","why":["","الوتران قد يختلفان طولًا.","ليست القاعدة.","هذه صيغة المماس."]},{"id":"c2","level":"تطبيق","stem":"من نقطة خارج دائرة رُسم مماس طوله $6$ وقاطع جزؤه الخارجي $4$. ما طول القاطع كاملًا؟","options":["$9$","$5$","$1.5$","$24$"],"correct":0,"explanation":"$36 = 4 \\times$ الكامل، إذن الكامل $9$","why":["","هذا الجزء الداخلي.","قسمت 6 على 4.","ضربت 6 في 4."]},{"id":"c3","level":"تطبيق","stem":"قاطعان من نقطة خارج دائرة: الأول جزؤه الخارجي $3$ وكامله $8$، والثاني جزؤه الخارجي $4$. ما طول الثاني كاملًا؟","options":["$6$","$2$","$10.7$","$7$"],"correct":0,"explanation":"$3 \\times 8 = 4 \\times$ الكامل، إذن $6$","why":["","هذا الجزء الداخلي.","قسمت بطريقة خاطئة.","خطأ في القاعدة."]}],"tahsili":{"count":4},"card":{"idea":"وتران: $ab = cd$. قاطعان: خارجي × كامل متساويان. مماس وقاطع: مربع المماس = خارجي × كامل.","method":"حدد نوع التقاطع، واكتب القاعدة بأطوال كاملة حيث يلزم، ثم حل.","when":"أطوال أجزاء الأوتار والقواطع والمماسات.","mistake":"ضرب الجزء الخارجي في الداخلي بدل القاطع كاملًا.","links":["math.circle.tangents","math.circle.chords"]}}'::jsonb)
+insert into public.foundation_lessons (concept_id, content) values ('math.circle.segments', '{"minutes":6,"warm":{"id":"warm","level":"تطبيق","stem":"حل $9x = 18$","options":["$x = 2$","$x = 9$","$x = 162$","$x = 27$"],"correct":0,"explanation":"$x = \\dfrac{18}{9} = 2$","why":["","هذا المعامل.","ضربت.","جمعت."]},"discover":{"blocks":["**وتران متقاطعان داخل الدائرة**: حاصل ضرب جزأي أحدهما = حاصل ضرب جزأي الآخر:\n\n$a \\times b = c \\times d$","**من نقطة خارج الدائرة**:\n\n- قاطعان: الخارجي × الكامل = الخارجي × الكامل.\n- مماس وقاطع: مربع طول المماس = الخارجي × الكامل."],"after":"انتبه: في القاطع يُستعمل طوله كاملًا (الخارجي + الداخلي)، لا الجزء الداخلي.","images":[{"src":"qimg/fd/math/chords-intersect.svg","alt":"وتران متقاطعان داخل دائرة: أجزاء الأول a و b وأجزاء الثاني c و d، و a × b = c × d"}]},"cards":[{"title":"وتران","body":"أجزاء الأول $x + 3$ و$2$، والثاني $x + 1$ و$3$:\n\n$2(x + 3) = 3(x + 1)$، إذن $x = 3$"},{"title":"مماس وقاطع","body":"الجزء الخارجي $5$ والداخلي $4$ (الكامل $9$):\n\n$x^2 = 5 \\times 9 = 45$، إذن $x = 3\\sqrt5$"},{"title":"قاطع يمر بالمركز","body":"مماس $4$، والجزء الخارجي $2$، والداخلي قطر $2r$:\n\n$16 = 2(2 + 2r)$، إذن $r = 3$ والمساحة $9\\pi$"}],"example":{"question":"وتران متقاطعان: أجزاء الأول $x$ و$9$، وأجزاء الثاني $3$ و$6$. أوجد $x$","steps":[{"title":"القاعدة","body":"$x \\times 9 = 3 \\times 6$"},{"title":"التبسيط","body":"$9x = 18$"},{"title":"الحل","body":"$x = 2$"}]},"check":[{"id":"c1","level":"تذكر","stem":"وتران متقاطعان داخل دائرة، جزءا الأول $a$ و$b$ وجزءا الثاني $c$ و$d$. أي العلاقات صحيحة؟","options":["$ab = cd$","$a + b = c + d$","$\\dfrac{a}{b} = \\dfrac{d}{c}$","$a^2 = cd$"],"correct":0,"explanation":"نظرية الأوتار المتقاطعة.","why":["","الوتران قد يختلفان طولًا.","ليست القاعدة.","هذه صيغة المماس."]},{"id":"c2","level":"تطبيق","stem":"من نقطة خارج دائرة رُسم مماس طوله $6$ وقاطع جزؤه الخارجي $4$. ما طول القاطع كاملًا؟","options":["$9$","$5$","$1.5$","$24$"],"correct":0,"explanation":"$36 = 4 \\times$ الكامل، إذن الكامل $9$","why":["","هذا الجزء الداخلي.","قسمت 6 على 4.","ضربت 6 في 4."]},{"id":"c3","level":"تطبيق","stem":"قاطعان من نقطة خارج دائرة: الأول جزؤه الخارجي $3$ وكامله $8$، والثاني جزؤه الخارجي $4$. ما طول الثاني كاملًا؟","options":["$6$","$2$","$10.7$","$7$"],"correct":0,"explanation":"$3 \\times 8 = 4 \\times$ الكامل، إذن $6$","why":["","هذا الجزء الداخلي.","قسمت بطريقة خاطئة.","خطأ في القاعدة."]}],"tahsili":{"count":4},"card":{"idea":"وتران: $ab = cd$. قاطعان: خارجي × كامل متساويان. مماس وقاطع: مربع المماس = خارجي × كامل.","method":"حدد نوع التقاطع، واكتب القاعدة بأطوال كاملة حيث يلزم، ثم حل.","when":"أطوال أجزاء الأوتار والقواطع والمماسات.","mistake":"ضرب الجزء الخارجي في الداخلي بدل القاطع كاملًا.","links":["math.circle.tangents","math.circle.chords"]}}'::jsonb)
 on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
   version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
 where public.foundation_lessons.content is distinct from excluded.content;
 insert into public.foundation_lessons (concept_id, content) values ('math.circle.tangents', '{"minutes":6,"warm":{"id":"warm","level":"فهم","stem":"كم نقطة يشترك فيها المماس مع الدائرة؟","options":["نقطة واحدة","نقطتان","لا شيء","ثلاث نقاط"],"correct":0,"explanation":"المماس يمس الدائرة في نقطة التماس فقط.","why":["","هذا القاطع.","المماس يلمسها.","مستقيم ودائرة لا يتقاطعان في ثلاث."]},"discover":{"blocks":["**المماس** عمودي على نصف القطر عند نقطة التماس، فينشأ مثلث قائم:\n\n$OA^2 = r^2 + AT^2$","**القطعتان المماستان** المرسومتان من نقطة خارج الدائرة متطابقتان."],"after":"زاوية التماس القائمة مفتاح معظم المسائل.","images":[{"src":"qimg/fd/math/tangent.svg","alt":"دائرة مركزها O، والمماس عند النقطة T عمودي على نصف القطر OT، والنقطة A على المماس"}]},"cards":[{"title":"بعد نقطة عن الدائرة","body":"مماس طوله $4$ ونصف القطر $3$: بعد النقطة عن المركز $\\sqrt{16 + 9} = 5$\n\nوبعدها عن الدائرة $5 - 3 = 2$"},{"title":"مماسان من نقطة","body":"$BA = 2x + 9$ و$BC = 3x + 6$: $2x + 9 = 3x + 6$، إذن $x = 3$"},{"title":"قطر ومماس","body":"$AB$ مماس عند $B$ طوله $8$، و$AC = 10$ و$BC$ قطر:\n\n$BC = \\sqrt{100 - 64} = 6$، ونصف القطر $3$"}],"example":{"question":"قطر الدائرة $A$ يساوي $12$، و$\\overline{BC}$ مماس لها عند $C$ طوله $8$، والمسافة بين الدائرتين $1$. أوجد قطر الدائرة $B$","steps":[{"title":"المثلث القائم","body":"$AC = 6$ و$BC = 8$، إذن $AB = \\sqrt{36 + 64} = 10$"},{"title":"تقسيم AB","body":"$AB = 6 + 1 + r_B$، إذن $r_B = 3$"},{"title":"القطر","body":"$6$"}]},"check":[{"id":"c1","level":"تذكر","stem":"المماس للدائرة عند نقطة التماس:","options":["عمودي على نصف القطر","يوازي نصف القطر","يمر بالمركز","يصنع مع نصف القطر زاوية حادة"],"correct":0,"explanation":"نظرية المماس.","why":["","لا يوازيه.","المار بالمركز ليس مماسًا.","الزاوية قائمة."]},{"id":"c2","level":"تطبيق","stem":"من نقطة خارج دائرة رُسم مماسان طولاهما $5x - 4$ و$3x + 8$. ما $x$؟","options":["$6$","$2$","$26$","$1.5$"],"correct":0,"explanation":"المماسان متطابقان: $5x - 4 = 3x + 8$، إذن $x = 6$","why":["","خطأ في الحل.","هذا طول المماس.","خطأ في الحل."]},{"id":"c3","level":"تطبيق","stem":"مماس طوله $12$ من نقطة بعدها عن المركز $13$. ما نصف القطر؟","options":["$5$","$1$","$25$","$\\sqrt{313}$"],"correct":0,"explanation":"$\\sqrt{169 - 144} = 5$","why":["","طرحت مباشرة.","جمعت.","جمعت المربعين."]}],"tahsili":{"count":4},"card":{"idea":"المماس عمودي على نصف القطر عند نقطة التماس، والمماسان من نقطة واحدة متطابقان.","method":"صل المركز بنقطة التماس وبالنقطة الخارجية، واستعمل فيثاغورس.","when":"«مماس للدائرة»، «مماسان من نقطة»، «بعد النقطة عن الدائرة».","mistake":"نسيان أن بعد النقطة عن الدائرة = بعدها عن المركز ناقص نصف القطر.","links":["math.circle.secant-angles","math.circle.segments","math.tri.pythagoras"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.cx.discriminant', '{"minutes":6,"warm":{"id":"warm","level":"تطبيق","stem":"في $x^2 - 3x + 2 = 0$: قيم $a$ و$b$ و$c$:","options":["$1, -3, 2$","$1, 3, 2$","$0, -3, 2$","$-3, 1, 2$"],"correct":0,"explanation":"$a$ معامل $x^2$ و$b$ معامل $x$ و$c$ الثابت.","why":["","أهملت إشارة b.","معامل x² هو 1.","بدلت a و b."]},"discover":{"blocks":["**القانون العام** لـ $ax^2 + bx + c = 0$:\n\n$x = \\dfrac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$","**المميز** $b^2 - 4ac$ يحدد نوع الجذرين:\n\n- موجب: جذران حقيقيان مختلفان\n- صفر: جذر حقيقي مكرر مرتين\n- سالب: جذران مركبان مترافقان"],"after":"اكتب المعادلة أولًا بالصورة القياسية: $x^2 - 8x = -16$ تصبح $x^2 - 8x + 16 = 0$، ومميزها $64 - 64 = 0$"},"cards":[{"title":"أمثلة","body":"$x^2 - 2x + 4 = 0$: $4 - 16 = -12 < 0$، جذران مركبان.\n\n$x^2 + x - 1 = 0$: $1 + 4 = 5 > 0$، جذران حقيقيان مختلفان."},{"title":"شرط على معامل","body":"$x^2 + bx + 9 = 0$ لها جذران مركبان إذا $b^2 - 36 < 0$، أي $-6 < b < 6$"}],"example":{"question":"حل $x^2 + 4x + 5 = 0$ بالقانون العام","steps":[{"title":"المميز","body":"$16 - 20 = -4$"},{"title":"الجذر","body":"$\\sqrt{-4} = 2i$"},{"title":"الحلان","body":"$x = \\dfrac{-4 \\pm 2i}{2} = -2 \\pm i$"}]},"check":[{"id":"c1","level":"تذكر","stem":"إذا كان المميز سالبًا فإن الجذرين:","options":["مركبان مترافقان","حقيقيان مختلفان","حقيقي مكرر","صفران"],"correct":0,"explanation":"جذر عدد سالب تخيلي.","why":["","هذا للموجب.","هذا للصفر.","ليس كذلك."]},{"id":"c2","level":"تطبيق","stem":"مميز $x^2 - 3x = 0$:","options":["$9$","$-9$","$3$","$0$"],"correct":0,"explanation":"$a = 1$، $b = -3$، $c = 0$: $9 - 0$","why":["","$(-3)^2$ موجب.","لم تربّع.","c وحدها صفر."]},{"id":"c3","level":"فهم","stem":"أي المعادلات لها جذر حقيقي مكرر؟","options":["$x^2 + 4x + 4 = 0$","$x^2 + 4 = 0$","$x^2 - 4 = 0$","$x^2 + 4x = 0$"],"correct":0,"explanation":"$16 - 16 = 0$","why":["","المميز سالب.","المميز موجب.","المميز موجب."]}],"tahsili":{"count":5},"card":{"idea":"$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$، والمميز: موجب حقيقيان، صفر مكرر، سالب مركبان.","method":"رتّب المعادلة $= 0$، حدد $a, b, c$ بإشاراتها، احسب المميز ثم احكم أو أكمل القانون.","when":"«نوع الجذرين»، «قيمة المميز»، «جذر مكرر»، «جذران مركبان».","mistake":"حساب المميز قبل نقل الحدود إلى طرف واحد، أو إهمال إشارة $b$","links":["math.cx.solve-quad","math.cx.imaginary"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.cx.imaginary', '{"minutes":5,"warm":{"id":"warm","level":"فهم","stem":"هل يوجد عدد حقيقي مربعه $-4$؟","options":["لا","نعم، $-2$","نعم، $2$","نعم، $-16$"],"correct":0,"explanation":"مربع أي عدد حقيقي غير سالب.","why":["","$(-2)^2 = 4$","$2^2 = 4$","$(-16)^2 = 256$"]},"discover":{"blocks":["**العدد التخيلي** $i = \\sqrt{-1}$، أي $i^2 = -1$\n\n$\\sqrt{-a} = i\\sqrt a$ لكل $a > 0$: $\\sqrt{-36} = 6i$ و$\\sqrt{-18} = 3\\sqrt2\\, i$","**قوى** $i$ تتكرر كل أربع:\n\n$i^1 = i$، $i^2 = -1$، $i^3 = -i$، $i^4 = 1$"],"after":"لإيجاد $i^n$: اقسم $n$ على $4$ وخذ الباقي؛ الباقي $0$ يعطي $1$"},"cards":[{"title":"أمثلة","body":"$i^{30}$: الباقي $2$، إذن $-1$\n\n$i^{25}$: الباقي $1$، إذن $i$\n\n$i^{100}$: الباقي $0$، إذن $1$"},{"title":"أربع قوى متتالية","body":"$i^{12} + i^{13} + i^{14} + i^{15} = 1 + i - 1 - i = 0$\n\nومجموع أي أربع قوى متتالية صفر."},{"title":"جذر مضروب في عدد","body":"$3\\sqrt{-125} = 3 \\times 5\\sqrt5\\, i = 15\\sqrt5\\, i$"}],"example":{"question":"أوجد قيمة $i^{48} + i^{47} + i^{46} + i^{45}$","steps":[{"title":"البواقي","body":"$48, 47, 46, 45$ بواقيها $0, 3, 2, 1$"},{"title":"القيم","body":"$1 + (-i) + (-1) + i$"},{"title":"النتيجة","body":"$0$"}]},"check":[{"id":"c1","level":"تطبيق","stem":"$i^{22}$ يساوي:","options":["$-1$","$1$","$i$","$-i$"],"correct":0,"explanation":"$22 = 4 \\times 5 + 2$، والباقي $2$","why":["","الباقي ليس صفرًا.","الباقي ليس 1.","الباقي ليس 3."]},{"id":"c2","level":"تطبيق","stem":"تبسيط $\\sqrt{-18}$:","options":["$3\\sqrt2\\, i$","$-3\\sqrt2$","$9\\sqrt2\\, i$","$3i$"],"correct":0,"explanation":"$\\sqrt{9 \\times 2} \\times i$","why":["","الجذر لسالب تخيلي.","أخرجت 9 بدل 3.","نسيت جذر 2."]},{"id":"c3","level":"تذكر","stem":"$i^2$ يساوي:","options":["$-1$","$1$","$i$","$\\sqrt{-1}$"],"correct":0,"explanation":"تعريف.","why":["","هذا $i^4$","هذا $i^1$","هذا $i$"]}],"tahsili":{"count":5},"card":{"idea":"$i^2 = -1$، وقوى $i$ تتكرر كل أربع: $i, -1, -i, 1$","method":"للقوى: باقي القسمة على 4. وللجذر السالب: أخرج $i$ ثم بسّط الجذر الموجب.","when":"«$i^{30}$»، «$\\sqrt{-36}$».","mistake":"اعتبار الباقي $0$ يعطي $i$ بدل $1$، أو كتابة $\\sqrt{-36} = -6$","links":["math.cx.operations","math.cx.discriminant"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.cx.operations', '{"minutes":6,"warm":{"id":"warm","level":"تطبيق","stem":"$(3 + 2x) + (1 - 5x)$ يساوي:","options":["$4 - 3x$","$4 + 7x$","$2 - 3x$","$4 - 7x$"],"correct":0,"explanation":"اجمع المتشابهة.","why":["","أخطأت في الإشارة.","طرحت الثوابت.","أخطأت في الإشارة."]},"discover":{"blocks":["**العدد المركب** $a + bi$: جزء حقيقي $a$ وجزء تخيلي $b$\n\n**الجمع والطرح**: الحقيقي مع الحقيقي والتخيلي مع التخيلي\n\n$(1 + 5i) - (2 + 7i) = -1 - 2i$","**الضرب** بالتوزيع مع $i^2 = -1$:\n\n$(2 + 3i)(1 - 2i) = 2 - 4i + 3i - 6i^2 = 8 - i$"],"after":"**المرافق** لـ $a + bi$ هو $a - bi$، وحاصل ضربهما $a^2 + b^2$ عدد حقيقي."},"cards":[{"title":"حاصل ضرب المترافقين","body":"$(\\sqrt2 - 3i)(\\sqrt2 + 3i) = 2 + 9 = 11$\n\n$(2 + 6i)(2 - 6i) = 4 + 36 = 40$"},{"title":"القسمة","body":"اضرب البسط والمقام في مرافق المقام:\n\n$\\dfrac{26i}{3 - 2i} \\times \\dfrac{3 + 2i}{3 + 2i} = \\dfrac{78i - 52}{13} = -4 + 6i$"},{"title":"تساوي عددين","body":"$(5 + 4i) - (x + yi) = -1 - 3i$:\n\n$5 - x = -1$ إذن $x = 6$، و$4 - y = -3$ إذن $y = 7$"}],"example":{"question":"بسّط $\\dfrac{1 - i}{2 + i}$","steps":[{"title":"المرافق","body":"اضرب في $\\dfrac{2 - i}{2 - i}$"},{"title":"البسط والمقام","body":"$(1 - i)(2 - i) = 2 - i - 2i + i^2 = 1 - 3i$، والمقام $4 + 1 = 5$"},{"title":"الناتج","body":"$\\dfrac15 - \\dfrac35 i$"}]},"check":[{"id":"c1","level":"تذكر","stem":"مرافق $5 + 3i$:","options":["$5 - 3i$","$-5 + 3i$","$-5 - 3i$","$3 + 5i$"],"correct":0,"explanation":"نغير إشارة التخيلي فقط.","why":["","غيرت الحقيقي.","غيرت الاثنين.","بدلت الجزأين."]},{"id":"c2","level":"تطبيق","stem":"$5i \\times 2i$ يساوي:","options":["$-10$","$10$","$10i$","$-10i$"],"correct":0,"explanation":"$10i^2 = -10$","why":["","نسيت $i^2 = -1$","$i \\times i$ ليس $i$","خطأ."]},{"id":"c3","level":"تطبيق","stem":"$(6i - 2)(6i + 2)$ يساوي:","options":["$-40$","$40$","$-32$","$32$"],"correct":0,"explanation":"$36i^2 - 4 = -36 - 4$","why":["","$36i^2$ سالبة.","جمعت خطأ.","خطأ."]}],"tahsili":{"count":5},"card":{"idea":"اجمع المتشابه، واضرب بالتوزيع مع $i^2 = -1$، واقسم بالضرب في مرافق المقام.","method":"بعد التوزيع استبدل $i^2$ بـ $-1$ واجمع الحقيقي معًا والتخيلي معًا.","when":"عبارات فيها $i$ مع أقواس أو كسر مقامه مركب.","mistake":"نسيان أن $i^2 = -1$، أو ضرب البسط وحده في المرافق.","links":["math.cx.imaginary","math.cx.solve-quad"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.cx.solve-quad', '{"minutes":5,"warm":{"id":"warm","level":"تطبيق","stem":"إذا كان $(x - 2)(x + 5) = 0$ فإن $x$:","options":["$2$ أو $-5$","$-2$ أو $5$","$2$ و$5$","$-10$"],"correct":0,"explanation":"كل عامل يساوي صفرًا.","why":["","عكست الإشارات.","إشارة الثاني.","ضربت."]},"discover":{"blocks":["**طرق حل التربيعية**:\n\n- التحليل ثم مساواة كل عامل بالصفر\n- الجذر للطرفين: $x^2 = -9$ تعطي $x = \\pm 3i$\n- القانون العام","**من الجذرين إلى المعادلة**: إذا كان المجموع $s$ وحاصل الضرب $p$ فالمعادلة $x^2 - sx + p = 0$"],"after":"الجذران $3$ و$-8$: $(x - 3)(x + 8) = x^2 + 5x - 24 = 0$"},"cards":[{"title":"تحليل","body":"$x^2 - 4x - 5 = (x - 5)(x + 1)$ لأن $-5 + 1 = -4$ و$-5 \\times 1 = -5$"},{"title":"حلول مركبة","body":"$x^2 - 6x + 10 = 0$: المميز $36 - 40 = -4$\n\n$x = \\dfrac{6 \\pm 2i}{2} = 3 \\pm i$"},{"title":"المجموع والضرب","body":"مجموع الجذرين $4$ وحاصل ضربهما $3$: $u^2 - 4u + 3 = 0$"}],"example":{"question":"حل $x^2 + 2x + 5 = 0$","steps":[{"title":"المميز","body":"$4 - 20 = -16$"},{"title":"القانون","body":"$x = \\dfrac{-2 \\pm 4i}{2}$"},{"title":"الحلان","body":"$-1 + 2i$ و$-1 - 2i$"}]},"check":[{"id":"c1","level":"تطبيق","stem":"حلا $x^2 + 4 = 0$:","options":["$\\pm 2i$","$\\pm 2$","$2i$ فقط","$-4$"],"correct":0,"explanation":"$x^2 = -4$","why":["","لا جذر حقيقي.","يوجد حلان.","هذا قبل الجذر."]},{"id":"c2","level":"تطبيق","stem":"المعادلة التي حلاها $3$ و$-8$:","options":["$x^2 + 5x - 24 = 0$","$x^2 - 5x - 24 = 0$","$x^2 + 5x + 24 = 0$","$x^2 - 11x - 24 = 0$"],"correct":0,"explanation":"المجموع $-5$ والضرب $-24$: $x^2 - (-5)x - 24$","why":["","إشارة المجموع.","إشارة الضرب.","طرحت بدل الجمع."]},{"id":"c3","level":"فهم","stem":"إذا كان مجموع جذري $x^2 + bx + c = 0$ هو $s$ فإن $b$ تساوي:","options":["$-s$","$s$","$s^2$","$\\dfrac s2$"],"correct":0,"explanation":"المعادلة $x^2 - sx + p$","why":["","الإشارة معكوسة.","لا تربيع.","لا قسمة."]}],"tahsili":{"count":5},"card":{"idea":"حلل أو استعمل القانون العام، والمعادلة من جذريها $x^2 - sx + p = 0$","method":"جرّب التحليل أولًا، وإلا فالقانون العام، ومع الجذر السالب أخرج $i$","when":"«حلول المعادلة»، «المعادلة التي حلاها…».","mistake":"نسيان $\\pm$ عند أخذ الجذر، أو إشارة المجموع في $x^2 - sx + p$","links":["math.cx.discriminant","math.poly.factor"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.func.abs', '{"minutes":6,"warm":{"id":"warm","level":"تذكر","stem":"$|-7|$ يساوي:","options":["$7$","$-7$","$0$","$49$"],"correct":0,"explanation":"القيمة المطلقة بعد عن الصفر.","why":["","البعد لا يكون سالبًا.","ليس صفرًا.","ليس تربيعًا."]},"discover":{"blocks":["**القيمة المطلقة** $|x|$ بعد $x$ عن الصفر، فلا تكون سالبة:\n\n$|x| = x$ عندما $x \\ge 0$، و$|x| = -x$ عندما $x < 0$","**تمثيل** $f(x) = |x - h| + k$ على شكل V رأسه $(h, k)$:\n\n- المجال $R$\n- المدى $[k, \\infty)$"],"after":"و$\\sqrt{x^2} = |x|$، فمدى $2\\sqrt{x^2} + 3$ هو $[3, \\infty)$"},"cards":[{"title":"المدى من الرأس","body":"$f(x) = |x - 5| + 3$: أصغر قيمة عند $x = 5$ وهي $3$، فالمدى $[3, \\infty)$","images":[{"src":"qimg/fd/math/abs-v.svg","alt":"تمثيل الدالة f(x) = |x − 1| + 2 على شكل V رأسه النقطة (1, 2)، والمستقيم y = 2 يمر بالرأس"}]},{"title":"الإشارة السالبة","body":"$f(x) = -|x + 2|$ مقلوبة: مداها $(-\\infty, 0]$، و$f(2) = -|4| = -4$"},{"title":"التعويض","body":"$f(x) = |1 - x|$: $f(-1) = |1 + 1| = 2$\n\n$f(x) = |4x|$: $f\\left(-\\dfrac14\\right) = |-1| = 1$"}],"example":{"question":"أوجد مدى الدالة $f(x) = |x - 2| + 5$","steps":[{"title":"الرأس","body":"$|x - 2| = 0$ عندما $x = 2$، فالرأس $(2, 5)$"},{"title":"الاتجاه","body":"$|x - 2| \\ge 0$ دائمًا، فالدالة $\\ge 5$"},{"title":"المدى","body":"$[5, \\infty)$"}]},"check":[{"id":"c1","level":"تطبيق","stem":"مدى $f(x) = |x - 3| + 2$:","options":["$[2, \\infty)$","$[3, \\infty)$","$R$","$(-\\infty, 2]$"],"correct":0,"explanation":"أصغر قيمة $2$ عند $x = 3$","why":["","هذا الإحداثي x للرأس.","هذا المجال.","الشكل مفتوح لأعلى."]},{"id":"c2","level":"فهم","stem":"مجال $f(x) = |x - 7|$:","options":["$R$","$[7, \\infty)$","$[0, \\infty)$","$x \\ne 7$"],"correct":0,"explanation":"يمكن التعويض بأي عدد حقيقي.","why":["","هذا خلط بالجذر.","هذا المدى.","لا مقام هنا."]},{"id":"c3","level":"تحليل","stem":"أي عدد لا ينتمي لمدى $f(x) = |x| - 2$؟","options":["$-3$","$-2$","$0$","$5$"],"correct":0,"explanation":"المدى $[-2, \\infty)$ و$-3 < -2$","why":["","$-2$ هي أصغر قيمة.","$f(2) = 0$","$f(7) = 5$"]}],"tahsili":{"count":5},"card":{"idea":"$|x - h| + k$: شكل V رأسه $(h, k)$، المجال $R$ والمدى $[k, \\infty)$","method":"أوجد الرأس بمساواة ما داخل القيمة المطلقة بالصفر، والمدى يبدأ من $k$","when":"«مدى الدالة» مع رمز القيمة المطلقة.","mistake":"أخذ $h$ بدل $k$ للمدى، أو نسيان أن الإشارة السالبة قبل $|\\,|$ تقلب الشكل.","links":["math.func.piecewise","math.ineq.graph"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.func.composition', '{"minutes":6,"warm":{"id":"warm","level":"تطبيق","stem":"$g(x) = 2x$، ما $g(3)$؟ ثم $f(x) = x + 1$ عند الناتج؟","options":["$7$","$6$","$8$","$4$"],"correct":0,"explanation":"$g(3) = 6$ ثم $f(6) = 7$","why":["","توقفت عند g.","خطأ.","عكست الترتيب."]},"discover":{"blocks":["**التركيب** $[f \\circ g](x) = f(g(x))$: طبّق $g$ أولًا (الداخلية) ثم $f$ على الناتج.","**عند عدد**: $[f \\circ g](2)$ = أوجد $g(2)$ ثم عوّضه في $f$\n\n$f(x) = x - 1$ و$g(x) = x^2 + 5$: $g(2) = 9$، ثم $f(9) = 8$"],"after":"التركيب ليس إبداليًا: $f \\circ g$ لا يساوي $g \\circ f$ غالبًا."},"cards":[{"title":"عبارة كاملة","body":"$f(x) = 2x - 5$ و$g(x) = x^2 + 1$:\n\n$f(g(x)) = 2(x^2 + 1) - 5 = 2x^2 - 3$"},{"title":"أزواج مرتبة","body":"$f = \\{(3, 5), (-1, 6)\\}$ و$g = \\{(4, 3), (2, -1)\\}$:\n\n$4 \\to 3 \\to 5$ و$2 \\to -1 \\to 6$، إذن $f \\circ g = \\{(4, 5), (2, 6)\\}$"},{"title":"دالة ثابتة","body":"$g(x) = 1$: $[g \\circ f](x) = 1$ مهما كانت $f$"}],"example":{"question":"$f(x) = \\dfrac{3}{x^2 + 5}$ و$g(x) = \\sqrt{x + 10}$. أوجد $[f \\circ g](3)$","steps":[{"title":"الداخلية","body":"$g(3) = \\sqrt{13}$"},{"title":"الخارجية","body":"$f(\\sqrt{13}) = \\dfrac{3}{13 + 5} = \\dfrac{3}{18}$"},{"title":"النتيجة","body":"$\\dfrac16$"}]},"check":[{"id":"c1","level":"تذكر","stem":"$[f \\circ g](x)$ تعني:","options":["$f(g(x))$","$g(f(x))$","$f(x) \\cdot g(x)$","$f(x) + g(x)$"],"correct":0,"explanation":"g أولًا ثم f.","why":["","عكست.","هذا الضرب.","هذا الجمع."]},{"id":"c2","level":"تطبيق","stem":"$g(k) = 2k$ و$f(x) = x^2 + 2x$. أوجد $(f \\circ g)(k)$","options":["$4k^2 + 4k$","$2k^2 + 4k$","$4k^2 + 2k$","$2k^2 + 2k$"],"correct":0,"explanation":"$(2k)^2 + 2(2k)$","why":["","لم تربّع 2.","لم تضرب الثاني.","لم تعوض."]},{"id":"c3","level":"تطبيق","stem":"$g(2) = 3$ و$f(3) = 6$. ما $[f \\circ g](2)$؟","options":["$6$","$3$","$2$","$9$"],"correct":0,"explanation":"$f(g(2)) = f(3)$","why":["","توقفت عند g.","هذا المدخل.","جمعت."]}],"tahsili":{"count":5},"card":{"idea":"$[f \\circ g](x) = f(g(x))$: الداخلية أولًا.","method":"احسب الداخلية، ثم ضع ناتجها بين قوسين مكان $x$ في الخارجية.","when":"رمز $\\circ$ أو «تركيب».","mistake":"البدء بالدالة الخارجية، أو ضرب الدالتين بدل تركيبهما.","links":["math.func.operations","math.func.inverse"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.func.evaluate', '{"minutes":5,"warm":{"id":"warm","level":"تطبيق","stem":"ما قيمة $2x - 3$ عندما $x = 7$؟","options":["$11$","$17$","$4$","$-11$"],"correct":0,"explanation":"$2(7) - 3 = 11$","why":["","أضفت 3.","طرحت قبل الضرب.","أخطأت في الإشارة."]},"discover":{"blocks":["**قيمة الدالة** $f(a)$: عوّض عن كل $x$ بـ $a$ **بين قوسين** ثم احسب.\n\n$f(x) = 3x - 2$: $f(-3) = 3(-3) - 2 = -11$","**المعوَّض عبارة**: $f(x) = (x - 4)^2$\n\n$f(x - 1) = (x - 1 - 4)^2 = (x - 5)^2 = x^2 - 10x + 25$"],"after":"الأقواس تحمي الإشارة: $f(x) = 2x^2$ فإن $f(-2x) = 2(-2x)^2 = 8x^2$"},"cards":[{"title":"التربيع والإشارة","body":"$f(x) = 2x^2 - 3x - 3$:\n\n$f(-2x) = 2(4x^2) - 3(-2x) - 3 = 8x^2 + 6x - 3$"},{"title":"فكرة الحدود الزوجية","body":"$f(x) = ax^4 - bx^2 + x + 5$ و$f(-3) = 2$:\n\n$f(-3) = (81a - 9b) - 3 + 5 = 2$، إذن $81a - 9b = 0$\n\n$f(3) = 0 + 3 + 5 = 8$"},{"title":"عبارة مركبة","body":"$f(x) = -3x^2 + 1$: $f(-1) = -2$، إذن $2f(-1) + 3 = -1$"}],"example":{"question":"إذا كانت $f(x) = 2x^3 + 3x^2 - 5x + 11$ فأوجد $f(2) - f(0)$","steps":[{"title":"f(2)","body":"$16 + 12 - 10 + 11 = 29$"},{"title":"f(0)","body":"$f(0) = 11$"},{"title":"الفرق","body":"$29 - 11 = 18$"}]},"check":[{"id":"c1","level":"تطبيق","stem":"$f(x) = 4x - 3$، ما $f(-2)$؟","options":["$-11$","$-5$","$11$","$5$"],"correct":0,"explanation":"$4(-2) - 3 = -11$","why":["","أضفت 3.","أخطأت في الإشارة.","أخطأت في الإشارتين."]},{"id":"c2","level":"تطبيق","stem":"$f(x) = 4x^2 - 8$، ما $f(x - 1)$؟","options":["$4x^2 - 8x - 4$","$4x^2 - 12$","$4x^2 - 8x - 8$","$4x^2 - 9$"],"correct":0,"explanation":"$4(x^2 - 2x + 1) - 8 = 4x^2 - 8x - 4$","why":["","ربعت كل حد وحده.","نسيت ضرب $1$ في $4$","طرحت 1 من الناتج."]},{"id":"c3","level":"فهم","stem":"لماذا $f(-3) = f(3)$ إذا كانت $f(x) = ax^4 + bx^2 + 5$؟","options":["لأن الأسس كلها زوجية","لأن $a = b$","لأن الثابت موجب","لأنها خطية"],"correct":0,"explanation":"$(-3)^4 = 3^4$ و$(-3)^2 = 3^2$","why":["","لا يلزم ذلك.","الثابت لا يتأثر أصلًا.","ليست خطية."]}],"tahsili":{"count":5},"card":{"idea":"$f(a)$: عوّض $a$ مكان كل $x$ بين قوسين.","method":"ضع المعوَّض بين قوسين، ثم أسس، ثم ضرب، ثم جمع وطرح.","when":"«$f(3)$»، «$f(x - 1)$»، «إذا كانت $f(-3) = 2$ فأوجد $f(3)$».","mistake":"كتابة $-2^2 = -4$ بدل $(-2)^2 = 4$، أو تربيع العبارة حدًا حدًا.","links":["math.func.relations","math.func.piecewise"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.func.inverse', '{"minutes":6,"warm":{"id":"warm","level":"فهم","stem":"العملية العكسية لـ «اضرب في 3 ثم أضف 1» هي:","options":["اطرح 1 ثم اقسم على 3","اقسم على 3 ثم اطرح 1","اطرح 3 ثم اقسم على 1","أضف 1 ثم اضرب في 3"],"correct":0,"explanation":"نعكس الترتيب والعمليات.","why":["","الترتيب معكوس أيضًا.","عكست العمليات خطأ.","هذه نفسها."]},"discover":{"blocks":["**الدالة العكسية** $f^{-1}$ تعكس عمل $f$: إذا $f(a) = b$ فإن $f^{-1}(b) = a$","**لإيجادها**:\n\n- اكتب $y = f(x)$\n- بدّل $x$ و$y$\n- حل لـ $y$"],"after":"$f$ و$g$ متعاكستان إذا وفقط إذا $[f \\circ g](x) = [g \\circ f](x) = x$"},"cards":[{"title":"مثال","body":"$f(x) = 3x + 1$: $x = 3y + 1$، إذن $f^{-1}(x) = \\dfrac{x - 1}{3}$"},{"title":"متى لا توجد؟","body":"لا يكون لـ $f$ دالة عكسية إلا إذا كانت متباينة. فـ $2x^2 + 2$ ليست كذلك لأن $f(1) = f(-1)$، ولذا يُقيد مجال $x^2 + 3$ بـ $x \\ge 0$"},{"title":"التمثيل","body":"تمثيل $f^{-1}$ انعكاس تمثيل $f$ حول المستقيم $y = x$"}],"example":{"question":"أوجد الدالة العكسية لـ $f(x) = \\dfrac{4x - 2}{5}$","steps":[{"title":"التبديل","body":"$x = \\dfrac{4y - 2}{5}$"},{"title":"الحل","body":"$5x = 4y - 2$، إذن $4y = 5x + 2$"},{"title":"النتيجة","body":"$f^{-1}(x) = \\dfrac{5x + 2}{4}$"}]},"check":[{"id":"c1","level":"تطبيق","stem":"$f(x) = 2x + 3$، فإن $f^{-1}(x)$:","options":["$\\dfrac{x - 3}{2}$","$\\dfrac{x + 3}{2}$","$2x - 3$","$\\dfrac x2 - 3$"],"correct":0,"explanation":"اطرح 3 ثم اقسم على 2.","why":["","أخطأت في الإشارة.","لم تقسم.","عكست ترتيب العمليتين."]},{"id":"c2","level":"فهم","stem":"إذا كانت $g$ عكسية لـ $f$ فإن $[f \\circ g](x)$:","options":["$x$","$1$","$0$","$f(x)$"],"correct":0,"explanation":"التركيب يعيد المدخل.","why":["","ليس واحدًا.","ليس صفرًا.","ليس كذلك."]},{"id":"c3","level":"تطبيق","stem":"$f(x) = \\sqrt[3]{x - 5}$، ما $f^{-1}(x)$؟","options":["$x^3 + 5$","$x^3 - 5$","$(x + 5)^3$","$\\sqrt[3]{x + 5}$"],"correct":0,"explanation":"$x = \\sqrt[3]{y - 5}$، فبالتكعيب $y = x^3 + 5$","why":["","عكس الطرح جمع.","الترتيب خطأ.","عكس الجذر قوة."]}],"tahsili":{"count":5},"card":{"idea":"بدّل $x$ و$y$ ثم حل لـ $y$، و$f(f^{-1}(x)) = x$","method":"اعكس العمليات بترتيب معكوس: آخر عملية في $f$ أول ما تُعكس.","when":"«الدالة العكسية»، «$f^{-1}$»، «أي الدوال ليس لها دالة عكسية».","mistake":"كتابة $f^{-1}(x) = \\frac{1}{f(x)}$، أو عكس العمليات دون عكس ترتيبها.","links":["math.func.composition","math.func.relations"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.func.operations', '{"minutes":5,"warm":{"id":"warm","level":"تطبيق","stem":"$f(x) = x^2 + 3$، ما $f(2)$؟","options":["$7$","$5$","$4$","$10$"],"correct":0,"explanation":"$4 + 3$","why":["","ضربت 2 في 2 ثم أضفت 1.","نسيت 3.","خطأ."]},"discover":{"blocks":["**العمليات على الدوال**:\n\n- $(f + g)(x) = f(x) + g(x)$\n- $(f - g)(x) = f(x) - g(x)$\n- $(f \\cdot g)(x) = f(x) \\cdot g(x)$\n- $\\left(\\dfrac fg\\right)(x) = \\dfrac{f(x)}{g(x)}$ بشرط $g(x) \\ne 0$","**القيمة عند عدد**: احسب كل دالة عنده ثم أجرِ العملية."],"after":"ومجال الناتج تقاطع مجالي الدالتين، مع استبعاد أصفار المقام في القسمة."},"cards":[{"title":"جمع","body":"$f(x) = x^2 + 3$ و$g(x) = x + 3$: $(f + g)(x) = x^2 + x + 6$"},{"title":"تعرّف العملية","body":"$f(x) = 5x - 3$ و$g(x) = x + 2$:\n\n$5x^2 + 10x - 3x - 6$ ناتج التوزيع، فهو $f(x) \\cdot g(x)$"},{"title":"مقارنة عبارات","body":"$f(x) = x^2 - 1$ و$g(x) = 3x$:\n\n$2f(x) - (g(x))^2 = 2x^2 - 2 - 9x^2 = -7x^2 - 2$"}],"example":{"question":"$f(x) = 3x^2 + 4x$ و$g(x) = x^2 + 5$ و$h(x) = 7x^2 - 3x + 5$. أوجد $(f \\cdot g + h)(2)$","steps":[{"title":"القيم","body":"$f(2) = 20$، $g(2) = 9$، $h(2) = 28 - 6 + 5 = 27$"},{"title":"الضرب","body":"$20 \\times 9 = 180$"},{"title":"الجمع","body":"$180 + 27 = 207$"}]},"check":[{"id":"c1","level":"تذكر","stem":"$(f - g)(x)$ تساوي:","options":["$f(x) - g(x)$","$f(x - g)$","$f(g(x))$","$g(x) - f(x)$"],"correct":0,"explanation":"تعريف.","why":["","ليس تعويضًا.","هذا التركيب.","عكست الترتيب."]},{"id":"c2","level":"تطبيق","stem":"$f(x) = 2x$ و$g(x) = x - 1$. ما $(f \\cdot g)(3)$؟","options":["$12$","$8$","$5$","$6$"],"correct":0,"explanation":"$6 \\times 2$","why":["","جمعت.","خطأ.","نسيت g."]},{"id":"c3","level":"فهم","stem":"مجال $\\left(\\dfrac fg\\right)(x)$ إذا $f(x) = x$ و$g(x) = x - 4$:","options":["$x \\ne 4$","$R$","$x \\ne 0$","$x > 4$"],"correct":0,"explanation":"استبعد صفر المقام.","why":["","المقام يُستبعد صفره.","هذا صفر البسط.","لا جذر."]}],"tahsili":{"count":5},"card":{"idea":"$(f \\pm g)(x)$ و$(f \\cdot g)(x)$ و$\\frac fg$ تُحسب من قيم الدالتين، والمقام لا يساوي صفرًا.","method":"احسب كل دالة منفردة عند العدد المطلوب، ثم أجرِ العملية بين الناتجين.","when":"«$(f + g)(x)$»، «$(f \\cdot g)(2)$».","mistake":"الخلط بين $f \\cdot g$ (ضرب) و$f \\circ g$ (تركيب).","links":["math.func.composition","math.func.evaluate"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.func.piecewise', '{"minutes":6,"warm":{"id":"warm","level":"فهم","stem":"على خط الأعداد، الدائرة المفرغة عند $2$ تعني أن $2$:","options":["غير داخل","داخل","أكبر قيمة","صفر"],"correct":0,"explanation":"المفرغة: الطرف خارج (< أو >).","why":["","الداخل تمثله المظللة.","ليس بالضرورة.","لا علاقة."]},"discover":{"blocks":["**الدالة متعددة التعريف** تُكتب بأكثر من عبارة، ولكل عبارة جزء من المجال:\n\n$f(x) = \\begin{cases} 2x + 1, & x < 1 \\\\ 5, & x \\ge 1 \\end{cases}$","**لإيجاد** $f(a)$: حدد أولًا الجزء الذي تقع فيه $a$، ثم عوّض في عبارته فقط.\n\n$f(0) = 2(0) + 1 = 1$ و$f(3) = 5$"],"after":"في التمثيل: النقطة المظللة تعني أن الطرف داخل ($\\le$ أو $\\ge$)، والمفرغة تعني أنه خارج."},"cards":[{"title":"قيمة عند الحد","body":"$f(x) = \\begin{cases} 3\\sqrt{4x}, & x \\le 4 \\\\ 2x^2, & x > 4 \\end{cases}$\n\n$4 \\le 4$ فنأخذ الأولى: $f(4) = 3\\sqrt{16} = 12$"},{"title":"المجال والمدى من الرسم","body":"المجال: امتداد الأجزاء أفقيًا (على المحور $x$).\n\nالمدى: امتداد الأجزاء رأسيًا (على المحور $y$)، ويُكتب بالفترات مع $\\cup$ للأجزاء المنفصلة."},{"title":"كتابة القاعدة من الرسم","body":"لكل جزء مستقيم أوجد ميله ومقطعه، ثم اكتب الشرط من موقع النقطة المظللة أو المفرغة."}],"example":{"question":"$f(x) = \\begin{cases} 4x, & 0 \\le x \\le 15 \\\\ 60, & 15 < x < 24 \\\\ -x + 15, & 24 \\le x \\le 40 \\end{cases}$. أوجد $f(25)$","steps":[{"title":"الجزء","body":"$24 \\le 25 \\le 40$، فالجزء الثالث"},{"title":"التعويض","body":"$f(25) = -25 + 15$"},{"title":"النتيجة","body":"$f(25) = -10$"}]},"check":[{"id":"c1","level":"تذكر","stem":"الدالة التي تُكتب بأكثر من عبارة لأجزاء مختلفة من مجالها تسمى:","options":["متعددة التعريف","خطية","ثابتة","تربيعية"],"correct":0,"explanation":"تعريف.","why":["","الخطية عبارة واحدة.","الثابتة قيمة واحدة.","التربيعية عبارة واحدة."]},{"id":"c2","level":"تطبيق","stem":"$f(x) = \\begin{cases} x^2, & x < 0 \\\\ 3x - 1, & x \\ge 0 \\end{cases}$، ما $f(0)$؟","options":["$-1$","$0$","$1$","$3$"],"correct":0,"explanation":"$0 \\ge 0$ فالجزء الثاني: $3(0) - 1 = -1$","why":["","استعملت الجزء الأول.","خطأ حسابي.","نسيت طرح 1."]},{"id":"c3","level":"تطبيق","stem":"$f(x) = \\begin{cases} 4x, & x \\le 15 \\\\ 60, & x > 15 \\end{cases}$، ما $f(20)$؟","options":["$60$","$80$","$20$","$75$"],"correct":0,"explanation":"$20 > 15$ فالقيمة ثابتة $60$","why":["","عوضت في الجزء الأول.","هذه قيمة x.","خطأ."]}],"tahsili":{"count":5},"card":{"idea":"حدد الجزء أولًا ثم عوّض في عبارته فقط؛ المظللة داخل والمفرغة خارج.","method":"قارن العدد بشروط كل جزء، ثم عوّض. ومن الرسم: المجال أفقيًا والمدى رأسيًا.","when":"دالة بقوس كبير $\\{$ أو تمثيل من أجزاء منفصلة.","mistake":"التعويض في الجزء الخطأ عند الحد، أو الخلط بين النقطة المظللة والمفرغة.","links":["math.func.step","math.func.abs"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.func.real-props', '{"minutes":5,"warm":{"id":"warm","level":"تذكر","stem":"ما ناتج $7 + 0$؟","options":["$7$","$0$","$70$","$1$"],"correct":0,"explanation":"الصفر لا يغيّر العدد عند الجمع.","why":["","الجمع لا يعطي صفرًا هنا.","ليس ضربًا في 10.","الواحد محايد الضرب."]},"discover":{"blocks":["**خصائص الأعداد الحقيقية**:\n\n- الإبدال: $a + b = b + a$ و$ab = ba$\n- التجميع: $(a + b) + c = a + (b + c)$\n- المحايد: $a + 0 = a$ و$a \\times 1 = a$\n- التوزيع: $a(b + c) = ab + ac$","**النظيران**:\n\n- الجمعي: $-a$ لأن $a + (-a) = 0$\n- الضربي: $\\dfrac1a$ لأن $a \\times \\dfrac1a = 1$ (لكل $a \\ne 0$)"],"after":"النظير الجمعي يعكس الإشارة، والنظير الضربي يقلب الكسر ويحتفظ بالإشارة."},"cards":[{"title":"أمثلة النظائر","body":"النظير الضربي لـ $-\\dfrac25$ هو $-\\dfrac52$\n\nالنظير الجمعي لـ $-0.6$ هو $0.6 = \\dfrac35$\n\nالنظير الجمعي لـ $\\sqrt5$ هو $-\\sqrt5$"},{"title":"التوزيع بالعكس","body":"$2\\sqrt3 + 3\\sqrt3 = \\sqrt3(2 + 3)$ هو توزيع أيضًا (إخراج عامل مشترك)."},{"title":"خاصية الجمع في المعادلات","body":"من $x - 10 = 20$ إلى $x = 30$: أضفنا $10$ للطرفين، وهذه خاصية الجمع للمساواة."}],"example":{"question":"ما الخاصية المستعملة في: $3\\left(x - \\dfrac76\\right) = 3x - \\dfrac72$؟","steps":[{"title":"الشكل","body":"عدد خارج قوس ضُرب في كل حد داخله"},{"title":"التحقق","body":"$3 \\times \\dfrac76 = \\dfrac72$"},{"title":"الخاصية","body":"التوزيع"}]},"check":[{"id":"c1","level":"تذكر","stem":"النظير الضربي للعدد $-5$:","options":["$-\\dfrac15$","$\\dfrac15$","$5$","$-5$"],"correct":0,"explanation":"$-5 \\times \\left(-\\dfrac15\\right) = 1$","why":["","الضربي يحتفظ بالإشارة.","هذا النظير الجمعي.","هذا العدد نفسه."]},{"id":"c2","level":"فهم","stem":"ما الخاصية في $3x + y = y + 3x$؟","options":["الإبدال","التجميع","التوزيع","المحايد"],"correct":0,"explanation":"تبديل ترتيب الحدين.","why":["","التجميع يغيّر الأقواس.","لا يوجد ضرب في قوس.","لا يوجد صفر أو واحد."]},{"id":"c3","level":"تطبيق","stem":"أي المعادلات تكافئ $7x - 3(2 - 5x) = 8x$؟","options":["$22x - 6 = 8x$","$-8x - 6 = 8x$","$22x + 6 = 8x$","$7x - 6 - 5x = 8x$"],"correct":0,"explanation":"$-3 \\times 2 = -6$ و$-3 \\times (-5x) = 15x$، ومجموع $7x + 15x = 22x$","why":["","أخطأت في إشارة $15x$","أخطأت في إشارة $6$","لم توزع على الحد الثاني."]}],"tahsili":{"count":5},"card":{"idea":"النظير الجمعي $-a$ والضربي $\\frac1a$، والتوزيع $a(b + c) = ab + ac$","method":"حدد ما تغيّر بين الطرفين: الترتيب (إبدال)، الأقواس (تجميع)، أو فك قوس (توزيع).","when":"«النظير الضربي/الجمعي»، «ما الخاصية المستخدمة».","mistake":"عكس الإشارة في النظير الضربي، أو نسيان توزيع الإشارة السالبة على كل الحدود.","links":["math.func.real-sets","math.func.evaluate"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.func.real-sets', '{"minutes":6,"warm":{"id":"warm","level":"تذكر","stem":"أي الأعداد التالية عدد صحيح سالب؟","options":["$-3$","$-\\dfrac12$","$3$","$-\\sqrt2$"],"correct":0,"explanation":"الأعداد الصحيحة $\\dots, -2, -1, 0, 1, 2, \\dots$ بلا كسور.","why":["","هذا كسر.","هذا موجب.","هذا غير نسبي."]},"discover":{"blocks":["**مجموعات الأعداد** (كل واحدة داخل التي بعدها):\n\n- الطبيعية $N = \\{1, 2, 3, \\dots\\}$\n- الكلية $W = \\{0, 1, 2, \\dots\\}$\n- الصحيحة $Z = \\{\\dots, -1, 0, 1, \\dots\\}$\n- النسبية $Q$: كل ما يُكتب $\\dfrac ab$ حيث $b \\ne 0$","**غير النسبية** $I$: كسور عشرية لا تنتهي ولا تتكرر، مثل $\\sqrt2$ و$\\sqrt7$ و$\\pi$\n\nوالنسبية مع غير النسبية تكوّن الحقيقية $R$"],"after":"احذر: $\\sqrt{81} = 9$ و$-\\sqrt{36} = -6$ عددان صحيحان وليسا غير نسبيين؛ الجذر غير نسبي فقط إذا لم يكن ما تحته مربعًا كاملًا."},"cards":[{"title":"الفترات","body":"$[a, b]$ الطرفان داخلان، و$(a, b)$ خارجان.\n\n$x \\ge 3$ تُكتب $[3, \\infty)$، و$x < 2$ تُكتب $(-\\infty, 2)$، وعند $\\infty$ القوس دائمًا $($"},{"title":"الاتحاد والتقاطع","body":"$\\cup$ تعني «أو»: $(-\\infty, -4) \\cup [1, \\infty)$ هي $x < -4$ أو $x \\ge 1$\n\n$\\cap$ تعني «و» (المشترك): $(-\\infty, 4) \\cap [1, \\infty)$ هي $1 \\le x < 4$"},{"title":"أكبر عدد صحيح سالب","body":"الأعداد الصحيحة السالبة $-1, -2, -3, \\dots$ وأكبرها $-1$"}],"example":{"question":"إذا كان $a = \\sqrt3$ و$b = \\sqrt6$ و$x = \\sqrt{a^2 + b^2}$، فإلى أي مجموعة ينتمي $x$؟","steps":[{"title":"المربعات","body":"$a^2 = 3$ و$b^2 = 6$"},{"title":"الجذر","body":"$x = \\sqrt{3 + 6} = \\sqrt9 = 3$"},{"title":"التصنيف","body":"$3$ عدد طبيعي، فهو ينتمي إلى $N$ و$W$ و$Z$ و$Q$ و$R$"}]},"check":[{"id":"c1","level":"فهم","stem":"العدد $\\sqrt{5}$ ينتمي إلى:","options":["$I$","$Q$","$Z$","$W$"],"correct":0,"explanation":"$5$ ليس مربعًا كاملًا، فجذره كسر عشري لا ينتهي ولا يتكرر.","why":["","النسبي يُكتب كسرًا اعتياديًا.","ليس عددًا صحيحًا.","ليس عددًا كليًا."]},{"id":"c2","level":"فهم","stem":"أي مجموعة لا ينتمي إليها العدد $-25$؟","options":["الكلية $W$","الصحيحة $Z$","النسبية $Q$","الحقيقية $R$"],"correct":0,"explanation":"الكلية لا تحوي أعدادًا سالبة.","why":["","$-25$ عدد صحيح.","يُكتب $\\dfrac{-25}{1}$","كل هذه الأعداد حقيقية."]},{"id":"c3","level":"تطبيق","stem":"$(-\\infty, 4) \\cap [1, \\infty)$ تساوي:","options":["$1 \\le x < 4$","$1 < x \\le 4$","$x < 4$ أو $x \\ge 1$","$x \\ge 1$"],"correct":0,"explanation":"التقاطع هو المشترك، و4 خارج و1 داخل.","why":["","عكست الأقواس.","هذا الاتحاد.","نسيت الحد الأعلى."]}],"tahsili":{"count":5},"card":{"idea":"$N \\subset W \\subset Z \\subset Q \\subset R$، و$I$ غير النسبية، والقوس $[$ داخل و$($ خارج.","method":"بسّط العدد أولًا (الجذر، الكسر) ثم صنّفه، وفي الفترات انتبه لنوع القوس.","when":"«ينتمي إلى»، «غير نسبي»، «فترة»، «$\\cup$ أو $\\cap$».","mistake":"اعتبار كل جذر غير نسبي ($\\sqrt{81} = 9$ صحيح)، أو الخلط بين الاتحاد والتقاطع.","links":["math.func.real-props","math.func.relations"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.func.relations', '{"minutes":6,"warm":{"id":"warm","level":"فهم","stem":"في الزوج المرتب $(3, 5)$، المسقط الأول هو:","options":["$3$","$5$","$8$","$(5, 3)$"],"correct":0,"explanation":"الزوج $(x, y)$: الأول $x$","why":["","هذا الثاني.","ليس مجموعًا.","هذا عكس الزوج."]},"discover":{"blocks":["**العلاقة** مجموعة أزواج مرتبة: **المجال** مجموعة المساقط الأولى، و**المدى** مجموعة المساقط الثانية.","**الدالة** علاقة يرتبط فيها كل عنصر من المجال بعنصر **واحد فقط** من المدى.\n\nبيانيًا: إذا قطع مستقيم رأسي المنحنى في أكثر من نقطة فليس دالة (اختبار الخط الرأسي)."],"after":"فالمستقيم الرأسي $x = 2$ ليس دالة، لأن $x = 2$ يرتبط بكل قيم $y$"},"cards":[{"title":"مجال ومدى","body":"$\\{(1, 2), (3, 4), (4, 5)\\}$: المجال $\\{1, 3, 4\\}$ والمدى $\\{2, 4, 5\\}$"},{"title":"ليست دالة","body":"$\\{(1, 2), (1, 5)\\}$ ليست دالة لأن $1$ ارتبط بعنصرين.","images":[{"src":"qimg/fd/math/abs-v.svg","alt":"منحنى على شكل حرف V يجتاز اختبار الخط الرأسي: كل مستقيم رأسي يقطعه مرة واحدة، فهو دالة"}]},{"title":"الدالة المتباينة","body":"لا يتكرر فيها عنصر من المدى، مثل $y = 4x + 3$: كل $y$ تأتي من $x$ واحدة."}],"example":{"question":"أي المعادلات لا تمثل دالة: $y = x^2$، $y = 3x - 1$، $x - 2 = 0$؟","steps":[{"title":"المستقيم الرأسي","body":"$x - 2 = 0$ تعني $x = 2$، مستقيم رأسي"},{"title":"الاختبار","body":"العنصر $2$ يرتبط بعدد لانهائي من قيم $y$"},{"title":"النتيجة","body":"$x - 2 = 0$ ليست دالة، والأخريان دالتان"}]},"check":[{"id":"c1","level":"تذكر","stem":"يكون المنحنى دالة إذا:","options":["لم يقطعه أي مستقيم رأسي في أكثر من نقطة","لم يقطعه أي مستقيم أفقي في أكثر من نقطة","مر بنقطة الأصل","كان مستقيمًا"],"correct":0,"explanation":"اختبار الخط الرأسي.","why":["","هذا اختبار الدالة المتباينة.","ليس شرطًا.","المنحنيات قد تكون دوال."]},{"id":"c2","level":"تطبيق","stem":"مدى العلاقة $\\{(2, -6), (5, 14), (7, -4)\\}$:","options":["$\\{-6, -4, 14\\}$","$\\{2, 5, 7\\}$","$\\{-6, 14\\}$","$\\{2, 5, 7, -6, 14, -4\\}$"],"correct":0,"explanation":"المساقط الثانية.","why":["","هذا المجال.","نقص عنصر.","هذه كل العناصر."]},{"id":"c3","level":"فهم","stem":"أي العلاقات التالية ليست دالة؟","options":["$\\{(1, 3), (1, 4), (2, 5)\\}$","$\\{(1, 3), (2, 3), (3, 3)\\}$","$\\{(0, 0), (1, 1)\\}$","$\\{(-1, 2), (1, 2)\\}$"],"correct":0,"explanation":"العنصر $1$ ارتبط بـ $3$ و$4$","why":["","تكرار المدى مسموح.","كل عنصر مرة واحدة.","تكرار المدى مسموح."]}],"tahsili":{"count":5},"card":{"idea":"الدالة: كل عنصر من المجال له صورة واحدة، وبيانيًا اختبار الخط الرأسي.","method":"ابحث عن عنصر من المجال تكرر بصورتين، أو عن مستقيم رأسي يقطع المنحنى مرتين.","when":"«أي مما يأتي لا يمثل دالة»، «المجال»، «المدى».","mistake":"الخلط بين الخط الرأسي والأفقي، أو اعتبار تكرار عناصر المدى مانعًا للدالة.","links":["math.func.evaluate","math.func.real-sets"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.func.step', '{"minutes":5,"warm":{"id":"warm","level":"فهم","stem":"أي الأعداد الصحيحة التالية هو الأكبر ولا يزيد على $3.7$؟","options":["$3$","$4$","$3.7$","$0$"],"correct":0,"explanation":"$4 > 3.7$، فالأكبر الذي لا يزيد هو $3$","why":["","يزيد على 3.7.","ليس صحيحًا.","ليس الأكبر."]},"discover":{"blocks":["**دالة أكبر عدد صحيح** $[\\![x]\\!]$: أكبر عدد صحيح أصغر من أو يساوي $x$\n\n$[\\![3.7]\\!] = 3$ و$[\\![5]\\!] = 5$ و$[\\![-4.6]\\!] = -5$","تمثيلها **درجات**: مجالها $R$ ومداها الأعداد الصحيحة $Z$"],"after":"مع السالب ننزل إلى العدد الصحيح الأصغر: $-5 < -4.6 < -4$، فالجواب $-5$ لا $-4$"},"cards":[{"title":"إضافة ثابت","body":"$[\\![x]\\!] - 2$ تنقل الدرجات إلى أسفل، ويبقى المدى $Z$"},{"title":"داخل القوس عبارة","body":"$f(x) = [\\![0.3x]\\!] - 1$:\n\n$f(-6) = [\\![-1.8]\\!] - 1 = -2 - 1 = -3$"},{"title":"التمثيل","body":"كل درجة تبدأ بنقطة مظللة وتنتهي بمفرغة.","images":[{"src":"qimg/fd/math/step-floor.svg","alt":"تمثيل دالة أكبر عدد صحيح: درجات أفقية طول كل منها وحدة، تبدأ كل درجة بنقطة مظللة وتنتهي بنقطة مفرغة"}]}],"example":{"question":"أوجد $f(-6)$ إذا كانت $f(x) = [\\![0.3x]\\!] - 1$","steps":[{"title":"داخل القوس","body":"$0.3 \\times (-6) = -1.8$"},{"title":"أكبر صحيح","body":"$[\\![-1.8]\\!] = -2$"},{"title":"النتيجة","body":"$-2 - 1 = -3$"}]},"check":[{"id":"c1","level":"تطبيق","stem":"$[\\![-4.6]\\!]$ يساوي:","options":["$-5$","$-4$","$-4.6$","$4$"],"correct":0,"explanation":"$-5$ هو أكبر صحيح لا يزيد على $-4.6$","why":["","$-4 > -4.6$","ليس صحيحًا.","أهملت الإشارة."]},{"id":"c2","level":"فهم","stem":"مدى الدالة $f(x) = [\\![x]\\!] + 1$:","options":["$Z$","$R$","$[1, \\infty)$","$N$"],"correct":0,"explanation":"مخرجاتها أعداد صحيحة فقط.","why":["","هذا المجال.","تشمل سالبة أيضًا.","تشمل الصفر والسالبة."]},{"id":"c3","level":"تطبيق","stem":"$[\\![2.9]\\!] + [\\![-0.5]\\!]$ يساوي:","options":["$1$","$3$","$2$","$2.4$"],"correct":0,"explanation":"$2 + (-1) = 1$","why":["","$[\\![2.9]\\!] = 2$ لا 3","$[\\![-0.5]\\!] = -1$ لا 0","ليس صحيحًا."]}],"tahsili":{"count":5},"card":{"idea":"$[\\![x]\\!]$ = أكبر صحيح $\\le x$: مجالها $R$ ومداها $Z$","method":"ضع العدد على خط الأعداد وانزل إلى أقرب صحيح على يساره (أو هو نفسه إن كان صحيحًا).","when":"رمز $[\\![\\;]\\!]$ أو «أكبر عدد صحيح» أو تمثيل على شكل درجات.","mistake":"تقريب السالب نحو الصفر: $[\\![-4.6]\\!] = -5$ وليس $-4$","links":["math.func.piecewise","math.func.abs"]}}'::jsonb)
 on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
   version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
 where public.foundation_lessons.content is distinct from excluded.content;
@@ -7598,6 +8927,18 @@ insert into public.foundation_lessons (concept_id, content) values ('math.geo.tr
 on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
   version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
 where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.ineq.graph', '{"minutes":6,"warm":{"id":"warm","level":"تطبيق","stem":"هل النقطة $(0, 0)$ تحقق $2x - 3y \\ge 12$؟","options":["لا","نعم","على الحد","لا يمكن الحكم"],"correct":0,"explanation":"$0 \\ge 12$ خطأ.","why":["","$0$ ليس أكبر من $12$","لا تحقق $2x - 3y = 12$","التعويض كافٍ."]},"discover":{"blocks":["**تمثيل متباينة بمتغيرين**:\n\n- ارسم الحد: متصل مع $\\le$ أو $\\ge$، ومتقطع مع $<$ أو $>$\n- اختبر نقطة ليست على الحد (غالبًا $(0, 0)$)\n- إن حققت المتباينة ظلل جهتها، وإلا ظلل الجهة الأخرى","**النقطة تنتمي لمنطقة الحل** إذا حققت المتباينة عند التعويض."],"after":"وفي $y \\le 2x - 3$: التظليل تحت المستقيم، و$(0, 0)$ لا تحققها لأن $0 \\le -3$ خطأ.","images":[{"src":"qimg/fd/math/ineq-half.svg","alt":"تمثيل المتباينة y ≤ 2x − 3: مستقيم متصل والتظليل تحته، ونقطة الأصل (0, 0) خارج منطقة الحل"}]},"cards":[{"title":"ترجمة الكلمات","body":"«لا يزيد على» $\\le$، و«على الأقل» $\\ge$\n\nقلم بـ $3$ ريالات ودفتر بـ $5$ ومعها $30$ ريالًا: $3x + 5y \\le 30$"},{"title":"متباينة قيمة مطلقة","body":"$y \\ge |x| - 4$: الحد على شكل V رأسه $(0, -4)$، والتظليل فوقه."},{"title":"المتباينة المركبة","body":"$52 \\le x < 242$: $52$ داخل و$242$ خارج، فإن كانت $x$ عددًا صحيحًا فأكبر قيمة $241$"}],"example":{"question":"أي النقطتين في منطقة حل $x - 2y \\le 1$: $(2, 1)$ أم $(5, 1)$؟","steps":[{"title":"(2, 1)","body":"$2 - 2 = 0 \\le 1$ صحيحة"},{"title":"(5, 1)","body":"$5 - 2 = 3 \\le 1$ خطأ"},{"title":"النتيجة","body":"$(2, 1)$ فقط"}]},"check":[{"id":"c1","level":"تذكر","stem":"الحد في تمثيل $y < 3x + 1$ يُرسم:","options":["متقطعًا","متصلًا","رأسيًا","لا يُرسم"],"correct":0,"explanation":"المتباينة الصارمة لا تشمل الحد.","why":["","المتصل لـ ≤ و≥.","ميله 3.","يُرسم دائمًا."]},{"id":"c2","level":"تطبيق","stem":"أي النقاط لا تقع في منطقة حل $3x - 2y \\ge 12$؟","options":["$(0, 0)$","$(4, 0)$","$(6, 1)$","$(5, -1)$"],"correct":0,"explanation":"$0 \\ge 12$ خطأ.","why":["","$12 \\ge 12$","$16 \\ge 12$","$17 \\ge 12$"]},{"id":"c3","level":"فهم","stem":"في تمثيل $y \\le 2x - 3$ تكون منطقة الحل:","options":["تحت المستقيم مع المستقيم","فوق المستقيم","تحت المستقيم دون المستقيم","المستقيم وحده"],"correct":0,"explanation":"$y$ أصغر من أو يساوي.","why":["","فوق تعني $\\ge$","الحد داخل مع ≤.","المتباينة منطقة."]}],"tahsili":{"count":5},"card":{"idea":"الحد متصل مع ≤ و≥ ومتقطع مع < و>، والتظليل جهة النقطة التي تحقق المتباينة.","method":"عوّض النقطة: إن تحققت المتباينة فهي في منطقة الحل.","when":"«أي النقاط تقع في منطقة الحل»، «أي متباينة تمثل الشكل».","mistake":"رسم الحد متصلًا مع $<$، أو عكس اتجاه التظليل.","links":["math.ineq.systems","math.line.equations"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.ineq.lp', '{"minutes":6,"warm":{"id":"warm","level":"تطبيق","stem":"ما نقطة تقاطع المستقيمين $x = 4$ و$y = 5$؟","options":["$(4, 5)$","$(5, 4)$","$(4, 0)$","$(0, 5)$"],"correct":0,"explanation":"$x = 4$ و$y = 5$ معًا.","why":["","عكست الإحداثيين.","هذه على المحور.","هذه على المحور."]},"discover":{"blocks":["**البرمجة الخطية**: القيود نظام متباينات، ومنطقة حله مضلع رؤوسه نقاط تقاطع الحدود.","**القيمة العظمى أو الصغرى** لدالة الهدف $f(x, y) = ax + by$ تكون عند أحد **الرؤوس**:\n\n- أوجد الرؤوس\n- عوّض كل رأس في الدالة\n- أكبر ناتج عظمى، وأصغره صغرى"],"after":"الرأس تقاطع مستقيمين: حلهما معًا بالتعويض أو الحذف."},"cards":[{"title":"مثال","body":"$y \\le 5$ و$x \\le 4$ و$y \\ge -x$ مع $f = 5x - 2y$:\n\nالرؤوس $(4, 5)$ و$(4, -4)$ و$(-5, 5)$\n\n$f = 10$ و$28$ و$-35$، فالعظمى $28$","images":[{"src":"qimg/fd/math/lp-region.svg","alt":"منطقة حل النظام y ≤ 5 و x ≤ 4 و y ≥ −x مثلث رؤوسه (−5, 5) و (4, 5) و (4, −4)"}]},{"title":"إيجاد رأس","body":"$x \\le 2$ و$y \\ge 0$ و$2x - y \\ge 0$:\n\n$x = 2$ مع $y = 0$: $(2, 0)$، و$x = 2$ مع $y = 2x$: $(2, 4)$، و$y = 0$ مع $y = 2x$: $(0, 0)$"}],"example":{"question":"رؤوس منطقة الحل $(2, -1)$ و$(4, 5)$ و$(-1, 2)$. أوجد القيمة العظمى لـ $f(x, y) = 3x - y$","steps":[{"title":"التعويض","body":"$f(2, -1) = 7$، و$f(4, 5) = 7$، و$f(-1, 2) = -5$"},{"title":"المقارنة","body":"أكبر ناتج $7$"},{"title":"النتيجة","body":"القيمة العظمى $7$ (عند رأسين)"}]},"check":[{"id":"c1","level":"تذكر","stem":"في البرمجة الخطية تقع القيمة العظمى لدالة الهدف:","options":["عند أحد رؤوس منطقة الحل","عند نقطة الأصل دائمًا","في مركز المنطقة","خارج المنطقة"],"correct":0,"explanation":"نظرية الرؤوس.","why":["","ليس دائمًا.","لا.","يجب أن تكون داخلها."]},{"id":"c2","level":"تطبيق","stem":"رؤوس المنطقة $(0, 0)$ و$(3, 0)$ و$(0, 4)$. ما القيمة العظمى لـ $f = 2x + y$؟","options":["$6$","$4$","$0$","$10$"],"correct":0,"explanation":"$f(3, 0) = 6$ و$f(0, 4) = 4$","why":["","هذه عند (0,4).","هذه الصغرى.","جمعت النقطتين."]},{"id":"c3","level":"تطبيق","stem":"أي نقطة ليست رأسًا للمثلث $x \\le 5$، $y \\ge 0$، $x - y \\ge 0$؟","options":["$(0, 5)$","$(0, 0)$","$(5, 0)$","$(5, 5)$"],"correct":0,"explanation":"$(0, 5)$: $0 - 5 \\ge 0$ خطأ.","why":["","تقاطع y=0 مع y=x.","تقاطع x=5 مع y=0.","تقاطع x=5 مع y=x."]}],"tahsili":{"count":5},"card":{"idea":"القيمة العظمى أو الصغرى لدالة الهدف عند أحد رؤوس منطقة الحل.","method":"أوجد الرؤوس من تقاطع كل مستقيمين، ثم عوّضها في دالة الهدف وقارن.","when":"«القيمة العظمى»، «الصغرى»، «رؤوس منطقة الحل».","mistake":"تعويض نقطة ليست رأسًا، أو قبول رأس لا يحقق إحدى المتباينات.","links":["math.ineq.systems","math.ineq.graph"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.ineq.systems', '{"minutes":5,"warm":{"id":"warm","level":"فهم","stem":"تقاطع مجموعتين هو:","options":["العناصر المشتركة","كل العناصر","عناصر الأولى فقط","لا شيء"],"correct":0,"explanation":"التقاطع = المشترك.","why":["","هذا الاتحاد.","ليس كذلك.","قد يكون غير خالٍ."]},"discover":{"blocks":["**حل نظام المتباينات** هو المنطقة المشتركة بين مناطق حل جميع متبايناته.","**النقطة** في منطقة الحل إذا حققت **كل** المتباينات معًا؛ ومخالفة واحدة تكفي لاستبعادها."],"after":"مثّل كل متباينة على المستوى نفسه، والمنطقة التي تجمع كل التظليلات هي الحل."},"cards":[{"title":"اختبار نقطة","body":"النظام $y \\le 2x - 3$ و$y < x + 4$:\n\n$(4, 1)$: $1 \\le 5$ و$1 < 8$، فهي في منطقة الحل."},{"title":"نقطة مرفوضة","body":"$(0, 0)$ في النظام نفسه: $0 \\le -3$ خطأ، فهي خارج الحل ولو حققت الثانية."},{"title":"قراءة الحدود","body":"$y \\le 2$ تظليل تحت مستقيم أفقي، و$x \\le 4$ تظليل يسار مستقيم رأسي."}],"example":{"question":"هل $(1, 2)$ في منطقة حل النظام $y \\ge x$ و$y + \\dfrac12 x \\le 3$؟","steps":[{"title":"الأولى","body":"$2 \\ge 1$ صحيحة"},{"title":"الثانية","body":"$2 + 0.5 = 2.5 \\le 3$ صحيحة"},{"title":"النتيجة","body":"نعم، حققت المتباينتين"}]},"check":[{"id":"c1","level":"تذكر","stem":"منطقة حل نظام متباينات هي:","options":["المنطقة المشتركة بين مناطق الحل","اتحاد مناطق الحل","منطقة حل أول متباينة","نقاط تقاطع الحدود فقط"],"correct":0,"explanation":"تحقق الجميع.","why":["","الاتحاد يكفي فيه واحدة.","لا بد من الكل.","هذه الرؤوس."]},{"id":"c2","level":"تطبيق","stem":"أي النقاط في منطقة حل $y \\le 2x - 3$ و$y < x + 4$؟","options":["$(4, 1)$","$(0, 0)$","$(1, 5)$","$(-2, 3)$"],"correct":0,"explanation":"$1 \\le 5$ و$1 < 8$","why":["","$0 \\le -3$ خطأ","$5 \\le -1$ خطأ","$3 \\le -7$ خطأ"]},{"id":"c3","level":"فهم","stem":"نقطة حققت متباينتين من ثلاث في نظام. هي:","options":["خارج منطقة الحل","داخل منطقة الحل","رأس من الرؤوس","على أحد الحدود"],"correct":0,"explanation":"يلزم تحقيق الجميع.","why":["","تحتاج الثالثة.","الرؤوس تحقق الجميع.","لا يلزم."]}],"tahsili":{"count":3},"card":{"idea":"حل النظام = المنطقة المشتركة، والنقطة تنتمي إذا حققت كل المتباينات.","method":"عوّض النقطة في المتباينات واحدة واحدة، وتوقف عند أول متباينة لا تتحقق.","when":"«نظام متباينات»، «منطقة الحل»، «أي شكل يمثل الحل».","mistake":"الاكتفاء بمتباينة واحدة، أو أخذ الاتحاد بدل التقاطع.","links":["math.ineq.graph","math.ineq.lp"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
 insert into public.foundation_lessons (concept_id, content) values ('math.line.distance-lines', '{"minutes":5,"warm":{"id":"warm","level":"تطبيق","stem":"ما البعد بين المستقيمين $y = 1$ و$y = 7$؟","options":["$6$","$8$","$7$","$4$"],"correct":0,"explanation":"مستقيمان أفقيان: البعد $7 - 1 = 6$","why":["","جمعت $7 + 1$","هذا موقع أحدهما فقط.","قسمت المجموع على $2$"]},"discover":{"blocks":["- **البعد بين نقطة ومستقيم**: طول القطعة **العمودية** من النقطة إلى المستقيم، وهي أقصر قطعة بينهما.\n- **البعد بين مستقيمين متوازيين**: طول أي قطعة عمودية عليهما بينهما، وهو ثابت."],"after":"ويرمز للتعامد بـ $\\perp$، والبعد بين المستقيمات الأفقية أو الرأسية فرق بسيط."},"cards":[{"title":"مستقيمان أفقيان","body":"$y = a$ و$y = b$: البعد $|a - b|$\n\n$y = 3$ و$y = -2$: البعد $3 - (-2) = 5$"},{"title":"مستقيمان رأسيان","body":"$x = -4$ و$x = 6$: البعد $6 - (-4) = 10$"},{"title":"صيغ متنكرة","body":"$y + 3 = 0$ تعني $y = -3$\n\nفالبعد بين $y - 2 = 0$ و$y + 3 = 0$ هو $2 - (-3) = 5$"},{"title":"نقطة ومستقيم في مثلث","body":"إذا رُسم عمود من رأس المثلث إلى الضلع المقابل، فالبعد بين الرأس والضلع هو طول العمود، ويُحسب غالبًا بنظرية فيثاغورس."}],"example":{"question":"في المثلث $ABC$، $\\overline{CD} \\perp \\overline{AB}$، و$AC = 10$، و$AD = 6$. ما البعد بين $C$ والمستقيم $AB$؟","steps":[{"title":"البعد هو العمود","body":"البعد المطلوب طول $\\overline{CD}$"},{"title":"فيثاغورس","body":"$CD^2 = 10^2 - 6^2 = 64$"},{"title":"الناتج","body":"$CD = 8$"}]},"check":[{"id":"c1","level":"تذكر","stem":"البعد بين نقطة ومستقيم هو طول:","options":["القطعة العمودية من النقطة إلى المستقيم","أي قطعة من النقطة إلى المستقيم","أطول قطعة من النقطة إلى المستقيم","قطعة موازية للمستقيم"],"correct":0,"explanation":"العمودية أقصر قطعة، وهي البعد.","why":["","القطع المائلة أطول من البعد.","البعد أقصر مسافة لا أطولها.","الموازية لا تصل إلى المستقيم."]},{"id":"c2","level":"تطبيق","stem":"البعد بين المستقيمين $x = -2$ و$x = 5$:","options":["$7$","$3$","$10$","$2$"],"correct":0,"explanation":"$5 - (-2) = 7$","why":["","طرحت $5 - 2$ وأهملت الإشارة.","ضربت $5 \\times 2$","هذا موقع أحدهما فقط."]},{"id":"c3","level":"تطبيق","stem":"البعد بين النقطة $(3, 6)$ والمستقيم $y = 1$:","options":["$5$","$6$","$3$","$2$"],"correct":0,"explanation":"العمود على الأفقي رأسي: $6 - 1 = 5$","why":["","هذا الإحداثي $y$ للنقطة.","هذا الإحداثي $x$، والمستقيم أفقي.","طرحت $3 - 1$"]}],"tahsili":{"count":5},"card":{"idea":"البعد طول العمود، وهو أقصر مسافة. بين $y = a$ و$y = b$ البعد $|a - b|$، وكذلك للرأسيين.","method":"حوّل المعادلة إلى $y = $ عدد أو $x = $ عدد، ثم اطرح. وفي المثلث احسب طول العمود بفيثاغورس.","when":"البعد بين مستقيمين أفقيين أو رأسيين، وبين نقطة ومستقيم.","mistake":"جمع القيمتين بدل طرحهما، أو قياس قطعة مائلة بدل العمود.","links":["math.line.horizontal-vertical","math.tri.pythagoras"]}}'::jsonb)
 on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
   version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
@@ -7619,6 +8960,90 @@ on conflict (concept_id) do update set content = excluded.content, updated_at = 
   version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
 where public.foundation_lessons.content is distinct from excluded.content;
 insert into public.foundation_lessons (concept_id, content) values ('math.line.slope', '{"minutes":6,"warm":{"id":"warm","level":"تطبيق","stem":"ما ميل المستقيم المار بالنقطتين $(1, 2)$ و$(3, 8)$؟","options":["$3$","$\\frac13$","$6$","$2$"],"correct":0,"explanation":"$m = \\dfrac{8 - 2}{3 - 1} = \\dfrac62 = 3$","why":["","قلبت الكسر: قسمت التغير الأفقي على الرأسي.","هذا التغير الرأسي وحده.","هذا التغير الأفقي وحده."]},"discover":{"blocks":["**ميل المستقيم** نسبة التغير الرأسي (الصعود) إلى التغير الأفقي (الجري) بين أي نقطتين عليه:","$m = \\dfrac{y_2 - y_1}{x_2 - x_1}$"],"after":"الميل الموجب: المستقيم صاعد من اليسار إلى اليمين. السالب: هابط. الصفر: أفقي. والمستقيم الرأسي ميله غير معرف."},"cards":[{"title":"ترتيب الطرح","body":"اطرح بالترتيب نفسه في البسط والمقام.\n\n$(6, 1)$ و$(0, 4)$: $m = \\dfrac{4 - 1}{0 - 6} = \\dfrac{3}{-6} = -\\dfrac12$"},{"title":"الميل من الرسم","body":"اختر نقطتين على تقاطعات الشبكة، وعدّ: الصعود ÷ الجري.\n\nفي الشكل من $(1, 1)$ إلى $(5, 4)$: $m = \\dfrac34$","images":[{"src":"qimg/fd/math/slope-grid.svg","alt":"مستقيم صاعد على شبكة إحداثيات يمر بالنقطتين (1, 1) و (5, 4)، ومن الأولى إلى الثانية جري أفقي 4 وصعود رأسي 3"}]},{"title":"إحداثي مجهول","body":"ميل المستقيم المار بـ $(1, 3)$ و$(x, 9)$ يساوي $2$:\n\n$\\dfrac{9 - 3}{x - 1} = 2$ فإن $x - 1 = 3$ و$x = 4$"},{"title":"معنى الميل","body":"الميل معدل تغير: كلما زادت $x$ وحدة واحدة تغيرت $y$ بمقدار $m$.\n\nميل $-2$: كلما زادت $x$ بمقدار $1$ نقصت $y$ بمقدار $2$"}],"example":{"question":"ما قيمة $k$ التي تجعل ميل المستقيم المار بالنقطتين $(2, k)$ و$(5, 7)$ يساوي $-1$؟","steps":[{"title":"قانون الميل","body":"$\\dfrac{7 - k}{5 - 2} = -1$"},{"title":"نضرب في المقام","body":"$7 - k = -3$"},{"title":"الحل","body":"$k = 10$"}]},"check":[{"id":"c1","level":"تذكر","stem":"ميل المستقيم الهابط من اليسار إلى اليمين:","options":["سالب","موجب","صفر","غير معرف"],"correct":0,"explanation":"الهابط تنقص فيه $y$ كلما زادت $x$، فميله سالب.","why":["","الموجب للصاعد.","الصفر للأفقي.","غير المعرف للرأسي."]},{"id":"c2","level":"تطبيق","stem":"ميل المستقيم المار بالنقطتين $(-1, 4)$ و$(3, -4)$:","options":["$-2$","$2$","$-\\frac12$","$0$"],"correct":0,"explanation":"$m = \\dfrac{-4 - 4}{3 - (-1)} = \\dfrac{-8}{4} = -2$","why":["","أهملت الإشارة السالبة.","قلبت الكسر.","$y$ تتغير، فالميل ليس صفرًا."]},{"id":"c3","level":"تطبيق","stem":"ما قيمة $x$ التي تجعل ميل المستقيم المار بالنقطتين $(x, 1)$ و$(4, 7)$ يساوي $3$؟","options":["$2$","$6$","$-2$","$\\frac13$"],"correct":0,"explanation":"$\\dfrac{7 - 1}{4 - x} = 3$ فإن $4 - x = 2$ و$x = 2$","why":["","جمعت $4 + 2$ بدل الطرح.","خطأ في الإشارة.","قسمت الميل بدل حل المعادلة."]}],"tahsili":{"count":5},"card":{"idea":"$m = \\dfrac{y_2 - y_1}{x_2 - x_1}$: موجب صاعد، سالب هابط، صفر أفقي، غير معرف رأسي.","method":"اطرح الصادات ثم السينات بالترتيب نفسه. ولإيجاد مجهول: اكتب القانون وساوِه بالميل المعطى.","when":"ميل من نقطتين أو من رسم، وإيجاد إحداثي يجعل الميل قيمة معينة.","mistake":"قلب الكسر (الأفقي على الرأسي)، أو عكس ترتيب الطرح في أحد الحدين.","links":["math.line.equations","math.line.parallel-perp"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.mat.add-scalar', '{"minutes":5,"warm":{"id":"warm","level":"تطبيق","stem":"$3 \\times (-2) - 4$ يساوي:","options":["$-10$","$-2$","$2$","$10$"],"correct":0,"explanation":"$-6 - 4 = -10$","why":["","أخطأت في الإشارة.","أخطأت في الإشارتين.","أهملت الإشارة."]},"discover":{"blocks":["**الجمع والطرح**: لمصفوفتين من **الرتبة نفسها** فقط، بجمع (طرح) العناصر المتناظرة.\n\n$\\begin{bmatrix} 1 & 2 \\\\ 0 & 3 \\end{bmatrix} + \\begin{bmatrix} 3 & -1 \\\\ -3 & 1 \\end{bmatrix} = \\begin{bmatrix} 4 & 1 \\\\ -3 & 4 \\end{bmatrix}$","**الضرب في عدد**: كل عنصر يُضرب في العدد.\n\n$2\\begin{bmatrix} 3 & -1 \\\\ 2 & 0 \\end{bmatrix} = \\begin{bmatrix} 6 & -2 \\\\ 4 & 0 \\end{bmatrix}$"],"after":"إذا اختلفت الرتبتان، مثل $3 \\times 1$ و$1 \\times 3$، فالجمع غير معرف."},"cards":[{"title":"ضرب ثم طرح","body":"$2\\begin{bmatrix} 1 & 2 \\\\ 0 & 3 \\end{bmatrix} - \\begin{bmatrix} 3 & -1 \\\\ -3 & 1 \\end{bmatrix}$\n\n$= \\begin{bmatrix} 2 & 4 \\\\ 0 & 6 \\end{bmatrix} - \\begin{bmatrix} 3 & -1 \\\\ -3 & 1 \\end{bmatrix} = \\begin{bmatrix} -1 & 5 \\\\ 3 & 5 \\end{bmatrix}$"},{"title":"مجهول داخل مصفوفة","body":"$2\\begin{bmatrix} -3 & 0 \\\\ 1 & 5 \\end{bmatrix} - \\begin{bmatrix} x & 4 \\\\ -6 & 0 \\end{bmatrix} = \\begin{bmatrix} -8 & -4 \\\\ 8 & 10 \\end{bmatrix}$\n\nالعنصر الأول: $-6 - x = -8$، إذن $x = 2$"}],"example":{"question":"إذا كانت $A = \\begin{bmatrix} 2 & 1 \\\\ 0 & 5 \\end{bmatrix}$ و$B = \\begin{bmatrix} -1 & 3 \\\\ 1 & -2 \\end{bmatrix}$ فأوجد $2A - B$","steps":[{"title":"الضرب في العدد","body":"$\\begin{bmatrix} 4 & 2 \\\\ 0 & 10 \\end{bmatrix}$"},{"title":"الطرح","body":"$\\begin{bmatrix} 4 + 1 & 2 - 3 \\\\ 0 - 1 & 10 + 2 \\end{bmatrix}$"},{"title":"الناتج","body":"$\\begin{bmatrix} 5 & -1 \\\\ -1 & 12 \\end{bmatrix}$"}]},"check":[{"id":"c1","level":"فهم","stem":"ناتج $\\begin{bmatrix} 24 \\\\ -6 \\\\ -5 \\end{bmatrix} + \\begin{bmatrix} 7 & -2 & 3 \\end{bmatrix}$:","options":["غير معرف","$\\begin{bmatrix} 31 \\\\ -8 \\\\ -2 \\end{bmatrix}$","$\\begin{bmatrix} 31 & -8 & -2 \\end{bmatrix}$","$\\begin{bmatrix} 0 \\end{bmatrix}$"],"correct":0,"explanation":"الرتبتان $3 \\times 1$ و$1 \\times 3$ مختلفتان.","why":["","الرتبتان مختلفتان.","الرتبتان مختلفتان.","لا معنى له."]},{"id":"c2","level":"تطبيق","stem":"$\\begin{bmatrix} 1 & -1 \\\\ 0 & -2 \\end{bmatrix} + 2\\begin{bmatrix} 3 & -1 \\\\ 2 & 0 \\end{bmatrix}$ يساوي:","options":["$\\begin{bmatrix} 7 & -3 \\\\ 4 & -2 \\end{bmatrix}$","$\\begin{bmatrix} 4 & -2 \\\\ 2 & -2 \\end{bmatrix}$","$\\begin{bmatrix} 8 & -4 \\\\ 4 & -4 \\end{bmatrix}$","$\\begin{bmatrix} 7 & 1 \\\\ 4 & -2 \\end{bmatrix}$"],"correct":0,"explanation":"$\\begin{bmatrix} 1 + 6 & -1 - 2 \\\\ 0 + 4 & -2 + 0 \\end{bmatrix}$","why":["","لم تضرب في 2.","ضربت الناتج كله في 2.","أخطأت في إشارة عنصر."]},{"id":"c3","level":"تذكر","stem":"تُجمع مصفوفتان إذا:","options":["كانتا من الرتبة نفسها","كانتا مربعتين","تساوى عدد صفوف الأولى وأعمدة الثانية","كان فيهما عناصر موجبة"],"correct":0,"explanation":"الجمع عنصرًا بعنصر.","why":["","لا يلزم التربيع.","هذا شرط آخر.","لا علاقة."]}],"tahsili":{"count":5},"card":{"idea":"الجمع والطرح للرتبة نفسها عنصرًا بعنصر، والضرب في عدد لكل العناصر.","method":"اضرب في الأعداد أولًا، ثم اجمع أو اطرح العناصر المتناظرة مع الانتباه للإشارات.","when":"عبارات مثل $2A - B$ أو معادلة مصفوفية فيها مجهول.","mistake":"طرح مصفوفتين مختلفتي الرتبة، أو نسيان أن طرح سالب يصبح جمعًا.","links":["math.mat.basics","math.mat.multiply"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.mat.basics', '{"minutes":5,"warm":{"id":"warm","level":"فهم","stem":"في الجدول، الصفوف تمتد:","options":["أفقيًا","رأسيًا","قطريًا","لا اتجاه لها"],"correct":0,"explanation":"الصف أفقي والعمود رأسي.","why":["","هذا العمود.","ليس كذلك.","لها اتجاه."]},"discover":{"blocks":["**المصفوفة** ترتيب مستطيل لأعداد في صفوف وأعمدة. **رتبتها** $m \\times n$: عدد الصفوف أولًا ثم عدد الأعمدة.\n\n$\\begin{bmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 6 \\end{bmatrix}$ رتبتها $2 \\times 3$","**العنصر** $a_{ij}$ في الصف $i$ والعمود $j$ (الصف أولًا دائمًا)."],"after":"مصفوفة الصف رتبتها $1 \\times n$، ومصفوفة العمود $m \\times 1$، والمربعة $n \\times n$"},"cards":[{"title":"قراءة عنصر","body":"$A = \\begin{bmatrix} 9 & 5 & 0 \\\\ 7 & 3 & 1 \\\\ 4 & 2 & 8 \\end{bmatrix}$\n\n$a_{21} = 7$ (الصف 2 والعمود 1)، و$a_{32} = 2$"},{"title":"الرمز","body":"العنصر في الصف الثالث والعمود الرابع: $a_{34}$"},{"title":"تساوي مصفوفتين","body":"تتساويان إذا كانتا من الرتبة نفسها وتساوت عناصرهما المتناظرة."}],"example":{"question":"ما رتبة $\\begin{bmatrix} 2 \\\\ -1 \\\\ 5 \\end{bmatrix}$، وما العنصر $a_{31}$؟","steps":[{"title":"الصفوف","body":"ثلاثة صفوف"},{"title":"الأعمدة","body":"عمود واحد، فالرتبة $3 \\times 1$"},{"title":"العنصر","body":"$a_{31} = 5$"}]},"check":[{"id":"c1","level":"تذكر","stem":"رتبة مصفوفة فيها 4 صفوف وعمودان:","options":["$4 \\times 2$","$2 \\times 4$","$8$","$6$"],"correct":0,"explanation":"الصفوف أولًا.","why":["","عكست الترتيب.","هذا عدد العناصر.","هذا مجموع."]},{"id":"c2","level":"تطبيق","stem":"في $\\begin{bmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 0 \\\\ 7 & 8 & 9 \\end{bmatrix}$، العنصر $a_{23}$:","options":["$0$","$8$","$6$","$5$"],"correct":0,"explanation":"الصف 2: $4, 5, 0$ والعمود 3: $0$","why":["","هذا $a_{32}$","ليس في المصفوفة.","هذا $a_{22}$"]},{"id":"c3","level":"فهم","stem":"رتبة $\\begin{bmatrix} 0 & 4 & 3 \\end{bmatrix}$:","options":["$1 \\times 3$","$3 \\times 1$","$3 \\times 3$","$1 \\times 1$"],"correct":0,"explanation":"صف واحد وثلاثة أعمدة.","why":["","عكست الترتيب.","ليست مربعة.","فيها ثلاثة عناصر."]}],"tahsili":{"count":5},"card":{"idea":"الرتبة $m \\times n$ (صفوف × أعمدة)، و$a_{ij}$ في الصف $i$ والعمود $j$","method":"عُدّ الصفوف الأفقية أولًا ثم الأعمدة الرأسية، وفي العنصر انزل للصف ثم اذهب للعمود.","when":"«رتبة المصفوفة»، «العنصر $a_{23}$».","mistake":"عكس الترتيب: قراءة $a_{23}$ من الصف 3 والعمود 2","links":["math.mat.add-scalar","math.mat.multiply"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.mat.det-area', '{"minutes":5,"warm":{"id":"warm","level":"تطبيق","stem":"$\\dfrac12 |-14|$ يساوي:","options":["$7$","$-7$","$14$","$28$"],"correct":0,"explanation":"القيمة المطلقة ثم النصف.","why":["","المساحة لا تكون سالبة.","نسيت النصف.","ضربت بدل القسمة."]},"discover":{"blocks":["**مساحة مثلث** رؤوسه $(a, b)$ و$(c, d)$ و$(e, f)$:\n\nالمساحة = القيمة المطلقة لـ $\\dfrac12 \\begin{vmatrix} a & b & 1 \\\\ c & d & 1 \\\\ e & f & 1 \\end{vmatrix}$","**قاعدة كرامر** لنظام معادلتين: $x = \\dfrac{|A_x|}{|A|}$ و$y = \\dfrac{|A_y|}{|A|}$ حيث $|A| \\ne 0$"],"after":"$|A_x|$: محددة المعاملات بعد استبدال عمود $x$ بعمود الثوابت."},"cards":[{"title":"نقطة الأصل رأس","body":"$(0, 0)$ و$(-2, 8)$ و$(4, 12)$:\n\nالصف الأول أصفار مع $1$ أخير، فالمحددة $= \\begin{vmatrix} -2 & 8 \\\\ 4 & 12 \\end{vmatrix} = -24 - 32 = -56$\n\nالمساحة $\\dfrac12 \\times 56 = 28$"},{"title":"كرامر","body":"$2x + y = 5$ و$x - y = 1$:\n\n$|A| = -2 - 1 = -3$، و$|A_x| = \\begin{vmatrix} 5 & 1 \\\\ 1 & -1 \\end{vmatrix} = -6$\n\n$x = \\dfrac{-6}{-3} = 2$"}],"example":{"question":"أوجد مساحة المثلث الذي رؤوسه $(-1, 3)$ و$(0, 1)$ و$(5, 5)$","steps":[{"title":"الفك","body":"$-1(1 - 5) - 3(0 - 5) + 1(0 - 5)$"},{"title":"الحساب","body":"$4 + 15 - 5 = 14$"},{"title":"المساحة","body":"$\\dfrac12 \\times 14 = 7$"}]},"check":[{"id":"c1","level":"تذكر","stem":"مساحة المثلث بالمحددات تساوي:","options":["القيمة المطلقة لنصف المحددة","المحددة نفسها","ضعف المحددة","مربع المحددة"],"correct":0,"explanation":"نصف المحددة، والمساحة موجبة.","why":["","تنقص النصف.","ليست ضعفًا.","ليست مربعًا."]},{"id":"c2","level":"تطبيق","stem":"مساحة المثلث $(0, 0)$ و$(4, 0)$ و$(0, 6)$:","options":["$12$","$24$","$10$","$6$"],"correct":0,"explanation":"$\\dfrac12 |4 \\times 6 - 0| = 12$","why":["","نسيت النصف.","جمعت.","خطأ."]},{"id":"c3","level":"فهم","stem":"تُطبق قاعدة كرامر إذا كانت محددة المعاملات:","options":["لا تساوي صفرًا","تساوي صفرًا","موجبة فقط","أكبر من 1"],"correct":0,"explanation":"نقسم عليها.","why":["","القسمة على صفر غير معرفة.","السالبة مقبولة.","لا يلزم."]}],"tahsili":{"count":3},"card":{"idea":"المساحة $= \\frac12 |\\det|$ بإضافة عمود من الآحاد، وكرامر $x = \\frac{|A_x|}{|A|}$","method":"اكتب الرؤوس صفوفًا مع $1$ في آخر كل صف، احسب المحددة، ثم خذ نصف قيمتها المطلقة.","when":"«مساحة المثلث الذي رؤوسه…» بالمحددات، «قاعدة كرامر».","mistake":"نسيان النصف، أو ترك المساحة سالبة.","links":["math.mat.det","math.mat.inverse"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.mat.det', '{"minutes":6,"warm":{"id":"warm","level":"تطبيق","stem":"$5 \\times 2 - 3 \\times 4$ يساوي:","options":["$-2$","$2$","$22$","$-22$"],"correct":0,"explanation":"$10 - 12 = -2$","why":["","عكست الطرح.","جمعت.","خطأ في الإشارة."]},"discover":{"blocks":["**محددة** $2 \\times 2$:\n\n$\\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix} = ad - bc$\n\n$\\begin{vmatrix} 2 & 1 \\\\ -3 & 1 \\end{vmatrix} = 2 - (-3) = 5$","**محددة** $3 \\times 3$ بالفك على الصف الأول (الإشارات $+ - +$):\n\n$a_{11}$ × محددة ما يبقى بعد حذف صفه وعموده، ثم $- a_{12}$ × محددتها، ثم $+ a_{13}$ × محددتها"],"after":"انتبه لطرح عدد سالب: $\\begin{vmatrix} 0 & -b \\\\ b & a \\end{vmatrix} = 0 - (-b^2) = b^2$"},"cards":[{"title":"مجهول في المحددة","body":"$\\begin{vmatrix} 2x & 6 \\\\ 3 & 10 \\end{vmatrix} = 42$\n\n$20x - 18 = 42$، إذن $x = 3$"},{"title":"محددة صفرية","body":"$\\begin{vmatrix} 2 & 4 \\\\ 1 & x \\end{vmatrix} = 0$: $2x - 4 = 0$، إذن $x = 2$"}],"example":{"question":"أوجد $\\begin{vmatrix} 2 & 1 & 0 \\\\ 0 & 3 & -1 \\\\ -2 & 1 & 1 \\end{vmatrix}$","steps":[{"title":"الحد الأول","body":"$2 \\times \\begin{vmatrix} 3 & -1 \\\\ 1 & 1 \\end{vmatrix} = 2(3 + 1) = 8$"},{"title":"الحد الثاني","body":"$-1 \\times \\begin{vmatrix} 0 & -1 \\\\ -2 & 1 \\end{vmatrix} = -1(0 - 2) = 2$"},{"title":"الحد الثالث والمجموع","body":"$0$ في أي شيء $= 0$، فالمحددة $8 + 2 + 0 = 10$"}]},"check":[{"id":"c1","level":"تطبيق","stem":"$\\begin{vmatrix} 0 & 6 \\\\ 4 & -11 \\end{vmatrix}$ يساوي:","options":["$-24$","$24$","$-44$","$-11$"],"correct":0,"explanation":"$0 - 24 = -24$","why":["","عكست الطرح.","ضربت القطر الآخر خطأ.","أخطأت."]},{"id":"c2","level":"تذكر","stem":"$\\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix}$ يساوي:","options":["$ad - bc$","$ab - cd$","$ad + bc$","$ac - bd$"],"correct":0,"explanation":"القطر الرئيس ناقص الآخر.","why":["","ليس صفًا في صف.","طرح لا جمع.","ليس عمودًا في عمود."]},{"id":"c3","level":"تطبيق","stem":"$\\begin{vmatrix} 4 & -1 \\\\ 2 & 10 \\end{vmatrix}$ يساوي:","options":["$42$","$38$","$-42$","$40$"],"correct":0,"explanation":"$40 - (-2) = 42$","why":["","نسيت أن طرح السالب جمع.","عكست.","أهملت الحد الثاني."]}],"tahsili":{"count":5},"card":{"idea":"$\\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix} = ad - bc$، و$3 \\times 3$ بالفك مع الإشارات $+ - +$","method":"اضرب القطر الرئيس ثم اطرح حاصل ضرب الآخر، واكتب الإشارات بين قوسين.","when":"خطان رأسيان $| \\; |$ حول الأعداد، أو «قيمة المحددة».","mistake":"طرح عدد سالب دون قلبه جمعًا، أو نسيان الإشارة السالبة للحد الأوسط في $3 \\times 3$","links":["math.mat.det-area","math.mat.inverse"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.mat.inverse', '{"minutes":6,"warm":{"id":"warm","level":"تذكر","stem":"النظير الضربي للعدد $4$:","options":["$\\dfrac14$","$-4$","$1$","$0$"],"correct":0,"explanation":"$4 \\times \\dfrac14 = 1$","why":["","هذا الجمعي.","هذا المحايد.","لا نظير للصفر."]},"discover":{"blocks":["**مصفوفة الوحدة** $I = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}$، و$A$ و$B$ نظيرتان إذا $AB = BA = I$","**النظير الضربي** لـ $A = \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$:\n\n$A^{-1} = \\dfrac{1}{ad - bc}\\begin{bmatrix} d & -b \\\\ -c & a \\end{bmatrix}$\n\nبدّل عنصري القطر الرئيس، وغيّر إشارتي الآخرين، واقسم على المحددة."],"after":"إذا كانت $|A| = 0$ فليس لها نظير ضربي."},"cards":[{"title":"متى لا يوجد نظير؟","body":"$\\begin{bmatrix} 4 & 3 \\\\ 8 & x \\end{bmatrix}$: $4x - 24 = 0$، إذن $x = 6$"},{"title":"مثال","body":"$A = \\begin{bmatrix} 1 & 3 \\\\ 2 & 5 \\end{bmatrix}$: $|A| = 5 - 6 = -1$\n\n$A^{-1} = -1\\begin{bmatrix} 5 & -3 \\\\ -2 & 1 \\end{bmatrix} = \\begin{bmatrix} -5 & 3 \\\\ 2 & -1 \\end{bmatrix}$"},{"title":"معادلة مصفوفية","body":"$\\begin{bmatrix} 3 & -4 \\\\ 5 & -1 \\end{bmatrix}\\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} 5 \\\\ 14 \\end{bmatrix}$ تعني $3x - 4y = 5$ و$5x - y = 14$، وحلها $(3, 1)$"}],"example":{"question":"أوجد النظير الضربي لـ $\\begin{bmatrix} 2 & -3 \\\\ 0 & 1 \\end{bmatrix}$","steps":[{"title":"المحددة","body":"$2(1) - (-3)(0) = 2$"},{"title":"التبديل","body":"$\\begin{bmatrix} 1 & 3 \\\\ 0 & 2 \\end{bmatrix}$"},{"title":"النظير","body":"$\\dfrac12\\begin{bmatrix} 1 & 3 \\\\ 0 & 2 \\end{bmatrix}$"}]},"check":[{"id":"c1","level":"فهم","stem":"لا يوجد نظير ضربي للمصفوفة إذا كانت:","options":["محددتها صفرًا","عناصرها سالبة","مربعة","محددتها سالبة"],"correct":0,"explanation":"نقسم على المحددة.","why":["","لا علاقة للإشارة.","النظير للمربعة أصلًا.","السالبة مقبولة."]},{"id":"c2","level":"تطبيق","stem":"قيمة $K$ التي تجعل $\\begin{bmatrix} K & -2 \\\\ 6 & 3 \\end{bmatrix}$ بلا نظير:","options":["$-4$","$4$","$-1$","$12$"],"correct":0,"explanation":"$3K + 12 = 0$","why":["","أخطأت في الإشارة.","قسمت خطأ.","خطأ."]},{"id":"c3","level":"تطبيق","stem":"النظير الضربي لـ $\\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}$:","options":["المصفوفة نفسها","$\\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}$","$\\begin{bmatrix} 0 & -1 \\\\ -1 & 0 \\end{bmatrix}$","لا يوجد"],"correct":0,"explanation":"$|A| = -1$ و$-1\\begin{bmatrix} 0 & -1 \\\\ -1 & 0 \\end{bmatrix} = A$","why":["","هذه I.","نسيت القسمة على المحددة.","المحددة ليست صفرًا."]}],"tahsili":{"count":5},"card":{"idea":"$A^{-1} = \\frac{1}{ad - bc}\\begin{bmatrix} d & -b \\\\ -c & a \\end{bmatrix}$، ولا نظير إذا $|A| = 0$","method":"احسب المحددة أولًا: إن كانت صفرًا فلا نظير، وإلا بدّل وغيّر الإشارات واقسم.","when":"«النظير الضربي»، «ليس لها نظير ضربي»، «حل المعادلة المصفوفية».","mistake":"تغيير إشارات القطر الرئيس بدل تبديلهما، أو نسيان القسمة على المحددة.","links":["math.mat.det","math.mat.multiply"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.mat.multiply', '{"minutes":6,"warm":{"id":"warm","level":"تطبيق","stem":"$2 \\times 3 + (-1) \\times 4$ يساوي:","options":["$2$","$10$","$-2$","$6$"],"correct":0,"explanation":"$6 - 4 = 2$","why":["","جمعت بدل الطرح.","أخطأت في الإشارة.","أهملت الحد الثاني."]},"discover":{"blocks":["**شرط الضرب** $AB$: عدد أعمدة $A$ = عدد صفوف $B$\n\n$(m \\times n)(n \\times p)$ يعطي $m \\times p$","**العنصر** في الصف $i$ والعمود $j$ من الناتج = (الصف $i$ من $A$) · (العمود $j$ من $B$): نضرب المتناظرين ونجمع."],"after":"الضرب ليس إبداليًا: $AB$ لا يساوي $BA$ غالبًا، وقد يكون أحدهما غير معرف."},"cards":[{"title":"صف في مصفوفة","body":"$\\begin{bmatrix} 4 & 0 & -2 \\end{bmatrix}\\begin{bmatrix} 2 & -1 \\\\ -3 & 0 \\\\ 0 & 4 \\end{bmatrix}$\n\nالأول: $8 + 0 + 0 = 8$، الثاني: $-4 + 0 - 8 = -12$\n\nالناتج $\\begin{bmatrix} 8 & -12 \\end{bmatrix}$"},{"title":"رتبة الناتج","body":"$P$ رتبتها $6 \\times 4$ و$Q$ رتبتها $4 \\times 2$: $PQ$ رتبتها $6 \\times 2$"}],"example":{"question":"$A = \\begin{bmatrix} 2 & -1 \\\\ 1 & 2 \\end{bmatrix}$. أوجد $A \\cdot A$","steps":[{"title":"الصف الأول","body":"$2(2) + (-1)(1) = 3$ و$2(-1) + (-1)(2) = -4$"},{"title":"الصف الثاني","body":"$1(2) + 2(1) = 4$ و$1(-1) + 2(2) = 3$"},{"title":"الناتج","body":"$\\begin{bmatrix} 3 & -4 \\\\ 4 & 3 \\end{bmatrix}$"}]},"check":[{"id":"c1","level":"تذكر","stem":"يُعرف الضرب $AB$ إذا كان:","options":["عدد أعمدة $A$ = عدد صفوف $B$","عدد صفوف $A$ = عدد صفوف $B$","الرتبتان متساويتين","المصفوفتان مربعتين"],"correct":0,"explanation":"الأعمدة الداخلية تتطابق.","why":["","ليس هذا الشرط.","هذا شرط الجمع.","لا يلزم."]},{"id":"c2","level":"تطبيق","stem":"$\\begin{bmatrix} 1 & 2 \\end{bmatrix}\\begin{bmatrix} 2 & 1 \\\\ -1 & 1 \\end{bmatrix}$ يساوي:","options":["$\\begin{bmatrix} 0 & 3 \\end{bmatrix}$","$\\begin{bmatrix} 2 & 2 \\end{bmatrix}$","$\\begin{bmatrix} 4 & 3 \\end{bmatrix}$","غير معرف"],"correct":0,"explanation":"$2 - 2 = 0$ و$1 + 2 = 3$","why":["","ضربت عنصرًا بعنصر.","أخطأت في الإشارة.","$1 \\times 2$ في $2 \\times 2$ معرف."]},{"id":"c3","level":"فهم","stem":"$A$ رتبتها $3 \\times 2$ و$B$ رتبتها $2 \\times 4$. رتبة $AB$:","options":["$3 \\times 4$","$2 \\times 2$","$4 \\times 3$","غير معرف"],"correct":0,"explanation":"الخارجيان.","why":["","هذان الداخليان.","عكست.","الشرط متحقق."]}],"tahsili":{"count":4},"card":{"idea":"$(m \\times n)(n \\times p) = m \\times p$، والعنصر = صف × عمود ثم جمع.","method":"تحقق من تطابق الداخليين، ثم احسب كل عنصر بضرب صف في عمود وجمع النواتج.","when":"«ناتج ضرب المصفوفتين»، «$A \\cdot A$»، «رتبة الناتج».","mistake":"ضرب العناصر المتناظرة مباشرة كما في الجمع، أو افتراض أن الضرب إبدالي.","links":["math.mat.add-scalar","math.mat.inverse"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.poly.degree', '{"minutes":4,"warm":{"id":"warm","level":"تذكر","stem":"$x^3 \\cdot x^2$ يساوي:","options":["$x^5$","$x^6$","$2x^5$","$x$"],"correct":0,"explanation":"نجمع الأسس.","why":["","ضربت الأسس.","لا يتضاعف المعامل.","طرحت."]},"discover":{"blocks":["**درجة وحيدة الحد** مجموع أسس متغيراتها: درجة $7n^3m^2$ هي $5$، ودرجة $3nm^4$ هي $5$ أيضًا.","**درجة كثيرة الحدود** أكبر درجة لحدودها، و**المعامل الرئيس** معامل الحد الأعلى درجة.\n\n$x - 3x^2 - 2x^4$: الدرجة $4$ والمعامل الرئيس $-2$"],"after":"درجة حاصل الضرب = مجموع الدرجات: $(x + 2)^3 (x^2 - 2)^2$ درجتها $3 + 4 = 7$"},"cards":[{"title":"الدرجة الثالثة","body":"$1 + x + x^3$ من الدرجة الثالثة، أما $x^2 + 3x$ فمن الثانية."},{"title":"الإشارة جزء من المعامل","body":"في $5 - x^3$ المعامل الرئيس $-1$ لا $1$"}],"example":{"question":"أوجد درجة $(2x^3 + 1)(x^2 - 5)^2$ ومعاملها الرئيس.","steps":[{"title":"الدرجة","body":"$3 + 2 \\times 2 = 7$"},{"title":"الحد الرئيس","body":"$2x^3 \\times (x^2)^2 = 2x^7$"},{"title":"النتيجة","body":"الدرجة $7$ والمعامل الرئيس $2$"}]},"check":[{"id":"c1","level":"تذكر","stem":"درجة كثيرة الحدود $4x^2 - 7x^5 + 1$:","options":["$5$","$2$","$7$","$-7$"],"correct":0,"explanation":"أكبر أس.","why":["","هذا أول أس.","هذا مجموع أسين.","هذا المعامل الرئيس."]},{"id":"c2","level":"فهم","stem":"المعامل الرئيس لـ $x - 3x^2 - 2x^4$:","options":["$-2$","$1$","$-3$","$4$"],"correct":0,"explanation":"معامل الحد الأعلى درجة.","why":["","هذا معامل أول حد مكتوب.","معامل x².","هذه الدرجة."]},{"id":"c3","level":"تطبيق","stem":"أي وحيدة حد درجتها تساوي درجة $7n^3m^2$؟","options":["$3nm^4$","$7n^3$","$n^2m^2$","$5n^6m^2$"],"correct":0,"explanation":"$1 + 4 = 5$","why":["","درجتها 3.","درجتها 4.","درجتها 8."]}],"tahsili":{"count":4},"card":{"idea":"الدرجة أكبر مجموع أسس في حد، والمعامل الرئيس معامل ذلك الحد، ودرجة الضرب مجموع الدرجات.","method":"رتّب الحدود تنازليًا، ولحاصل الضرب اجمع درجات العوامل (مع ضربها في أسها).","when":"«درجة كثيرة الحدود»، «المعامل الرئيس».","mistake":"أخذ معامل أول حد مكتوب، أو نسيان أن درجة $(x^2 - 2)^2$ هي $4$","links":["math.poly.operations","math.poly.graphs"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.poly.division', '{"minutes":6,"warm":{"id":"warm","level":"تطبيق","stem":"$x - 2 = 0$ عندما $x$ يساوي:","options":["$2$","$-2$","$0$","$1$"],"correct":0,"explanation":"نقل الحد.","why":["","عكست الإشارة.","ليس صفرًا.","خطأ."]},"discover":{"blocks":["**القسمة التركيبية** على $x - r$:\n\n- اكتب معاملات المقسوم مرتبة (صفر لكل حد ناقص)\n- أنزل الأول، اضربه في $r$ واجمعه مع التالي، وكرر\n- الأخير هو الباقي، وما قبله معاملات الناتج (درجته أقل بواحد)","للقسمة على $x + 2$ نستعمل $r = -2$"],"after":"وإذا كان الباقي صفرًا فالمقسوم عليه عامل."},"cards":[{"title":"مثال","body":"$(2x^3 - 9x^2 + 13x - 6) \\div (x - 2)$ مع $r = 2$:\n\nالمعاملات $2, -9, 13, -6$ تعطي $2, -5, 3$ والباقي $0$\n\nالناتج $2x^2 - 5x + 3$"},{"title":"طول من مساحة","body":"مستطيل مساحته $3x^2 + 2x - 8$ وعرضه $x + 2$:\n\n$3x^2 + 2x - 8 = (x + 2)(3x - 4)$، فالطول $3x - 4$"}],"example":{"question":"أوجد $(x^4 + 2x^3 - 2x^2 - 3x + 2) \\div (x + 2)$","steps":[{"title":"الإعداد","body":"$r = -2$ والمعاملات $1, 2, -2, -3, 2$"},{"title":"الحساب","body":"$1$، ثم $2 - 2 = 0$، ثم $-2 + 0 = -2$، ثم $-3 + 4 = 1$، ثم $2 - 2 = 0$"},{"title":"الناتج","body":"$x^3 + 0x^2 - 2x + 1 = x^3 - 2x + 1$ والباقي $0$"}]},"check":[{"id":"c1","level":"تذكر","stem":"عند القسمة التركيبية على $x + 3$ نستعمل:","options":["$-3$","$3$","$\\dfrac13$","$0$"],"correct":0,"explanation":"$x + 3 = x - (-3)$","why":["","عكست.","ليس مقلوبًا.","خطأ."]},{"id":"c2","level":"تطبيق","stem":"$(x^3 + 2x^2 - 5x - 6) \\div (x - 2)$:","options":["$x^2 + 4x + 3$","$x^2 + 4x - 3$","$x^2 - 4x + 3$","$x^2 + 2x + 3$"],"correct":0,"explanation":"$1$، $2 + 2 = 4$، $-5 + 8 = 3$، $-6 + 6 = 0$","why":["","خطأ في الإشارة.","استعملت r = −2.","لم تضرب في r."]},{"id":"c3","level":"فهم","stem":"درجة ناتج قسمة كثيرة حدود من الدرجة الرابعة على $x - r$:","options":["$3$","$4$","$5$","$1$"],"correct":0,"explanation":"تنقص واحدًا.","why":["","القسمة تنقص الدرجة.","لا تزيد.","ليس كذلك."]}],"tahsili":{"count":5},"card":{"idea":"القسمة التركيبية على $x - r$: أنزل، اضرب في $r$، اجمع، كرر؛ والأخير الباقي.","method":"رتب المعاملات واكتب صفرًا للحد الناقص، واستعمل $r$ بإشارة معاكسة لما في القوس.","when":"«ناتج القسمة على $x - 2$»، «طول مستطيل مساحته…».","mistake":"نسيان المعامل الصفري لحد ناقص، أو استعمال $r = 2$ للقسمة على $x + 2$","links":["math.poly.remainder-factor","math.poly.operations"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.poly.factor', '{"minutes":6,"warm":{"id":"warm","level":"تطبيق","stem":"$(x - 3)(x + 3)$ يساوي:","options":["$x^2 - 9$","$x^2 + 9$","$x^2 - 6x - 9$","$x^2 - 3$"],"correct":0,"explanation":"فرق بين مربعين.","why":["","الإشارة سالبة.","لا حد أوسط.","ربّع 3."]},"discover":{"blocks":["**خطوات التحليل**:\n\n- أخرج العامل المشترك الأكبر: $y^3 - y^2 - 2y = y(y^2 - y - 2)$\n- الفرق بين مربعين: $a^2 - b^2 = (a - b)(a + b)$\n- الثلاثي: $x^2 + bx + c = (x + m)(x + n)$ حيث $m + n = b$ و$mn = c$","**المتطابقة تختصر الحساب**: $x^2 - y^2 = 24$ و$x + y = 8$\n\n$(x - y) \\times 8 = 24$، إذن $x - y = 3$"],"after":"كثيرة الحدود الأولية لا تُحلل بمعاملات صحيحة، مثل $3x - 7$ و$x^2 + 1$"},"cards":[{"title":"فرق مربعين مكرر","body":"$2x^8 - 32y^8 = 2(x^8 - 16y^8) = 2(x^4 - 4y^4)(x^4 + 4y^4)$"},{"title":"مربع الفرق","body":"$x - \\dfrac1x = 2$، فبالتربيع $x^2 - 2 + \\dfrac1{x^2} = 4$، إذن $x^2 + \\dfrac1{x^2} = 6$"},{"title":"مجموع مكعبين","body":"$a^3 + b^3 = (a + b)(a^2 - ab + b^2)$ و$a^3 - b^3 = (a - b)(a^2 + ab + b^2)$"}],"example":{"question":"إذا كان $x + y = 8$ و$x^2 - y^2 = 16$ فأوجد $x^2 + y^2$","steps":[{"title":"الفرق","body":"$x - y = \\dfrac{16}{8} = 2$"},{"title":"العددان","body":"$x = 5$ و$y = 3$"},{"title":"المطلوب","body":"$25 + 9 = 34$"}]},"check":[{"id":"c1","level":"تطبيق","stem":"العامل المشترك في $y^3 - y^2 - 2y$:","options":["$y$","$y^2$","$y - 2$","$2y$"],"correct":0,"explanation":"y في كل الحدود بأصغر أس 1.","why":["","الحد الأخير فيه y فقط.","ليس مشتركًا.","2 ليس في الكل."]},{"id":"c2","level":"تطبيق","stem":"تحليل $x^2 - 4x - 5$:","options":["$(x - 5)(x + 1)$","$(x + 5)(x - 1)$","$(x - 5)(x - 1)$","$(x - 4)(x - 1)$"],"correct":0,"explanation":"$-5 + 1 = -4$ و$-5 \\times 1 = -5$","why":["","المجموع +4.","الضرب +5.","الضرب +4."]},{"id":"c3","level":"فهم","stem":"أي كثيرات الحدود أولية؟","options":["$3x - 7$","$x^2 - 9$","$2x + 4$","$x^2 + 5x + 6$"],"correct":0,"explanation":"لا عامل مشترك ولا تُحلل.","why":["","فرق مربعين.","عامل مشترك 2.","$(x + 2)(x + 3)$"]}],"tahsili":{"count":5},"card":{"idea":"عامل مشترك أولًا، ثم $a^2 - b^2$، ثم الثلاثي بعددين مجموعهما $b$ وضربهما $c$","method":"إذا أُعطي $x^2 - y^2$ و$x + y$ فاقسم لتحصل على $x - y$ مباشرة.","when":"«حلل»، «العامل المشترك»، «أولية»، أو معطى بدلالة $x + y$ و$x^2 - y^2$","mistake":"نسيان إخراج العامل المشترك أولًا، أو كتابة $a^2 + b^2 = (a + b)^2$","links":["math.poly.operations","math.poly.roots"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.poly.graphs', '{"minutes":6,"warm":{"id":"warm","level":"فهم","stem":"تقاطع المنحنى مع المحور $x$ يكون عندما:","options":["$y = 0$","$x = 0$","$y = x$","$y = 1$"],"correct":0,"explanation":"النقاط على المحور x إحداثيها y صفر.","why":["","هذا المحور y.","ليس كذلك.","خطأ."]},"discover":{"blocks":["**الأصفار الحقيقية** للدالة هي الإحداثيات $x$ لنقاط تقاطع منحناها مع المحور $x$، وعددها لا يزيد على الدرجة.","**يقطع أم يمس؟**\n\n- يقطع المحور: صفر بسيط\n- يمسه ويرتد: صفر مكرر مرتين"],"after":"إذا تغيرت إشارة $f(x)$ بين $a$ و$b$ فبينهما صفر."},"cards":[{"title":"سلوك الطرفين","body":"الدرجة الزوجية: الطرفان في الاتجاه نفسه.\n\nالدرجة الفردية: الطرفان متعاكسان."},{"title":"أصفار سالبة","body":"عُدّ نقاط التقاطع على يسار المحور $y$ فقط."},{"title":"قراءة الرسم","body":"في الرسم: $f(x) = (x + 2)(x - 1)^2$ يقطع عند $-2$ ويمس ويرتد عند $1$","images":[{"src":"qimg/fd/math/poly-zeros.svg","alt":"منحنى الدالة f(x) = (x + 2)(x − 1)² يقطع المحور x عند −2 ويمسه ويرتد عند 1"}]}],"example":{"question":"منحنى يقطع المحور $x$ عند $-3$ و$-1$ و$2$ ويمسه عند $4$. كم صفرًا حقيقيًا له وما أقل درجة ممكنة؟","steps":[{"title":"الأصفار المختلفة","body":"$-3, -1, 2, 4$: أربعة أصفار مختلفة"},{"title":"التكرار","body":"$4$ مكرر مرتين"},{"title":"الدرجة","body":"$1 + 1 + 1 + 2 = 5$ على الأقل"}]},"check":[{"id":"c1","level":"تذكر","stem":"الأصفار الحقيقية للدالة تُقرأ من الرسم عند:","options":["تقاطع المنحنى مع المحور $x$","تقاطعه مع المحور $y$","أعلى نقطة","أدنى نقطة"],"correct":0,"explanation":"حيث $f(x) = 0$","why":["","هذا المقطع y.","هذه قيمة عظمى.","هذه قيمة صغرى."]},{"id":"c2","level":"فهم","stem":"المنحنى يمس المحور $x$ ويرتد عند صفر. هذا الصفر:","options":["مكرر مرتين","بسيط","تخيلي","غير موجود"],"correct":0,"explanation":"التكرار الزوجي لا يغيّر الإشارة.","why":["","البسيط يقطع.","هو حقيقي.","موجود."]},{"id":"c3","level":"تطبيق","stem":"$f(1) = -2$ و$f(3) = 5$. أين يوجد صفر مؤكد؟","options":["بين $1$ و$3$","عند $1$","أكبر من $3$","لا يوجد"],"correct":0,"explanation":"تغيرت الإشارة.","why":["","قيمتها −2 لا صفر.","لا دليل.","تغير الإشارة يضمنه."]}],"tahsili":{"count":5},"card":{"idea":"الأصفار = تقاطع المنحنى مع المحور $x$؛ القطع صفر بسيط والمس صفر مكرر.","method":"عُدّ نقاط التقاطع والمس على المحور $x$ في الرسم، أو ابحث عن تغير الإشارة بين قيمتين.","when":"«عدد الأصفار الحقيقية من الشكل»، «صفر في الفترة».","mistake":"عد تقاطع المحور $y$ صفرًا، أو اعتبار نقطة المس صفرين مختلفين.","links":["math.poly.roots","math.poly.degree"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.poly.operations', '{"minutes":6,"warm":{"id":"warm","level":"تطبيق","stem":"$-2a + 5a$ يساوي:","options":["$3a$","$-7a$","$7a$","$-3a$"],"correct":0,"explanation":"حدان متشابهان.","why":["","أخطأت في الإشارة.","أهملت الإشارة.","عكست."]},"discover":{"blocks":["**الجمع والطرح**: اجمع الحدود المتشابهة، ومع الطرح غيّر إشارة **كل** حدود المطروح:\n\n$(-4x^2 + 2x + 3) - 3(2x^2 - 5x + 1) = -10x^2 + 17x$","**الضرب** بالتوزيع: كل حد في كل حد\n\n$(3x - 5)(x + 1) = 3x^2 + 3x - 5x - 5 = 3x^2 - 2x - 5$"],"after":"**قوانين الأسس**: $a^m a^n = a^{m+n}$، و$\\dfrac{a^m}{a^n} = a^{m-n}$، و$a^{-n} = \\dfrac{1}{a^n}$"},"cards":[{"title":"قسمة وحيدات حد","body":"$\\dfrac{2a^6}{3b^4} \\times \\dfrac{12b^2}{8a^3} = \\dfrac{24a^6b^2}{24a^3b^4} = \\dfrac{a^3}{b^2}$"},{"title":"أس سالب","body":"$y^{-1}(y^3 + y) = y^2 + y^0 = y^2 + 1$"},{"title":"التعبير بدلالة","body":"$h = 2m + 3n$ و$z = \\dfrac13(24m + 36n) = 8m + 12n = 4h$"}],"example":{"question":"بسّط $\\dfrac{4x^2y^2}{5xy^2} \\div \\dfrac{2y}{10xy}$","steps":[{"title":"الأول","body":"$\\dfrac{4x^2y^2}{5xy^2} = \\dfrac{4x}{5}$"},{"title":"الثاني","body":"$\\dfrac{2y}{10xy} = \\dfrac{1}{5x}$"},{"title":"القسمة","body":"$\\dfrac{4x}{5} \\times 5x = 4x^2$"}]},"check":[{"id":"c1","level":"تطبيق","stem":"$(-x^2 + 3x + 4) + (x^2 - x)$:","options":["$2x + 4$","$2x^2 + 2x + 4$","$4x + 4$","$-2x^2 + 2x + 4$"],"correct":0,"explanation":"$x^2$ تختفي و$3x - x = 2x$","why":["","جمعت إشارتين مختلفتين خطأ.","أخطأت في إشارة x.","خطأ."]},{"id":"c2","level":"تطبيق","stem":"$x(x + 2)(x - 2)$ يكافئ:","options":["$x^3 - 4x$","$x^3 + 4x$","$x^2 - 4$","$x^3 - 4$"],"correct":0,"explanation":"$x(x^2 - 4)$","why":["","الإشارة سالبة.","نسيت x.","لم توزع x على 4."]},{"id":"c3","level":"تذكر","stem":"$a^{-n}$ يساوي:","options":["$\\dfrac{1}{a^n}$","$-a^n$","$a^{\\frac1n}$","$-\\dfrac1a$"],"correct":0,"explanation":"الأس السالب مقلوب.","why":["","ليس إشارة سالبة.","هذا جذر.","ليس كذلك."]}],"tahsili":{"count":5},"card":{"idea":"اجمع المتشابهة، ووزّع الضرب على كل الحدود، واجمع الأسس في الضرب واطرحها في القسمة.","method":"فك الأقواس مع الإشارة، ثم رتب الحدود حسب الأس واجمع المتشابه.","when":"«أبسط صورة»، «أي التالي يكافئ».","mistake":"عدم توزيع الإشارة السالبة على كل حدود المطروح، أو ضرب الأسس بدل جمعها.","links":["math.poly.degree","math.poly.factor"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.poly.remainder-factor', '{"minutes":6,"warm":{"id":"warm","level":"تطبيق","stem":"$f(x) = x^2 - 5x + 7$، ما $f(4)$؟","options":["$3$","$-3$","$43$","$7$"],"correct":0,"explanation":"$16 - 20 + 7 = 3$","why":["","خطأ في الإشارة.","جمعت 20.","هذا الثابت."]},"discover":{"blocks":["**نظرية الباقي**: باقي قسمة $f(x)$ على $x - r$ يساوي $f(r)$\n\nباقي $x^3 - 7x + 5$ على $x + 3$: $f(-3) = -27 + 21 + 5 = -1$","**نظرية العوامل**: $x - r$ عامل لـ $f(x)$ إذا وفقط إذا $f(r) = 0$"],"after":"فلا حاجة لإجراء القسمة كاملة: التعويض يكفي."},"cards":[{"title":"اختبار عامل","body":"$f(x) = x^3 + 2x^2 + 4x + 8$: $f(-2) = -8 + 8 - 8 + 8 = 0$، إذن $x + 2$ عامل."},{"title":"مجهول من الباقي","body":"باقي $x^3 + kx + 3$ على $x + 2$ يساوي $1$:\n\n$-8 - 2k + 3 = 1$، إذن $k = -3$"},{"title":"مجهول من العامل","body":"$x - 2$ عامل لـ $x^3 - kx^2 + kx + 4$:\n\n$8 - 4k + 2k + 4 = 0$، إذن $k = 6$"}],"example":{"question":"أوجد باقي قسمة $f(x) = 3x^6 - 2x^5 + 4x^3 + x^2 - 1$ على $x - 1$","steps":[{"title":"القيمة","body":"$r = 1$"},{"title":"التعويض","body":"$3 - 2 + 4 + 1 - 1$"},{"title":"الباقي","body":"$5$"}]},"check":[{"id":"c1","level":"تذكر","stem":"باقي قسمة $f(x)$ على $x - r$ يساوي:","options":["$f(r)$","$f(-r)$","$f(0)$","$r$"],"correct":0,"explanation":"نظرية الباقي.","why":["","هذا للقسمة على x + r.","هذا الثابت.","ليس كذلك."]},{"id":"c2","level":"تطبيق","stem":"باقي $3x^3 - 22x^2 + 44x - 36$ على $x - 2$:","options":["$-12$","$12$","$0$","$-36$"],"correct":0,"explanation":"$24 - 88 + 88 - 36 = -12$","why":["","أخطأت في الإشارة.","ليس عاملًا.","هذا f(0)."]},{"id":"c3","level":"تطبيق","stem":"أي التالي ليس عاملًا لـ $x^3 + 3x^2 + 2x$؟","options":["$x - 1$","$x$","$x + 1$","$x + 2$"],"correct":0,"explanation":"$x(x + 1)(x + 2)$، و$f(1) = 6 \\ne 0$","why":["","عامل مشترك.","$f(-1) = 0$","$f(-2) = 0$"]}],"tahsili":{"count":5},"card":{"idea":"الباقي $= f(r)$، و$x - r$ عامل $\\iff f(r) = 0$","method":"عوّض صفر المقسوم عليه ($x + 3$ يعني $-3$) في الدالة.","when":"«باقي القسمة»، «أي مما يلي عامل»، «إذا كان … عاملًا فأوجد k».","mistake":"تعويض $3$ بدل $-3$ للقسمة على $x + 3$","links":["math.poly.division","math.poly.roots"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.poly.roots', '{"minutes":6,"warm":{"id":"warm","level":"تطبيق","stem":"حلول $x^2 = -16$:","options":["$\\pm 4i$","$\\pm 4$","$4i$","لا حلول"],"correct":0,"explanation":"$\\sqrt{-16} = 4i$","why":["","لا جذر حقيقي.","يوجد ±.","توجد في المركبة."]},"discover":{"blocks":["**النظرية الأساسية في الجبر**: لكثيرة الحدود من الدرجة $n$ عدد $n$ من الجذور المركبة (مع التكرار).\n\n$3x^4 + 2x^3 - 5x + 1$ لها $4$ جذور مركبة","**الجذور التخيلية تأتي أزواجًا** مترافقة: $a + bi$ و$a - bi$\n\nعدد الحقيقية = $n$ − عدد التخيلية"],"after":"والعدد الحقيقي عدد مركب جزؤه التخيلي صفر، فالجذور «المركبة» تشمل الحقيقية."},"cards":[{"title":"تحليل وعد","body":"$x^4 - 16 = (x^2 - 4)(x^2 + 4)$:\n\nحقيقيان $\\pm 2$ وتخيليان $\\pm 2i$"},{"title":"أقل درجة","body":"من أصفارها $1 + 2i$ و$-1$: فمن أصفارها أيضًا $1 - 2i$، فأقل درجة $3$"},{"title":"أصفار من التحليل","body":"$x^5 - 625x = x(x^2 - 25)(x^2 + 25)$:\n\n$0, \\pm 5, \\pm 5i$"}],"example":{"question":"كم صفرًا حقيقيًا وكم تخيليًا للدالة $x^3 + 5x - 128$؟","steps":[{"title":"العدد الكلي","body":"الدرجة $3$، فلها $3$ أصفار"},{"title":"الحقيقي","body":"الدالة متزايدة دائمًا ($x^3$ و$5x$ يزيدان معًا)، فتقطع المحور مرة واحدة"},{"title":"النتيجة","body":"صفر حقيقي واحد وصفران تخيليان"}]},"check":[{"id":"c1","level":"تذكر","stem":"عدد الجذور المركبة لـ $3x^5 + 2x^3 - 5x + 1$:","options":["$5$","$3$","$4$","$1$"],"correct":0,"explanation":"يساوي الدرجة.","why":["","ليست الدرجة.","خطأ.","ليس كذلك."]},{"id":"c2","level":"فهم","stem":"إذا كان $2 + i$ صفرًا لكثيرة حدود معاملاتها حقيقية فإن صفرًا آخر هو:","options":["$2 - i$","$-2 + i$","$-2 - i$","$i$"],"correct":0,"explanation":"المرافق.","why":["","غيرت الحقيقي.","غيرت الاثنين.","ليس كذلك."]},{"id":"c3","level":"تطبيق","stem":"عدد الأصفار التخيلية لـ $x^4 - 8$:","options":["$2$","$4$","$0$","$1$"],"correct":0,"explanation":"$(x^2 - \\sqrt8)(x^2 + \\sqrt8)$: الأول حقيقيان والثاني تخيليان","why":["","هذا الكلي.","يوجد تخيلي.","التخيلية أزواج."]}],"tahsili":{"count":5},"card":{"idea":"الدرجة $n$ تعني $n$ جذرًا مركبًا، والتخيلية أزواج مترافقة.","method":"حلل إلى عوامل تربيعية، فالفرق بين مربعين يعطي حقيقية، و$x^2 + a$ يعطي تخيلية.","when":"«عدد الجذور المركبة»، «عدد الأصفار الحقيقية/التخيلية»، «أقل درجة».","mistake":"نسيان المرافق، أو عد الجذور المركبة أقل من الدرجة.","links":["math.poly.factor","math.poly.graphs"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.prob.basic', '{"minutes":5,"warm":{"id":"warm","level":"تطبيق","stem":"عند رمي مكعب مرقم، احتمال ظهور $6$:","options":["$\\dfrac16$","$\\dfrac56$","$6$","$\\dfrac12$"],"correct":0,"explanation":"ناتج واحد من ستة.","why":["","هذا عدم ظهوره.","الاحتمال ≤ 1.","خطأ."]},"discover":{"blocks":["**الاحتمال**: $P(A)$ = عدد النواتج المرغوبة ÷ عدد عناصر فضاء العينة، وهو بين $0$ و$1$","**المتممة** $A''$: عدم وقوع $A$، و$P(A'') = 1 - P(A)$\n\nتفوق بنسبة $83\\%$، فعدم التفوق $17\\%$"],"after":"مجموع احتمالات كل النواتج الممكنة $1$"},"cards":[{"title":"مكعبان","body":"مجموعهما $8$: $(2, 6), (3, 5), (4, 4), (5, 3), (6, 2)$\n\n$P = \\dfrac{5}{36}$"},{"title":"ليست صفراء","body":"$150$ كرة منها $28$ صفراء:\n\n$P = \\dfrac{122}{150} = \\dfrac{61}{75}$"},{"title":"من علاقة","body":"$P(A) = \\dfrac12 P(B)$ و$P(B) = 2P(C)$: إذا $P(C) = c$ فالمجموع $c + 2c + c = 1$، و$P(B) = \\dfrac12$"}],"example":{"question":"صندوق فيه $5$ حمراء و$4$ بيضاء و$3$ خضراء. ما احتمال سحب كرة ليست حمراء ولا بيضاء؟","steps":[{"title":"الكلي","body":"$5 + 4 + 3 = 12$"},{"title":"المرغوب","body":"الخضراء $3$"},{"title":"الاحتمال","body":"$\\dfrac{3}{12} = \\dfrac14$"}]},"check":[{"id":"c1","level":"تذكر","stem":"$P(A'')$ يساوي:","options":["$1 - P(A)$","$P(A)$","$\\dfrac{1}{P(A)}$","$-P(A)$"],"correct":0,"explanation":"المتممة.","why":["","هذا A نفسها.","ليس مقلوبًا.","لا احتمال سالب."]},{"id":"c2","level":"تطبيق","stem":"إذا $P(A) = 0.3$ فإن $P(A'')$:","options":["$0.7$","$0.3$","$1.3$","$-0.3$"],"correct":0,"explanation":"$1 - 0.3$","why":["","هذا A.","جمعت.","لا سالب."]},{"id":"c3","level":"تطبيق","stem":"مكعبان، احتمال أن يكون مجموعهما $3$:","options":["$\\dfrac{2}{36}$","$\\dfrac{1}{36}$","$\\dfrac{3}{36}$","$\\dfrac16$"],"correct":0,"explanation":"$(1, 2)$ و$(2, 1)$","why":["","نسيت أحد الترتيبين.","خطأ.","خطأ."]}],"tahsili":{"count":5},"card":{"idea":"$P(A)$ = المرغوب ÷ الكلي، و$P(A'') = 1 - P(A)$","method":"عُدّ عناصر الفضاء كاملًا، ثم المرغوب (أو المتمم إن كان أسهل).","when":"«احتمال»، «احتمال عدم»، «ليست».","mistake":"نسيان ترتيب النواتج في المكعبين ($(1, 2)$ غير $(2, 1)$).","links":["math.prob.counting","math.prob.exclusive"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.prob.combinations', '{"minutes":5,"warm":{"id":"warm","level":"فهم","stem":"اختيار لجنة من 3 طلاب، هل يهم ترتيبهم؟","options":["لا","نعم","أحيانًا","حسب العدد"],"correct":0,"explanation":"اللجنة نفسها بأي ترتيب.","why":["","لا مناصب مختلفة.","لا.","لا."]},"discover":{"blocks":["**التوافيق** (الترتيب غير مهم): ${}_nC_r = \\dfrac{n!}{r!(n - r)!}$\n\n${}_6C_2 = \\dfrac{6 \\times 5}{2} = 15$","**خاصية**: ${}_nC_r = {}_nC_{n-r}$، فإذا ${}_nC_a = {}_nC_b$ و$a \\ne b$ فإن $a + b = n$"],"after":"${}_{2n}C_7 = {}_{2n}C_5$، إذن $2n = 12$ و$n = 6$، و${}_6C_5 = 6$"},"cards":[{"title":"احتمال بالتوافيق","body":"اختيار طالبين من $20$: ${}_{20}C_2 = 190$ طريقة\n\nاحتمال أن يكونا شخصين محددين $\\dfrac{1}{190}$"},{"title":"سحب معًا","body":"$3$ حمراء و$2$ بيضاء، سحب كرتين معًا:\n\n$P$ (حمراوين) $= \\dfrac{{}_3C_2}{{}_5C_2} = \\dfrac{3}{10}$"}],"example":{"question":"حقيبة فيها $3$ أقلام حمراء و$4$ زرقاء، سُحب قلمان عشوائيًا. ما احتمال أن يكونا زرقاوين؟","steps":[{"title":"الكلي","body":"${}_7C_2 = 21$"},{"title":"المرغوب","body":"${}_4C_2 = 6$"},{"title":"الاحتمال","body":"$\\dfrac{6}{21} = \\dfrac27$"}]},"check":[{"id":"c1","level":"تطبيق","stem":"${}_6C_2$:","options":["$15$","$30$","$12$","$720$"],"correct":0,"explanation":"$\\dfrac{30}{2}$","why":["","هذا التباديل.","خطأ.","هذا 6!."]},{"id":"c2","level":"فهم","stem":"${}_{10}C_3$ يساوي:","options":["${}_{10}C_7$","${}_{10}C_3 \\times 2$","${}_{10}P_3$","${}_7C_3$"],"correct":0,"explanation":"${}_nC_r = {}_nC_{n-r}$","why":["","ليس ضعفه.","التباديل أكبر.","ليس كذلك."]},{"id":"c3","level":"تذكر","stem":"التوافيق تُستعمل عندما:","options":["لا يهم الترتيب","يهم الترتيب","العناصر متكررة","الحوادث متنافية"],"correct":0,"explanation":"تعريف.","why":["","هذه التباديل.","لا علاقة.","لا علاقة."]}],"tahsili":{"count":4},"card":{"idea":"${}_nC_r = \\frac{n!}{r!(n - r)!}$ عندما لا يهم الترتيب، و${}_nC_r = {}_nC_{n-r}$","method":"الاحتمال = توافيق المرغوب ÷ توافيق الكلي.","when":"«اختيار»، «لجنة»، «سحب معًا».","mistake":"استعمال التباديل لاختيار لا ترتيب فيه، فيتضاعف العدد.","links":["math.prob.permutations","math.prob.basic"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.prob.conditional', '{"minutes":6,"warm":{"id":"warm","level":"تطبيق","stem":"الأعداد الفردية الأصغر من $4$ في $\\{1, 2, 3, 4, 5, 6\\}$:","options":["$\\{1, 3\\}$","$\\{1, 3, 5\\}$","$\\{1, 2, 3\\}$","$\\{3\\}$"],"correct":0,"explanation":"فردية وأصغر من 4 معًا.","why":["","5 ليس أصغر من 4.","2 ليس فرديًا.","نسيت 1."]},"discover":{"blocks":["**الاحتمال المشروط**: $P(B \\mid A) = \\dfrac{P(A \\cap B)}{P(A)}$","**عمليًا**: الشرط يصغّر الفضاء إلى نواتج $A$ فقط، ثم عُدّ منها ما يحقق $B$\n\nزوجي علمًا أنه أصغر من $4$: الفضاء $\\{1, 2, 3\\}$ والمرغوب $\\{2\\}$، إذن $\\dfrac13$"],"after":"كلمة «علمًا أن» أو «إذا كان» تعني شرطًا."},"cards":[{"title":"سحب بشرط","body":"$4$ صفراء و$5$ حمراء، الأولى حمراء دون إرجاع:\n\nيبقى $4$ صفراء من $8$: $P = \\dfrac48 = \\dfrac12$"},{"title":"ليست زرقاء","body":"$35$ كرة منها $5$ صفراء و$8$ زرقاء، صفراء علمًا أنها ليست زرقاء:\n\nالفضاء $27$، فـ $P = \\dfrac{5}{27}$"},{"title":"مجموع مكعبين","body":"مجموعهما $9$: $(3, 6), (4, 5), (5, 4), (6, 3)$، ظهور $5$ في اثنين: $\\dfrac24 = \\dfrac12$"}],"example":{"question":"قرص مرقم من $1$ إلى $16$. ما احتمال عدد فردي علمًا أنه أكبر من $3$؟","steps":[{"title":"الفضاء الجديد","body":"$4, 5, \\dots, 16$: عددها $13$"},{"title":"المرغوب","body":"الفردية منها $5, 7, 9, 11, 13, 15$: عددها $6$"},{"title":"الاحتمال","body":"$\\dfrac{6}{13}$"}]},"check":[{"id":"c1","level":"تذكر","stem":"$P(B \\mid A)$ يساوي:","options":["$\\dfrac{P(A \\cap B)}{P(A)}$","$P(A) \\cdot P(B)$","$\\dfrac{P(A)}{P(B)}$","$P(A) + P(B)$"],"correct":0,"explanation":"قانون.","why":["","هذا للمستقلتين.","ليس كذلك.","هذا للمتنافيتين."]},{"id":"c2","level":"تطبيق","stem":"مكعب: عدد فردي علمًا أنه أصغر من $4$:","options":["$\\dfrac23$","$\\dfrac13$","$\\dfrac12$","$\\dfrac26$"],"correct":0,"explanation":"$\\{1, 2, 3\\}$ والفردي $\\{1, 3\\}$","why":["","هذا الزوجي.","لم تستعمل الشرط.","قسمت على 6."]},{"id":"c3","level":"تطبيق","stem":"$3$ بيضاء و$5$ سوداء و$7$ حمراء: بيضاء علمًا أنها ليست حمراء:","options":["$\\dfrac38$","$\\dfrac{3}{15}$","$\\dfrac37$","$\\dfrac58$"],"correct":0,"explanation":"الفضاء $3 + 5 = 8$","why":["","لم تستعمل الشرط.","قسمت على الحمراء.","هذه السوداء."]}],"tahsili":{"count":5},"card":{"idea":"$P(B \\mid A)$: الشرط يصغّر الفضاء إلى $A$","method":"اكتب الفضاء الجديد الذي يحقق الشرط، ثم عُدّ منه المرغوب.","when":"«علمًا أن»، «إذا كانت الأولى»، «بشرط».","mistake":"القسمة على الفضاء الأصلي كاملًا بدل الفضاء المشروط.","links":["math.prob.independent","math.prob.basic"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.prob.counting', '{"minutes":5,"warm":{"id":"warm","level":"تطبيق","stem":"عند إلقاء قطعة نقد مرة، عدد النواتج:","options":["$2$","$1$","$6$","$4$"],"correct":0,"explanation":"شعار أو كتابة.","why":["","يوجد ناتجان.","هذا للمكعب.","هذا لرميتين."]},"discover":{"blocks":["**فضاء العينة**: كل النواتج الممكنة، ويُمثل بقائمة أو جدول أو شجرة بيانية.","**مبدأ العد الأساسي**: إذا كان لاختيار $m$ طريقة ولاختيار تالٍ $n$ طريقة فللاثنين معًا $m \\times n$\n\nقطعة نقد ومكعب مرقم: $2 \\times 6 = 12$"],"after":"نضرب إذا اختير واحد من **كل** نوع، ونجمع إذا اختير نوع **واحد فقط** (أو)."},"cards":[{"title":"ضرب","body":"$3$ أنواع و$4$ ألوان و$2$ فئتين: $3 \\times 4 \\times 2 = 24$"},{"title":"مع الإرجاع ودونه","body":"سحب قلمين من $m$:\n\nمع الإرجاع $m \\times m = m^2$، ودونه $m(m - 1)$"},{"title":"لكل عنصر خيارات","body":"$4$ قطع نقدية مختلفة في $3$ جيوب: لكل قطعة $3$ خيارات، $3^4 = 81$"}],"example":{"question":"يختار شخص ثوبًا بـ $3$ ألوان، أو $4$ أشكال، أو طولين (يختار صفة واحدة فقط). كم خيارًا لديه؟","steps":[{"title":"نوع الاختيار","body":"كلمة «أو»: يختار من نوع واحد فقط"},{"title":"الجمع","body":"$3 + 4 + 2$"},{"title":"الناتج","body":"$9$ خيارات"}]},"check":[{"id":"c1","level":"تطبيق","stem":"عدد عناصر فضاء العينة لإلقاء قطعة نقد ومكعب مرقم معًا:","options":["$12$","$8$","$6$","$36$"],"correct":0,"explanation":"$2 \\times 6$","why":["","جمعت.","نسيت النقد.","هذا لمكعبين."]},{"id":"c2","level":"فهم","stem":"متى نضرب أعداد الخيارات في مبدأ العد؟","options":["عند الاختيار من كل نوع معًا","عند الاختيار من نوع واحد فقط","دائمًا","عند السحب دون إرجاع فقط"],"correct":0,"explanation":"«و» ضرب و«أو» جمع.","why":["","هذا جمع.","ليس دائمًا.","ليس الشرط."]},{"id":"c3","level":"تطبيق","stem":"سحب بطاقتين على التوالي مع الإرجاع من $5$ بطاقات. عدد النواتج:","options":["$25$","$20$","$10$","$5$"],"correct":0,"explanation":"$5 \\times 5$","why":["","هذا دون إرجاع.","جمعت.","سحبة واحدة."]}],"tahsili":{"count":5},"card":{"idea":"مبدأ العد: «و» $m \\times n$، و«أو» $m + n$","method":"حدد المراحل وعدد خيارات كل مرحلة، واضرب إن كانت كلها مطلوبة.","when":"«عدد عناصر فضاء العينة»، «كم خيارًا».","mistake":"الجمع بدل الضرب أو العكس، أو نسيان أن عدد الخيارات ينقص دون إرجاع.","links":["math.prob.basic","math.prob.permutations"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.prob.exclusive', '{"minutes":5,"warm":{"id":"warm","level":"فهم","stem":"عند رمي مكعب مرة، هل يمكن أن يظهر 2 و5 معًا؟","options":["لا","نعم","أحيانًا","إذا رمي مرتين"],"correct":0,"explanation":"وجه واحد فقط يظهر.","why":["","مستحيل في رمية.","لا.","السؤال عن رمية واحدة."]},"discover":{"blocks":["**متنافيتان**: يستحيل وقوعهما معًا، و$P(A \\cup B) = P(A) + P(B)$","**غير متنافيتين**: نطرح المشترك حتى لا يُعد مرتين\n\n$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$"],"after":"أقل من $3$ أو فردي: $\\{1, 2\\}$ و$\\{1, 3, 5\\}$ يشتركان في $1$\n\n$\\dfrac26 + \\dfrac36 - \\dfrac16 = \\dfrac46 = \\dfrac23$"},"cards":[{"title":"متنافيتان","body":"$P(A) = \\dfrac12$ و$P(B) = \\dfrac15$ متنافيتان: $P(A \\cup B) = \\dfrac{7}{10}$"},{"title":"يقبل القسمة على 2 أو 3","body":"$\\{2, 4, 6\\}$ و$\\{3, 6\\}$ يشتركان في $6$: $\\dfrac36 + \\dfrac26 - \\dfrac16 = \\dfrac23$"}],"example":{"question":"نردان: احتمال أن يكونا زوجيين أو مجموعهما $3$","steps":[{"title":"زوجيان","body":"$3 \\times 3 = 9$ نواتج"},{"title":"مجموعهما 3","body":"$(1, 2)$ و$(2, 1)$، ولا تشترك مع الأولى"},{"title":"الاحتمال","body":"$\\dfrac{9 + 2}{36} = \\dfrac{11}{36}$"}]},"check":[{"id":"c1","level":"تذكر","stem":"إذا كانت $A$ و$B$ متنافيتين فإن $P(A \\cup B)$:","options":["$P(A) + P(B)$","$P(A) \\cdot P(B)$","$P(A) + P(B) - P(A)P(B)$","$0$"],"correct":0,"explanation":"لا مشترك.","why":["","هذا للمستقلتين.","ليس كذلك.","هذا التقاطع."]},{"id":"c2","level":"تطبيق","stem":"متنافيتان: $P(A) = \\dfrac12$ و$P(B) = \\dfrac12$. ما $P(A \\cup B)$؟","options":["$1$","$\\dfrac14$","$\\dfrac12$","$0$"],"correct":0,"explanation":"$\\dfrac12 + \\dfrac12$","why":["","هذا الضرب.","خطأ.","هذا التقاطع."]},{"id":"c3","level":"فهم","stem":"عند حساب «أو» لحادثتين غير متنافيتين نطرح:","options":["$P(A \\cap B)$","$P(A)$","$P(B)$","$1$"],"correct":0,"explanation":"المشترك عُد مرتين.","why":["","خطأ.","خطأ.","خطأ."]}],"tahsili":{"count":5},"card":{"idea":"«أو»: $P(A) + P(B) - P(A \\cap B)$، والمتنافيتان مشتركهما صفر.","method":"اكتب نواتج كل حادثة، وابحث عن المشترك، ثم اجمع واطرح المشترك.","when":"«أو»، «متنافيتان».","mistake":"عد الناتج المشترك مرتين، أو ضرب الاحتمالين بدل جمعهما.","links":["math.prob.basic","math.prob.independent"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.prob.geometric', '{"minutes":5,"warm":{"id":"warm","level":"تطبيق","stem":"مساحة دائرة نصف قطرها $3$:","options":["$9\\pi$","$6\\pi$","$3\\pi$","$9$"],"correct":0,"explanation":"$\\pi r^2$","why":["","هذا المحيط.","خطأ.","نسيت π."]},"discover":{"blocks":["**الاحتمال الهندسي** لنقطة عشوائية: مساحة الجزء ÷ مساحة المنطقة كلها\n\nوعلى قطعة مستقيمة: طول الجزء ÷ الطول الكلي","**القرص الدوار**: زاوية القطاع ÷ $360^\\circ$"],"after":"المرغوب جزء من الكل دائمًا، فالاحتمال لا يزيد على 1"},"cards":[{"title":"دائرة في مربع","body":"دائرة نصف قطرها $3$ داخل مربع ضلعه $9$:\n\n$P = \\dfrac{9\\pi}{81} = \\dfrac{\\pi}{9}$"},{"title":"خارج الدائرة","body":"مربع ضلعه $4$ ودائرة داخله نصف قطرها $2$:\n\n$P = \\dfrac{16 - 4\\pi}{16} = \\dfrac{4 - \\pi}{4}$","images":[{"src":"qimg/fd/math/geo-prob.svg","alt":"دائرة نصف قطرها r داخل مربع طول ضلعه 2r، والجزء المظلل داخل المربع خارج الدائرة"}]},{"title":"قطعة","body":"$AD = 12$ و$BC = 3$: $P = \\dfrac{3}{12} = \\dfrac14$"}],"example":{"question":"مربع داخل دائرة نصف قطرها $r$ ورؤوسه عليها. ما احتمال وقوع نقطة من الدائرة داخل المربع؟","steps":[{"title":"المربع","body":"قطره $2r$، فمساحته $\\dfrac{(2r)^2}{2} = 2r^2$"},{"title":"النسبة","body":"$\\dfrac{2r^2}{\\pi r^2}$"},{"title":"الناتج","body":"$\\dfrac{2}{\\pi}$"}]},"check":[{"id":"c1","level":"تذكر","stem":"الاحتمال الهندسي لنقطة في منطقة:","options":["مساحة الجزء ÷ المساحة الكلية","المساحة الكلية ÷ مساحة الجزء","مساحة الجزء × المساحة الكلية","محيط الجزء ÷ المحيط الكلي"],"correct":0,"explanation":"نسبة المساحات.","why":["","مقلوب.","ليس ضربًا.","المساحات لا المحيطات."]},{"id":"c2","level":"تطبيق","stem":"مربع مساحته $9$ وفيه دائرة مساحتها $3$. احتمال وقوع النقطة في الدائرة:","options":["$\\dfrac13$","$\\dfrac23$","$3$","$\\dfrac19$"],"correct":0,"explanation":"$\\dfrac39$","why":["","هذا خارجها.","مقلوب.","خطأ."]},{"id":"c3","level":"تطبيق","stem":"قرص مقسم إلى $4$ قطاعات متطابقة، أحدها أخضر. احتمال الأخضر:","options":["$\\dfrac14$","$\\dfrac12$","$\\dfrac34$","$1$"],"correct":0,"explanation":"$\\dfrac{90^\\circ}{360^\\circ}$","why":["","قطاعان.","هذا غير الأخضر.","خطأ."]}],"tahsili":{"count":5},"card":{"idea":"الاحتمال الهندسي = مقياس الجزء ÷ مقياس الكل (مساحة أو طول أو زاوية).","method":"احسب مساحة المرغوب (أحيانًا الكل − غير المظلل) ثم اقسم على الكلية.","when":"«نقطة عشوائية»، «الجزء المظلل»، «القرص الدوار».","mistake":"قلب النسبة، أو استعمال القطر مكان نصف القطر في مساحة الدائرة.","links":["math.prob.basic","math.circle.parts"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.prob.independent', '{"minutes":6,"warm":{"id":"warm","level":"تطبيق","stem":"$\\dfrac12 \\times \\dfrac13$:","options":["$\\dfrac16$","$\\dfrac56$","$\\dfrac25$","$\\dfrac23$"],"correct":0,"explanation":"اضرب البسطين والمقامين.","why":["","هذا جمع.","جمعت البسطين والمقامين.","خطأ."]},"discover":{"blocks":["**مستقلتان**: لا تؤثر الأولى في الثانية (رميات متتالية، سحب مع الإرجاع)\n\n$P(A \\cap B) = P(A) \\cdot P(B)$","**غير مستقلتين**: الأولى تؤثر في الثانية (سحب دون إرجاع)\n\n$P(A \\cap B) = P(A) \\cdot P(B \\mid A)$ بعد تعديل الأعداد"],"after":"المولود التالي صبي أم بنت؟ مستقل عن السابقين: احتماله $\\dfrac12$ دائمًا."},"cards":[{"title":"رميات","body":"مكعب ثلاث مرات، زوجي في كل مرة: $\\dfrac12 \\times \\dfrac12 \\times \\dfrac12 = \\dfrac18$"},{"title":"دون إرجاع","body":"$5$ زرقاء و$3$ حمراء و$2$ خضراء، ثلاثة على التوالي: أزرق ثم أحمر ثم أخضر\n\n$\\dfrac{5}{10} \\times \\dfrac39 \\times \\dfrac28 = \\dfrac{1}{24}$"},{"title":"مكعب ونقد","body":"عدد أكبر من $4$ وشعار: $\\dfrac26 \\times \\dfrac12 = \\dfrac16$"}],"example":{"question":"$10$ تفاحات منها $3$ فاسدة، سُحبت تفاحتان دون إرجاع. ما احتمال أن تكونا سليمتين؟","steps":[{"title":"الأولى","body":"$\\dfrac{7}{10}$"},{"title":"الثانية","body":"بقي $6$ سليمة من $9$: $\\dfrac69$"},{"title":"الاحتمال","body":"$\\dfrac{7}{10} \\times \\dfrac{6}{9} = \\dfrac{42}{90} = \\dfrac{7}{15}$"}]},"check":[{"id":"c1","level":"فهم","stem":"أي الحوادث غير مستقلة؟","options":["سحب كرتين دون إرجاع","رمي مكعب مرتين","سحب كرتين مع الإرجاع","رمي قطعة نقد ومكعب"],"correct":0,"explanation":"الأولى تغيّر ما في الصندوق.","why":["","مستقلة.","مستقلة.","مستقلة."]},{"id":"c2","level":"تطبيق","stem":"$A$ و$B$ مستقلتان، $P(A) = 0.5$ و$P(B) = \\dfrac23$. ما $P(A \\cap B)$؟","options":["$\\dfrac13$","$\\dfrac76$","$\\dfrac56$","$\\dfrac23$"],"correct":0,"explanation":"$\\dfrac12 \\times \\dfrac23$","why":["","جمعت.","خطأ.","هذا B."]},{"id":"c3","level":"تطبيق","stem":"$3$ خواتم ذهبية و$4$ فضية، سحب خاتمين دون إرجاع: ذهبي ثم فضي:","options":["$\\dfrac27$","$\\dfrac{12}{49}$","$\\dfrac37$","$\\dfrac{1}{7}$"],"correct":0,"explanation":"$\\dfrac37 \\times \\dfrac46 = \\dfrac{12}{42}$","why":["","هذا مع الإرجاع.","هذا للأول فقط.","خطأ."]}],"tahsili":{"count":5},"card":{"idea":"مستقلة $P(A)P(B)$، وغير مستقلة $P(A)P(B \\mid A)$ بعد إنقاص الأعداد.","method":"مع «دون إرجاع» أنقص الكلي واحدًا وأنقص المرغوب إن كان من النوع المسحوب.","when":"«على التوالي»، «دون إرجاع»، «مستقلتان».","mistake":"عدم إنقاص الأعداد في السحب دون إرجاع، أو جمع الاحتمالين بدل ضربهما.","links":["math.prob.conditional","math.prob.basic"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.prob.permutations', '{"minutes":6,"warm":{"id":"warm","level":"تطبيق","stem":"$4!$ يساوي:","options":["$24$","$4$","$10$","$16$"],"correct":0,"explanation":"$4 \\times 3 \\times 2 \\times 1$","why":["","ليس 4.","هذا جمع.","هذا 4²."]},"discover":{"blocks":["**المضروب** $n! = n(n - 1)\\cdots 1$ و$0! = 1$\n\n**التباديل** (الترتيب مهم): ${}_nP_r = \\dfrac{n!}{(n - r)!}$\n\n${}_6P_2 = 6 \\times 5 = 30$ و${}_7P_4 = 7 \\times 6 \\times 5 \\times 4 = 840$","**مع التكرار**: $\\dfrac{n!}{a!\\, b!}$\n\n**الدائرية**: $(n - 1)!$، ومع نقطة مرجعية ثابتة (باب، جهاز) $n!$"],"after":"رئيس ونائب وأمين من $10$: الترتيب مهم، ${}_{10}P_3 = 10 \\times 9 \\times 8 = 720$"},"cards":[{"title":"دائرية","body":"$5$ أصدقاء حول طاولة: $4! = 24$، و$6$ أشخاص: $5! = 120$"},{"title":"الكابتن بجانب المدرب","body":"اعتبرهما عنصرًا واحدًا ثم رتّب، واضرب في $2$ لتبديلهما."},{"title":"معادلة","body":"${}_nP_2 = n(n - 1) = 56$، إذن $n = 8$"}],"example":{"question":"إذا رُتبت حروف (ا، م، ل، م، ا، د) عشوائيًا، ما احتمال أن تكون الكلمة «الدمام»؟","steps":[{"title":"الترتيبات","body":"$6$ حروف، تتكرر «ا» مرتين و«م» مرتين: $\\dfrac{6!}{2!\\,2!} = \\dfrac{720}{4} = 180$"},{"title":"المرغوب","body":"ترتيب واحد"},{"title":"الاحتمال","body":"$\\dfrac{1}{180}$"}]},"check":[{"id":"c1","level":"تطبيق","stem":"${}_6P_3$:","options":["$120$","$20$","$18$","$720$"],"correct":0,"explanation":"$6 \\times 5 \\times 4$","why":["","هذا التوافيق.","ضربت 6 في 3.","هذا 6!."]},{"id":"c2","level":"تطبيق","stem":"عدد طرق جلوس $4$ أشخاص حول طاولة دائرية:","options":["$6$","$24$","$4$","$12$"],"correct":0,"explanation":"$(4 - 1)! = 3!$","why":["","هذا للخطي.","خطأ.","خطأ."]},{"id":"c3","level":"فهم","stem":"تستعمل التباديل عندما:","options":["يهم ترتيب العناصر","لا يهم الترتيب","تتكرر التجربة","تكون الحوادث مستقلة"],"correct":0,"explanation":"الترتيب فرق جوهري.","why":["","هذه التوافيق.","لا علاقة.","لا علاقة."]}],"tahsili":{"count":5},"card":{"idea":"${}_nP_r = \\frac{n!}{(n - r)!}$، والتكرار $\\frac{n!}{a!b!}$، والدائرية $(n - 1)!$","method":"اسأل: هل الترتيب مهم؟ ثم حدد نوع الترتيب (خطي، بتكرار، دائري).","when":"«ترتيب»، «رئيس ونائب»، «صور»، «حول طاولة».","mistake":"استعمال $n!$ في الدائرية دون نقطة مرجعية، أو نسيان القسمة على مضروب التكرار.","links":["math.prob.combinations","math.prob.counting"]}}'::jsonb)
 on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
   version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
 where public.foundation_lessons.content is distinct from excluded.content;
@@ -7650,6 +9075,46 @@ insert into public.foundation_lessons (concept_id, content) values ('math.quad.t
 on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
   version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
 where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.rad.equations', '{"minutes":6,"warm":{"id":"warm","level":"تطبيق","stem":"إذا $\\sqrt x = 3$ فإن $x$:","options":["$9$","$3$","$\\sqrt3$","$6$"],"correct":0,"explanation":"نربع الطرفين.","why":["","لم تربّع.","عكست.","ضاعفت."]},"discover":{"blocks":["**حل المعادلة الجذرية**:\n\n- اعزل الجذر في طرف\n- ارفع الطرفين لأس يساوي دليل الجذر\n- حل ثم تحقق في المعادلة الأصلية","$\\sqrt{x - 1} + 3 = 6$: $\\sqrt{x - 1} = 3$، إذن $x - 1 = 9$ و$x = 10$"],"after":"التحقق ضروري لأن التربيع قد يُدخل حلًا دخيلًا لا يحقق المعادلة الأصلية."},"cards":[{"title":"جذر تكعيبي","body":"$3\\sqrt[3]{2n - 1} - 4 = 5$: $\\sqrt[3]{2n - 1} = 3$\n\n$2n - 1 = 27$، إذن $n = 14$"},{"title":"جذران","body":"$\\sqrt{x + 3} - 1 = \\sqrt x$: نربّع $x + 3 = x + 2\\sqrt x + 1$\n\n$2\\sqrt x = 2$، إذن $x = 1$ (تحقق: $2 - 1 = 1$)"},{"title":"متباينة","body":"$\\sqrt{2x - 1} > 0$: ما تحت الجذر موجب، $2x - 1 > 0$، إذن $x > \\dfrac12$"}],"example":{"question":"حل $3\\sqrt{x + 2} - 9 = 15$","steps":[{"title":"العزل","body":"$3\\sqrt{x + 2} = 24$، إذن $\\sqrt{x + 2} = 8$"},{"title":"التربيع","body":"$x + 2 = 64$"},{"title":"الحل","body":"$x = 62$"}]},"check":[{"id":"c1","level":"تطبيق","stem":"حل $\\sqrt{3x + 4} = 5$:","options":["$7$","$\\dfrac13$","$3$","$9$"],"correct":0,"explanation":"$3x + 4 = 25$","why":["","لم تربّع.","خطأ.","خطأ."]},{"id":"c2","level":"فهم","stem":"لماذا نتحقق من حل المعادلة الجذرية؟","options":["لأن التربيع قد يُدخل حلًا دخيلًا","لأن الجذر لا يُربع","لأن الحلول دائمًا سالبة","لا داعي للتحقق"],"correct":0,"explanation":"الحل الدخيل يحقق المربعة لا الأصلية.","why":["","التربيع مسموح.","ليس كذلك.","التحقق ضروري."]},{"id":"c3","level":"تطبيق","stem":"حل $5 + \\sqrt[3]{2x + 4} \\le 7$:","options":["$x \\le 2$","$x \\le 0$","$x \\ge 2$","$x \\le -2$"],"correct":0,"explanation":"$\\sqrt[3]{2x + 4} \\le 2$ فبالتكعيب $2x + 4 \\le 8$","why":["","ربعت بدل التكعيب.","عكست الإشارة.","خطأ."]}],"tahsili":{"count":5},"card":{"idea":"اعزل الجذر، ارفع لأس الدليل، حل، ثم تحقق.","method":"انقل كل ما عدا الجذر إلى الطرف الآخر واقسم على معامله قبل الرفع للأس.","when":"«حل المعادلة» أو «المتباينة» وفيها جذر.","mistake":"التربيع قبل عزل الجذر، أو تربيع $\\sqrt a + b$ إلى $a + b^2$","links":["math.rad.sqrt-func","math.rad.simplify"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.rad.rational-exp', '{"minutes":5,"warm":{"id":"warm","level":"تذكر","stem":"$2^3 \\times 2^2$ يساوي:","options":["$2^5$","$2^6$","$4^5$","$2$"],"correct":0,"explanation":"نجمع الأسس.","why":["","ضربت الأسس.","لا نضرب الأساسات.","طرحت."]},"discover":{"blocks":["**الأس النسبي**: $a^{\\frac1n} = \\sqrt[n]a$ و$a^{\\frac mn} = \\sqrt[n]{a^m}$\n\nالبسط أس والمقام دليل الجذر: $\\sqrt[7]{x^5} = x^{\\frac57}$ و$a^{\\frac23} = \\sqrt[3]{a^2}$","**الأس السالب**: $a^{-\\frac mn} = \\dfrac{1}{a^{\\frac mn}}$، فـ $\\sqrt[3]{C^{-5}} = \\dfrac{1}{C^{\\frac53}}$"],"after":"قوانين الأسس كلها تنطبق على الأسس النسبية."},"cards":[{"title":"توحيد الأساس","body":"$\\sqrt[4]4 \\cdot \\sqrt8 = 2^{\\frac24} \\cdot 2^{\\frac32} = 2^{\\frac12 + \\frac32} = 2^2 = 4$"},{"title":"قوة داخل جذر","body":"$\\sqrt[4]{16^{12}} = 16^{\\frac{12}{4}} = 16^3 = 4^6$"}],"example":{"question":"أوجد قيمة $8^{\\frac23}$","steps":[{"title":"الجذر","body":"$\\sqrt[3]8 = 2$"},{"title":"الأس","body":"$2^2$"},{"title":"النتيجة","body":"$4$"}]},"check":[{"id":"c1","level":"تذكر","stem":"الصورة الأسية لـ $\\sqrt[7]{x^5}$:","options":["$x^{\\frac57}$","$x^{\\frac75}$","$x^{35}$","$x^{-2}$"],"correct":0,"explanation":"الدليل في المقام.","why":["","عكست.","ضربت.","طرحت."]},{"id":"c2","level":"تطبيق","stem":"$27^{\\frac13}$ يساوي:","options":["$3$","$9$","$81$","$\\dfrac{1}{3}$"],"correct":0,"explanation":"$\\sqrt[3]{27}$","why":["","هذا الجذر التربيعي لـ 81.","ليس قوة.","الأس موجب."]},{"id":"c3","level":"تطبيق","stem":"$16^{-\\frac12}$ يساوي:","options":["$\\dfrac14$","$-4$","$4$","$-\\dfrac14$"],"correct":0,"explanation":"$\\dfrac{1}{\\sqrt{16}}$","why":["","السالب مقلوب لا إشارة.","نسيت المقلوب.","لا إشارة سالبة."]}],"tahsili":{"count":5},"card":{"idea":"$a^{\\frac mn} = \\sqrt[n]{a^m}$: البسط أس والمقام دليل.","method":"حوّل كل الجذور إلى أسس بأساس واحد، ثم طبّق قوانين الأسس.","when":"«الصورة الأسية»، «الصورة الجذرية»، ضرب جذور بأدلة مختلفة.","mistake":"عكس البسط والمقام، أو جعل الأس السالب إشارة سالبة للناتج.","links":["math.rad.simplify","math.rad.equations"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.rad.simplify', '{"minutes":6,"warm":{"id":"warm","level":"تذكر","stem":"$\\sqrt{16}$ يساوي:","options":["$4$","$8$","$\\pm 4$","$256$"],"correct":0,"explanation":"$4^2 = 16$، والرمز $\\sqrt{\\;}$ للجذر الموجب.","why":["","هذا النصف.","الرمز للموجب فقط.","هذا التربيع."]},"discover":{"blocks":["**الجذر النوني**: $\\sqrt[n]{a^n} = a$ إذا $n$ فردي، و$= |a|$ إذا $n$ زوجي\n\n$\\sqrt[4]{16x^{12}} = 2|x|^3$ و$\\sqrt[7]{x^{14}y^7} = x^2y$","**التبسيط**: أخرج العوامل التي أسها مضاعف لدليل الجذر:\n\n$\\sqrt{32} = \\sqrt{16 \\times 2} = 4\\sqrt2$"],"after":"$\\sqrt a \\sqrt b = \\sqrt{ab}$ و$\\dfrac{\\sqrt a}{\\sqrt b} = \\sqrt{\\dfrac ab}$، ولا تُجمع إلا الجذور المتشابهة."},"cards":[{"title":"قسمة جذرين","body":"$\\dfrac{\\sqrt{63}}{\\sqrt{28}} = \\sqrt{\\dfrac{9}{4}} = \\dfrac32$"},{"title":"جمع وطرح","body":"$\\sqrt{32} - \\sqrt8 = 4\\sqrt2 - 2\\sqrt2 = 2\\sqrt2$\n\nولكن $\\sqrt{121 + 104} = \\sqrt{225} = 15$ (اجمع تحت الجذر أولًا)"},{"title":"الإنطاق بالمرافق","body":"$\\dfrac{2}{\\sqrt6 - 2} \\times \\dfrac{\\sqrt6 + 2}{\\sqrt6 + 2} = \\dfrac{2(\\sqrt6 + 2)}{6 - 4} = \\sqrt6 + 2$"}],"example":{"question":"بسّط $\\dfrac{x - 4}{\\sqrt x - 2}$","steps":[{"title":"فرق مربعين","body":"$x - 4 = (\\sqrt x)^2 - 2^2 = (\\sqrt x - 2)(\\sqrt x + 2)$"},{"title":"الاختصار","body":"نحذف $\\sqrt x - 2$"},{"title":"الناتج","body":"$\\sqrt x + 2$"}]},"check":[{"id":"c1","level":"تطبيق","stem":"$\\sqrt{36a^4b^{16}}$ يساوي:","options":["$6a^2b^8$","$6a^2b^4$","$18a^2b^8$","$6a^4b^{16}$"],"correct":0,"explanation":"نقسم الأسس على 2","why":["","قسمت 16 على 4.","قسمت 36 على 2.","لم تأخذ الجذر."]},{"id":"c2","level":"تطبيق","stem":"$3\\sqrt{18x} \\times 3\\sqrt{2x}$ حيث $x > 0$:","options":["$54x$","$9x$","$6x$","$54x^2$"],"correct":0,"explanation":"$9\\sqrt{36x^2} = 9 \\times 6x$","why":["","نسيت 9.","خطأ.","الجذر يأخذ x²."]},{"id":"c3","level":"فهم","stem":"$\\sqrt{2^2}$ يساوي:","options":["$2$","$4$","$\\pm 2$","$\\sqrt2$"],"correct":0,"explanation":"الجذر يلغي التربيع.","why":["","لم تأخذ الجذر.","الرمز للموجب.","خطأ."]}],"tahsili":{"count":5},"card":{"idea":"$\\sqrt[n]{a^n} = a$ للفردي و$|a|$ للزوجي، وأخرج من الجذر ما أسه مضاعف للدليل.","method":"حلل ما تحت الجذر إلى مربع كامل × باقٍ، واقسم الأسس على الدليل، وانطق المقام بالمرافق.","when":"«أبسط صورة» مع جذور، «يكافئ».","mistake":"جمع جذرين غير متشابهين ($\\sqrt a + \\sqrt b \\ne \\sqrt{a + b}$).","links":["math.rad.rational-exp","math.rad.equations"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.rad.sqrt-func', '{"minutes":5,"warm":{"id":"warm","level":"فهم","stem":"هل $\\sqrt{-4}$ عدد حقيقي؟","options":["لا","نعم، $-2$","نعم، $2$","نعم، $\\pm 2$"],"correct":0,"explanation":"لا جذر تربيعي حقيقي لعدد سالب.","why":["","$(-2)^2 = 4$","$2^2 = 4$","ليس حقيقيًا."]},"discover":{"blocks":["**المجال**: ما تحت الجذر التربيعي $\\ge 0$\n\n$\\sqrt{2x - 6}$: $2x - 6 \\ge 0$، إذن $x \\ge 3$","**الشكل العام** $f(x) = \\sqrt{x - h} + k$:\n\n- المجال $x \\ge h$\n- المدى $f(x) \\ge k$\n- يبدأ التمثيل من $(h, k)$ ويتجه يمينًا لأعلى"],"after":"مثال: $f(x) = \\sqrt{x - 5} + 4$ مجالها $x \\ge 5$ ومداها $f(x) \\ge 4$"},"cards":[{"title":"جذر لعبارة تربيعية","body":"$\\sqrt{9 - x^2}$: $9 - x^2 \\ge 0$، أي $x^2 \\le 9$، إذن $[-3, 3]$"},{"title":"من المجال إلى مجهول","body":"$\\sqrt{\\dfrac32 x + b}$ مجالها $x \\ge -4$: $\\dfrac32(-4) + b = 0$، إذن $b = 6$"},{"title":"قراءة التمثيل","body":"$f(x) = \\sqrt{x - 1} + 2$ يبدأ من $(1, 2)$","images":[{"src":"qimg/fd/math/sqrt-graph.svg","alt":"تمثيل الدالة f(x) = √(x − 1) + 2 يبدأ من النقطة (1, 2) ويتجه يمينًا وإلى أعلى"}]}],"example":{"question":"أوجد مجال $f(x) = \\sqrt{x + 2}$ ومداها.","steps":[{"title":"الشرط","body":"$x + 2 \\ge 0$"},{"title":"المجال","body":"$x \\ge -2$"},{"title":"المدى","body":"الجذر لا يكون سالبًا: $f(x) \\ge 0$"}]},"check":[{"id":"c1","level":"تطبيق","stem":"مجال $f(x) = \\sqrt{x - 5}$:","options":["$x \\ge 5$","$x \\ge -5$","$x > 5$","$R$"],"correct":0,"explanation":"$x - 5 \\ge 0$","why":["","عكست الإشارة.","الصفر مسموح تحت الجذر.","ليس كل R."]},{"id":"c2","level":"تطبيق","stem":"مدى $f(x) = \\sqrt{x - 3} + 5$:","options":["$y \\ge 5$","$y \\ge 3$","$y \\ge -5$","$R$"],"correct":0,"explanation":"الجذر ≥ 0 ثم نضيف 5.","why":["","هذا بداية المجال.","أخطأت الإشارة.","ليس كل R."]},{"id":"c3","level":"فهم","stem":"مجال $f(x) = 3 - \\sqrt x$:","options":["$x \\ge 0$","$x \\le 3$","$x \\ge 3$","$R$"],"correct":0,"explanation":"الشرط على ما تحت الجذر فقط.","why":["","هذا خلط بالمدى.","3 خارج الجذر.","سالب غير مسموح."]}],"tahsili":{"count":5},"card":{"idea":"ما تحت الجذر التربيعي $\\ge 0$، و$\\sqrt{x - h} + k$ مجالها $x \\ge h$ ومداها $y \\ge k$","method":"للمجال: حل «ما تحت الجذر $\\ge 0$». وللمدى: ابدأ من $k$ (أو من $0$ إن لم يُضف ثابت).","when":"«مجال»، «مدى» مع جذر تربيعي.","mistake":"كتابة $x > h$ بدل $x \\ge h$، أو أخذ $h$ للمدى.","links":["math.rad.equations","math.func.relations"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.rat.add', '{"minutes":6,"warm":{"id":"warm","level":"تطبيق","stem":"$\\dfrac13 + \\dfrac14$ يساوي:","options":["$\\dfrac{7}{12}$","$\\dfrac27$","$\\dfrac17$","$\\dfrac{1}{12}$"],"correct":0,"explanation":"نوحد المقامات.","why":["","جمعت البسطين والمقامين.","خطأ.","ضربت."]},"discover":{"blocks":["**م.م.أ لوحيدات الحد**: م.م.أ المعاملات مع أعلى أس لكل متغير\n\n$4x^2y^6$ و$20x^3y^5$: م.م.أ $= 20x^3y^6$","**الجمع والطرح**: وحّد المقامات بالمضاعف المشترك الأصغر، ثم اجمع البسوط أو اطرحها، ثم بسّط."],"after":"مع الطرح ضع البسط المطروح بين قوسين حتى تتوزع الإشارة على كل حدوده."},"cards":[{"title":"مثال","body":"$\\dfrac1x - \\dfrac2{x^2} = \\dfrac{x}{x^2} - \\dfrac{2}{x^2} = \\dfrac{x - 2}{x^2}$"},{"title":"مقامات مختلفة","body":"$\\dfrac{a}{a - 1} - \\dfrac{1}{a + 1} = \\dfrac{a(a + 1) - (a - 1)}{(a - 1)(a + 1)} = \\dfrac{a^2 + 1}{a^2 - 1}$"},{"title":"الكسر المركب","body":"$\\dfrac{1 + \\frac1y}{1 - \\frac1y} = \\dfrac{\\frac{y + 1}{y}}{\\frac{y - 1}{y}} = \\dfrac{y + 1}{y - 1}$"}],"example":{"question":"بسّط $\\dfrac{7}{ab} - \\dfrac5b$","steps":[{"title":"م.م.أ","body":"$ab$"},{"title":"التوحيد","body":"$\\dfrac5b = \\dfrac{5a}{ab}$"},{"title":"الطرح","body":"$\\dfrac{7 - 5a}{ab}$"}]},"check":[{"id":"c1","level":"تطبيق","stem":"م.م.أ لـ $8x^6y$ و$40x^3y^4$:","options":["$40x^6y^4$","$8x^3y$","$320x^9y^5$","$40x^3y$"],"correct":0,"explanation":"أكبر أس لكل متغير.","why":["","هذا العامل المشترك الأكبر.","ضربت الكل.","أخذت الأصغر."]},{"id":"c2","level":"تطبيق","stem":"$\\dfrac{x}{3} + \\dfrac{x}{6}$:","options":["$\\dfrac{x}{2}$","$\\dfrac{2x}{9}$","$\\dfrac{x}{9}$","$\\dfrac{x^2}{18}$"],"correct":0,"explanation":"$\\dfrac{2x + x}{6} = \\dfrac{3x}{6}$","why":["","جمعت المقامات.","جمعت المقامات.","ضربت."]},{"id":"c3","level":"فهم","stem":"لجمع عبارتين نسبيتين نحتاج أولًا إلى:","options":["توحيد المقامات","ضرب البسطين","قلب الكسر الثاني","حذف المقامين"],"correct":0,"explanation":"لا تُجمع البسوط إلا بمقام واحد.","why":["","هذا للضرب.","هذا للقسمة.","لا يجوز."]}],"tahsili":{"count":5},"card":{"idea":"وحّد المقامات بالمضاعف المشترك الأصغر، ثم اجمع البسوط، ثم بسّط.","method":"حلل المقامات، خذ كل عامل بأعلى أس، واضرب كل بسط فيما ينقص مقامه.","when":"«م.م.أ»، جمع أو طرح كسور جبرية، كسر مركب.","mistake":"جمع المقامات مع البسوط، أو عدم توزيع إشارة الطرح على كامل البسط.","links":["math.rat.multiply","math.rat.equations"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.rat.equations', '{"minutes":6,"warm":{"id":"warm","level":"تطبيق","stem":"إذا $\\dfrac x4 = \\dfrac32$ فإن $x$:","options":["$6$","$\\dfrac38$","$8$","$12$"],"correct":0,"explanation":"الضرب التبادلي: $2x = 12$","why":["","قسمت.","خطأ.","لم تقسم على 2."]},"discover":{"blocks":["**حل المعادلة النسبية**:\n\n- اضرب الطرفين في م.م.أ للمقامات (أو اضرب تبادليًا في التناسب)\n- حل المعادلة الناتجة\n- استبعد أي حل يجعل مقامًا صفرًا","**الكسر = صفر** إذا كان بسطه صفرًا ومقامه ليس صفرًا.\n\n$\\dfrac{x^2 + x - 6}{x + 3} = 0$: البسط $(x + 3)(x - 2)$، والحل $2$ فقط"],"after":"الحل $-3$ مرفوض لأنه يجعل المقام صفرًا."},"cards":[{"title":"تناسب","body":"$\\dfrac{3x + 4}{5} = \\dfrac{2x - 1}{3}$: $9x + 12 = 10x - 5$، إذن $x = 17$"},{"title":"م.م.أ","body":"$\\dfrac1x + \\dfrac12 = \\dfrac2x$: بالضرب في $2x$: $2 + x = 4$، إذن $x = 2$"}],"example":{"question":"حل $\\dfrac{x}{2 + x} + \\dfrac1x = 1$","steps":[{"title":"الضرب في م.م.أ","body":"$x \\cdot x + (2 + x) = x(2 + x)$"},{"title":"التبسيط","body":"$x^2 + x + 2 = x^2 + 2x$، إذن $x = 2$"},{"title":"التحقق","body":"$2$ لا يجعل مقامًا صفرًا: $x = 2$"}]},"check":[{"id":"c1","level":"تطبيق","stem":"$\\dfrac{4}{1 - x} = 2$، فإن $x$:","options":["$-1$","$1$","$3$","$-3$"],"correct":0,"explanation":"$4 = 2 - 2x$","why":["","يجعل المقام صفرًا.","خطأ.","خطأ."]},{"id":"c2","level":"فهم","stem":"يُرفض حل المعادلة النسبية إذا:","options":["جعل أحد المقامات صفرًا","كان سالبًا","كان كسرًا","كان صفرًا"],"correct":0,"explanation":"الحل الدخيل.","why":["","السالب مقبول.","الكسر مقبول.","الصفر مقبول إن لم يُصفّر مقامًا."]},{"id":"c3","level":"تطبيق","stem":"$\\dfrac{x - 1}{x + 1} = \\dfrac65$، فإن $x$:","options":["$-11$","$11$","$1$","$-1$"],"correct":0,"explanation":"$5x - 5 = 6x + 6$","why":["","إشارة.","خطأ.","يصفّر المقام."]}],"tahsili":{"count":5},"card":{"idea":"اضرب في م.م.أ للمقامات، حل، واستبعد ما يصفّر مقامًا.","method":"حدد القيم الممنوعة أولًا، ثم اضرب تبادليًا أو في م.م.أ.","when":"«حل المعادلة» أو «قيمة x في التناسب» مع كسور جبرية.","mistake":"قبول حل يجعل المقام صفرًا، أو نسيان ضرب كل الحدود في م.م.أ.","links":["math.rat.add","math.rat.multiply"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.rat.graphs', '{"minutes":6,"warm":{"id":"warm","level":"تطبيق","stem":"$\\dfrac{(x - 1)(x + 1)}{x - 1}$ بعد الاختصار:","options":["$x + 1$","$x - 1$","$1$","$x$"],"correct":0,"explanation":"بشرط $x \\ne 1$","why":["","حذفت العامل الخطأ.","حذفت كل شيء.","خطأ."]},"discover":{"blocks":["**بعد التحليل**:\n\n- عامل يُختصر من البسط والمقام: **نقطة انفصال** (فجوة) عند صفره\n- عامل يبقى في المقام: **خط تقارب رأسي** عند صفره","**خط التقارب الأفقي** من الدرجتين:\n\n- درجة البسط أقل: $y = 0$\n- متساويتان: $y$ = نسبة المعاملين الرئيسين\n- البسط أكبر: لا يوجد"],"after":"$f(x) = \\dfrac{x^2 + x - 6}{x + 3} = x - 2$ مع فجوة عند $x = -3$، وقيمتها هناك $-5$، فالنقطة $(-3, -5)$"},"cards":[{"title":"أفقي من الدرجتين","body":"$\\dfrac{8x + 2}{4x - 1}$: $y = \\dfrac84 = 2$، و$\\dfrac{2x^2}{3x^2 - 2}$: $y = \\dfrac23$"},{"title":"رأسيان","body":"$\\dfrac{x - 2}{x^2 + 6x + 8} = \\dfrac{x - 2}{(x + 2)(x + 4)}$: رأسيان $x = -2$ و$x = -4$"},{"title":"غير متصلة","body":"$\\dfrac{5}{x^2 - 4x + 3} = \\dfrac{5}{(x - 1)(x - 3)}$: غير متصلة عند $1$ و$3$"}],"example":{"question":"أوجد خطوط التقارب لـ $f(x) = \\dfrac{6}{x^2 - 3x - 10}$","steps":[{"title":"التحليل","body":"$x^2 - 3x - 10 = (x - 5)(x + 2)$"},{"title":"الرأسية","body":"$x = 5$ و$x = -2$"},{"title":"الأفقي","body":"درجة البسط $0$ أقل من $2$: $y = 0$"}]},"check":[{"id":"c1","level":"تذكر","stem":"إذا كانت درجة البسط أقل من درجة المقام فخط التقارب الأفقي:","options":["$y = 0$","$y = 1$","لا يوجد","نسبة المعاملين"],"correct":0,"explanation":"قاعدة.","why":["","ليس كذلك.","هذا عند زيادة البسط.","هذا عند التساوي."]},{"id":"c2","level":"تطبيق","stem":"خط التقارب الرأسي لـ $\\dfrac{2x}{3x - 1}$:","options":["$x = \\dfrac13$","$x = 3$","$y = \\dfrac23$","$x = 0$"],"correct":0,"explanation":"$3x - 1 = 0$","why":["","نسيت القسمة.","هذا الأفقي.","هذا صفر البسط."]},{"id":"c3","level":"فهم","stem":"$\\dfrac{(x + 1)(x - 1)}{x - 1}$ لها عند $x = 1$:","options":["نقطة انفصال","خط تقارب رأسي","خط تقارب أفقي","صفر"],"correct":0,"explanation":"العامل اختُصر.","why":["","العامل لم يبقَ في المقام.","هذا عند x = 1 رأسي لا أفقي.","الدالة غير معرفة هناك."]}],"tahsili":{"count":5},"card":{"idea":"المختصر فجوة، والباقي في المقام رأسي، والأفقي من مقارنة الدرجتين.","method":"حلل البسط والمقام، اختصر وسجّل الفجوات، ثم المتبقي في المقام رأسي، ثم قارن الدرجتين.","when":"«خط التقارب»، «نقطة الانفصال»، «غير متصلة عند».","mistake":"اعتبار الفجوة خط تقارب رأسيًا، أو أخذ الأفقي من الثوابت بدل المعاملات الرئيسة.","links":["math.rat.reciprocal","math.rat.equations"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.rat.multiply', '{"minutes":6,"warm":{"id":"warm","level":"تطبيق","stem":"تحليل $x^2 - 5x + 6$:","options":["$(x - 2)(x - 3)$","$(x + 2)(x + 3)$","$(x - 1)(x - 6)$","$(x - 2)(x + 3)$"],"correct":0,"explanation":"$-2 - 3 = -5$ و$(-2)(-3) = 6$","why":["","المجموع موجب.","المجموع −7.","الضرب سالب."]},"discover":{"blocks":["**العبارة النسبية** غير معرفة عند أصفار مقامها: حلل المقام **قبل** الاختصار.\n\n$\\dfrac{x^2 - 1}{x^2 - 5x + 6} = \\dfrac{x^2 - 1}{(x - 2)(x - 3)}$ غير معرفة عند $2$ و$3$","**التبسيط**: حلل البسط والمقام واختصر العوامل المشتركة.\n\n**الضرب**: حلل واختصر ثم اضرب. **القسمة**: اضرب في المقلوب."],"after":"العامل المعكوس: $3z - x = -(x - 3z)$، و$\\dfrac{x - 1}{x^2 - 6x + 5} = \\dfrac{x - 1}{(x - 1)(x - 5)} = \\dfrac{1}{x - 5}$"},"cards":[{"title":"قسمة","body":"$\\dfrac{x^2 - 4x - 21}{x^2 - 25} \\div \\dfrac{x^2 - 7x}{x - 5}$\n\n$= \\dfrac{(x - 7)(x + 3)}{(x - 5)(x + 5)} \\times \\dfrac{x - 5}{x(x - 7)} = \\dfrac{x + 3}{x(x + 5)}$"},{"title":"غير معرفة في القسمة","body":"في $\\dfrac AB \\div \\dfrac CD$ تُستبعد أصفار $B$ و$D$ و$C$ أيضًا (لأن $C$ يصير مقامًا)."},{"title":"ضرب","body":"$\\dfrac{a^2 - b^2}{3b} \\times \\dfrac{9b^2}{a - b} = \\dfrac{(a - b)(a + b) \\times 9b^2}{3b(a - b)} = 3b(a + b)$"}],"example":{"question":"بسّط $\\dfrac{(x - 2)(x - 3)^2}{(4x - 12)(x^2 + x - 6)}$","steps":[{"title":"التحليل","body":"$4x - 12 = 4(x - 3)$ و$x^2 + x - 6 = (x + 3)(x - 2)$"},{"title":"الاختصار","body":"نحذف $(x - 2)$ و$(x - 3)$"},{"title":"الناتج","body":"$\\dfrac{x - 3}{4(x + 3)}$"}]},"check":[{"id":"c1","level":"تطبيق","stem":"قيم $x$ التي تجعل $\\dfrac{x}{(x - 1)(x + 2)}$ غير معرفة:","options":["$1, -2$","$-1, 2$","$0$","$0, 1, -2$"],"correct":0,"explanation":"أصفار المقام.","why":["","عكست الإشارات.","هذا صفر البسط.","البسط لا يدخل."]},{"id":"c2","level":"تطبيق","stem":"$\\dfrac{x^2 + x - 6}{x + 3}$ يساوي:","options":["$x - 2$","$x + 2$","$x - 3$","$x + 3$"],"correct":0,"explanation":"$(x + 3)(x - 2)$","why":["","إشارة.","خطأ.","خطأ."]},{"id":"c3","level":"فهم","stem":"عند قسمة عبارتين نسبيتين:","options":["نضرب في مقلوب المقسوم عليه","نقسم البسطين والمقامين","نوحد المقامات","نضرب تبادليًا ونجمع"],"correct":0,"explanation":"القسمة ضرب في المقلوب.","why":["","ليس الأسهل وقد يخطئ.","هذا للجمع.","ليس كذلك."]}],"tahsili":{"count":5},"card":{"idea":"حلل ثم اختصر؛ القسمة ضرب في المقلوب؛ وغير المعرفة أصفار المقامات قبل الاختصار.","method":"حلل كل بسط ومقام كاملًا، اكتب القيم الممنوعة، ثم اختصر العوامل المتطابقة.","when":"«أبسط صورة»، «غير معرفة»، ضرب أو قسمة كسور جبرية.","mistake":"اختصار حدود لا عوامل (مثل حذف $x$ من $\\frac{x + 2}{x}$)، أو تحديد غير المعرفة بعد الاختصار.","links":["math.rat.add","math.poly.factor"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.rat.reciprocal', '{"minutes":5,"warm":{"id":"warm","level":"فهم","stem":"$\\dfrac{5}{0}$:","options":["غير معرف","$0$","$5$","$\\infty$"],"correct":0,"explanation":"لا قسمة على صفر.","why":["","ليس صفرًا.","ليس 5.","لا يُكتب عددًا."]},"discover":{"blocks":["**مجال الدالة النسبية**: كل الأعداد الحقيقية ما عدا أصفار المقام.\n\n$\\dfrac{3x + 4}{5 - x}$: المجال $R - \\{5\\}$\n\n$\\dfrac{x + 1}{x^2 - 3x + 2}$: المقام $(x - 1)(x - 2)$، فالمجال $x \\ne 1, 2$","**دالة المقلوب** $f(x) = \\dfrac{a}{x - h} + k$:\n\n- خط تقارب رأسي $x = h$ وأفقي $y = k$\n- المجال $x \\ne h$ والمدى $y \\ne k$"],"after":"فـ $f(x) = \\dfrac{1}{x - 2} + 1$ مجالها $x \\ne 2$ ومداها $y \\ne 1$"},"cards":[{"title":"التمثيل","body":"فرعان يقتربان من خطي التقارب دون أن يمساهما.","images":[{"src":"qimg/fd/math/reciprocal.svg","alt":"تمثيل f(x) = 1/(x − 2) + 1: فرعان يقتربان من خط التقارب الرأسي x = 2 والأفقي y = 1"}]},{"title":"مجال التركيب","body":"$f(x) = x + 6$ و$g(x) = \\dfrac{1}{x + 5}$: $g$ غير معرفة عند $-5$، فمجال $f \\circ g$ هو $x \\ne -5$"},{"title":"مدى مع فجوة","body":"$\\dfrac{x^2 - 9}{x - 3} = x + 3$ حيث $x \\ne 3$، فالقيمة $6$ لا تتحقق: المدى $y \\ne 6$"}],"example":{"question":"أوجد مجال $f(x) = \\dfrac{3 - x}{x^2 - 5x}$","steps":[{"title":"المقام","body":"$x^2 - 5x = x(x - 5)$"},{"title":"الأصفار","body":"$x = 0$ أو $x = 5$"},{"title":"المجال","body":"$\\{x \\mid x \\ne 0,\\ x \\ne 5\\}$"}]},"check":[{"id":"c1","level":"تطبيق","stem":"مجال $\\dfrac{x + 2}{x^2 + 6x + 9}$:","options":["$x \\ne -3$","$x \\ne 3$","$x \\ne -2$","$R$"],"correct":0,"explanation":"$(x + 3)^2 = 0$ عند $-3$","why":["","إشارة.","هذا صفر البسط.","يوجد استبعاد."]},{"id":"c2","level":"تطبيق","stem":"مجال $\\dfrac{x - 3}{2x - 5}$:","options":["$x \\ne 2.5$","$x \\ne 3$","$x \\ne 5$","$x \\ne -2.5$"],"correct":0,"explanation":"$2x = 5$","why":["","هذا من البسط.","نسيت القسمة على 2.","إشارة."]},{"id":"c3","level":"فهم","stem":"خطا تقارب $f(x) = \\dfrac{-4}{x + 5}$:","options":["$x = -5$ و$y = 0$","$x = 5$ و$y = 0$","$x = -5$ و$y = -4$","$x = 0$ و$y = -5$"],"correct":0,"explanation":"$h = -5$ و$k = 0$","why":["","إشارة h.","البسط ليس k.","بدلت."]}],"tahsili":{"count":5},"card":{"idea":"المجال: كل $R$ ما عدا أصفار المقام، و$\\frac{a}{x - h} + k$ تقاربها $x = h$ و$y = k$","method":"حلل المقام وساوه بالصفر، واستبعد الحلول من المجال.","when":"«مجال الدالة» مع كسر، «دالة المقلوب».","mistake":"استبعاد أصفار البسط بدل المقام، أو نسيان أحد أصفار المقام.","links":["math.rat.graphs","math.rat.multiply"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.rat.variation', '{"minutes":6,"warm":{"id":"warm","level":"فهم","stem":"إذا تضاعف عدد العمال وبقي العمل نفسه فإن الزمن:","options":["ينقص للنصف","يتضاعف","لا يتغير","يزيد للمربع"],"correct":0,"explanation":"علاقة عكسية.","why":["","هذه طردية.","يتغير.","ليس كذلك."]},"discover":{"blocks":["**التغير الطردي** $y = kx$: النسبة $\\dfrac yx$ ثابتة\n\n**التغير العكسي** $y = \\dfrac kx$: حاصل الضرب $xy$ ثابت","**المشترك** $y = kxz$، و**المركب** مثل $y = \\dfrac{kx}{z}$ (طرديًا مع $x$ وعكسيًا مع $z$)"],"after":"أوجد $k$ أولًا من المعطيات، أو استعمل: $\\dfrac{y_1}{x_1} = \\dfrac{y_2}{x_2}$ للطردي و$x_1y_1 = x_2y_2$ للعكسي."},"cards":[{"title":"طردي","body":"$y = 24$ عندما $x = 8$: $k = 3$\n\nعندما $y = 48$: $x = 16$"},{"title":"عكسي","body":"$x = 24$ عندما $y = 4$: $xy = 96$\n\nعندما $y = 12$: $x = 8$"},{"title":"من الجدول","body":"$(1, 12), (2, 6), (3, 4)$: حاصل الضرب ثابت $12$، فالعلاقة عكسية."}],"example":{"question":"$p$ تتغير طرديًا مع $r$ وعكسيًا مع $t$، و$p = 4$ عندما $r = 2$ و$t = 20$. أوجد $t$ عندما $p = -1$ و$r = 4$","steps":[{"title":"الثابت","body":"$4 = \\dfrac{k \\times 2}{20}$، إذن $k = 40$"},{"title":"التعويض","body":"$-1 = \\dfrac{40 \\times 4}{t}$"},{"title":"الحل","body":"$t = -160$"}]},"check":[{"id":"c1","level":"تذكر","stem":"في التغير العكسي يكون ثابتًا:","options":["$xy$","$\\dfrac yx$","$x + y$","$x - y$"],"correct":0,"explanation":"حاصل الضرب.","why":["","هذا للطردي.","ليس كذلك.","ليس كذلك."]},{"id":"c2","level":"تطبيق","stem":"$y$ تتغير عكسيًا مع $x$، و$y = 3$ عندما $x = 4$. ما $x$ عندما $y = 2$؟","options":["$6$","$\\dfrac83$","$1.5$","$24$"],"correct":0,"explanation":"$xy = 12$","why":["","استعملت الطردي.","خطأ.","لم تقسم."]},{"id":"c3","level":"تطبيق","stem":"$x$ تتغير طرديًا مع $y$، و$x = -12$ عندما $y = 2$. ما $x$ عندما $y = -3$؟","options":["$18$","$-18$","$8$","$-8$"],"correct":0,"explanation":"$k = -6$، $x = -6 \\times -3$","why":["","إشارة.","استعملت العكسي.","خطأ."]}],"tahsili":{"count":5},"card":{"idea":"طردي $y = kx$، عكسي $y = \\frac kx$، مركب $y = \\frac{kx}{z}$","method":"عوّض المعطيات الأولى لإيجاد $k$، ثم عوّض المعطيات الثانية.","when":"«تتغير طرديًا/عكسيًا»، «تتناسب»، «نوع العلاقة».","mistake":"استعمال القسمة في العكسي أو الضرب في الطردي.","links":["math.rat.reciprocal","math.func.evaluate"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
 insert into public.foundation_lessons (concept_id, content) values ('math.reason.compound', '{"minutes":7,"warm":{"id":"warm","level":"فهم","stem":"$p$: «$3 + 4 = 7$» عبارة صائبة، و$q$: «للمثلث أربعة أضلاع» عبارة خاطئة. ما قيمة صواب $p \\wedge q$؟","options":["خاطئة","صائبة","لا يمكن تحديدها","صائبة وخاطئة معًا"],"correct":0,"explanation":"الوصل صائب فقط إذا كانت العبارتان صائبتين، و$q$ خاطئة.","why":["","الوصل يحتاج العبارتين صائبتين معًا.","قيمتا $p$ و$q$ معروفتان، فقيمة الوصل محددة.","العبارة إما صائبة وإما خاطئة."]},"discover":{"blocks":["**العبارة** جملة إما صائبة (T) وإما خاطئة (F)، ولا تكون الاثنين معًا. ويرمز لها بحرف مثل $p$ و$q$.","**نفي العبارة** $\\sim p$ (ليس $p$) قيمته عكس قيمة $p$."],"after":"وتُربط عبارتان بـ«و» فتكون عبارة **وصل** $p \\wedge q$، أو بـ«أو» فتكون عبارة **فصل** $p \\vee q$."},"cards":[{"title":"الوصل $p \\wedge q$","body":"صائبة في حالة واحدة فقط: **العبارتان صائبتان**.\n\n«$2 + 2 = 4$ و$5 > 3$» صائبة، و«$2 + 2 = 4$ و$5 < 3$» خاطئة."},{"title":"الفصل $p \\vee q$","body":"خاطئة في حالة واحدة فقط: **العبارتان خاطئتان**.\n\nيكفي أن تكون إحداهما صائبة لتكون عبارة الفصل صائبة."},{"title":"جدول الصواب","body":"- $p = T$، $q = T$: الوصل T، والفصل T\n- $p = T$، $q = F$: الوصل F، والفصل T\n- $p = F$، $q = T$: الوصل F، والفصل T\n- $p = F$، $q = F$: الوصل F، والفصل F"},{"title":"نفي الوصل ونفي الفصل","body":"النفي يقلب «و» إلى «أو» والعكس:\n\n$\\sim(p \\wedge q) \\equiv \\sim p \\vee \\sim q$\n\n$\\sim(p \\vee q) \\equiv \\sim p \\wedge \\sim q$\n\n«ليس صحيحًا أن خالدًا نجح في المادتين» تعني: لم ينجح في الأولى **أو** لم ينجح في الثانية."}],"example":{"question":"إذا كانت $p$ صائبة و$q$ خاطئة، فما قيمة صواب $\\sim p \\vee q$ و$p \\wedge \\sim q$؟","steps":[{"title":"النفي أولًا","body":"$\\sim p$ خاطئة، و$\\sim q$ صائبة."},{"title":"$\\sim p \\vee q$","body":"$F \\vee F = F$، فهي خاطئة."},{"title":"$p \\wedge \\sim q$","body":"$T \\wedge T = T$، فهي صائبة."}]},"check":[{"id":"c1","level":"تذكر","stem":"عبارة الفصل $p \\vee q$ تكون خاطئة عندما:","options":["تكون العبارتان خاطئتين","تكون العبارتان صائبتين","تكون إحداهما خاطئة","تكون $p$ وحدها صائبة"],"correct":0,"explanation":"الفصل خاطئ في حالة واحدة فقط: العبارتان خاطئتان.","why":["","العبارتان الصائبتان تجعلان الفصل صائبًا.","إذا كانت الأخرى صائبة فالفصل صائب.","صواب إحداهما يكفي ليكون الفصل صائبًا."]},{"id":"c2","level":"فهم","stem":"$p$: «حضر سعد الحصة»، $q$: «حل سعد الواجب». ماذا تعني $\\sim(p \\wedge q)$؟","options":["لم يحضر سعد الحصة أو لم يحل الواجب","لم يحضر سعد الحصة ولم يحل الواجب","حضر سعد الحصة ولم يحل الواجب","حل سعد الواجب ولم يحضر الحصة"],"correct":0,"explanation":"$\\sim(p \\wedge q) \\equiv \\sim p \\vee \\sim q$: النفي يقلب «و» إلى «أو».","why":["","هذه $\\sim p \\wedge \\sim q$، وهي نفي الفصل لا نفي الوصل.","هذه حالة واحدة من حالات النفي.","هذه حالة واحدة من حالات النفي."]},{"id":"c3","level":"تطبيق","stem":"إذا كانت $p$ و$q$ خاطئتين، فأي العبارات التالية صائبة؟","options":["$\\sim p \\wedge \\sim q$","$p \\vee q$","$p \\wedge \\sim q$","$\\sim p \\wedge q$"],"correct":0,"explanation":"$\\sim p$ و$\\sim q$ صائبتان، فوصلهما صائب.","why":["","$F \\vee F = F$","$F \\wedge T = F$","$T \\wedge F = F$"]}],"tahsili":{"count":5},"card":{"idea":"الوصل $p \\wedge q$ صائب فقط إذا صدقت العبارتان. الفصل $p \\vee q$ خاطئ فقط إذا خطئت العبارتان. النفي يقلب القيمة.","method":"احسب النفي أولًا، ثم طبّق الوصل أو الفصل. وفي نفي عبارة مركبة اقلب «و» إلى «أو» وانفِ كل جزء.","when":"تحديد قيمة صواب عبارة مركبة، وإكمال جداول الصواب، وصياغة نفي الوصل والفصل.","mistake":"الخلط بين الوصل والفصل، أو كتابة $\\sim(p \\wedge q)$ على أنها $\\sim p \\wedge \\sim q$.","links":["math.reason.venn","math.reason.conditional"]}}'::jsonb)
 on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
   version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
@@ -7675,6 +9140,34 @@ on conflict (concept_id) do update set content = excluded.content, updated_at = 
   version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
 where public.foundation_lessons.content is distinct from excluded.content;
 insert into public.foundation_lessons (concept_id, content) values ('math.reason.venn', '{"minutes":6,"warm":{"id":"warm","level":"فهم","stem":"في شكل فن المجاور: $A$ طلاب يلعبون كرة القدم، و$B$ طلاب يلعبون كرة السلة. كم طالبًا يلعب الرياضتين معًا؟","options":["$5$","$17$","$25$","$13$"],"correct":0,"explanation":"من يلعب الرياضتين في منطقة التقاطع، وفيها $5$","why":["","$12 + 5 = 17$ كل لاعبي كرة القدم.","$12 + 5 + 8 = 25$ كل من يلعب إحدى الرياضتين على الأقل (الاتحاد).","$5 + 8 = 13$ كل لاعبي كرة السلة."],"images":[{"src":"qimg/fd/math/venn-numbers.svg","alt":"شكل فن: دائرتان A و B متقاطعتان، في A وحدها 12، وفي التقاطع 5، وفي B وحدها 8، وخارج الدائرتين 3"}]},"discover":{"blocks":["**شكل فن** يمثل المجموعات بدوائر داخل مستطيل.","- **التقاطع** $A \\cap B$: المنطقة المشتركة بين الدائرتين، ويقابل «و» (عبارة الوصل).\n- **الاتحاد** $A \\cup B$: كل ما في الدائرتين، ويقابل «أو» (عبارة الفصل)."],"after":"وما خارج الدائرتين وداخل المستطيل عناصر لا تنتمي إلى أي منهما.","images":[{"src":"qimg/fd/math/venn-ops.svg","alt":"شكلا فن: في الأول التقاطع A ∩ B مظلل، وهو المنطقة المشتركة، وفي الثاني الاتحاد A ∪ B مظلل، وهو الدائرتان كاملتين"}]},"cards":[{"title":"عدد عناصر دائرة","body":"عدد عناصر $A$ = كل الأعداد داخل دائرتها، **ومنها** منطقة التقاطع.\n\nفي الشكل: $A$ فيها $12 + 5 = 17$"},{"title":"الاتحاد بلا تكرار","body":"الاتحاد = كل المناطق داخل الدائرتين، وكل منطقة تُعد مرة واحدة:\n\n$12 + 5 + 8 = 25$\n\nولا نجمع $17 + 13$ لأن التقاطع يُعد مرتين."},{"title":"ثلاث دوائر","body":"المشتركون في دائرتين = منطقة تقاطعهما كاملة، وتشمل المنطقة الوسطى المشتركة بين الثلاث.\n\nفإذا كان بين الدائرتين وحدهما $3$ وفي الوسط $9$، فالمشترك بينهما $12$"},{"title":"دائرة داخل دائرة","body":"دائرة «المربعات» داخل دائرة «المستطيلات» تعني:\n\n«إذا كان الشكل مربعًا فإنه مستطيل» صائبة.\n\nوعكسها «إذا كان الشكل مستطيلًا فإنه مربع» ليس صائبًا بالضرورة."}],"example":{"question":"في شكل فن: $9$ طلاب يدرسون الرياضيات وحدها، و$4$ يدرسون الحاسب وحده، و$6$ يدرسون المادتين. كم طالبًا يدرس الرياضيات أو الحاسب؟","steps":[{"title":"المناطق","body":"الرياضيات وحدها $9$، والتقاطع $6$، والحاسب وحده $4$"},{"title":"«أو» تعني الاتحاد","body":"نجمع كل منطقة مرة واحدة."},{"title":"الناتج","body":"$9 + 6 + 4 = 19$ طالبًا"}]},"check":[{"id":"c1","level":"تذكر","stem":"منطقة التقاطع $A \\cap B$ في شكل فن تقابل عبارة:","options":["الوصل «و»","الفصل «أو»","النفي «ليس»","الشرط «إذا … فإن»"],"correct":0,"explanation":"التقاطع عناصر في المجموعتين معًا، أي في الأولى «و» الثانية.","why":["","الفصل يقابل الاتحاد.","النفي يقابل ما خارج الدائرة.","الشرط يقابل دائرة داخل دائرة."]},{"id":"c2","level":"فهم","stem":"في شكل فن، دائرة «المربعات» كلها داخل دائرة «المستطيلات». أي العبارات صائبة؟","options":["إذا كان الشكل مربعًا فإنه مستطيل","إذا كان الشكل مستطيلًا فإنه مربع","إذا لم يكن الشكل مربعًا فإنه ليس مستطيلًا","لا يوجد مربع هو مستطيل"],"correct":0,"explanation":"كل ما في الدائرة الصغرى في الكبرى.","why":["","هذا عكس العبارة، وفي الكبرى مستطيلات خارج الصغرى.","هذا المعكوس، والمستطيل غير المربع مثال مضاد.","المربعات كلها داخل دائرة المستطيلات."]},{"id":"c3","level":"تطبيق","stem":"في شكل فن لمجموعتين: $10$ في $A$ وحدها، و$7$ في $B$ وحدها، و$3$ في التقاطع. كم عدد عناصر $A$؟","options":["$13$","$10$","$20$","$17$"],"correct":0,"explanation":"عناصر $A$ = منطقتها وحدها مع التقاطع: $10 + 3 = 13$","why":["","نسيت عناصر التقاطع، وهي من $A$ أيضًا.","هذا الاتحاد $10 + 3 + 7$","جمعت $10 + 7$ وهما خارج التقاطع."]}],"tahsili":{"count":3},"card":{"idea":"التقاطع $\\cap$ = «و»، والاتحاد $\\cup$ = «أو». الدائرة داخل دائرة = عبارة شرطية.","method":"اكتب عدد كل منطقة، ثم اجمع المناطق المطلوبة، وكل منطقة مرة واحدة.","when":"قراءة أشكال فن بدائرتين أو ثلاث، وربطها بالوصل والفصل والشرط.","mistake":"نسيان منطقة التقاطع عند عدّ عناصر دائرة، أو عدّها مرتين في الاتحاد.","links":["math.reason.compound","math.reason.conditional"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.seq.arith-series', '{"minutes":5,"warm":{"id":"warm","level":"تطبيق","stem":"$1 + 2 + 3 + 4 + 5$:","options":["$15$","$10$","$20$","$25$"],"correct":0,"explanation":"اجمع.","why":["","نسيت 5.","خطأ.","ضربت 5 في نفسها."]},"discover":{"blocks":["**مجموع أول $n$ حدًا**:\n\n$S_n = \\dfrac n2 (a_1 + a_n)$\n\nأو إذا لم يُعلم الأخير: $S_n = \\dfrac n2 \\big(2a_1 + (n - 1)d\\big)$","$1 + 2 + \\dots + 200 = \\dfrac{200}{2}(1 + 200) = 100 \\times 201 = 20100$"],"after":"ومجموع أول $n$ عددًا فرديًا $n^2$: أول $50$ فرديًا مجموعها $2500$"},"cards":[{"title":"بالأساس","body":"$a_1 = -7$ و$d = 4$ و$n = 15$:\n\n$S = \\dfrac{15}{2}(-14 + 56) = \\dfrac{15}{2} \\times 42 = 315$"},{"title":"زوايا رباعي","body":"زوايا رباعي حسابية وأصغرها $30^\\circ$: المجموع $360^\\circ$\n\n$\\dfrac42(30 + a_4) = 360$، إذن أكبر زاوية $150^\\circ$"}],"example":{"question":"أوجد مجموع $2 + 4 + 6 + \\dots + 100$","steps":[{"title":"عدد الحدود","body":"$a_n = 2n = 100$، إذن $n = 50$"},{"title":"القانون","body":"$S = \\dfrac{50}{2}(2 + 100)$"},{"title":"الناتج","body":"$25 \\times 102 = 2550$"}]},"check":[{"id":"c1","level":"تذكر","stem":"$S_n$ لمتسلسلة حسابية:","options":["$\\dfrac n2 (a_1 + a_n)$","$n(a_1 + a_n)$","$\\dfrac{a_1 + a_n}{2}$","$\\dfrac{a_1(1 - r^n)}{1 - r}$"],"correct":0,"explanation":"قانون.","why":["","ضعف المجموع.","هذا المتوسط.","هذا للهندسية."]},{"id":"c2","level":"تطبيق","stem":"$a_1 = 5$ و$a_{20} = 62$. ما $S_{20}$؟","options":["$670$","$1340$","$335$","$620$"],"correct":0,"explanation":"$10 \\times 67$","why":["","نسيت القسمة على 2.","قسمت مرتين.","خطأ."]},{"id":"c3","level":"تطبيق","stem":"مجموع $500$ حد من $3, 3, 3, \\dots$:","options":["$1500$","$503$","$3$","$750$"],"correct":0,"explanation":"$500 \\times 3$","why":["","جمعت.","هذا حد.","خطأ."]}],"tahsili":{"count":5},"card":{"idea":"$S_n = \\frac n2 (a_1 + a_n)$","method":"أوجد عدد الحدود $n$ أولًا (من $a_n$)، ثم عوّض.","when":"«مجموع المتسلسلة الحسابية»، «مجموع أول n حدًا».","mistake":"الخطأ في عدد الحدود، أو نسيان القسمة على 2.","links":["math.seq.arithmetic","math.seq.sigma"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.seq.arithmetic', '{"minutes":6,"warm":{"id":"warm","level":"تطبيق","stem":"الحد التالي في $3, 7, 11, 15, \\dots$:","options":["$19$","$18$","$20$","$22$"],"correct":0,"explanation":"نضيف 4 كل مرة.","why":["","أضفت 3.","أضفت 5.","خطأ."]},"discover":{"blocks":["**المتتابعة الحسابية**: الفرق بين كل حد وسابقه ثابت، وهو الأساس $d = a_2 - a_1$\n\n$-4, -8, -12, \\dots$ حسابية أساسها $-4$","**الحد النوني**: $a_n = a_1 + (n - 1)d$\n\n$3, 7, 11, \\dots$: $a_n = 3 + 4(n - 1) = 4n - 1$"],"after":"والمتتابعة دالة مجالها الأعداد الطبيعية: $a_n$ قيمتها عند $n$"},"cards":[{"title":"رتبة حد","body":"$43, 39, 35, \\dots$ ما رتبة $7$؟\n\n$43 - 4(n - 1) = 7$، إذن $n - 1 = 9$ و$n = 10$"},{"title":"حدان معلومان","body":"$a_2 = 13$ و$a_5 = 22$: $3d = 9$ إذن $d = 3$ و$a_1 = 10$\n\n$a_{13} = 10 + 12 \\times 3 = 46$"},{"title":"الأوساط الحسابية","body":"وسطان بين $3$ و$24$: أربعة حدود، $3 + 3d = 24$ إذن $d = 7$\n\nالوسطان $10$ و$17$"}],"example":{"question":"أوجد الحد $121$ في $4, -1, -6, -11, \\dots$","steps":[{"title":"الأساس","body":"$d = -1 - 4 = -5$"},{"title":"القانون","body":"$a_{121} = 4 + 120 \\times (-5)$"},{"title":"الناتج","body":"$4 - 600 = -596$"}]},"check":[{"id":"c1","level":"تذكر","stem":"الحد النوني للمتتابعة الحسابية:","options":["$a_n = a_1 + (n - 1)d$","$a_n = a_1 + nd$","$a_n = a_1 d^{n-1}$","$a_n = nd$"],"correct":0,"explanation":"قانون.","why":["","يزيد حدًا.","هذا للهندسية تقريبًا.","ينقصه الحد الأول."]},{"id":"c2","level":"تطبيق","stem":"$a_1 = 3$ و$d = 5$. ما $a_{21}$؟","options":["$103$","$108$","$100$","$105$"],"correct":0,"explanation":"$3 + 20 \\times 5$","why":["","استعملت $n$ بدل $n - 1$","نسيت الحد الأول.","خطأ."]},{"id":"c3","level":"فهم","stem":"أي المتتابعات حسابية؟","options":["$39, 33, 27, 21, \\dots$","$2, 4, 8, 16, \\dots$","$1, 4, 9, 16, \\dots$","$1, -1, 1, -1, \\dots$"],"correct":0,"explanation":"الفرق ثابت $-6$","why":["","هندسية.","مربعات.","الفرق يتغير."]}],"tahsili":{"count":5},"card":{"idea":"$d = a_2 - a_1$ ثابت، و$a_n = a_1 + (n - 1)d$","method":"عوّض المعلوم في $a_n = a_1 + (n - 1)d$ وحل للمجهول (حد، رتبة، أساس).","when":"«الحد النوني»، «الأساس»، «رتبة الحد»، «الأوساط الحسابية».","mistake":"استعمال $nd$ بدل $(n - 1)d$، أو حساب الأساس بطرح الحد من الذي بعده بالعكس.","links":["math.seq.arith-series","math.seq.geometric"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.seq.binomial', '{"minutes":7,"warm":{"id":"warm","level":"تطبيق","stem":"$(a + b)^2$ يساوي:","options":["$a^2 + 2ab + b^2$","$a^2 + b^2$","$a^2 + ab + b^2$","$2a + 2b$"],"correct":0,"explanation":"مربع مجموع.","why":["","نسيت الحد الأوسط.","الأوسط 2ab.","ليس كذلك."]},"discover":{"blocks":["**مفكوك** $(a + b)^n$:\n\n- عدد الحدود $n + 1$\n- أسس $a$ تنقص من $n$ إلى $0$، وأسس $b$ تزيد من $0$ إلى $n$\n- المعاملات من مثلث باسكال أو ${}_nC_r = \\dfrac{n!}{r!(n - r)!}$","**الحد الذي رتبته** $r + 1$: ${}_nC_r\\, a^{n-r} b^r$\n\nفالحد الرابع يأخذ $r = 3$"],"after":"إذا كان طرح فإن $b$ سالب: $(y - x)^5$ حدها الرابع ${}_5C_3\\, y^2(-x)^3 = -10y^2x^3$"},"cards":[{"title":"مثلث باسكال","body":"$n = 3$: $1, 3, 3, 1$ فـ $(x + y)^3 = x^3 + 3x^2y + 3xy^2 + y^3$\n\n$n = 4$: $1, 4, 6, 4, 1$"},{"title":"حد بكسر","body":"الحد الرابع في $\\left(x^2 - \\dfrac12\\right)^8$:\n\n${}_8C_3 (x^2)^5 \\left(-\\dfrac12\\right)^3 = 56 \\times x^{10} \\times \\left(-\\dfrac18\\right) = -7x^{10}$"},{"title":"الحد الثابت","body":"في $\\left(\\dfrac1x + x\\right)^8$ تختفي $x$ عندما $r = 4$: ${}_8C_4 = 70$ وهو الحد الخامس."}],"example":{"question":"أوجد الحد الثالث في $(x + 2)^5$","steps":[{"title":"الرتبة","body":"الحد الثالث: $r = 2$"},{"title":"القانون","body":"${}_5C_2\\, x^3 \\cdot 2^2 = 10 \\times x^3 \\times 4$"},{"title":"الناتج","body":"$40x^3$"}]},"check":[{"id":"c1","level":"تذكر","stem":"عدد حدود مفكوك $(a + b)^9$:","options":["$10$","$9$","$8$","$18$"],"correct":0,"explanation":"$n + 1$","why":["","نسيت إضافة 1.","خطأ.","ضاعفت."]},{"id":"c2","level":"تطبيق","stem":"الحد الثالث في $(x + y)^3$ بالقوى التنازلية لـ $x$:","options":["$3xy^2$","$3x^2y$","$y^3$","$xy^2$"],"correct":0,"explanation":"$r = 2$: ${}_3C_2\\, x y^2$","why":["","هذا الثاني.","هذا الرابع.","نسيت المعامل."]},{"id":"c3","level":"فهم","stem":"مجموع أسي المتغيرين في كل حد من $(a + b)^6$:","options":["$6$","$7$","$3$","يتغير"],"correct":0,"explanation":"ثابت ويساوي n.","why":["","هذا عدد الحدود.","ليس النصف.","ثابت."]}],"tahsili":{"count":5},"card":{"idea":"$(a + b)^n$: $n + 1$ حدًا، والحد $r + 1$ هو ${}_nC_r a^{n-r} b^r$","method":"للحد رقم $k$ خذ $r = k - 1$، واحمل الإشارة السالبة داخل $b$","when":"«مفكوك»، «الحد الرابع»، «عدد الحدود».","mistake":"أخذ $r = k$ بدل $k - 1$، أو إهمال إشارة الحد الثاني وأسه.","links":["math.prob.combinations","math.poly.operations"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.seq.geo-series', '{"minutes":5,"warm":{"id":"warm","level":"تطبيق","stem":"$2^6$ يساوي:","options":["$64$","$12$","$32$","$36$"],"correct":0,"explanation":"$2 \\times 2 \\times \\dots$ ست مرات","why":["","ضربت في 6.","هذا 2⁵.","هذا 6²."]},"discover":{"blocks":["**مجموع أول $n$ حدًا هندسيًا** ($r \\ne 1$):\n\n$S_n = \\dfrac{a_1(1 - r^n)}{1 - r} = \\dfrac{a_1(r^n - 1)}{r - 1}$","$1 + 2 + 4 + \\dots$ (ستة حدود) $= \\dfrac{1(2^6 - 1)}{2 - 1} = 63$"],"after":"في $\\Sigma$ الأسية: حدد الأول والأساس وعدد الحدود."},"cards":[{"title":"مثال","body":"$81 + 27 + 9 + \\dots$ خمسة حدود:\n\n$\\dfrac{81\\left(1 - \\frac{1}{243}\\right)}{1 - \\frac13} = \\dfrac{81 \\times \\frac{242}{243}}{\\frac23} = 121$"},{"title":"بسيجما","body":"$\\displaystyle\\sum_{k=1}^{11} 3(4)^{k-1}$: الأول $3$ و$r = 4$ و$n = 11$\n\n$\\dfrac{3(4^{11} - 1)}{3} = 4^{11} - 1$"}],"example":{"question":"أوجد مجموع أول $5$ حدود من $2, 6, 18, \\dots$","steps":[{"title":"المعطيات","body":"$a_1 = 2$ و$r = 3$ و$n = 5$"},{"title":"القانون","body":"$\\dfrac{2(3^5 - 1)}{3 - 1} = \\dfrac{2 \\times 242}{2}$"},{"title":"الناتج","body":"$242$"}]},"check":[{"id":"c1","level":"تذكر","stem":"مجموع أول $n$ حدًا هندسيًا:","options":["$\\dfrac{a_1(1 - r^n)}{1 - r}$","$\\dfrac n2(a_1 + a_n)$","$\\dfrac{a_1}{1 - r}$","$a_1 r^{n-1}$"],"correct":0,"explanation":"قانون.","why":["","هذا للحسابية.","هذا للانهائية.","هذا الحد النوني."]},{"id":"c2","level":"تطبيق","stem":"مجموع أول $4$ حدود من $1, 3, 9, \\dots$:","options":["$40$","$27$","$81$","$13$"],"correct":0,"explanation":"$\\dfrac{3^4 - 1}{2} = 40$","why":["","هذا الحد الرابع.","هذا 3⁴.","مجموع ثلاثة."]},{"id":"c3","level":"فهم","stem":"في $\\displaystyle\\sum_{k=1}^{6} 5(2)^{k-1}$ الحد الأول والأساس:","options":["$5$ و$2$","$10$ و$2$","$5$ و$6$","$2$ و$5$"],"correct":0,"explanation":"$k = 1$ يعطي $5$","why":["","عوضت k = 2.","6 عدد الحدود.","عكست."]}],"tahsili":{"count":5},"card":{"idea":"$S_n = \\frac{a_1(r^n - 1)}{r - 1}$","method":"حدد $a_1$ و$r$ و$n$ ثم عوّض، وفي $\\Sigma$ عوّض الحد الأول من أصغر $k$","when":"«مجموع المتسلسلة الهندسية»، $\\Sigma$ بأس متغير.","mistake":"استعمال قانون الحسابية، أو الخطأ في عدد الحدود.","links":["math.seq.geometric","math.seq.infinite"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.seq.geometric', '{"minutes":5,"warm":{"id":"warm","level":"تطبيق","stem":"الحد التالي في $2, 6, 18, \\dots$:","options":["$54$","$36$","$30$","$24$"],"correct":0,"explanation":"نضرب في 3.","why":["","ضربت في 2.","أضفت 12.","أضفت 6."]},"discover":{"blocks":["**المتتابعة الهندسية**: النسبة بين كل حد وسابقه ثابتة، وهي الأساس $r = \\dfrac{a_2}{a_1}$\n\n$32, 16, 8, \\dots$: $r = \\dfrac12$","**الحد النوني**: $a_n = a_1 r^{n-1}$\n\n$a_1 = 10$ و$r = 2$: $a_5 = 10 \\times 2^4 = 160$"],"after":"الأساس قد يكون سالبًا فتتناوب الإشارات: $-27, 18, -12, 8, \\dots$ أساسها $-\\dfrac23$"},"cards":[{"title":"الأوساط الهندسية","body":"وسطان بين $1$ و$27$: $1 \\times r^3 = 27$، $r = 3$\n\nالوسطان $3$ و$9$"},{"title":"الأساس من حدين","body":"$a_1 = 3$ و$a_6 = 96$: $3r^5 = 96$، $r^5 = 32$، $r = 2$"}],"example":{"question":"أوجد الحد الخامس في $8, 6, \\dfrac92, \\dots$","steps":[{"title":"الأساس","body":"$r = \\dfrac68 = \\dfrac34$"},{"title":"القانون","body":"$a_5 = 8 \\times \\left(\\dfrac34\\right)^4 = 8 \\times \\dfrac{81}{256}$"},{"title":"الناتج","body":"$\\dfrac{81}{32}$"}]},"check":[{"id":"c1","level":"تذكر","stem":"الحد النوني للهندسية:","options":["$a_1 r^{n-1}$","$a_1 + (n - 1)r$","$a_1 r^n$","$n r$"],"correct":0,"explanation":"قانون.","why":["","هذا للحسابية.","يزيد أسًا.","ليس كذلك."]},{"id":"c2","level":"تطبيق","stem":"أساس $3, 6, 12, 24, \\dots$:","options":["$2$","$3$","$6$","$\\dfrac12$"],"correct":0,"explanation":"$\\dfrac63$","why":["","هذا الحد الأول.","هذا الفرق.","مقلوب."]},{"id":"c3","level":"تطبيق","stem":"الحد السادس في $81, 27, 9, \\dots$:","options":["$\\dfrac13$","$1$","$3$","$\\dfrac19$"],"correct":0,"explanation":"$81 \\times \\left(\\dfrac13\\right)^5 = \\dfrac{81}{243}$","why":["","هذا الخامس.","هذا الرابع.","هذا السابع."]}],"tahsili":{"count":5},"card":{"idea":"$r = \\frac{a_2}{a_1}$ ثابت، و$a_n = a_1 r^{n-1}$","method":"اقسم حدًا على سابقه للأساس، ثم عوّض في $a_1 r^{n-1}$","when":"«متتابعة هندسية»، «الأساس»، «الأوساط الهندسية».","mistake":"طرح الحدين بدل قسمتهما، أو استعمال الأس $n$ بدل $n - 1$","links":["math.seq.geo-series","math.seq.arithmetic"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.seq.infinite', '{"minutes":6,"warm":{"id":"warm","level":"فهم","stem":"ماذا يحدث لـ $\\left(\\dfrac12\\right)^n$ كلما كبرت $n$؟","options":["يقترب من الصفر","يكبر","يبقى ثابتًا","يقترب من 1"],"correct":0,"explanation":"$\\dfrac12, \\dfrac14, \\dfrac18, \\dots$","why":["","يصغر.","يتغير.","يبتعد عن 1."]},"discover":{"blocks":["**المتسلسلة الهندسية اللانهائية**:\n\n- متقاربة إذا $|r| < 1$، ومجموعها $S = \\dfrac{a_1}{1 - r}$\n- متباعدة إذا $|r| \\ge 1$، ولا مجموع لها","$4 + \\dfrac45 + \\dfrac4{25} + \\dots = \\dfrac{4}{1 - \\frac15} = 5$"],"after":"الكسر الدوري متسلسلة هندسية: $0.\\overline{11} = \\dfrac{11}{100} + \\dfrac{11}{10000} + \\dots = \\dfrac{\\frac{11}{100}}{1 - \\frac1{100}} = \\dfrac{11}{99} = \\dfrac19$"},"cards":[{"title":"أساس سالب","body":"$\\displaystyle\\sum_{n=1}^{\\infty} 8\\left(-\\dfrac13\\right)^{n-1} = \\dfrac{8}{1 + \\frac13} = 6$"},{"title":"شرط التقارب","body":"$25 + 50x + 100x^2 + \\dots$: $r = 2x$، فتتقارب إذا $|2x| < 1$، أي $|x| < \\dfrac12$"},{"title":"انتبه للحد الأول","body":"$\\displaystyle\\sum_{n=1}^{\\infty} 3\\left(\\dfrac12\\right)^n$: الحد الأول $\\dfrac32$ لا $3$\n\n$\\dfrac{\\frac32}{1 - \\frac12} = 3$"}],"example":{"question":"مجموع متسلسلة هندسية لانهائية حدها الأول $25$ وأساسها $0.75$","steps":[{"title":"الشرط","body":"$|0.75| < 1$ متقاربة"},{"title":"القانون","body":"$S = \\dfrac{25}{1 - 0.75} = \\dfrac{25}{0.25}$"},{"title":"الناتج","body":"$100$"}]},"check":[{"id":"c1","level":"تذكر","stem":"تتقارب المتسلسلة الهندسية اللانهائية إذا:","options":["$|r| < 1$","$r > 1$","$r = 1$","$|r| > 1$"],"correct":0,"explanation":"الحدود تصغر.","why":["","تتباعد.","تتباعد.","تتباعد."]},{"id":"c2","level":"تطبيق","stem":"$\\displaystyle\\sum_{k=1}^{\\infty} 6\\left(\\dfrac12\\right)^{k-1}$:","options":["$12$","$6$","$3$","متباعدة"],"correct":0,"explanation":"$\\dfrac{6}{1 - \\frac12}$","why":["","نسيت القسمة.","ضربت بدل القسمة.","$|r| < 1$"]},{"id":"c3","level":"تطبيق","stem":"$0.\\overline{3}$ يساوي:","options":["$\\dfrac13$","$\\dfrac{3}{10}$","$\\dfrac{3}{100}$","$\\dfrac{33}{100}$"],"correct":0,"explanation":"$\\dfrac{\\frac3{10}}{1 - \\frac1{10}} = \\dfrac39$","why":["","هذا 0.3 فقط.","خطأ.","هذا 0.33."]}],"tahsili":{"count":5},"card":{"idea":"$|r| < 1$ تتقارب ومجموعها $\\frac{a_1}{1 - r}$","method":"تحقق من $|r| < 1$، ثم أوجد الحد الأول فعليًا من أصغر قيمة للعداد وعوّض.","when":"«مجموع المتسلسلة اللانهائية»، «متقاربة»، «الكسر الدوري».","mistake":"أخذ المعامل حدًا أول دون التعويض (مع الأس $n$ لا $n - 1$)، أو التعويض حين $|r| \\ge 1$","links":["math.seq.geo-series","math.seq.geometric"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.seq.sigma', '{"minutes":5,"warm":{"id":"warm","level":"تطبيق","stem":"قيمة $2k - 1$ عندما $k = 3$:","options":["$5$","$6$","$7$","$3$"],"correct":0,"explanation":"$6 - 1$","why":["","نسيت الطرح.","أضفت.","خطأ."]},"discover":{"blocks":["$\\displaystyle\\sum_{k=m}^{n} f(k)$: اجمع قيم $f(k)$ من $k = m$ إلى $k = n$\n\n- عدد الحدود $n - m + 1$\n- الحد الأول $f(m)$ والأخير $f(n)$","إذا كانت $f$ خطية فالمتسلسلة حسابية، فمجموعها نصف عدد الحدود مضروبًا في (الأول + الأخير)."],"after":"$\\displaystyle\\sum_{k=1}^{7} 1 = 7$: سبعة حدود كل منها $1$"},"cards":[{"title":"عدد الحدود","body":"$\\displaystyle\\sum_{k=5}^{12}(3k + 7)$: $12 - 5 + 1 = 8$ حدود"},{"title":"مثال","body":"$\\displaystyle\\sum_{k=1}^{10}(2k + 1)$: الأول $3$ والأخير $21$\n\n$\\dfrac{10}{2}(3 + 21) = 120$"},{"title":"تلسكوبي","body":"$\\displaystyle\\sum_{n=1}^{99}\\big(n - (n + 1)\\big) = \\displaystyle\\sum_{n=1}^{99}(-1) = -99$"}],"example":{"question":"أوجد $\\displaystyle\\sum_{k=4}^{18}(6k - 1)$","steps":[{"title":"الحدود","body":"العدد $18 - 4 + 1 = 15$، الأول $23$، الأخير $107$"},{"title":"القانون","body":"$\\dfrac{15}{2}(23 + 107) = \\dfrac{15}{2} \\times 130$"},{"title":"الناتج","body":"$975$"}]},"check":[{"id":"c1","level":"تذكر","stem":"عدد حدود $\\displaystyle\\sum_{k=m}^{n}$:","options":["$n - m + 1$","$n - m$","$n + m$","$n$"],"correct":0,"explanation":"نضيف 1 لأن الطرفين داخلان.","why":["","ينقص واحدًا.","ليس كذلك.","إلا إذا بدأ من 1."]},{"id":"c2","level":"تطبيق","stem":"الحد الأول لـ $\\displaystyle\\sum_{k=4}^{18}(6k - 1)$:","options":["$23$","$5$","$6$","$107$"],"correct":0,"explanation":"$6(4) - 1$","why":["","عوضت k = 1.","هذا المعامل.","هذا الأخير."]},{"id":"c3","level":"تطبيق","stem":"$\\displaystyle\\sum_{k=1}^{12}(4k + 2)$:","options":["$336$","$312$","$168$","$50$"],"correct":0,"explanation":"$\\dfrac{12}{2}(6 + 50) = 6 \\times 56$","why":["","نسيت الثابت.","لم تضرب في 6 كاملة.","هذا الأخير."]}],"tahsili":{"count":5},"card":{"idea":"عدد الحدود $n - m + 1$، والأول $f(m)$ والأخير $f(n)$","method":"اكتب الحد الأول والأخير وعدد الحدود، ثم استعمل قانون المجموع المناسب.","when":"رمز $\\Sigma$","mistake":"عد الحدود $n - m$، أو البدء من $k = 1$ والحد يبدأ من غيره.","links":["math.seq.arith-series","math.seq.geo-series"]}}'::jsonb)
 on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
   version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
 where public.foundation_lessons.content is distinct from excluded.content;
@@ -7714,7 +9207,7 @@ insert into public.foundation_lessons (concept_id, content) values ('math.trans.
 on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
   version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
 where public.foundation_lessons.content is distinct from excluded.content;
-insert into public.foundation_lessons (concept_id, content) values ('math.trans.symmetry', '{"minutes":6,"warm":{"id":"warm","level":"فهم","stem":"كم محور تماثل للمربع؟","options":["$4$","$2$","$1$","$8$"],"correct":0,"explanation":"قطراه ومستقيما منتصفي الأضلاع المتقابلة.","why":["","هذا عدد محاور المستطيل.","للمربع أكثر من محور.","ضاعفت."]},"discover":{"blocks":["**تماثل المحور**: ينطبق نصفا الشكل بالانعكاس حول المحور.","**التماثل الدوراني**: ينطبق الشكل على نفسه بدوران أقل من $360^\\circ$ حول مركزه.\n\n- **الرتبة**: عدد مرات الانطباق في دورة كاملة.\n- **المقدار**: $\\dfrac{360^\\circ}{\\text{الرتبة}}$"],"after":"المضلع المنتظم الذي عدد أضلاعه $n$: له $n$ محاور، ورتبته $n$، ومقداره $\\dfrac{360^\\circ}{n}$"},"cards":[{"title":"أمثلة","body":"- المثلث المتطابق الأضلاع: $3$ محاور، والرتبة $3$، والمقدار $120^\\circ$\n- السداسي المنتظم: الرتبة $6$ والمقدار $60^\\circ$\n- الثماني المنتظم: الرتبة $8$ والمقدار $45^\\circ$"},{"title":"من المقدار إلى الرتبة","body":"المقدار $36^\\circ$: الرتبة $\\dfrac{360}{36} = 10$"},{"title":"مسألة حياتية","body":"لعبة تدور $60^\\circ$ كل ثانيتين: تحتاج $\\dfrac{360}{60} = 6$ دورات صغيرة، أي $12$ ثانية للعودة."}],"example":{"question":"شكل من أربعة مثلثات متطابقة رؤوسها في المركز على هيئة علامة $+$. ما مقدار تماثله الدوراني ورتبته؟","steps":[{"title":"الانطباق","body":"ينطبق الشكل على نفسه كل ربع دورة."},{"title":"الرتبة","body":"$4$"},{"title":"المقدار","body":"$\\dfrac{360^\\circ}{4} = 90^\\circ$"}]},"check":[{"id":"c1","level":"تذكر","stem":"رتبة التماثل الدوراني للمضلع السداسي المنتظم:","options":["$6$","$60$","$3$","$12$"],"correct":0,"explanation":"المضلع المنتظم رتبته عدد أضلاعه.","why":["","هذا مقدار التماثل بالدرجات.","هذا نصف الرتبة.","ضاعفت."]},{"id":"c2","level":"تطبيق","stem":"مقدار التماثل الدوراني للمثلث المتطابق الأضلاع حول مركزه:","options":["$120^\\circ$","$60^\\circ$","$180^\\circ$","$360^\\circ$"],"correct":0,"explanation":"$\\dfrac{360}{3} = 120$","why":["","هذا قياس زاويته الداخلية.","ليس له تماثل نصف دورة.","هذه دورة كاملة."]},{"id":"c3","level":"تطبيق","stem":"مضلع منتظم مقدار تماثله الدوراني $40^\\circ$. ما رتبة تماثله؟","options":["$9$","$40$","$8$","$4$"],"correct":0,"explanation":"$\\dfrac{360}{40} = 9$","why":["","هذا المقدار لا الرتبة.","خطأ في القسمة.","خطأ في القسمة."]}],"tahsili":{"count":5},"card":{"idea":"الرتبة = عدد مرات الانطباق في دورة، والمقدار $= \\frac{360^\\circ}{\\text{الرتبة}}$، والمضلع المنتظم: $n$ محاور ورتبة $n$.","method":"عُدّ مرات الانطباق، أو اقسم 360 على المقدار المعطى.","when":"«رتبة التماثل الدوراني»، «مقدار التماثل»، «عدد محاور التماثل».","mistake":"الخلط بين الرتبة (عدد) والمقدار (درجات)، أو بين مقدار التماثل والزاوية الداخلية.","links":["math.trans.rotation","math.trans.reflection","math.quad.regular"]}}'::jsonb)
+insert into public.foundation_lessons (concept_id, content) values ('math.trans.symmetry', '{"minutes":6,"warm":{"id":"warm","level":"فهم","stem":"كم محور تماثل للمربع؟","options":["$4$","$2$","$1$","$8$"],"correct":0,"explanation":"قطراه ومستقيما منتصفي الأضلاع المتقابلة.","why":["","هذا عدد محاور المستطيل.","للمربع أكثر من محور.","ضاعفت."]},"discover":{"blocks":["**تماثل المحور**: ينطبق نصفا الشكل بالانعكاس حول المحور.","**التماثل الدوراني**: ينطبق الشكل على نفسه بدوران أقل من $360^\\circ$ حول مركزه.\n\n- **الرتبة**: عدد مرات الانطباق في دورة كاملة.\n- **المقدار**: $360^\\circ$ مقسومًا على الرتبة."],"after":"المضلع المنتظم الذي عدد أضلاعه $n$: له $n$ محاور، ورتبته $n$، ومقداره $\\dfrac{360^\\circ}{n}$"},"cards":[{"title":"أمثلة","body":"- المثلث المتطابق الأضلاع: $3$ محاور، والرتبة $3$، والمقدار $120^\\circ$\n- السداسي المنتظم: الرتبة $6$ والمقدار $60^\\circ$\n- الثماني المنتظم: الرتبة $8$ والمقدار $45^\\circ$"},{"title":"من المقدار إلى الرتبة","body":"المقدار $36^\\circ$: الرتبة $\\dfrac{360}{36} = 10$"},{"title":"مسألة حياتية","body":"لعبة تدور $60^\\circ$ كل ثانيتين: تحتاج $\\dfrac{360}{60} = 6$ دورات صغيرة، أي $12$ ثانية للعودة."}],"example":{"question":"شكل من أربعة مثلثات متطابقة رؤوسها في المركز على هيئة علامة $+$. ما مقدار تماثله الدوراني ورتبته؟","steps":[{"title":"الانطباق","body":"ينطبق الشكل على نفسه كل ربع دورة."},{"title":"الرتبة","body":"$4$"},{"title":"المقدار","body":"$\\dfrac{360^\\circ}{4} = 90^\\circ$"}]},"check":[{"id":"c1","level":"تذكر","stem":"رتبة التماثل الدوراني للمضلع السداسي المنتظم:","options":["$6$","$60$","$3$","$12$"],"correct":0,"explanation":"المضلع المنتظم رتبته عدد أضلاعه.","why":["","هذا مقدار التماثل بالدرجات.","هذا نصف الرتبة.","ضاعفت."]},{"id":"c2","level":"تطبيق","stem":"مقدار التماثل الدوراني للمثلث المتطابق الأضلاع حول مركزه:","options":["$120^\\circ$","$60^\\circ$","$180^\\circ$","$360^\\circ$"],"correct":0,"explanation":"$\\dfrac{360}{3} = 120$","why":["","هذا قياس زاويته الداخلية.","ليس له تماثل نصف دورة.","هذه دورة كاملة."]},{"id":"c3","level":"تطبيق","stem":"مضلع منتظم مقدار تماثله الدوراني $40^\\circ$. ما رتبة تماثله؟","options":["$9$","$40$","$8$","$4$"],"correct":0,"explanation":"$\\dfrac{360}{40} = 9$","why":["","هذا المقدار لا الرتبة.","خطأ في القسمة.","خطأ في القسمة."]}],"tahsili":{"count":5},"card":{"idea":"الرتبة = عدد مرات الانطباق في دورة، والمقدار $360^\\circ$ مقسومًا على الرتبة، والمضلع المنتظم: $n$ محاور ورتبة $n$.","method":"عُدّ مرات الانطباق، أو اقسم 360 على المقدار المعطى.","when":"«رتبة التماثل الدوراني»، «مقدار التماثل»، «عدد محاور التماثل».","mistake":"الخلط بين الرتبة (عدد) والمقدار (درجات)، أو بين مقدار التماثل والزاوية الداخلية.","links":["math.trans.rotation","math.trans.reflection","math.quad.regular"]}}'::jsonb)
 on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
   version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
 where public.foundation_lessons.content is distinct from excluded.content;
@@ -7758,7 +9251,7 @@ insert into public.foundation_lessons (concept_id, content) values ('math.tri.in
 on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
   version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
 where public.foundation_lessons.content is distinct from excluded.content;
-insert into public.foundation_lessons (concept_id, content) values ('math.tri.isosceles', '{"minutes":7,"warm":{"id":"warm","level":"تطبيق","stem":"مثلث متطابق الضلعين زاوية رأسه $70^\\circ$. ما قياس كل من زاويتي القاعدة؟","options":["$55^\\circ$","$70^\\circ$","$110^\\circ$","$35^\\circ$"],"correct":0,"explanation":"$\\dfrac{180 - 70}{2} = 55$","why":["","زاوية الرأس لا تساوي زاويتي القاعدة بالضرورة.","هذا مجموع زاويتي القاعدة.","قسمت $70$ على $2$"]},"discover":{"blocks":["في **المثلث المتطابق الضلعين**: الزاويتان المقابلتان للضلعين المتطابقين (**زاويتا القاعدة**) متطابقتان. والعكس صحيح: إذا تطابقت زاويتان تطابق الضلعان المقابلان لهما."],"after":"و**المثلث المتطابق الأضلاع** متطابق الزوايا، وكل زاوية فيه $60^\\circ$","images":[{"src":"qimg/fd/math/isosceles.svg","alt":"مثلث ABC فيه الضلعان AB و AC متطابقان، وزاويتا القاعدة B و C متطابقتان"}]},"cards":[{"title":"زاوية الرأس وزاويتا القاعدة","body":"- زاوية القاعدة $= \\dfrac{180 - \\text{الرأس}}{2}$\n- زاوية الرأس $= 180 - 2 \\times \\text{القاعدة}$\n\nقاعدة $40^\\circ$: الرأس $100^\\circ$","images":[{"src":"qimg/fd/math/isosceles.svg","alt":"مثلث ABC فيه الضلعان AB و AC متطابقان، وزاويتا القاعدة B و C متطابقتان"}]},{"title":"أطوال بالمتغيرات","body":"$AB = AC$، و$AB = 2x - 1$، و$AC = x + 4$:\n\n$2x - 1 = x + 4$ فإن $x = 5$، والضلعان $9$\n\nوفي المتطابق الأضلاع نساوي أي ضلعين."},{"title":"حالات خاصة","body":"- متطابق الضلعين فيه زاوية $60^\\circ$: متطابق الأضلاع.\n- قائم ومتطابق الضلعين: حادتاه $45^\\circ$\n- زاويتان $40^\\circ$ و$40^\\circ$: الضلعان المقابلان لهما متطابقان، والمحيط يحسب منهما."},{"title":"زاويتا القاعدة بمتغير","body":"زاويتا القاعدة $40^\\circ$ و$(8x)^\\circ$:\n\n$8x = 40$ فإن $x = 5$"}],"example":{"question":"مثلث متطابق الضلعين، زاويتا قاعدته $x^\\circ$ و$x^\\circ$، وزاوية رأسه $y^\\circ$، و$x = 2y$. أوجد $x$","steps":[{"title":"مجموع الزوايا","body":"$x + x + y = 180$"},{"title":"التعويض","body":"$2(2y) + y = 180$ فإن $5y = 180$ و$y = 36$"},{"title":"الناتج","body":"$x = 72$"}]},"check":[{"id":"c1","level":"تذكر","stem":"في المثلث المتطابق الضلعين، الزاويتان المقابلتان للضلعين المتطابقين:","options":["متطابقتان","متكاملتان","متتامتان","إحداهما ضعف الأخرى"],"correct":0,"explanation":"نظرية المثلث المتطابق الضلعين.","why":["","مجموع زاويتين في مثلث أقل من $180^\\circ$","لا يلزم أن تكونا متتامتين.","هما متساويتان."]},{"id":"c2","level":"فهم","stem":"مثلث $ABC$ فيه $m\\angle B = m\\angle C = 60^\\circ$. ماذا نستنتج عن أضلاعه؟","options":["الأضلاع الثلاثة متطابقة","$AB$ أطول من $BC$","$BC$ ضعف $AB$","مختلف الأضلاع"],"correct":0,"explanation":"$m\\angle A = 60^\\circ$ أيضًا، فالزوايا متطابقة والأضلاع متطابقة.","why":["","الزوايا متساوية فالأضلاع متساوية.","الأضلاع متساوية.","الزوايا المتطابقة تقابلها أضلاع متطابقة."]},{"id":"c3","level":"تطبيق","stem":"مثلث متطابق الضلعين، زاوية رأسه $80^\\circ$، وزاوية قاعدته $(2x - 10)^\\circ$. ما قيمة $x$؟","options":["$30$","$50$","$45$","$25$"],"correct":0,"explanation":"زاوية القاعدة $\\dfrac{180 - 80}{2} = 50$، و$2x - 10 = 50$ فإن $x = 30$","why":["","هذه زاوية القاعدة لا قيمة $x$","ساويت $2x - 10$ بـ $80$","نسيت إضافة $10$"]}],"tahsili":{"count":5},"card":{"idea":"ضلعان متطابقان ⇔ زاويتا القاعدة متطابقتان. المتطابق الأضلاع زواياه $60^\\circ$. القاعدة $= (180 - \\text{الرأس}) \\div 2$","method":"حدد الضلعين المتطابقين، فالزاويتان المقابلتان لهما متطابقتان، ثم استعمل مجموع 180.","when":"زوايا المثلث المتطابق الضلعين وأطواله بالمتغيرات، ومحيطه، والمتطابق الأضلاع.","mistake":"مطابقة زاوية الرأس بزاوية القاعدة، أو اختيار زاويتين غير مقابلتين للضلعين المتطابقين.","links":["math.tri.angle-sum","math.tri.special-right"]}}'::jsonb)
+insert into public.foundation_lessons (concept_id, content) values ('math.tri.isosceles', '{"minutes":7,"warm":{"id":"warm","level":"تطبيق","stem":"مثلث متطابق الضلعين زاوية رأسه $70^\\circ$. ما قياس كل من زاويتي القاعدة؟","options":["$55^\\circ$","$70^\\circ$","$110^\\circ$","$35^\\circ$"],"correct":0,"explanation":"$\\dfrac{180 - 70}{2} = 55$","why":["","زاوية الرأس لا تساوي زاويتي القاعدة بالضرورة.","هذا مجموع زاويتي القاعدة.","قسمت $70$ على $2$"]},"discover":{"blocks":["في **المثلث المتطابق الضلعين**: الزاويتان المقابلتان للضلعين المتطابقين (**زاويتا القاعدة**) متطابقتان. والعكس صحيح: إذا تطابقت زاويتان تطابق الضلعان المقابلان لهما."],"after":"و**المثلث المتطابق الأضلاع** متطابق الزوايا، وكل زاوية فيه $60^\\circ$","images":[{"src":"qimg/fd/math/isosceles.svg","alt":"مثلث ABC فيه الضلعان AB و AC متطابقان، وزاويتا القاعدة B و C متطابقتان"}]},"cards":[{"title":"زاوية الرأس وزاويتا القاعدة","body":"- زاوية القاعدة = ($180^\\circ$ − زاوية الرأس) ÷ $2$\n- زاوية الرأس = $180^\\circ$ − ضعف زاوية القاعدة\n\nقاعدة $40^\\circ$: الرأس $100^\\circ$","images":[{"src":"qimg/fd/math/isosceles.svg","alt":"مثلث ABC فيه الضلعان AB و AC متطابقان، وزاويتا القاعدة B و C متطابقتان"}]},{"title":"أطوال بالمتغيرات","body":"$AB = AC$، و$AB = 2x - 1$، و$AC = x + 4$:\n\n$2x - 1 = x + 4$ فإن $x = 5$، والضلعان $9$\n\nوفي المتطابق الأضلاع نساوي أي ضلعين."},{"title":"حالات خاصة","body":"- متطابق الضلعين فيه زاوية $60^\\circ$: متطابق الأضلاع.\n- قائم ومتطابق الضلعين: حادتاه $45^\\circ$\n- زاويتان $40^\\circ$ و$40^\\circ$: الضلعان المقابلان لهما متطابقان، والمحيط يحسب منهما."},{"title":"زاويتا القاعدة بمتغير","body":"زاويتا القاعدة $40^\\circ$ و$(8x)^\\circ$:\n\n$8x = 40$ فإن $x = 5$"}],"example":{"question":"مثلث متطابق الضلعين، زاويتا قاعدته $x^\\circ$ و$x^\\circ$، وزاوية رأسه $y^\\circ$، و$x = 2y$. أوجد $x$","steps":[{"title":"مجموع الزوايا","body":"$x + x + y = 180$"},{"title":"التعويض","body":"$2(2y) + y = 180$ فإن $5y = 180$ و$y = 36$"},{"title":"الناتج","body":"$x = 72$"}]},"check":[{"id":"c1","level":"تذكر","stem":"في المثلث المتطابق الضلعين، الزاويتان المقابلتان للضلعين المتطابقين:","options":["متطابقتان","متكاملتان","متتامتان","إحداهما ضعف الأخرى"],"correct":0,"explanation":"نظرية المثلث المتطابق الضلعين.","why":["","مجموع زاويتين في مثلث أقل من $180^\\circ$","لا يلزم أن تكونا متتامتين.","هما متساويتان."]},{"id":"c2","level":"فهم","stem":"مثلث $ABC$ فيه $m\\angle B = m\\angle C = 60^\\circ$. ماذا نستنتج عن أضلاعه؟","options":["الأضلاع الثلاثة متطابقة","$AB$ أطول من $BC$","$BC$ ضعف $AB$","مختلف الأضلاع"],"correct":0,"explanation":"$m\\angle A = 60^\\circ$ أيضًا، فالزوايا متطابقة والأضلاع متطابقة.","why":["","الزوايا متساوية فالأضلاع متساوية.","الأضلاع متساوية.","الزوايا المتطابقة تقابلها أضلاع متطابقة."]},{"id":"c3","level":"تطبيق","stem":"مثلث متطابق الضلعين، زاوية رأسه $80^\\circ$، وزاوية قاعدته $(2x - 10)^\\circ$. ما قيمة $x$؟","options":["$30$","$50$","$45$","$25$"],"correct":0,"explanation":"زاوية القاعدة $\\dfrac{180 - 80}{2} = 50$، و$2x - 10 = 50$ فإن $x = 30$","why":["","هذه زاوية القاعدة لا قيمة $x$","ساويت $2x - 10$ بـ $80$","نسيت إضافة $10$"]}],"tahsili":{"count":5},"card":{"idea":"ضلعان متطابقان ⇔ زاويتا القاعدة متطابقتان. المتطابق الأضلاع زواياه $60^\\circ$. زاوية القاعدة = ($180^\\circ$ − زاوية الرأس) ÷ $2$","method":"حدد الضلعين المتطابقين، فالزاويتان المقابلتان لهما متطابقتان، ثم استعمل مجموع 180.","when":"زوايا المثلث المتطابق الضلعين وأطواله بالمتغيرات، ومحيطه، والمتطابق الأضلاع.","mistake":"مطابقة زاوية الرأس بزاوية القاعدة، أو اختيار زاويتين غير مقابلتين للضلعين المتطابقين.","links":["math.tri.angle-sum","math.tri.special-right"]}}'::jsonb)
 on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
   version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
 where public.foundation_lessons.content is distinct from excluded.content;
@@ -7775,6 +9268,42 @@ on conflict (concept_id) do update set content = excluded.content, updated_at = 
   version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
 where public.foundation_lessons.content is distinct from excluded.content;
 insert into public.foundation_lessons (concept_id, content) values ('math.tri.triangle-inequality', '{"minutes":5,"warm":{"id":"warm","level":"تطبيق","stem":"هل يمكن رسم مثلث أطوال أضلاعه $3$ و$4$ و$8$؟","options":["لا، لأن $3 + 4 < 8$","نعم دائمًا","نعم لأن الأطوال مختلفة","لا، لأن $8$ عدد زوجي"],"correct":0,"explanation":"مجموع الضلعين الأصغرين $7$ أقل من $8$، فلا يلتقيان.","why":["","ليست كل ثلاثة أطوال تصنع مثلثًا.","اختلاف الأطوال لا يكفي.","الزوجية لا علاقة لها."]},"discover":{"blocks":["**متباينة المثلث**: مجموع طولي أي ضلعين أكبر من طول الضلع الثالث.","إذا كان طولا ضلعين $a$ و$b$ حيث $a > b$، فالضلع الثالث $c$ يحقق:\n\n$a - b < c < a + b$"],"after":"ويكفي للتحقق أن يكون مجموع الطولين الأصغرين أكبر من الأطول."},"cards":[{"title":"التحقق السريع","body":"- $5, 7, 10$: $5 + 7 = 12 > 10$: مثلث.\n- $2, 5, 7$: $2 + 5 = 7$ ليس أكبر من $7$: ليس مثلثًا."},{"title":"مدى الضلع الثالث","body":"ضلعان $6$ و$10$:\n\n$10 - 6 < c < 10 + 6$، أي $4 < c < 16$"},{"title":"أعداد صحيحة","body":"بالمثال السابق أطوال الضلع الثالث الصحيحة من $5$ إلى $15$: عددها $11$"}],"example":{"question":"طولا ضلعين في مثلث $8\\,\\text{cm}$ و$13\\,\\text{cm}$. ما أكبر طول صحيح ممكن للضلع الثالث؟","steps":[{"title":"المتباينة","body":"$13 - 8 < c < 13 + 8$"},{"title":"التبسيط","body":"$5 < c < 21$"},{"title":"أكبر عدد صحيح","body":"$c = 20\\,\\text{cm}$ (لا يصح $21$ لأن المتباينة تامة)"}]},"check":[{"id":"c1","level":"تذكر","stem":"في أي مثلث، مجموع طولي أي ضلعين:","options":["أكبر من طول الضلع الثالث","يساوي طول الضلع الثالث","أصغر من طول الضلع الثالث","ضعف طول الضلع الثالث"],"correct":0,"explanation":"هذه متباينة المثلث.","why":["","التساوي يجعل الأضلاع على مستقيم واحد.","عكس المتباينة.","ليست قاعدة عامة."]},{"id":"c2","level":"تطبيق","stem":"أي الأطوال التالية تصلح أضلاعًا لمثلث؟","options":["$4, 6, 9$","$3, 5, 8$","$2, 4, 7$","$1, 1, 3$"],"correct":0,"explanation":"$4 + 6 = 10 > 9$","why":["","$3 + 5 = 8$ ليس أكبر من $8$","$2 + 4 = 6 < 7$","$1 + 1 = 2 < 3$"]},{"id":"c3","level":"تطبيق","stem":"ضلعان في مثلث طولاهما $7$ و$12$. أي القيم لا تصلح طولًا للضلع الثالث؟","options":["$5$","$6$","$18$","$10$"],"correct":0,"explanation":"المدى $5 < c < 19$، و$5$ ليست أكبر من $5$","why":["","$6$ داخل المدى.","$18$ داخل المدى.","$10$ داخل المدى."]}],"tahsili":{"count":4},"card":{"idea":"مجموع أي ضلعين أكبر من الثالث، فالضلع الثالث بين الفرق والمجموع: $a - b < c < a + b$","method":"للتحقق: اجمع الطولين الأصغرين وقارن بالأطول. للمدى: اطرح واجمع الطولين المعلومين.","when":"«هل تصلح أضلاعًا لمثلث؟» و«القيم الممكنة للضلع الثالث».","mistake":"قبول حالة التساوي (مثل $3, 5, 8$) أو أخذ طرفي المدى قيمًا ممكنة.","links":["math.tri.inequalities","math.tri.classify"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.trig.angles', '{"minutes":5,"warm":{"id":"warm","level":"تذكر","stem":"الدورة الكاملة بالدرجات:","options":["$360^\\circ$","$180^\\circ$","$90^\\circ$","$720^\\circ$"],"correct":0,"explanation":"دورة.","why":["","نصف دورة.","ربع دورة.","دورتان."]},"discover":{"blocks":["$360^\\circ = 2\\pi$ راديان، إذن $180^\\circ = \\pi$\n\n- من راديان إلى درجات: × $\\dfrac{180^\\circ}{\\pi}$\n- من درجات إلى راديان: × $\\dfrac{\\pi}{180^\\circ}$","$3\\pi = 540^\\circ$ و$\\dfrac54\\pi = 225^\\circ$ و$\\dfrac{3\\pi}{2} = 270^\\circ$"],"after":"الزاويتان المتتامتان مجموعهما $90^\\circ = \\dfrac{\\pi}{2}$: متممة $\\dfrac{5\\pi}{12} = 75^\\circ$ هي $15^\\circ$"},"cards":[{"title":"دوران الأرض","body":"دورة $2\\pi$ في $24$ ساعة، أي $\\dfrac{\\pi}{12}$ كل ساعة\n\n$4$ ساعات: $\\dfrac{4\\pi}{12} = \\dfrac{\\pi}{3}$، و$6$ ساعات: $\\dfrac{\\pi}{2}$"},{"title":"درجات إلى راديان","body":"$120^\\circ \\times \\dfrac{\\pi}{180^\\circ} = \\dfrac{2\\pi}{3}$"}],"example":{"question":"حوّل $\\dfrac{7\\pi}{6}$ إلى درجات.","steps":[{"title":"التعويض","body":"$\\pi = 180^\\circ$"},{"title":"الحساب","body":"$\\dfrac{7 \\times 180^\\circ}{6}$"},{"title":"الناتج","body":"$210^\\circ$"}]},"check":[{"id":"c1","level":"تطبيق","stem":"$\\dfrac{3\\pi}{2}$ بالدرجات:","options":["$270^\\circ$","$135^\\circ$","$540^\\circ$","$300^\\circ$"],"correct":0,"explanation":"$\\dfrac32 \\times 180^\\circ$","why":["","قسمت 3 على 4.","ضربت في 3 فقط.","خطأ."]},{"id":"c2","level":"تذكر","stem":"$\\pi$ راديان تساوي:","options":["$180^\\circ$","$360^\\circ$","$90^\\circ$","$3.14^\\circ$"],"correct":0,"explanation":"نصف دورة.","why":["","هذا 2π.","هذا π/2.","ليس كذلك."]},{"id":"c3","level":"تطبيق","stem":"دارت الأرض $6$ ساعات. زاوية الدوران:","options":["$\\dfrac{\\pi}{2}$","$\\dfrac{\\pi}{4}$","$\\pi$","$\\dfrac{\\pi}{6}$"],"correct":0,"explanation":"$6 \\times \\dfrac{\\pi}{12}$","why":["","نصف الصحيح.","هذا 12 ساعة.","خطأ."]}],"tahsili":{"count":5},"card":{"idea":"$\\pi = 180^\\circ$","method":"عوّض $\\pi$ بـ $180^\\circ$ للتحويل إلى درجات، واضرب في $\\frac{\\pi}{180^\\circ}$ للعكس.","when":"«بالدرجات»، «بالراديان»، «دوران الأرض».","mistake":"الضرب في $\\frac{\\pi}{180^\\circ}$ بدل $\\frac{180^\\circ}{\\pi}$","links":["math.trig.any-angle","math.circle.arc-length"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.trig.any-angle', '{"minutes":7,"warm":{"id":"warm","level":"فهم","stem":"الزاوية $150^\\circ$ في الوضع القياسي تقع في الربع:","options":["الثاني","الأول","الثالث","الرابع"],"correct":0,"explanation":"بين $90^\\circ$ و$180^\\circ$","why":["","أكبر من 90.","أقل من 180.","ليست بعد 270."]},"discover":{"blocks":["**نقطة على ضلع الانتهاء** $(x, y)$ و$r = \\sqrt{x^2 + y^2}$:\n\n$\\sin\\theta = \\dfrac yr$ و$\\cos\\theta = \\dfrac xr$ و$\\tan\\theta = \\dfrac yx$","**الإشارات**:\n\n- الأول: الكل موجب\n- الثاني: $\\sin$ فقط\n- الثالث: $\\tan$ فقط\n- الرابع: $\\cos$ فقط"],"after":"**الزاوية المرجعية** الحادة بين ضلع الانتهاء والمحور $x$: $180^\\circ - \\theta$ في الثاني، و$\\theta - 180^\\circ$ في الثالث، و$360^\\circ - \\theta$ في الرابع. والقيمة = قيمة المرجعية بإشارة الربع."},"cards":[{"title":"أمثلة","body":"$\\cos 135^\\circ = -\\cos 45^\\circ = -\\dfrac{\\sqrt2}{2}$\n\n$\\sin 240^\\circ = -\\sin 60^\\circ = -\\dfrac{\\sqrt3}{2}$","images":[{"src":"qimg/fd/math/ref-angle.svg","alt":"الزاوية 150° في الوضع القياسي تقع في الربع الثاني، وزاويتها المرجعية 30° بين ضلع الانتهاء والجزء السالب من المحور x"}]},{"title":"أكبر من دورة أو سالبة","body":"اطرح أو أضف $360^\\circ$: $\\sin 840^\\circ = \\sin 120^\\circ = \\dfrac{\\sqrt3}{2}$\n\n$\\sin(-300^\\circ) = \\sin 60^\\circ = \\dfrac{\\sqrt3}{2}$"},{"title":"الربع والإشارة","body":"$\\cos\\theta = \\dfrac13$ في الربع الرابع: $\\sin\\theta = -\\sqrt{1 - \\dfrac19} = -\\dfrac{2\\sqrt2}{3}$"}],"example":{"question":"ضلع انتهاء $\\theta$ يمر بالنقطة $(-3, 4)$. أوجد $\\cos\\theta$ و$\\sec\\theta$","steps":[{"title":"r","body":"$\\sqrt{9 + 16} = 5$"},{"title":"الجيب تمام","body":"$\\cos\\theta = -\\dfrac35$"},{"title":"المقلوب","body":"$\\sec\\theta = -\\dfrac53$"}]},"check":[{"id":"c1","level":"تذكر","stem":"الربع الذي فيه $\\sin$ و$\\cos$ سالبتان:","options":["الثالث","الثاني","الرابع","الأول"],"correct":0,"explanation":"x و y سالبان.","why":["","sin موجب فيه.","cos موجب فيه.","الكل موجب."]},{"id":"c2","level":"تطبيق","stem":"الزاوية المرجعية لـ $300^\\circ$:","options":["$60^\\circ$","$30^\\circ$","$120^\\circ$","$240^\\circ$"],"correct":0,"explanation":"$360^\\circ - 300^\\circ$","why":["","خطأ.","خطأ.","ليست حادة."]},{"id":"c3","level":"تطبيق","stem":"$\\sin 510^\\circ$:","options":["$\\dfrac12$","$-\\dfrac12$","$\\dfrac{\\sqrt3}{2}$","$-\\dfrac{\\sqrt3}{2}$"],"correct":0,"explanation":"$510^\\circ - 360^\\circ = 150^\\circ$، ومرجعيتها $30^\\circ$ في الثاني","why":["","sin موجب في الثاني.","المرجعية 30 لا 60.","خطأ."]}],"tahsili":{"count":5},"card":{"idea":"القيمة = قيمة الزاوية المرجعية بإشارة الربع، وأضف أو اطرح $360^\\circ$ للزوايا خارج الدورة.","method":"أعد الزاوية إلى الدورة، حدد الربع، أوجد المرجعية، ثم ضع الإشارة.","when":"زوايا أكبر من $90^\\circ$ أو سالبة، أو «في الربع…».","mistake":"نسيان الإشارة، أو حساب المرجعية من المحور $y$","links":["math.trig.special","math.trig.graphs"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.trig.graphs', '{"minutes":6,"warm":{"id":"warm","level":"تذكر","stem":"أكبر قيمة لـ $\\sin\\theta$:","options":["$1$","$2$","$90$","$\\pi$"],"correct":0,"explanation":"مدى الجيب $[-1, 1]$","why":["","تتجاوز المدى.","هذه زاوية.","ليس كذلك."]},"discover":{"blocks":["**للدالتين** $y = a\\sin b\\theta$ و$y = a\\cos b\\theta$:\n\n- السعة $|a|$\n- طول الدورة $\\dfrac{360^\\circ}{|b|}$ (أو $\\dfrac{2\\pi}{|b|}$)","**للظل** $y = a\\tan b\\theta$: لا سعة، وطول الدورة $\\dfrac{180^\\circ}{|b|}$"],"after":"مجال $\\sin$ و$\\cos$ هو $R$ ومداهما $[-1, 1]$، فالمعادلة $\\sin x = 2$ لا حل لها."},"cards":[{"title":"مثال","body":"$y = 4\\sin 5\\theta$: السعة $4$ وطول الدورة $\\dfrac{360^\\circ}{5} = 72^\\circ$"},{"title":"من الرسم","body":"السعة نصف المسافة بين القيمتين العظمى والصغرى.","images":[{"src":"qimg/fd/math/sine-amp.svg","alt":"منحنى y = 2 sin θ بين 0° و 360°: أعلى قيمة 2 عند 90° وأدنى قيمة −2 عند 270°، والسعة 2"}]},{"title":"سعة من الدورة","body":"$f(x) = k\\cos kx$ دورتها $\\dfrac{\\pi}{2}$: $\\dfrac{2\\pi}{k} = \\dfrac{\\pi}{2}$، إذن $k = 4$ والسعة $4$"}],"example":{"question":"أي دالة سعتها $3$ وطول دورتها $720^\\circ$؟","steps":[{"title":"السعة","body":"$|a| = 3$"},{"title":"الدورة","body":"$\\dfrac{360^\\circ}{b} = 720^\\circ$، إذن $b = \\dfrac12$"},{"title":"الدالة","body":"$y = 3\\cos\\dfrac{\\theta}{2}$ (أو $3\\sin\\dfrac{\\theta}{2}$)"}]},"check":[{"id":"c1","level":"تذكر","stem":"طول دورة $y = a\\sin b\\theta$:","options":["$\\dfrac{360^\\circ}{|b|}$","$360^\\circ |b|$","$|a|$","$\\dfrac{180^\\circ}{|b|}$"],"correct":0,"explanation":"قانون.","why":["","مقلوب.","هذه السعة.","هذا للظل."]},{"id":"c2","level":"تطبيق","stem":"طول دورة $y = \\dfrac12\\tan\\theta$:","options":["$180^\\circ$","$360^\\circ$","$90^\\circ$","$720^\\circ$"],"correct":0,"explanation":"$b = 1$ والظل دورته $180^\\circ$","why":["","هذا للجيب.","خطأ.","خطأ."]},{"id":"c3","level":"فهم","stem":"حل $\\sin x = 2$:","options":["لا يوجد حل","$90^\\circ$","$180^\\circ$","$2\\pi$"],"correct":0,"explanation":"$2$ خارج المدى $[-1, 1]$","why":["","$\\sin 90^\\circ = 1$","$\\sin 180^\\circ = 0$","$\\sin 2\\pi = 0$"]}],"tahsili":{"count":5},"card":{"idea":"السعة $|a|$ والدورة $\\frac{360^\\circ}{|b|}$ للجيب والجيب تمام، و$\\frac{180^\\circ}{|b|}$ للظل.","method":"اقرأ $a$ و$b$ من القاعدة، أو اقرأ القيمة العظمى وطول تكرار الشكل من الرسم.","when":"«السعة»، «طول الدورة»، «أي دالة يمثلها الشكل».","mistake":"ضرب $360^\\circ$ في $b$ بدل القسمة، أو إعطاء الظل سعة.","links":["math.trig.any-angle","math.trig.special"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.trig.inverse', '{"minutes":5,"warm":{"id":"warm","level":"تذكر","stem":"$\\sin 60^\\circ$:","options":["$\\dfrac{\\sqrt3}{2}$","$\\dfrac12$","$\\dfrac{\\sqrt2}{2}$","$\\sqrt3$"],"correct":0,"explanation":"قيمة خاصة.","why":["","هذا sin 30.","هذا sin 45.","هذا tan 60."]},"discover":{"blocks":["$\\sin^{-1}x$ الزاوية التي جيبها $x$، و$\\cos^{-1}x$ و$\\tan^{-1}x$ بالمثل.\n\n$\\sin^{-1}\\dfrac{\\sqrt3}{2} = 60^\\circ$ و$\\tan^{-1}1 = 45^\\circ$ و$\\cos^{-1}0 = 90^\\circ$","**المدى الرئيس**:\n\n- $\\sin^{-1}$: $[-90^\\circ, 90^\\circ]$\n- $\\cos^{-1}$: $[0^\\circ, 180^\\circ]$\n- $\\tan^{-1}$: $(-90^\\circ, 90^\\circ)$"],"after":"في مثل $\\sin^{-1}(\\cos x) = \\dfrac{\\pi}{6}$: خذ الجيب للطرفين، $\\cos x = \\dfrac12$، إذن $x = \\dfrac{\\pi}{3}$"},"cards":[{"title":"بسّط أولًا","body":"$\\sin^{-1}\\left(\\dfrac{5\\sqrt3}{10}\\right) = \\sin^{-1}\\left(\\dfrac{\\sqrt3}{2}\\right) = 60^\\circ$"},{"title":"مقلوب","body":"$\\sec\\theta = -2$ تعني $\\cos\\theta = -\\dfrac12$، وفي $[0^\\circ, 180^\\circ]$: $\\theta = 120^\\circ$"},{"title":"ضعف","body":"$2\\cos^{-1}0 = 2 \\times 90^\\circ = 180^\\circ$"}],"example":{"question":"إذا $\\sin^{-1}(\\cos\\theta) = \\dfrac{\\pi}{3}$ و$0 \\le \\theta \\le \\dfrac{\\pi}{2}$ فأوجد $\\theta$","steps":[{"title":"الجيب للطرفين","body":"$\\cos\\theta = \\sin\\dfrac{\\pi}{3} = \\dfrac{\\sqrt3}{2}$"},{"title":"الزاوية","body":"$\\cos\\theta = \\dfrac{\\sqrt3}{2}$ عند $30^\\circ$"},{"title":"النتيجة","body":"$\\theta = \\dfrac{\\pi}{6}$"}]},"check":[{"id":"c1","level":"تطبيق","stem":"$\\tan^{-1}1$:","options":["$45^\\circ$","$90^\\circ$","$0^\\circ$","$60^\\circ$"],"correct":0,"explanation":"$\\tan 45^\\circ = 1$","why":["","$\\tan 90^\\circ$ غير معرف.","$\\tan 0^\\circ = 0$","$\\tan 60^\\circ = \\sqrt3$"]},{"id":"c2","level":"تطبيق","stem":"$\\cos\\theta = \\dfrac12$ و$0^\\circ \\le \\theta \\le 180^\\circ$:","options":["$60^\\circ$","$30^\\circ$","$120^\\circ$","$45^\\circ$"],"correct":0,"explanation":"قيمة خاصة.","why":["","$\\cos 30^\\circ = \\dfrac{\\sqrt3}{2}$","cos سالب هناك.","$\\cos 45^\\circ = \\dfrac{\\sqrt2}{2}$"]},{"id":"c3","level":"فهم","stem":"مدى $\\cos^{-1}x$:","options":["$[0^\\circ, 180^\\circ]$","$[-90^\\circ, 90^\\circ]$","$[0^\\circ, 360^\\circ]$","$R$"],"correct":0,"explanation":"حتى تكون دالة.","why":["","هذا مدى $\\sin^{-1}$","ليست دالة على كل الدورة.","زاوية محدودة."]}],"tahsili":{"count":5},"card":{"idea":"$\\sin^{-1}x$ الزاوية التي جيبها $x$، ضمن المدى الرئيس.","method":"بسّط العدد ثم ابحث عن الزاوية الخاصة، وإن كانت الدالة داخل المعكوس فطبّق الدالة على الطرفين.","when":"«$\\sin^{-1}$»، «$\\tan^{-1}$»، «أوجد الزاوية».","mistake":"كتابة $\\sin^{-1}x = \\frac{1}{\\sin x}$، أو إعطاء زاوية خارج المدى الرئيس.","links":["math.trig.special","math.trig.right"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.trig.law-cosines', '{"minutes":6,"warm":{"id":"warm","level":"تذكر","stem":"$\\cos 60^\\circ$:","options":["$\\dfrac12$","$\\dfrac{\\sqrt3}{2}$","$0$","$1$"],"correct":0,"explanation":"قيمة خاصة.","why":["","هذا cos 30.","هذا cos 90.","هذا cos 0."]},"discover":{"blocks":["**قانون جيوب التمام**: $a^2 = b^2 + c^2 - 2bc\\cos A$\n\nلإيجاد الضلع الثالث من ضلعين والزاوية المحصورة.","**لإيجاد زاوية** من الأضلاع الثلاثة: $\\cos A = \\dfrac{b^2 + c^2 - a^2}{2bc}$\n\nوإذا كانت $\\cos A$ سالبة فالزاوية منفرجة."],"after":"عند $A = 90^\\circ$: $\\cos A = 0$، فيصبح القانون نظرية فيثاغورس."},"cards":[{"title":"مثال","body":"$b = 4$ و$c = 8$ و$A = 60^\\circ$:\n\n$a^2 = 16 + 64 - 2 \\times 4 \\times 8 \\times \\dfrac12 = 48$، إذن $a = \\sqrt{48} = 4\\sqrt3$"},{"title":"زاوية منفرجة","body":"$\\cos B = \\dfrac{-32}{80}$ سالبة: الزاوية $B$ منفرجة."}],"example":{"question":"مثلث أضلاعه $5$ و$7$ و$8$. أوجد الزاوية المقابلة للضلع $7$","steps":[{"title":"القانون","body":"$\\cos\\theta = \\dfrac{5^2 + 8^2 - 7^2}{2 \\times 5 \\times 8}$"},{"title":"الحساب","body":"$\\dfrac{25 + 64 - 49}{80} = \\dfrac{40}{80} = \\dfrac12$"},{"title":"الزاوية","body":"$\\theta = 60^\\circ$"}]},"check":[{"id":"c1","level":"تذكر","stem":"يُستعمل قانون جيوب التمام إذا عُلم:","options":["ضلعان والزاوية المحصورة","زاويتان وضلع","زاوية واحدة فقط","ضلع واحد فقط"],"correct":0,"explanation":"أو الأضلاع الثلاثة.","why":["","هذا لقانون الجيوب.","غير كافٍ.","غير كافٍ."]},{"id":"c2","level":"تطبيق","stem":"$b = 3$ و$c = 5$ و$A = 60^\\circ$. ما $a^2$؟","options":["$19$","$34$","$49$","$4$"],"correct":0,"explanation":"$9 + 25 - 15$","why":["","نسيت الطرح.","جمعت.","خطأ."]},{"id":"c3","level":"فهم","stem":"إذا كان $\\cos A < 0$ فالزاوية $A$:","options":["منفرجة","حادة","قائمة","صفرية"],"correct":0,"explanation":"cos سالب في الربع الثاني.","why":["","cos موجب للحادة.","$\\cos 90^\\circ = 0$","ليس كذلك."]}],"tahsili":{"count":5},"card":{"idea":"$a^2 = b^2 + c^2 - 2bc\\cos A$","method":"الضلع المطلوب يقابل الزاوية المعلومة، والضلعان الآخران يحصرانها.","when":"ضلعان وزاوية بينهما، أو ثلاثة أضلاع ومطلوب زاوية.","mistake":"نسيان الحد $-2bc\\cos A$، أو أخذ زاوية غير المقابلة للضلع المطلوب.","links":["math.trig.law-sines","math.tri.pythagoras"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.trig.law-sines', '{"minutes":6,"warm":{"id":"warm","level":"تطبيق","stem":"$\\dfrac12 \\times 6 \\times 8 \\times \\dfrac12$:","options":["$12$","$24$","$48$","$6$"],"correct":0,"explanation":"$24 \\times \\dfrac12$","why":["","نسيت أحد النصفين.","نسيت النصفين.","خطأ."]},"discover":{"blocks":["**مساحة المثلث** بضلعين والزاوية المحصورة: المساحة $= \\dfrac12 ab\\sin C$\n\n$AB = 3$ و$BC = 4$ والزاوية $30^\\circ$: $\\dfrac12 \\times 3 \\times 4 \\times \\dfrac12 = 3$","**قانون الجيوب**: $\\dfrac{\\sin A}{a} = \\dfrac{\\sin B}{b} = \\dfrac{\\sin C}{c}$\n\nحيث $a$ الضلع المقابل للزاوية $A$"],"after":"يُستعمل قانون الجيوب إذا عُلمت زاويتان وضلع، أو ضلعان وزاوية غير محصورة."},"cards":[{"title":"قانون الجيوب","body":"$A = 45^\\circ$ و$a = 8$ و$B = 30^\\circ$:\n\n$b = \\dfrac{8\\sin 30^\\circ}{\\sin 45^\\circ} = \\dfrac{4}{\\frac{\\sqrt2}{2}} = 4\\sqrt2$"},{"title":"زاوية من المساحة","body":"المساحة $27$ و$AB = 6$ وضلع آخر $18$:\n\n$\\dfrac12 \\times 6 \\times 18 \\sin\\theta = 27$، إذن $\\sin\\theta = \\dfrac12$"}],"example":{"question":"مثلث فيه $AB = 6\\,\\text{cm}$ و$BC = 8\\,\\text{cm}$ و$m\\angle B = 30^\\circ$. أوجد مساحته.","steps":[{"title":"القانون","body":"$\\dfrac12 \\times AB \\times BC \\times \\sin B$"},{"title":"التعويض","body":"$\\dfrac12 \\times 6 \\times 8 \\times \\dfrac12$"},{"title":"الناتج","body":"$12\\,\\text{cm}^2$"}]},"check":[{"id":"c1","level":"تذكر","stem":"مساحة المثلث بضلعين $a, b$ وزاوية محصورة $C$:","options":["$\\dfrac12 ab\\sin C$","$ab\\sin C$","$\\dfrac12 ab\\cos C$","$\\dfrac12 ab$"],"correct":0,"explanation":"قانون.","why":["","ينقص النصف.","الجيب لا الجيب تمام.","هذا للقائم فقط."]},{"id":"c2","level":"فهم","stem":"في قانون الجيوب، $a$ هو:","options":["الضلع المقابل للزاوية $A$","ضلع مجاور لـ $A$","أطول ضلع","الوتر"],"correct":0,"explanation":"قاعدة التسمية.","why":["","المقابل.","ليس بالضرورة.","ليس قائمًا بالضرورة."]},{"id":"c3","level":"تطبيق","stem":"ضلعان $10$ و$12$ وبينهما $90^\\circ$. المساحة:","options":["$60$","$120$","$30$","$0$"],"correct":0,"explanation":"$\\sin 90^\\circ = 1$","why":["","نسيت النصف.","خطأ.","$\\sin 90^\\circ = 1$"]}],"tahsili":{"count":5},"card":{"idea":"المساحة $\\frac12 ab\\sin C$، و$\\frac{\\sin A}{a} = \\frac{\\sin B}{b}$","method":"للمساحة: الزاوية يجب أن تكون محصورة بين الضلعين. وللقانون: اكتب كل زاوية مع ضلعها المقابل.","when":"«مساحة المثلث» بضلعين وزاوية، «قانون الجيوب».","mistake":"استعمال زاوية غير محصورة في قانون المساحة، أو ربط الزاوية بضلع مجاور.","links":["math.trig.law-cosines","math.trig.special"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.trig.right', '{"minutes":6,"warm":{"id":"warm","level":"تطبيق","stem":"مثلث قائم ساقاه $3$ و$4$. طول وتره:","options":["$5$","$7$","$25$","$12$"],"correct":0,"explanation":"$\\sqrt{9 + 16}$","why":["","جمعت.","نسيت الجذر.","ضربت."]},"discover":{"blocks":["**للزاوية الحادة** $\\theta$ في المثلث القائم:\n\n- $\\sin\\theta$ = المقابل ÷ الوتر\n- $\\cos\\theta$ = المجاور ÷ الوتر\n- $\\tan\\theta$ = المقابل ÷ المجاور","**المقلوبات**: $\\csc\\theta = \\dfrac{1}{\\sin\\theta}$ و$\\sec\\theta = \\dfrac{1}{\\cos\\theta}$ و$\\cot\\theta = \\dfrac{1}{\\tan\\theta}$\n\nو$\\tan\\theta = \\dfrac{\\sin\\theta}{\\cos\\theta}$"],"after":"إذا عُلمت نسبة واحدة: ارسم مثلثًا، أوجد الضلع الثالث بفيثاغورس، ثم بقية النسب.","images":[{"src":"qimg/fd/math/trig-sides.svg","alt":"مثلث قائم فيه الزاوية θ عند الرأس الأيسر: الضلع المجاور لها على القاعدة، والمقابل هو الضلع الرأسي، والوتر يقابل الزاوية القائمة"}]},"cards":[{"title":"من نسبة إلى أخرى","body":"$\\tan\\theta = \\dfrac34$: المقابل $3$ والمجاور $4$ والوتر $5$\n\n$\\sin\\theta = \\dfrac35$"},{"title":"تبسيط عبارة","body":"$\\dfrac{\\cos\\theta}{\\tan\\theta \\times \\csc\\theta} = \\dfrac{\\cos\\theta}{\\frac{\\sin\\theta}{\\cos\\theta} \\times \\frac{1}{\\sin\\theta}} = \\cos^2\\theta$"},{"title":"مستطيل","body":"قطره $5$ و$\\sin\\theta = \\dfrac35$: البعدان $3$ و$4$، والمساحة $12$"}],"example":{"question":"إذا كان $\\sec\\theta = \\dfrac{13}{12}$ لزاوية حادة فأوجد $\\sin\\theta$","steps":[{"title":"المقلوب","body":"$\\cos\\theta = \\dfrac{12}{13}$: المجاور $12$ والوتر $13$"},{"title":"فيثاغورس","body":"المقابل $\\sqrt{169 - 144} = 5$"},{"title":"النتيجة","body":"$\\sin\\theta = \\dfrac{5}{13}$"}]},"check":[{"id":"c1","level":"تذكر","stem":"$\\cos\\theta$ في المثلث القائم:","options":["المجاور ÷ الوتر","المقابل ÷ الوتر","المقابل ÷ المجاور","الوتر ÷ المجاور"],"correct":0,"explanation":"تعريف.","why":["","هذا $\\sin$","هذا $\\tan$","هذا $\\sec$"]},{"id":"c2","level":"تطبيق","stem":"$\\sin x = \\dfrac{\\sqrt3}{2}$، فإن $\\csc x$:","options":["$\\dfrac{2}{\\sqrt3}$","$\\dfrac{\\sqrt3}{2}$","$\\dfrac12$","$2$"],"correct":0,"explanation":"المقلوب.","why":["","هذا sin نفسه.","هذا cos.","خطأ."]},{"id":"c3","level":"تطبيق","stem":"زاوية حادة و$\\tan\\theta = \\dfrac35$. ما $\\cos\\theta$؟","options":["$\\dfrac{5}{\\sqrt{34}}$","$\\dfrac{3}{\\sqrt{34}}$","$\\dfrac53$","$\\dfrac{5}{8}$"],"correct":0,"explanation":"الوتر $\\sqrt{9 + 25}$","why":["","هذا sin.","هذا cot.","جمعت بدل فيثاغورس."]}],"tahsili":{"count":5},"card":{"idea":"$\\sin$ مقابل/وتر، $\\cos$ مجاور/وتر، $\\tan$ مقابل/مجاور، والمقلوبات $\\csc, \\sec, \\cot$","method":"ارسم مثلثًا من النسبة المعطاة، أكمل الضلع الثالث بفيثاغورس، ثم اقرأ المطلوب.","when":"«$\\sin, \\cos, \\tan$» أو مقلوباتها في مثلث قائم.","mistake":"الخلط بين المقابل والمجاور، أو بين $\\sec$ (مقلوب $\\cos$) و$\\csc$ (مقلوب $\\sin$).","links":["math.trig.special","math.trig.solve-right"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.trig.solve-right', '{"minutes":6,"warm":{"id":"warm","level":"تذكر","stem":"$\\tan 60^\\circ$:","options":["$\\sqrt3$","$\\dfrac{\\sqrt3}{3}$","$\\dfrac{\\sqrt3}{2}$","$1$"],"correct":0,"explanation":"قيمة خاصة.","why":["","هذا $\\tan 30^\\circ$","هذا $\\sin 60^\\circ$","هذا $\\tan 45^\\circ$"]},"discover":{"blocks":["**إيجاد ضلع**: اختر النسبة التي تجمع الضلع المجهول والضلع المعلوم والزاوية المعلومة، ثم حل.\n\nوتر $8$ وزاوية $30^\\circ$: المقابل $8\\sin 30^\\circ = 4$","**زاوية الارتفاع**: بين الأفقي وخط النظر لأعلى. **زاوية الانخفاض**: بين الأفقي وخط النظر لأسفل.\n\nوهما متساويتان (متبادلتان داخليًا)."],"after":"برج على بعد $200\\,\\text{m}$ بزاوية ارتفاع $60^\\circ$: الارتفاع $200\\tan 60^\\circ = 200\\sqrt3\\,\\text{m}$","images":[{"src":"qimg/fd/math/trig-sides.svg","alt":"مثلث قائم فيه الزاوية θ عند الرأس الأيسر: الضلع المجاور لها على القاعدة، والمقابل هو الضلع الرأسي، والوتر يقابل الزاوية القائمة"}]},"cards":[{"title":"زاوية انخفاض","body":"صقر على ارتفاع $100\\,\\text{m}$ يرى أرنبًا بزاوية انخفاض $30^\\circ$:\n\nالبعد بينهما (الوتر) $= \\dfrac{100}{\\sin 30^\\circ} = 200\\,\\text{m}$"},{"title":"الظل","body":"ظل مبنى $350\\,\\text{m}$ والشمس بزاوية $30^\\circ$: الارتفاع $350\\tan 30^\\circ = \\dfrac{350}{\\sqrt3}\\,\\text{m}$"},{"title":"متوازي أضلاع","body":"قاعدته $9\\,\\text{cm}$ وضلعه $6\\,\\text{cm}$ والزاوية $30^\\circ$: الارتفاع $6\\sin 30^\\circ = 3$، والمساحة $27\\,\\text{cm}^2$"}],"example":{"question":"سلّم طوله $10\\,\\text{m}$ يميل على حائط ويصنع مع الأرض زاوية $60^\\circ$. ما ارتفاع نقطة ملامسته للحائط؟","steps":[{"title":"النسبة","body":"الارتفاع مقابل للزاوية والسلم وتر: $\\sin 60^\\circ$"},{"title":"الحساب","body":"$10 \\times \\dfrac{\\sqrt3}{2}$"},{"title":"الناتج","body":"$5\\sqrt3\\,\\text{m}$"}]},"check":[{"id":"c1","level":"فهم","stem":"زاوية الانخفاض تُقاس بين خط النظر و:","options":["الأفقي","الرأسي","الأرض دائمًا","الوتر"],"correct":0,"explanation":"تعريف.","why":["","ليس الرأسي.","الأفقي المار بعين الراصد.","خط النظر هو الوتر."]},{"id":"c2","level":"تطبيق","stem":"وتر $10$ وزاوية $30^\\circ$. الضلع المقابل:","options":["$5$","$5\\sqrt3$","$10\\sqrt3$","$20$"],"correct":0,"explanation":"$10\\sin 30^\\circ$","why":["","هذا المجاور.","خطأ.","قسمت."]},{"id":"c3","level":"تطبيق","stem":"من نقطة تبعد $20\\,\\text{m}$ عن قاعدة شجرة، زاوية الارتفاع لقمتها $45^\\circ$. ارتفاعها:","options":["$20\\,\\text{m}$","$10\\,\\text{m}$","$20\\sqrt2\\,\\text{m}$","$40\\,\\text{m}$"],"correct":0,"explanation":"$20\\tan 45^\\circ = 20$","why":["","قسمت على 2.","هذا الوتر.","ضاعفت."]}],"tahsili":{"count":5},"card":{"idea":"اختر النسبة التي تربط المعلوم بالمجهول، وزاوية الارتفاع = زاوية الانخفاض.","method":"ارسم المثلث، حدد الزاوية والضلعين (المعلوم والمجهول) بالنسبة لها، ثم اختر $\\sin$ أو $\\cos$ أو $\\tan$","when":"«زاوية ارتفاع»، «زاوية انخفاض»، «أوجد طول» في شكل قائم.","mistake":"قياس زاوية الانخفاض من الرأسي، أو استعمال $\\sin$ مكان $\\tan$","links":["math.trig.special","math.trig.right"]}}'::jsonb)
+on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
+  version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
+where public.foundation_lessons.content is distinct from excluded.content;
+insert into public.foundation_lessons (concept_id, content) values ('math.trig.special', '{"minutes":6,"warm":{"id":"warm","level":"تذكر","stem":"في المثلث $30^\\circ$–$60^\\circ$–$90^\\circ$ الضلع المقابل لـ $30^\\circ$:","options":["نصف الوتر","ضعف الوتر","يساوي الوتر","$\\sqrt3$ في الوتر"],"correct":0,"explanation":"قاعدة المثلث الخاص.","why":["","الوتر أطول.","ليس كذلك.","ليس كذلك."]},"discover":{"blocks":["**القيم الخاصة**:\n\n- $\\sin 30^\\circ = \\cos 60^\\circ = \\dfrac12$\n- $\\sin 60^\\circ = \\cos 30^\\circ = \\dfrac{\\sqrt3}{2}$\n- $\\sin 45^\\circ = \\cos 45^\\circ = \\dfrac{\\sqrt2}{2}$\n- $\\tan 30^\\circ = \\dfrac{\\sqrt3}{3}$ و$\\tan 45^\\circ = 1$ و$\\tan 60^\\circ = \\sqrt3$","**زوايا المحاور**:\n\n- $\\sin 0^\\circ = 0$ و$\\cos 0^\\circ = 1$\n- $\\sin 90^\\circ = 1$ و$\\cos 90^\\circ = 0$\n- $\\sin 180^\\circ = 0$ و$\\cos 180^\\circ = -1$"],"after":"$\\cot 30^\\circ = \\dfrac{1}{\\tan 30^\\circ} = \\sqrt3$، و$\\cot x$ غير معرفة حيث $\\sin x = 0$ مثل $0^\\circ$"},"cards":[{"title":"المثال المضاد","body":"$\\sin\\theta + \\cos\\theta = 1$ تتحقق عند $0^\\circ$ و$90^\\circ$، لكن عند $180^\\circ$: $0 + (-1) = -1$، فهي مثال مضاد."},{"title":"الجيب والظل صفر","body":"$\\sin\\theta = 0$ و$\\tan\\theta = 0$ عند $180^\\circ$ و$360^\\circ$"},{"title":"عبارة","body":"$\\tan 45^\\circ(1 - \\tan\\theta) + \\tan 45^\\circ(1 + \\tan\\theta) = 1 - \\tan\\theta + 1 + \\tan\\theta = 2$"}],"example":{"question":"أوجد $2\\sin 30^\\circ + \\tan 60^\\circ \\cos 30^\\circ$","steps":[{"title":"القيم","body":"$\\sin 30^\\circ = \\dfrac12$، $\\tan 60^\\circ = \\sqrt3$، $\\cos 30^\\circ = \\dfrac{\\sqrt3}{2}$"},{"title":"التعويض","body":"$2 \\times \\dfrac12 + \\sqrt3 \\times \\dfrac{\\sqrt3}{2} = 1 + \\dfrac32$"},{"title":"الناتج","body":"$\\dfrac52$"}]},"check":[{"id":"c1","level":"تذكر","stem":"$\\cot 30^\\circ$:","options":["$\\sqrt3$","$\\dfrac{\\sqrt3}{3}$","$\\dfrac12$","$2$"],"correct":0,"explanation":"مقلوب $\\tan 30^\\circ$","why":["","هذا $\\tan 30^\\circ$","هذا $\\sin 30^\\circ$","هذا $\\csc 30^\\circ$"]},{"id":"c2","level":"تذكر","stem":"$\\sin 90^\\circ$:","options":["$1$","$0$","$\\dfrac12$","غير معرف"],"correct":0,"explanation":"أعلى نقطة على دائرة الوحدة.","why":["","هذا $\\cos 90^\\circ$","هذا $\\sin 30^\\circ$","$\\tan 90^\\circ$ غير المعرف."]},{"id":"c3","level":"فهم","stem":"أي زاوية مثال مضاد لـ $\\sin\\theta - \\cos\\theta = 1$؟","options":["$0^\\circ$","$90^\\circ$","$180^\\circ$","كلها تحققها"],"correct":0,"explanation":"$0 - 1 = -1$","why":["","$1 - 0 = 1$ تتحقق.","$0 + 1 = 1$ تتحقق.","$0^\\circ$ لا تحققها."]}],"tahsili":{"count":5},"card":{"idea":"$\\frac12, \\frac{\\sqrt2}{2}, \\frac{\\sqrt3}{2}$ للجيب عند $30^\\circ, 45^\\circ, 60^\\circ$، والجيب تمام بالعكس.","method":"ارسم المثلثين الخاصين أو تذكر الجدول، ثم عوّض.","when":"زوايا $0^\\circ, 30^\\circ, 45^\\circ, 60^\\circ, 90^\\circ, 180^\\circ$","mistake":"الخلط بين $\\sin 30^\\circ$ و$\\cos 30^\\circ$، أو بين $\\tan$ و$\\cot$","links":["math.trig.right","math.trig.any-angle"]}}'::jsonb)
 on conflict (concept_id) do update set content = excluded.content, updated_at = now(),
   version = public.foundation_lessons.version + case when public.foundation_lessons.content = excluded.content then 0 else 1 end
 where public.foundation_lessons.content is distinct from excluded.content;
