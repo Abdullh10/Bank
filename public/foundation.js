@@ -106,13 +106,17 @@ export async function foundationEntry(ctx, box) {
 // ---------- الصفحة: الكتب، أو كتاب واحد، أو الدرس ----------
 // #/foundation: كتب آخر مادة فُتحت · #/foundation/subject/phys: كتب مادة · #/foundation/book/chem2-1: فصول كتاب واحد
 // #/foundation/<المفهوم>: الدرس. المادة تُعرف من الكتاب أو المفهوم نفسه.
-export async function pageFoundation(ctx, arg, sub) {
+export async function pageFoundation(ctx, arg, sub, extra) {
   if (ctx.teacher) teacherDefault(ctx.state);
-  if (arg !== null && sub !== 'present') presentOff();
+  if (arg !== null && sub !== 'present' && arg !== 'qs') presentOff();
   if (arg === 'class') { if (SUBJECTS[sub]) useSubject(sub); return classPage(ctx); }
+  // أسئلة التجميعات للعرض: اختيار الوحدة، ثم العرض (qs/<المادة>~u<الوحدة> أو qs/<المادة>~c~<المفهوم>)
+  if (arg === 'bank') { if (SUBJECTS[sub]) useSubject(sub); return bankPage(ctx); }
+  if (arg === 'qs') return qsPage(ctx, decodeURIComponent(sub || ''));
   if (arg === 'subject') { if (!SUBJECTS[sub]) { location.replace('#/foundation'); return; } useSubject(sub); return mapPage(ctx, null); }
   if (arg === 'book') { const k = sub ? decodeURIComponent(sub) : null; if (subjectOfBook(k)) useSubject(subjectOfBook(k)); return mapPage(ctx, k); }
-  if (arg) { useSubject(subjectOfConcept(decodeURIComponent(arg))); return lessonPage(ctx, arg, sub === 'present'); }
+  if (arg && sub === 'plan') { useSubject(subjectOfConcept(arg)); return planPage(ctx, arg); }
+  if (arg) { useSubject(subjectOfConcept(decodeURIComponent(arg))); return lessonPage(ctx, arg, sub === 'present', extra); }
   presentOff();
   return mapPage(ctx, null);
 }
@@ -144,7 +148,7 @@ let focusTitle = false; // الانتقال بين الكتب: ينتقل الت
 async function mapPage(ctx, bookId) {
   const { api, esc, $app, fail, toast } = ctx;
   const reviewer = !!ctx.reviewer;
-  const classLink = () => `<a class="btn" href="#/foundation/class">${line('users', 17)}إتقان طلابي</a>`;
+  const classLink = () => `<a class="btn" href="#/foundation/bank/${SK}">${line('mcq', 17)}أسئلة التجميعات</a><a class="btn" href="#/foundation/class">${line('users', 17)}إتقان طلابي</a>`;
   const [m, admin, cls] = await Promise.all([api(`/foundation/map?subject=${S().num}`), reviewer ? api('/foundation/admin').catch(() => null) : null,
     ctx.teacher && bookId ? api(`/foundation/class?subject=${S().num}`).catch(() => null) : null]);
   const shown = ctx.teacher ? readShown() : {};
@@ -184,7 +188,7 @@ async function mapPage(ctx, bookId) {
     const st = STATES[c.state] || STATES.new;
     const a = status[c.id];
     const refs = (c.books || []).filter(r => r !== here);
-    const go = teacher ? (c.lesson ? `<a class="linklike fd-prep" href="#/foundation/${encodeURIComponent(c.id)}">تحضير</a>` : '<span class="small muted">الدرس قيد الإعداد</span>')
+    const go = teacher ? (c.lesson ? `<a class="linklike fd-prep" href="#/foundation/${encodeURIComponent(c.id)}">تحضير</a><a class="linklike fd-prep" href="#/foundation/${encodeURIComponent(c.id)}/plan">خطة الحصة</a>` : '<span class="small muted">الدرس قيد الإعداد</span>')
       : c.lesson ? `<a class="btn ${c.state === 'review' || going(c) ? 'primary' : ''}" href="#/foundation/${encodeURIComponent(c.id)}">${
       m.preview ? 'معاينة' : going(c) ? 'أكمل الدرس' : c.state === 'review' ? 'راجع الدرس' : c.completed ? 'افتح الدرس' : 'ابدأ الدرس'}</a>` : '<span class="small muted">الدرس قيد الإعداد</span>';
     return `<li class="fd-node" data-concept="${esc(c.id)}">
@@ -423,7 +427,8 @@ async function classPage(ctx) {
     ${N && anyData && t.s3 + t.s2 + t.s1 > 0 ? `${dist(t)}<ul class="fc-counts"><li class="s3">متقن <b>${t.s3}</b></li><li class="s2">يحتاج مراجعة <b>${t.s2}</b></li><li class="s1">قيد التعلم <b>${t.s1}</b></li><li class="s0">لم يبدأ <b>${t.s0}</b></li></ul>
       <span class="small muted">أكمل الدرس ${t.done} من ${N} (الإكمال غير الإتقان)</span>${names('يحتاج مراجعة', t.review)}` : ''}
     <div class="fc-acts"><a class="btn fd-show-btn" href="#/foundation/${encodeURIComponent(c.id)}/present">${line('screen', 16)}اعرض</a>
-      <a class="linklike" href="#/foundation/${encodeURIComponent(c.id)}">تحضير</a></div></li>`;
+      <a class="linklike" href="#/foundation/${encodeURIComponent(c.id)}/plan">خطة الحصة</a>
+      ${N ? `<button type="button" class="linklike" data-send="${esc(c.id)}">أرسل لطلابي</button>` : ''}</div></li>`;
   const perStudent = studs.map(x => {
     const v = Object.values(x.states);
     return { x, s3: v.filter(st => st === 'mastered').length, s2: v.filter(st => st === 'review').length, s1: v.filter(st => st === 'learning').length, done: x.done.length };
@@ -454,16 +459,198 @@ async function classPage(ctx) {
         <tbody>${perStudent.map(r => `<tr><td>${who(r.x)}</td><td>${esc(r.x.section || '—')}</td><td class="num">${r.s3}</td><td class="num">${r.s2}</td><td class="num">${r.s1}</td><td class="num">${r.done}</td></tr>`).join('')}</tbody></table></div>
     </section>` : ''}`;
   document.getElementById('fc-sec')?.addEventListener('change', e => { fcSection = e.target.value; classPage(ctx); });
+  $app.querySelectorAll('[data-send]').forEach(b => { b.onclick = () => sendDialog(ctx, { id: b.dataset.send, title: cs.find(c => c.id === b.dataset.send)?.title || '' }, studs); });
 }
 
 function bindNote(ctx, again) {
   document.getElementById('fd-tnote-x')?.addEventListener('click', () => { try { localStorage.setItem(NOTE_KEY, '1'); } catch { /* تخزين غير متاح */ } again(); });
 }
 
+// ---------- أسئلة التجميعات في الحصة ----------
+// يختار المعلم وحدة فتُعرض أسئلتها المعتمدة سؤالًا سؤالًا: يجيب الطلاب، ثم «اكشف الإجابة» (التفسير وسبب خطأ كل بديل).
+const ORDERS = { book: 'بترتيب الوحدة', weak: 'أخطاء طلابي أولًا', year: 'الأحدث ورودًا في التحصيلي' };
+const QS_KEY = 'itqan.fd.qs';
+const qsPrefs = () => { try { return { order: 'book', count: 20, ...JSON.parse(sessionStorage.getItem(QS_KEY)) }; } catch { return { order: 'book', count: 20 }; } };
+const saveQs = p => { try { sessionStorage.setItem(QS_KEY, JSON.stringify(p)); } catch { /* تخزين غير متاح */ } };
+export const qsHref = (k, unit, concept) => `#/foundation/qs/${encodeURIComponent(`${k}~${concept ? `c~${concept}` : `u${unit}`}`)}`;
+
+async function bankPage(ctx) {
+  const { api, esc, $app } = ctx;
+  const d = await api(`/foundation/bank?subject=${S().num}`);
+  const pr = qsPrefs();
+  const units = d.units.filter(u => u.questions > 0);
+  const nav = `<nav class="fd-switch fd-subj" aria-label="المادة">${Object.entries(SUBJECTS).map(([k, x]) => `<a href="#/foundation/bank/${k}" class="${k === SK ? 'on' : ''}" ${k === SK ? 'aria-current="page"' : ''}><span>${esc(x.title)}</span></a>`).join('')}</nav>`;
+  $app.innerHTML = `<div class="crumbs"><a href="${subjectHref(SK)}">التأسيس · ${esc(S().title)}</a> ‹ أسئلة التجميعات</div>
+    ${nav}
+    <header class="fd-pagehead">${ttl('mcq', `أسئلة التجميعات للحصة · ${esc(S().title)}`, 'h1', 34)}
+      <p class="muted">اختر وحدة فتُعرض أسئلتها المعتمدة على الشاشة سؤالًا سؤالًا. يجيب الطلاب، ثم تكشف الإجابة وتفسيرها وسبب خطأ كل بديل.</p></header>
+    <section class="card fc-filters fb-opts">
+      <label for="fb-order">الترتيب</label><select id="fb-order">${Object.entries(ORDERS).map(([k, t]) => `<option value="${k}" ${pr.order === k ? 'selected' : ''}>${t}</option>`).join('')}</select>
+      <label for="fb-count">عدد الأسئلة</label><select id="fb-count">${[10, 20, 30].map(n => `<option ${pr.count === n ? 'selected' : ''}>${n}</option>`).join('')}</select>
+      <span class="small muted">«أخطاء طلابي أولًا» يرتب بأول إجابة لكل طالب من طلابك في التدريب ودروس التأسيس.</span>
+    </section>
+    ${units.length ? `<ul class="fb-units">${units.map(u => `<li class="card"><span class="fb-n">${ltr(String(u.number), esc)}</span>
+        <div><b>${esc(u.title)}</b><span class="small muted">${u.questions} سؤالًا معتمدًا</span></div>
+        <a class="btn fd-show-btn" href="${qsHref(SK, u.number)}">${line('screen', 16)}اعرض</a></li>`).join('')}</ul>`
+      : '<p class="notice info">لا توجد أسئلة معتمدة في هذه المادة بعد.</p>'}`;
+  const save = () => saveQs({ order: $app.querySelector('#fb-order').value, count: Number($app.querySelector('#fb-count').value) });
+  $app.querySelector('#fb-order').onchange = save; $app.querySelector('#fb-count').onchange = save;
+}
+
+let Q = null; // عرض الأسئلة الجاري
+async function qsPage(ctx, key) {
+  const { api } = ctx;
+  const m = /^(chem|phys)~(?:u(\d{1,3})|c~([a-z0-9][a-z0-9._-]{1,100}))$/.exec(key);
+  if (!m) { location.replace('#/foundation/bank'); return; }
+  const pr = qsPrefs();
+  if (!Q || Q.key !== key || Q.order !== pr.order || Q.count !== pr.count) {
+    useSubject(m[1]);
+    const qp = new URLSearchParams({ subject: SUBJECTS[m[1]].num, order: pr.order, count: pr.count, ...(m[2] ? { unit: m[2] } : { concept: m[3] }) });
+    const data = await api(`/foundation/bank?${qp}`);
+    Q = { key, order: pr.order, count: pr.count, data, i: 0, shown: {}, chosen: {}, back: m[3] ? `#/foundation/${encodeURIComponent(m[3])}` : `#/foundation/bank/${m[1]}` };
+  }
+  document.documentElement.classList.add('fd-presenting');
+  qsRender(ctx);
+}
+
+function qsRender(ctx) {
+  const { esc, $app } = ctx;
+  const d = Q.data, n = d.questions.length, q = d.questions[Q.i];
+  const dim = (() => { try { return localStorage.getItem('itqan.fd.dim') === '1'; } catch { return false; } })();
+  const title = d.concept?.title || d.unit?.title || '';
+  if (!q) {
+    $app.innerHTML = `<div class="fd-run fd-present"><div class="fd-tools"><a class="btn" id="fd-endshow" href="${Q.back}">${line('cross', 17)}خروج من العرض</a></div>
+      <p class="notice info">لا توجد أسئلة معتمدة هنا بعد.</p></div>`;
+    return;
+  }
+  const shown = !!Q.shown[q.id], pick = Q.chosen[q.id];
+  const notes = q.distractorNotes || [];
+  const opts = q.options.map((o, i) => {
+    const cls = shown ? (i === q.correctIndex ? 'ok' : i === pick ? 'bad' : 'dim') : i === pick ? 'picked' : '';
+    return `<button type="button" class="opt st-opt ${cls}" data-pick="${i}" ${shown ? 'disabled' : ''} aria-pressed="${i === pick}">
+      <span class="letter">${LETTERS[i]}</span><span>${inline(o, esc)}</span>${cls === 'ok' ? `<span class="st-mark">${line('check', 16)}</span>` : ''}</button>`;
+  }).join('');
+  const fb = shown ? `<div class="notice ok st-fb" role="status"><strong>${icon('check', 26)}<span>الإجابة الصحيحة: (${LETTERS[q.correctIndex]})</span></strong>
+      ${q.explanation ? `<p>${inline(q.explanation, esc)}</p>` : ''}
+      ${notes.some((x, i) => x && i !== q.correctIndex) ? `<p><b>لماذا البدائل الأخرى خطأ؟</b></p><ul class="fd-others-list">${q.options.map((_, i) => (i !== q.correctIndex && notes[i] ? `<li><b>(${LETTERS[i]})</b> ${inline(notes[i], esc)}</li>` : '')).join('')}</ul>` : ''}
+      ${q.classAnswered ? `<p class="small fb-class">من طلابك: أجاب عنه ${q.classAnswered}، وأخطأ فيه ${q.classWrong} في أول محاولة.</p>` : ''}</div>` : '';
+  $app.innerHTML = `<div class="fd-run fd-present${dim ? ' fd-dim' : ''}">
+    <header class="fd-head"><h1>أسئلة التجميعات · ${esc(title)}</h1>
+      <div class="fd-qbar" role="img" aria-label="السؤال ${Q.i + 1} من ${n}"><span style="width:${(100 * (Q.i + 1) / n).toFixed(1)}%"></span></div>
+      <div class="fd-stagename"><b>${Q.i + 1}/${n}</b> ${esc(ORDERS[Q.order])}${d.total > n ? ` · من ${d.total} سؤالًا` : ''}</div></header>
+    <div class="fd-tools"><span class="small fd-keys">الأسهم للتنقل · R لكشف الإجابة · F ملء الشاشة</span>
+      <button type="button" id="fd-dim" aria-pressed="${dim}">${line('eye', 17)}${dim ? 'فصل مضاء' : 'قاعة معتمة'}</button>
+      <button type="button" id="fd-fs">${line('expand', 17)}ملء الشاشة</button><a class="btn" id="fd-endshow" href="${Q.back}">${line('cross', 17)}خروج من العرض</a></div>
+    <div class="fd-body"><section class="card fd-q">
+      ${q.examYear ? `<span class="badge year">ورد في تحصيلي ${q.examYear}</span>` : ''}
+      <div class="st-stem">${stemHtml(q.stem, esc)}</div>
+      ${qImages(q.images, 'q-figs st-figs')}
+      ${q.stimulus ? `<div class="table-wrap"><table class="data-table"><thead><tr>${q.stimulus.headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>
+        <tbody>${q.stimulus.rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
+      <div class="st-opts">${opts}</div>
+      ${fb}
+      <div class="fd-qtools">${shown ? '' : `<button type="button" class="fd-reveal">${line('eye', 16)}اكشف الإجابة</button>`}</div>
+    </section></div>
+    <nav class="fd-bar"><div>
+      ${Q.i > 0 ? `<button type="button" id="fd-back">${line('prev', 17)}السابق</button>` : ''}
+      ${Q.i < n - 1 ? `<button type="button" class="primary" id="fd-next">السؤال التالي${line('next', 17)}</button>` : `<a class="btn primary" href="${Q.back}">انتهت الأسئلة</a>`}
+    </div></nav></div>`;
+  const go = i => { Q.i = Math.max(0, Math.min(n - 1, i)); qsRender(ctx); window.scrollTo(0, 0); };
+  document.getElementById('fd-next')?.addEventListener('click', () => go(Q.i + 1));
+  document.getElementById('fd-back')?.addEventListener('click', () => go(Q.i - 1));
+  document.getElementById('fd-fs')?.addEventListener('click', fullscreen);
+  document.getElementById('fd-dim')?.addEventListener('click', () => {
+    try { localStorage.setItem('itqan.fd.dim', localStorage.getItem('itqan.fd.dim') === '1' ? '0' : '1'); } catch { /* تخزين غير متاح */ }
+    qsRender(ctx);
+  });
+  $app.querySelector('.fd-reveal')?.addEventListener('click', () => { Q.shown[q.id] = true; qsRender(ctx); });
+  // اختيار الصف (اختياري): يُعلَّم البديل الذي اختاره الطلاب قبل الكشف، ولا يُحفظ شيء
+  $app.querySelectorAll('[data-pick]').forEach(b => { b.onclick = () => { const v = Number(b.dataset.pick); Q.chosen[q.id] = Q.chosen[q.id] === v ? undefined : v; qsRender(ctx); }; });
+}
+
+// ---------- خطة حصة 45 دقيقة (للمعلم) ----------
+// تُبنى من محتوى الدرس المعتمد نفسه ومن حالة طلاب المعلم في المتطلبات السابقة. تُطبع، وكل مقطع يُفتح في وضع العرض من مرحلته.
+async function planPage(ctx, id) {
+  const { api, esc, $app } = ctx;
+  const [d, cls] = await Promise.all([api(`/foundation/lesson?id=${encodeURIComponent(id)}`), api(`/foundation/class?subject=${S().num}`).catch(() => null)]);
+  const c = d.content, k = c.card, studs = cls?.students || [], N = studs.length;
+  const cnt = (pid, sts) => studs.filter(x => sts.includes(x.states[pid] || 'new')).length;
+  const preState = pid => (cnt(pid, ['new']) === N ? 'لم يبدأه طلابك بعد'
+    : `متقن ${cnt(pid, ['mastered'])} · يحتاج مراجعة ${cnt(pid, ['review'])} · قيد التعلم ${cnt(pid, ['learning'])} · لم يبدأ ${cnt(pid, ['new'])}`);
+  const pres = st => `<a class="btn fd-show-btn no-print" href="#/foundation/${encodeURIComponent(id)}/present/${st}">${line('screen', 15)}اعرض</a>`;
+  // الحروف بترتيب العرض نفسه عند المعلم (ثابت لكل سؤال)، فما في الخطة المطبوعة يطابق ما على الشاشة
+  const ord = key => seeded([...Array(4).keys()].slice(0, (key === 'warm' ? c.warm : c.check.find(q => q.id === key)).options.length), `${id}|${key}`);
+  const optsLine = (q, key) => ord(key).map((o, pos) => `${LETTERS[pos]}) ${inline(q.options[o], esc)}${o === q.correct ? ' ✓' : ''}`).join(' · ');
+  const ans = (q, key) => { const pos = ord(key).indexOf(q.correct); return `${LETTERS[pos]}) ${inline(q.options[q.correct], esc)}`; };
+  const sec = (min, t, body, st) => `<section class="card fp-sec"><div class="fp-h"><span class="fp-min">${min} د</span><h2>${t}</h2>${st ? pres(st) : ''}</div>${body}</section>`;
+  const pre = d.prereqs.map(p => `<li><b>${esc(p.title)}</b>${N ? ` <span class="small muted">· ${preState(p.id)}</span>` : ''}
+    ${p.lesson ? ` <a class="no-print" href="#/foundation/${encodeURIComponent(p.id)}/present">اعرضه</a>` : ''}</li>`).join('');
+  $app.innerHTML = `<div class="fd-plan">
+    <div class="crumbs no-print"><a href="${subjectHref(SK)}">التأسيس · ${esc(S().title)}</a> ‹ <a href="#/foundation/${encodeURIComponent(id)}">${esc(d.concept.title)}</a> ‹ خطة الحصة</div>
+    <header class="fd-pagehead">${ttl('notes', `خطة حصة: ${esc(d.concept.title)}`, 'h1', 34)}
+      <p class="muted">${(d.concept.books || []).map(b => bookRef(b, esc)).join(' · ')} · 45 دقيقة تقريبًا${N ? ` · ${count(N, ['طالب واحد', 'طالبان', 'طلاب', 'طالبًا'])}` : ''}</p>
+      <div class="actions no-print"><button type="button" id="fp-print">${line('print', 16)}طباعة الخطة</button>
+        <a class="btn" href="${qsHref(SK, null, id)}">${line('mcq', 16)}أسئلة التجميعات</a>
+        <button type="button" id="fp-send">${line('mail', 16)}أرسل لطلابي</button>
+        <a class="btn fd-show-btn" href="#/foundation/${encodeURIComponent(id)}/present">${line('screen', 16)}اعرض الدرس كاملًا</a></div></header>
+    ${sec(3, 'التشخيص', `<p>${inline(c.warm.stem, esc)}</p><p class="small">${optsLine(c.warm, 'warm')}</p>
+      <p class="small muted">اطلب من الطلاب الإجابة قبل الشرح، ثم انتقل دون كشف الإجابة إن أردت العودة إليه بعد الشرح.</p>`, 1)}
+    ${pre ? sec(5, 'المتطلبات السابقة', `<ul>${pre}</ul>${N ? '' : '<p class="small muted">تظهر حالة طلابك في كل متطلب حين يبدؤون دروس التأسيس.</p>'}`) : ''}
+    ${sec(pre ? 15 : 20, 'الشرح', `<ol>${c.cards.map(x => `<li><b>${esc(x.title)}</b></li>`).join('')}</ol>
+      <p><b>مثال محلول:</b> ${inline(c.example.question, esc)} <span class="small muted">(${c.example.steps.length} خطوات)</span></p>`, 3)}
+    ${sec(7, 'التحقق من الفهم', `<ol>${c.check.map(q => `<li>${inline(q.stem, esc)} <span class="small">الإجابة: ${ans(q, q.id)}</span></li>`).join('')}</ol>`, 5)}
+    ${sec(10, 'أسئلة التجميعات', `<p>${d.bank.length ? `أسئلة من التجميعات المعتمدة على هذا المفهوم، تُعرض سؤالًا سؤالًا مع الكشف والتفسير.` : 'لا أسئلة معتمدة مربوطة بالمفهوم بعد.'}</p>
+      ${d.bank.length ? `<a class="btn fd-show-btn no-print" href="${qsHref(SK, null, id)}">${line('screen', 15)}اعرض أسئلة المفهوم</a>` : ''}`)}
+    ${sec(5, 'الخاتمة: بطاقة الإتقان', `<dl class="fp-card"><dt>الفكرة</dt><dd>${inline(k.idea, esc)}</dd><dt>الطريقة</dt><dd>${inline(k.method, esc)}</dd>
+      ${k.formula ? `<dt>القانون</dt><dd class="fd-eq">${inline(k.formula, esc)}</dd>` : ''}<dt>الخطأ الشائع</dt><dd>${inline(k.mistake, esc)}</dd></dl>`, 7)}
+    <section class="card fp-sec"><div class="fp-h"><h2>بعد الحصة</h2></div>
+      <p>أرسل الدرس لطلابك ليكملوه ويجيبوا عن أسئلته: حالة كل طالب في «إتقان طلابي» تتغير بأدائه في الأسئلة، لا بإكمال الدرس.</p></section>
+  </div>`;
+  $app.querySelector('#fp-print').onclick = () => window.print();
+  $app.querySelector('#fp-send').onclick = () => sendDialog(ctx, { id, title: d.concept.title }, studs);
+}
+
+// ---------- «أرسل لطلابي»: رسالة فيها زر يفتح درس التأسيس (أداة التواصل الموجودة) ----------
+// الرابط يُحمل في نص الرسالة برمز [[fd:<المفهوم>]] فيعرضه صندوق رسائل الطالب زرًّا (student.js)؛ ولا يفتح الطالب إلا درسًا معتمدًا.
+function sendDialog(ctx, concept, studs) {
+  const { api, esc, toast } = ctx;
+  const sections = [...new Set(studs.map(x => x.section).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ar'));
+  const weak = studs.filter(x => ['review', 'learning'].includes(x.states[concept.id]));
+  const dlg = document.createElement('dialog');
+  dlg.className = 'bal-dlg fd-send';
+  const title = `راجع درس: ${concept.title}`.slice(0, 80);
+  dlg.innerHTML = `<form method="dialog"><h2>أرسل الدرس لطلابي</h2>
+    <fieldset class="st-rep-opts"><legend class="small muted">إلى من؟</legend>
+      <label class="st-radio"><input type="radio" name="fs-to" value="all" checked> كل طلابي${studs.length ? ` (${studs.length})` : ''}</label>
+      ${sections.length > 1 ? `<label class="st-radio"><input type="radio" name="fs-to" value="section"> شعبة: <select id="fs-sec">${sections.map(x => `<option>${esc(x)}</option>`).join('')}</select></label>` : ''}
+      ${weak.length ? `<label class="st-radio"><input type="radio" name="fs-to" value="weak"> من يحتاج مراجعة أو قيد التعلم فيه (${weak.length})</label>` : ''}
+    </fieldset>
+    <label for="fs-title" class="small">العنوان</label><input id="fs-title" maxlength="80" value="${esc(title)}">
+    <label for="fs-body" class="small">الرسالة</label>
+    <textarea id="fs-body" dir="auto" maxlength="420" rows="3">ادخل إلى درس التأسيس «${esc(concept.title)}» من الزر أدناه، وأكمل مراحله، ثم حل التحدي السريع في آخره.</textarea>
+    <p class="small muted">تصل في «رسائل معلمي» ومعها زر «افتح الدرس».</p>
+    <p class="notice bad small" id="fs-err" hidden></p>
+    <div class="actions"><button type="button" class="primary" id="fs-send">أرسل</button><button value="no">إلغاء</button></div></form>`;
+  document.body.append(dlg);
+  dlg.addEventListener('close', () => dlg.remove());
+  dlg.querySelector('#fs-send').onclick = async e => {
+    const to = dlg.querySelector('[name=fs-to]:checked').value, err = dlg.querySelector('#fs-err');
+    const target = to === 'section' ? { mode: 'section', section: dlg.querySelector('#fs-sec').value }
+      : to === 'weak' ? { mode: 'students', students: weak.map(x => x.id) } : { mode: 'all' };
+    const body = `${dlg.querySelector('#fs-body').value.trim()}\n[[fd:${concept.id}]]`;
+    const btn = e.currentTarget; btn.disabled = true;
+    try {
+      await api('/staff/comms', { method: 'POST', body: { kind: 'message', title: dlg.querySelector('#fs-title').value.trim(), body, target } });
+      dlg.close(); toast('أُرسل الدرس لطلابك');
+    } catch (x) { btn.disabled = false; err.textContent = x.message; err.hidden = false; }
+  };
+  dlg.showModal();
+}
+
 // ---------- مشغّل الدرس ----------
 let L = null; // الدرس الجاري
 
-async function lessonPage(ctx, id, present = false) {
+async function lessonPage(ctx, id, present = false, startAt) {
   const { api } = ctx;
   lastConcept = id;
   if (!L || L.id !== id) {
@@ -473,6 +660,8 @@ async function lessonPage(ctx, id, present = false) {
   }
   // العرض في الحصة: للمعلم والفريق فقط (الطالب لا يملك وضع المعاينة)
   L.present = present && !!L.data.preview;
+  // من خطة الحصة: يبدأ العرض من المرحلة المطلوبة (present/<رقم المرحلة من 1 إلى 7>)
+  if (L.present && /^[1-7]$/.test(String(startAt || ''))) { L.stage = Number(startAt) - 1; if (L.stage === 3) L.step = Math.max(L.step, 1); }
   if (present && !L.present) { location.replace(`#/foundation/${encodeURIComponent(id)}`); return; }
   document.documentElement.classList.toggle('fd-presenting', L.present);
   if (L.present && L.data.teacher) markShown(id, L.data.concept.title);
@@ -489,13 +678,13 @@ const fullscreen = () => {
   if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
   else document.documentElement.requestFullscreen?.().catch(() => {});
 };
-window.addEventListener('hashchange', () => { if (!/\/present$/.test(location.hash)) presentOff(); });
+window.addEventListener('hashchange', () => { if (!/\/present(\/[1-7])?$|^#\/foundation\/qs\//.test(location.hash)) presentOff(); });
 document.addEventListener('keydown', e => {
-  if (!L?.present || !document.querySelector('.fd-present') || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (!document.querySelector('.fd-present') || e.altKey || e.ctrlKey || e.metaKey) return;
   if (e.target.closest?.('input, textarea, select, [contenteditable]')) return;
   const click = id => { const b = document.getElementById(id); if (b && !b.disabled) { e.preventDefault(); b.click(); } };
   // البطاقات: السهم يقلب البطاقة أولًا، ثم ينتقل إلى المرحلة التالية بعد آخرها (وكذلك للخلف)
-  const cards = L.stage === 2 ? L.data.content.cards.length : 0;
+  const cards = document.getElementById('fd-deck') && L?.present && L.stage === 2 ? L.data.content.cards.length : 0;
   if (e.key === 'ArrowLeft' || e.key === 'PageDown') click(cards && L.card < cards - 1 ? 'fd-cnext' : 'fd-next');
   else if (e.key === 'ArrowRight' || e.key === 'PageUp') click(cards && L.card > 0 ? 'fd-cprev' : 'fd-back');
   else if (e.key === 'Escape' && !document.fullscreenElement) click('fd-endshow');
@@ -536,7 +725,7 @@ function render(ctx) {
     ? `<div class="fd-tools"><span class="small fd-keys">الأسهم للتنقل · R لكشف الإجابة · F ملء الشاشة</span>
         <button type="button" id="fd-dim" aria-pressed="${dim}">${line('eye', 17)}${dim ? 'فصل مضاء' : 'قاعة معتمة'}</button>
         <button type="button" id="fd-fs">${line('expand', 17)}ملء الشاشة</button><a class="btn" id="fd-endshow" href="#/foundation/${id}">${line('cross', 17)}خروج من العرض</a></div>`
-    : `<div class="fd-tools">${d.teacher ? '<span class="small muted">تحضير الدرس: الإجابات ظاهرة لك، ولا تُحفظ</span>' : ''}<button type="button" class="primary fd-show-btn" id="fd-show">${line('screen', 17)}اعرض في الحصة</button></div>`;
+    : `<div class="fd-tools">${d.teacher ? '<span class="small muted">تحضير الدرس: الإجابات ظاهرة لك، ولا تُحفظ</span>' : ''}${d.teacher ? `<a class="btn" href="#/foundation/${id}/plan">${line('notes', 17)}خطة الحصة</a>` : ''}<button type="button" class="primary fd-show-btn" id="fd-show">${line('screen', 17)}اعرض في الحصة</button></div>`;
   $app.innerHTML = `<div class="fd-run${L.present ? ` fd-present${dim ? ' fd-dim' : ''}` : ''}${d.preview && !L.present ? ' fd-wide' : ''}">
     <div class="crumbs">${d.preview ? '' : '<a href="#/tahsili">الاستعداد للتحصيلي</a> ‹ '}<a href="${subjectHref(SK)}">التأسيس · ${esc(S().title)}</a> ‹ ${home ? `<a href="${bookHref(home)}">${bookName(home, esc)}</a>` : 'الكيمياء'}</div>
     <header class="fd-head">
@@ -793,6 +982,18 @@ async function cardStage(ctx) {
       next.map(n => `<li><a href="#/foundation/${encodeURIComponent(n.id)}">${esc(n.title)}</a></li>`).join('')}${
       links.map(id => `<li>${esc(titleOf(id))}</li>`).join('')}</ul></section>` : ''}`;
   document.getElementById('fd-quick')?.addEventListener('click', e => startConceptPractice(ctx, L.id, e.currentTarget, true));
+  // المعلم في آخر الدرس: يرسله لطلابه ليكملوه ويجيبوا عن أسئلته
+  if (L.data.teacher) {
+    box.insertAdjacentHTML('beforeend', `<section class="card fd-after-class"><p>انتهى الدرس. أرسله لطلابك ليكملوه ويجيبوا عن أسئلته، فتتغير حالتهم في «إتقان طلابي».</p>
+      <div class="actions"><button type="button" class="primary" id="fd-send">${line('mail', 16)}أرسل لطلابي</button>
+      <a class="btn" href="${qsHref(subjectOfConcept(L.id), null, L.id)}">${line('mcq', 16)}أسئلة التجميعات على المفهوم</a></div></section>`);
+    document.getElementById('fd-send').onclick = async e => {
+      const b = e.currentTarget; b.disabled = true;
+      const cls = await api(`/foundation/class?subject=${SUBJECTS[subjectOfConcept(L.id)].num}`).catch(() => null);
+      b.disabled = false;
+      sendDialog(ctx, { id: L.id, title: L.data.concept.title }, cls?.students || []);
+    };
+  }
 }
 
 export const resetFoundation = () => { L = null; };

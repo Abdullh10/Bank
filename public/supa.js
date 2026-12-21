@@ -241,6 +241,8 @@ export async function supaApi(path, { method = 'GET', body = {} } = {}) {
   if (p === '/foundation/answer') return rpc('foundation_answer', { p_concept: body.concept, p_item: body.item ?? null, p_question: body.question ?? null, p_choice: body.choice });
   if (p === '/foundation/save') return rpc('foundation_save', { p_concept: body.concept, p_stage: body.stage });
   if (p === '/foundation/practice') return rpc('foundation_practice', { p_concept: body.concept, p_count: Number(body.count) || 5 });
+  if (p === '/foundation/bank') return rpc('teacher_bank_present', { p_subject: Number(f.subject) || 2, p_unit: f.unit ? Number(f.unit) : null,
+    p_concept: f.concept || null, p_order: f.order || 'book', p_limit: Number(f.count) || 30 });
   if (p === '/foundation/class') return rpc('teacher_foundation_class', { p_subject: Number(f.subject) || 2 });
   if (p === '/foundation/admin') return rpc('foundation_admin_list');
   if (p === '/foundation/status') return rpc('foundation_set_status', { p_concept: body.concept, p_status: body.status });
