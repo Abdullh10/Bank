@@ -303,10 +303,15 @@ async function pageHome() {
         ${progress('أهداف اكتملت أسئلتها المعتمدة', s.coverage.approved_complete, o.n, 'ok')}
       </div>
     </section>
-    ${state.course?.kind === 'tahsili' && isReviewer() && state.supabase ? `<section class="card fd-resume"><span>${icon('layers', 28)} <b>التأسيس</b>: دروس المفاهيم ومراجعتها واعتمادها قبل ظهورها للطلاب</span><a class="btn primary" href="#/foundation">معاينة ومراجعة ←</a></section>` : ''}
+    ${foundationCard()}
     <div class="section-title">${ttl('chapters', 'الفصول')}<a class="see-all" href="#/chapters">عرض الكل ${line('next', 16)}</a></div>
     <div class="grid cards">${chapters.map(chapterCard).join('')}</div>`;
 }
+// معلم مسند له التحصيلي: يفتح «التأسيس» للعرض في الحصة ومتابعة إتقان طلابه (الدروس المعتمدة فقط)
+const tahsiliTeacher = () => state.user?.role === 'viewer' && (state.courses || []).some(c => c.kind === 'tahsili');
+const foundationCard = () => (state.course?.kind !== 'tahsili' || !state.supabase ? ''
+  : isReviewer() ? `<section class="card fd-resume"><span>${icon('layers', 28)} <b>التأسيس</b>: دروس المفاهيم ومراجعتها واعتمادها قبل ظهورها للطلاب</span><a class="btn primary" href="#/foundation">معاينة ومراجعة ←</a></section>`
+  : tahsiliTeacher() ? `<section class="card fd-resume"><span>${icon('layers', 28)} <b>التأسيس</b>: دروس المفاهيم المعتمدة للعرض في الحصة، وإتقان طلابك فيها</span><span class="actions"><a class="btn" href="#/foundation/class">إتقان طلابي</a><a class="btn primary" href="#/foundation">دروس التأسيس ←</a></span></section>` : '');
 const kpi = (v, l, ic = 'reports', tone) => `<div class="card">${icon(ic, 46, tone)}<div class="value">${esc(v ?? 0)}</div><div class="label">${esc(l)}</div></div>`;
 const progress = (label, v, t, cls = '') => `<div class="progress-line"><span>${esc(label)}</span>
   <span class="muted small">${v || 0} من ${t || 0} (${pct(v, t)}%)</span>${bar(v, t, cls)}</div>`;
@@ -324,7 +329,7 @@ async function pageChapters() {
   const chapters = await api('/chapters');
   $app.innerHTML = `<div class="crumbs"><a href="#/course">المقرر</a> ‹ الفصول</div>
     <div class="hero"><div class="hero-ic">${icon('chapters', 52)}<div><h1>${state.course?.kind === 'tahsili' ? 'مواد الاختبار ووحداتها' : 'فصول المقرر'}</h1><p class="muted">مرتبة وفق ملف أهداف المقرر المعتمد في المشروع.</p></div></div></div>
-    ${state.course?.kind === 'tahsili' && isReviewer() && state.supabase ? `<section class="card fd-resume"><span>${icon('layers', 28)} <b>التأسيس</b>: دروس المفاهيم ومراجعتها واعتمادها قبل ظهورها للطلاب</span><a class="btn primary" href="#/foundation">معاينة ومراجعة ←</a></section>` : ''}
+    ${foundationCard()}
     <div class="grid cards">${chapters.map(chapterCard).join('')}</div>`;
 }
 
@@ -1118,7 +1123,8 @@ async function route() {
     else if (!page) { pageCourses({ esc, $app, courses: state.courses, current: state.course, isOwner: can('edit'), select: setCourse }); homeTop(true); }
     else if (page === 'subject' && can('edit') && state.subjects?.length) await pageSubject(sctx, decodeURIComponent(arg || ''));
     else if (page === 'compare' && can('edit') && state.subjects?.length) await pageCompare(sctx);
-    else if (page === 'foundation' && isReviewer() && state.supabase) await pageFoundation({ ...ctx, reviewer: true }, arg ? decodeURIComponent(arg) : null, hash.split('/')[3]);
+    else if (page === 'foundation' && (isReviewer() || tahsiliTeacher()) && state.supabase)
+      await pageFoundation({ ...ctx, reviewer: isReviewer(), teacher: !isReviewer() }, arg ? decodeURIComponent(arg) : null, hash.split('/')[3]);
     else if (page === 'course') await pageHome();
     else if (page === 'chapters') await pageChapters();
     else if (page === 'chapter') await pageChapter(arg);
