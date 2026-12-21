@@ -15,10 +15,10 @@
   <meta name="theme-color" content="#12305a" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#081322" media="(prefers-color-scheme: dark)">
   <!-- version:start (يُولَّد بـ scripts/stamp-version.js؛ لا تعدّله يدويًا) -->
-  <meta name="itqan-version" content="73b5c2e02f">
-  <script type="importmap">{"imports":{"./app.js":"./app.js?v=73b5c2e02f","./bidi.js":"./bidi.js?v=73b5c2e02f","./config.js":"./config.js?v=73b5c2e02f","./courses.js":"./courses.js?v=73b5c2e02f","./daily.js":"./daily.js?v=73b5c2e02f","./dashboard.js":"./dashboard.js?v=73b5c2e02f","./dates.js":"./dates.js?v=73b5c2e02f","./exam-docx.js":"./exam-docx.js?v=73b5c2e02f","./exam.js":"./exam.js?v=73b5c2e02f","./foundation.js":"./foundation.js?v=73b5c2e02f","./icons.js":"./icons.js?v=73b5c2e02f","./impact-stats.js":"./impact-stats.js?v=73b5c2e02f","./impact.js":"./impact.js?v=73b5c2e02f","./math.js":"./math.js?v=73b5c2e02f","./media.js":"./media.js?v=73b5c2e02f","./notes.js":"./notes.js?v=73b5c2e02f","./omr-engine.js":"./omr-engine.js?v=73b5c2e02f","./omr-pdf.js":"./omr-pdf.js?v=73b5c2e02f","./omr-qr.js":"./omr-qr.js?v=73b5c2e02f","./omr-queue.js":"./omr-queue.js?v=73b5c2e02f","./omr-scan.js":"./omr-scan.js?v=73b5c2e02f","./omr-sheets.js":"./omr-sheets.js?v=73b5c2e02f","./omr-template.js":"./omr-template.js?v=73b5c2e02f","./omr.js":"./omr.js?v=73b5c2e02f","./paginate.js":"./paginate.js?v=73b5c2e02f","./roles.js":"./roles.js?v=73b5c2e02f","./staff.js":"./staff.js?v=73b5c2e02f","./student.js":"./student.js?v=73b5c2e02f","./subjects.js":"./subjects.js?v=73b5c2e02f","./supa.js":"./supa.js?v=73b5c2e02f","./survey.js":"./survey.js?v=73b5c2e02f","./teacher-home.js":"./teacher-home.js?v=73b5c2e02f","./validate.js":"./validate.js?v=73b5c2e02f"}}</script>
-  <link rel="stylesheet" href="styles.css?v=73b5c2e02f">
-  <script type="module" src="app.js?v=73b5c2e02f"></script>
+  <meta name="itqan-version" content="48fb7ade77">
+  <script type="importmap">{"imports":{"./app.js":"./app.js?v=48fb7ade77","./bidi.js":"./bidi.js?v=48fb7ade77","./config.js":"./config.js?v=48fb7ade77","./courses.js":"./courses.js?v=48fb7ade77","./daily.js":"./daily.js?v=48fb7ade77","./dashboard.js":"./dashboard.js?v=48fb7ade77","./dates.js":"./dates.js?v=48fb7ade77","./exam-docx.js":"./exam-docx.js?v=48fb7ade77","./exam.js":"./exam.js?v=48fb7ade77","./foundation.js":"./foundation.js?v=48fb7ade77","./icons.js":"./icons.js?v=48fb7ade77","./impact-stats.js":"./impact-stats.js?v=48fb7ade77","./impact.js":"./impact.js?v=48fb7ade77","./math.js":"./math.js?v=48fb7ade77","./media.js":"./media.js?v=48fb7ade77","./notes.js":"./notes.js?v=48fb7ade77","./omr-engine.js":"./omr-engine.js?v=48fb7ade77","./omr-pdf.js":"./omr-pdf.js?v=48fb7ade77","./omr-qr.js":"./omr-qr.js?v=48fb7ade77","./omr-queue.js":"./omr-queue.js?v=48fb7ade77","./omr-scan.js":"./omr-scan.js?v=48fb7ade77","./omr-sheets.js":"./omr-sheets.js?v=48fb7ade77","./omr-template.js":"./omr-template.js?v=48fb7ade77","./omr.js":"./omr.js?v=48fb7ade77","./paginate.js":"./paginate.js?v=48fb7ade77","./roles.js":"./roles.js?v=48fb7ade77","./staff.js":"./staff.js?v=48fb7ade77","./student.js":"./student.js?v=48fb7ade77","./subjects.js":"./subjects.js?v=48fb7ade77","./supa.js":"./supa.js?v=48fb7ade77","./survey.js":"./survey.js?v=48fb7ade77","./teacher-home.js":"./teacher-home.js?v=48fb7ade77","./validate.js":"./validate.js?v=48fb7ade77"}}</script>
+  <link rel="stylesheet" href="styles.css?v=48fb7ade77">
+  <script type="module" src="app.js?v=48fb7ade77"></script>
   <!-- version:end -->
   <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm" crossorigin>
 </head>
@@ -45,6 +45,7 @@
       <div class="nav-group"><h6>المحتوى</h6>
         <a href="#/" data-nav="home" data-perm="staff"><i data-line="home"></i><span>الرئيسية</span></a>
         <a href="#/course" data-nav="course" data-perm="staff"><i data-line="layers"></i><span>المقرر</span></a>
+        <a href="#/foundation" data-nav="foundation" data-perm="staff" hidden><i data-line="screen"></i><span>دروس التأسيس</span></a>
         <a href="#/bank" data-nav="bank" data-perm="bank"><i data-line="bank"></i><span>بنك الأسئلة</span></a>
         <a href="#/exam" data-nav="exam" data-perm="exam"><i data-line="exam"></i><span>الاختبارات</span></a>
       </div>

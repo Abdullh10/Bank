@@ -32,6 +32,17 @@ const subjectOfBook = k => Object.keys(SUBJECTS).find(s => k in SUBJECTS[s].book
 const subjectOfConcept = id => (SUBJECTS[String(id).split('.')[0]] ? String(id).split('.')[0] : 'chem');
 const ALL_BOOKS = Object.assign({}, ...Object.values(SUBJECTS).map(x => x.books));
 export const subjectHref = k => `#/foundation/subject/${k}`;
+// آخر درس عرضه المعلم والدروس التي عرضها: على هذا الجهاز فقط (تفضيل واجهة، لا بيانات طلاب)
+const SHOWN_KEY = 'itqan.fd.shown';
+const readShown = () => { try { return JSON.parse(localStorage.getItem(SHOWN_KEY)) || {}; } catch { return {}; } };
+export const lastShown = () => Object.entries(readShown()).map(([id, v]) => ({ id, ...v })).sort((a, b) => b.at - a.at)[0] || null;
+const markShown = (id, title) => { const all = readShown(); all[id] = { title, at: Date.now() };
+  try { localStorage.setItem(SHOWN_KEY, JSON.stringify(Object.fromEntries(Object.entries(all).sort((a, b) => b[1].at - a[1].at).slice(0, 300)))); } catch { /* تخزين غير متاح */ } };
+// ترتيب ثابت للبدائل عند المعلم: الترتيب نفسه على الآيباد وعلى شاشة العرض (حروف البدائل لا تتغير بين التحضير والحصة)
+const seeded = (a, seed) => { let h = 2166136261; for (const ch of seed) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+  const r = [...a]; for (let i = r.length - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; const j = h % (i + 1); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+const NOTE_KEY = 'itqan.fd.tnote';
+const noteSeen = () => { try { return !!localStorage.getItem(NOTE_KEY); } catch { return false; } };
 const shuffle = a => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
 const ttl = (ic, html, tag = 'h2', size = 30) => `<${tag} class="ttl">${icon(ic, size)}<span>${html}</span></${tag}>`;
 // «كيمياء 2-1 · الدرس 5-3»: الأرقام بشرطة تُعزل من اليسار لليمين، وإلا انقلبت في السطر العربي («1-2»)
@@ -134,7 +145,13 @@ async function mapPage(ctx, bookId) {
   const { api, esc, $app, fail, toast } = ctx;
   const reviewer = !!ctx.reviewer;
   const classLink = () => `<a class="btn" href="#/foundation/class">${line('users', 17)}إتقان طلابي</a>`;
-  const [m, admin] = await Promise.all([api(`/foundation/map?subject=${S().num}`), reviewer ? api('/foundation/admin').catch(() => null) : null]);
+  const [m, admin, cls] = await Promise.all([api(`/foundation/map?subject=${S().num}`), reviewer ? api('/foundation/admin').catch(() => null) : null,
+    ctx.teacher && bookId ? api(`/foundation/class?subject=${S().num}`).catch(() => null) : null]);
+  const shown = ctx.teacher ? readShown() : {};
+  // إتقان طلاب المعلم في المفهوم (من الدالة نفسها لصفحة «إتقان طلابي»): يظهر فقط حين يكون للمعلم طلاب
+  const classOf = id => { if (!cls?.students?.length) return '';
+    const n = cls.students.length, mm = cls.students.filter(x => x.states[id] === 'mastered').length, rv = cls.students.filter(x => x.states[id] === 'review').length;
+    return `<span class="small fd-cls">أتقنه ${mm} من ${n}${rv ? ` · <span class="fc-rv">يحتاج مراجعة ${rv}</span>` : ''}</span>`; };
   const byId = Object.fromEntries(m.concepts.map(c => [c.id, c]));
   const status = Object.fromEntries((admin || []).map(a => [a.id, a]));
   const core = m.concepts.filter(c => c.scope === 'core');
@@ -167,18 +184,19 @@ async function mapPage(ctx, bookId) {
     const st = STATES[c.state] || STATES.new;
     const a = status[c.id];
     const refs = (c.books || []).filter(r => r !== here);
-    const go = c.lesson ? `<a class="btn ${c.state === 'review' || going(c) ? 'primary' : ''}" href="#/foundation/${encodeURIComponent(c.id)}">${
-      teacher ? 'افتح الدرس' : m.preview ? 'معاينة' : going(c) ? 'أكمل الدرس' : c.state === 'review' ? 'راجع الدرس' : c.completed ? 'افتح الدرس' : 'ابدأ الدرس'}</a>` : '<span class="small muted">الدرس قيد الإعداد</span>';
+    const go = teacher ? (c.lesson ? `<a class="linklike fd-prep" href="#/foundation/${encodeURIComponent(c.id)}">تحضير</a>` : '<span class="small muted">الدرس قيد الإعداد</span>')
+      : c.lesson ? `<a class="btn ${c.state === 'review' || going(c) ? 'primary' : ''}" href="#/foundation/${encodeURIComponent(c.id)}">${
+      m.preview ? 'معاينة' : going(c) ? 'أكمل الدرس' : c.state === 'review' ? 'راجع الدرس' : c.completed ? 'افتح الدرس' : 'ابدأ الدرس'}</a>` : '<span class="small muted">الدرس قيد الإعداد</span>';
     return `<li class="fd-node" data-concept="${esc(c.id)}">
       <span class="fd-dot ${st.cls}" aria-hidden="true"></span>
       <div class="fd-node-body"><b>${esc(c.title)}</b>
         ${refs.length ? `<span class="small muted">${here ? 'يرد أيضًا في ' : ''}${refs.map(r => `${bookRef(r, esc)}${lessonTitle(r) ? `: ${esc(lessonTitle(r))}` : ''}`).join('، ')}</span>` : ''}
         <span class="small muted">${c.scope === 'stub' ? 'مفهوم سابق تعتمد عليه الدروس التالية · ' : ''}${c.minutes ? `نحو ${c.minutes} دقائق · ` : ''}${c.questions ? `${c.questions} سؤالًا في التجميعات` : 'لا أسئلة مربوطة بعد'}${c.completed ? ' · أكملت الدرس' : ''}</span>
-        ${m.preview ? '' : prereqNote(c)}
+        ${m.preview ? '' : prereqNote(c)}${teacher ? `${classOf(c.id)}${shown[c.id] ? '<span class="small fd-shown">عرضته في الحصة</span>' : ''}` : ''}
         ${a?.status ? `<span class="small">${a.status === 'approved' ? '<span class="badge ok">معتمد</span>' : '<span class="badge warn">مسودة</span>'} النسخة ${a.version} · ${a.learners ? `بدأه ${a.learners} من الطلاب` : 'لم يبدأه طالب بعد'}</span>` : ''}</div>
       <div class="fd-node-acts">${stBadge(st)}
         ${go}
-        ${teacher && c.lesson ? `<a class="btn primary" href="#/foundation/${encodeURIComponent(c.id)}/present" data-present>${line('screen', 15)}اعرض في الحصة</a>` : ''}
+        ${teacher && c.lesson ? `<a class="btn fd-show-btn" href="#/foundation/${encodeURIComponent(c.id)}/present" data-present title="اعرض في الحصة">${line('screen', 16)}اعرض</a>` : ''}
         ${!m.preview && c.questions ? `<button type="button" class="fd-quick" data-quick="${esc(c.id)}">${line('next', 15)}تحدٍّ سريع</button>` : ''}
         ${a?.status ? `<button type="button" data-status="${esc(c.id)}" data-to="${a.status === 'approved' ? 'draft' : 'approved'}">${a.status === 'approved' ? 'إرجاع إلى مسودة' : 'اعتماد الدرس'}</button>` : ''}</div>
     </li>`;
@@ -208,7 +226,8 @@ async function mapPage(ctx, bookId) {
   const crumbs = bookId
     ? `<div class="crumbs">${m.preview ? '' : '<a href="#/tahsili">الاستعداد للتحصيلي</a> ‹ '}<a href="${subjectHref(SK)}">التأسيس · ${esc(S().title)}${m.preview ? who : ''}</a> ‹ ${bookName(bookId, esc)}</div>`
     : `<div class="crumbs">${m.preview ? `التأسيس${who}` : '<a href="#/tahsili">الاستعداد للتحصيلي</a> ‹ التأسيس'}</div>`;
-  const previewNote = teacher ? `<div class="notice info fd-tnote"><span>دروس التأسيس المعتمدة فقط، بإجاباتها وتفسيراتها لتشرح بها. افتح الدرس ثم «اعرض في الحصة» لعرضه على الشاشة. إجاباتك لا تُحفظ.</span>${classLink()}</div>`
+  const previewNote = teacher ? (noteSeen() ? `<div class="fd-tbar">${classLink()}</div>` : `<div class="notice info fd-tnote"><span>دروس التأسيس المعتمدة فقط، بإجاباتها وتفسيراتها لتشرح بها. اضغط «اعرض» بجانب الدرس لعرضه على الشاشة. إجاباتك لا تُحفظ.</span>
+      <span class="actions">${classLink()}<button type="button" class="linklike" id="fd-tnote-x">فهمت</button></span></div>`)
     : m.preview ? `<p class="notice info">معاينة: يرى الفريق كل الدروس ومنها المسودات، ولا تُحفظ إجاباته. الطالب لا يرى الدرس حتى يُعتمد.${reviewer ? '' : ' الاعتماد للمراجع العلمي ومالك المشروع.'}</p>` : '';
 
   if (!bookId) {
@@ -260,6 +279,7 @@ async function mapPage(ctx, bookId) {
             mastered: '4 صحيحة على الأقل من آخر 5 إجابات، في جلستين مختلفتين وبمستويين مختلفين.' }[k]}</span></li>`).join('')}</ul>
         </section></div>`}`;
     $app.querySelectorAll('.fd-tile').forEach(a => { a.addEventListener('click', () => { focusTitle = true; }); });
+    bindNote(ctx, () => mapPage(ctx, bookId));
     return;
   }
 
@@ -328,6 +348,7 @@ async function mapPage(ctx, bookId) {
       ${nextB ? `<a class="btn" href="${bookHref(nextB)}" data-book="${esc(nextB)}"><span>${bookName(nextB, esc)}</span>${line('next', 16)}</a>` : '<span></span>'}
     </nav>`;
   lastConcept = null;
+  bindNote(ctx, () => mapPage(ctx, bookId));
   const setOpen = (btn, on) => {
     const n = Number(btn.dataset.toggle);
     btn.setAttribute('aria-expanded', String(on));
@@ -378,25 +399,31 @@ async function classPage(ctx) {
       if (x.done.includes(c.id)) t.done++;
     });
     t.s0 = N - t.s3 - t.s2 - t.s1;
-    // الضعف بأوزان مؤشر الجاهزية نفسها (متقن 1، يحتاج مراجعة نصف، قيد التعلم ربع)، مضروبًا في عدد أسئلة المفهوم في التجميعات
-    t.weak = N ? 1 - (t.s3 + t.s2 * 0.5 + t.s1 * 0.25) / N : 1;
-    t.score = t.weak * (c.questions || 0);
+    // الحاجة: من بدأ المفهوم ولم يثبت أداؤه (يحتاج مراجعة وزنه 1، قيد التعلم نصف)، مضروبة في عدد أسئلة المفهوم في التجميعات.
+    // المفهوم الذي لم يبدأه أحد لا يتقدم على مفهوم يتعثر فيه الطلاب فعلًا.
+    t.need = N ? (t.s2 + t.s1 * 0.5) / N : 0;
+    t.score = t.need * (c.questions || 0);
     return t;
   };
   const rows = cs.map(c => ({ c, t: stat(c) }));
-  const pick = rows.filter(r => r.c.questions > 0).sort((a, b) => b.t.score - a.t.score || b.c.questions - a.c.questions).slice(0, 6);
+  const byQ = (a, b) => b.c.questions - a.c.questions;
+  const struggling = rows.filter(r => r.c.questions > 0 && r.t.score > 0).sort((a, b) => b.t.score - a.t.score || byQ(a, b));
+  // ستة مقترحات: ما يتعثر فيه الطلاب أولًا، ثم أكثر المفاهيم أسئلة مما لم يبدؤوه بعد
+  const pick = [...struggling, ...rows.filter(r => r.c.questions > 0 && !r.t.score && r.t.s3 < N).sort(byQ)].slice(0, 6);
   const active = rows.filter(r => r.t.s3 + r.t.s2 + r.t.s1 + r.t.done > 0);
   const who = x => esc(x.name || x.username);
   const dist = t => `<span class="fc-dist" role="img" aria-label="متقن ${t.s3}، يحتاج مراجعة ${t.s2}، قيد التعلم ${t.s1}، لم يبدأ ${t.s0}">${
     [['s3', t.s3], ['s2', t.s2], ['s1', t.s1]].map(([k, v]) => (v ? `<span class="${k}" style="width:${(100 * v / N).toFixed(1)}%"></span>` : '')).join('')}</span>`;
   const names = (label, xs) => (xs.length ? `<span class="small"><b>${label}:</b> ${xs.slice(0, 8).map(who).join('، ')}${xs.length > 8 ? ` و${xs.length - 8} غيرهم` : ''}</span>` : '');
+  const anyData = rows.some(r => r.t.s3 + r.t.s2 + r.t.s1 > 0);
   const card = ({ c, t }) => `<li class="card">
     <h3>${esc(c.title)}</h3>
     <span class="small muted">${(c.books || []).slice(0, 1).map(b => bookRef(b, esc)).join('')} · ${c.questions} سؤالًا في التجميعات</span>
-    ${N ? `${dist(t)}<span class="small">متقن ${t.s3} · يحتاج مراجعة ${t.s2} · قيد التعلم ${t.s1} · لم يبدأ ${t.s0}</span>
-      <span class="small muted">أكمل الدرس ${t.done} من ${N}</span>${names('يحتاج مراجعة', t.review)}` : ''}
-    <div class="actions"><a class="btn primary" href="#/foundation/${encodeURIComponent(c.id)}/present">${line('screen', 16)}اعرض في الحصة</a>
-      <a class="btn" href="#/foundation/${encodeURIComponent(c.id)}">افتح الدرس</a></div></li>`;
+    ${N && anyData && t.s3 + t.s2 + t.s1 === 0 ? '<span class="small muted">لم يبدأه طلابك بعد · من أكثر المفاهيم أسئلة في التجميعات</span>' : ''}
+    ${N && anyData && t.s3 + t.s2 + t.s1 > 0 ? `${dist(t)}<ul class="fc-counts"><li class="s3">متقن <b>${t.s3}</b></li><li class="s2">يحتاج مراجعة <b>${t.s2}</b></li><li class="s1">قيد التعلم <b>${t.s1}</b></li><li class="s0">لم يبدأ <b>${t.s0}</b></li></ul>
+      <span class="small muted">أكمل الدرس ${t.done} من ${N} (الإكمال غير الإتقان)</span>${names('يحتاج مراجعة', t.review)}` : ''}
+    <div class="fc-acts"><a class="btn fd-show-btn" href="#/foundation/${encodeURIComponent(c.id)}/present">${line('screen', 16)}اعرض</a>
+      <a class="linklike" href="#/foundation/${encodeURIComponent(c.id)}">تحضير</a></div></li>`;
   const perStudent = studs.map(x => {
     const v = Object.values(x.states);
     return { x, s3: v.filter(st => st === 'mastered').length, s2: v.filter(st => st === 'review').length, s1: v.filter(st => st === 'learning').length, done: x.done.length };
@@ -411,19 +438,26 @@ async function classPage(ctx) {
       sections.map(x => `<option value="${esc(x)}" ${x === fcSection ? 'selected' : ''}>${esc(x)} (${cl.students.filter(y => y.section === x).length})</option>`).join('')}</select></div>` : ''}
     ${!cl.students.length ? '<p class="notice info">لا يوجد طلاب مسندون لك في التحصيلي بعد. المقترح أدناه مرتب بعدد أسئلة المفهوم في التجميعات فقط.</p>'
       : `<p class="small muted">${count(N, ['طالب واحد', 'طالبان', 'طلاب', 'طالبًا'])}${fcSection ? ` في ${esc(fcSection)}` : ''} · بدأ دروس التأسيس في ${esc(S().title)}: ${studs.filter(x => Object.keys(x.states).length || x.done.length).length}</p>`}
-    ${cs.length ? `<section aria-labelledby="fc-pick-h"><div class="section-title"><h2 id="fc-pick-h" class="ttl">${icon('target', 30)}<span>مقترح للحصة</span></h2></div>
-      ${N ? '<div class="fc-legend"><span><i class="s3"></i>متقن</span><span><i class="s2"></i>يحتاج مراجعة</span><span><i class="s1"></i>قيد التعلم</span><span><i class="s0"></i>لم يبدأ</span></div>' : ''}
+    ${cs.length ? `<section aria-labelledby="fc-pick-h"><div class="section-title"><h2 id="fc-pick-h" class="ttl">${icon('target', 30)}<span>${anyData ? 'ابدأ حصتك بهذا' : 'الأكثر ورودًا في التجميعات'}</span></h2></div>
+      ${anyData ? '' : `<p class="small muted">${N ? 'لم يُجب طلابك عن أسئلة هذه المادة بعد؛ ' : ''}يظهر المقترح المبني على أداء طلابك بعد أن يجيبوا. هذه أكثر المفاهيم أسئلة في التجميعات.</p>`}
+      ${N && anyData ? '<div class="fc-legend"><span><i class="s3"></i>متقن</span><span><i class="s2"></i>يحتاج مراجعة</span><span><i class="s1"></i>قيد التعلم</span><span><i class="s0"></i>لم يبدأ</span></div>' : ''}
       <ul class="fc-pick">${pick.map(card).join('')}</ul></section>` : '<p class="notice info">لا توجد دروس تأسيس معتمدة في هذه المادة بعد.</p>'}
-    ${N ? `<section class="card"><h2 class="ttl">${icon('chart', 28)}<span>المفاهيم التي بدأها طلابك</span></h2>
-      ${active.length ? `<div class="table-wrap"><table class="data-table fc-table"><thead><tr><th>المفهوم</th><th class="num">متقن</th><th class="num">يحتاج مراجعة</th><th class="num">قيد التعلم</th><th class="num">لم يبدأ</th><th class="num">أكملوا الدرس</th><th></th></tr></thead>
-        <tbody>${active.map(({ c, t }) => `<tr><td>${esc(c.title)}</td><td class="num">${t.s3}</td><td class="num">${t.s2}</td><td class="num">${t.s1}</td><td class="num">${t.s0}</td><td class="num">${t.done}</td>
-          <td><a href="#/foundation/${encodeURIComponent(c.id)}/present">اعرض</a></td></tr>`).join('')}</tbody></table></div>`
+    ${N ? `<section class="card"><h2 class="ttl">${icon('chart', 28)}<span>خريطة الإتقان</span></h2>
+      ${active.length ? `<p class="small muted">كل خلية حالة طالب في مفهوم: م متقن، ر يحتاج مراجعة، ت قيد التعلم، والفارغة لم يبدأ. و● تعني أنه أكمل الدرس.</p>
+        <div class="table-wrap fc-heat-wrap"><table class="fc-heat"><thead><tr><th class="fc-who">الطالب</th>${active.map(({ c }) => `<th><a href="#/foundation/${encodeURIComponent(c.id)}" title="${esc(c.title)}"><span>${esc(c.title)}</span></a></th>`).join('')}</tr></thead>
+        <tbody>${studs.map(x => `<tr><th class="fc-who">${who(x)}${x.section ? ` <span class="small muted">${esc(x.section)}</span>` : ''}</th>${active.map(({ c }) => {
+          const st = x.states[c.id], k = { mastered: ['s3', 'م'], review: ['s2', 'ر'], learning: ['s1', 'ت'] }[st] || ['s0', ''];
+          return `<td class="${k[0]}" title="${esc(STATES[st || 'new'].t)}">${k[1]}${x.done.includes(c.id) ? '<i>●</i>' : ''}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`
         : `<p class="muted">لم يبدأ طلابك دروس التأسيس في ${esc(S().title)} بعد.</p>`}</section>
     <section class="card"><h2 class="ttl">${icon('users', 28)}<span>الطلاب</span></h2>
       <div class="table-wrap"><table class="data-table fc-table"><thead><tr><th>الطالب</th><th>الشعبة</th><th class="num">مفاهيم متقنة</th><th class="num">تحتاج مراجعة</th><th class="num">قيد التعلم</th><th class="num">دروس أكملها</th></tr></thead>
         <tbody>${perStudent.map(r => `<tr><td>${who(r.x)}</td><td>${esc(r.x.section || '—')}</td><td class="num">${r.s3}</td><td class="num">${r.s2}</td><td class="num">${r.s1}</td><td class="num">${r.done}</td></tr>`).join('')}</tbody></table></div>
     </section>` : ''}`;
   document.getElementById('fc-sec')?.addEventListener('change', e => { fcSection = e.target.value; classPage(ctx); });
+}
+
+function bindNote(ctx, again) {
+  document.getElementById('fd-tnote-x')?.addEventListener('click', () => { try { localStorage.setItem(NOTE_KEY, '1'); } catch { /* تخزين غير متاح */ } again(); });
 }
 
 // ---------- مشغّل الدرس ----------
@@ -441,6 +475,7 @@ async function lessonPage(ctx, id, present = false) {
   L.present = present && !!L.data.preview;
   if (present && !L.present) { location.replace(`#/foundation/${encodeURIComponent(id)}`); return; }
   document.documentElement.classList.toggle('fd-presenting', L.present);
+  if (L.present && L.data.teacher) markShown(id, L.data.concept.title);
   render(ctx);
 }
 
@@ -459,9 +494,14 @@ document.addEventListener('keydown', e => {
   if (!L?.present || !document.querySelector('.fd-present') || e.altKey || e.ctrlKey || e.metaKey) return;
   if (e.target.closest?.('input, textarea, select, [contenteditable]')) return;
   const click = id => { const b = document.getElementById(id); if (b && !b.disabled) { e.preventDefault(); b.click(); } };
-  if (e.key === 'ArrowLeft' || e.key === 'PageDown') click('fd-next');
-  else if (e.key === 'ArrowRight' || e.key === 'PageUp') click('fd-back');
+  // البطاقات: السهم يقلب البطاقة أولًا، ثم ينتقل إلى المرحلة التالية بعد آخرها (وكذلك للخلف)
+  const cards = L.stage === 2 ? L.data.content.cards.length : 0;
+  if (e.key === 'ArrowLeft' || e.key === 'PageDown') click(cards && L.card < cards - 1 ? 'fd-cnext' : 'fd-next');
+  else if (e.key === 'ArrowRight' || e.key === 'PageUp') click(cards && L.card > 0 ? 'fd-cprev' : 'fd-back');
   else if (e.key === 'Escape' && !document.fullscreenElement) click('fd-endshow');
+  else if (/^[rRق]$/.test(e.key)) { const b = document.querySelector('.fd-present .fd-reveal'); if (b) { e.preventDefault(); b.click(); } }
+  else if (/^[fFب]$/.test(e.key)) { e.preventDefault(); fullscreen(); }
+  else if (/^[dDي]$/.test(e.key)) click('fd-dim');
 });
 
 const titleOf = (id) => L.map.concepts.find(c => c.id === id)?.title || id;
@@ -491,21 +531,24 @@ function render(ctx) {
   const books = (d.concept.books || []).map(b => bookRef(b, esc)).join(' · ');
   const home = homeBook();
   const id = encodeURIComponent(L.id);
+  const dim = (() => { try { return localStorage.getItem('itqan.fd.dim') === '1'; } catch { return false; } })();
   const tools = !d.preview ? '' : L.present
-    ? `<div class="fd-tools"><button type="button" id="fd-fs">${line('expand', 17)}ملء الشاشة</button><a class="btn" id="fd-endshow" href="#/foundation/${id}">${line('cross', 17)}إنهاء العرض</a></div>`
-    : `<div class="fd-tools">${d.teacher ? '<span class="small muted">عرض المعلم: إجاباتك لا تُحفظ</span>' : ''}<button type="button" class="primary" id="fd-show">${line('screen', 17)}اعرض في الحصة</button></div>`;
-  $app.innerHTML = `<div class="fd-run${L.present ? ' fd-present' : ''}">
-    ${tools}
+    ? `<div class="fd-tools"><span class="small fd-keys">الأسهم للتنقل · R لكشف الإجابة · F ملء الشاشة</span>
+        <button type="button" id="fd-dim" aria-pressed="${dim}">${line('eye', 17)}${dim ? 'فصل مضاء' : 'قاعة معتمة'}</button>
+        <button type="button" id="fd-fs">${line('expand', 17)}ملء الشاشة</button><a class="btn" id="fd-endshow" href="#/foundation/${id}">${line('cross', 17)}خروج من العرض</a></div>`
+    : `<div class="fd-tools">${d.teacher ? '<span class="small muted">تحضير الدرس: الإجابات ظاهرة لك، ولا تُحفظ</span>' : ''}<button type="button" class="primary fd-show-btn" id="fd-show">${line('screen', 17)}اعرض في الحصة</button></div>`;
+  $app.innerHTML = `<div class="fd-run${L.present ? ` fd-present${dim ? ' fd-dim' : ''}` : ''}${d.preview && !L.present ? ' fd-wide' : ''}">
     <div class="crumbs">${d.preview ? '' : '<a href="#/tahsili">الاستعداد للتحصيلي</a> ‹ '}<a href="${subjectHref(SK)}">التأسيس · ${esc(S().title)}</a> ‹ ${home ? `<a href="${bookHref(home)}">${bookName(home, esc)}</a>` : 'الكيمياء'}</div>
     <header class="fd-head">
       <h1>${esc(d.concept.title)}</h1>
-      <div class="small fd-meta">${books}${c.minutes ? ` · نحو ${c.minutes} دقائق` : ''}${d.preview ? ` · <span class="badge ${d.status === 'approved' ? 'ok' : 'warn'}">${d.status === 'approved' ? 'معتمد' : 'مسودة'} · النسخة ${d.version}</span>` : ''}</div>
+      <div class="small fd-meta">${books}${c.minutes ? ` · نحو ${c.minutes} دقائق` : ''}${d.preview && !d.teacher ? ` · <span class="badge ${d.status === 'approved' ? 'ok' : 'warn'}">${d.status === 'approved' ? 'معتمد' : 'مسودة'} · النسخة ${d.version}</span>` : ''}</div>
       <div class="fd-steps" role="list" aria-label="مراحل الدرس">${STAGES.map((s, i) => `<button type="button" role="listitem" class="${i < L.stage ? 'on' : i === L.stage ? 'now' : ''}" data-go="${i}" ${i <= Math.max(L.stage, L.reached - 1) || d.preview ? '' : 'disabled'} aria-label="${i + 1}. ${s}" title="${s}"></button>`).join('')}</div>
       <div class="fd-stagename"><b>${L.stage + 1}/7</b> ${STAGES[L.stage]}</div>
     </header>
+    ${tools}
     <div class="fd-body" id="fd-body">${stageHtml(ctx)}</div>
     <nav class="fd-bar"><div>
-      ${L.stage > 0 ? `<button type="button" id="fd-back">${line('prev', 17)}السابق</button>` : `<a class="btn" href="${home ? bookHref(home) : subjectHref(SK)}">${home ? 'فصول الكتاب' : 'الخريطة'}</a>`}
+      ${L.stage > 0 ? `<button type="button" id="fd-back">${line('prev', 17)}السابق</button>` : L.present ? '' : `<a class="btn" href="${home ? bookHref(home) : subjectHref(SK)}">${home ? 'فهرس الكتاب' : 'الخريطة'}</a>`}
       ${L.stage < 6 ? `<button type="button" class="primary" id="fd-next" ${canNext() ? '' : 'disabled'}>${L.stage === 1 && c.discover?.sim && !simDone() ? 'تخطَّ' : L.stage === 3 && L.step < c.example.steps.length ? 'الخطوة التالية' : 'التالي'}${line('next', 17)}</button>` : ''}
     </div></nav>
   </div>`;
@@ -530,6 +573,10 @@ function bind(ctx) {
     location.hash = `#/foundation/${encodeURIComponent(L.id)}/present`;
   });
   document.getElementById('fd-fs')?.addEventListener('click', fullscreen);
+  document.getElementById('fd-dim')?.addEventListener('click', () => {
+    try { localStorage.setItem('itqan.fd.dim', localStorage.getItem('itqan.fd.dim') === '1' ? '0' : '1'); } catch { /* تخزين غير متاح */ }
+    render(ctx);
+  });
   $app.querySelectorAll('[data-go]').forEach(b => { b.onclick = () => go(ctx, Number(b.dataset.go)); });
   document.getElementById('fd-back')?.addEventListener('click', () => go(ctx, L.stage - 1));
   document.getElementById('fd-next')?.addEventListener('click', () => {
@@ -540,7 +587,7 @@ function bind(ctx) {
   $app.querySelectorAll('.fd-q').forEach(box => {
     box.querySelectorAll('.st-opt:not([disabled])').forEach(b => { b.onclick = () => answer(ctx, box.dataset.key, Number(b.dataset.orig), box); });
     box.querySelector('.fd-reveal')?.addEventListener('click', () => answer(ctx, box.dataset.key, null, box));
-    box.querySelector('.fd-again')?.addEventListener('click', () => { delete L.answers[box.dataset.key]; delete L.orders[box.dataset.key]; const y = window.scrollY; render(ctx); window.scrollTo(0, y); });
+    box.querySelector('.fd-again')?.addEventListener('click', () => { delete L.answers[box.dataset.key]; const y = window.scrollY; render(ctx); window.scrollTo(0, y); });
     box.querySelector('.fd-others')?.addEventListener('click', e => { box.querySelector('.fd-others-list').hidden = false; e.currentTarget.remove(); });
   });
   // المحاكاة
@@ -554,7 +601,7 @@ function bind(ctx) {
 // ---------- الأسئلة ----------
 function qHtml(q, key, esc, bank) {
   const res = L.answers[key];
-  L.orders[key] ||= shuffle([...q.options.keys()]);
+  L.orders[key] ||= L.data.preview ? seeded([...q.options.keys()], `${L.id}|${key}`) : shuffle([...q.options.keys()]);
   const order = L.orders[key];
   return `<div class="fd-q" data-key="${key}">
     ${bank ? `<div class="small muted">${q.examYear ? `<span class="badge year">ورد في تحصيلي ${q.examYear}</span> ` : ''}سؤال من التجميعات</div>` : ''}
@@ -569,7 +616,7 @@ function qHtml(q, key, esc, bank) {
         <span class="letter">${LETTERS[pos]}</span><span>${inline(q.options[orig], esc)}</span>${cls === 'ok' ? `<span class="st-mark">${line('check', 16)}</span>` : cls === 'bad' ? `<span class="st-mark">${line('cross', 16)}</span>` : ''}</button>`;
     }).join('')}</div>
     ${res ? fbHtml(res, q, order, esc) : ''}
-    ${L.data.preview ? `<div class="fd-qtools">${res ? `<button type="button" class="linklike fd-again">${line('prev', 15)}أعد السؤال بترتيب جديد</button>`
+    ${L.data.preview ? `<div class="fd-qtools">${res ? `<button type="button" class="linklike fd-again">${line('prev', 15)}أعد السؤال</button>`
       : `<button type="button" class="fd-reveal">${line('eye', 16)}اكشف الإجابة</button>`}</div>` : ''}
   </div>`;
 }
@@ -610,25 +657,25 @@ function stageHtml(ctx) {
   const d = L.data, c = d.content;
   switch (L.stage) {
     case 0: return `<section class="card">
-      <p class="fd-lead">${d.preview ? 'سؤال تمهيدي يكشف ما يعرفه الطلاب قبل الشرح: اعرضه، واستطلع إجاباتهم، ثم اكشف الإجابة.' : 'قبل أن نبدأ: سؤال واحد يكشف ما تعرفه. لا يدخل في حالة إتقانك، فأجب بما تظنه.'}</p>
+      <p class="fd-lead fd-tip">${d.preview ? 'سؤال تمهيدي يكشف ما يعرفه الطلاب قبل الشرح: اعرضه، واستطلع إجاباتهم، ثم اكشف الإجابة.' : 'قبل أن نبدأ: سؤال واحد يكشف ما تعرفه. لا يدخل في حالة إتقانك، فأجب بما تظنه.'}</p>
       ${qHtml(c.warm, 'warm', esc)}
       ${weakPrereqs(esc)}</section>`;
     case 1: return `<section class="card">
       ${(c.discover?.blocks || []).map(b => rich(b, esc)).join('')}
       ${c.discover?.sim ? `<div id="fd-sim">${simHtml(esc)}</div>` : ''}
       ${c.discover?.after && (!c.discover.sim || simDone()) ? `<div class="fd-after">${rich(c.discover.after, esc)}</div>` : ''}
-      ${c.discover?.sim ? '<p class="small muted">هذه المرحلة اختيارية: يمكنك التخطي إلى شرح المفهوم.</p>' : ''}</section>`;
+      ${c.discover?.sim ? '<p class="small muted fd-tip">هذه المرحلة اختيارية: يمكنك التخطي إلى شرح المفهوم.</p>' : ''}</section>`;
     case 2: return `<div class="fd-deck" id="fd-deck">${c.cards.map((k, i) => `<section class="card fd-cardx" aria-label="${i + 1} من ${c.cards.length}"><h3>${esc(k.title)}</h3>${rich(k.body, esc)}</section>`).join('')}</div>
       <div class="fd-dots"><button type="button" id="fd-cprev" aria-label="البطاقة السابقة">${line('prev', 17)}</button>
         ${c.cards.map((_, i) => `<span class="${i === L.card ? 'on' : ''}"></span>`).join('')}
         <button type="button" id="fd-cnext" aria-label="البطاقة التالية">${line('next', 17)}</button></div>
-      <p class="small muted fd-center">اسحب البطاقات أو استخدم الأسهم</p>`;
+      <p class="small muted fd-center fd-tip">اسحب البطاقات أو استخدم الأسهم</p>`;
     case 3: return `<section class="card"><h3 class="fd-h3">مثال محلول</h3><p>${inline(c.example.question, esc)}</p>
       ${c.example.steps.slice(0, L.step).map(s => `<div class="fd-ws"><b>${esc(s.title)}</b><div>${inline(s.body, esc)}</div></div>`).join('')}
       ${L.step < c.example.steps.length ? `<button type="button" id="fd-step">${line('plus', 16)}اعرض الخطوة ${L.step + 1} من ${c.example.steps.length}</button>` : ''}</section>`;
     case 4: {
       const done = c.check.filter(q => L.answers[q.id]), ok = done.filter(q => L.answers[q.id].correct).length;
-      return `<section class="card"><p class="fd-lead">${d.preview ? 'ثلاثة أسئلة قصيرة للتحقق من الفهم بعد الشرح. في المنصة تدخل أول إجابة للطالب عن كل سؤال في حالة إتقانه.' : 'ثلاثة أسئلة قصيرة. تدخل أول إجابة عن كل سؤال في حالة إتقانك.'}</p>
+      return `<section class="card"><p class="fd-lead fd-tip">${d.preview ? 'ثلاثة أسئلة قصيرة للتحقق من الفهم بعد الشرح. في المنصة تدخل أول إجابة للطالب عن كل سؤال في حالة إتقانه.' : 'ثلاثة أسئلة قصيرة. تدخل أول إجابة عن كل سؤال في حالة إتقانك.'}</p>
         ${c.check.map((q, i) => `<div class="fd-qn">السؤال ${i + 1} من ${c.check.length}</div>${qHtml(q, q.id, esc)}`).join('<hr class="fd-hr">')}
         ${done.length === c.check.length && !d.preview ? (ok >= 2 ? `<p class="notice ok">أحسنت: ${ok} من ${c.check.length}. انطلق الآن إلى أسئلة من التجميعات.</p>`
           : `<div class="notice info fd-remedy"><b>الفكرة تحتاج وقفة أخرى، وهذا طبيعي.</b> إجاباتك الصحيحة ${ok} من ${c.check.length}.

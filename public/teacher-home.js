@@ -77,7 +77,7 @@ function studentsBlock(d, esc) {
 }
 
 export function pageTeacherHome(ctx) {
-  const { esc, $app, api, state, allowed, select, head } = ctx;
+  const { esc, $app, api, state, allowed, select, head, tahsili, panel } = ctx;
   const cur = state.course;
   const ready = (state.courses || []).filter(c => c.status === 'ready');
   const actions = [
@@ -87,10 +87,9 @@ export function pageTeacherHome(ctx) {
     ['prep', 'target', 'مجموعة استعداد للاختبار', '#/prep'],
     ['progress', 'trend', 'تقدم الطلاب', '#/progress'],
   ].filter(([nav]) => allowed(nav));
-  // معلم التحصيلي: دروس التأسيس للعرض في الحصة
-  if (state.supabase && (state.courses || []).some(c => c.kind === 'tahsili')) actions.push(['foundation', 'layers', 'التأسيس في الحصة', '#/foundation']);
   const cols = actions.length <= 4 ? Math.max(actions.length, 2) : 3;
   $app.innerHTML = `${head}
+    ${tahsili && panel ? panel : ''}
     <section class="th-sec" id="th-todo" aria-live="polite"><h2 class="sec-h">بانتظارك</h2><p class="muted th-loading">جارٍ التحقق…</p></section>
     ${actions.length ? `<section class="qa th-sec" aria-labelledby="th-act-h"><h2 class="sec-h" id="th-act-h">إجراء سريع</h2>
       <div class="qa-grid c${cols}">${actions.map(([, ic, t, href]) => `<a class="qa-card" href="${href}"><span class="qa-ic">${line(ic, 24)}</span><span>${t}</span></a>`).join('')}</div></section>` : ''}

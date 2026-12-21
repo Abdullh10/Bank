@@ -2,7 +2,7 @@
 import { pageExam, resetExam } from './exam.js';
 import { SUPABASE } from './config.js';
 import { similarPairs } from './validate.js';
-import { pageFoundation } from './foundation.js';
+import { pageFoundation, lastShown } from './foundation.js';
 import { pageStudentHome, pageStudentHistory, pageStudentRank, pageStudentBalance, pageStudentInbox, pageStudentPrep, pageStudentConfirm, resetStudentSession } from './student.js';
 import { pageTeacherProgress, pageTeacherGrades, pageTeacherComms, pageTeacherPrep, pageAdminStudents, pageAdminTeam, pageAdminSettings, resetStaffState } from './staff.js';
 import { pageDashboard } from './dashboard.js';
@@ -273,8 +273,9 @@ async function pageHome() {
   const s = await api('/stats');
   const o = s.objectives, q = s.questions;
   const chapters = await api('/chapters');
+  const tv = tahsiliView(), tk = state.course?.kind === 'tahsili';
   $app.innerHTML = `
-    <div class="hero banner">
+    <div class="hero banner${tv ? ' th-hero' : ''}">
       <div class="hero-ic">
         <img class="banner-mark" src="assets/itqan-mark.svg" alt="" width="74" height="74">
         <div>
@@ -285,30 +286,47 @@ async function pageHome() {
         </div>
       </div>
       <div class="actions no-print">
-        <a class="btn primary" href="#/chapters">${icon('chapters', 22, 'navy')}تصفح الفصول</a>
+        ${tv ? `<a class="btn primary" href="#/foundation">${icon('layers', 22, 'navy')}دروس التأسيس</a><a class="btn" href="#/foundation/class">إتقان طلابي</a>`
+          : `<a class="btn primary" href="#/chapters">${icon('chapters', 22, 'navy')}تصفح ${tk ? 'المواد' : 'الفصول'}</a>`}
         ${can('bank') ? '<a class="btn" href="#/bank">بنك الأسئلة</a>' : ''}
-        <a class="btn" href="${can('edit') && state.course?.subjectId && state.subjects?.length ? '#/subject/' + encodeURIComponent(state.course.subjectId) : '#/'}">${line('prev', 16)}كل المقررات</a>
+        ${tv ? '' : `<a class="btn" href="${can('edit') && state.course?.subjectId && state.subjects?.length ? '#/subject/' + encodeURIComponent(state.course.subjectId) : '#/'}">${line('prev', 16)}كل المقررات</a>`}
       </div>
     </div>
     ${s.course?.status === 'preparing' ? `<p class="notice warn">هذا المقرر <b>قيد الإعداد</b> ولا يظهر لغير مالك المشروع. تُضاف أهدافه وأسئلته في مرحلة المحتوى.</p>` : ''}
+    ${tv ? classroomPanel() : ''}
     <div class="grid kpi">
-      ${kpi(s.chapters, 'فصول', 'chapters')}${kpi(s.lessons, 'دروس', 'lessons')}${kpi(o.n, 'هدفًا تعليميًا', 'objectives')}
+      ${kpi(s.chapters, tk ? 'مواد' : 'فصول', 'chapters')}${kpi(s.lessons, tk ? 'وحدات' : 'دروس', 'lessons')}${kpi(o.n, 'هدفًا تعليميًا', 'objectives')}
       ${kpi(q.mcq || 0, 'سؤال اختيار من متعدد', 'mcq')}${noEssay() ? '' : kpi(q.essay || 0, 'سؤالًا مقاليًا', 'essay')}
     </div>
-    <section class="card course-status" style="margin-top:1rem">
+    ${tv ? '' : `<section class="card course-status" style="margin-top:1rem">
       <div class="section-title">${ttl('shield', 'حالة المقرر')}${can('dashboard') ? `<a class="see-all" href="#/reports">كل المؤشرات ${line('next', 16)}</a>` : ''}</div>
       <div class="levels">
         ${progress('الأهداف المعتمدة', o.approved, o.n, 'ok')}
         ${progress('الأسئلة المعتمدة', q.approved, q.n, 'ok')}
         ${progress('أهداف اكتملت أسئلتها المعتمدة', s.coverage.approved_complete, o.n, 'ok')}
       </div>
-    </section>
-    ${foundationCard()}
-    <div class="section-title">${ttl('chapters', 'الفصول')}<a class="see-all" href="#/chapters">عرض الكل ${line('next', 16)}</a></div>
+    </section>`}
+    ${tv ? '' : foundationCard()}
+    <div class="section-title">${ttl('chapters', tk ? 'المواد' : 'الفصول')}<a class="see-all" href="#/chapters">عرض الكل ${line('next', 16)}</a></div>
     <div class="grid cards">${chapters.map(chapterCard).join('')}</div>`;
 }
 // معلم مسند له التحصيلي: يفتح «التأسيس» للعرض في الحصة ومتابعة إتقان طلابه (الدروس المعتمدة فقط)
 const tahsiliTeacher = () => state.user?.role === 'viewer' && (state.courses || []).some(c => c.kind === 'tahsili');
+// واجهة معلم التحصيلي: حين يكون المقرر الحالي هو التحصيلي (المسار نفسه مسموح له من أي مقرر)
+const tahsiliView = () => state.user?.role === 'viewer' && state.course?.kind === 'tahsili' && !!state.supabase;
+// «حصتي»: أول ما يراه معلم التحصيلي في صفحة المقرر: آخر درس عرضه، ومداخل الحصة
+function classroomPanel() {
+  const last = lastShown();
+  return `<section class="card th-class">
+    <div class="th-class-txt">${ttl('screen', 'حصة التحصيلي')}
+      <p class="muted">اعرض دروس التأسيس المعتمدة لمادتك على الشاشة مرحلة مرحلة، ثم تابع إتقان طلابك في مفاهيمها.</p></div>
+    <div class="th-class-acts">
+      ${last ? `<a class="th-go primary" href="#/foundation/${encodeURIComponent(last.id)}/present"><span class="small">تابع آخر درس عرضته</span><b>${esc(last.title)}</b></a>` : ''}
+      <a class="th-go" href="#/foundation"><span class="small">اختر درسًا</span><b>دروس التأسيس</b></a>
+      <a class="th-go" href="#/foundation/class"><span class="small">بعد الحصة</span><b>إتقان طلابي</b></a>
+      ${can('exam') ? '<a class="th-go" href="#/exam"><span class="small">من التجميعات</span><b>إنشاء اختبار</b></a>' : ''}
+    </div></section>`;
+}
 const foundationCard = () => (state.course?.kind !== 'tahsili' || !state.supabase ? ''
   : isReviewer() ? `<section class="card fd-resume"><span>${icon('layers', 28)} <b>التأسيس</b>: دروس المفاهيم ومراجعتها واعتمادها قبل ظهورها للطلاب</span><a class="btn primary" href="#/foundation">معاينة ومراجعة ←</a></section>`
   : tahsiliTeacher() ? `<section class="card fd-resume"><span>${icon('layers', 28)} <b>التأسيس</b>: دروس المفاهيم المعتمدة للعرض في الحصة، وإتقان طلابك فيها</span><span class="actions"><a class="btn" href="#/foundation/class">إتقان طلابي</a><a class="btn primary" href="#/foundation">دروس التأسيس ←</a></span></section>` : '');
@@ -320,8 +338,8 @@ function chapterCard(c) {
   return `<a class="card chapter-card" href="#/chapter/${c.number}">
     <div class="ch-head"><span class="ch-ic">${icon(CHAPTER_ICONS[c.number] || 'practice', 50)}<span class="chapter-num">${c.number}</span></span>
       <div><span class="ch-kicker">${chWord()} ${c.number}</span><h3>${esc(c.title)}</h3></div></div>
-    <div class="meta-row">${badge(`${c.lessons} دروس`)}${badge(`${c.objectives} هدفًا`)}${badge(`${c.questions} سؤالًا`, c.questions ? 'brand' : '')}</div>
-    <div class="progress-line small"><span>الأهداف المعتمدة</span><span class="muted">${c.approved || 0}/${c.objectives}</span>${bar(c.approved, c.objectives, 'ok')}</div>
+    ${tahsiliView() ? `<div class="meta-row">${c.questions ? badge(`${c.questions} سؤالًا من التجميعات`, 'brand') : badge('أسئلتها قيد الإعداد')}</div>` : `<div class="meta-row">${badge(`${c.lessons} دروس`)}${badge(`${c.objectives} هدفًا`)}${badge(`${c.questions} سؤالًا`, c.questions ? 'brand' : '')}</div>
+    <div class="progress-line small"><span>الأهداف المعتمدة</span><span class="muted">${c.approved || 0}/${c.objectives}</span>${bar(c.approved, c.objectives, 'ok')}</div>`}
   </a>`;
 }
 
@@ -1053,7 +1071,7 @@ async function route() {
   const hash = location.hash.replace(/^#/, '') || '/';
   const [, page, arg] = hash.split('/');
   subtabsFor = null;
-  const navKey = NAV_OF[page] || page || 'home';
+  const navKey = page === 'foundation' && state.user?.role !== 'student' ? 'foundation' : NAV_OF[page] || page || 'home';
   document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === navKey));
   document.body.classList.remove('print-student', 'print-teacher', 'exam-printing', 'xprint-student', 'xprint-key', 'xprint-all');
   document.querySelector('.papers-paged')?.remove(); setPageRule(null); // إن لم يُطلق المتصفح afterprint
@@ -1110,6 +1128,9 @@ async function route() {
       if (COURSE_NAV.has(a.dataset.nav) && a.dataset.perm !== 'student') a.classList.toggle('adm-off', !!state.adminView);
     });
     showCourseLine();
+    // «دروس التأسيس» في القائمة: لمعلم التحصيلي حين يكون المقرر الحالي هو التحصيلي
+    const fdNav = document.querySelector('.nav [data-nav="foundation"]');
+    if (fdNav) fdNav.hidden = !tahsiliView();
     if (!state.course && state.supabase && page !== 'login') {
       $app.innerHTML = `<div class="empty"><h2>لا يوجد مقرر مسند لحسابك بعد</h2><p>يسند مالك المشروع المقررات والطلاب للمعلم من «حسابات الفريق»؛ تواصل معه ثم أعد فتح الصفحة.</p></div>`;
       return;
@@ -1118,7 +1139,7 @@ async function route() {
     const sctx = { esc, $app, state, api, fail, toast, select: setCourse, refresh: refreshCourses };
     if (!page && can('edit') && state.subjects?.length) { await pageSubjects(sctx); homeTop(); }
     // المعلم: رئيسية «يومي» (ما ينتظره، وإجراءات سريعة، وطلابه، ومقرراته)
-    else if (!page && role === 'viewer') pageTeacherHome({ esc, $app, api, state, select: setCourse, head: homeHead(),
+    else if (!page && role === 'viewer') pageTeacherHome({ esc, $app, api, state, select: setCourse, head: homeHead(), tahsili: tahsiliView(), panel: tahsiliView() ? classroomPanel() : '',
       allowed: nav => staffAllowed(nav, NAV_PERM[nav] || nav) });
     else if (!page) { pageCourses({ esc, $app, courses: state.courses, current: state.course, isOwner: can('edit'), select: setCourse }); homeTop(true); }
     else if (page === 'subject' && can('edit') && state.subjects?.length) await pageSubject(sctx, decodeURIComponent(arg || ''));
@@ -1131,7 +1152,7 @@ async function route() {
     else if (page === 'objective') { objState.answers = {}; await pageObjective(decodeURIComponent(arg)); }
     else if (page === 'bank' && can('bank')) await pageBank();
     else if (page === 'reports') await (state.supabase ? pageDashboard(nctx()) : pageReports());
-    else if (page === 'exam' && can('exam')) await pageExam({ api, esc, fail, toast, $app, course: state.course, protectedBank: protectedBank(),
+    else if (page === 'exam' && can('exam')) await pageExam({ api, esc, fail, toast, $app, course: state.course, protectedBank: protectedBank(), noEssay: noEssay(),
       saveOmr: can('omr') && state.supabase ? payload => import('./omr.js').then(m => m.openSaveDialog(nctx(), payload)).catch(fail) : null });
     else if (page === 'omr' && can('omr') && state.supabase) await (await import('./omr.js')).pageOmr(nctx(), arg, hash.split('/')[3]);
     else if (page === 'impact' && can('impact') && state.supabase) await pageImpact(ctx, arg ? decodeURIComponent(arg) : '');
@@ -1271,7 +1292,8 @@ function syncSide() {
 }
 let sideSaved = null; try { sideSaved = localStorage.getItem(SIDE_KEY); } catch { /* التخزين غير متاح */ }
 document.documentElement.classList.toggle('side-collapsed', sideSaved === 'collapsed');
-$sideBtn.onclick = () => setCollapsed(!document.documentElement.classList.contains('side-collapsed'), true);
+// حركة الطي عند النقر فقط: لا تتحرك القائمة عند أول رسم أو بعد الدخول (كانت تُلتقط نصف مطوية فتقص العناوين)
+$sideBtn.onclick = () => { document.documentElement.classList.add('side-anim'); setCollapsed(!document.documentElement.classList.contains('side-collapsed'), true); };
 wide.addEventListener('change', syncSide);
 syncSide();
 $drawerBd.onclick = () => setDrawer(false);

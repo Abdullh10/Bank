@@ -193,6 +193,9 @@ export async function pageExam(ctx) {
   };
   state.opts.density ||= 'auto';
   const o = state.opts, h = state.header;
+  // التحصيلي اختيار من متعدد فقط: لا حقول مقالية ولا أسئلة مقالية في الاختبار
+  const noEssay = !!ctx.noEssay;
+  if (noEssay) o.essay = 0;
   // الافتراضي: كل الدروس محددة (فصول كاملة)
   o.lessons ||= new Set([...lessonsByCh].flatMap(([c, m]) => [...m.keys()].map(l => lkey(c, l))));
   const poolFor = type => all.filter(q => q.type === type && !q.excluded && o.lessons.has(lkey(q.chapter.number, q.lesson?.number))
@@ -236,7 +239,7 @@ export async function pageExam(ctx) {
         <div class="actions ex-quick"><button type="button" id="ex-all">تحديد الكل</button><button type="button" id="ex-none">إلغاء الكل</button></div>
         <div class="form-grid" style="margin-top:.75rem">
           <div><label for="x-mcq">عدد أسئلة الاختيار من متعدد <span class="muted small">(المتاح <span id="av-mcq">${avail.mcq}</span>)</span></label><input id="x-mcq" type="number" min="0" max="200" value="${o.mcq}"></div>
-          <div><label for="x-essay">عدد الأسئلة المقالية <span class="muted small">(المتاح <span id="av-essay">${avail.essay}</span>)</span></label><input id="x-essay" type="number" min="0" max="50" value="${o.essay}"></div>
+          ${noEssay ? '' : `<div><label for="x-essay">عدد الأسئلة المقالية <span class="muted small">(المتاح <span id="av-essay">${avail.essay}</span>)</span></label><input id="x-essay" type="number" min="0" max="50" value="${o.essay}"></div>`}
         </div>
         <h3 style="margin-top:.75rem">مستوى التفكير</h3>
         <div class="chk-grid">${LEVELS.map(l => chk('lv', l, o.levels.includes(l), l)).join('')}</div>
@@ -248,7 +251,7 @@ export async function pageExam(ctx) {
         <div class="form-grid">
           <div><label for="x-models">عدد النماذج</label><select id="x-models">${[1, 2, 3, 4].map(n => `<option ${o.models === n ? 'selected' : ''} value="${n}">${n === 1 ? 'نموذج واحد' : `${n} نماذج (${MODEL_NAMES.slice(0, n).join('، ')})`}</option>`).join('')}</select></div>
           <div><label for="x-mmark">درجة سؤال الاختيار</label><input id="x-mmark" type="number" min="0.25" step="0.25" value="${o.mcqMark}"></div>
-          <div><label for="x-emark">درجة السؤال المقالي</label><input id="x-emark" type="number" min="0" step="0.5" value="${o.essayMark}" title="صفر = حسب توزيع الدرجات في السؤال"><span class="small muted">صفر = حسب توزيع الدرجات في سلم التصحيح</span></div>
+          ${noEssay ? '' : `<div><label for="x-emark">درجة السؤال المقالي</label><input id="x-emark" type="number" min="0" step="0.5" value="${o.essayMark}" title="صفر = حسب توزيع الدرجات في السؤال"><span class="small muted">صفر = حسب توزيع الدرجات في سلم التصحيح</span></div>`}
           <div><label for="x-seed">رقم الاختيار (لإعادة إنتاج الاختبار نفسه)</label><input id="x-seed" type="number" value="${o.seed}"></div>
           <div><label for="x-density">تنسيق الورقة (A4)</label><select id="x-density">${[['auto', 'تلقائي: صفحتان قدر الإمكان'], ['normal', 'عادي'], ['compact', 'مضغوط']]
             .map(([v, t]) => `<option value="${v}" ${o.density === v ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
@@ -280,10 +283,10 @@ export async function pageExam(ctx) {
     o.diffs = [...$app.querySelectorAll('[data-df]:checked')].map(i => i.dataset.df);
     for (const i of $app.querySelectorAll('[data-opt]')) o[i.dataset.opt] = i.checked;
     o.mcq = Math.max(0, Number($app.querySelector('#x-mcq').value) || 0);
-    o.essay = Math.max(0, Number($app.querySelector('#x-essay').value) || 0);
+    o.essay = Math.max(0, Number($app.querySelector('#x-essay')?.value) || 0);
     o.models = Number($app.querySelector('#x-models').value) || 1;
     o.mcqMark = Number($app.querySelector('#x-mmark').value) || 1;
-    o.essayMark = Math.max(0, Number($app.querySelector('#x-emark').value) || 0);
+    o.essayMark = Math.max(0, Number($app.querySelector('#x-emark')?.value) || 0);
     o.seed = Number($app.querySelector('#x-seed').value) || 1;
     o.density = $app.querySelector('#x-density').value;
     for (const i of $app.querySelectorAll('[data-h]')) h[i.dataset.h] = i.value.trim();
@@ -384,7 +387,7 @@ export async function pageExam(ctx) {
       approvedOnly: $app.querySelector('[data-opt="approvedOnly"]').checked };
     const cnt = type => all.filter(q => q.type === type && !q.excluded && keep.lessons.has(lkey(q.chapter.number, q.lesson?.number))
       && (!q.thinkingLevel || keep.levels.includes(q.thinkingLevel)) && (!q.difficulty || keep.diffs.includes(q.difficulty)) && (!keep.approvedOnly || q.status === 'approved')).length;
-    $app.querySelector('#av-mcq').textContent = cnt('mcq'); $app.querySelector('#av-essay').textContent = cnt('essay');
+    $app.querySelector('#av-mcq').textContent = cnt('mcq'); const av = $app.querySelector('#av-essay'); if (av) av.textContent = cnt('essay');
   };
   for (const cb of $app.querySelectorAll('[data-ch]')) {
     cb.closest('label').onclick = e => e.stopPropagation(); // لا يفتح/يغلق الفصل عند تحديده
