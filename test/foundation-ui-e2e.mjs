@@ -430,6 +430,40 @@ try {
   await t.goto(BASE + '#/foundation/class'); await t.waitForSelector('.fc-pick');
   ok('teacher: class page lists own student and suggestions', (await t.locator('.fc-table').last().innerText()).includes('سارة أحمد') && await t.locator('.fc-pick > li').count() > 0);
   await t.screenshot({ path: `${OUT}/fd-teacher-class.png`, fullPage: true });
+
+  // ---------- المرحلة الثانية: أسئلة التجميعات في الحصة، وخطة الحصة، و«أرسل لطلابي» ----------
+  await t.goto(BASE + '#/foundation/bank/chem'); await t.waitForSelector('.fb-units li');
+  ok('teacher bank: units with approved questions', (await t.locator('.fb-units li').count()) > 0);
+  await t.selectOption('#fb-count', '10');
+  await t.locator('.fb-units li', { hasText: 'الحسابات الكيميائية' }).first().locator('a').click();
+  await t.waitForSelector('.fd-present .st-stem');
+  ok('teacher bank: present mode with question 1 of 10', plain(await t.locator('.fd-stagename b').innerText()) === '1/10' && !(await t.locator('.topbar').isVisible()));
+  await t.locator('[data-pick="0"]').click();
+  await t.keyboard.press('r'); await t.waitForSelector('.fd-present .st-fb');
+  ok('teacher bank: R reveals answer and explanation', (await t.locator('.st-fb').innerText()).includes('الإجابة الصحيحة') && await t.locator('.st-opt.ok').count() === 1);
+  await t.keyboard.press('ArrowLeft'); await t.waitForFunction(() => document.querySelector('.fd-stagename b')?.textContent.replace(/[\u2066-\u2069]/g, '') === '2/10');
+  ok('teacher bank: arrow moves to next question', !(await t.locator('.st-fb').count()));
+  await t.click('#fd-endshow'); await t.waitForSelector('.fb-units');
+  ok('teacher bank: exit restores chrome', await t.locator('.topbar').isVisible());
+  await t.goto(BASE + `#/foundation/qs/chem~c~${C}`); await t.waitForSelector('.fd-present .st-stem');
+  ok('teacher bank: concept questions', (await t.locator('.fd-head h1').innerText()).includes('المادة المحددة'));
+  await t.goto(BASE + `#/foundation/${C}/plan`); await t.waitForSelector('.fp-sec');
+  ok('teacher plan: sections with durations', (await t.locator('.fp-sec').count()) >= 6 && (await t.locator('.fp-min').first().innerText()).includes('3'));
+  await t.screenshot({ path: `${OUT}/fd-teacher-plan.png`, fullPage: true });
+  await t.locator('.fp-sec', { hasText: 'التحقق من الفهم' }).locator('a.fd-show-btn').click();
+  await t.waitForSelector('.fd-present');
+  ok('teacher plan: section opens present mode at its stage', plain(await t.locator('.fd-stagename b').innerText()) === '5/7');
+  await t.goto(BASE + `#/foundation/${C}/plan`); await t.waitForSelector('#fp-send');
+  await t.click('#fp-send'); await t.waitForSelector('dialog.fd-send[open]');
+  await t.click('#fs-send'); await t.waitForSelector('dialog.fd-send', { state: 'detached' });
+  const sent = (await pool.query(`select c.body, (select count(*)::int from public.comm_recipients r where r.comm_id = c.id) n from public.comms c
+    join public.profiles p on p.user_id = c.sender_id where p.email = 'fdtch@chem21.local' order by c.id desc limit 1`)).rows[0];
+  ok('teacher send: message with lesson link reaches own student', sent?.body.includes(`[[fd:${C}]]`) && sent.n === 1, JSON.stringify(sent));
+  await p.goto(BASE + '#/inbox'); await p.waitForSelector('.in-list');
+  ok('student inbox: lesson button opens foundation lesson', await p.locator(`.in-list a[href="#/foundation/${C}"]`).count() === 1
+    && !(await p.locator('.in-list').innerText()).includes('[[fd:'));
+  await p.click(`.in-list a[href="#/foundation/${C}"]`); await p.waitForSelector('.fd-run');
+  ok('student: opens the lesson from the message', (await p.locator('.fd-head h1').innerText()).includes('المادة المحددة'));
 } catch (e) {
   results.push('FAIL exception ' + e.message);
 } finally {

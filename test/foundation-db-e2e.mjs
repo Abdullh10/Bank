@@ -54,6 +54,13 @@ try {
   ok('معلم بلا تحصيلي لا يرى التأسيس', await refused(T2, 'select public.foundation_map(2::smallint)', /لمعلمي التحصيلي/));
   ok('معلم بلا تحصيلي لا يرى إتقان الطلاب', await refused(T2, 'select public.teacher_foundation_class(2::smallint)', /./));
   ok('الطالب لا يرى إتقان الصف', await refused(STU, 'select public.teacher_foundation_class(2::smallint)', /./));
+  ok('الطالب لا يعرض أسئلة البنك بإجاباتها', await refused(STU, 'select public.teacher_bank_present(2::smallint, 5)', /للمعلم/));
+  ok('معلم بلا تحصيلي لا يعرض أسئلة البنك', await refused(T2, 'select public.teacher_bank_present(2::smallint, 5)', /لمعلمي التحصيلي/));
+  const units = await one(TEACH, 'select public.teacher_bank_present(2::smallint) r');
+  ok('أسئلة البنك: قائمة الوحدات بعدد أسئلتها', units.units.some((u) => u.number === 5 && u.questions > 0));
+  const bq = await one(TEACH, `select public.teacher_bank_present(2::smallint, null, $1, 'weak', 5) r`, [C]);
+  ok('أسئلة البنك: أسئلة المفهوم بمفاتيحها', bq.questions.length > 0 && bq.questions.length <= 5 && bq.questions.every((q) => Number.isInteger(q.correctIndex)));
+  ok('أسئلة البنك: ترتيب غير صالح مرفوض', await refused(TEACH, `select public.teacher_bank_present(2::smallint, 5, null, 'x')`, /ترتيب/));
   const list = await one(ADMIN, 'select public.foundation_admin_list() r');
   ok('قائمة المراجعة فيها الدروس العشرة', list.length >= 10, String(list.length));
   await one(ADMIN, `select public.foundation_set_status($1, 'approved') r`, [C]);

@@ -774,6 +774,8 @@ export async function pageStudentBalance(ctx) {
 }
 
 // ---------- رسائل معلمي: رسائل ومهام المعلم ----------
+// رسالة «أرسل لطلابي» من التأسيس تحمل المفهوم برمز [[fd:<المفهوم>]] فيظهر زر يفتح الدرس (الدرس المعتمد فقط يُفتح للطالب)
+const FD_TOKEN = /\[\[fd:([a-z0-9][a-z0-9._-]{1,100})\]\]/;
 export async function pageStudentInbox(ctx) {
   const { esc, $app, api, fail, toast } = ctx;
   const d = await api('/student/inbox');
@@ -797,7 +799,8 @@ export async function pageStudentInbox(ctx) {
           : `أجبت ${num(t.valid)} من ${num(t.n)}${t.valid ? ` · صحتك ${num(acc)}%` : ''} · باقي ${num(left)} سؤالًا · ${days(t.dueAt) > 0 ? `باقي ${num(days(t.dueAt))} ${days(t.dueAt) === 1 ? 'يوم' : 'أيام'}` : 'ينتهي اليوم'} (${esc(hijri(t.dueAt))})`}</div>
         <span class="badge ${k}">${st}</span>
         ${t.status !== 'done' ? `<button type="button" class="primary" data-go="${t.lessonId}">ابدأ التدريب على الدرس</button>` : ''}</div>`;
-    } else inner = `<p class="in-body">${esc(it.body || '')}</p>
+    } else inner = `<p class="in-body">${esc(String(it.body || '').replace(FD_TOKEN, '').trim())}</p>
+      ${FD_TOKEN.test(it.body || '') ? `<p><a class="btn primary" href="#/foundation/${encodeURIComponent(FD_TOKEN.exec(it.body)[1])}">افتح درس التأسيس ←</a></p>` : ''}
       <div class="actions in-reply">${it.reply ? `<span class="badge ${it.reply === 2 ? 'warn' : 'ok'}">${it.reply === 2 ? 'أخبرت معلمك أنك تحتاج مساعدة' : 'أخبرت معلمك أنك فهمت'}</span>`
         : `<button type="button" data-reply="1:${it.id}">فهمت</button><button type="button" data-reply="2:${it.id}">أحتاج مساعدة</button>`}</div>`;
     return `<li class="in-item ${it.read ? '' : 'new'} ${it.task || it.survey ? 'is-task' : ''}"><div class="in-head"><b>${esc(it.title)}</b>${it.read ? '' : ' <span class="badge brand">جديدة</span>'}

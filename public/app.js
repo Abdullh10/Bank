@@ -323,6 +323,7 @@ function classroomPanel() {
     <div class="th-class-acts">
       ${last ? `<a class="th-go primary" href="#/foundation/${encodeURIComponent(last.id)}/present"><span class="small">تابع آخر درس عرضته</span><b>${esc(last.title)}</b></a>` : ''}
       <a class="th-go" href="#/foundation"><span class="small">اختر درسًا</span><b>دروس التأسيس</b></a>
+      <a class="th-go" href="#/foundation/bank"><span class="small">للعرض في الحصة</span><b>أسئلة التجميعات</b></a>
       <a class="th-go" href="#/foundation/class"><span class="small">بعد الحصة</span><b>إتقان طلابي</b></a>
       ${can('exam') ? '<a class="th-go" href="#/exam"><span class="small">من التجميعات</span><b>إنشاء اختبار</b></a>' : ''}
     </div></section>`;
@@ -1145,7 +1146,7 @@ async function route() {
     else if (page === 'subject' && can('edit') && state.subjects?.length) await pageSubject(sctx, decodeURIComponent(arg || ''));
     else if (page === 'compare' && can('edit') && state.subjects?.length) await pageCompare(sctx);
     else if (page === 'foundation' && (isReviewer() || tahsiliTeacher()) && state.supabase)
-      await pageFoundation({ ...ctx, reviewer: isReviewer(), teacher: !isReviewer() }, arg ? decodeURIComponent(arg) : null, hash.split('/')[3]);
+      await pageFoundation({ ...ctx, reviewer: isReviewer(), teacher: !isReviewer() }, arg ? decodeURIComponent(arg) : null, hash.split('/')[3], hash.split('/')[4]);
     else if (page === 'course') await pageHome();
     else if (page === 'chapters') await pageChapters();
     else if (page === 'chapter') await pageChapter(arg);
