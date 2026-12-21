@@ -1,0 +1,123 @@
+{
+ "meta": {
+  "subject": 4,
+  "unit": 11,
+  "note": "ربط أسئلة الوحدة 11 بالمفاهيم. السؤال يُعرَّف بـ (topic, number) = موضوعه وترتيبه داخل موضوعه. أول مفهوم هو الأساسي."
+ },
+ "items": [
+  {
+   "topic": 1,
+   "number": 1,
+   "concepts": [
+    "math.ineq.graph"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 2,
+   "concepts": [
+    "math.ineq.graph"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 3,
+   "concepts": [
+    "math.ineq.graph",
+    "math.func.real-sets"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 1,
+   "concepts": [
+    "math.ineq.graph"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 2,
+   "concepts": [
+    "math.ineq.systems"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 3,
+   "concepts": [
+    "math.ineq.graph"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 4,
+   "concepts": [
+    "math.ineq.graph"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 1,
+   "concepts": [
+    "math.ineq.systems"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 2,
+   "concepts": [
+    "math.ineq.graph",
+    "math.func.abs"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 3,
+   "concepts": [
+    "math.ineq.systems"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 1,
+   "concepts": [
+    "math.ineq.lp"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 2,
+   "concepts": [
+    "math.ineq.lp"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 3,
+   "concepts": [
+    "math.ineq.lp"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 4,
+   "concepts": [
+    "math.ineq.lp"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 5,
+   "concepts": [
+    "math.ineq.lp"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 6,
+   "concepts": [
+    "math.ineq.lp"
+   ]
+  }
+ ]
+}

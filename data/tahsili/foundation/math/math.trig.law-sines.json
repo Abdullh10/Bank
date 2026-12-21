@@ -1,0 +1,129 @@
+{
+ "concept": "math.trig.law-sines",
+ "minutes": 6,
+ "warm": {
+  "id": "warm",
+  "level": "تطبيق",
+  "stem": "$\\dfrac12 \\times 6 \\times 8 \\times \\dfrac12$:",
+  "options": [
+   "$12$",
+   "$24$",
+   "$48$",
+   "$6$"
+  ],
+  "correct": 0,
+  "explanation": "$24 \\times \\dfrac12$",
+  "why": [
+   "",
+   "نسيت أحد النصفين.",
+   "نسيت النصفين.",
+   "خطأ."
+  ]
+ },
+ "discover": {
+  "blocks": [
+   "**مساحة المثلث** بضلعين والزاوية المحصورة: المساحة $= \\dfrac12 ab\\sin C$\n\n$AB = 3$ و$BC = 4$ والزاوية $30^\\circ$: $\\dfrac12 \\times 3 \\times 4 \\times \\dfrac12 = 3$",
+   "**قانون الجيوب**: $\\dfrac{\\sin A}{a} = \\dfrac{\\sin B}{b} = \\dfrac{\\sin C}{c}$\n\nحيث $a$ الضلع المقابل للزاوية $A$"
+  ],
+  "after": "يُستعمل قانون الجيوب إذا عُلمت زاويتان وضلع، أو ضلعان وزاوية غير محصورة."
+ },
+ "cards": [
+  {
+   "title": "قانون الجيوب",
+   "body": "$A = 45^\\circ$ و$a = 8$ و$B = 30^\\circ$:\n\n$b = \\dfrac{8\\sin 30^\\circ}{\\sin 45^\\circ} = \\dfrac{4}{\\frac{\\sqrt2}{2}} = 4\\sqrt2$"
+  },
+  {
+   "title": "زاوية من المساحة",
+   "body": "المساحة $27$ و$AB = 6$ وضلع آخر $18$:\n\n$\\dfrac12 \\times 6 \\times 18 \\sin\\theta = 27$، إذن $\\sin\\theta = \\dfrac12$"
+  }
+ ],
+ "example": {
+  "question": "مثلث فيه $AB = 6\\,\\text{cm}$ و$BC = 8\\,\\text{cm}$ و$m\\angle B = 30^\\circ$. أوجد مساحته.",
+  "steps": [
+   {
+    "title": "القانون",
+    "body": "$\\dfrac12 \\times AB \\times BC \\times \\sin B$"
+   },
+   {
+    "title": "التعويض",
+    "body": "$\\dfrac12 \\times 6 \\times 8 \\times \\dfrac12$"
+   },
+   {
+    "title": "الناتج",
+    "body": "$12\\,\\text{cm}^2$"
+   }
+  ]
+ },
+ "check": [
+  {
+   "id": "c1",
+   "level": "تذكر",
+   "stem": "مساحة المثلث بضلعين $a, b$ وزاوية محصورة $C$:",
+   "options": [
+    "$\\dfrac12 ab\\sin C$",
+    "$ab\\sin C$",
+    "$\\dfrac12 ab\\cos C$",
+    "$\\dfrac12 ab$"
+   ],
+   "correct": 0,
+   "explanation": "قانون.",
+   "why": [
+    "",
+    "ينقص النصف.",
+    "الجيب لا الجيب تمام.",
+    "هذا للقائم فقط."
+   ]
+  },
+  {
+   "id": "c2",
+   "level": "فهم",
+   "stem": "في قانون الجيوب، $a$ هو:",
+   "options": [
+    "الضلع المقابل للزاوية $A$",
+    "ضلع مجاور لـ $A$",
+    "أطول ضلع",
+    "الوتر"
+   ],
+   "correct": 0,
+   "explanation": "قاعدة التسمية.",
+   "why": [
+    "",
+    "المقابل.",
+    "ليس بالضرورة.",
+    "ليس قائمًا بالضرورة."
+   ]
+  },
+  {
+   "id": "c3",
+   "level": "تطبيق",
+   "stem": "ضلعان $10$ و$12$ وبينهما $90^\\circ$. المساحة:",
+   "options": [
+    "$60$",
+    "$120$",
+    "$30$",
+    "$0$"
+   ],
+   "correct": 0,
+   "explanation": "$\\sin 90^\\circ = 1$",
+   "why": [
+    "",
+    "نسيت النصف.",
+    "خطأ.",
+    "$\\sin 90^\\circ = 1$"
+   ]
+  }
+ ],
+ "tahsili": {
+  "count": 5
+ },
+ "card": {
+  "idea": "المساحة $\\frac12 ab\\sin C$، و$\\frac{\\sin A}{a} = \\frac{\\sin B}{b}$",
+  "method": "للمساحة: الزاوية يجب أن تكون محصورة بين الضلعين. وللقانون: اكتب كل زاوية مع ضلعها المقابل.",
+  "when": "«مساحة المثلث» بضلعين وزاوية، «قانون الجيوب».",
+  "mistake": "استعمال زاوية غير محصورة في قانون المساحة، أو ربط الزاوية بضلع مجاور.",
+  "links": [
+   "math.trig.law-cosines",
+   "math.trig.special"
+  ]
+ }
+}

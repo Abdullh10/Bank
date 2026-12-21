@@ -1,0 +1,129 @@
+{
+ "concept": "math.trig.angles",
+ "minutes": 5,
+ "warm": {
+  "id": "warm",
+  "level": "تذكر",
+  "stem": "الدورة الكاملة بالدرجات:",
+  "options": [
+   "$360^\\circ$",
+   "$180^\\circ$",
+   "$90^\\circ$",
+   "$720^\\circ$"
+  ],
+  "correct": 0,
+  "explanation": "دورة.",
+  "why": [
+   "",
+   "نصف دورة.",
+   "ربع دورة.",
+   "دورتان."
+  ]
+ },
+ "discover": {
+  "blocks": [
+   "$360^\\circ = 2\\pi$ راديان، إذن $180^\\circ = \\pi$\n\n- من راديان إلى درجات: × $\\dfrac{180^\\circ}{\\pi}$\n- من درجات إلى راديان: × $\\dfrac{\\pi}{180^\\circ}$",
+   "$3\\pi = 540^\\circ$ و$\\dfrac54\\pi = 225^\\circ$ و$\\dfrac{3\\pi}{2} = 270^\\circ$"
+  ],
+  "after": "الزاويتان المتتامتان مجموعهما $90^\\circ = \\dfrac{\\pi}{2}$: متممة $\\dfrac{5\\pi}{12} = 75^\\circ$ هي $15^\\circ$"
+ },
+ "cards": [
+  {
+   "title": "دوران الأرض",
+   "body": "دورة $2\\pi$ في $24$ ساعة، أي $\\dfrac{\\pi}{12}$ كل ساعة\n\n$4$ ساعات: $\\dfrac{4\\pi}{12} = \\dfrac{\\pi}{3}$، و$6$ ساعات: $\\dfrac{\\pi}{2}$"
+  },
+  {
+   "title": "درجات إلى راديان",
+   "body": "$120^\\circ \\times \\dfrac{\\pi}{180^\\circ} = \\dfrac{2\\pi}{3}$"
+  }
+ ],
+ "example": {
+  "question": "حوّل $\\dfrac{7\\pi}{6}$ إلى درجات.",
+  "steps": [
+   {
+    "title": "التعويض",
+    "body": "$\\pi = 180^\\circ$"
+   },
+   {
+    "title": "الحساب",
+    "body": "$\\dfrac{7 \\times 180^\\circ}{6}$"
+   },
+   {
+    "title": "الناتج",
+    "body": "$210^\\circ$"
+   }
+  ]
+ },
+ "check": [
+  {
+   "id": "c1",
+   "level": "تطبيق",
+   "stem": "$\\dfrac{3\\pi}{2}$ بالدرجات:",
+   "options": [
+    "$270^\\circ$",
+    "$135^\\circ$",
+    "$540^\\circ$",
+    "$300^\\circ$"
+   ],
+   "correct": 0,
+   "explanation": "$\\dfrac32 \\times 180^\\circ$",
+   "why": [
+    "",
+    "قسمت 3 على 4.",
+    "ضربت في 3 فقط.",
+    "خطأ."
+   ]
+  },
+  {
+   "id": "c2",
+   "level": "تذكر",
+   "stem": "$\\pi$ راديان تساوي:",
+   "options": [
+    "$180^\\circ$",
+    "$360^\\circ$",
+    "$90^\\circ$",
+    "$3.14^\\circ$"
+   ],
+   "correct": 0,
+   "explanation": "نصف دورة.",
+   "why": [
+    "",
+    "هذا 2π.",
+    "هذا π/2.",
+    "ليس كذلك."
+   ]
+  },
+  {
+   "id": "c3",
+   "level": "تطبيق",
+   "stem": "دارت الأرض $6$ ساعات. زاوية الدوران:",
+   "options": [
+    "$\\dfrac{\\pi}{2}$",
+    "$\\dfrac{\\pi}{4}$",
+    "$\\pi$",
+    "$\\dfrac{\\pi}{6}$"
+   ],
+   "correct": 0,
+   "explanation": "$6 \\times \\dfrac{\\pi}{12}$",
+   "why": [
+    "",
+    "نصف الصحيح.",
+    "هذا 12 ساعة.",
+    "خطأ."
+   ]
+  }
+ ],
+ "tahsili": {
+  "count": 5
+ },
+ "card": {
+  "idea": "$\\pi = 180^\\circ$",
+  "method": "عوّض $\\pi$ بـ $180^\\circ$ للتحويل إلى درجات، واضرب في $\\frac{\\pi}{180^\\circ}$ للعكس.",
+  "when": "«بالدرجات»، «بالراديان»، «دوران الأرض».",
+  "mistake": "الضرب في $\\frac{\\pi}{180^\\circ}$ بدل $\\frac{180^\\circ}{\\pi}$",
+  "links": [
+   "math.trig.any-angle",
+   "math.circle.arc-length"
+  ]
+ }
+}

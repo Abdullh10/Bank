@@ -1,0 +1,133 @@
+{
+ "concept": "math.mat.inverse",
+ "minutes": 6,
+ "warm": {
+  "id": "warm",
+  "level": "تذكر",
+  "stem": "النظير الضربي للعدد $4$:",
+  "options": [
+   "$\\dfrac14$",
+   "$-4$",
+   "$1$",
+   "$0$"
+  ],
+  "correct": 0,
+  "explanation": "$4 \\times \\dfrac14 = 1$",
+  "why": [
+   "",
+   "هذا الجمعي.",
+   "هذا المحايد.",
+   "لا نظير للصفر."
+  ]
+ },
+ "discover": {
+  "blocks": [
+   "**مصفوفة الوحدة** $I = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}$، و$A$ و$B$ نظيرتان إذا $AB = BA = I$",
+   "**النظير الضربي** لـ $A = \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$:\n\n$A^{-1} = \\dfrac{1}{ad - bc}\\begin{bmatrix} d & -b \\\\ -c & a \\end{bmatrix}$\n\nبدّل عنصري القطر الرئيس، وغيّر إشارتي الآخرين، واقسم على المحددة."
+  ],
+  "after": "إذا كانت $|A| = 0$ فليس لها نظير ضربي."
+ },
+ "cards": [
+  {
+   "title": "متى لا يوجد نظير؟",
+   "body": "$\\begin{bmatrix} 4 & 3 \\\\ 8 & x \\end{bmatrix}$: $4x - 24 = 0$، إذن $x = 6$"
+  },
+  {
+   "title": "مثال",
+   "body": "$A = \\begin{bmatrix} 1 & 3 \\\\ 2 & 5 \\end{bmatrix}$: $|A| = 5 - 6 = -1$\n\n$A^{-1} = -1\\begin{bmatrix} 5 & -3 \\\\ -2 & 1 \\end{bmatrix} = \\begin{bmatrix} -5 & 3 \\\\ 2 & -1 \\end{bmatrix}$"
+  },
+  {
+   "title": "معادلة مصفوفية",
+   "body": "$\\begin{bmatrix} 3 & -4 \\\\ 5 & -1 \\end{bmatrix}\\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} 5 \\\\ 14 \\end{bmatrix}$ تعني $3x - 4y = 5$ و$5x - y = 14$، وحلها $(3, 1)$"
+  }
+ ],
+ "example": {
+  "question": "أوجد النظير الضربي لـ $\\begin{bmatrix} 2 & -3 \\\\ 0 & 1 \\end{bmatrix}$",
+  "steps": [
+   {
+    "title": "المحددة",
+    "body": "$2(1) - (-3)(0) = 2$"
+   },
+   {
+    "title": "التبديل",
+    "body": "$\\begin{bmatrix} 1 & 3 \\\\ 0 & 2 \\end{bmatrix}$"
+   },
+   {
+    "title": "النظير",
+    "body": "$\\dfrac12\\begin{bmatrix} 1 & 3 \\\\ 0 & 2 \\end{bmatrix}$"
+   }
+  ]
+ },
+ "check": [
+  {
+   "id": "c1",
+   "level": "فهم",
+   "stem": "لا يوجد نظير ضربي للمصفوفة إذا كانت:",
+   "options": [
+    "محددتها صفرًا",
+    "عناصرها سالبة",
+    "مربعة",
+    "محددتها سالبة"
+   ],
+   "correct": 0,
+   "explanation": "نقسم على المحددة.",
+   "why": [
+    "",
+    "لا علاقة للإشارة.",
+    "النظير للمربعة أصلًا.",
+    "السالبة مقبولة."
+   ]
+  },
+  {
+   "id": "c2",
+   "level": "تطبيق",
+   "stem": "قيمة $K$ التي تجعل $\\begin{bmatrix} K & -2 \\\\ 6 & 3 \\end{bmatrix}$ بلا نظير:",
+   "options": [
+    "$-4$",
+    "$4$",
+    "$-1$",
+    "$12$"
+   ],
+   "correct": 0,
+   "explanation": "$3K + 12 = 0$",
+   "why": [
+    "",
+    "أخطأت في الإشارة.",
+    "قسمت خطأ.",
+    "خطأ."
+   ]
+  },
+  {
+   "id": "c3",
+   "level": "تطبيق",
+   "stem": "النظير الضربي لـ $\\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}$:",
+   "options": [
+    "المصفوفة نفسها",
+    "$\\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}$",
+    "$\\begin{bmatrix} 0 & -1 \\\\ -1 & 0 \\end{bmatrix}$",
+    "لا يوجد"
+   ],
+   "correct": 0,
+   "explanation": "$|A| = -1$ و$-1\\begin{bmatrix} 0 & -1 \\\\ -1 & 0 \\end{bmatrix} = A$",
+   "why": [
+    "",
+    "هذه I.",
+    "نسيت القسمة على المحددة.",
+    "المحددة ليست صفرًا."
+   ]
+  }
+ ],
+ "tahsili": {
+  "count": 5
+ },
+ "card": {
+  "idea": "$A^{-1} = \\frac{1}{ad - bc}\\begin{bmatrix} d & -b \\\\ -c & a \\end{bmatrix}$، ولا نظير إذا $|A| = 0$",
+  "method": "احسب المحددة أولًا: إن كانت صفرًا فلا نظير، وإلا بدّل وغيّر الإشارات واقسم.",
+  "when": "«النظير الضربي»، «ليس لها نظير ضربي»، «حل المعادلة المصفوفية».",
+  "mistake": "تغيير إشارات القطر الرئيس بدل تبديلهما، أو نسيان القسمة على المحددة.",
+  "links": [
+   "math.mat.det",
+   "math.mat.multiply"
+  ]
+ }
+}
