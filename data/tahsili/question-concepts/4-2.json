@@ -1,0 +1,390 @@
+{
+ "meta": {
+  "subject": 4,
+  "unit": 2,
+  "note": "ربط أسئلة الوحدة 2 بالمفاهيم. السؤال يُعرَّف بـ (topic, number) = موضوعه وترتيبه داخل موضوعه. أول مفهوم هو الأساسي."
+ },
+ "items": [
+  {
+   "topic": 1,
+   "number": 1,
+   "concepts": [
+    "math.geo.postulates"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 2,
+   "concepts": [
+    "math.geo.postulates"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 3,
+   "concepts": [
+    "math.geo.postulates"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 4,
+   "concepts": [
+    "math.geo.postulates"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 1,
+   "concepts": [
+    "math.geo.segments"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 2,
+   "concepts": [
+    "math.geo.segments",
+    "math.geo.algebraic-proof"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 3,
+   "concepts": [
+    "math.geo.segments"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 4,
+   "concepts": [
+    "math.geo.segments"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 1,
+   "concepts": [
+    "math.geo.algebraic-proof"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 2,
+   "concepts": [
+    "math.geo.algebraic-proof"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 3,
+   "concepts": [
+    "math.geo.algebraic-proof"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 4,
+   "concepts": [
+    "math.geo.algebraic-proof"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 1,
+   "concepts": [
+    "math.geo.angle-pairs"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 2,
+   "concepts": [
+    "math.geo.angle-pairs"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 3,
+   "concepts": [
+    "math.geo.angle-pairs"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 4,
+   "concepts": [
+    "math.geo.angle-pairs"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 5,
+   "concepts": [
+    "math.geo.angle-pairs"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 6,
+   "concepts": [
+    "math.geo.angle-pairs"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 7,
+   "concepts": [
+    "math.geo.angle-pairs"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 8,
+   "concepts": [
+    "math.geo.angle-pairs"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 9,
+   "concepts": [
+    "math.geo.angle-pairs"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 10,
+   "concepts": [
+    "math.geo.angle-pairs"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 11,
+   "concepts": [
+    "math.geo.angle-pairs"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 12,
+   "concepts": [
+    "math.geo.angle-pairs"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 13,
+   "concepts": [
+    "math.geo.parallel-angles",
+    "math.geo.angle-pairs"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 14,
+   "concepts": [
+    "math.geo.angle-pairs"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 15,
+   "concepts": [
+    "math.geo.angle-pairs"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 16,
+   "concepts": [
+    "math.geo.angle-pairs"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 1,
+   "concepts": [
+    "math.geo.parallel-skew"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 2,
+   "concepts": [
+    "math.geo.parallel-skew"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 3,
+   "concepts": [
+    "math.geo.postulates",
+    "math.geo.parallel-skew"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 1,
+   "concepts": [
+    "math.geo.transversal-angles"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 2,
+   "concepts": [
+    "math.geo.transversal-angles"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 3,
+   "concepts": [
+    "math.geo.transversal-angles"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 4,
+   "concepts": [
+    "math.geo.parallel-angles"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 5,
+   "concepts": [
+    "math.geo.parallel-angles"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 6,
+   "concepts": [
+    "math.geo.parallel-angles"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 7,
+   "concepts": [
+    "math.geo.prove-parallel"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 8,
+   "concepts": [
+    "math.geo.parallel-angles"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 9,
+   "concepts": [
+    "math.geo.prove-parallel"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 10,
+   "concepts": [
+    "math.geo.parallel-angles"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 11,
+   "concepts": [
+    "math.geo.parallel-angles"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 12,
+   "concepts": [
+    "math.geo.transversal-angles"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 13,
+   "concepts": [
+    "math.geo.parallel-angles"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 14,
+   "concepts": [
+    "math.geo.parallel-angles"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 15,
+   "concepts": [
+    "math.geo.prove-parallel"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 16,
+   "concepts": [
+    "math.geo.transversal-angles"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 17,
+   "concepts": [
+    "math.geo.prove-parallel"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 18,
+   "concepts": [
+    "math.geo.parallel-angles"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 19,
+   "concepts": [
+    "math.geo.parallel-angles"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 20,
+   "concepts": [
+    "math.geo.parallel-angles"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 21,
+   "concepts": [
+    "math.geo.parallel-angles"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 22,
+   "concepts": [
+    "math.geo.parallel-angles"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 23,
+   "concepts": [
+    "math.geo.parallel-angles"
+   ]
+  }
+ ]
+}

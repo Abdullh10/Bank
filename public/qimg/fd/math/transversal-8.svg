@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" width="360" height="240" font-family="Times New Roman, serif">
+<rect width="360" height="240" fill="#fff"/>
+<line x1="10" y1="75" x2="350" y2="75" stroke="#0b3a5b" stroke-width="2"/><path d="M338 69 L350 75 L338 81" fill="none" stroke="#0b3a5b" stroke-width="2"/><path d="M22 69 L10 75 L22 81" fill="none" stroke="#0b3a5b" stroke-width="2"/><path d="M240.0 69 L248.0 75 L240.0 81" fill="none" stroke="#0b3a5b" stroke-width="2"/>
+<line x1="10" y1="165" x2="350" y2="165" stroke="#0b3a5b" stroke-width="2"/><path d="M338 159 L350 165 L338 171" fill="none" stroke="#0b3a5b" stroke-width="2"/><path d="M22 159 L10 165 L22 171" fill="none" stroke="#0b3a5b" stroke-width="2"/><path d="M240.0 159 L248.0 165 L240.0 171" fill="none" stroke="#0b3a5b" stroke-width="2"/>
+<line x1="226.7" y1="26.9" x2="123.3" y2="213.1" stroke="#d9822b" stroke-width="2.2"/>
+<text x="342" y="63" font-size="18" font-style="italic" fill="#0b3a5b">a</text>
+<text x="342" y="153" font-size="18" font-style="italic" fill="#0b3a5b">b</text>
+<text x="240.7" y="32.9" font-size="18" font-style="italic" fill="#d9822b">t</text>
+<text x="174" y="67" font-size="17" text-anchor="middle" fill="#b42318">1</text><text x="222" y="67" font-size="17" text-anchor="middle" fill="#b42318">2</text><text x="178" y="97" font-size="17" text-anchor="middle" fill="#b42318">3</text><text x="226" y="97" font-size="17" text-anchor="middle" fill="#b42318">4</text><text x="124" y="157" font-size="17" text-anchor="middle" fill="#b42318">5</text><text x="172" y="157" font-size="17" text-anchor="middle" fill="#b42318">6</text><text x="128" y="187" font-size="17" text-anchor="middle" fill="#b42318">7</text><text x="176" y="187" font-size="17" text-anchor="middle" fill="#b42318">8</text>
+</svg>

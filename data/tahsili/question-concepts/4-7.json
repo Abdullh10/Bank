@@ -1,0 +1,379 @@
+{
+ "meta": {
+  "subject": 4,
+  "unit": 7,
+  "note": "ربط أسئلة الوحدة 7 بالمفاهيم. السؤال يُعرَّف بـ (topic, number) = موضوعه وترتيبه داخل موضوعه. أول مفهوم هو الأساسي."
+ },
+ "items": [
+  {
+   "topic": 1,
+   "number": 1,
+   "concepts": [
+    "math.trans.reflection"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 2,
+   "concepts": [
+    "math.trans.reflection"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 3,
+   "concepts": [
+    "math.trans.reflection"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 4,
+   "concepts": [
+    "math.trans.reflection"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 5,
+   "concepts": [
+    "math.trans.reflection"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 6,
+   "concepts": [
+    "math.trans.reflection"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 7,
+   "concepts": [
+    "math.trans.reflection"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 8,
+   "concepts": [
+    "math.trans.reflection"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 9,
+   "concepts": [
+    "math.trans.reflection"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 10,
+   "concepts": [
+    "math.trans.reflection"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 1,
+   "concepts": [
+    "math.trans.translation"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 2,
+   "concepts": [
+    "math.trans.translation"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 3,
+   "concepts": [
+    "math.trans.translation"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 4,
+   "concepts": [
+    "math.trans.translation"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 5,
+   "concepts": [
+    "math.trans.translation"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 6,
+   "concepts": [
+    "math.trans.translation"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 7,
+   "concepts": [
+    "math.trans.translation"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 8,
+   "concepts": [
+    "math.trans.translation"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 9,
+   "concepts": [
+    "math.trans.translation"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 10,
+   "concepts": [
+    "math.trans.translation"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 11,
+   "concepts": [
+    "math.trans.translation"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 12,
+   "concepts": [
+    "math.trans.translation",
+    "math.tri.pythagoras"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 1,
+   "concepts": [
+    "math.trans.rotation"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 2,
+   "concepts": [
+    "math.trans.rotation"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 3,
+   "concepts": [
+    "math.trans.rotation"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 4,
+   "concepts": [
+    "math.trans.rotation"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 5,
+   "concepts": [
+    "math.trans.rotation"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 6,
+   "concepts": [
+    "math.trans.rotation"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 7,
+   "concepts": [
+    "math.trans.rotation"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 8,
+   "concepts": [
+    "math.trans.rotation"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 9,
+   "concepts": [
+    "math.trans.rotation"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 10,
+   "concepts": [
+    "math.trans.rotation"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 11,
+   "concepts": [
+    "math.trans.rotation"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 12,
+   "concepts": [
+    "math.trans.rotation"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 13,
+   "concepts": [
+    "math.trans.rotation"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 1,
+   "concepts": [
+    "math.trans.composition",
+    "math.trans.reflection"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 1,
+   "concepts": [
+    "math.trans.symmetry"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 2,
+   "concepts": [
+    "math.trans.symmetry"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 3,
+   "concepts": [
+    "math.trans.symmetry",
+    "math.tri.isosceles"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 4,
+   "concepts": [
+    "math.trans.symmetry"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 5,
+   "concepts": [
+    "math.trans.symmetry"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 6,
+   "concepts": [
+    "math.trans.symmetry"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 7,
+   "concepts": [
+    "math.trans.symmetry"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 8,
+   "concepts": [
+    "math.trans.symmetry",
+    "math.trans.rotation"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 9,
+   "concepts": [
+    "math.trans.symmetry",
+    "math.trans.rotation"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 10,
+   "concepts": [
+    "math.trans.symmetry"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 11,
+   "concepts": [
+    "math.trans.symmetry"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 12,
+   "concepts": [
+    "math.trans.symmetry"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 1,
+   "concepts": [
+    "math.trans.dilation"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 2,
+   "concepts": [
+    "math.trans.dilation",
+    "math.trans.composition"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 3,
+   "concepts": [
+    "math.trans.dilation"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 4,
+   "concepts": [
+    "math.trans.dilation"
+   ]
+  }
+ ]
+}

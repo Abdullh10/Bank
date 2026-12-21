@@ -1,0 +1,133 @@
+{
+ "concept": "math.tri.congruence",
+ "minutes": 5,
+ "warm": {
+  "id": "warm",
+  "level": "فهم",
+  "stem": "إذا كان $\\triangle ABC \\cong \\triangle DEF$، فأي ضلع يطابق $\\overline{BC}$؟",
+  "options": [
+   "$\\overline{EF}$",
+   "$\\overline{DE}$",
+   "$\\overline{DF}$",
+   "$\\overline{AB}$"
+  ],
+  "correct": 0,
+  "explanation": "$B$ تناظر $E$ و$C$ تناظر $F$",
+  "why": [
+   "",
+   "$\\overline{DE}$ يطابق $\\overline{AB}$",
+   "$\\overline{DF}$ يطابق $\\overline{AC}$",
+   "هذا ضلع من المثلث نفسه."
+  ]
+ },
+ "discover": {
+  "blocks": [
+   "**المثلثان المتطابقان** لهما الشكل والقياس نفساهما، فكل ضلعين متناظرين متطابقان، وكل زاويتين متناظرتين متطابقتان.",
+   "**ترتيب الحروف** في عبارة التطابق يحدد التناظر: في $\\triangle ABC \\cong \\triangle DEF$ الرأس الأول يناظر الأول، والثاني الثاني، والثالث الثالث."
+  ],
+  "after": "فلا تعتمد على شكل الرسم، بل على ترتيب الحروف."
+ },
+ "cards": [
+  {
+   "title": "قراءة التناظر",
+   "body": "$\\triangle ABC \\cong \\triangle DEF$:\n\n- الزوايا: $\\angle A \\cong \\angle D$، $\\angle B \\cong \\angle E$، $\\angle C \\cong \\angle F$\n- الأضلاع: $\\overline{AB} \\cong \\overline{DE}$، $\\overline{BC} \\cong \\overline{EF}$، $\\overline{AC} \\cong \\overline{DF}$"
+  },
+  {
+   "title": "إيجاد مجهول",
+   "body": "$\\triangle AFE \\cong \\triangle ABC$، و$m\\angle E = 70^\\circ$:\n\n$E$ تناظر $C$، فإن $m\\angle C = 70^\\circ$"
+  },
+  {
+   "title": "أطوال بالمتغيرات",
+   "body": "إذا كان $AC = 2x$ ويناظره $RS = 3x - 5$:\n\n$2x = 3x - 5$ فإن $x = 5$"
+  }
+ ],
+ "example": {
+  "question": "$\\triangle PQR \\cong \\triangle XYZ$، و$PQ = 8$، و$m\\angle Q = 50^\\circ$، و$m\\angle R = 70^\\circ$. أوجد $XY$ و$m\\angle X$",
+  "steps": [
+   {
+    "title": "الضلع",
+    "body": "$\\overline{XY}$ يناظر $\\overline{PQ}$، فإن $XY = 8$"
+   },
+   {
+    "title": "$\\angle P$",
+    "body": "$180 - 50 - 70 = 60^\\circ$"
+   },
+   {
+    "title": "$\\angle X$",
+    "body": "$X$ تناظر $P$، فإن $m\\angle X = 60^\\circ$"
+   }
+  ]
+ },
+ "check": [
+  {
+   "id": "c1",
+   "level": "تذكر",
+   "stem": "في المثلثين المتطابقين، العناصر المتناظرة:",
+   "options": [
+    "متطابقة",
+    "متناسبة فقط",
+    "متكاملة",
+    "مختلفة"
+   ],
+   "correct": 0,
+   "explanation": "التطابق يعني تطابق كل العناصر المتناظرة.",
+   "why": [
+    "",
+    "التناسب وصف التشابه.",
+    "التكامل علاقة بين زاويتين.",
+    "التطابق يعني التساوي."
+   ]
+  },
+  {
+   "id": "c2",
+   "level": "فهم",
+   "stem": "إذا كان $\\triangle KLM \\cong \\triangle RST$، فأي العبارات صحيحة؟",
+   "options": [
+    "$\\angle M \\cong \\angle T$",
+    "$\\angle M \\cong \\angle S$",
+    "$\\overline{KL} \\cong \\overline{ST}$",
+    "$\\overline{LM} \\cong \\overline{RT}$"
+   ],
+   "correct": 0,
+   "explanation": "$M$ الثالثة تناظر $T$ الثالثة.",
+   "why": [
+    "",
+    "$S$ تناظر $L$",
+    "$\\overline{KL}$ يناظر $\\overline{RS}$",
+    "$\\overline{LM}$ يناظر $\\overline{ST}$"
+   ]
+  },
+  {
+   "id": "c3",
+   "level": "تطبيق",
+   "stem": "$\\triangle ABC \\cong \\triangle RTS$، و$BC = 6$، و$TS = 2x - 4$. ما قيمة $x$؟",
+   "options": [
+    "$5$",
+    "$1$",
+    "$6$",
+    "$4$"
+   ],
+   "correct": 0,
+   "explanation": "$\\overline{BC}$ يناظر $\\overline{TS}$: $2x - 4 = 6$ فإن $x = 5$",
+   "why": [
+    "",
+    "طرحت $4$ بدل إضافتها.",
+    "هذا طول الضلع.",
+    "خطأ في الحل."
+   ]
+  }
+ ],
+ "tahsili": {
+  "count": 3
+ },
+ "card": {
+  "idea": "في $\\triangle ABC \\cong \\triangle DEF$ ترتيب الحروف يحدد التناظر، والمتناظر متطابق.",
+  "method": "اكتب الحروف بعضها تحت بعض، واقرأ الأزواج المتناظرة، ثم ساوِ المتناظرين.",
+  "when": "إيجاد ضلع أو زاوية أو متغير من عبارة تطابق.",
+  "mistake": "الاعتماد على شكل الرسم بدل ترتيب الحروف.",
+  "links": [
+   "math.tri.congruence-tests",
+   "math.tri.angle-sum"
+  ]
+ }
+}

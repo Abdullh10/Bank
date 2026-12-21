@@ -17,12 +17,14 @@ export const STATES = {
   mastered: { t: 'متقن', cls: 's3' },
 };
 // المواد: رقمها في قسم التحصيلي، وكتبها بترتيبها، ولون كل كتاب في رفّ الكتب (ألوان أيقونات الموقع نفسها).
-// معرّف المفهوم يبدأ بمفتاح مادته (chem.…، phys.…)، ومعرّف الكتاب يكفي لمعرفة مادته.
+// معرّف المفهوم يبدأ بمفتاح مادته (chem.…، phys.…، math.…)، ومعرّف الكتاب يكفي لمعرفة مادته.
 const SUBJECTS = {
   chem: { num: 2, title: 'الكيمياء', books: { chem1: 'كيمياء 1', 'chem2-1': 'كيمياء 2-1', 'chem2-2': 'كيمياء 2-2', chem3: 'كيمياء 3' },
     tone: { chem1: 'teal', 'chem2-1': 'navy', 'chem2-2': 'green', chem3: 'gold' } },
   phys: { num: 3, title: 'الفيزياء', books: { phys1: 'فيزياء 1', phys2: 'فيزياء 2', 'phys3-1': 'فيزياء 3-1', 'phys3-2': 'فيزياء 3-2' },
     tone: { phys1: 'teal', phys2: 'navy', 'phys3-1': 'green', 'phys3-2': 'gold' } },
+  math: { num: 4, title: 'الرياضيات', books: { 'math1-1': 'رياضيات 1-1', 'math1-2': 'رياضيات 1-2' },
+    tone: { 'math1-1': 'teal', 'math1-2': 'navy' } },
 };
 const SUBJ_KEY = 'itqan.foundation.subject';
 let SK = (() => { try { return SUBJECTS[sessionStorage.getItem(SUBJ_KEY)] ? sessionStorage.getItem(SUBJ_KEY) : 'chem'; } catch { return 'chem'; } })();
@@ -500,7 +502,7 @@ async function bankPage(ctx) {
 let Q = null; // عرض الأسئلة الجاري
 async function qsPage(ctx, key) {
   const { api } = ctx;
-  const m = /^(chem|phys)~(?:u(\d{1,3})|c~([a-z0-9][a-z0-9._-]{1,100}))$/.exec(key);
+  const m = /^(chem|phys|math)~(?:u(\d{1,3})|c~([a-z0-9][a-z0-9._-]{1,100}))$/.exec(key);
   if (!m) { location.replace('#/foundation/bank'); return; }
   const pr = qsPrefs();
   if (!Q || Q.key !== key || Q.order !== pr.order || Q.count !== pr.count) {
@@ -795,7 +797,7 @@ function qHtml(q, key, esc, bank) {
   return `<div class="fd-q" data-key="${key}">
     ${bank ? `<div class="small muted">${q.examYear ? `<span class="badge year">ورد في تحصيلي ${q.examYear}</span> ` : ''}سؤال من التجميعات</div>` : ''}
     <div class="st-stem">${bank ? stemHtml(q.stem, esc) : inline(q.stem, esc)}</div>
-    ${bank ? qImages(q.images, 'q-figs st-figs') : ''}
+    ${qImages(q.images, 'q-figs st-figs')}
     ${bank && q.stimulus ? `<div class="table-wrap"><table class="data-table"><thead><tr>${q.stimulus.headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>
       <tbody>${q.stimulus.rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
     <div class="st-opts" role="radiogroup">${order.map((orig, pos) => {
@@ -850,16 +852,16 @@ function stageHtml(ctx) {
       ${qHtml(c.warm, 'warm', esc)}
       ${weakPrereqs(esc)}</section>`;
     case 1: return `<section class="card">
-      ${(c.discover?.blocks || []).map(b => rich(b, esc)).join('')}
+      ${(c.discover?.blocks || []).map(b => rich(b, esc)).join('')}${qImages(c.discover?.images, 'q-figs fd-figs')}
       ${c.discover?.sim ? `<div id="fd-sim">${simHtml(esc)}</div>` : ''}
       ${c.discover?.after && (!c.discover.sim || simDone()) ? `<div class="fd-after">${rich(c.discover.after, esc)}</div>` : ''}
       ${c.discover?.sim ? '<p class="small muted fd-tip">هذه المرحلة اختيارية: يمكنك التخطي إلى شرح المفهوم.</p>' : ''}</section>`;
-    case 2: return `<div class="fd-deck" id="fd-deck">${c.cards.map((k, i) => `<section class="card fd-cardx" aria-label="${i + 1} من ${c.cards.length}"><h3>${esc(k.title)}</h3>${rich(k.body, esc)}</section>`).join('')}</div>
+    case 2: return `<div class="fd-deck" id="fd-deck">${c.cards.map((k, i) => `<section class="card fd-cardx" aria-label="${i + 1} من ${c.cards.length}"><h3>${esc(k.title)}</h3>${rich(k.body, esc)}${qImages(k.images, 'q-figs fd-figs')}</section>`).join('')}</div>
       <div class="fd-dots"><button type="button" id="fd-cprev" aria-label="البطاقة السابقة">${line('prev', 17)}</button>
         ${c.cards.map((_, i) => `<span class="${i === L.card ? 'on' : ''}"></span>`).join('')}
         <button type="button" id="fd-cnext" aria-label="البطاقة التالية">${line('next', 17)}</button></div>
       <p class="small muted fd-center fd-tip">اسحب البطاقات أو استخدم الأسهم</p>`;
-    case 3: return `<section class="card"><h3 class="fd-h3">مثال محلول</h3><p>${inline(c.example.question, esc)}</p>
+    case 3: return `<section class="card"><h3 class="fd-h3">مثال محلول</h3><p>${inline(c.example.question, esc)}</p>${qImages(c.example.images, 'q-figs fd-figs')}
       ${c.example.steps.slice(0, L.step).map(s => `<div class="fd-ws"><b>${esc(s.title)}</b><div>${inline(s.body, esc)}</div></div>`).join('')}
       ${L.step < c.example.steps.length ? `<button type="button" id="fd-step">${line('plus', 16)}اعرض الخطوة ${L.step + 1} من ${c.example.steps.length}</button>` : ''}</section>`;
     case 4: {

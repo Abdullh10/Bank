@@ -2386,3 +2386,8 @@ html:not(.side-anim) .drawer, html:not(.side-anim) main, html:not(.side-anim) .f
   .fd-plan .fp-min { border: 1px solid #12305a; }
   .fd-plan .fd-pagehead .ttl svg { display: none; }
 }
+
+/* رسوم دروس التأسيس (qimg/fd/): وسط البطاقة، وأكبر في وضع العرض */
+.fd-figs { justify-content: center; }
+.fd-figs .q-fig img { max-width: min(100%, 360px); max-height: 260px; }
+.fd-present .q-fig img { max-width: min(100%, 560px); max-height: 46vh; }
