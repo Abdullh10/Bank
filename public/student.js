@@ -110,8 +110,8 @@ export function pageStudentConfirm(ctx) {
 // kind: «course» صفحة «تدرّب» للمقرر الدراسي، و«tahsili» قسم «الاستعداد للتحصيلي» (المواد الأربع ووحداتها)؛ لكل منهما دروسه فقط
 let homeKind = 'course';
 const SUBJECT_ICONS = { 1: 'drop', 2: 'molecule', 3: 'atom', 4: 'calc' };
-// مواد التحصيلي المفتوحة للطالب (رقم المادة في المقرر): الكيمياء فقط حتى يجهز محتوى الأحياء والفيزياء والرياضيات
-const TAHSILI_OPEN = [2];
+// مواد التحصيلي المفتوحة للطالب (رقم المادة في المقرر): الكيمياء والفيزياء حتى يجهز محتوى الأحياء والرياضيات
+const TAHSILI_OPEN = [2, 3];
 export async function pageStudentHome(ctx, kind = 'course') {
   const { state, esc, $app, api, fail } = ctx;
   homeKind = kind;
@@ -142,7 +142,7 @@ export async function pageStudentHome(ctx, kind = 'course') {
       <span class="eyebrow">${icon('spark', 18)} أسئلة تدريبية على نمط اختبار التحصيل الدراسي</span>
       <h1>الاستعداد للتحصيلي</h1>
       <p class="daily-line">${esc(dailyLine('student'))}</p>
-      <p class="muted">${catalog.length === 1 ? `متاح الآن: ${esc(catalog[0].title)}، وتُضاف بقية المواد حين يجهز محتواها. اختر الوحدات ثم ابدأ؛ التصحيح والتفسير بعد كل سؤال.` : 'الأحياء والكيمياء والفيزياء والرياضيات، لكل مادة 25% من الاختبار. اختر المادة ووحداتها ثم ابدأ؛ التصحيح والتفسير بعد كل سؤال.'}</p></div></div></section>`
+      <p class="muted">${catalog.length < 4 ? `متاح الآن: ${catalog.map(c => esc(c.title)).join(' و')}، وتُضاف بقية المواد حين يجهز محتواها. اختر الوحدات ثم ابدأ؛ التصحيح والتفسير بعد كل سؤال.` : 'الأحياء والكيمياء والفيزياء والرياضيات، لكل مادة 25% من الاختبار. اختر المادة ووحداتها ثم ابدأ؛ التصحيح والتفسير بعد كل سؤال.'}</p></div></div></section>`
     : `<section class="hero banner"><div class="hero-ic">${icon('practice', 64)}<div>
       <span class="eyebrow">${icon('spark', 18)} تدريب ذاتي لا يدخل في الدرجات</span>
       <h1>تدرّب يا ${esc(state.user.displayName.split(' ')[0])}</h1>

@@ -141,11 +141,11 @@ try {
   await p.waitForSelector('#fd-entry:not([hidden])', { timeout: 8000 });
   ok('tahsili home: foundation entry card shown', (await p.locator('#fd-entry').innerText()).includes('التأسيس'));
   await p.screenshot({ path: `${OUT}/fd-entry.png`, fullPage: false });
-  // التحصيلي للطالب: الكيمياء وحدها، مفتوحة، دون الأحياء والفيزياء والرياضيات
+  // التحصيلي للطالب: الكيمياء والفيزياء، دون الأحياء والرياضيات
   const subj = await p.locator('.st-ch').evaluateAll(es => es.map(e => ({ t: e.querySelector('summary').innerText.trim(), open: e.open })));
   const tahHero = await p.locator('.hero').first().innerText();
-  ok('tahsili home: student sees chemistry only, expanded', subj.length === 1 && subj[0].t.includes('الكيمياء') && subj[0].open
-    && !/الأحياء|الفيزياء|الرياضيات/.test(subj.map(x => x.t).join()) && tahHero.includes('متاح الآن'), JSON.stringify(subj));
+  ok('tahsili home: student sees chemistry and physics only', subj.length === 2 && subj.some(x => x.t.includes('الكيمياء')) && subj.some(x => x.t.includes('الفيزياء'))
+    && !/الأحياء|الرياضيات/.test(subj.map(x => x.t).join()) && tahHero.includes('متاح الآن'), JSON.stringify(subj));
   await p.click('#fd-entry a.btn');
   await p.waitForSelector('.fd-books');
   const mapText = await p.locator('#app').innerText();
