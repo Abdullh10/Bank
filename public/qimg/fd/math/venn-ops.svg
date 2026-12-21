@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 170" width="440" height="170" font-family="Times New Roman, serif" font-style="italic">
+  <defs>
+    <clipPath id="ca"><circle cx="85" cy="80" r="48"/></clipPath>
+  </defs>
+  <!-- التقاطع -->
+  <rect x="10" y="10" width="200" height="140" rx="8" fill="#fff" stroke="#334155" stroke-width="1.5"/>
+  <circle cx="135" cy="80" r="48" fill="#3fb6c8" clip-path="url(#ca)"/>
+  <circle cx="85" cy="80" r="48" fill="none" stroke="#0b3a5b" stroke-width="2"/>
+  <circle cx="135" cy="80" r="48" fill="none" stroke="#0b3a5b" stroke-width="2"/>
+  <text x="52" y="44" font-size="20" fill="#0b3a5b">A</text>
+  <text x="158" y="44" font-size="20" fill="#0b3a5b">B</text>
+  <text x="110" y="166" font-size="18" text-anchor="middle" fill="#0b3a5b" font-style="normal">A ∩ B</text>
+  <!-- الاتحاد -->
+  <rect x="230" y="10" width="200" height="140" rx="8" fill="#fff" stroke="#334155" stroke-width="1.5"/>
+  <circle cx="305" cy="80" r="48" fill="#f2a08f"/>
+  <circle cx="355" cy="80" r="48" fill="#f2a08f"/>
+  <circle cx="305" cy="80" r="48" fill="none" stroke="#0b3a5b" stroke-width="2"/>
+  <circle cx="355" cy="80" r="48" fill="none" stroke="#0b3a5b" stroke-width="2"/>
+  <text x="272" y="44" font-size="20" fill="#0b3a5b">A</text>
+  <text x="378" y="44" font-size="20" fill="#0b3a5b">B</text>
+  <text x="330" y="166" font-size="18" text-anchor="middle" fill="#0b3a5b" font-style="normal">A ∪ B</text>
+</svg>

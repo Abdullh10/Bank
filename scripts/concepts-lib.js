@@ -3,10 +3,11 @@
 // المواد: المفتاح في المعرّفات والملفات ← رقم المادة في قسم التحصيلي (data/tahsili/units.json)
 import fs from 'node:fs';
 import path from 'node:path';
+const path_ = path;
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const SUBJECTS = { chem: 2, phys: 3 };
+export const SUBJECTS = { chem: 2, phys: 3, math: 4 };
 const read = rel => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 
 // اتجاه النص: الأرقام مع الوحدات والصيغ والعمليات الحسابية تُكتب داخل $…$
@@ -14,7 +15,9 @@ const read = rel => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 const UNITS = 'mol|g|kg|mg|L|mL|K|kPa|atm|J|kJ|Hz|nm|M|m';
 // وحدات الفيزياء تُفحص في محتوى الفيزياء وحده: «4s» في الكيمياء اسم مجال لا رقم بوحدة الثانية
 const PHYS_UNITS = 'kHz|MHz|cm|mm|km|s|ms|N|W|kW|V|kV|A|mA|Pa|C|F|T|eV';
-const unitsFor = id => (String(id).startsWith('phys.') ? `${UNITS}|${PHYS_UNITS}` : UNITS);
+// الرياضيات: أطوال ومساحات بالسنتيمتر والمتر والكيلومتر
+const MATH_UNITS = 'cm|mm|km';
+const unitsFor = id => (String(id).startsWith('phys.') ? `${UNITS}|${PHYS_UNITS}` : String(id).startsWith('math.') ? `${UNITS}|${MATH_UNITS}` : UNITS);
 export function checkBidi(text, units = UNITS) {
   const plain = String(text ?? '').replace(/\$\$[\s\S]*?\$\$|\$[^$]*\$/g, ' ');
   const errs = [];
@@ -176,14 +179,33 @@ export function checkLesson(les, conceptIds) {
   if (!Number.isInteger(les.tahsili?.count) || les.tahsili.count < 1 || les.tahsili.count > 5) errs.push(`${at}: عدد أسئلة التجميعات من 1 إلى 5`);
   for (const f of ['idea', 'method', 'when', 'mistake']) if (!String(les.card?.[f] || '').trim()) errs.push(`${at}: بطاقة الإتقان ينقصها ${f}`);
   for (const l of les.card?.links || []) if (!conceptIds.has(l)) errs.push(`${at}: رابط لمفهوم غير موجود ${l}`);
+  // الرسوم: images = [{src, alt}] في السؤال والمثال والبطاقة و«اكتشف الفكرة». ملف SVG موجود في public/qimg/fd/<المادة>/ ووصف بديل
+  const figs = (v, path) => {
+    if (Array.isArray(v)) return v.forEach((x, i) => figs(x, [...path, i]));
+    if (!v || typeof v !== 'object') return;
+    for (const [k, x] of Object.entries(v)) {
+      if (k !== 'images') { figs(x, [...path, k]); continue; }
+      if (!Array.isArray(x) || !x.length || x.length > 2) { errs.push(`${at} (${path.join('.')}): images من 1 إلى 2`); continue; }
+      for (const im of x) {
+        const sub = String(les.concept).split('.')[0];
+        if (!new RegExp(`^qimg/fd/${sub}/[a-z0-9._-]+\\.svg$`).test(im?.src || '')) errs.push(`${at} (${path.join('.')}): مسار الرسم qimg/fd/${sub}/<اسم>.svg`);
+        else if (!fs.existsSync(path_.join(ROOT, 'public', im.src))) errs.push(`${at} (${path.join('.')}): الرسم غير موجود ${im.src}`);
+        if (String(im?.alt || '').trim().length < 8) errs.push(`${at} (${path.join('.')}): الرسم بلا وصف بديل`);
+      }
+    }
+  };
+  figs(les, []);
   // كل نص يراه الطالب: $ متوازنة، والأرقام مع الوحدات والصيغ والعمليات داخل $…$
   const walk = (v, path) => {
     if (typeof v === 'string') {
-      if (['concept', 'id', 'f', 'type', 'level'].includes(path.at(-1)) || path.includes('links')) return;
+      if (['concept', 'id', 'f', 'type', 'level', 'src', 'alt'].includes(path.at(-1)) || path.includes('links')) return;
       if (unbalanced(v)) errs.push(`${at} (${path.join('.')}): علامة $ بلا نظير`);
       for (const e of checkBidi(v, unitsFor(les.concept))) errs.push(`${at} (${path.join('.')}): ${e}`);
       for (const e of checkNoCalculator(v)) errs.push(`${at} (${path.join('.')}): ${e}`);
       if (/\\n(?![a-zA-Z])/.test(v.replace(/\$[^$]*\$/g, ''))) errs.push(`${at} (${path.join('.')}): «\\n» حرفية بدل سطر جديد`);
+      // القائمة فقرة كل أسطرها تبدأ بـ «- »، وإلا ظهرت الشرطات نصًا (public/foundation.js: rich)
+      if (v.split(/\n{2,}/).some(par => { const ls = par.split('\n'); return ls.some(l => l.startsWith('- ')) && !ls.every(l => l.startsWith('- ')); }))
+        errs.push(`${at} (${path.join('.')}): فقرة تخلط أسطر قائمة «- » بأسطر عادية؛ افصل بينها بسطر فارغ`);
       if (/[\u0000-\u0009\u000b-\u001f]/.test(v)) errs.push(`${at} (${path.join('.')}): محرف تحكم في النص (مثل \\t بدل \\text)`);
     } else if (Array.isArray(v)) v.forEach((x, i) => walk(x, [...path, i]));
     else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walk(x, [...path, k]);

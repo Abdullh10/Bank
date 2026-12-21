@@ -351,7 +351,7 @@ try {
   ok('reviewer: sees all lessons incl. drafts', rev.warn === 144 && rev.ok === 3, JSON.stringify(rev));
   // الفيزياء: مادة ثانية بالبنية نفسها
   await r.goto(BASE + '#/foundation'); await r.waitForSelector('.fd-subj');
-  ok('reviewer: subject switcher shows chemistry and physics', (await r.locator('.fd-subj a').allInnerTexts()).join() === 'الكيمياء,الفيزياء'
+  ok('reviewer: subject switcher shows chemistry, physics and math', (await r.locator('.fd-subj a').allInnerTexts()).join() === 'الكيمياء,الفيزياء,الرياضيات'
     && (await r.locator('.fd-subj a[aria-current="page"]').getAttribute('data-subject')) === 'chem');
   await r.click('.fd-subj a[data-subject="phys"]');
   await r.waitForSelector('.fd-subj a[aria-current="page"][data-subject="phys"]');
@@ -382,6 +382,15 @@ try {
   await r.goto(BASE + '#/foundation/chem.mole.mole'); await r.waitForSelector('.fd-run');
   ok('reviewer: preview lesson with status badge', (await r.locator('.fd-meta').innerText()).includes('معتمد'));
   await r.screenshot({ path: `${OUT}/fd-review-lesson.png`, fullPage: true });
+  // الرياضيات: كتابا أول ثانوي، ورسم الدرس يُحمَّل في الاكتشاف وفي البطاقة
+  await r.goto(BASE + '#/foundation/subject/math'); await r.waitForSelector('.fd-subj a[aria-current="page"][data-subject="math"]');
+  ok('math shelf: two first-year books', (await r.locator('.fd-tile').evaluateAll(es => es.map(e => e.dataset.book).join())) === 'math1-1,math1-2');
+  await r.goto(BASE + '#/foundation/math.quad.parallelogram'); await r.waitForSelector('.fd-run .fd-q');
+  await answerAll(r); await r.click('#fd-next'); await r.waitForSelector('.fd-after');
+  await r.waitForFunction(() => { const i = document.querySelector('.fd-figs img'); return i && i.complete && i.naturalWidth > 0; });
+  ok('math lesson: figure has a readable size', await r.locator('.fd-figs img').first().evaluate(i => i.getBoundingClientRect().width >= 200));
+  ok('math lesson: discover figure loads with alt text', (await r.locator('.fd-figs img').first().getAttribute('alt')).includes('ABCD'));
+  await r.screenshot({ path: `${OUT}/fd-math-discover.png`, fullPage: false });
   // مرحلة الاكتشاف: الفقرات والقوائم تُعرض منفصلة لا في سطر واحد
   await r.goto(BASE + '#/foundation/chem.hydrocarbons.alkane-naming'); await r.waitForSelector('.fd-run .fd-q');
   await answerAll(r); await r.click('#fd-next'); await r.waitForSelector('.fd-after');
