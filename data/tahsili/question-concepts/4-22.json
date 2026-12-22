@@ -1,0 +1,1020 @@
+{
+ "meta": {
+  "subject": 4,
+  "unit": 22,
+  "note": "ربط أسئلة الوحدة 22 بالمفاهيم. السؤال يُعرَّف بـ (topic, number) = موضوعه وترتيبه داخل موضوعه. أول مفهوم هو الأساسي."
+ },
+ "items": [
+  {
+   "topic": 1,
+   "number": 1,
+   "concepts": [
+    "math.fa.intervals"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 2,
+   "concepts": [
+    "math.fa.intervals"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 3,
+   "concepts": [
+    "math.fa.intervals"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 4,
+   "concepts": [
+    "math.fa.intervals"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 5,
+   "concepts": [
+    "math.fa.intervals"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 1,
+   "concepts": [
+    "math.fa.graph-read"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 2,
+   "concepts": [
+    "math.fa.graph-read"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 3,
+   "concepts": [
+    "math.fa.graph-read"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 4,
+   "concepts": [
+    "math.fa.graph-read"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 5,
+   "concepts": [
+    "math.fa.graph-read"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 6,
+   "concepts": [
+    "math.fa.graph-read"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 7,
+   "concepts": [
+    "math.fa.symmetry",
+    "math.fa.graph-read"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 8,
+   "concepts": [
+    "math.fa.graph-read"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 9,
+   "concepts": [
+    "math.fa.graph-read"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 10,
+   "concepts": [
+    "math.fa.graph-read"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 11,
+   "concepts": [
+    "math.fa.graph-read"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 12,
+   "concepts": [
+    "math.fa.graph-read"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 13,
+   "concepts": [
+    "math.fa.graph-read"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 14,
+   "concepts": [
+    "math.fa.graph-read"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 15,
+   "concepts": [
+    "math.fa.graph-read"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 16,
+   "concepts": [
+    "math.fa.graph-read"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 17,
+   "concepts": [
+    "math.fa.graph-read"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 18,
+   "concepts": [
+    "math.fa.graph-read"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 19,
+   "concepts": [
+    "math.fa.graph-read"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 20,
+   "concepts": [
+    "math.fa.graph-read"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 21,
+   "concepts": [
+    "math.fa.graph-read"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 22,
+   "concepts": [
+    "math.fa.graph-read"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 1,
+   "concepts": [
+    "math.fa.symmetry"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 2,
+   "concepts": [
+    "math.fa.symmetry"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 3,
+   "concepts": [
+    "math.fa.symmetry"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 4,
+   "concepts": [
+    "math.fa.symmetry"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 5,
+   "concepts": [
+    "math.fa.symmetry"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 6,
+   "concepts": [
+    "math.fa.symmetry"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 7,
+   "concepts": [
+    "math.fa.symmetry"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 8,
+   "concepts": [
+    "math.fa.symmetry"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 9,
+   "concepts": [
+    "math.fa.symmetry"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 10,
+   "concepts": [
+    "math.fa.symmetry"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 11,
+   "concepts": [
+    "math.fa.symmetry"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 12,
+   "concepts": [
+    "math.fa.symmetry"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 13,
+   "concepts": [
+    "math.fa.symmetry"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 14,
+   "concepts": [
+    "math.fa.symmetry"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 15,
+   "concepts": [
+    "math.fa.symmetry"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 1,
+   "concepts": [
+    "math.fa.monotonic"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 2,
+   "concepts": [
+    "math.fa.monotonic"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 3,
+   "concepts": [
+    "math.fa.monotonic"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 4,
+   "concepts": [
+    "math.fa.monotonic"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 5,
+   "concepts": [
+    "math.fa.monotonic"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 6,
+   "concepts": [
+    "math.fa.monotonic"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 7,
+   "concepts": [
+    "math.fa.monotonic"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 8,
+   "concepts": [
+    "math.fa.monotonic",
+    "math.poly.graphs"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 9,
+   "concepts": [
+    "math.fa.monotonic"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 1,
+   "concepts": [
+    "math.fa.extrema"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 2,
+   "concepts": [
+    "math.fa.extrema"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 3,
+   "concepts": [
+    "math.fa.extrema"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 4,
+   "concepts": [
+    "math.fa.extrema"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 5,
+   "concepts": [
+    "math.fa.extrema"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 6,
+   "concepts": [
+    "math.fa.extrema"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 7,
+   "concepts": [
+    "math.fa.extrema",
+    "math.fa.monotonic"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 8,
+   "concepts": [
+    "math.fa.extrema"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 9,
+   "concepts": [
+    "math.fa.extrema",
+    "math.fa.end-behavior"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 10,
+   "concepts": [
+    "math.fa.extrema"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 11,
+   "concepts": [
+    "math.fa.extrema"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 1,
+   "concepts": [
+    "math.fa.continuity"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 2,
+   "concepts": [
+    "math.fa.continuity"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 3,
+   "concepts": [
+    "math.fa.continuity"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 4,
+   "concepts": [
+    "math.fa.continuity"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 5,
+   "concepts": [
+    "math.fa.continuity"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 6,
+   "concepts": [
+    "math.fa.continuity"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 7,
+   "concepts": [
+    "math.fa.continuity"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 8,
+   "concepts": [
+    "math.fa.continuity"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 9,
+   "concepts": [
+    "math.fa.continuity"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 10,
+   "concepts": [
+    "math.fa.continuity"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 11,
+   "concepts": [
+    "math.fa.continuity"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 1,
+   "concepts": [
+    "math.fa.continuity"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 2,
+   "concepts": [
+    "math.fa.continuity"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 3,
+   "concepts": [
+    "math.fa.continuity"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 4,
+   "concepts": [
+    "math.fa.continuity"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 5,
+   "concepts": [
+    "math.fa.continuity"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 6,
+   "concepts": [
+    "math.fa.continuity"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 7,
+   "concepts": [
+    "math.fa.continuity"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 8,
+   "concepts": [
+    "math.fa.continuity"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 9,
+   "concepts": [
+    "math.fa.continuity"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 1,
+   "concepts": [
+    "math.fa.rate"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 2,
+   "concepts": [
+    "math.fa.rate"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 3,
+   "concepts": [
+    "math.fa.rate"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 4,
+   "concepts": [
+    "math.fa.rate"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 5,
+   "concepts": [
+    "math.fa.rate"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 6,
+   "concepts": [
+    "math.fa.rate"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 7,
+   "concepts": [
+    "math.fa.rate"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 8,
+   "concepts": [
+    "math.fa.rate"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 9,
+   "concepts": [
+    "math.fa.rate"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 10,
+   "concepts": [
+    "math.fa.rate"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 11,
+   "concepts": [
+    "math.fa.rate"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 12,
+   "concepts": [
+    "math.fa.rate"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 13,
+   "concepts": [
+    "math.fa.rate"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 14,
+   "concepts": [
+    "math.fa.rate"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 15,
+   "concepts": [
+    "math.fa.rate"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 1,
+   "concepts": [
+    "math.fa.parent"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 2,
+   "concepts": [
+    "math.fa.parent"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 3,
+   "concepts": [
+    "math.fa.parent"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 4,
+   "concepts": [
+    "math.fa.parent"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 5,
+   "concepts": [
+    "math.fa.parent"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 6,
+   "concepts": [
+    "math.fa.parent"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 7,
+   "concepts": [
+    "math.fa.parent"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 8,
+   "concepts": [
+    "math.fa.parent"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 9,
+   "concepts": [
+    "math.fa.parent"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 10,
+   "concepts": [
+    "math.fa.parent"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 11,
+   "concepts": [
+    "math.fa.parent"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 12,
+   "concepts": [
+    "math.fa.parent"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 13,
+   "concepts": [
+    "math.fa.parent"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 14,
+   "concepts": [
+    "math.fa.parent"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 15,
+   "concepts": [
+    "math.fa.parent"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 16,
+   "concepts": [
+    "math.fa.parent"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 17,
+   "concepts": [
+    "math.fa.parent"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 18,
+   "concepts": [
+    "math.fa.parent"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 19,
+   "concepts": [
+    "math.fa.parent"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 20,
+   "concepts": [
+    "math.fa.parent"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 21,
+   "concepts": [
+    "math.fa.parent"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 22,
+   "concepts": [
+    "math.fa.parent"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 23,
+   "concepts": [
+    "math.fa.parent"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 24,
+   "concepts": [
+    "math.fa.parent"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 25,
+   "concepts": [
+    "math.fa.parent"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 26,
+   "concepts": [
+    "math.fa.parent"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 27,
+   "concepts": [
+    "math.fa.parent"
+   ]
+  },
+  {
+   "topic": 10,
+   "number": 1,
+   "concepts": [
+    "math.fa.graph-read",
+    "math.fa.intervals"
+   ]
+  },
+  {
+   "topic": 10,
+   "number": 2,
+   "concepts": [
+    "math.fa.graph-read",
+    "math.fa.intervals"
+   ]
+  },
+  {
+   "topic": 10,
+   "number": 3,
+   "concepts": [
+    "math.fa.graph-read",
+    "math.fa.intervals"
+   ]
+  },
+  {
+   "topic": 11,
+   "number": 1,
+   "concepts": [
+    "math.fa.domain"
+   ]
+  },
+  {
+   "topic": 11,
+   "number": 2,
+   "concepts": [
+    "math.fa.domain"
+   ]
+  },
+  {
+   "topic": 11,
+   "number": 3,
+   "concepts": [
+    "math.fa.domain"
+   ]
+  },
+  {
+   "topic": 11,
+   "number": 4,
+   "concepts": [
+    "math.fa.domain"
+   ]
+  },
+  {
+   "topic": 11,
+   "number": 5,
+   "concepts": [
+    "math.fa.domain",
+    "math.func.composition"
+   ]
+  },
+  {
+   "topic": 12,
+   "number": 1,
+   "concepts": [
+    "math.func.inverse",
+    "math.fa.domain"
+   ]
+  },
+  {
+   "topic": 12,
+   "number": 2,
+   "concepts": [
+    "math.fa.domain",
+    "math.func.inverse"
+   ]
+  },
+  {
+   "topic": 13,
+   "number": 1,
+   "concepts": [
+    "math.fa.end-behavior"
+   ]
+  },
+  {
+   "topic": 13,
+   "number": 2,
+   "concepts": [
+    "math.fa.end-behavior"
+   ]
+  },
+  {
+   "topic": 13,
+   "number": 3,
+   "concepts": [
+    "math.fa.end-behavior"
+   ]
+  },
+  {
+   "topic": 13,
+   "number": 4,
+   "concepts": [
+    "math.fa.end-behavior"
+   ]
+  },
+  {
+   "topic": 13,
+   "number": 5,
+   "concepts": [
+    "math.fa.end-behavior"
+   ]
+  },
+  {
+   "topic": 14,
+   "number": 1,
+   "concepts": [
+    "math.fa.ivt"
+   ]
+  },
+  {
+   "topic": 14,
+   "number": 2,
+   "concepts": [
+    "math.fa.ivt"
+   ]
+  },
+  {
+   "topic": 14,
+   "number": 3,
+   "concepts": [
+    "math.fa.ivt"
+   ]
+  },
+  {
+   "topic": 14,
+   "number": 4,
+   "concepts": [
+    "math.fa.ivt"
+   ]
+  }
+ ]
+}
