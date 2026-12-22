@@ -1,0 +1,133 @@
+{
+ "concept": "math.vec.dot",
+ "minutes": 7,
+ "warm": {
+  "id": "warm",
+  "level": "تطبيق",
+  "stem": "$(-3)(8) + (6)(4)$:",
+  "options": [
+   "$0$",
+   "$48$",
+   "$-48$",
+   "$15$"
+  ],
+  "correct": 0,
+  "explanation": "$-24 + 24$",
+  "why": [
+   "",
+   "الإشارة.",
+   "الإشارة.",
+   "جمعت."
+  ]
+ },
+ "discover": {
+  "blocks": [
+   "**الضرب الداخلي**: $\\langle a_1, a_2\\rangle \\cdot \\langle b_1, b_2\\rangle = a_1b_1 + a_2b_2$ (عدد لا متجه)\n\n$\\langle 1, 3\\rangle \\cdot \\langle -1, 2\\rangle = -1 + 6 = 5$",
+   "**التعامد**: متجهان غير صفريين متعامدان إذا وفقط إذا كان $\\mathbf a \\cdot \\mathbf b = 0$\n\n$\\langle -9, k\\rangle \\perp \\langle -5, -15\\rangle$: $45 - 15k = 0$، إذن $k = 3$"
+  ],
+  "after": "**الزاوية**: $\\cos\\theta = \\frac{\\mathbf a \\cdot \\mathbf b}{|\\mathbf a||\\mathbf b|}$"
+ },
+ "cards": [
+  {
+   "title": "زاوية",
+   "body": "$\\langle\\sqrt3, 1\\rangle$ و$\\langle 0, 4\\rangle$: $\\cos\\theta = \\frac{4}{2 \\times 4} = \\frac12$، إذن $60^\\circ$"
+  },
+  {
+   "title": "متعامدان",
+   "body": "$3\\mathbf i + \\mathbf j$ و$\\mathbf i - 3\\mathbf j$: $3 - 3 = 0$، فالزاوية $\\frac\\pi2$"
+  },
+  {
+   "title": "متجه عمودي",
+   "body": "على $\\langle a, b\\rangle$ يكون $\\langle -b, a\\rangle$ أو أي مضاعف له: على $\\langle 4, -1\\rangle$ مثلًا $\\langle 2, 8\\rangle$"
+  }
+ ],
+ "example": {
+  "question": "أوجد الزاوية بين $\\langle -9, 0\\rangle$ و$\\langle -1, -1\\rangle$",
+  "steps": [
+   {
+    "title": "الضرب",
+    "body": "$9 + 0 = 9$"
+   },
+   {
+    "title": "الأطوال",
+    "body": "$9$ و$\\sqrt2$، إذن $\\cos\\theta = \\frac{9}{9\\sqrt2} = \\frac{\\sqrt2}{2}$"
+   },
+   {
+    "title": "الزاوية",
+    "body": "$45^\\circ$"
+   }
+  ]
+ },
+ "check": [
+  {
+   "id": "c1",
+   "level": "تذكر",
+   "stem": "الضرب الداخلي لمتجهين متعامدين غير صفريين:",
+   "options": [
+    "$0$",
+    "$1$",
+    "حاصل ضرب طوليهما",
+    "$-1$"
+   ],
+   "correct": 0,
+   "explanation": "$\\cos 90^\\circ = 0$",
+   "why": [
+    "",
+    "ليس كذلك.",
+    "هذا عند 0°.",
+    "ليس كذلك."
+   ]
+  },
+  {
+   "id": "c2",
+   "level": "تطبيق",
+   "stem": "$\\langle 3, -3\\rangle \\cdot \\langle 2, 2\\rangle$:",
+   "options": [
+    "$0$",
+    "$12$",
+    "$\\langle 6, -6\\rangle$",
+    "$-12$"
+   ],
+   "correct": 0,
+   "explanation": "$6 - 6$",
+   "why": [
+    "",
+    "الإشارة.",
+    "الناتج عدد.",
+    "الإشارة."
+   ]
+  },
+  {
+   "id": "c3",
+   "level": "فهم",
+   "stem": "إذا كان $\\mathbf a \\cdot \\mathbf b > 0$ فالزاوية بينهما:",
+   "options": [
+    "حادة",
+    "قائمة",
+    "منفرجة",
+    "مستقيمة"
+   ],
+   "correct": 0,
+   "explanation": "$\\cos\\theta > 0$",
+   "why": [
+    "",
+    "الناتج ليس صفرًا.",
+    "يكون سالبًا.",
+    "يكون سالبًا."
+   ]
+  }
+ ],
+ "tahsili": {
+  "count": 5
+ },
+ "card": {
+  "idea": "$\\mathbf a \\cdot \\mathbf b = a_1b_1 + a_2b_2$، والصفر يعني التعامد، و$\\cos\\theta = \\frac{\\mathbf a \\cdot \\mathbf b}{|\\mathbf a||\\mathbf b|}$",
+  "method": "اضرب المركبات المتناظرة واجمع، ثم ساو بالصفر للتعامد، أو اقسم على حاصل ضرب الطولين للزاوية.",
+  "when": "«متعامدان»، «قيمة k التي تجعلهما متعامدين»، «الزاوية بين متجهين».",
+  "mistake": "كتابة ناتج الضرب الداخلي متجهًا، أو ضرب المركبات المتقاطعة.",
+  "links": [
+   "math.vec.coordinate",
+   "math.vec.space"
+  ]
+ }
+}

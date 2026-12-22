@@ -23,8 +23,8 @@ const SUBJECTS = {
     tone: { chem1: 'teal', 'chem2-1': 'navy', 'chem2-2': 'green', chem3: 'gold' } },
   phys: { num: 3, title: 'الفيزياء', books: { phys1: 'فيزياء 1', phys2: 'فيزياء 2', 'phys3-1': 'فيزياء 3-1', 'phys3-2': 'فيزياء 3-2' },
     tone: { phys1: 'teal', phys2: 'navy', 'phys3-1': 'green', 'phys3-2': 'gold' } },
-  math: { num: 4, title: 'الرياضيات', books: { 'math1-1': 'رياضيات 1-1', 'math1-2': 'رياضيات 1-2', 'math2-1': 'رياضيات 2-1', 'math2-2': 'رياضيات 2-2' },
-    tone: { 'math1-1': 'teal', 'math1-2': 'navy', 'math2-1': 'green', 'math2-2': 'gold' } },
+  math: { num: 4, title: 'الرياضيات', books: { 'math1-1': 'رياضيات 1-1', 'math1-2': 'رياضيات 1-2', 'math2-1': 'رياضيات 2-1', 'math2-2': 'رياضيات 2-2', 'math3-1': 'رياضيات 3-1', 'math3-2': 'رياضيات 3-2' },
+    tone: { 'math1-1': 'teal', 'math1-2': 'navy', 'math2-1': 'green', 'math2-2': 'gold', 'math3-1': 'rose', 'math3-2': 'teal' } },
 };
 const SUBJ_KEY = 'itqan.foundation.subject';
 let SK = (() => { try { return SUBJECTS[sessionStorage.getItem(SUBJ_KEY)] ? sessionStorage.getItem(SUBJ_KEY) : 'chem'; } catch { return 'chem'; } })();

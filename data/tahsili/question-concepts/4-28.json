@@ -1,0 +1,449 @@
+{
+ "meta": {
+  "subject": 4,
+  "unit": 28,
+  "note": "ربط أسئلة الوحدة 28 بالمفاهيم. السؤال يُعرَّف بـ (topic, number) = موضوعه وترتيبه داخل موضوعه. أول مفهوم هو الأساسي."
+ },
+ "items": [
+  {
+   "topic": 1,
+   "number": 1,
+   "concepts": [
+    "math.stat.studies"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 2,
+   "concepts": [
+    "math.stat.studies"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 3,
+   "concepts": [
+    "math.stat.studies"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 4,
+   "concepts": [
+    "math.stat.studies"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 1,
+   "concepts": [
+    "math.stat.center"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 2,
+   "concepts": [
+    "math.stat.center"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 3,
+   "concepts": [
+    "math.stat.center"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 4,
+   "concepts": [
+    "math.stat.center"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 5,
+   "concepts": [
+    "math.stat.center"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 6,
+   "concepts": [
+    "math.stat.center"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 7,
+   "concepts": [
+    "math.stat.center"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 8,
+   "concepts": [
+    "math.stat.center"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 9,
+   "concepts": [
+    "math.stat.center"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 10,
+   "concepts": [
+    "math.stat.center"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 11,
+   "concepts": [
+    "math.stat.center"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 12,
+   "concepts": [
+    "math.stat.center"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 13,
+   "concepts": [
+    "math.stat.center"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 14,
+   "concepts": [
+    "math.stat.center"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 1,
+   "concepts": [
+    "math.stat.margin"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 2,
+   "concepts": [
+    "math.stat.margin"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 3,
+   "concepts": [
+    "math.stat.margin"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 4,
+   "concepts": [
+    "math.stat.margin"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 1,
+   "concepts": [
+    "math.stat.spread"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 2,
+   "concepts": [
+    "math.stat.spread"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 3,
+   "concepts": [
+    "math.stat.center",
+    "math.stat.spread"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 4,
+   "concepts": [
+    "math.stat.spread"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 5,
+   "concepts": [
+    "math.stat.spread"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 6,
+   "concepts": [
+    "math.stat.spread"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 7,
+   "concepts": [
+    "math.stat.spread"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 1,
+   "concepts": [
+    "math.prob.two-way"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 2,
+   "concepts": [
+    "math.prob.two-way"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 3,
+   "concepts": [
+    "math.prob.two-way"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 4,
+   "concepts": [
+    "math.prob.two-way",
+    "math.stat.center"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 1,
+   "concepts": [
+    "math.prob.distribution"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 2,
+   "concepts": [
+    "math.prob.combinations",
+    "math.prob.distribution"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 3,
+   "concepts": [
+    "math.prob.distribution"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 4,
+   "concepts": [
+    "math.prob.distribution"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 5,
+   "concepts": [
+    "math.prob.distribution"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 6,
+   "concepts": [
+    "math.prob.basic",
+    "math.prob.distribution"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 1,
+   "concepts": [
+    "math.prob.distribution"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 2,
+   "concepts": [
+    "math.prob.distribution"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 3,
+   "concepts": [
+    "math.prob.distribution"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 1,
+   "concepts": [
+    "math.stat.normal"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 2,
+   "concepts": [
+    "math.stat.normal"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 3,
+   "concepts": [
+    "math.stat.normal"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 4,
+   "concepts": [
+    "math.stat.normal"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 5,
+   "concepts": [
+    "math.stat.normal"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 6,
+   "concepts": [
+    "math.stat.normal"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 7,
+   "concepts": [
+    "math.stat.normal"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 8,
+   "concepts": [
+    "math.stat.normal"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 9,
+   "concepts": [
+    "math.stat.normal"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 10,
+   "concepts": [
+    "math.stat.normal"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 11,
+   "concepts": [
+    "math.stat.normal"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 12,
+   "concepts": [
+    "math.stat.normal"
+   ],
+   "review": "الاحتمال الصحيح لقيمة أقل من μ + 3σ نحو 99.85% لا 99.5%، وشرح السؤال يكتب 50% + 49.85% ≈ 99.5% وهو خطأ حسابي. الخيار 99.5% هو المقصود لكنه تقريب غير دقيق."
+  },
+  {
+   "topic": 9,
+   "number": 1,
+   "concepts": [
+    "math.stat.binomial"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 2,
+   "concepts": [
+    "math.stat.binomial",
+    "math.stat.spread"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 3,
+   "concepts": [
+    "math.stat.binomial"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 4,
+   "concepts": [
+    "math.stat.binomial"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 5,
+   "concepts": [
+    "math.stat.binomial"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 6,
+   "concepts": [
+    "math.stat.binomial"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 7,
+   "concepts": [
+    "math.stat.binomial"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 8,
+   "concepts": [
+    "math.stat.binomial"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,970 @@
+{
+ "meta": {
+  "subject": 4,
+  "unit": 23,
+  "note": "ربط أسئلة الوحدة 23 بالمفاهيم. السؤال يُعرَّف بـ (topic, number) = موضوعه وترتيبه داخل موضوعه. أول مفهوم هو الأساسي."
+ },
+ "items": [
+  {
+   "topic": 1,
+   "number": 1,
+   "concepts": [
+    "math.exp.function"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 2,
+   "concepts": [
+    "math.exp.function"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 3,
+   "concepts": [
+    "math.exp.function"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 4,
+   "concepts": [
+    "math.exp.function"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 5,
+   "concepts": [
+    "math.exp.function"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 1,
+   "concepts": [
+    "math.exp.equations"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 2,
+   "concepts": [
+    "math.exp.equations",
+    "math.rad.rational-exp"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 3,
+   "concepts": [
+    "math.exp.equations"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 4,
+   "concepts": [
+    "math.exp.equations"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 5,
+   "concepts": [
+    "math.exp.equations"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 6,
+   "concepts": [
+    "math.exp.equations"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 7,
+   "concepts": [
+    "math.exp.equations"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 8,
+   "concepts": [
+    "math.exp.equations"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 9,
+   "concepts": [
+    "math.exp.equations"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 10,
+   "concepts": [
+    "math.rad.rational-exp",
+    "math.exp.equations"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 11,
+   "concepts": [
+    "math.exp.equations"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 12,
+   "concepts": [
+    "math.exp.equations"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 13,
+   "concepts": [
+    "math.exp.equations"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 14,
+   "concepts": [
+    "math.rad.rational-exp",
+    "math.exp.equations"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 15,
+   "concepts": [
+    "math.exp.equations"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 16,
+   "concepts": [
+    "math.exp.equations"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 17,
+   "concepts": [
+    "math.exp.equations"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 18,
+   "concepts": [
+    "math.exp.equations"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 19,
+   "concepts": [
+    "math.exp.equations"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 20,
+   "concepts": [
+    "math.exp.equations"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 21,
+   "concepts": [
+    "math.exp.equations"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 22,
+   "concepts": [
+    "math.exp.equations",
+    "math.log.common"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 23,
+   "concepts": [
+    "math.exp.equations"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 1,
+   "concepts": [
+    "math.exp.growth"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 2,
+   "concepts": [
+    "math.exp.growth"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 3,
+   "concepts": [
+    "math.exp.growth"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 4,
+   "concepts": [
+    "math.exp.growth"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 1,
+   "concepts": [
+    "math.log.function"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 2,
+   "concepts": [
+    "math.log.function",
+    "math.func.composition"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 3,
+   "concepts": [
+    "math.log.function"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 1,
+   "concepts": [
+    "math.log.common",
+    "math.log.convert"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 2,
+   "concepts": [
+    "math.log.convert"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 3,
+   "concepts": [
+    "math.log.convert"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 4,
+   "concepts": [
+    "math.log.convert"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 5,
+   "concepts": [
+    "math.log.convert"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 6,
+   "concepts": [
+    "math.log.convert"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 7,
+   "concepts": [
+    "math.log.convert"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 8,
+   "concepts": [
+    "math.log.convert"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 9,
+   "concepts": [
+    "math.log.convert"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 10,
+   "concepts": [
+    "math.log.convert"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 1,
+   "concepts": [
+    "math.log.function"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 2,
+   "concepts": [
+    "math.log.function"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 3,
+   "concepts": [
+    "math.log.function"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 4,
+   "concepts": [
+    "math.log.function"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 5,
+   "concepts": [
+    "math.log.function"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 6,
+   "concepts": [
+    "math.log.function"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 7,
+   "concepts": [
+    "math.log.function"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 8,
+   "concepts": [
+    "math.log.function"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 1,
+   "concepts": [
+    "math.log.evaluate"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 2,
+   "concepts": [
+    "math.log.evaluate"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 3,
+   "concepts": [
+    "math.log.evaluate"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 4,
+   "concepts": [
+    "math.log.evaluate"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 5,
+   "concepts": [
+    "math.log.evaluate"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 6,
+   "concepts": [
+    "math.log.evaluate"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 7,
+   "concepts": [
+    "math.log.evaluate"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 8,
+   "concepts": [
+    "math.log.evaluate"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 9,
+   "concepts": [
+    "math.log.evaluate"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 10,
+   "concepts": [
+    "math.log.evaluate"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 11,
+   "concepts": [
+    "math.log.evaluate"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 12,
+   "concepts": [
+    "math.log.evaluate"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 13,
+   "concepts": [
+    "math.log.evaluate"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 14,
+   "concepts": [
+    "math.log.evaluate"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 15,
+   "concepts": [
+    "math.log.evaluate"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 16,
+   "concepts": [
+    "math.log.properties",
+    "math.log.evaluate"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 17,
+   "concepts": [
+    "math.log.properties",
+    "math.log.evaluate"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 18,
+   "concepts": [
+    "math.log.properties",
+    "math.log.evaluate"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 19,
+   "concepts": [
+    "math.log.properties",
+    "math.log.evaluate"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 20,
+   "concepts": [
+    "math.log.evaluate"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 21,
+   "concepts": [
+    "math.log.evaluate",
+    "math.fa.rate"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 22,
+   "concepts": [
+    "math.log.evaluate"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 23,
+   "concepts": [
+    "math.log.evaluate"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 24,
+   "concepts": [
+    "math.log.evaluate"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 25,
+   "concepts": [
+    "math.log.evaluate"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 26,
+   "concepts": [
+    "math.log.evaluate"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 27,
+   "concepts": [
+    "math.log.evaluate"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 28,
+   "concepts": [
+    "math.log.evaluate"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 29,
+   "concepts": [
+    "math.log.evaluate"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 30,
+   "concepts": [
+    "math.log.evaluate"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 31,
+   "concepts": [
+    "math.log.evaluate"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 32,
+   "concepts": [
+    "math.log.evaluate"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 33,
+   "concepts": [
+    "math.log.evaluate"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 34,
+   "concepts": [
+    "math.log.evaluate"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 1,
+   "concepts": [
+    "math.log.equations"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 2,
+   "concepts": [
+    "math.log.equations"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 3,
+   "concepts": [
+    "math.log.equations"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 4,
+   "concepts": [
+    "math.log.equations"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 5,
+   "concepts": [
+    "math.log.equations"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 6,
+   "concepts": [
+    "math.log.equations"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 7,
+   "concepts": [
+    "math.log.equations"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 8,
+   "concepts": [
+    "math.log.equations"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 9,
+   "concepts": [
+    "math.log.equations"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 10,
+   "concepts": [
+    "math.log.equations"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 11,
+   "concepts": [
+    "math.log.equations"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 12,
+   "concepts": [
+    "math.log.equations"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 13,
+   "concepts": [
+    "math.log.equations"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 14,
+   "concepts": [
+    "math.log.equations"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 15,
+   "concepts": [
+    "math.log.equations"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 16,
+   "concepts": [
+    "math.log.equations"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 17,
+   "concepts": [
+    "math.log.equations"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 18,
+   "concepts": [
+    "math.log.equations"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 19,
+   "concepts": [
+    "math.log.equations"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 20,
+   "concepts": [
+    "math.log.properties",
+    "math.log.equations"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 21,
+   "concepts": [
+    "math.log.equations"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 22,
+   "concepts": [
+    "math.log.equations"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 23,
+   "concepts": [
+    "math.log.equations"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 24,
+   "concepts": [
+    "math.log.equations"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 25,
+   "concepts": [
+    "math.log.equations"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 1,
+   "concepts": [
+    "math.log.equations"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 2,
+   "concepts": [
+    "math.log.equations"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 3,
+   "concepts": [
+    "math.log.equations"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 4,
+   "concepts": [
+    "math.log.function",
+    "math.log.equations"
+   ]
+  },
+  {
+   "topic": 10,
+   "number": 1,
+   "concepts": [
+    "math.log.common"
+   ]
+  },
+  {
+   "topic": 10,
+   "number": 2,
+   "concepts": [
+    "math.log.common",
+    "math.log.convert"
+   ]
+  },
+  {
+   "topic": 10,
+   "number": 3,
+   "concepts": [
+    "math.log.common"
+   ]
+  },
+  {
+   "topic": 11,
+   "number": 1,
+   "concepts": [
+    "math.exp.equations"
+   ]
+  },
+  {
+   "topic": 11,
+   "number": 2,
+   "concepts": [
+    "math.exp.equations"
+   ]
+  },
+  {
+   "topic": 11,
+   "number": 3,
+   "concepts": [
+    "math.exp.equations"
+   ]
+  },
+  {
+   "topic": 11,
+   "number": 4,
+   "concepts": [
+    "math.exp.equations"
+   ]
+  },
+  {
+   "topic": 12,
+   "number": 1,
+   "concepts": [
+    "math.log.properties"
+   ]
+  },
+  {
+   "topic": 12,
+   "number": 2,
+   "concepts": [
+    "math.log.properties"
+   ]
+  },
+  {
+   "topic": 12,
+   "number": 3,
+   "concepts": [
+    "math.log.properties"
+   ]
+  },
+  {
+   "topic": 12,
+   "number": 4,
+   "concepts": [
+    "math.log.common",
+    "math.log.properties"
+   ]
+  },
+  {
+   "topic": 12,
+   "number": 5,
+   "concepts": [
+    "math.log.common",
+    "math.log.properties"
+   ]
+  },
+  {
+   "topic": 12,
+   "number": 6,
+   "concepts": [
+    "math.log.properties"
+   ]
+  },
+  {
+   "topic": 12,
+   "number": 7,
+   "concepts": [
+    "math.log.properties"
+   ]
+  },
+  {
+   "topic": 12,
+   "number": 8,
+   "concepts": [
+    "math.log.properties"
+   ]
+  },
+  {
+   "topic": 12,
+   "number": 9,
+   "concepts": [
+    "math.log.properties"
+   ]
+  },
+  {
+   "topic": 12,
+   "number": 10,
+   "concepts": [
+    "math.log.properties"
+   ]
+  },
+  {
+   "topic": 12,
+   "number": 11,
+   "concepts": [
+    "math.log.properties"
+   ]
+  },
+  {
+   "topic": 12,
+   "number": 12,
+   "concepts": [
+    "math.log.properties"
+   ]
+  }
+ ]
+}

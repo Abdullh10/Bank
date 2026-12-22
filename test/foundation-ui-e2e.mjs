@@ -384,7 +384,7 @@ try {
   await r.screenshot({ path: `${OUT}/fd-review-lesson.png`, fullPage: true });
   // الرياضيات: كتب أول ثانوي وثاني ثانوي، ورسم الدرس يُحمَّل في الاكتشاف وفي البطاقة
   await r.goto(BASE + '#/foundation/subject/math'); await r.waitForSelector('.fd-subj a[aria-current="page"][data-subject="math"]');
-  ok('math shelf: first- and second-year books', (await r.locator('.fd-tile').evaluateAll(es => es.map(e => e.dataset.book).join())) === 'math1-1,math1-2,math2-1,math2-2');
+  ok('math shelf: first-, second- and third-year books', (await r.locator('.fd-tile').evaluateAll(es => es.map(e => e.dataset.book).join())) === 'math1-1,math1-2,math2-1,math2-2,math3-1,math3-2');
   await r.goto(BASE + '#/foundation/math.quad.parallelogram'); await r.waitForSelector('.fd-run .fd-q');
   await answerAll(r); await r.click('#fd-next'); await r.waitForSelector('.fd-after');
   await r.waitForFunction(() => { const i = document.querySelector('.fd-figs img'); return i && i.complete && i.naturalWidth > 0; });

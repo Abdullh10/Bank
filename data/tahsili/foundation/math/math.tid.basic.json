@@ -1,0 +1,133 @@
+{
+ "concept": "math.tid.basic",
+ "minutes": 5,
+ "warm": {
+  "id": "warm",
+  "level": "تذكر",
+  "stem": "$\\csc\\theta$ مقلوب:",
+  "options": [
+   "$\\sin\\theta$",
+   "$\\cos\\theta$",
+   "$\\tan\\theta$",
+   "$\\sec\\theta$"
+  ],
+  "correct": 0,
+  "explanation": "قاطع التمام مقلوب الجيب.",
+  "why": [
+   "",
+   "هذا مقلوب sec.",
+   "هذا مقلوب cot.",
+   "ليس مقلوبه."
+  ]
+ },
+ "discover": {
+  "blocks": [
+   "**متطابقات النسبة**:\n\n- $\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta}$\n- $\\cot\\theta = \\frac{\\cos\\theta}{\\sin\\theta}$",
+   "**متطابقات المقلوب**:\n\n- $\\csc\\theta = \\frac{1}{\\sin\\theta}$\n- $\\sec\\theta = \\frac{1}{\\cos\\theta}$\n- $\\cot\\theta = \\frac{1}{\\tan\\theta}$"
+  ],
+  "after": "**طريقة التبسيط**: حوّل كل الدوال إلى $\\sin$ و$\\cos$، ثم اختصر."
+ },
+ "cards": [
+  {
+   "title": "مثال",
+   "body": "$\\sin\\theta \\cdot \\cot\\theta = \\sin\\theta \\cdot \\frac{\\cos\\theta}{\\sin\\theta} = \\cos\\theta$"
+  },
+  {
+   "title": "قسمة",
+   "body": "$\\frac{\\sec\\theta}{\\csc\\theta} = \\frac{1}{\\cos\\theta} \\cdot \\frac{\\sin\\theta}{1} = \\tan\\theta$"
+  },
+  {
+   "title": "توحيد المقام",
+   "body": "$\\frac{1 + \\cot x}{\\cos x} = \\frac{\\frac{\\sin x + \\cos x}{\\sin x}}{\\cos x} = \\frac{\\sin x + \\cos x}{\\sin x\\cos x}$"
+  }
+ ],
+ "example": {
+  "question": "بسّط $\\tan\\theta \\cdot \\frac{\\cos\\theta}{\\csc\\theta}$",
+  "steps": [
+   {
+    "title": "التحويل",
+    "body": "$\\frac{\\sin\\theta}{\\cos\\theta} \\cdot \\cos\\theta \\cdot \\sin\\theta$"
+   },
+   {
+    "title": "الاختصار",
+    "body": "$\\cos\\theta$ تُختصر"
+   },
+   {
+    "title": "الناتج",
+    "body": "$\\sin^2\\theta$"
+   }
+  ]
+ },
+ "check": [
+  {
+   "id": "c1",
+   "level": "تذكر",
+   "stem": "$\\frac{1}{\\tan\\theta}$ يساوي:",
+   "options": [
+    "$\\cot\\theta$",
+    "$\\sec\\theta$",
+    "$\\csc\\theta$",
+    "$\\sin\\theta$"
+   ],
+   "correct": 0,
+   "explanation": "المقلوب.",
+   "why": [
+    "",
+    "مقلوب cos.",
+    "مقلوب sin.",
+    "ليس كذلك."
+   ]
+  },
+  {
+   "id": "c2",
+   "level": "تطبيق",
+   "stem": "$\\cot^2\\theta\\sin^2\\theta$ يكافئ:",
+   "options": [
+    "$\\cos^2\\theta$",
+    "$\\sin^2\\theta$",
+    "$1$",
+    "$\\tan^2\\theta$"
+   ],
+   "correct": 0,
+   "explanation": "$\\frac{\\cos^2\\theta}{\\sin^2\\theta} \\cdot \\sin^2\\theta$",
+   "why": [
+    "",
+    "اختصرت الخطأ.",
+    "ليس كذلك.",
+    "مقلوب."
+   ]
+  },
+  {
+   "id": "c3",
+   "level": "تطبيق",
+   "stem": "$\\frac{\\sin\\theta}{\\sin\\theta \\sec\\theta}$ يكافئ:",
+   "options": [
+    "$\\cos\\theta$",
+    "$\\sec\\theta$",
+    "$\\sin\\theta$",
+    "$1$"
+   ],
+   "correct": 0,
+   "explanation": "$\\frac{1}{\\sec\\theta}$",
+   "why": [
+    "",
+    "هذا المقام.",
+    "اختصرت.",
+    "خطأ."
+   ]
+  }
+ ],
+ "tahsili": {
+  "count": 5
+ },
+ "card": {
+  "idea": "$\\tan = \\frac{\\sin}{\\cos}$ و$\\cot = \\frac{\\cos}{\\sin}$، والمقلوبات $\\csc, \\sec, \\cot$",
+  "method": "اكتب كل شيء بدلالة $\\sin$ و$\\cos$، اضرب في مقلوب المقام، واختصر.",
+  "when": "«أبسط صورة»، «تكافئ»، «تساوي» لعبارات مثلثية.",
+  "mistake": "جعل $\\sec$ مقلوب $\\sin$، أو اختصار حدود مجموعة بدل عوامل.",
+  "links": [
+   "math.tid.pythag",
+   "math.trig.right"
+  ]
+ }
+}

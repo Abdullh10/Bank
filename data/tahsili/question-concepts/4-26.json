@@ -1,0 +1,516 @@
+{
+ "meta": {
+  "subject": 4,
+  "unit": 26,
+  "note": "ربط أسئلة الوحدة 26 بالمفاهيم. السؤال يُعرَّف بـ (topic, number) = موضوعه وترتيبه داخل موضوعه. أول مفهوم هو الأساسي."
+ },
+ "items": [
+  {
+   "topic": 1,
+   "number": 1,
+   "concepts": [
+    "math.vec.intro"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 2,
+   "concepts": [
+    "math.vec.intro"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 1,
+   "concepts": [
+    "math.vec.intro"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 2,
+   "concepts": [
+    "math.vec.intro"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 3,
+   "concepts": [
+    "math.vec.intro"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 4,
+   "concepts": [
+    "math.vec.intro"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 5,
+   "concepts": [
+    "math.vec.intro"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 6,
+   "concepts": [
+    "math.vec.intro"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 1,
+   "concepts": [
+    "math.vec.resultant",
+    "math.vec.intro"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 2,
+   "concepts": [
+    "math.vec.resultant",
+    "math.vec.intro"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 3,
+   "concepts": [
+    "math.vec.intro"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 4,
+   "concepts": [
+    "math.vec.intro"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 1,
+   "concepts": [
+    "math.vec.resultant"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 2,
+   "concepts": [
+    "math.vec.resultant",
+    "math.tri.pythagoras"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 3,
+   "concepts": [
+    "math.vec.resultant",
+    "math.tri.pythagoras"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 4,
+   "concepts": [
+    "math.vec.resultant"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 5,
+   "concepts": [
+    "math.vec.resultant"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 1,
+   "concepts": [
+    "math.vec.components",
+    "math.vec.resultant"
+   ],
+   "review": "صياغة الإجابة «حاصل جمع مركبتيه» تصح للجمع الاتجاهي فقط، ومقدار المتجه ليس مجموع مقداري مركبتيه."
+  },
+  {
+   "topic": 5,
+   "number": 2,
+   "concepts": [
+    "math.vec.components"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 3,
+   "concepts": [
+    "math.vec.components"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 4,
+   "concepts": [
+    "math.vec.components"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 5,
+   "concepts": [
+    "math.vec.components"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 6,
+   "concepts": [
+    "math.vec.components"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 1,
+   "concepts": [
+    "math.vec.coordinate"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 2,
+   "concepts": [
+    "math.vec.coordinate"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 3,
+   "concepts": [
+    "math.vec.coordinate"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 4,
+   "concepts": [
+    "math.vec.coordinate"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 5,
+   "concepts": [
+    "math.vec.coordinate",
+    "math.vec.space"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 6,
+   "concepts": [
+    "math.vec.coordinate"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 7,
+   "concepts": [
+    "math.vec.coordinate"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 8,
+   "concepts": [
+    "math.vec.coordinate"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 9,
+   "concepts": [
+    "math.vec.coordinate"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 10,
+   "concepts": [
+    "math.vec.coordinate"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 11,
+   "concepts": [
+    "math.vec.coordinate"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 12,
+   "concepts": [
+    "math.vec.coordinate",
+    "math.vec.direction"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 13,
+   "concepts": [
+    "math.vec.coordinate"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 1,
+   "concepts": [
+    "math.vec.unit"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 2,
+   "concepts": [
+    "math.vec.unit",
+    "math.vec.coordinate"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 3,
+   "concepts": [
+    "math.vec.unit"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 4,
+   "concepts": [
+    "math.vec.unit"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 5,
+   "concepts": [
+    "math.vec.unit"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 6,
+   "concepts": [
+    "math.vec.unit"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 1,
+   "concepts": [
+    "math.vec.direction"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 2,
+   "concepts": [
+    "math.vec.direction"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 3,
+   "concepts": [
+    "math.vec.direction"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 4,
+   "concepts": [
+    "math.vec.direction"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 1,
+   "concepts": [
+    "math.vec.dot"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 2,
+   "concepts": [
+    "math.vec.dot"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 3,
+   "concepts": [
+    "math.vec.dot"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 4,
+   "concepts": [
+    "math.vec.dot"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 5,
+   "concepts": [
+    "math.vec.dot"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 6,
+   "concepts": [
+    "math.vec.dot"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 7,
+   "concepts": [
+    "math.vec.dot"
+   ]
+  },
+  {
+   "topic": 10,
+   "number": 1,
+   "concepts": [
+    "math.vec.direction",
+    "math.vec.unit"
+   ]
+  },
+  {
+   "topic": 10,
+   "number": 2,
+   "concepts": [
+    "math.vec.dot"
+   ]
+  },
+  {
+   "topic": 10,
+   "number": 3,
+   "concepts": [
+    "math.vec.dot"
+   ]
+  },
+  {
+   "topic": 10,
+   "number": 4,
+   "concepts": [
+    "math.vec.dot"
+   ]
+  },
+  {
+   "topic": 10,
+   "number": 5,
+   "concepts": [
+    "math.vec.dot"
+   ]
+  },
+  {
+   "topic": 10,
+   "number": 6,
+   "concepts": [
+    "math.vec.dot"
+   ]
+  },
+  {
+   "topic": 11,
+   "number": 1,
+   "concepts": [
+    "math.vec.space"
+   ]
+  },
+  {
+   "topic": 11,
+   "number": 2,
+   "concepts": [
+    "math.vec.space"
+   ]
+  },
+  {
+   "topic": 11,
+   "number": 3,
+   "concepts": [
+    "math.vec.space"
+   ]
+  },
+  {
+   "topic": 12,
+   "number": 1,
+   "concepts": [
+    "math.vec.space"
+   ]
+  },
+  {
+   "topic": 12,
+   "number": 2,
+   "concepts": [
+    "math.vec.space"
+   ]
+  },
+  {
+   "topic": 13,
+   "number": 1,
+   "concepts": [
+    "math.vec.cross"
+   ]
+  },
+  {
+   "topic": 13,
+   "number": 2,
+   "concepts": [
+    "math.vec.cross"
+   ]
+  },
+  {
+   "topic": 14,
+   "number": 1,
+   "concepts": [
+    "math.vec.coordinate"
+   ]
+  },
+  {
+   "topic": 14,
+   "number": 2,
+   "concepts": [
+    "math.vec.coordinate"
+   ]
+  },
+  {
+   "topic": 14,
+   "number": 3,
+   "concepts": [
+    "math.vec.coordinate"
+   ]
+  },
+  {
+   "topic": 14,
+   "number": 4,
+   "concepts": [
+    "math.vec.coordinate"
+   ]
+  },
+  {
+   "topic": 15,
+   "number": 1,
+   "concepts": [
+    "math.vec.direction"
+   ]
+  }
+ ]
+}

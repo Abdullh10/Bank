@@ -2183,7 +2183,7 @@ td.nowrap { white-space: nowrap; }
   border-top: 4px solid var(--tile, var(--brand-3)); min-height: 44px; }
 .fd-tile:hover { text-decoration: none; border-color: var(--line-2); border-top-color: var(--tile, var(--brand-3)); box-shadow: var(--shadow-lg); }
 .fd-tile:focus-visible { outline: 3px solid var(--brand-3); outline-offset: 3px; }
-.fd-tile.t-teal { --tile: var(--accent); } .fd-tile.t-navy { --tile: var(--brand-3); } .fd-tile.t-green { --tile: var(--ok-2); } .fd-tile.t-gold { --tile: #c98a1a; }
+.fd-tile.t-teal { --tile: var(--accent); } .fd-tile.t-navy { --tile: var(--brand-3); } .fd-tile.t-green { --tile: var(--ok-2); } .fd-tile.t-gold { --tile: #c98a1a; } .fd-tile.t-rose { --tile: var(--ic-rose-2); }
 .fd-tile-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .4rem; margin-bottom: .2rem; }
 .fd-tile-grade { background: var(--surface-3); color: var(--ink-2); border-radius: 999px; padding: .05rem .6rem; white-space: nowrap; }
 .fd-tile-name { font-size: 1.3rem; margin: 0; color: var(--brand-2); }

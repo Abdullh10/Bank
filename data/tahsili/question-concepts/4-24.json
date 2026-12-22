@@ -1,0 +1,693 @@
+{
+ "meta": {
+  "subject": 4,
+  "unit": 24,
+  "note": "ربط أسئلة الوحدة 24 بالمفاهيم. السؤال يُعرَّف بـ (topic, number) = موضوعه وترتيبه داخل موضوعه. أول مفهوم هو الأساسي."
+ },
+ "items": [
+  {
+   "topic": 1,
+   "number": 1,
+   "concepts": [
+    "math.tid.basic"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 2,
+   "concepts": [
+    "math.tid.basic"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 3,
+   "concepts": [
+    "math.tid.basic"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 4,
+   "concepts": [
+    "math.tid.basic"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 5,
+   "concepts": [
+    "math.tid.basic"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 6,
+   "concepts": [
+    "math.tid.basic"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 7,
+   "concepts": [
+    "math.tid.basic"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 8,
+   "concepts": [
+    "math.tid.basic"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 9,
+   "concepts": [
+    "math.tid.basic"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 10,
+   "concepts": [
+    "math.tid.basic",
+    "math.trig.right"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 11,
+   "concepts": [
+    "math.tid.basic"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 12,
+   "concepts": [
+    "math.tid.basic"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 13,
+   "concepts": [
+    "math.tid.basic"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 14,
+   "concepts": [
+    "math.tid.basic"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 15,
+   "concepts": [
+    "math.tid.basic"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 16,
+   "concepts": [
+    "math.tid.basic"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 1,
+   "concepts": [
+    "math.tid.pythag"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 2,
+   "concepts": [
+    "math.tid.pythag",
+    "math.tri.pythagoras"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 3,
+   "concepts": [
+    "math.tid.pythag"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 4,
+   "concepts": [
+    "math.tid.pythag"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 5,
+   "concepts": [
+    "math.tid.cofunction",
+    "math.tid.pythag"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 6,
+   "concepts": [
+    "math.tid.pythag"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 7,
+   "concepts": [
+    "math.tid.pythag"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 8,
+   "concepts": [
+    "math.tid.pythag"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 9,
+   "concepts": [
+    "math.tid.pythag"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 10,
+   "concepts": [
+    "math.tid.pythag"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 11,
+   "concepts": [
+    "math.tid.pythag"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 12,
+   "concepts": [
+    "math.tid.pythag"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 13,
+   "concepts": [
+    "math.tid.pythag"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 14,
+   "concepts": [
+    "math.tid.pythag"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 15,
+   "concepts": [
+    "math.tid.pythag",
+    "math.trig.any-angle"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 16,
+   "concepts": [
+    "math.tid.pythag",
+    "math.trig.any-angle"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 17,
+   "concepts": [
+    "math.tid.pythag",
+    "math.trig.any-angle"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 18,
+   "concepts": [
+    "math.tid.pythag"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 19,
+   "concepts": [
+    "math.tid.pythag"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 20,
+   "concepts": [
+    "math.tid.pythag",
+    "math.mat.det"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 21,
+   "concepts": [
+    "math.tid.pythag"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 22,
+   "concepts": [
+    "math.tid.pythag"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 23,
+   "concepts": [
+    "math.tid.pythag"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 24,
+   "concepts": [
+    "math.tid.pythag"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 25,
+   "concepts": [
+    "math.tid.pythag"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 26,
+   "concepts": [
+    "math.tid.pythag"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 27,
+   "concepts": [
+    "math.tid.pythag"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 28,
+   "concepts": [
+    "math.tid.pythag"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 29,
+   "concepts": [
+    "math.tid.pythag",
+    "math.trig.any-angle"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 1,
+   "concepts": [
+    "math.tid.cofunction"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 2,
+   "concepts": [
+    "math.tid.cofunction",
+    "math.trig.inverse"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 3,
+   "concepts": [
+    "math.tid.cofunction"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 4,
+   "concepts": [
+    "math.tid.cofunction"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 5,
+   "concepts": [
+    "math.tid.cofunction"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 6,
+   "concepts": [
+    "math.tid.cofunction"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 7,
+   "concepts": [
+    "math.tid.cofunction"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 8,
+   "concepts": [
+    "math.tid.cofunction"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 9,
+   "concepts": [
+    "math.tid.cofunction"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 10,
+   "concepts": [
+    "math.tid.cofunction"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 1,
+   "concepts": [
+    "math.tid.sum-diff"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 2,
+   "concepts": [
+    "math.tid.sum-diff"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 3,
+   "concepts": [
+    "math.tid.sum-diff"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 4,
+   "concepts": [
+    "math.tid.sum-diff"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 5,
+   "concepts": [
+    "math.tid.sum-diff"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 6,
+   "concepts": [
+    "math.tid.sum-diff"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 7,
+   "concepts": [
+    "math.tid.sum-diff"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 8,
+   "concepts": [
+    "math.tid.sum-diff"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 9,
+   "concepts": [
+    "math.tid.sum-diff"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 10,
+   "concepts": [
+    "math.tid.sum-diff"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 11,
+   "concepts": [
+    "math.tid.double-half",
+    "math.tid.sum-diff"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 12,
+   "concepts": [
+    "math.tid.sum-diff"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 13,
+   "concepts": [
+    "math.tid.sum-diff"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 1,
+   "concepts": [
+    "math.tid.double-half"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 2,
+   "concepts": [
+    "math.tid.double-half"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 3,
+   "concepts": [
+    "math.tid.double-half"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 4,
+   "concepts": [
+    "math.tid.double-half"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 5,
+   "concepts": [
+    "math.tid.double-half"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 6,
+   "concepts": [
+    "math.tid.double-half"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 7,
+   "concepts": [
+    "math.tid.double-half"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 8,
+   "concepts": [
+    "math.tid.double-half"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 1,
+   "concepts": [
+    "math.tid.equations"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 2,
+   "concepts": [
+    "math.tid.equations"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 3,
+   "concepts": [
+    "math.tid.equations"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 4,
+   "concepts": [
+    "math.tid.equations",
+    "math.tid.double-half"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 5,
+   "concepts": [
+    "math.tid.equations"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 6,
+   "concepts": [
+    "math.tid.equations"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 7,
+   "concepts": [
+    "math.tid.equations"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 8,
+   "concepts": [
+    "math.tid.equations"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 9,
+   "concepts": [
+    "math.tid.equations"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 10,
+   "concepts": [
+    "math.tid.equations"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 11,
+   "concepts": [
+    "math.tid.equations"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 12,
+   "concepts": [
+    "math.tid.equations"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 13,
+   "concepts": [
+    "math.tid.equations"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 14,
+   "concepts": [
+    "math.tid.equations"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 15,
+   "concepts": [
+    "math.tid.equations"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 16,
+   "concepts": [
+    "math.tid.equations",
+    "math.tid.double-half"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 17,
+   "concepts": [
+    "math.tid.equations"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 18,
+   "concepts": [
+    "math.tid.equations"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 1,
+   "concepts": [
+    "math.tid.double-half"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 2,
+   "concepts": [
+    "math.tid.double-half"
+   ]
+  }
+ ]
+}

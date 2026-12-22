@@ -1,0 +1,133 @@
+{
+ "concept": "math.cx.polar",
+ "minutes": 7,
+ "warm": {
+  "id": "warm",
+  "level": "تطبيق",
+  "stem": "$|3 + 4i|$:",
+  "options": [
+   "$5$",
+   "$7$",
+   "$25$",
+   "$1$"
+  ],
+  "correct": 0,
+  "explanation": "$\\sqrt{9 + 16}$",
+  "why": [
+   "",
+   "جمعت.",
+   "نسيت الجذر.",
+   "خطأ."
+  ]
+ },
+ "discover": {
+  "blocks": [
+   "**الصورة القطبية**: $z = x + yi = r(\\cos\\theta + i\\sin\\theta)$\n\n- المقياس $r = |z| = \\sqrt{x^2 + y^2}$\n- السعة $\\theta$: $\\tan\\theta = \\frac yx$ مع الربع",
+   "$2 + 2\\sqrt3 i$: $r = \\sqrt{4 + 12} = 4$ و$\\tan\\theta = \\sqrt3$، إذن $4(\\cos 60^\\circ + i\\sin 60^\\circ)$"
+  ],
+  "after": "**الضرب**: اضرب المقياسين واجمع السعتين. **القسمة**: اقسم المقياسين واطرح السعتين."
+ },
+ "cards": [
+  {
+   "title": "ضرب",
+   "body": "$2\\left(\\cos\\frac\\pi6 + i\\sin\\frac\\pi6\\right) \\times 5\\left(\\cos\\frac\\pi3 + i\\sin\\frac\\pi3\\right) = 10\\left(\\cos\\frac\\pi2 + i\\sin\\frac\\pi2\\right) = 10i$"
+  },
+  {
+   "title": "قسمة",
+   "body": "$\\frac{12(\\cos 80^\\circ + i\\sin 80^\\circ)}{4(\\cos 20^\\circ + i\\sin 20^\\circ)} = 3(\\cos 60^\\circ + i\\sin 60^\\circ) = \\frac32 + \\frac{3\\sqrt3}{2}i$"
+  },
+  {
+   "title": "أعداد خاصة",
+   "body": "$i = \\cos\\frac\\pi2 + i\\sin\\frac\\pi2$، و$1 + i = \\sqrt2\\left(\\cos\\frac\\pi4 + i\\sin\\frac\\pi4\\right)$"
+  }
+ ],
+ "example": {
+  "question": "حوّل $2(\\cos 45^\\circ + i\\sin 45^\\circ)$ إلى الصورة الديكارتية.",
+  "steps": [
+   {
+    "title": "التعويض",
+    "body": "$2\\left(\\frac{\\sqrt2}{2} + \\frac{\\sqrt2}{2}i\\right)$"
+   },
+   {
+    "title": "التوزيع",
+    "body": "$\\sqrt2 + \\sqrt2 i$"
+   },
+   {
+    "title": "الناتج",
+    "body": "$\\sqrt2 + \\sqrt2 i$"
+   }
+  ]
+ },
+ "check": [
+  {
+   "id": "c1",
+   "level": "تذكر",
+   "stem": "عند ضرب عددين مركبين بالصورة القطبية:",
+   "options": [
+    "نضرب المقياسين ونجمع السعتين",
+    "نجمع المقياسين ونضرب السعتين",
+    "نضرب المقياسين ونضرب السعتين",
+    "نجمع المقياسين ونجمع السعتين"
+   ],
+   "correct": 0,
+   "explanation": "القاعدة.",
+   "why": [
+    "",
+    "معكوس.",
+    "السعات تُجمع.",
+    "المقاييس تُضرب."
+   ]
+  },
+  {
+   "id": "c2",
+   "level": "تطبيق",
+   "stem": "مقياس $-3 - \\sqrt5 i$:",
+   "options": [
+    "$\\sqrt{14}$",
+    "$\\sqrt{4}$",
+    "$14$",
+    "$3 + \\sqrt5$"
+   ],
+   "correct": 0,
+   "explanation": "$\\sqrt{9 + 5}$",
+   "why": [
+    "",
+    "طرحت.",
+    "نسيت الجذر.",
+    "جمعت."
+   ]
+  },
+  {
+   "id": "c3",
+   "level": "تطبيق",
+   "stem": "سعة $1 + \\sqrt3 i$:",
+   "options": [
+    "$\\frac\\pi3$",
+    "$\\frac\\pi6$",
+    "$\\frac{2\\pi}{3}$",
+    "$\\frac\\pi4$"
+   ],
+   "correct": 0,
+   "explanation": "$\\tan\\theta = \\sqrt3$ في الربع الأول.",
+   "why": [
+    "",
+    "مقلوب.",
+    "الربع الثاني.",
+    "tan = 1."
+   ]
+  }
+ ],
+ "tahsili": {
+  "count": 5
+ },
+ "card": {
+  "idea": "$z = r(\\cos\\theta + i\\sin\\theta)$: الضرب يضرب المقاييس ويجمع السعات، والقسمة تقسم وتطرح.",
+  "method": "احسب $r$ بفيثاغورس، والسعة من $\\tan$ مع الربع، ثم طبق قاعدة الضرب أو القسمة.",
+  "when": "«الصورة القطبية للعدد المركب»، «المقياس»، «السعة»، ضرب أو قسمة بصورة قطبية.",
+  "mistake": "ضرب السعتين بدل جمعهما، أو تحديد السعة دون الربع.",
+  "links": [
+   "math.cx.operations",
+   "math.cx.demoivre"
+  ]
+ }
+}

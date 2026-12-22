@@ -1,0 +1,129 @@
+{
+ "concept": "math.vec.direction",
+ "minutes": 6,
+ "warm": {
+  "id": "warm",
+  "level": "تطبيق",
+  "stem": "$\\cos 150^\\circ$:",
+  "options": [
+   "$-\\frac{\\sqrt3}{2}$",
+   "$\\frac{\\sqrt3}{2}$",
+   "$-\\frac12$",
+   "$\\frac12$"
+  ],
+  "correct": 0,
+  "explanation": "الربع الثاني: الجيب تمام سالب.",
+  "why": [
+   "",
+   "الإشارة.",
+   "هذا sin 210°.",
+   "هذا sin 150°."
+  ]
+ },
+ "discover": {
+  "blocks": [
+   "**من الطول والزاوية**: $\\mathbf v = \\langle |\\mathbf v|\\cos\\theta, |\\mathbf v|\\sin\\theta\\rangle$ حيث $\\theta$ من المحور $x$ الموجب\n\nطول $6$ وزاوية $150^\\circ$: $\\langle -3\\sqrt3, 3\\rangle$",
+   "**زاوية الاتجاه**: $\\tan\\theta = \\frac ba$ مع تحديد الربع من إشارتي المركبتين.\n\n$\\langle 3, \\sqrt3\\rangle$: $\\tan\\theta = \\frac{\\sqrt3}{3}$، إذن $30^\\circ$"
+  ],
+  "after": "إشارات المركبتين تتبع الربع: $210^\\circ$ في الثالث فكلتاهما سالبة: طول $14$ يعطي $\\langle -7\\sqrt3, -7\\rangle$"
+ },
+ "cards": [
+  {
+   "title": "راديان",
+   "body": "طول $6$ وزاوية $\\frac{2\\pi}{3}$: $\\langle 6\\cos 120^\\circ, 6\\sin 120^\\circ\\rangle = \\langle -3, 3\\sqrt3\\rangle$"
+  },
+  {
+   "title": "الربع مهم",
+   "body": "$\\langle -2, 2\\rangle$: $\\tan\\theta = -1$، والمتجه في الربع الثاني، إذن $135^\\circ$ لا $-45^\\circ$"
+  }
+ ],
+ "example": {
+  "question": "أوجد الصورة الإحداثية لمتجه طوله $20$ وزاوية اتجاهه $135^\\circ$",
+  "steps": [
+   {
+    "title": "الأفقية",
+    "body": "$20\\cos 135^\\circ = -10\\sqrt2$"
+   },
+   {
+    "title": "الرأسية",
+    "body": "$20\\sin 135^\\circ = 10\\sqrt2$"
+   },
+   {
+    "title": "الناتج",
+    "body": "$\\langle -10\\sqrt2, 10\\sqrt2\\rangle$"
+   }
+  ]
+ },
+ "check": [
+  {
+   "id": "c1",
+   "level": "تذكر",
+   "stem": "المركبة الأولى لمتجه طوله $r$ وزاويته $\\theta$:",
+   "options": [
+    "$r\\cos\\theta$",
+    "$r\\sin\\theta$",
+    "$r\\tan\\theta$",
+    "$\\frac r{\\cos\\theta}$"
+   ],
+   "correct": 0,
+   "explanation": "الأفقية.",
+   "why": [
+    "",
+    "هذه الثانية.",
+    "ليس كذلك.",
+    "ليس كذلك."
+   ]
+  },
+  {
+   "id": "c2",
+   "level": "تطبيق",
+   "stem": "زاوية اتجاه $\\langle 1, \\sqrt3\\rangle$:",
+   "options": [
+    "$60^\\circ$",
+    "$30^\\circ$",
+    "$45^\\circ$",
+    "$120^\\circ$"
+   ],
+   "correct": 0,
+   "explanation": "$\\tan\\theta = \\sqrt3$",
+   "why": [
+    "",
+    "مقلوب.",
+    "tan = 1.",
+    "الربع الأول."
+   ]
+  },
+  {
+   "id": "c3",
+   "level": "تطبيق",
+   "stem": "متجه طوله $4$ وزاويته $90^\\circ$:",
+   "options": [
+    "$\\langle 0, 4\\rangle$",
+    "$\\langle 4, 0\\rangle$",
+    "$\\langle 4, 4\\rangle$",
+    "$\\langle 2, 2\\rangle$"
+   ],
+   "correct": 0,
+   "explanation": "$\\cos 90^\\circ = 0$ و$\\sin 90^\\circ = 1$",
+   "why": [
+    "",
+    "هذه 0°.",
+    "ليس كذلك.",
+    "ليس كذلك."
+   ]
+  }
+ ],
+ "tahsili": {
+  "count": 5
+ },
+ "card": {
+  "idea": "$\\langle r\\cos\\theta, r\\sin\\theta\\rangle$، وزاوية الاتجاه من $\\tan\\theta = \\frac ba$ مع الربع.",
+  "method": "عوّض الطول والزاوية مع إشارات الربع، وللزاوية احسب الزاوية المرجعية ثم ضعها في ربع المتجه.",
+  "when": "«الصورة الإحداثية لمتجه طوله … وزاويته …»، «زاوية اتجاه المتجه».",
+  "mistake": "إهمال إشارات الربع، أو أخذ ناتج $\\tan^{-1}$ مباشرة لمتجه في الربع الثاني أو الثالث.",
+  "links": [
+   "math.vec.coordinate",
+   "math.trig.any-angle"
+  ]
+ }
+}

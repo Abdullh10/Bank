@@ -1,0 +1,776 @@
+{
+ "meta": {
+  "subject": 4,
+  "unit": 30,
+  "note": "ربط أسئلة الوحدة 30 بالمفاهيم. السؤال يُعرَّف بـ (topic, number) = موضوعه وترتيبه داخل موضوعه. أول مفهوم هو الأساسي."
+ },
+ "items": [
+  {
+   "topic": 1,
+   "number": 1,
+   "concepts": [
+    "math.calc.power-rule"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 2,
+   "concepts": [
+    "math.calc.power-rule",
+    "math.calc.tangent"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 3,
+   "concepts": [
+    "math.calc.power-rule",
+    "math.rad.rational-exp"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 4,
+   "concepts": [
+    "math.calc.power-rule",
+    "math.rad.rational-exp"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 5,
+   "concepts": [
+    "math.calc.power-rule",
+    "math.rad.rational-exp"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 6,
+   "concepts": [
+    "math.calc.power-rule",
+    "math.calc.tangent"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 7,
+   "concepts": [
+    "math.calc.power-rule"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 8,
+   "concepts": [
+    "math.calc.power-rule"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 9,
+   "concepts": [
+    "math.calc.power-rule"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 10,
+   "concepts": [
+    "math.calc.power-rule",
+    "math.calc.tangent"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 11,
+   "concepts": [
+    "math.calc.power-rule",
+    "math.rad.rational-exp"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 1,
+   "concepts": [
+    "math.calc.power-rule"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 2,
+   "concepts": [
+    "math.calc.power-rule"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 3,
+   "concepts": [
+    "math.calc.power-rule"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 4,
+   "concepts": [
+    "math.calc.power-rule"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 5,
+   "concepts": [
+    "math.calc.power-rule"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 6,
+   "concepts": [
+    "math.calc.power-rule"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 7,
+   "concepts": [
+    "math.calc.power-rule"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 8,
+   "concepts": [
+    "math.calc.power-rule"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 9,
+   "concepts": [
+    "math.calc.power-rule",
+    "math.rad.rational-exp"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 1,
+   "concepts": [
+    "math.calc.tangent",
+    "math.calc.power-rule"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 2,
+   "concepts": [
+    "math.calc.tangent",
+    "math.calc.power-rule"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 3,
+   "concepts": [
+    "math.calc.tangent",
+    "math.calc.power-rule"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 4,
+   "concepts": [
+    "math.calc.tangent",
+    "math.calc.power-rule"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 5,
+   "concepts": [
+    "math.calc.tangent",
+    "math.calc.power-rule"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 6,
+   "concepts": [
+    "math.calc.tangent",
+    "math.calc.power-rule"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 7,
+   "concepts": [
+    "math.calc.tangent",
+    "math.calc.power-rule"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 8,
+   "concepts": [
+    "math.calc.tangent",
+    "math.calc.power-rule"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 9,
+   "concepts": [
+    "math.calc.tangent",
+    "math.calc.power-rule"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 10,
+   "concepts": [
+    "math.calc.tangent",
+    "math.calc.power-rule"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 11,
+   "concepts": [
+    "math.calc.tangent",
+    "math.calc.power-rule"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 12,
+   "concepts": [
+    "math.calc.tangent",
+    "math.calc.power-rule"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 13,
+   "concepts": [
+    "math.calc.tangent",
+    "math.calc.power-rule"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 14,
+   "concepts": [
+    "math.calc.tangent",
+    "math.calc.power-rule"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 15,
+   "concepts": [
+    "math.calc.tangent",
+    "math.calc.power-rule"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 1,
+   "concepts": [
+    "math.calc.product-quotient",
+    "math.rat.multiply"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 2,
+   "concepts": [
+    "math.calc.product-quotient"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 3,
+   "concepts": [
+    "math.calc.product-quotient"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 4,
+   "concepts": [
+    "math.calc.product-quotient"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 5,
+   "concepts": [
+    "math.calc.product-quotient"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 6,
+   "concepts": [
+    "math.calc.product-quotient"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 1,
+   "concepts": [
+    "math.calc.applications"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 2,
+   "concepts": [
+    "math.calc.applications"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 3,
+   "concepts": [
+    "math.calc.applications",
+    "math.calc.tangent"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 4,
+   "concepts": [
+    "math.calc.applications"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 5,
+   "concepts": [
+    "math.calc.applications"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 6,
+   "concepts": [
+    "math.calc.applications"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 7,
+   "concepts": [
+    "math.calc.applications"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 8,
+   "concepts": [
+    "math.calc.applications"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 9,
+   "concepts": [
+    "math.calc.applications"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 10,
+   "concepts": [
+    "math.calc.applications",
+    "math.calc.tangent"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 11,
+   "concepts": [
+    "math.calc.applications"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 12,
+   "concepts": [
+    "math.calc.applications"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 13,
+   "concepts": [
+    "math.calc.applications"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 14,
+   "concepts": [
+    "math.calc.applications"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 15,
+   "concepts": [
+    "math.calc.applications"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 16,
+   "concepts": [
+    "math.calc.applications"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 17,
+   "concepts": [
+    "math.calc.applications"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 18,
+   "concepts": [
+    "math.calc.applications"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 19,
+   "concepts": [
+    "math.calc.applications"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 1,
+   "concepts": [
+    "math.calc.antiderivative"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 2,
+   "concepts": [
+    "math.calc.antiderivative"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 3,
+   "concepts": [
+    "math.calc.antiderivative"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 4,
+   "concepts": [
+    "math.calc.antiderivative"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 5,
+   "concepts": [
+    "math.calc.antiderivative"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 6,
+   "concepts": [
+    "math.calc.antiderivative"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 7,
+   "concepts": [
+    "math.calc.antiderivative"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 8,
+   "concepts": [
+    "math.calc.antiderivative"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 9,
+   "concepts": [
+    "math.calc.antiderivative"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 10,
+   "concepts": [
+    "math.calc.antiderivative"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 11,
+   "concepts": [
+    "math.calc.antiderivative"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 12,
+   "concepts": [
+    "math.calc.antiderivative"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 13,
+   "concepts": [
+    "math.calc.antiderivative"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 14,
+   "concepts": [
+    "math.calc.antiderivative"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 15,
+   "concepts": [
+    "math.calc.antiderivative"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 16,
+   "concepts": [
+    "math.calc.antiderivative"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 17,
+   "concepts": [
+    "math.calc.antiderivative"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 18,
+   "concepts": [
+    "math.calc.antiderivative"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 19,
+   "concepts": [
+    "math.calc.antiderivative"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 20,
+   "concepts": [
+    "math.calc.antiderivative",
+    "math.calc.power-rule"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 1,
+   "concepts": [
+    "math.calc.definite"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 2,
+   "concepts": [
+    "math.calc.definite"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 3,
+   "concepts": [
+    "math.calc.definite"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 4,
+   "concepts": [
+    "math.calc.definite"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 5,
+   "concepts": [
+    "math.calc.definite"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 6,
+   "concepts": [
+    "math.calc.definite"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 7,
+   "concepts": [
+    "math.calc.definite"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 8,
+   "concepts": [
+    "math.calc.definite"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 9,
+   "concepts": [
+    "math.calc.definite"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 10,
+   "concepts": [
+    "math.calc.definite"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 11,
+   "concepts": [
+    "math.calc.definite"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 12,
+   "concepts": [
+    "math.calc.definite"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 13,
+   "concepts": [
+    "math.calc.definite"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 14,
+   "concepts": [
+    "math.calc.definite",
+    "math.func.abs"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 15,
+   "concepts": [
+    "math.calc.definite"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 16,
+   "concepts": [
+    "math.calc.definite"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 17,
+   "concepts": [
+    "math.calc.definite",
+    "math.calc.antiderivative"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 1,
+   "concepts": [
+    "math.calc.area"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 1,
+   "concepts": [
+    "math.calc.definite"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 2,
+   "concepts": [
+    "math.calc.definite"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 3,
+   "concepts": [
+    "math.calc.definite",
+    "math.calc.area"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 4,
+   "concepts": [
+    "math.calc.definite",
+    "math.calc.area"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 5,
+   "concepts": [
+    "math.calc.definite"
+   ]
+  },
+  {
+   "topic": 10,
+   "number": 1,
+   "concepts": [
+    "math.calc.product-quotient"
+   ]
+  },
+  {
+   "topic": 10,
+   "number": 2,
+   "concepts": [
+    "math.calc.product-quotient",
+    "math.tid.double-half"
+   ]
+  }
+ ]
+}

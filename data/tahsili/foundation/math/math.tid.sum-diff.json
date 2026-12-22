@@ -1,0 +1,133 @@
+{
+ "concept": "math.tid.sum-diff",
+ "minutes": 7,
+ "warm": {
+  "id": "warm",
+  "level": "تطبيق",
+  "stem": "$15^\\circ$ يساوي:",
+  "options": [
+   "$45^\\circ - 30^\\circ$",
+   "$60^\\circ - 30^\\circ$",
+   "$30^\\circ - 45^\\circ$",
+   "$90^\\circ - 60^\\circ$"
+  ],
+  "correct": 0,
+  "explanation": "فرق زاويتين خاصتين.",
+  "why": [
+   "",
+   "هذا 30°.",
+   "هذا سالب.",
+   "هذا 30°."
+  ]
+ },
+ "discover": {
+  "blocks": [
+   "**الجيب**: $\\sin(A \\pm B) = \\sin A\\cos B \\pm \\cos A\\sin B$\n\n**الجيب تمام** (الإشارة معكوسة): $\\cos(A \\pm B) = \\cos A\\cos B \\mp \\sin A\\sin B$",
+   "**الظل**: $\\tan(A \\pm B) = \\frac{\\tan A \\pm \\tan B}{1 \\mp \\tan A\\tan B}$"
+  ],
+  "after": "نكتب الزاوية مجموعًا أو فرقًا لزوايا خاصة: $105^\\circ = 60^\\circ + 45^\\circ$ و$195^\\circ = 150^\\circ + 45^\\circ$"
+ },
+ "cards": [
+  {
+   "title": "مثال",
+   "body": "$\\cos 15^\\circ = \\cos 45^\\circ\\cos 30^\\circ + \\sin 45^\\circ\\sin 30^\\circ$\n\n$= \\frac{\\sqrt2}{2} \\cdot \\frac{\\sqrt3}{2} + \\frac{\\sqrt2}{2} \\cdot \\frac12 = \\frac{\\sqrt6 + \\sqrt2}{4}$"
+  },
+  {
+   "title": "الاتجاه المعاكس",
+   "body": "$\\sin 45^\\circ\\cos 15^\\circ + \\sin 15^\\circ\\cos 45^\\circ = \\sin 60^\\circ = \\frac{\\sqrt3}{2}$"
+  },
+  {
+   "title": "ظل مجهول",
+   "body": "$\\tan(A + B) = 1$ و$\\tan A = \\frac12$:\n\n$\\frac{\\frac12 + t}{1 - \\frac t2} = 1$، إذن $t = \\frac13$"
+  }
+ ],
+ "example": {
+  "question": "أوجد القيمة الدقيقة لـ $\\sin 105^\\circ$",
+  "steps": [
+   {
+    "title": "التجزئة",
+    "body": "$\\sin(60^\\circ + 45^\\circ)$"
+   },
+   {
+    "title": "الصيغة",
+    "body": "$\\frac{\\sqrt3}{2} \\cdot \\frac{\\sqrt2}{2} + \\frac12 \\cdot \\frac{\\sqrt2}{2}$"
+   },
+   {
+    "title": "الناتج",
+    "body": "$\\frac{\\sqrt6 + \\sqrt2}{4}$"
+   }
+  ]
+ },
+ "check": [
+  {
+   "id": "c1",
+   "level": "تذكر",
+   "stem": "$\\cos(A + B)$:",
+   "options": [
+    "$\\cos A\\cos B - \\sin A\\sin B$",
+    "$\\cos A\\cos B + \\sin A\\sin B$",
+    "$\\sin A\\cos B + \\cos A\\sin B$",
+    "$\\cos A + \\cos B$"
+   ],
+   "correct": 0,
+   "explanation": "الإشارة معكوسة في الجيب تمام.",
+   "why": [
+    "",
+    "هذا للفرق.",
+    "هذا للجيب.",
+    "لا يتوزع."
+   ]
+  },
+  {
+   "id": "c2",
+   "level": "تطبيق",
+   "stem": "$\\cos 105^\\circ\\cos 45^\\circ + \\sin 105^\\circ\\sin 45^\\circ$:",
+   "options": [
+    "$\\cos 60^\\circ$",
+    "$\\cos 150^\\circ$",
+    "$\\sin 60^\\circ$",
+    "$\\sin 150^\\circ$"
+   ],
+   "correct": 0,
+   "explanation": "$\\cos(105^\\circ - 45^\\circ)$",
+   "why": [
+    "",
+    "هذا للإشارة السالبة.",
+    "ليس جيبًا.",
+    "ليس جيبًا."
+   ]
+  },
+  {
+   "id": "c3",
+   "level": "تطبيق",
+   "stem": "$\\sin 15^\\circ$:",
+   "options": [
+    "$\\frac{\\sqrt6 - \\sqrt2}{4}$",
+    "$\\frac{\\sqrt6 + \\sqrt2}{4}$",
+    "$\\frac{\\sqrt3 - 1}{2}$",
+    "$\\frac12$"
+   ],
+   "correct": 0,
+   "explanation": "$\\sin(45^\\circ - 30^\\circ)$",
+   "why": [
+    "",
+    "هذا cos 15°.",
+    "خطأ.",
+    "هذا sin 30°."
+   ]
+  }
+ ],
+ "tahsili": {
+  "count": 5
+ },
+ "card": {
+  "idea": "$\\sin(A \\pm B) = \\sin A\\cos B \\pm \\cos A\\sin B$ و$\\cos(A \\pm B) = \\cos A\\cos B \\mp \\sin A\\sin B$",
+  "method": "جزّئ الزاوية إلى زاويتين خاصتين، أو تعرف على النمط في العبارة واكتبها دالة واحدة.",
+  "when": "«القيمة الدقيقة» لزوايا مثل $15^\\circ, 75^\\circ, 105^\\circ$، أو عبارة على شكل الصيغة.",
+  "mistake": "توزيع الدالة ($\\sin(A + B) \\ne \\sin A + \\sin B$)، أو نسيان عكس الإشارة في الجيب تمام.",
+  "links": [
+   "math.trig.special",
+   "math.tid.double-half"
+  ]
+ }
+}
