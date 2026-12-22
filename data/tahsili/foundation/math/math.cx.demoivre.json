@@ -1,0 +1,132 @@
+{
+ "concept": "math.cx.demoivre",
+ "minutes": 6,
+ "warm": {
+  "id": "warm",
+  "level": "تطبيق",
+  "stem": "$2^6$:",
+  "options": [
+   "$64$",
+   "$12$",
+   "$32$",
+   "$36$"
+  ],
+  "correct": 0,
+  "explanation": "ستة أضعاف.",
+  "why": [
+   "",
+   "ضربت.",
+   "هذا 2⁵.",
+   "هذا 6²."
+  ]
+ },
+ "discover": {
+  "blocks": [
+   "**نظرية ديموافر**: $[r(\\cos\\theta + i\\sin\\theta)]^n = r^n(\\cos n\\theta + i\\sin n\\theta)$\n\n$\\left[2\\left(\\cos\\frac\\pi4 + i\\sin\\frac\\pi4\\right)\\right]^2 = 4\\left(\\cos\\frac\\pi2 + i\\sin\\frac\\pi2\\right) = 4i$",
+   "**الجذور النونية**: $n$ جذرًا، مقياس كل منها $\\sqrt[n]{r}$، وسعاتها $\\frac{\\theta + 2\\pi k}{n}$ حيث $k = 0, 1, \\ldots, n - 1$"
+  ],
+  "after": "حوّل للصورة القطبية أولًا: $(1 + \\sqrt3 i)^6 = [2(\\cos 60^\\circ + i\\sin 60^\\circ)]^6 = 64(\\cos 360^\\circ + i\\sin 360^\\circ) = 64$"
+ },
+ "cards": [
+  {
+   "title": "جذر",
+   "body": "الجذور التكعيبية لـ $8\\left(\\cos\\frac\\pi2 + i\\sin\\frac\\pi2\\right)$: مقياس كل منها $\\sqrt[3]{8} = 2$"
+  },
+  {
+   "title": "الجذر الأول",
+   "body": "الجذور الخماسية لـ $3(\\cos\\pi + i\\sin\\pi)$: سعة الأول $\\frac\\pi5$"
+  },
+  {
+   "title": "من الجذر إلى العدد",
+   "body": "$1 + i$ جذر رابع لـ $(1 + i)^4 = (2i)^2 = -4$"
+  }
+ ],
+ "example": {
+  "question": "أوجد $(i - 1)^8$",
+  "steps": [
+   {
+    "title": "القطبية",
+    "body": "$-1 + i = \\sqrt2(\\cos 135^\\circ + i\\sin 135^\\circ)$"
+   },
+   {
+    "title": "ديموافر",
+    "body": "$(\\sqrt2)^8(\\cos 1080^\\circ + i\\sin 1080^\\circ)$"
+   },
+   {
+    "title": "الناتج",
+    "body": "$16(1 + 0i) = 16$"
+   }
+  ]
+ },
+ "check": [
+  {
+   "id": "c1",
+   "level": "تذكر",
+   "stem": "$[r(\\cos\\theta + i\\sin\\theta)]^n$:",
+   "options": [
+    "$r^n(\\cos n\\theta + i\\sin n\\theta)$",
+    "$nr(\\cos n\\theta + i\\sin n\\theta)$",
+    "$r^n(\\cos\\theta^n + i\\sin\\theta^n)$",
+    "$r^n(\\cos\\theta + i\\sin\\theta)$"
+   ],
+   "correct": 0,
+   "explanation": "ديموافر.",
+   "why": [
+    "",
+    "المقياس يُرفع للقوة.",
+    "الزاوية تُضرب في n.",
+    "السعة تتغير."
+   ]
+  },
+  {
+   "id": "c2",
+   "level": "تطبيق",
+   "stem": "$[2(\\cos 22.5^\\circ + i\\sin 22.5^\\circ)]^4$:",
+   "options": [
+    "$16i$",
+    "$16$",
+    "$8i$",
+    "$-16$"
+   ],
+   "correct": 0,
+   "explanation": "$16(\\cos 90^\\circ + i\\sin 90^\\circ)$",
+   "why": [
+    "",
+    "الزاوية 90.",
+    "ضربت في 4.",
+    "الزاوية 90 لا 180."
+   ]
+  },
+  {
+   "id": "c3",
+   "level": "تطبيق",
+   "stem": "مقياس كل من الجذور الرباعية للعدد $1$:",
+   "options": [
+    "$1$",
+    "$\\frac14$",
+    "$4$",
+    "$0$"
+   ],
+   "correct": 0,
+   "explanation": "$\\sqrt[4]{1}$",
+   "why": [
+    "",
+    "ليس قسمة.",
+    "ليس ضربًا.",
+    "ليس صفرًا."
+   ]
+  }
+ ],
+ "tahsili": {
+  "count": 5
+ },
+ "card": {
+  "idea": "القوة: $r^n$ و$n\\theta$. الجذر: $\\sqrt[n]{r}$ و$\\frac{\\theta + 2\\pi k}{n}$",
+  "method": "حوّل العدد للصورة القطبية، ثم طبق ديموافر، ثم عد للصورة الديكارتية.",
+  "when": "قوى كبيرة لأعداد مركبة، «الجذور التكعيبية/الرباعية».",
+  "mistake": "رفع الزاوية للقوة بدل ضربها، أو نسيان أن عدد الجذور $n$",
+  "links": [
+   "math.cx.polar"
+  ]
+ }
+}

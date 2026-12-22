@@ -2758,6 +2758,95 @@
     "math.mat.det"
    ],
    "verified": false
+  },
+  {
+   "id": "math.polar.plane",
+   "scope": "core",
+   "title": "المستوى القطبي والمسافة بين نقطتين قطبيتين",
+   "summary": "النقطة القطبية $(r, \\theta)$: $r$ بعدها عن القطب و$\\theta$ زاوية من المحور القطبي عكس عقارب الساعة. للنقطة تمثيلات لا نهائية: $(r, \\theta + 2\\pi k)$ و$(-r, \\theta + \\pi)$، فـ $(2, 50^\\circ) = (-2, 230^\\circ)$. والمعادلة $r = c$ دائرة مركزها القطب ونصف قطرها $|c|$، و$\\theta = c$ مستقيم يمر بالقطب ميله $\\tan c$. والمسافة بين $(r_1, \\theta_1)$ و$(r_2, \\theta_2)$: $\\sqrt{r_1^2 + r_2^2 - 2r_1r_2\\cos(\\theta_2 - \\theta_1)}$",
+   "books": [
+    "math3-2:6-1"
+   ],
+   "tahsili": [
+    "27:1",
+    "27:2"
+   ],
+   "prereqs": [
+    "math.trig.any-angle",
+    "math.trig.law-cosines"
+   ],
+   "verified": false
+  },
+  {
+   "id": "math.polar.convert",
+   "scope": "core",
+   "title": "التحويل بين الإحداثيات القطبية والديكارتية",
+   "summary": "من القطبية إلى الديكارتية: $x = r\\cos\\theta$ و$y = r\\sin\\theta$، فـ $\\left(100, \\frac{7\\pi}{6}\\right)$ تصبح $(-50\\sqrt3, -50)$. ومن الديكارتية إلى القطبية: $r = \\sqrt{x^2 + y^2}$ و$\\tan\\theta = \\frac yx$ مع تحديد الربع من إشارتي $x$ و$y$: $(-1, -1)$ تصبح $(\\sqrt2, 225^\\circ)$",
+   "books": [
+    "math3-2:6-2"
+   ],
+   "tahsili": [
+    "27:3"
+   ],
+   "prereqs": [
+    "math.polar.plane",
+    "math.trig.special"
+   ],
+   "verified": false
+  },
+  {
+   "id": "math.polar.equations",
+   "scope": "core",
+   "title": "التحويل بين المعادلات القطبية والديكارتية",
+   "summary": "نستعمل $x = r\\cos\\theta$ و$y = r\\sin\\theta$ و$r^2 = x^2 + y^2$. من القطبية: نضرب في $r$ عند الحاجة، فـ $r = 7\\cos\\theta$ تصبح $x^2 + y^2 = 7x$، و$r = 7$ تصبح $x^2 + y^2 = 49$. ومن الديكارتية: نعوض ثم نعزل $r$، فـ $x = 2$ تصبح $r = 2\\sec\\theta$، و$x^2 + (y - 2)^2 = 4$ تصبح $r = 4\\sin\\theta$ (دائرة قطرها $4$ تمس القطب).",
+   "books": [
+    "math3-2:6-2"
+   ],
+   "tahsili": [
+    "27:4",
+    "27:5"
+   ],
+   "prereqs": [
+    "math.polar.convert",
+    "math.circle.equation",
+    "math.tid.basic"
+   ],
+   "verified": false
+  },
+  {
+   "id": "math.cx.polar",
+   "scope": "core",
+   "title": "الصورة القطبية للعدد المركب وضربه وقسمته",
+   "summary": "العدد $z = x + yi$ صورته القطبية $r(\\cos\\theta + i\\sin\\theta)$ حيث المقياس $r = |z| = \\sqrt{x^2 + y^2}$ والسعة $\\theta$ تحقق $\\tan\\theta = \\frac yx$ مع الربع: $2 + 2\\sqrt3 i = 4(\\cos 60^\\circ + i\\sin 60^\\circ)$. وعند الضرب نضرب المقياسين ونجمع السعتين، وعند القسمة نقسم المقياسين ونطرح السعتين: $\\frac{12(\\cos 80^\\circ + i\\sin 80^\\circ)}{4(\\cos 20^\\circ + i\\sin 20^\\circ)} = 3(\\cos 60^\\circ + i\\sin 60^\\circ)$",
+   "books": [
+    "math3-2:6-3"
+   ],
+   "tahsili": [
+    "27:6",
+    "27:7"
+   ],
+   "prereqs": [
+    "math.cx.operations",
+    "math.polar.convert"
+   ],
+   "verified": false
+  },
+  {
+   "id": "math.cx.demoivre",
+   "scope": "core",
+   "title": "نظرية ديموافر والجذور النونية",
+   "summary": "نظرية ديموافر: $[r(\\cos\\theta + i\\sin\\theta)]^n = r^n(\\cos n\\theta + i\\sin n\\theta)$، فـ $(1 + \\sqrt3 i)^6 = [2(\\cos 60^\\circ + i\\sin 60^\\circ)]^6 = 64(\\cos 360^\\circ + i\\sin 360^\\circ) = 64$. والجذور النونية لـ $r(\\cos\\theta + i\\sin\\theta)$ عددها $n$، مقياس كل منها $\\sqrt[n]{r}$، وسعاتها $\\frac{\\theta + 2\\pi k}{n}$ حيث $k = 0, 1, \\ldots, n - 1$، فالجذر الأول سعته $\\frac\\theta n$",
+   "books": [
+    "math3-2:6-3"
+   ],
+   "tahsili": [
+    "27:8",
+    "27:9"
+   ],
+   "prereqs": [
+    "math.cx.polar"
+   ],
+   "verified": false
   }
  ]
 }

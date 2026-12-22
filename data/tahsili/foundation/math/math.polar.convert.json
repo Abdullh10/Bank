@@ -1,0 +1,129 @@
+{
+ "concept": "math.polar.convert",
+ "minutes": 5,
+ "warm": {
+  "id": "warm",
+  "level": "تطبيق",
+  "stem": "$\\sin\\frac{7\\pi}{6}$:",
+  "options": [
+   "$-\\frac12$",
+   "$\\frac12$",
+   "$-\\frac{\\sqrt3}{2}$",
+   "$\\frac{\\sqrt3}{2}$"
+  ],
+  "correct": 0,
+  "explanation": "الربع الثالث.",
+  "why": [
+   "",
+   "الإشارة.",
+   "هذا الجيب تمام.",
+   "خطأ."
+  ]
+ },
+ "discover": {
+  "blocks": [
+   "**قطبي ← ديكارتي**: $x = r\\cos\\theta$ و$y = r\\sin\\theta$\n\n$\\left(100, \\frac{7\\pi}{6}\\right)$: $(-50\\sqrt3, -50)$",
+   "**ديكارتي ← قطبي**: $r = \\sqrt{x^2 + y^2}$ و$\\tan\\theta = \\frac yx$ مع الربع.\n\n$(1, \\sqrt3)$: $\\left(2, \\frac\\pi3\\right)$"
+  ],
+  "after": "الربع من إشارتي $x$ و$y$: $(-1, -1)$ في الثالث، فـ $\\theta = 225^\\circ$ لا $45^\\circ$"
+ },
+ "cards": [
+  {
+   "title": "r سالب",
+   "body": "$T(-4, 60^\\circ)$: $x = -4 \\times \\frac12 = -2$ و$y = -4 \\times \\frac{\\sqrt3}{2} = -2\\sqrt3$"
+  },
+  {
+   "title": "نقطة على محور",
+   "body": "$\\left(1, \\frac\\pi2\\right)$: $(0, 1)$"
+  }
+ ],
+ "example": {
+  "question": "حوّل $(-1, -1)$ إلى الصورة القطبية.",
+  "steps": [
+   {
+    "title": "r",
+    "body": "$\\sqrt{1 + 1} = \\sqrt2$"
+   },
+   {
+    "title": "المرجعية",
+    "body": "$\\tan\\theta = 1$، فالمرجعية $45^\\circ$"
+   },
+   {
+    "title": "الربع",
+    "body": "الثالث: $(\\sqrt2, 225^\\circ)$"
+   }
+  ]
+ },
+ "check": [
+  {
+   "id": "c1",
+   "level": "تذكر",
+   "stem": "$x$ بدلالة الإحداثيات القطبية:",
+   "options": [
+    "$r\\cos\\theta$",
+    "$r\\sin\\theta$",
+    "$r\\tan\\theta$",
+    "$\\frac r{\\cos\\theta}$"
+   ],
+   "correct": 0,
+   "explanation": "المسقط الأفقي.",
+   "why": [
+    "",
+    "هذا y.",
+    "ليس كذلك.",
+    "ليس كذلك."
+   ]
+  },
+  {
+   "id": "c2",
+   "level": "تطبيق",
+   "stem": "$(2, 90^\\circ)$ ديكارتيًا:",
+   "options": [
+    "$(0, 2)$",
+    "$(2, 0)$",
+    "$(0, -2)$",
+    "$(2, 2)$"
+   ],
+   "correct": 0,
+   "explanation": "$\\cos 90^\\circ = 0$",
+   "why": [
+    "",
+    "بدلت.",
+    "الإشارة.",
+    "خطأ."
+   ]
+  },
+  {
+   "id": "c3",
+   "level": "تطبيق",
+   "stem": "$(0, -3)$ قطبيًا:",
+   "options": [
+    "$(3, 270^\\circ)$",
+    "$(3, 90^\\circ)$",
+    "$(-3, 270^\\circ)$",
+    "$(3, 180^\\circ)$"
+   ],
+   "correct": 0,
+   "explanation": "على المحور y السالب.",
+   "why": [
+    "",
+    "هذا (0, 3).",
+    "هذا (0, 3).",
+    "هذا (−3, 0)."
+   ]
+  }
+ ],
+ "tahsili": {
+  "count": 4
+ },
+ "card": {
+  "idea": "$x = r\\cos\\theta$ و$y = r\\sin\\theta$، والعكس $r = \\sqrt{x^2 + y^2}$ و$\\tan\\theta = \\frac yx$ مع الربع.",
+  "method": "للتحويل للقطبي: احسب r، ثم الزاوية المرجعية، ثم ضعها في ربع النقطة.",
+  "when": "«الإحداثيات الديكارتية للنقطة»، «الصورة القطبية للنقطة».",
+  "mistake": "أخذ $\\tan^{-1}$ دون مراعاة الربع، أو إهمال إشارة $r$ السالبة.",
+  "links": [
+   "math.polar.plane",
+   "math.polar.equations"
+  ]
+ }
+}
