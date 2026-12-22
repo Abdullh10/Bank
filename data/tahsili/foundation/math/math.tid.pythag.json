@@ -1,0 +1,134 @@
+{
+ "concept": "math.tid.pythag",
+ "minutes": 6,
+ "warm": {
+  "id": "warm",
+  "level": "تطبيق",
+  "stem": "$\\sin 30^\\circ$ و$\\cos 30^\\circ$ هما $\\frac12$ و$\\frac{\\sqrt3}{2}$. مجموع مربعيهما:",
+  "options": [
+   "$1$",
+   "$\\frac{1 + \\sqrt3}{2}$",
+   "$2$",
+   "$\\frac12$"
+  ],
+  "correct": 0,
+  "explanation": "$\\frac14 + \\frac34$",
+  "why": [
+   "",
+   "لم تربع.",
+   "خطأ.",
+   "خطأ."
+  ]
+ },
+ "discover": {
+  "blocks": [
+   "**الأساسية**: $\\sin^2\\theta + \\cos^2\\theta = 1$\n\nومنها: $1 - \\sin^2\\theta = \\cos^2\\theta$ و$1 - \\cos^2\\theta = \\sin^2\\theta$",
+   "**بالقسمة** على $\\cos^2\\theta$: $\\tan^2\\theta + 1 = \\sec^2\\theta$\n\nو**على** $\\sin^2\\theta$: $1 + \\cot^2\\theta = \\csc^2\\theta$"
+  ],
+  "after": "فـ $\\sec^2\\theta - \\tan^2\\theta = 1$ و$\\csc^2\\theta - \\cot^2\\theta = 1$، و$(\\sin\\theta + \\cos\\theta)^2 = 1 + 2\\sin\\theta\\cos\\theta$"
+ },
+ "cards": [
+  {
+   "title": "قيمة من أخرى",
+   "body": "$\\cos\\theta = \\frac13$ في الربع الرابع:\n\n$\\sin^2\\theta = 1 - \\frac19 = \\frac89$، و$\\sin$ سالبة في الرابع: $-\\frac{2\\sqrt2}{3}$"
+  },
+  {
+   "title": "تبسيط",
+   "body": "$\\frac{\\sin\\theta\\cot\\theta}{1 - \\sin^2\\theta} = \\frac{\\cos\\theta}{\\cos^2\\theta} = \\sec\\theta$"
+  },
+  {
+   "title": "الجذر",
+   "body": "$\\sqrt{1 - \\sin^2\\theta} = \\sqrt{\\cos^2\\theta} = |\\cos\\theta|$"
+  }
+ ],
+ "example": {
+  "question": "بسّط $\\sec\\theta - \\sin\\theta\\tan\\theta$",
+  "steps": [
+   {
+    "title": "التحويل",
+    "body": "$\\frac{1}{\\cos\\theta} - \\frac{\\sin^2\\theta}{\\cos\\theta}$"
+   },
+   {
+    "title": "التوحيد",
+    "body": "$\\frac{1 - \\sin^2\\theta}{\\cos\\theta} = \\frac{\\cos^2\\theta}{\\cos\\theta}$"
+   },
+   {
+    "title": "الناتج",
+    "body": "$\\cos\\theta$"
+   }
+  ]
+ },
+ "check": [
+  {
+   "id": "c1",
+   "level": "تذكر",
+   "stem": "$\\tan^2\\theta + 1$ يساوي:",
+   "options": [
+    "$\\sec^2\\theta$",
+    "$\\csc^2\\theta$",
+    "$1$",
+    "$\\cot^2\\theta$"
+   ],
+   "correct": 0,
+   "explanation": "بقسمة الأساسية على cos².",
+   "why": [
+    "",
+    "هذا 1 + cot².",
+    "ليس كذلك.",
+    "ليس كذلك."
+   ]
+  },
+  {
+   "id": "c2",
+   "level": "تطبيق",
+   "stem": "$(1 - \\sin\\theta)(1 + \\sin\\theta)$ يكافئ:",
+   "options": [
+    "$\\cos^2\\theta$",
+    "$\\sin^2\\theta$",
+    "$1$",
+    "$1 + \\sin^2\\theta$"
+   ],
+   "correct": 0,
+   "explanation": "$1 - \\sin^2\\theta$",
+   "why": [
+    "",
+    "خطأ.",
+    "لم تطرح.",
+    "الإشارة سالبة."
+   ]
+  },
+  {
+   "id": "c3",
+   "level": "تطبيق",
+   "stem": "$\\sin\\theta = -\\frac23$ في الربع الثالث. $\\cos\\theta$:",
+   "options": [
+    "$-\\frac{\\sqrt5}{3}$",
+    "$\\frac{\\sqrt5}{3}$",
+    "$-\\frac13$",
+    "$\\frac{\\sqrt{13}}{3}$"
+   ],
+   "correct": 0,
+   "explanation": "$\\cos^2\\theta = \\frac59$، والجيب تمام سالب في الثالث.",
+   "why": [
+    "",
+    "الإشارة خاطئة في الثالث.",
+    "لم تربع.",
+    "جمعت."
+   ]
+  }
+ ],
+ "tahsili": {
+  "count": 5
+ },
+ "card": {
+  "idea": "$\\sin^2 + \\cos^2 = 1$، و$1 + \\tan^2 = \\sec^2$، و$1 + \\cot^2 = \\csc^2$",
+  "method": "ابحث عن $1 - \\sin^2$ أو $\\sec^2 - \\tan^2$ واستبدلها، وحدد الإشارة من الربع.",
+  "when": "وجود مربعات دوال مثلثية، أو «القيمة الدقيقة لـ $\\cos$ إذا علمت $\\sin$».",
+  "mistake": "نسيان إشارة الربع، أو كتابة $\\sqrt{1 - \\sin^2\\theta} = \\cos\\theta$ دون القيمة المطلقة.",
+  "links": [
+   "math.tid.basic",
+   "math.tid.double-half",
+   "math.trig.any-angle"
+  ]
+ }
+}

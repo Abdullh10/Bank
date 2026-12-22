@@ -1,0 +1,133 @@
+{
+ "concept": "math.tid.cofunction",
+ "minutes": 5,
+ "warm": {
+  "id": "warm",
+  "level": "تطبيق",
+  "stem": "$\\sin 60^\\circ$ يساوي:",
+  "options": [
+   "$\\cos 30^\\circ$",
+   "$\\cos 60^\\circ$",
+   "$\\sin 30^\\circ$",
+   "$\\tan 30^\\circ$"
+  ],
+  "correct": 0,
+  "explanation": "كلاهما $\\frac{\\sqrt3}{2}$",
+  "why": [
+   "",
+   "تساوي ½.",
+   "تساوي ½.",
+   "تساوي √3/3."
+  ]
+ },
+ "discover": {
+  "blocks": [
+   "**الزاويتان المتتامتان**:\n\n- $\\sin(90^\\circ - \\theta) = \\cos\\theta$\n- $\\cos(90^\\circ - \\theta) = \\sin\\theta$\n- $\\tan(90^\\circ - \\theta) = \\cot\\theta$",
+   "**الزوجية والفردية**:\n\n- $\\cos(-\\theta) = \\cos\\theta$ (زوجية)\n- $\\sin(-\\theta) = -\\sin\\theta$ (فردية)\n- $\\tan(-\\theta) = -\\tan\\theta$ (فردية)"
+  ],
+  "after": "و$\\sin(180^\\circ - \\theta) = \\sin\\theta$: إذا $\\sin\\theta = 0.21$ فإن $\\sin(\\pi - \\theta) = 0.21$"
+ },
+ "cards": [
+  {
+   "title": "زاوية مجهولة",
+   "body": "$\\cos 50^\\circ = \\sin x$ و$x$ حادة: $x = 90^\\circ - 50^\\circ = 40^\\circ$"
+  },
+  {
+   "title": "ظل التمام",
+   "body": "$\\tan\\theta = \\frac78$: $\\tan(90^\\circ - \\theta) = \\cot\\theta = \\frac87$"
+  },
+  {
+   "title": "ضرب دوال",
+   "body": "فردية × زوجية = فردية: $x^2\\tan x$ فردية، وفردية × فردية = زوجية."
+  }
+ ],
+ "example": {
+  "question": "بسّط $\\frac{\\cos(-\\theta)\\tan\\theta}{\\sec(-\\theta)}$",
+  "steps": [
+   {
+    "title": "الزوجية",
+    "body": "$\\cos(-\\theta) = \\cos\\theta$ و$\\sec(-\\theta) = \\sec\\theta$"
+   },
+   {
+    "title": "التحويل",
+    "body": "$\\cos\\theta \\cdot \\frac{\\sin\\theta}{\\cos\\theta} \\cdot \\cos\\theta$"
+   },
+   {
+    "title": "الناتج",
+    "body": "$\\sin\\theta\\cos\\theta$"
+   }
+  ]
+ },
+ "check": [
+  {
+   "id": "c1",
+   "level": "تذكر",
+   "stem": "$\\sin(90^\\circ - \\theta)$ يساوي:",
+   "options": [
+    "$\\cos\\theta$",
+    "$\\sin\\theta$",
+    "$-\\cos\\theta$",
+    "$\\tan\\theta$"
+   ],
+   "correct": 0,
+   "explanation": "الزاويتان المتتامتان.",
+   "why": [
+    "",
+    "ليست نفسها.",
+    "الإشارة موجبة.",
+    "ليس كذلك."
+   ]
+  },
+  {
+   "id": "c2",
+   "level": "فهم",
+   "stem": "أي الدوال زوجية؟",
+   "options": [
+    "$\\cos x$",
+    "$\\sin x$",
+    "$\\tan x$",
+    "$\\csc x$"
+   ],
+   "correct": 0,
+   "explanation": "$\\cos(-x) = \\cos x$",
+   "why": [
+    "",
+    "فردية.",
+    "فردية.",
+    "فردية."
+   ]
+  },
+  {
+   "id": "c3",
+   "level": "تطبيق",
+   "stem": "$\\sin^{-1}(\\cos 72^\\circ)$:",
+   "options": [
+    "$18^\\circ$",
+    "$72^\\circ$",
+    "$108^\\circ$",
+    "$28^\\circ$"
+   ],
+   "correct": 0,
+   "explanation": "$\\cos 72^\\circ = \\sin 18^\\circ$",
+   "why": [
+    "",
+    "هذه الزاوية الأصلية.",
+    "خارج مدى sin⁻¹.",
+    "خطأ."
+   ]
+  }
+ ],
+ "tahsili": {
+  "count": 5
+ },
+ "card": {
+  "idea": "دالة الزاوية = الدالة المشتركة لمتممتها، و$\\cos$ زوجية بينما $\\sin$ و$\\tan$ فرديتان.",
+  "method": "إذا ظهر $90^\\circ - \\theta$ بدّل الدالة بمشتركتها، وإذا ظهر $-\\theta$ أخرج الإشارة من الفردية فقط.",
+  "when": "«$\\sin(90^\\circ - \\theta)$»، «زاوية حادة $x$»، «أي الدوال فردية».",
+  "mistake": "كتابة $\\cos(-\\theta) = -\\cos\\theta$، أو نسيان تبديل الدالة مع المتممة.",
+  "links": [
+   "math.tid.basic",
+   "math.tid.sum-diff"
+  ]
+ }
+}

@@ -1,0 +1,133 @@
+{
+ "concept": "math.tid.double-half",
+ "minutes": 6,
+ "warm": {
+  "id": "warm",
+  "level": "تطبيق",
+  "stem": "$\\sin\\theta = \\frac35$ لزاوية حادة. $\\cos\\theta$:",
+  "options": [
+   "$\\frac45$",
+   "$\\frac25$",
+   "$\\frac53$",
+   "$\\frac34$"
+  ],
+  "correct": 0,
+  "explanation": "المثلث 3-4-5.",
+  "why": [
+   "",
+   "طرحت.",
+   "مقلوب.",
+   "هذا tan."
+  ]
+ },
+ "discover": {
+  "blocks": [
+   "**الضعف**:\n\n- $\\sin 2\\theta = 2\\sin\\theta\\cos\\theta$\n- $\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = 2\\cos^2\\theta - 1 = 1 - 2\\sin^2\\theta$\n- $\\tan 2\\theta = \\frac{2\\tan\\theta}{1 - \\tan^2\\theta}$",
+   "**النصف**: $\\cos\\frac\\theta2 = \\pm\\sqrt{\\frac{1 + \\cos\\theta}{2}}$ و$\\sin\\frac\\theta2 = \\pm\\sqrt{\\frac{1 - \\cos\\theta}{2}}$\n\nوالإشارة من ربع $\\frac\\theta2$"
+  ],
+  "after": "$\\sin\\theta\\cos\\theta = \\frac12\\sin 2\\theta$: فـ $\\sin 15^\\circ\\cos 15^\\circ = \\frac12\\sin 30^\\circ = \\frac14$"
+ },
+ "cards": [
+  {
+   "title": "مثال",
+   "body": "$\\sin\\theta = \\frac{12}{13}$ حادة: $\\cos\\theta = \\frac{5}{13}$\n\n$\\sin 2\\theta = 2 \\cdot \\frac{12}{13} \\cdot \\frac{5}{13} = \\frac{120}{169}$"
+  },
+  {
+   "title": "ظل الضعف",
+   "body": "$\\tan\\theta = \\frac12$: $\\tan 2\\theta = \\frac{1}{1 - \\frac14} = \\frac43$"
+  },
+  {
+   "title": "فرق مربعين",
+   "body": "$\\cos^4\\theta - \\sin^4\\theta = (\\cos^2\\theta - \\sin^2\\theta)(1) = \\cos 2\\theta$"
+  }
+ ],
+ "example": {
+  "question": "$\\cos\\theta = \\frac12$ و$0^\\circ \\le \\theta \\le 90^\\circ$. أوجد $\\cos\\frac\\theta2$",
+  "steps": [
+   {
+    "title": "الصيغة",
+    "body": "$\\sqrt{\\frac{1 + \\frac12}{2}} = \\sqrt{\\frac34}$"
+   },
+   {
+    "title": "الإشارة",
+    "body": "$\\frac\\theta2$ في الربع الأول: موجبة"
+   },
+   {
+    "title": "الناتج",
+    "body": "$\\frac{\\sqrt3}{2}$"
+   }
+  ]
+ },
+ "check": [
+  {
+   "id": "c1",
+   "level": "تذكر",
+   "stem": "$\\sin 2\\theta$:",
+   "options": [
+    "$2\\sin\\theta\\cos\\theta$",
+    "$2\\sin\\theta$",
+    "$\\sin^2\\theta - \\cos^2\\theta$",
+    "$\\sin\\theta\\cos\\theta$"
+   ],
+   "correct": 0,
+   "explanation": "صيغة الضعف.",
+   "why": [
+    "",
+    "لا يضاعف هكذا.",
+    "هذا −cos 2θ.",
+    "نصف الصحيح."
+   ]
+  },
+  {
+   "id": "c2",
+   "level": "تطبيق",
+   "stem": "إذا $\\sin\\theta + \\cos\\theta = \\frac75$ فإن $\\sin 2\\theta$:",
+   "options": [
+    "$\\frac{24}{25}$",
+    "$\\frac{49}{25}$",
+    "$\\frac75$",
+    "$\\frac{14}{5}$"
+   ],
+   "correct": 0,
+   "explanation": "بالتربيع: $1 + \\sin 2\\theta = \\frac{49}{25}$",
+   "why": [
+    "",
+    "نسيت طرح 1.",
+    "لم تربع.",
+    "ضاعفت."
+   ]
+  },
+  {
+   "id": "c3",
+   "level": "فهم",
+   "stem": "$1 - 2\\sin^2\\theta$ يساوي:",
+   "options": [
+    "$\\cos 2\\theta$",
+    "$\\sin 2\\theta$",
+    "$\\cos^2\\theta$",
+    "$-\\cos 2\\theta$"
+   ],
+   "correct": 0,
+   "explanation": "إحدى صور $\\cos 2\\theta$",
+   "why": [
+    "",
+    "ليست للجيب.",
+    "هذا 1 − sin².",
+    "الإشارة."
+   ]
+  }
+ ],
+ "tahsili": {
+  "count": 5
+ },
+ "card": {
+  "idea": "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta$، و$\\cos 2\\theta$ بثلاث صور، والنصف بالجذر مع إشارة الربع.",
+  "method": "أوجد $\\sin\\theta$ و$\\cos\\theta$ أولًا (من المثلث أو فيثاغورس)، ثم عوّض في الصيغة.",
+  "when": "«$\\sin 2\\theta$»، «$\\cos\\frac\\theta2$»، أو عبارة فيها $\\sin\\theta\\cos\\theta$",
+  "mistake": "كتابة $\\sin 2\\theta = 2\\sin\\theta$، أو نسيان تحديد إشارة نصف الزاوية.",
+  "links": [
+   "math.tid.sum-diff",
+   "math.tid.pythag"
+  ]
+ }
+}

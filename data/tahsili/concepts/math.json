@@ -2413,6 +2413,193 @@
     "math.log.properties"
    ],
    "verified": false
+  },
+  {
+   "id": "math.tid.basic",
+   "scope": "core",
+   "title": "المتطابقات النسبية ومتطابقات المقلوب",
+   "summary": "متطابقات النسبة: $\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta}$ و$\\cot\\theta = \\frac{\\cos\\theta}{\\sin\\theta}$. ومتطابقات المقلوب: $\\csc\\theta = \\frac{1}{\\sin\\theta}$ و$\\sec\\theta = \\frac{1}{\\cos\\theta}$ و$\\cot\\theta = \\frac{1}{\\tan\\theta}$. لتبسيط عبارة مثلثية نكتب كل الدوال بدلالة $\\sin$ و$\\cos$ ثم نختصر: $\\sin\\theta \\cot\\theta = \\sin\\theta \\cdot \\frac{\\cos\\theta}{\\sin\\theta} = \\cos\\theta$، و$\\frac{\\sec\\theta}{\\csc\\theta} = \\tan\\theta$",
+   "books": [
+    "math3-1:3-1"
+   ],
+   "tahsili": [
+    "24:1"
+   ],
+   "prereqs": [
+    "math.trig.right"
+   ],
+   "verified": false
+  },
+  {
+   "id": "math.tid.pythag",
+   "scope": "core",
+   "title": "متطابقات فيثاغورس",
+   "summary": "$\\sin^2\\theta + \\cos^2\\theta = 1$، وبالقسمة على $\\cos^2\\theta$: $\\tan^2\\theta + 1 = \\sec^2\\theta$، وعلى $\\sin^2\\theta$: $1 + \\cot^2\\theta = \\csc^2\\theta$. ومنها: $1 - \\sin^2\\theta = \\cos^2\\theta$ و$\\sec^2\\theta - \\tan^2\\theta = 1$ و$(\\sin\\theta + \\cos\\theta)^2 = 1 + 2\\sin\\theta\\cos\\theta$. وإذا عُلمت إحدى الدالتين وربع الزاوية نوجد الأخرى: $\\cos\\theta = \\frac13$ في الربع الرابع يعطي $\\sin\\theta = -\\frac{2\\sqrt2}{3}$، والإشارة من الربع.",
+   "books": [
+    "math3-1:3-1",
+    "math3-1:3-2"
+   ],
+   "tahsili": [
+    "24:2"
+   ],
+   "prereqs": [
+    "math.tid.basic",
+    "math.trig.any-angle"
+   ],
+   "verified": false
+  },
+  {
+   "id": "math.tid.cofunction",
+   "scope": "core",
+   "title": "متطابقات الزاويتين المتتامتين والدوال الفردية والزوجية",
+   "summary": "الزاويتان المتتامتان: $\\sin(90^\\circ - \\theta) = \\cos\\theta$ و$\\cos(90^\\circ - \\theta) = \\sin\\theta$ و$\\tan(90^\\circ - \\theta) = \\cot\\theta$، فـ $\\cos 50^\\circ = \\sin 40^\\circ$. والجيب تمام زوجية: $\\cos(-\\theta) = \\cos\\theta$، والجيب والظل فرديتان: $\\sin(-\\theta) = -\\sin\\theta$ و$\\tan(-\\theta) = -\\tan\\theta$. وحاصل ضرب دالة فردية في زوجية فردي، مثل $x^2\\tan x$. ومن الزاويتين المتكاملتين: $\\sin(180^\\circ - \\theta) = \\sin\\theta$",
+   "books": [
+    "math3-1:3-1"
+   ],
+   "tahsili": [
+    "24:3"
+   ],
+   "prereqs": [
+    "math.tid.basic",
+    "math.fa.symmetry"
+   ],
+   "verified": false
+  },
+  {
+   "id": "math.tid.sum-diff",
+   "scope": "core",
+   "title": "متطابقات المجموع والفرق",
+   "summary": "$\\sin(A \\pm B) = \\sin A\\cos B \\pm \\cos A\\sin B$، و$\\cos(A \\pm B) = \\cos A\\cos B \\mp \\sin A\\sin B$ (الإشارة معكوسة)، و$\\tan(A \\pm B) = \\frac{\\tan A \\pm \\tan B}{1 \\mp \\tan A\\tan B}$. نكتب الزاوية مجموعًا أو فرقًا لزاويتين خاصتين: $\\cos 15^\\circ = \\cos(45^\\circ - 30^\\circ) = \\frac{\\sqrt6 + \\sqrt2}{4}$. ونتعرف على الصيغة في الاتجاه المعاكس: $\\cos 105^\\circ\\cos 45^\\circ + \\sin 105^\\circ\\sin 45^\\circ = \\cos 60^\\circ$",
+   "books": [
+    "math3-1:3-3"
+   ],
+   "tahsili": [
+    "24:4"
+   ],
+   "prereqs": [
+    "math.trig.special"
+   ],
+   "verified": false
+  },
+  {
+   "id": "math.tid.double-half",
+   "scope": "core",
+   "title": "متطابقات ضعف الزاوية ونصفها",
+   "summary": "الضعف: $\\sin 2\\theta = 2\\sin\\theta\\cos\\theta$، و$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = 2\\cos^2\\theta - 1 = 1 - 2\\sin^2\\theta$، و$\\tan 2\\theta = \\frac{2\\tan\\theta}{1 - \\tan^2\\theta}$. فإذا $\\sin\\theta = \\frac{12}{13}$ لزاوية حادة فـ $\\cos\\theta = \\frac{5}{13}$ و$\\sin 2\\theta = \\frac{120}{169}$. والنصف: $\\cos\\frac\\theta2 = \\pm\\sqrt{\\frac{1 + \\cos\\theta}{2}}$ و$\\sin\\frac\\theta2 = \\pm\\sqrt{\\frac{1 - \\cos\\theta}{2}}$، والإشارة من ربع $\\frac\\theta2$",
+   "books": [
+    "math3-1:3-4"
+   ],
+   "tahsili": [
+    "24:5",
+    "24:7"
+   ],
+   "prereqs": [
+    "math.tid.sum-diff",
+    "math.tid.pythag"
+   ],
+   "verified": false
+  },
+  {
+   "id": "math.tid.equations",
+   "scope": "core",
+   "title": "حل المعادلات المثلثية",
+   "summary": "نعزل الدالة المثلثية ثم نوجد الزوايا في الفترة المطلوبة من الزاوية المرجعية وإشارات الأرباع: $\\cos\\theta = \\frac{\\sqrt3}{2}$ في $[0^\\circ, 360^\\circ]$ حلها $30^\\circ$ و$330^\\circ$. وإذا كانت المعادلة تربيعية في دالة نحللها: $2\\sin^2\\theta + \\sin\\theta - 1 = 0$ تعطي $\\sin\\theta = \\frac12$ أو $-1$. ولا نقسم على دالة قد تساوي صفرًا بل نخرجها عاملًا مشتركًا. ولا حل إذا خرجت القيمة عن المدى، مثل $\\sin x = 2$. والحل العام بإضافة مضاعفات الدورة: $\\frac{3\\pi}{2} + 2\\pi k$",
+   "books": [
+    "math3-1:3-5"
+   ],
+   "tahsili": [
+    "24:6"
+   ],
+   "prereqs": [
+    "math.trig.any-angle",
+    "math.tid.pythag"
+   ],
+   "verified": false
+  },
+  {
+   "id": "math.con.parabola",
+   "scope": "core",
+   "title": "القطع المكافئ",
+   "summary": "مجموعة النقاط التي تبعد البعد نفسه عن نقطة (البؤرة) ومستقيم (الدليل). صورته القياسية $(x - h)^2 = 4c(y - k)$ (رأسي: يفتح للأعلى إذا $c > 0$ وللأسفل إذا $c < 0$) أو $(y - k)^2 = 4c(x - h)$ (أفقي: يمين أو يسار). الرأس $(h, k)$، والبؤرة تبعد $|c|$ عن الرأس داخل الفتحة، والدليل يبعد $|c|$ في الجهة المقابلة، ومحور التماثل يمر بالرأس والبؤرة، وطول الوتر البؤري $|4c|$. مثال: $(x - 1)^2 = 4(y + 2)$ رأسه $(1, -2)$ وبؤرته $(1, -1)$ ودليله $y = -3$",
+   "books": [
+    "math3-1:4-1"
+   ],
+   "tahsili": [
+    "25:1"
+   ],
+   "prereqs": [
+    "math.line.distance-midpoint",
+    "math.fa.parent"
+   ],
+   "verified": false
+  },
+  {
+   "id": "math.con.ellipse",
+   "scope": "core",
+   "title": "القطع الناقص والاختلاف المركزي",
+   "summary": "مجموعة النقاط التي مجموع بعديها عن بؤرتين ثابت يساوي $2a$. صورته $\\frac{(x - h)^2}{a^2} + \\frac{(y - k)^2}{b^2} = 1$ والمحور الأكبر أفقي، أو $a^2$ تحت $y$ فيكون رأسيًا، حيث $a > b$: العدد الأكبر في المقام هو $a^2$. المحور الأكبر $2a$ والأصغر $2b$ والبعد البؤري $2c$ حيث $c^2 = a^2 - b^2$، والرؤوس على بعد $a$ من المركز والبؤرتان على بعد $c$. الاختلاف المركزي $e = \\frac ca$ بين $0$ و$1$، وكلما اقترب من $0$ اقترب القطع من الدائرة.",
+   "books": [
+    "math3-1:4-2"
+   ],
+   "tahsili": [
+    "25:2"
+   ],
+   "prereqs": [
+    "math.con.parabola",
+    "math.circle.equation"
+   ],
+   "verified": false
+  },
+  {
+   "id": "math.con.hyperbola",
+   "scope": "core",
+   "title": "القطع الزائد",
+   "summary": "مجموعة النقاط التي القيمة المطلقة لفرق بعديها عن بؤرتين ثابتة تساوي $2a$. صورته $\\frac{(x - h)^2}{a^2} - \\frac{(y - k)^2}{b^2} = 1$ (المحور القاطع أفقي) أو بتقديم حد $y$ (رأسي): $a^2$ تحت الحد الموجب دائمًا. المحور القاطع $2a$ والمرافق $2b$، و$c^2 = a^2 + b^2$، والاختلاف المركزي $e = \\frac ca > 1$. خطا التقارب يمران بالمركز: $y - k = \\pm\\frac ba(x - h)$ للأفقي و$y - k = \\pm\\frac ab(x - h)$ للرأسي.",
+   "books": [
+    "math3-1:4-3"
+   ],
+   "tahsili": [
+    "25:3"
+   ],
+   "prereqs": [
+    "math.con.ellipse"
+   ],
+   "verified": false
+  },
+  {
+   "id": "math.con.circle",
+   "scope": "core",
+   "title": "معادلة الدائرة بالصورة العامة",
+   "summary": "الصورة القياسية $(x - h)^2 + (y - k)^2 = r^2$، والصورة العامة $x^2 + y^2 + Dx + Ey + F = 0$ نحولها بإكمال المربع لنجد المركز ونصف القطر: $x^2 + y^2 + 4x - 8y = 16$ تصبح $(x + 2)^2 + (y - 4)^2 = 36$، فالمركز $(-2, 4)$ ونصف القطر $6$. والقطر ضعف نصف القطر. وتمس الدائرة المحور $x$ إذا كان $r = |k|$، والمحور $y$ إذا كان $r = |h|$، وتقطعه إذا كان نصف القطر أكبر من بعد المركز عنه.",
+   "books": [
+    "math3-1:4-2"
+   ],
+   "tahsili": [
+    "25:4"
+   ],
+   "prereqs": [
+    "math.circle.equation"
+   ],
+   "verified": false
+  },
+  {
+   "id": "math.con.classify",
+   "scope": "core",
+   "title": "تحديد نوع القطع المخروطي",
+   "summary": "في $Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0$ دون الحد $xy$: إذا وُجد حد مربع واحد فقط فهو مكافئ، وإذا $A = C$ فدائرة، وإذا كان $A$ و$C$ بالإشارة نفسها ومختلفين فقطع ناقص، وإذا اختلفت إشارتاهما فقطع زائد. ومع الحد $xy$ نستعمل المميز $B^2 - 4AC$: سالب ← ناقص (أو دائرة)، صفر ← مكافئ، موجب ← زائد.",
+   "books": [
+    "math3-1:4-4"
+   ],
+   "tahsili": [
+    "25:5"
+   ],
+   "prereqs": [
+    "math.con.parabola",
+    "math.con.ellipse",
+    "math.con.hyperbola",
+    "math.con.circle"
+   ],
+   "verified": false
   }
  ]
 }
