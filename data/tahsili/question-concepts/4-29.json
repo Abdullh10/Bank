@@ -1,0 +1,387 @@
+{
+ "meta": {
+  "subject": 4,
+  "unit": 29,
+  "note": "ربط أسئلة الوحدة 29 بالمفاهيم. السؤال يُعرَّف بـ (topic, number) = موضوعه وترتيبه داخل موضوعه. أول مفهوم هو الأساسي."
+ },
+ "items": [
+  {
+   "topic": 1,
+   "number": 1,
+   "concepts": [
+    "math.lim.graph"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 2,
+   "concepts": [
+    "math.lim.graph"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 3,
+   "concepts": [
+    "math.lim.substitution",
+    "math.lim.graph"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 4,
+   "concepts": [
+    "math.lim.substitution",
+    "math.lim.graph"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 5,
+   "concepts": [
+    "math.lim.graph"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 6,
+   "concepts": [
+    "math.lim.graph"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 7,
+   "concepts": [
+    "math.lim.graph",
+    "math.func.piecewise"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 8,
+   "concepts": [
+    "math.lim.graph"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 9,
+   "concepts": [
+    "math.lim.graph"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 10,
+   "concepts": [
+    "math.lim.graph"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 11,
+   "concepts": [
+    "math.lim.graph"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 12,
+   "concepts": [
+    "math.lim.graph"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 13,
+   "concepts": [
+    "math.lim.graph"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 14,
+   "concepts": [
+    "math.lim.graph"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 1,
+   "concepts": [
+    "math.lim.substitution"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 2,
+   "concepts": [
+    "math.lim.substitution"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 3,
+   "concepts": [
+    "math.lim.substitution"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 4,
+   "concepts": [
+    "math.lim.substitution"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 5,
+   "concepts": [
+    "math.lim.substitution"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 6,
+   "concepts": [
+    "math.lim.substitution"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 7,
+   "concepts": [
+    "math.lim.substitution"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 8,
+   "concepts": [
+    "math.lim.substitution"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 9,
+   "concepts": [
+    "math.lim.substitution"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 10,
+   "concepts": [
+    "math.lim.substitution"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 11,
+   "concepts": [
+    "math.lim.substitution"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 12,
+   "concepts": [
+    "math.lim.substitution"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 1,
+   "concepts": [
+    "math.lim.indeterminate"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 2,
+   "concepts": [
+    "math.lim.indeterminate"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 3,
+   "concepts": [
+    "math.lim.indeterminate"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 4,
+   "concepts": [
+    "math.lim.indeterminate"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 5,
+   "concepts": [
+    "math.lim.substitution",
+    "math.lim.indeterminate"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 6,
+   "concepts": [
+    "math.lim.graph",
+    "math.lim.indeterminate"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 7,
+   "concepts": [
+    "math.lim.infinity",
+    "math.seq.infinite"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 8,
+   "concepts": [
+    "math.lim.indeterminate"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 9,
+   "concepts": [
+    "math.lim.indeterminate"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 10,
+   "concepts": [
+    "math.lim.indeterminate"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 11,
+   "concepts": [
+    "math.lim.indeterminate"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 12,
+   "concepts": [
+    "math.lim.indeterminate"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 1,
+   "concepts": [
+    "math.lim.infinity"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 2,
+   "concepts": [
+    "math.lim.infinity"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 3,
+   "concepts": [
+    "math.lim.infinity"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 4,
+   "concepts": [
+    "math.lim.infinity"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 5,
+   "concepts": [
+    "math.lim.infinity"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 6,
+   "concepts": [
+    "math.lim.infinity"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 7,
+   "concepts": [
+    "math.lim.infinity"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 8,
+   "concepts": [
+    "math.lim.infinity"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 9,
+   "concepts": [
+    "math.lim.infinity"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 10,
+   "concepts": [
+    "math.lim.infinity"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 11,
+   "concepts": [
+    "math.lim.infinity"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 12,
+   "concepts": [
+    "math.lim.infinity",
+    "math.lim.graph"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 13,
+   "concepts": [
+    "math.lim.infinity"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 14,
+   "concepts": [
+    "math.lim.infinity"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 15,
+   "concepts": [
+    "math.lim.infinity"
+   ]
+  }
+ ]
+}
