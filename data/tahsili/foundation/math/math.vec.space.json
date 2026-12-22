@@ -1,0 +1,129 @@
+{
+ "concept": "math.vec.space",
+ "minutes": 6,
+ "warm": {
+  "id": "warm",
+  "level": "تطبيق",
+  "stem": "$\\sqrt{4^2 + 4^2 + 0^2}$:",
+  "options": [
+   "$4\\sqrt2$",
+   "$8$",
+   "$32$",
+   "$4$"
+  ],
+  "correct": 0,
+  "explanation": "$\\sqrt{32}$",
+  "why": [
+   "",
+   "جمعت.",
+   "نسيت الجذر.",
+   "خطأ."
+  ]
+ },
+ "discover": {
+  "blocks": [
+   "**في الفضاء** نضيف المركبة $z$: $\\overrightarrow{AB} = \\langle x_2 - x_1, y_2 - y_1, z_2 - z_1\\rangle$\n\n$A(3, 4, -4)$ و$B(-5, 2, 1)$: $\\langle -8, -2, 5\\rangle$",
+   "**الطول**: $\\sqrt{a^2 + b^2 + c^2}$، فـ $|\\langle\\sqrt2, 4, \\sqrt3\\rangle| = \\sqrt{2 + 16 + 3} = \\sqrt{21}$"
+  ],
+  "after": "**الضرب الداخلي**: $a_1b_1 + a_2b_2 + a_3b_3$، وصفره تعامد: $\\langle 4, x, 2\\rangle \\perp \\langle 2, -3, 5\\rangle$ يعني $8 - 3x + 10 = 0$، إذن $x = 6$"
+ },
+ "cards": [
+  {
+   "title": "متجه الوحدة",
+   "body": "$A(-5, 0, 2)$ و$B(3, 6, 2)$: $\\langle 8, 6, 0\\rangle$ طوله $10$، فمتجه الوحدة $\\left\\langle\\frac45, \\frac35, 0\\right\\rangle$"
+  },
+  {
+   "title": "طول ضلع",
+   "body": "بين $(3, 5, 2)$ و$(7, 9, 2)$: $\\sqrt{16 + 16 + 0} = 4\\sqrt2$"
+  }
+ ],
+ "example": {
+  "question": "ما قيمة $b$ التي تجعل $\\langle b, -3, 1\\rangle$ و$\\langle -2, -1, 3\\rangle$ متعامدين؟",
+  "steps": [
+   {
+    "title": "الضرب الداخلي",
+    "body": "$-2b + 3 + 3$"
+   },
+   {
+    "title": "المساواة بالصفر",
+    "body": "$-2b + 6 = 0$"
+   },
+   {
+    "title": "الناتج",
+    "body": "$b = 3$"
+   }
+  ]
+ },
+ "check": [
+  {
+   "id": "c1",
+   "level": "تذكر",
+   "stem": "طول $\\langle a, b, c\\rangle$:",
+   "options": [
+    "$\\sqrt{a^2 + b^2 + c^2}$",
+    "$a + b + c$",
+    "$\\sqrt{a + b + c}$",
+    "$a^2 + b^2 + c^2$"
+   ],
+   "correct": 0,
+   "explanation": "فيثاغورس في الفضاء.",
+   "why": [
+    "",
+    "ليس جمعًا.",
+    "ربّع أولًا.",
+    "نسيت الجذر."
+   ]
+  },
+  {
+   "id": "c2",
+   "level": "تطبيق",
+   "stem": "$\\langle 1, 2, 3\\rangle \\cdot \\langle 2, 0, -1\\rangle$:",
+   "options": [
+    "$-1$",
+    "$5$",
+    "$\\langle 2, 0, -3\\rangle$",
+    "$1$"
+   ],
+   "correct": 0,
+   "explanation": "$2 + 0 - 3$",
+   "why": [
+    "",
+    "الإشارة.",
+    "الناتج عدد.",
+    "الإشارة."
+   ]
+  },
+  {
+   "id": "c3",
+   "level": "تطبيق",
+   "stem": "$\\overrightarrow{AB}$ حيث $A(1, 0, 2)$ و$B(4, -1, 2)$:",
+   "options": [
+    "$\\langle 3, -1, 0\\rangle$",
+    "$\\langle -3, 1, 0\\rangle$",
+    "$\\langle 5, -1, 4\\rangle$",
+    "$\\langle 3, 1, 0\\rangle$"
+   ],
+   "correct": 0,
+   "explanation": "النهاية − البداية.",
+   "why": [
+    "",
+    "عكست.",
+    "جمعت.",
+    "الإشارة."
+   ]
+  }
+ ],
+ "tahsili": {
+  "count": 5
+ },
+ "card": {
+  "idea": "كل قواعد المستوى تمتد للفضاء بإضافة المركبة $z$",
+  "method": "اطرح ثلاث مركبات، واحسب الطول بجذر مجموع ثلاثة مربعات، والضرب الداخلي بثلاثة حدود.",
+  "when": "متجهات أو نقاط بثلاث إحداثيات.",
+  "mistake": "نسيان المركبة الثالثة في الطول أو الضرب الداخلي.",
+  "links": [
+   "math.vec.dot",
+   "math.vec.cross"
+  ]
+ }
+}

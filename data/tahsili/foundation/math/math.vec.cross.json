@@ -1,0 +1,129 @@
+{
+ "concept": "math.vec.cross",
+ "minutes": 6,
+ "warm": {
+  "id": "warm",
+  "level": "تطبيق",
+  "stem": "$\\begin{vmatrix} 1 & 0 \\\\ 2 & 1 \\end{vmatrix}$:",
+  "options": [
+   "$1$",
+   "$-1$",
+   "$2$",
+   "$3$"
+  ],
+  "correct": 0,
+  "explanation": "$1 \\times 1 - 0 \\times 2$",
+  "why": [
+   "",
+   "الإشارة.",
+   "خطأ.",
+   "جمعت."
+  ]
+ },
+ "discover": {
+  "blocks": [
+   "**الضرب الاتجاهي** $\\mathbf u \\times \\mathbf v$ **متجه** عمودي على كليهما:\n\n$\\langle u_2v_3 - u_3v_2,\\ u_3v_1 - u_1v_3,\\ u_1v_2 - u_2v_1\\rangle$",
+   "يُحسب بالمحدد $\\begin{vmatrix} \\mathbf i & \\mathbf j & \\mathbf k \\\\ u_1 & u_2 & u_3 \\\\ v_1 & v_2 & v_3 \\end{vmatrix}$ مع إشارة سالبة لمركبة $\\mathbf j$"
+  ],
+  "after": "**تحقق**: ضرب الناتج داخليًا في كل من $\\mathbf u$ و$\\mathbf v$ يعطي صفرًا."
+ },
+ "cards": [
+  {
+   "title": "مثال",
+   "body": "$\\langle 1, -1, 0\\rangle \\times \\langle 0, 2, 1\\rangle$:\n\n$\\langle (-1)(1) - 0,\\ 0 - 1,\\ 2 - 0\\rangle = \\langle -1, -1, 2\\rangle$"
+  },
+  {
+   "title": "التحقق",
+   "body": "$\\langle -1, -1, 2\\rangle \\cdot \\langle 1, -1, 0\\rangle = -1 + 1 + 0 = 0$"
+  }
+ ],
+ "example": {
+  "question": "أوجد $\\langle 2, 1, -2\\rangle \\times \\langle -2, 5, 3\\rangle$",
+  "steps": [
+   {
+    "title": "الأولى",
+    "body": "$1 \\times 3 - (-2)(5) = 13$"
+   },
+   {
+    "title": "الثانية",
+    "body": "$(-2)(-2) - 2 \\times 3 = -2$"
+   },
+   {
+    "title": "الثالثة",
+    "body": "$2 \\times 5 - 1 \\times (-2) = 12$، إذن $\\langle 13, -2, 12\\rangle$"
+   }
+  ]
+ },
+ "check": [
+  {
+   "id": "c1",
+   "level": "تذكر",
+   "stem": "ناتج $\\mathbf u \\times \\mathbf v$:",
+   "options": [
+    "متجه عمودي على $\\mathbf u$ و$\\mathbf v$",
+    "عدد",
+    "متجه يوازي $\\mathbf u$",
+    "صفر دائمًا"
+   ],
+   "correct": 0,
+   "explanation": "تعريف.",
+   "why": [
+    "",
+    "هذا الداخلي.",
+    "عمودي.",
+    "ليس دائمًا."
+   ]
+  },
+  {
+   "id": "c2",
+   "level": "تطبيق",
+   "stem": "$\\mathbf i \\times \\mathbf j$:",
+   "options": [
+    "$\\mathbf k$",
+    "$-\\mathbf k$",
+    "$0$",
+    "$\\mathbf i$"
+   ],
+   "correct": 0,
+   "explanation": "$\\langle 1, 0, 0\\rangle \\times \\langle 0, 1, 0\\rangle = \\langle 0, 0, 1\\rangle$",
+   "why": [
+    "",
+    "هذا j × i.",
+    "ليسا متوازيين.",
+    "ليس كذلك."
+   ]
+  },
+  {
+   "id": "c3",
+   "level": "فهم",
+   "stem": "للتحقق من ناتج $\\mathbf u \\times \\mathbf v$ نتأكد أن:",
+   "options": [
+    "ضربه الداخلي مع كل منهما صفر",
+    "طوله يساوي 1",
+    "مركباته موجبة",
+    "يساوي $\\mathbf v \\times \\mathbf u$"
+   ],
+   "correct": 0,
+   "explanation": "التعامد.",
+   "why": [
+    "",
+    "ليس شرطًا.",
+    "ليس شرطًا.",
+    "يساوي سالبه."
+   ]
+  }
+ ],
+ "tahsili": {
+  "count": 4
+ },
+ "card": {
+  "idea": "$\\mathbf u \\times \\mathbf v$ متجه عمودي على كليهما يُحسب بمحدد $3 \\times 3$",
+  "method": "احسب كل مركبة بمحدد $2 \\times 2$ بعد حذف عمودها، واعكس إشارة الوسطى، ثم تحقق بالضرب الداخلي.",
+  "when": "«$\\mathbf u \\times \\mathbf v$»، «متجه عمودي على متجهين في الفضاء».",
+  "mistake": "نسيان الإشارة السالبة لمركبة $\\mathbf j$، أو الخلط مع الضرب الداخلي.",
+  "links": [
+   "math.vec.space",
+   "math.mat.det"
+  ]
+ }
+}

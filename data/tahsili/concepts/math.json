@@ -2600,6 +2600,164 @@
     "math.con.circle"
    ],
    "verified": false
+  },
+  {
+   "id": "math.vec.intro",
+   "scope": "core",
+   "title": "الكميات المتجهة والاتجاهات وأنواع المتجهات",
+   "summary": "الكمية القياسية لها مقدار فقط (المسافة والزمن والكتلة)، والمتجهة لها مقدار واتجاه (الإزاحة والسرعة المتجهة والقوة). يعبر عن الاتجاه بزاوية الاتجاه الحقيقي (تقاس من الشمال باتجاه عقارب الساعة بثلاثة أرقام مثل $055^\\circ$) أو بالاتجاه الربعي (من الشمال أو الجنوب نحو الشرق أو الغرب مثل $N\\,35^\\circ\\,E$). المتجهان المتساويان لهما المقدار والاتجاه نفساهما، والمتوازيان لهما الاتجاه نفسه أو المعاكس، والمتعاكسان مقدارهما واحد واتجاههما متعاكس.",
+   "books": [
+    "math3-2:5-1"
+   ],
+   "tahsili": [
+    "26:1",
+    "26:2",
+    "26:3"
+   ],
+   "prereqs": [
+    "math.trig.angles"
+   ],
+   "verified": false
+  },
+  {
+   "id": "math.vec.resultant",
+   "scope": "core",
+   "title": "محصلة متجهين",
+   "summary": "المحصلة مجموع المتجهين، وتُرسم بقاعدة المثلث (ذيل الثاني عند رأس الأول) أو متوازي الأضلاع (من ذيل مشترك)، و$\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$. المتجهان في الاتجاه نفسه تُجمع مقاديرهما، والمتعاكسان تُطرح، والمتعامدان مقدار محصلتهما $\\sqrt{a^2 + b^2}$. وكلما صغرت الزاوية بينهما كبرت المحصلة. وضرب متجه في عدد موجب يغير طوله فقط، وفي عدد سالب يعكس اتجاهه أيضًا.",
+   "books": [
+    "math3-2:5-1"
+   ],
+   "tahsili": [
+    "26:4"
+   ],
+   "prereqs": [
+    "math.vec.intro",
+    "math.tri.pythagoras"
+   ],
+   "verified": false
+  },
+  {
+   "id": "math.vec.components",
+   "scope": "core",
+   "title": "تحليل المتجه إلى مركبتين متعامدتين",
+   "summary": "المتجه $\\mathbf v$ الذي طوله $|\\mathbf v|$ ويصنع زاوية $\\theta$ مع الأفقي يساوي مجموع مركبتيه (جمعًا اتجاهيًا): الأفقية $|\\mathbf v|\\cos\\theta$ والرأسية $|\\mathbf v|\\sin\\theta$. مثال: قوة $450\\,N$ بزاوية $60^\\circ$ مركبتها الأفقية $450\\cos 60^\\circ = 225\\,N$. ومقدار المتجه $\\sqrt{v_x^2 + v_y^2}$ وليس مجموع المركبتين.",
+   "books": [
+    "math3-2:5-1"
+   ],
+   "tahsili": [
+    "26:5"
+   ],
+   "prereqs": [
+    "math.vec.resultant",
+    "math.trig.right"
+   ],
+   "verified": false
+  },
+  {
+   "id": "math.vec.coordinate",
+   "scope": "core",
+   "title": "المتجهات في المستوى الإحداثي والعمليات عليها",
+   "summary": "الصورة الإحداثية لمتجه من $A(x_1, y_1)$ إلى $B(x_2, y_2)$: $\\overrightarrow{AB} = \\langle x_2 - x_1, y_2 - y_1\\rangle$ (النهاية ناقص البداية)، وطوله $|\\overrightarrow{AB}| = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$. والعمليات تتم على المركبات: $\\langle a, b\\rangle + \\langle c, d\\rangle = \\langle a + c, b + d\\rangle$ و$k\\langle a, b\\rangle = \\langle ka, kb\\rangle$. مثال: $A = \\langle 3, 4\\rangle$ و$B = \\langle 2, -1\\rangle$: $3A - B = \\langle 7, 13\\rangle$",
+   "books": [
+    "math3-2:5-2"
+   ],
+   "tahsili": [
+    "26:6",
+    "26:14"
+   ],
+   "prereqs": [
+    "math.vec.resultant",
+    "math.line.distance-midpoint"
+   ],
+   "verified": false
+  },
+  {
+   "id": "math.vec.unit",
+   "scope": "core",
+   "title": "متجه الوحدة والتوافق الخطي",
+   "summary": "متجه الوحدة طوله $1$، ومتجه الوحدة في اتجاه $\\mathbf v$ هو $\\frac{\\mathbf v}{|\\mathbf v|}$: لـ $\\langle 4, 3\\rangle$ هو $\\left\\langle\\frac45, \\frac35\\right\\rangle$. ومتجها الوحدة القياسيان $\\mathbf i = \\langle 1, 0\\rangle$ و$\\mathbf j = \\langle 0, 1\\rangle$، فيكتب كل متجه توافقًا خطيًا $\\langle a, b\\rangle = a\\mathbf i + b\\mathbf j$",
+   "books": [
+    "math3-2:5-2"
+   ],
+   "tahsili": [
+    "26:7"
+   ],
+   "prereqs": [
+    "math.vec.coordinate"
+   ],
+   "verified": false
+  },
+  {
+   "id": "math.vec.direction",
+   "scope": "core",
+   "title": "الصورة الإحداثية من الطول والزاوية وزاوية الاتجاه",
+   "summary": "المتجه الذي طوله $|\\mathbf v|$ وزاوية اتجاهه $\\theta$ مع الاتجاه الموجب للمحور $x$: $\\mathbf v = \\langle |\\mathbf v|\\cos\\theta, |\\mathbf v|\\sin\\theta\\rangle$، فطول $6$ وزاوية $150^\\circ$ يعطي $\\langle -3\\sqrt3, 3\\rangle$. وزاوية اتجاه $\\langle a, b\\rangle$ تحقق $\\tan\\theta = \\frac ba$ مع مراعاة الربع: $\\langle 3, \\sqrt3\\rangle$ زاويته $30^\\circ$",
+   "books": [
+    "math3-2:5-2"
+   ],
+   "tahsili": [
+    "26:8",
+    "26:15"
+   ],
+   "prereqs": [
+    "math.vec.coordinate",
+    "math.trig.any-angle",
+    "math.trig.inverse"
+   ],
+   "verified": false
+  },
+  {
+   "id": "math.vec.dot",
+   "scope": "core",
+   "title": "الضرب الداخلي والتعامد والزاوية بين متجهين",
+   "summary": "$\\langle a_1, a_2\\rangle \\cdot \\langle b_1, b_2\\rangle = a_1b_1 + a_2b_2$، وناتجه عدد لا متجه. يتعامد متجهان غير صفريين إذا وفقط إذا كان ضربهما الداخلي صفرًا: $\\langle 4, -1\\rangle \\cdot \\langle 2, 8\\rangle = 0$. والزاوية بينهما من $\\cos\\theta = \\frac{\\mathbf a \\cdot \\mathbf b}{|\\mathbf a||\\mathbf b|}$: لـ $\\langle 3, 3\\rangle$ و$\\langle 2, 0\\rangle$: $\\cos\\theta = \\frac{6}{3\\sqrt2 \\times 2} = \\frac{\\sqrt2}{2}$، إذن $\\theta = 45^\\circ$",
+   "books": [
+    "math3-2:5-3"
+   ],
+   "tahsili": [
+    "26:9",
+    "26:10"
+   ],
+   "prereqs": [
+    "math.vec.coordinate",
+    "math.trig.inverse"
+   ],
+   "verified": false
+  },
+  {
+   "id": "math.vec.space",
+   "scope": "core",
+   "title": "المتجهات في الفضاء والضرب الداخلي فيه",
+   "summary": "في الفضاء الثلاثي الأبعاد: $\\overrightarrow{AB} = \\langle x_2 - x_1, y_2 - y_1, z_2 - z_1\\rangle$، وطوله $\\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2}$، ومتجه الوحدة $\\frac{\\mathbf v}{|\\mathbf v|}$. والضرب الداخلي $a_1b_1 + a_2b_2 + a_3b_3$، ويتعامد المتجهان إذا كان صفرًا: $\\langle b, -3, 1\\rangle \\perp \\langle -2, -1, 3\\rangle$ يعني $-2b + 3 + 3 = 0$، إذن $b = 3$",
+   "books": [
+    "math3-2:5-4",
+    "math3-2:5-5"
+   ],
+   "tahsili": [
+    "26:11",
+    "26:12"
+   ],
+   "prereqs": [
+    "math.vec.dot"
+   ],
+   "verified": false
+  },
+  {
+   "id": "math.vec.cross",
+   "scope": "core",
+   "title": "الضرب الاتجاهي",
+   "summary": "$\\mathbf u \\times \\mathbf v$ متجه عمودي على $\\mathbf u$ و$\\mathbf v$، ويحسب بمحدد: $\\langle u_2v_3 - u_3v_2,\\ u_3v_1 - u_1v_3,\\ u_1v_2 - u_2v_1\\rangle$. مثال: $\\langle 1, -1, 0\\rangle \\times \\langle 0, 2, 1\\rangle = \\langle -1, -1, 2\\rangle$. وللتحقق: ضربه الداخلي مع كل من المتجهين صفر. ومقداره يساوي مساحة متوازي الأضلاع الذي يحدده المتجهان.",
+   "books": [
+    "math3-2:5-5"
+   ],
+   "tahsili": [
+    "26:13"
+   ],
+   "prereqs": [
+    "math.vec.space",
+    "math.mat.det"
+   ],
+   "verified": false
   }
  ]
 }

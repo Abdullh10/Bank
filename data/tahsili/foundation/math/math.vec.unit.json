@@ -1,0 +1,129 @@
+{
+ "concept": "math.vec.unit",
+ "minutes": 5,
+ "warm": {
+  "id": "warm",
+  "level": "تطبيق",
+  "stem": "طول $\\langle 4, 3\\rangle$:",
+  "options": [
+   "$5$",
+   "$7$",
+   "$25$",
+   "$1$"
+  ],
+  "correct": 0,
+  "explanation": "$\\sqrt{16 + 9}$",
+  "why": [
+   "",
+   "جمعت.",
+   "نسيت الجذر.",
+   "خطأ."
+  ]
+ },
+ "discover": {
+  "blocks": [
+   "**متجه الوحدة** طوله $1$، وفي اتجاه $\\mathbf v$: $\\mathbf u = \\frac{\\mathbf v}{|\\mathbf v|}$\n\n$\\langle 4, 3\\rangle$: $\\left\\langle\\frac45, \\frac35\\right\\rangle$",
+   "**متجها الوحدة القياسيان**: $\\mathbf i = \\langle 1, 0\\rangle$ و$\\mathbf j = \\langle 0, 1\\rangle$\n\nفكل متجه **توافق خطي**: $\\langle a, b\\rangle = a\\mathbf i + b\\mathbf j$"
+  ],
+  "after": "$\\langle 2, 3\\rangle = 2\\mathbf i + 3\\mathbf j$، و$5\\mathbf i - 2\\mathbf j = \\langle 5, -2\\rangle$"
+ },
+ "cards": [
+  {
+   "title": "من نقطتين",
+   "body": "$A(-2, 7)$ و$B(6, 3)$: $\\overrightarrow{AB} = \\langle 8, -4\\rangle = 8\\mathbf i - 4\\mathbf j$"
+  },
+  {
+   "title": "جذور",
+   "body": "$\\langle\\sqrt2, \\sqrt2\\rangle$ طوله $2$، فمتجه وحدته $\\left\\langle\\frac{\\sqrt2}{2}, \\frac{\\sqrt2}{2}\\right\\rangle$"
+  }
+ ],
+ "example": {
+  "question": "أوجد متجه الوحدة في اتجاه $\\langle -6, 8\\rangle$",
+  "steps": [
+   {
+    "title": "الطول",
+    "body": "$\\sqrt{36 + 64} = 10$"
+   },
+   {
+    "title": "القسمة",
+    "body": "$\\frac{1}{10}\\langle -6, 8\\rangle$"
+   },
+   {
+    "title": "الناتج",
+    "body": "$\\left\\langle -\\frac35, \\frac45\\right\\rangle$"
+   }
+  ]
+ },
+ "check": [
+  {
+   "id": "c1",
+   "level": "تذكر",
+   "stem": "طول متجه الوحدة:",
+   "options": [
+    "$1$",
+    "$0$",
+    "$\\sqrt2$",
+    "يختلف"
+   ],
+   "correct": 0,
+   "explanation": "تعريف.",
+   "why": [
+    "",
+    "هذا الصفري.",
+    "ليس كذلك.",
+    "ثابت."
+   ]
+  },
+  {
+   "id": "c2",
+   "level": "تطبيق",
+   "stem": "$\\langle 2, 3\\rangle$ بدلالة $\\mathbf i, \\mathbf j$:",
+   "options": [
+    "$2\\mathbf i + 3\\mathbf j$",
+    "$3\\mathbf i + 2\\mathbf j$",
+    "$2\\mathbf i - 3\\mathbf j$",
+    "$5\\mathbf i$"
+   ],
+   "correct": 0,
+   "explanation": "المركبة الأولى مع i.",
+   "why": [
+    "",
+    "بدلت.",
+    "الإشارة.",
+    "جمعت."
+   ]
+  },
+  {
+   "id": "c3",
+   "level": "تطبيق",
+   "stem": "متجه الوحدة في اتجاه $\\langle 0, -5\\rangle$:",
+   "options": [
+    "$\\langle 0, -1\\rangle$",
+    "$\\langle 0, 1\\rangle$",
+    "$\\langle 0, -5\\rangle$",
+    "$\\langle -1, 0\\rangle$"
+   ],
+   "correct": 0,
+   "explanation": "$\\frac{\\langle 0, -5\\rangle}{5}$",
+   "why": [
+    "",
+    "الاتجاه معاكس.",
+    "لم تقسم.",
+    "بدلت."
+   ]
+  }
+ ],
+ "tahsili": {
+  "count": 4
+ },
+ "card": {
+  "idea": "متجه الوحدة $\\frac{\\mathbf v}{|\\mathbf v|}$، و$\\langle a, b\\rangle = a\\mathbf i + b\\mathbf j$",
+  "method": "احسب الطول ثم اقسم كل مركبة عليه، وللتحويل اكتب المركبة الأولى مع i والثانية مع j.",
+  "when": "«متجه الوحدة»، «بدلالة $\\mathbf i$ و$\\mathbf j$»",
+  "mistake": "نسيان القسمة على الطول، أو قسمة مركبة واحدة.",
+  "links": [
+   "math.vec.coordinate",
+   "math.vec.direction"
+  ]
+ }
+}

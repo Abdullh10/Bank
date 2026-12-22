@@ -1,0 +1,134 @@
+{
+ "concept": "math.vec.coordinate",
+ "minutes": 6,
+ "warm": {
+  "id": "warm",
+  "level": "تطبيق",
+  "stem": "المسافة بين $(2, 2)$ و$(5, 6)$:",
+  "options": [
+   "$5$",
+   "$7$",
+   "$25$",
+   "$\\sqrt7$"
+  ],
+  "correct": 0,
+  "explanation": "$\\sqrt{9 + 16}$",
+  "why": [
+   "",
+   "جمعت الفرقين.",
+   "نسيت الجذر.",
+   "خطأ."
+  ]
+ },
+ "discover": {
+  "blocks": [
+   "**الصورة الإحداثية**: $\\overrightarrow{AB} = \\langle x_2 - x_1, y_2 - y_1\\rangle$ (النهاية − البداية)\n\n$A(-4, 1)$ و$B(2, -5)$: $\\overrightarrow{AB} = \\langle 6, -6\\rangle$",
+   "**الطول**: $|\\langle a, b\\rangle| = \\sqrt{a^2 + b^2}$، فـ $|\\langle 0, 6\\rangle| = 6$"
+  ],
+  "after": "**العمليات على المركبات**: $3\\langle 3, 4\\rangle - \\langle 2, -1\\rangle = \\langle 9 - 2, 12 + 1\\rangle = \\langle 7, 13\\rangle$"
+ },
+ "cards": [
+  {
+   "title": "مجهول في الطول",
+   "body": "$A(x, 1)$ و$B(2, 5)$ وطول $5$: $(2 - x)^2 + 16 = 25$، إذن $x = -1$ أو $5$"
+  },
+  {
+   "title": "معادلة متجهة",
+   "body": "$\\mathbf u = \\langle -1, 4\\rangle$ و$\\mathbf u + \\mathbf v = \\langle 4, 5\\rangle$: $\\mathbf v = \\langle 5, 1\\rangle$"
+  },
+  {
+   "title": "قسمة على عدد",
+   "body": "$-\\frac12\\mathbf v = \\langle -4, 12\\rangle$: $\\mathbf v = -2\\langle -4, 12\\rangle = \\langle 8, -24\\rangle$"
+  }
+ ],
+ "example": {
+  "question": "أوجد طول $\\overrightarrow{AB}$ حيث $A(-2, 3)$ و$B(-1, -3)$",
+  "steps": [
+   {
+    "title": "الصورة",
+    "body": "$\\langle 1, -6\\rangle$"
+   },
+   {
+    "title": "الطول",
+    "body": "$\\sqrt{1 + 36}$"
+   },
+   {
+    "title": "الناتج",
+    "body": "$\\sqrt{37}$"
+   }
+  ]
+ },
+ "check": [
+  {
+   "id": "c1",
+   "level": "تذكر",
+   "stem": "$\\overrightarrow{AB}$ بالصورة الإحداثية:",
+   "options": [
+    "$\\langle x_2 - x_1, y_2 - y_1\\rangle$",
+    "$\\langle x_1 - x_2, y_1 - y_2\\rangle$",
+    "$\\langle x_1 + x_2, y_1 + y_2\\rangle$",
+    "$\\langle x_2 y_2\\rangle$"
+   ],
+   "correct": 0,
+   "explanation": "النهاية − البداية.",
+   "why": [
+    "",
+    "هذا BA.",
+    "ليس جمعًا.",
+    "ليس كذلك."
+   ]
+  },
+  {
+   "id": "c2",
+   "level": "تطبيق",
+   "stem": "$\\langle 1, 3\\rangle + 3\\langle -1, 2\\rangle$:",
+   "options": [
+    "$\\langle -2, 9\\rangle$",
+    "$\\langle 0, 5\\rangle$",
+    "$\\langle 2, 9\\rangle$",
+    "$\\langle -2, 5\\rangle$"
+   ],
+   "correct": 0,
+   "explanation": "$\\langle 1 - 3, 3 + 6\\rangle$",
+   "why": [
+    "",
+    "نسيت الضرب.",
+    "الإشارة.",
+    "نسيت ضرب الثانية."
+   ]
+  },
+  {
+   "id": "c3",
+   "level": "تطبيق",
+   "stem": "أي المتجهات طوله $6$؟",
+   "options": [
+    "$\\langle 3\\sqrt3, 3\\rangle$",
+    "$\\langle 3, 3\\rangle$",
+    "$\\langle 6, 6\\rangle$",
+    "$\\langle 2, 4\\rangle$"
+   ],
+   "correct": 0,
+   "explanation": "$\\sqrt{27 + 9} = 6$",
+   "why": [
+    "",
+    "طوله 3√2.",
+    "طوله 6√2.",
+    "طوله 2√5."
+   ]
+  }
+ ],
+ "tahsili": {
+  "count": 5
+ },
+ "card": {
+  "idea": "$\\overrightarrow{AB}$ = النهاية − البداية، وطوله $\\sqrt{a^2 + b^2}$، والعمليات على كل مركبة منفردة.",
+  "method": "اطرح الإحداثيات بالترتيب، واجمع أو اضرب كل مركبة وحدها، ثم احسب الطول بفيثاغورس.",
+  "when": "«الصورة الإحداثية»، «طول المتجه»، «أوجد $3A - B$».",
+  "mistake": "طرح البداية من النهاية بالعكس، أو نسيان ضرب كل المركبات في العدد.",
+  "links": [
+   "math.vec.unit",
+   "math.vec.direction",
+   "math.line.distance-midpoint"
+  ]
+ }
+}
