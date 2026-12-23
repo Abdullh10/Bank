@@ -1904,6 +1904,8 @@ td.nowrap { white-space: nowrap; }
 }
 .omr-essay { width: 6rem; }
 .omr-print { display: none; }
+.omr-print.omr-measure { display: block; position: absolute; top: 0; inset-inline-start: -10000px; visibility: hidden; }
+.omr-measure .omr-doc > * { display: flow-root; }
 @media print {
   body.omr-printing > :not(.omr-print) { display: none !important; }
   body.omr-printing { background: #fff !important; margin: 0 !important; padding: 0 !important; }
@@ -1926,6 +1928,9 @@ td.nowrap { white-space: nowrap; }
   .omr-cell > svg { display: block; width: 100%; height: 100%; }
   .omr-quad .omr-cell:nth-child(odd) { border-inline-end: 0.2mm dashed #999; }
   .omr-quad .omr-cell:nth-child(-n+2) { border-bottom: 0.2mm dashed #999; }
+}
+/* محتوى المستندات المطبوعة: خارج @media print لأن paginate (omr-sheets.js) يقيسه على الشاشة قبل الطباعة؛ لا يظهر إلا داخل .omr-print */
+@media all {
   .omr-codes, .omr-keypage { font: 11pt/1.6 "IBM Plex Sans Arabic", sans-serif; color: #000; }
   .omr-codes table, .omr-keypage table { width: 100%; border-collapse: collapse; }
   .omr-codes thead { display: table-header-group; }
@@ -1938,15 +1943,17 @@ td.nowrap { white-space: nowrap; }
   .oa-report, .oa-report svg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .oa-report, .oa-lowpage { font-size: 10pt; line-height: 1.5; }
   .oa-report h2, .oa-lowpage h2 { font-size: 15pt; margin: 0 0 4pt; } .oa-report h3 { font-size: 12.5pt; margin: 10pt 0 4pt; break-after: avoid; }
-  .omr-page:has(.oa-report) { break-inside: auto; page-break-inside: auto; }
-  .oa-report .oa-tiles { gap: 5pt; margin: 6pt 0; } .oa-report .oa-tiles > div { padding: 4pt 6pt; break-inside: avoid; border-color: #888; }
+  .oa-report .oa-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5pt; margin: 6pt 0; } .oa-report .oa-tiles > div { padding: 4pt 6pt; break-inside: avoid; border-color: #888; }
   .oa-report .oa-tiles dt, .oa-report .oa-tiles dd span { font-size: 8.5pt; } .oa-report .oa-tiles dd b { font-size: 12.5pt; }
   .oa-report .oa-warn { border: 1px solid #888; padding: 4pt 6pt; margin: 4pt 0; background: none; color: #000; }
-  .oa-report .oa-figs { display: block; columns: 2; column-gap: 8pt; }
-  .oa-report .oa-fig { break-inside: avoid; page-break-inside: avoid; padding: 5pt; margin-bottom: 8pt; border-color: #888; }
-  .oa-report .oa-objrow { padding: 4pt 0; break-inside: avoid; }
+  .oa-frow { display: flex; gap: 6pt; align-items: flex-start; margin-bottom: 6pt; padding-top: 1.5pt; }
+  .oa-frow .oa-fig { flex: 1 1 0; min-width: 0; padding: 5pt; border-color: #888; } .oa-frow .oa-fig:only-child { flex: 0 1 50%; }
+  .oa-report .oa-svg text { font-size: 10.5px; }
+  .oa-report .oa-objrow { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, .9fr); padding: 4pt 0; break-inside: avoid; }
+  .oa-report .oa-objbar { grid-column: auto; grid-row: auto; }
   .oa-report .oa-legend, .oa-report .small { font-size: 8.5pt; }
-  .oa-report table.oa-ptable { font-size: 8.5pt; line-height: 1.4; }
+  .oa-report table.oa-ptable { font-size: 8.5pt; line-height: 1.4; table-layout: fixed; }
+  .oa-ptable th:nth-child(1) { width: 4.5%; } .oa-ptable th:nth-child(2) { width: 24%; } .oa-ptable th:nth-child(3) { width: 8.5%; } .oa-ptable th:nth-child(4) { width: 8.5%; } .oa-ptable th:nth-child(5) { width: 8.5%; } .oa-ptable th:nth-child(6) { width: 10.5%; } .oa-ptable th:nth-child(7) { width: 8.5%; } .oa-ptable th:nth-child(8) { width: 27%; }
   .oa-report .oa-ptable th, .oa-report .oa-ptable td { padding: 3pt 4pt; }
   .oa-report td.oa-r, .oa-lowpage td.oa-r { text-align: right; }
   .oa-report thead, .oa-lowpage thead { display: table-header-group; }

@@ -91,15 +91,19 @@ export const basisText = exam => (Number(exam.essayMax) > 0
 
 function figures(a, exam, print) {
   // على الشاشة: رسم الصعوبة بعرض البطاقة في عمودين؛ وفي الطباعة أشكال مستقلة لا تنقسم بين صفحتين
-  const parts = chunk(a.items, print ? 20 : Math.max(10, Math.ceil(a.items.length / 2)));
+  const parts = chunk(a.items, print ? Math.min(15, Math.max(10, Math.ceil(a.items.length / 2))) : Math.max(10, Math.ceil(a.items.length / 2)));
   const legend = hatchKey('صعب (أقل من 30%)') + solidKey('30% فأكثر'), sub = 'نسبة الإجابة الصحيحة لكل سؤال. كلما قلّت النسبة كان السؤال أصعب.';
+  const dist = figure('توزيع درجات الطلاب', `عدد الطلاب في كل فئة. ${basisText(exam)}`, histogram(a), hatchKey('أقل من 30%') + solidKey('30% فأكثر'));
+  const both = a.items.some(i => i.disc != null) ? figure('الصعوبة والتمييز معًا', 'كل علامة سؤال برقمه. الأفضل أعلى الوسط.', scatter(a),
+    key(shape('keep', 7, 7), 'يُحتفظ به') + key(shape('review', 7, 8), 'يُراجع') + (a.verdicts.revise.length ? key(shape('revise', 7, 7), 'يُعدّل أو يُستبعد') : ''))
+    : figure('الصعوبة والتمييز معًا', '', `<div class="empty">${a.n < MIN_N ? `يظهر الرسم من ${MIN_N} طلاب فأكثر.` : 'درجات الطلاب متساوية، فلا يمكن حساب التمييز.'}</div>`);
+  // في الطباعة: كل رسمين متجاورين صف واحد ينتقل كاملًا إلى الصفحة التالية إن لم تتسع له (paginate في omr-sheets.js)
+  if (print) return [[dist, both], ...chunk(parts.map((p, i) => figure(`صعوبة الأسئلة${parts.length > 1 ? ` (${p[0].number}–${p[p.length - 1].number})` : ''}`, i ? '' : sub, difficultyBars(p), legend)), 2)]
+    .map(r => `<div class="oa-frow">${r.join('')}</div>`).join('');
   return `<div class="oa-figs">
-    ${figure('توزيع درجات الطلاب', `عدد الطلاب في كل فئة. ${basisText(exam)}`, histogram(a), hatchKey('أقل من 30%') + solidKey('30% فأكثر'))}
-    ${a.items.some(i => i.disc != null) ? figure('الصعوبة والتمييز معًا', 'كل علامة سؤال برقمه. الأفضل أعلى الوسط.', scatter(a),
-      key(shape('keep', 7, 7), 'يُحتفظ به') + key(shape('review', 7, 8), 'يُراجع') + (a.verdicts.revise.length ? key(shape('revise', 7, 7), 'يُعدّل أو يُستبعد') : ''))
-      : figure('الصعوبة والتمييز معًا', '', `<div class="empty">${a.n < MIN_N ? `يظهر الرسم من ${MIN_N} طلاب فأكثر.` : 'درجات الطلاب متساوية، فلا يمكن حساب التمييز.'}</div>`)}
-    ${print ? parts.map((p, i) => figure(`صعوبة الأسئلة${parts.length > 1 ? ` (${p[0].number}–${p[p.length - 1].number})` : ''}`, i ? '' : sub, difficultyBars(p), legend)).join('')
-      : figure('صعوبة الأسئلة', sub, `<div class="oa-two">${parts.map(difficultyBars).join('')}</div>`, legend, 'oa-wide')}
+    ${dist}
+    ${both}
+    ${figure('صعوبة الأسئلة', sub, `<div class="oa-two">${parts.map(difficultyBars).join('')}</div>`, legend, 'oa-wide')}
   </div>`;
 }
 
@@ -140,11 +144,11 @@ const GLOSSARY = [
   ['الثبات (KR-20)', 'مدى اتساق أسئلة الاختبار، وأعلى قيمة له 1 (<bdi dir="ltr">Kuder & Richardson, 1937</bdi>). نعرض 0.70 فأكثر مقبولًا للاختبار الصفي و0.80 فأكثر مرتفعًا. ينخفض في الاختبار القصير وحين تتقارب مستويات الطلاب. لا يدل وحده على صدق الاختبار.'],
   ['الخطأ المعياري للقياس (SEM)', 'هامش الخطأ التقريبي حول درجة الطالب. الفرق الصغير بين درجتين ضمن هذا الهامش قد لا يعني فرقًا حقيقيًا.'],
 ];
-const glossary = () => `<dl class="oa-gloss">${GLOSSARY.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+const glossary = () => `<dl class="oa-gloss" data-split>${GLOSSARY.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
   <p class="small muted">تُجمع النماذج كلها على السؤال الأصلي وبدائله الأصلية. الفارغ والمزدوج يُحسبان خطأ كما في الرصد. عدد الطلاب أقل من ${MIN_N}: لا يُحسب التمييز والثبات. من ${MIN_N} إلى ${STABLE_N - 1}: تقدير أولي. (هذان الحدّان عمليان.) والمؤشرات تساعد حكم المعلم ولا تحل محله.</p>
   <p class="small muted" dir="ltr">Kelley (1939), J. Educational Psychology 30(1), 17–24 · Kuder & Richardson (1937), Psychometrika 2(3), 151–160 · Ebel & Frisbie (1991), Essentials of Educational Measurement · Haladyna & Downing (1993), Educational and Psychological Measurement 53(4), 999–1010</p>`.replace(/ & /g, ' &amp; ');
 
-const objectives = (a, esc) => `<div class="oa-obj">${a.objectives.map(o => `<div class="oa-objrow"><div><b>${LTR(esc(o.code))}</b><span class="small muted">${Q(o.items)}</span></div>
+const objectives = (a, esc) => `<div class="oa-obj" data-split>${a.objectives.map(o => `<div class="oa-objrow"><div><b>${LTR(esc(o.code))}</b><span class="small muted">${Q(o.items)}</span></div>
     <div class="oa-objbar">${bar(o.mastery, o.mastery < 0.5)}<b>${pc(o.mastery)}</b></div><div>${o.label}${o.few ? `<span class="small muted">${o.items.length === 1 ? 'سؤال واحد' : 'سؤالان'}: مؤشر مبدئي</span>` : ''}</div></div>`).join('')}</div>
   <p class="small muted">متوسط نسبة الإجابة الصحيحة في أسئلة الهدف. 80% فأكثر متقن، ومن 50% إلى أقل من 80% إتقان جزئي، وأقل من 50% يحتاج إلى إعادة تدريس (حدود عملية). لا يُحكم على الهدف من سؤال أو سؤالين.</p>`;
 
@@ -185,7 +189,7 @@ export function analysisHtml(a, { esc, exam, label, section }) {
 export function reportHtml(a, { esc, exam, label, section, lowList }) {
   const h = exam.header || {}, lab = m => esc(label(m));
   const pages = [`<div class="omr-keypage oa-report"><h2>${esc(exam.title)} — التحليل التربوي للأسئلة${section ? ` — الشعبة ${esc(section)}` : ''}</h2>
-    <p>${[h.school, h.subject, h.grade].filter(Boolean).map(esc).join(' · ')}${[h.school, h.subject, h.grade].some(Boolean) ? ' · ' : ''}عدد الطلاب ${a.n} · عدد الأسئلة ${a.k} · تاريخ التقرير ${esc(new Date().toLocaleDateString('ar-SA-u-nu-latn'))}</p>
+    <p>${[h.school, h.subject, h.grade].filter(Boolean).map(esc).join(' · ')}${[h.school, h.subject, h.grade].some(Boolean) ? ' · ' : ''}عدد الطلاب ${a.n} · عدد الأسئلة ${a.k} · تاريخ التقرير ${esc(new Date().toLocaleDateString('ar-SA-u-ca-gregory-nu-latn'))}</p>
     ${warnings(a)}${tiles(a)}
     ${summary(a)}${figures(a, exam, true)}
     ${a.objectives.length ? `<h3>الإتقان حسب الهدف</h3>${objectives(a, esc)}` : ''}
@@ -195,7 +199,7 @@ export function reportHtml(a, { esc, exam, label, section, lowList }) {
       <td class="oa-r oa-popt">${x.options.map(o => `<div>${o.correct ? `<b>${LETTERS[o.index]} ${pc(o.share)} ✓</b>` : `${LETTERS[o.index]} ${pc(o.share)}${o.attractsUpper ? ' ▲' : ''}`}</div>`).join('')}</td><td>${x.blank} / ${x.double}</td>
       <td class="oa-r"><b>${VERDICT_MARK[x.verdict]} ${x.verdictLabel}</b><div class="oa-s">${x.reasons.join('؛ ')}.</div><div class="oa-s">${x.teach.join(' ')}</div></td></tr>`).join('')}</tbody></table>
     <p class="oa-s">▲ بجانب البديل: اختاره الأعلى أداءً أكثر من الأدنى.</p>
-    <div class="oa-method"><h3>شرح المؤشرات وطريقة الحساب</h3>${glossary()}</div></div>`];
+    <h3>شرح المؤشرات وطريقة الحساب</h3>${glossary()}</div>`];
   if (lowList) pages.push(`<div class="omr-keypage oa-lowpage"><h2>${esc(exam.title)} — الطلاب الحاصلون على أقل من 30%${section ? ` — الشعبة ${esc(section)}` : ''}</h2><p>${basisText(exam)}</p>
     ${lowList.length ? `<table><thead><tr><th>م</th><th>الطالب</th><th>الشعبة</th><th>الدرجة</th><th>من</th><th>النسبة</th></tr></thead><tbody>${lowList.map(({ r, s }, i) => `<tr><td>${i + 1}</td><td class="oa-r">${esc(r.name)}</td><td>${esc(r.section || '')}</td><td>${mk(s.got)}</td><td>${mk(s.max)}</td><td>${pctText(s.pct)}</td></tr>`).join('')}</tbody></table>` : '<p>لا يوجد طلاب أقل من 30%.</p>'}</div>`);
   return pages;

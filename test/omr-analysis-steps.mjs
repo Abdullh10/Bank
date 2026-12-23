@@ -90,19 +90,27 @@ export async function analysisSteps({ browser, prepare, login, q, ok, T, BASE, O
     }
     // الطباعة
     await p.evaluate(() => { window.__printed = 0; window.print = () => { window.__printed++; }; });
+    let layout; const fits = rows => layout.pages > 1 && layout.rows === rows && layout.max <= 270 && layout.heads && !layout.orphan;
     const print = async (sel, name) => {
       await p.evaluate(() => { window.__printed = 0; }); await p.click(sel); await p.waitForFunction(() => window.__printed === 1, null, { timeout: 15000 });
       const text = clean(await p.locator('.omr-print').evaluate(x => x.textContent));
+      layout = await p.locator('.omr-print').evaluate(b => { // الصفحات كما ستُطبع: لا صفحة أطول من الورقة، ورأس لكل جدول
+        b.classList.add('omr-measure'); b.style.width = '186mm';
+        const pg = [...b.querySelectorAll('.omr-page')], r = { pages: pg.length, rows: b.querySelectorAll('tbody tr').length, max: Math.round(Math.max(...pg.map(x => x.getBoundingClientRect().height)) * 25.4 / 96),
+          heads: [...b.querySelectorAll('table')].every(t => t.tHead && t.tBodies[0].rows.length), orphan: pg.some(x => /^H[2-4]$/.test(x.querySelector('.omr-doc > *').lastElementChild.tagName)) };
+        b.classList.remove('omr-measure'); b.style.width = ''; return r; });
       await p.pdf({ path: path.join(OUT, name), preferCSSPageSize: true, printBackground: false });
       await p.evaluate(() => window.dispatchEvent(new Event('afterprint')));
       return text;
     };
     let t = await print('#oa-print', 'report.pdf');
     ok('print: report has charts data and no student names', /التحليل التربوي للأسئلة/.test(t) && !first.some((f, i) => t.includes(`${f} ${last[i >> 3]}`)) && !/القحطاني|الحربي|الدوسري|العتيبي/.test(t));
+    ok('print: report split into whole pages (no cut rows or charts)', fits(K), JSON.stringify(layout));
     await p.check('#oa-names'); t = await print('#oa-print', 'report-names.pdf');
     ok('print: names only when requested', /الطلاب الحاصلون على أقل من 30%/.test(t) && /القحطاني/.test(t));
     t = await print('#omr-print-res', 'grades.pdf');
     ok('print: grade sheet marks low students', (t.match(/▼ أقل من 30%/g) || []).length === n1);
+    ok('print: grade sheet split into whole pages, header repeated', fits(N), JSON.stringify(layout));
     await ctx.close();
 
     for (const [name, opts] of [['a-mobile', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }], ['a-mobile-dark', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2, colorScheme: 'dark' }]]) {
