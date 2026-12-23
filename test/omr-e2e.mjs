@@ -135,6 +135,12 @@ const PHOTO = `async ({ svgIndex, fill, rot = 6, shade = '#3a3a3a', w = 960, h =
   if (gray) { const d = y.getImageData(0, 0, w, h).data, g = new Array(w * h); for (let i = 0; i < w * h; i++) g[i] = (d[i * 4] * 77 + d[i * 4 + 1] * 150 + d[i * 4 + 2] * 29) >> 8; out.gray = g; }
   return out;
 }`;
+// تسجيل أصوات المسح: كل صوت يبدأ (ضجيج = غالق الكاميرا، نغمة = تنبيه) دون الاعتماد على سماعة
+const SOUND_SPY = () => {
+  window.__snd = [];
+  for (const [C, k] of [[AudioBufferSourceNode, 'noise'], [OscillatorNode, 'tone']]) { const s = C.prototype.start; C.prototype.start = function (...a) { window.__snd.push(k); return s.apply(this, a); }; }
+};
+const sounds = async p => { const x = await p.evaluate(() => window.__snd.splice(0)); return { shutter: x.filter(k => k === 'noise').length / 2, alert: x.filter(k => k === 'tone').length / 2 }; };
 const jpegBuf = d => Buffer.from(d.split(',')[1], 'base64');
 async function upload(page, jpeg, name, expect) {
   const before = await page.locator('.omr-last').innerText().catch(() => '');
@@ -149,6 +155,7 @@ async function upload(page, jpeg, name, expect) {
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 1200, height: 950 }, locale: 'ar' });
 await prepare(ctx);
+await ctx.addInitScript(SOUND_SPY);
 const page = await ctx.newPage();
 await login(page);
 await page.goto(BASE + '#/exam'); await page.waitForSelector('#x-build', { timeout: 20000 });
@@ -260,10 +267,16 @@ ok('unified half photo read: username digits, model, answers', rh.ok && rh.layou
 await page.goto(BASE + `#/omr/${examId}/scan`); await page.waitForSelector('.omr-upload input', { timeout: 15000, state: 'attached' });
 let r = await upload(page, p1.jpeg, 's1', /اعتُمدت: 10 من 10/);
 ok('student 1 auto-accepted 10/10', r.ok, r.t.split('\n')[0]);
+await page.waitForFunction(() => /انتهت/.test(document.querySelector('.omr-batch')?.innerText || ''));
+let snd = await sounds(page);
+ok('upload accepted: one shutter sound', snd.shutter === 1 && snd.alert === 0, JSON.stringify(snd));
 r = await upload(page, p2.jpeg, 's2', /اعتُمدت: 7 من 10/);
 ok('student 2 auto-accepted 7/10 (other model key)', r.ok, r.t.split('\n')[0]);
 r = await upload(page, p1.jpeg, 's1-again', /سبق تصحيح/);
 ok('same sheet again = duplicate', r.ok, r.t.split('\n')[0]);
+await page.waitForFunction(() => /مكررة/.test(document.querySelector('.omr-batch')?.innerText || '') && /انتهت/.test(document.querySelector('.omr-batch').innerText));
+snd = await sounds(page);
+ok('duplicate upload: alert sound, different from the shutter', snd.alert === 1, JSON.stringify(snd));
 // ورقة أخرى للطالبة نفسها بقراءة مختلفة: تُعرض الدرجتان ويختار المعلم فورًا (هنا: الاحتفاظ بالسابقة)
 r = await upload(page, p1b.jpeg, 's1-different', /للمراجعة/);
 const cmp = (await page.locator('.omr-last .omr-cmp').innerText().catch(() => '')).replace(/[\u2066-\u2069]/g, '');
@@ -322,6 +335,7 @@ const W = 960, H = 1280, y4m = path.join(OUT, 'sheet5.y4m');
 const camBrowser = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', `--use-file-for-fake-video-capture=${y4m}`] });
 const camCtx = await camBrowser.newContext({ viewport: { width: 420, height: 900 }, locale: 'ar', permissions: ['camera'] });
 await prepare(camCtx);
+await camCtx.addInitScript(SOUND_SPY);
 const cam = await camCtx.newPage();
 await login(cam);
 await cam.goto(BASE + `#/omr/${examId}/scan`); await cam.waitForSelector('[data-mode="auto"]', { timeout: 15000 });
@@ -332,6 +346,34 @@ await cam.screenshot({ path: path.join(OUT, '5-camera-continuous.png') });
 ok('continuous camera scan auto-accepted', camOk, (await cam.locator('.omr-last').innerText().catch(() => '')).split('\n')[0]);
 await new Promise(res => setTimeout(res, 2500)); // الورقة نفسها تبقى أمام الكاميرا: لا إرسال ثانٍ
 ok('same sheet held in front of camera not resubmitted', (await q(`select count(*)::int n from omr_scans where exam_id = $1 and student_id = $2`, [examId, S[4]]))[0].n === 1);
+snd = await sounds(cam);
+ok('camera: exactly one shutter for the sheet, none while it stays in view', snd.shutter === 1 && snd.alert === 0, JSON.stringify(snd));
+// كتم الصوت: يُحفظ في الجهاز، ولا صوت بعده
+const sb = cam.locator('.omr-sound');
+ok('sound toggle on by default', await sb.getAttribute('aria-pressed') === 'true');
+await cam.locator('.omr-controls').scrollIntoViewIfNeeded(); await cam.screenshot({ path: path.join(OUT, '5b-sound-toggle.png') });
+await sb.click();
+ok('sound toggle mutes', await sb.getAttribute('aria-pressed') === 'false');
+await cam.reload(); await cam.waitForSelector('.omr-sound', { timeout: 15000 });
+await cam.waitForFunction(() => document.querySelector('.omr-video')?.videoWidth > 0, null, { timeout: 15000 });
+ok('mute remembered after reload', await cam.locator('.omr-sound').getAttribute('aria-pressed') === 'false');
+await cam.click('.omr-shot'); await cam.waitForFunction(() => /سبق تصحيح/.test(document.querySelector('.omr-last')?.innerText || ''), null, { timeout: 20000 });
+snd = await sounds(cam);
+ok('muted: scanning works silently', snd.shutter === 0 && snd.alert === 0, JSON.stringify(snd));
+await cam.click('.omr-sound');
+snd = await sounds(cam);
+ok('turning sound on plays a sample', snd.shutter === 1, JSON.stringify(snd));
+await cam.click('.omr-shot'); await cam.waitForFunction(() => window.__snd.filter(k => k === 'tone').length === 2, null, { timeout: 20000 }).catch(() => {});
+snd = await sounds(cam);
+ok('single capture of a graded sheet: shutter then alert', snd.shutter === 1 && snd.alert === 1, JSON.stringify(snd));
+// مغادرة تبويب المسح توقف الكاميرا، وتعطل الصوت لا يعطل المسح
+await cam.evaluate(() => { window.__v = document.querySelector('.omr-video').srcObject; });
+await cam.goto(BASE + `#/omr/${examId}/results`); await cam.waitForSelector('#omr-xlsx', { timeout: 15000 });
+ok('leaving the scan tab stops the camera', await cam.evaluate(() => window.__v.getTracks().every(t => t.readyState === 'ended')));
+await cam.evaluate(() => { window.AudioContext = function () { throw new Error('no audio'); }; });
+await cam.goto(BASE + `#/omr/${examId}/scan`); await cam.waitForFunction(() => document.querySelector('.omr-video')?.videoWidth > 0, null, { timeout: 15000 });
+await cam.click('.omr-shot');
+ok('audio failure does not break scanning', await cam.waitForFunction(() => /سبق تصحيح/.test(document.querySelector('.omr-last')?.innerText || ''), null, { timeout: 20000 }).then(() => true).catch(() => false));
 await camBrowser.close();
 
 // ---------- المراجعة البشرية ----------
@@ -424,6 +466,53 @@ console.log(db.map(x => `${x.n}: ${x.s} (${x.method})`).join(' | '));
     await mp.screenshot({ path: path.join(OUT, 'm-viewer.png') });
   }
   ok('phone (390px): OMR pages fit the screen', !bad.length, bad.join(' | '));
+  await mctx.close();
+}
+
+// ---------- حذف جميع النتائج وإعادة التصحيح ----------
+{
+  const total = async () => (await q(`select (select count(*)::int from omr_results where exam_id = $1) r, (select count(*)::int from omr_scans where exam_id = $1) s, (select count(*)::int from omr_sheets where exam_id = $1 and status = 'issued') sh`, [examId]))[0];
+  const mctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'ar' });
+  await prepare(mctx); const mp = await mctx.newPage(); await login(mp);
+  const openResults = async () => { await mp.goto(BASE + '#/omr'); await mp.waitForSelector('.omr-list'); await mp.goto(BASE + `#/omr/${examId}/results`); await mp.waitForSelector('#omr-xlsx', { timeout: 15000 }); };
+  // قراءة محفوظة على الجهاز لم تُرسل: لا يجوز أن تعيد درجة قديمة بعد الحذف
+  await mp.goto(BASE + `#/omr/${examId}/scan`); await mp.waitForSelector('.omr-upload input', { timeout: 15000, state: 'attached' });
+  await mctx.setOffline(true);
+  r = await upload(mp, p2.jpeg, 'stale', /حُفظت على الجهاز/);
+  ok('clear: stale reading waits on the device', r.ok);
+  await mctx.route('**/mock/rpc/omr_submit_scan', x => x.abort()); // يبقى الإرسال متعذرًا حتى يُفتح الحوار
+  await mctx.setOffline(false);
+  await openResults();
+  const before = await total();
+  await mp.click('#omr-clear'); await mp.waitForSelector('#omr-clear-w');
+  const txt = (await mp.locator('dialog[open]').innerText()).replace(/[\u2066-\u2069]/g, '');
+  ok('clear dialog: counts, irreversible, export offered, pending readings', /الدرجات المرصودة: 5/.test(txt) && /لا يمكن التراجع/.test(txt) && /لم تُرسل بعد: 1/.test(txt) && await mp.locator('#omr-clear-x').count() === 1, txt.replace(/\n+/g, ' ').slice(0, 260));
+  ok('clear dialog fits the phone', await mp.evaluate(() => { const d = document.querySelector('dialog[open]'), b = d.getBoundingClientRect(); return b.right <= innerWidth + 1 && b.left >= -1 && d.scrollWidth <= d.clientWidth + 1; }));
+  await mp.screenshot({ path: path.join(OUT, 'm-clear-dialog.png') });
+  await mp.fill('#omr-clear-w', 'نعم');
+  ok('clear: button disabled until حذف is typed', await mp.locator('#omr-clear-go').isDisabled());
+  // قاعدة لم تُحدَّث بعد: رسالة واضحة ولا يُحذف شيء، والقراءة المحفوظة باقية
+  await mctx.route('**/mock/rpc/omr_clear_results', x => x.fulfill({ contentType: 'application/json', body: JSON.stringify({ error: { code: 'PGRST202', message: 'Could not find the function public.omr_clear_results(p_confirm, p_exam) in the schema cache' } }) }));
+  await mp.fill('#omr-clear-w', 'حذف'); await mp.click('#omr-clear-go');
+  await mp.waitForSelector('.toast.error');
+  ok('clear: missing DB function explained, nothing deleted', /omr-2026-12-23\.sql/.test(await mp.locator('.toast.error').first().innerText()) && JSON.stringify(await total()) === JSON.stringify(before));
+  await mctx.unroute('**/mock/rpc/omr_clear_results');
+  await mp.click('#omr-clear-go');
+  await mp.waitForSelector('.omr-upload input', { timeout: 15000, state: 'attached' });
+  const after = await total();
+  ok('clear: all results and scans deleted, sheets kept, scanner opened', before.r > 0 && after.r === 0 && after.s === 0 && after.sh === before.sh, JSON.stringify([before, after]));
+  await mctx.unroute('**/mock/rpc/omr_submit_scan');
+  await mp.evaluate(() => window.dispatchEvent(new Event('online'))); await mp.waitForTimeout(1200);
+  ok('clear: stale device reading not resurrected', (await total()).s === 0);
+  await openResults();
+  ok('clear: button hidden when nothing to delete', await mp.locator('#omr-clear').count() === 0);
+  await mp.goto(BASE + `#/omr/${examId}/scan`); await mp.waitForSelector('.omr-upload input', { timeout: 15000, state: 'attached' });
+  r = await upload(mp, p1.jpeg, 'again', /اعتُمدت: 10 من 10/);
+  ok('clear: printed sheet graded again from scratch', r.ok && (await total()).r === 1, r.t.split('\n')[0]);
+  await q(`update omr_exams set status = 'closed' where id = $1`, [examId]);
+  await openResults(); await mp.click('#omr-clear'); await mp.waitForSelector('.toast.error');
+  ok('clear: closed exam asks to reopen first', await mp.locator('dialog[open]').count() === 0 && /أعد فتحه/.test(await mp.locator('.toast.error').last().innerText()) && (await total()).r === 1);
+  await q(`update omr_exams set status = 'open' where id = $1`, [examId]);
   await mctx.close();
 }
 

@@ -1805,6 +1805,9 @@ table.cmp td small { font-weight: 500; color: var(--ink-2); font-size: .8rem; }
 .omr-controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: center; }
 .omr-controls .omr-shot { min-height: 48px; padding-inline: 1.6rem; font-size: 1.05rem; }
 .omr-torch.on { background: var(--warn-soft); }
+.omr-sound { display: inline-flex; align-items: center; gap: .35rem; color: var(--muted); }
+.omr-sound.on { color: var(--brand-2); }
+.omr-clear-list { margin: .5rem 0 .8rem; padding-inline-start: 1.2rem; }
 .omr-counters { display: flex; flex-wrap: wrap; gap: .35rem; justify-content: center; }
 .omr-ans, .omr-edit { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .5rem; }
 .omr-ans span, .omr-edit label { display: inline-flex; align-items: center; gap: .25rem; padding: .1rem .4rem; border: 1px solid var(--line); border-radius: 6px; font-size: .85rem; background: var(--surface); margin: 0; }

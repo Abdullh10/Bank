@@ -345,6 +345,13 @@ export async function supaApi(path, { method = 'GET', body = {} } = {}) {
   if (p === '/omr/sheet') return rpc('omr_result_sheet', { p_result: Number(f.id) });
   if (p === '/omr/reopen') { await rpc('omr_reopen_result', { p_result: Number(body.id) }); return { ok: true }; }
   if (p === '/omr/void-result') { await rpc('omr_void_result', { p_result: Number(body.id), p_reason: body.reason }); return { ok: true }; }
+  if (p === '/omr/clear-results') {
+    try { return await rpc('omr_clear_results', { p_exam: Number(body.exam), p_confirm: body.confirm || null }); }
+    catch (e) {
+      if (/Could not find the function|does not exist/i.test(e.message)) throw Object.assign(new Error('حذف جميع النتائج يتطلب تحديث قاعدة البيانات: نفّذ الملف omr-2026-12-23.sql ثم أعد المحاولة. لم يُحذف شيء.'), { status: 400 });
+      throw e;
+    }
+  }
   if (p === '/omr/essay') { await rpc('omr_set_essay', { p_result: Number(body.id), p_score: body.score }); return { ok: true }; }
   if (p === '/omr/status') { await rpc('omr_set_status', { p_exam: Number(body.exam), p_status: body.status }); return { ok: true }; }
   if (p === '/omr/delete') { await rpc('omr_delete_exam', body.confirm ? { p_exam: Number(body.exam), p_confirm: body.confirm } : { p_exam: Number(body.exam) }); return { ok: true }; }

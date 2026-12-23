@@ -230,6 +230,48 @@ const fix2 = keyB.slice(); fix2[3] = 0;
 const rr2 = await call(T, 'omr_resolve_scan', { p_scan: keep.id, p_action: 'approve', p: { answers: fix2, replace: true, note: 'تصحيح المعلم' } });
 ok('teacher correction replaces grade, image kept', Number(rr2.score) === 8 && (await call(T, 'omr_result_sheet', { p_result: rr2.resultId })).crop === crop
   && (await q1(`select status from omr_results where id = $1`, [dres]))[0].status === 'void');
+// ---------- حذف جميع النتائج لإعادة التصحيح ----------
+const clear = (uid, exam = examId, confirm = 'حذف') => call(uid, 'omr_clear_results', { p_exam: exam, p_confirm: confirm });
+const counts = async id => (await q1(`select (select count(*)::int from omr_results where exam_id = $1) results, (select count(*)::int from omr_scans where exam_id = $1) scans,
+  (select count(*)::int from omr_result_items i join omr_results r on r.id = i.result_id where r.exam_id = $1) items, (select count(*)::int from omr_model_items where exam_id = $1) key,
+  (select count(*)::int from omr_exam_models where exam_id = $1) models, (select string_agg(id || token || status, ',' order by id) from omr_sheets where exam_id = $1) sheets`, [id]))[0];
+// اختبار ثانٍ للمعلم نفسه: لا يُمس
+const exam2 = await call(T, 'omr_save_exam', { p: { title: 'اختبار آخر لا يُمس', mcqMark: 1, models: [models[0]] }, p_course: 1 });
+await call(T, 'omr_submit_scan', { p: { id: uuid(), exam: exam2, code: r3.code, model: 1, answers: keyA, reasons: [] } });
+const otherBefore = await counts(exam2);
+const essayRes = (await q1(`select id from omr_results where exam_id = $1 and status = 'final' order by id limit 1`, [examId]))[0].id;
+await call(T, 'omr_set_essay', { p_result: essayRes, p_score: 4 });
+const c0 = await counts(examId);
+ok('clear: other teacher refused', await fails(() => clear(T2), /لمعلم آخر/));
+ok('clear: student refused', await fails(() => clear(S[0])));
+ok('clear: anonymous (no user) refused', await fails(() => clear('')));
+ok('clear: needs typed confirmation', await fails(() => clear(T, examId, ''), /حذف/) && await fails(() => clear(T, examId, null), /حذف/) && await fails(() => clear(T, examId, 'نعم'), /حذف/));
+await call(T, 'omr_set_status', { p_exam: examId, p_status: 'closed' });
+ok('clear: closed exam refused', await fails(() => clear(T), /مغلق/));
+await call(T, 'omr_set_status', { p_exam: examId, p_status: 'open' });
+ok('clear: refusals changed nothing', isDeepStrictEqual(await counts(examId), c0));
+// مسح لم يكتمل رصده بعد في جهاز آخر: الحذف ينتظره ثم يحذفه معه (لا تبقى درجة نصفها محذوف)
+const busyC = await pool.connect(), lateId = uuid();
+await busyC.query('begin'); await busyC.query('set local role authenticated'); await busyC.query(`select set_config('request.jwt.claim.sub', $1, true)`, [T]);
+await busyC.query('select public.omr_submit_scan($1::jsonb)', [JSON.stringify({ id: lateId, exam: examId, sheet: r1.sheet.token, answers: keyA.map(() => 0), reasons: ['quality'] })]);
+let cleared = false; const clearing = clear(T).then(x => { cleared = true; return x; });
+await new Promise(r => setTimeout(r, 400));
+const waited = !cleared;
+await busyC.query('commit'); busyC.release();
+const cl = await clearing, c1 = await counts(examId);
+ok('clear waits for a scan in progress and removes it too', waited && (await q1(`select count(*)::int n from omr_scans where id = $1`, [lateId]))[0].n === 0);
+ok('clear: all results, items, scans gone; returns counts', c1.results === 0 && c1.scans === 0 && c1.items === 0 && cl.results + cl.void === c0.results && cl.scans === c0.scans + 1 && cl.essays === 1, JSON.stringify(cl));
+ok('clear: exam, key, models and issued sheets (tokens) unchanged', c1.key === c0.key && c1.models === c0.models && c1.sheets === c0.sheets && c0.sheets.length > 0);
+ok('clear: another exam untouched', isDeepStrictEqual(await counts(exam2), otherBefore) && otherBefore.results === 1);
+ok('clear: logged with counts and user', (await q1(`select before_json b, user_id u from revisions where entity = 'omr_exam' and entity_id = $1 and action = 'clear_results'`, [examId])).some(r => r.u === T && r.b.scans === cl.scans && r.b.results === cl.results));
+ok('clear: roster and results empty', (await call(T, 'omr_results', { p_exam: examId })).results.length === 0 && (await call(T, 'omr_get_exam', { p_id: examId })).results === 0);
+s = await scan({ id: uuid(), sheet: r1.sheet.token, answers: keyA });
+ok('clear: same printed sheet graded afresh', s.status === 'auto_accepted' && Number(s.score) === 10, JSON.stringify(s));
+s = await scan({ id: uuid(), code: r3.code, model: 2, answers: keyB });
+ok('clear: unified sheet graded afresh, no old essay', s.status === 'auto_accepted' && (await q1(`select essay_score from omr_results where id = $1`, [s.resultId]))[0].essay_score === null);
+ok('clear: owner may clear a teacher exam; repeat on empty is harmless', (await clear(OWNER, exam2)).results === 1 && (await clear(OWNER, exam2)).results === 0);
+await call(T, 'omr_delete_exam', { p_exam: exam2 });
+
 ok('delete of open exam with results refused', await fails(() => call(T, 'omr_delete_exam', { p_exam: examId, p_confirm: 'حذف' }), /أغلقه/));
 await call(T, 'omr_set_status', { p_exam: examId, p_status: 'closed' });
 ok('closed exam kept', (await q1(`select count(*)::int n from omr_exams where id = $1`, [examId]))[0].n === 1);

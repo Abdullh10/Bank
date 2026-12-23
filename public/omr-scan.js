@@ -6,6 +6,8 @@ import { countPages, pages, quadrants, imageOf } from './omr-pdf.js';
 import { LETTERS, parseQr } from './omr-template.js';
 import { decodeQr } from './omr-qr.js';
 import * as queue from './omr-queue.js';
+import { line } from './icons.js';
+import { soundOn, setSound, unlockSound, releaseSound, playSound } from './omr-sound.js';
 
 export const REASONS = {
   quality: 'جودة الصورة ضعيفة', blur: 'الصورة غير واضحة', glare: 'انعكاس ضوء أو ظل على الإجابات', dark: 'الإضاءة ضعيفة',
@@ -64,6 +66,7 @@ export async function mountScanner(root, { api, esc, toast, state, exam }) {
         </div>
         <button type="button" class="primary omr-shot">التقاط وتصحيح</button>
         <button type="button" class="omr-torch" hidden>الإضاءة</button>
+        <button type="button" class="omr-sound" aria-pressed="true"></button>
         <label class="btn omr-upload">رفع صور أو PDF<input type="file" accept="image/*,application/pdf,.pdf" multiple hidden></label>
       </div>
       <p class="small muted omr-upload-help">لتصحيح شعبة كاملة مرة واحدة: صوّر أوراق الطلاب كلها في ملف PDF واحد (ورقة في كل صفحة، أو أربع أوراق ربعية في الصفحة) وارفعه هنا؛ تُقرأ الصفحات وتُرصد الدرجات تباعًا.</p>
@@ -82,6 +85,21 @@ export async function mountScanner(root, { api, esc, toast, state, exam }) {
       <span class="badge">مكررة ${session.dup}</span> <span class="badge info">بانتظار الإرسال ${session.queued}</span>`;
   };
   counters();
+
+  // ---------- الصوت ----------
+  // أول لمسة في الشاشة تفتح الصوت (شرط Safari)؛ ومحاولة عند الفتح تكفي المتصفحات التي تقبل لمسة سابقة في الصفحة
+  const unlock = () => unlockSound();
+  for (const ev of ['pointerdown', 'click', 'keydown']) root.addEventListener(ev, unlock);
+  const soundBtn = $('.omr-sound');
+  const drawSound = () => {
+    soundBtn.setAttribute('aria-pressed', String(soundOn()));
+    soundBtn.classList.toggle('on', soundOn());
+    soundBtn.innerHTML = `${line(soundOn() ? 'sound' : 'mute', 18)}صوت الالتقاط`;
+    soundBtn.title = soundOn() ? 'الصوت يعمل: اضغط للكتم' : 'الصوت مكتوم: اضغط للتشغيل';
+  };
+  soundBtn.onclick = () => { setSound(!soundOn()); drawSound(); if (soundOn()) { unlockSound(); playSound('shutter'); } };
+  drawSound();
+  unlock();
 
   // ---------- الكاميرا ----------
   async function startCamera() {
@@ -246,7 +264,10 @@ export async function mountScanner(root, { api, esc, toast, state, exam }) {
     $('.omr-log').innerHTML = session.log.slice(0, 12).map(s => `<div class="small muted">${esc(s)}</div>`).join('');
     counters();
   }
-  async function submit(res) {
+  // صوت الغالق فور قراءة الورقة (يمكن رفعها)، ثم نغمة تنبيه إن تبيّن أنها للمراجعة أو مكررة أو لم تُرسل.
+  // quiet: رفع الملفات (صوت واحد في نهاية الملف لا صوت لكل ورقة)
+  async function submit(res, { quiet = false } = {}) {
+    if (!quiet) playSound('shutter');
     let out;
     try { out = await send(res.payload); record(out, res); }
     catch (e) {
@@ -256,6 +277,7 @@ export async function mountScanner(root, { api, esc, toast, state, exam }) {
       } else out = { status: 'error', error: e.message };
     }
     navigator.vibrate?.(out.status === 'auto_accepted' ? 60 : [60, 80, 60]);
+    if (!quiet && out.status !== 'auto_accepted' && out.status !== 'queued') playSound('alert');
     showResult(res, out);
     return out;
   }
@@ -384,12 +406,13 @@ export async function mountScanner(root, { api, esc, toast, state, exam }) {
         for (const f of got.found) {
           const res = await processImage(f.img, f.canvas, { pre: f.r });
           if (res.error) { failed++; rows.push({ where, html: `<span class="badge bad">${esc(ENGINE_ERRORS[res.error] || 'تعذرت القراءة')}</span>` }); continue; }
-          const out = await submit(res);
+          const out = await submit(res, { quiet: true });
           sheets++;
           rows.push({ where, name: res.who.student?.name || out.name || 'غير محدد', html: STATUS(out) });
         }
       }
       const acc = rows.filter(r => /badge ok/.test(r.html)).length, rev = rows.filter(r => /badge warn/.test(r.html)).length;
+      if (!stopped) playSound(sheets && rows.every(r => /badge (ok|info)/.test(r.html)) ? 'shutter' : 'alert');
       draw(`انتهت القراءة — الصفحات: ${total} · الأوراق: ${sheets} · اعتُمدت: ${acc} · للمراجعة: ${rev}${failed ? ` · لم تُقرأ: ${failed} (أعد تصويرها)` : ''}<br>
         <a href="#/omr/${pkg.id}/results">النتائج وتصدير Excel والطباعة</a>${rev ? ` · <a href="#/omr/${pkg.id}/review">المراجعة</a>` : ''}`);
     } catch (err) { draw(esc(err.message || 'تعذرت قراءة الملف')); toast(err.message || 'تعذرت قراءة الملف', true); } finally { busy = false; }
@@ -398,6 +421,8 @@ export async function mountScanner(root, { api, esc, toast, state, exam }) {
   active = {
     stop() {
       stopped = true; clearInterval(timer); clearInterval(flushTimer); window.removeEventListener('online', onOnline);
+      for (const ev of ['pointerdown', 'click', 'keydown']) root.removeEventListener(ev, unlock);
+      releaseSound();
       stream?.getTracks().forEach(t => t.stop());
     },
   };
