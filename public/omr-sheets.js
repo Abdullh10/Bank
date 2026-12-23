@@ -1,5 +1,6 @@
 // رسم أوراق الإجابة بصيغة SVG بوحدة المليمتر بالأبيض والأسود: ورقة A4 (القالب v2) أو ربع صفحة (v3، أربعة طلاب في الصفحة).
 // الهندسة كلها من omr-template.js (المرجع نفسه الذي يقرأ به المحرك).
+import { renderMath } from './math.js';
 import { A4_V2, HALF, QUARTER, QUARTER_U, encodeStrip, LETTERS, USER_PREFIX, usernameOf, qrText } from './omr-template.js';
 import { qrPath } from './omr-qr.js';
 
@@ -188,7 +189,7 @@ const isWebKitPrint = () => {
  * mode: 'sheet' ورقة A4 لكل صفحة | 'half' ورقتان A4 مصغّرتان (A5) في كل صفحة مع خط القص | 'quad' أربع أوراق ربع صفحة في كل صفحة مع خطوط القص
  *       | 'doc' مستند نصي متدفق (قوائم ومفاتيح)
  */
-export async function printPages(items, { mode = 'doc' } = {}) {
+export async function printPages(items, { mode = 'doc', title = '' } = {}) {
   document.querySelector('.omr-print')?.remove();
   document.getElementById('omr-page-rule')?.remove();
   let pages;
@@ -218,8 +219,17 @@ export async function printPages(items, { mode = 'doc' } = {}) {
   document.head.append(rule);
   document.body.append(box);
   document.body.classList.add('omr-printing');
+  if (mode === 'doc') {
+    // الصيغ الرياضية تُرسم قبل فتح نافذة الطباعة (وإن تعذر تحميلها طُبع نصها)، ثم إطاران ليكتمل ضبط اتجاه الأرقام
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    await Promise.race([renderMath(box).catch(() => {}), wait(4000)]);
+    await Promise.race([new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))), wait(200)]);
+  }
   if (document.fonts?.ready) await document.fonts.ready.catch(() => {});
-  const done = () => { document.body.classList.remove('omr-printing'); box.remove(); rule.remove(); window.removeEventListener('afterprint', done); };
+  // اسم ملف PDF المقترح
+  const old = document.title;
+  if (title) document.title = title;
+  const done = () => { if (title) document.title = old; document.body.classList.remove('omr-printing'); box.remove(); rule.remove(); window.removeEventListener('afterprint', done); };
   window.addEventListener('afterprint', done);
   window.print();
 }

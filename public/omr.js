@@ -1,6 +1,6 @@
 // التصحيح الآلي للاختبارات الورقية (OMR): الاختبارات المحفوظة، وأوراق الإجابة، والمسح، والمراجعة البشرية، والنتائج وتحليل الأسئلة.
 // يعمل على قاعدة Supabase فقط (مثل حسابات الطلاب). الصلاحيات تفرضها دوال omr_* في قاعدة البيانات.
-import { icon } from './icons.js';
+import { icon, line } from './icons.js';
 import { LETTERS, TEMPLATE, usernameOf } from './omr-template.js';
 import { sheetSvg, codesListHtml, printPages, quarterFits } from './omr-sheets.js';
 import { loadQrGenerator } from './omr-qr.js';
@@ -8,6 +8,8 @@ import { mountScanner, stopScanner, REASONS, answerText, sheetNotes } from './om
 import { mountPapers, paperSnapshot, examFromSnapshot, optsFromSnapshot } from './exam.js';
 import { loadXlsx } from './staff.js';
 import * as queue from './omr-queue.js';
+import { analyzeExam, studentPct, pctText } from './omr-analysis.js';
+import { analysisHtml, reportHtml, analysisSheets, lowStudents, basisText } from './omr-analysis-view.js';
 
 const ttl = (ic, html, tag = 'h2', size = 30) => `<${tag} class="ttl">${icon(ic, size)}<span>${html}</span></${tag}>`;
 const fmt = n => (n == null || Number.isNaN(Number(n)) ? '—' : Number.isInteger(Number(n)) ? String(Number(n)) : Number(n).toFixed(2).replace(/\.?0+$/, ''));
@@ -335,20 +337,10 @@ async function tabReview(c) {
 }
 
 // ---------- النتائج وتحليل الأسئلة ----------
-export function itemAnalysis(data) {
-  const res = data.results, n = res.length;
-  const sorted = [...res].sort((a, b) => b.score - a.score), k = Math.max(1, Math.round(n * 0.27));
-  const upper = new Set(sorted.slice(0, k).map(r => r.id)), lower = new Set(sorted.slice(-k).map(r => r.id));
-  return data.questions.map(q => {
-    const rows = res.map(r => ({ r, it: r.items.find(x => x[0] === q.id) })).filter(x => x.it);
-    const correct = rows.filter(x => x.it[2]).length;
-    const dist = Array.from({ length: (q.options || []).length }, (_, o) => rows.filter(x => x.it[1] === o).length);
-    const blank = rows.filter(x => x.it[1] == null).length;
-    const pU = rows.filter(x => upper.has(x.r.id)), pL = rows.filter(x => lower.has(x.r.id));
-    const disc = n >= 10 ? pU.filter(x => x.it[2]).length / Math.max(1, pU.length) - pL.filter(x => x.it[2]).length / Math.max(1, pL.length) : null;
-    return { q, n: rows.length, correct, p: rows.length ? correct / rows.length : 0, dist, blank, disc };
-  });
-}
+// شارة الطالب الأقل من 30% (تظهر للمعلم فقط في هذه الصفحة وكشفها وتصديرها)
+const LOW_TEXT = 'أقل من 30%';
+const lowBadge = s => (s.low ? `<span class="badge bad omr-low">${line('flag', 14)}${LOW_TEXT}</span>` : '');
+const pctCell = s => `<span>${pctText(s.pct)}</span> ${lowBadge(s)}`;
 
 async function tabResults(c, pre = null) {
   const { api, esc, exam, body, toast, fail, reload } = c;
@@ -361,39 +353,69 @@ async function tabResults(c, pre = null) {
   const label = i => data.models.find(m => m.index === i)?.label || '?';
   const scores = res.map(r => Number(r.score));
   const mean = scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : 0;
-  const ia = itemAnalysis(data);
+  // التحليل للدرجات المعروضة نفسها (الشعبة المختارة أو الكل)
+  const sp = r => studentPct(r, data.exam), lowCount = () => res.filter(r => sp(r).low).length;
+  const essayMax = Number(exam.essayMax) || 0;
+  const totalText = r => (r.essay == null ? '—' : fmt(Number(r.score) + Number(r.essay)));
   body.innerHTML = `
     <div class="omr-stats">
       <div class="card"><b>${res.length}</b><span>درجة مرصودة</span></div>
       <div class="card"><b>${missing.length}</b><span>لم تُرصد</span></div>
       <div class="card"><b>${fmt(mean)}</b><span>المتوسط من ${fmt(max)}</span></div>
       <div class="card"><b>${scores.length ? fmt(Math.max(...scores)) + ' / ' + fmt(Math.min(...scores)) : '—'}</b><span>الأعلى / الأدنى</span></div>
+      <div class="card"><b id="omr-low-n">${lowCount()}</b><span>طلاب أقل من 30%</span></div>
     </div>
     <section class="card"><div class="actions" style="justify-content:space-between"><h3 style="margin:0">درجات الطلاب${sec ? ` — الشعبة ${esc(sec)}` : ''}</h3>
       <span class="actions">${secs.length > 1 ? `<select id="omr-sec" aria-label="الشعبة"><option value="">كل الشعب</option>${secs.map(x => `<option value="${esc(x)}"${x === sec ? ' selected' : ''}>الشعبة ${esc(x)}</option>`).join('')}</select>` : ''}
+        ${res.length ? '<button type="button" id="omr-low" aria-pressed="false"></button>' : ''}
         <button type="button" id="omr-xlsx">تصدير Excel</button><button type="button" id="omr-print-res">طباعة الدرجات</button>
         ${exam.results || exam.review ? '<button type="button" class="danger" id="omr-clear">حذف جميع النتائج وإعادة التصحيح</button>' : ''}</span></div>
-      ${res.length ? `<table class="list omr-stack"><thead><tr><th>الطالب</th><th>الشعبة</th><th>النموذج</th><th>الاختيار (من ${fmt(max)})</th>${exam.essayMax ? `<th>المقالي (من ${fmt(exam.essayMax)})</th><th>المجموع</th>` : ''}<th>الرصد</th><th>ملاحظات</th><th></th></tr></thead><tbody>
-        ${res.map(r => `<tr><td data-head>${esc(r.name)}</td><td data-label="الشعبة">${esc(r.section || '')}</td><td data-label="النموذج">(${esc(label(r.model))})</td><td data-label="الاختيار من ${fmt(max)}"><span><b>${fmt(r.score)}</b> <span class="small muted">${r.nCorrect}/${exam.items}</span></span></td>
-          ${exam.essayMax ? `<td data-label="المقالي من ${fmt(exam.essayMax)}"><input type="number" class="omr-essay" data-essay="${r.id}" min="0" max="${exam.essayMax}" step="0.25" value="${r.essay ?? ''}" aria-label="درجة المقالي"></td><td data-label="المجموع">${r.essay == null ? '—' : fmt(Number(r.score) + Number(r.essay))}</td>` : ''}
+      ${res.length ? `<p class="small muted">علامة «${LOW_TEXT}»: ${basisText(data.exam)}</p><p class="empty" id="omr-low-none" hidden>لا يوجد طلاب أقل من 30%.</p><div class="table-scroll"><table class="list omr-stack omr-res"><thead><tr><th>الطالب</th><th>الشعبة</th><th>النموذج</th><th>الاختيار (من ${fmt(max)})</th>${exam.essayMax ? `<th>المقالي (من ${fmt(exam.essayMax)})</th><th>المجموع</th>` : ''}<th>النسبة</th><th>الرصد</th><th>ملاحظات</th><th></th></tr></thead><tbody>
+        ${res.map(r => `<tr data-r="${r.id}"><td data-head>${esc(r.name)}</td><td data-label="الشعبة">${esc(r.section || '')}</td><td data-label="النموذج">(${esc(label(r.model))})</td><td data-label="الاختيار من ${fmt(max)}"><span><b>${fmt(r.score)}</b> <span class="small muted">${r.nCorrect}/${exam.items}</span></span></td>
+          ${exam.essayMax ? `<td data-label="المقالي من ${fmt(exam.essayMax)}"><input type="number" class="omr-essay" data-essay="${r.id}" min="0" max="${exam.essayMax}" step="0.25" value="${r.essay ?? ''}" aria-label="درجة المقالي"></td><td data-label="المجموع" data-total>${totalText(r)}</td>` : ''}
+          <td data-label="النسبة"><span data-pct>${pctCell(sp(r))}</span></td>
           <td data-label="الرصد">${r.method === 'auto' ? '<span class="badge ok">آلي</span>' : '<span class="badge info">بعد المراجعة</span>'}</td>
           <td class="small" data-label="ملاحظات"><span>${sheetNotes(r.answers).map(esc).join('<br>') || '<span class="muted">—</span>'}</span></td>
-          <td class="nowrap" data-act><button type="button" class="link small" data-sheet="${r.id}">${r.image ? 'عرض الورقة' : 'الإجابات'}</button><span class="omr-sep"> · </span><button type="button" class="link small" data-voidr="${r.id}">إلغاء</button></td></tr>`).join('')}</tbody></table>` : '<div class="empty">لا توجد درجات مرصودة بعد.</div>'}
+          <td class="nowrap" data-act><button type="button" class="link small" data-sheet="${r.id}">${r.image ? 'عرض الورقة' : 'الإجابات'}</button><span class="omr-sep"> · </span><button type="button" class="link small" data-voidr="${r.id}">إلغاء</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">لا توجد درجات مرصودة بعد.</div>'}
       ${missing.length ? `<p class="small muted">لم تُرصد درجة: ${missing.map(esc).join('، ')}</p>` : ''}
     </section>
-    ${res.length ? `<section class="card" style="margin-top:1rem">${ttl('chart', 'تحليل الأسئلة', 'h3', 24)}
-      <p class="small muted">يجمع النماذج كلها على السؤال الأصلي في البنك. السهولة = نسبة الإجابة الصحيحة. التمييز = الفرق بين أعلى 27% وأدنى 27% (يظهر من 10 طلاب فأكثر). البدائل بترتيبها الأصلي في البنك، والصحيح بخط عريض.</p>
-      <div class="table-scroll"><table class="list omr-ia"><thead><tr><th>#</th><th>السؤال</th><th>السهولة</th><th>التمييز</th><th>البدائل</th><th>فارغ</th></tr></thead><tbody>
-        ${ia.map((x, i) => `<tr class="${x.p < 0.3 || (x.disc != null && x.disc < 0.2) ? 'omr-weak' : ''}"><td>${i + 1}</td>
-          <td class="omr-stem">${esc(x.q.stem.slice(0, 140))}${x.q.stem.length > 140 ? '…' : ''}<div class="small muted">${esc(x.q.objective || '')} · المواضع: ${Object.entries(x.q.positions).map(([m, p]) => `(${esc(label(Number(m)))}) ${p}`).join('، ')}</div></td>
-          <td>${pct(x.correct, x.n)}%</td><td>${x.disc == null ? '—' : x.disc.toFixed(2)}</td>
-          <td>${x.dist.map((d, o) => `<span class="${o === x.q.correct ? 'omr-right' : ''}">${LETTERS[o]} ${pct(d, x.n)}%</span>`).join(' ')}</td><td>${pct(x.blank, x.n)}%</td></tr>`).join('')}
-      </tbody></table></div></section>` : ''}`;
+    <div id="omr-ia-box"></div>`;
+  let ia = null;
+  const drawAnalysis = () => {
+    if (!res.length) return;
+    const box = body.querySelector('#omr-ia-box'), open = [...box.querySelectorAll('details')].map(d => d.open), names = box.querySelector('#oa-names')?.checked;
+    ia = analyzeExam(data, res);
+    box.innerHTML = analysisHtml(ia, { esc, exam: data.exam, label, section: sec });
+    box.querySelectorAll('details').forEach((d, i) => { d.open = !!open[i]; });
+    box.querySelector('#oa-names').checked = !!names;
+    box.querySelector('#oa-print').onclick = () => printPages(reportHtml(ia, { esc, exam: { ...exam, ...data.exam }, label, section: sec,
+      lowList: box.querySelector('#oa-names').checked ? lowStudents(res, data.exam) : null }), { title: `${exam.title} — تحليل الأسئلة` }).catch(fail);
+  };
+  drawAnalysis();
+  // عرض من هم أقل من 30% فقط
+  let lowOnly = !!c.lowOnly;
+  const drawLow = () => {
+    const btn = body.querySelector('#omr-low'), n = lowCount();
+    body.querySelector('#omr-low-n').textContent = n;
+    if (!btn) return;
+    btn.innerHTML = lowOnly ? 'عرض جميع الطلاب' : `<span>عرض الأقل من 30%</span> <span>(${n})</span>`;
+    btn.setAttribute('aria-pressed', String(lowOnly));
+    for (const r of res) body.querySelector(`tr[data-r="${r.id}"]`).hidden = lowOnly && !sp(r).low;
+    body.querySelector('#omr-low-none').hidden = !(lowOnly && !n);
+  };
+  drawLow();
+  body.querySelector('#omr-low')?.addEventListener('click', () => { lowOnly = !lowOnly; drawLow(); });
   body.querySelectorAll('[data-essay]').forEach(inp => inp.onchange = async () => {
     try {
       const score = inp.value === '' ? null : Number(inp.value);
       await api('/omr/essay', { method: 'POST', body: { id: Number(inp.dataset.essay), score } });
-      const r = data.results.find(x => x.id === Number(inp.dataset.essay)); if (r) r.essay = score; // للتصدير وعدّ ما سيُحذف
+      const r = data.results.find(x => x.id === Number(inp.dataset.essay)); 
+      if (r) {
+        r.essay = score; // للتصدير وعدّ ما سيُحذف
+        const tr = inp.closest('tr');
+        tr.querySelector('[data-total]').textContent = totalText(r); tr.querySelector('[data-pct]').innerHTML = pctCell(sp(r));
+        drawLow(); drawAnalysis();
+      }
       toast('حُفظت درجة المقالي');
     } catch (e) { fail(e); }
   });
@@ -425,28 +447,30 @@ async function tabResults(c, pre = null) {
       });
     } catch (e) { fail(e); } finally { b.disabled = false; }
   });
-  body.querySelector('#omr-sec')?.addEventListener('change', e => tabResults({ ...c, sec: e.target.value }, data));
+  body.querySelector('#omr-sec')?.addEventListener('change', e => tabResults({ ...c, sec: e.target.value, lowOnly }, data));
   body.querySelector('#omr-print-res').onclick = () => {
     const h = exam.header || {}, total = r => (exam.essayMax && r.essay != null ? Number(r.score) + Number(r.essay) : null);
     const list = [...res].sort((a, b) => (a.section || '').localeCompare(b.section || '', 'ar', { numeric: true }) || a.name.localeCompare(b.name, 'ar'));
     printPages([`<div class="omr-keypage omr-respage"><h2>${esc(exam.title)} — كشف الدرجات${sec ? ` — الشعبة ${esc(sec)}` : ''}</h2>
       <p>${[h.school, h.subject, h.grade].filter(Boolean).map(esc).join(' · ')}</p>
-      <table><thead><tr><th>م</th><th>الطالب</th><th>الشعبة</th><th>النموذج</th><th>الاختيار (من ${fmt(max)})</th>${exam.essayMax ? `<th>المقالي (من ${fmt(exam.essayMax)})</th><th>المجموع</th>` : ''}<th>ملاحظات</th></tr></thead><tbody>
+      <table><thead><tr><th>م</th><th>الطالب</th><th>الشعبة</th><th>النموذج</th><th>الاختيار (من ${fmt(max)})</th>${exam.essayMax ? `<th>المقالي (من ${fmt(exam.essayMax)})</th><th>المجموع</th>` : ''}<th>النسبة</th><th>ملاحظات</th></tr></thead><tbody>
       ${list.map((r, i) => `<tr><td>${i + 1}</td><td style="text-align:right">${esc(r.name)}</td><td>${esc(r.section || '')}</td><td>${esc(label(r.model))}</td><td>${fmt(r.score)}</td>
-        ${exam.essayMax ? `<td>${r.essay == null ? '' : fmt(r.essay)}</td><td>${total(r) == null ? '' : fmt(total(r))}</td>` : ''}<td style="font-size:9pt">${sheetNotes(r.answers).map(esc).join('<br>')}</td></tr>`).join('')}</tbody></table>
-      <p>عدد الطلاب ${list.length} · المتوسط ${fmt(mean)} من ${fmt(max)}${missing.length ? ` · لم تُرصد: ${missing.map(esc).join('، ')}` : ''}</p></div>`]);
+        ${exam.essayMax ? `<td>${r.essay == null ? '' : fmt(r.essay)}</td><td>${total(r) == null ? '' : fmt(total(r))}</td>` : ''}<td>${pctText(sp(r).pct)}${sp(r).low ? `<div class="omr-plow">▼ ${LOW_TEXT}</div>` : ''}</td><td style="font-size:9pt">${sheetNotes(r.answers).map(esc).join('<br>')}</td></tr>`).join('')}</tbody></table>
+      <p>عدد الطلاب ${list.length} · المتوسط ${fmt(mean)} من ${fmt(max)} · أقل من 30%: ${lowCount()}${missing.length ? ` · لم تُرصد: ${missing.map(esc).join('، ')}` : ''}</p></div>`]);
   };
   const exportXlsx = async (res, sec) => {
     try {
       const XLSX = await loadXlsx();
-      const head = ['الطالب', 'الشعبة', 'اسم المستخدم', 'النموذج', 'الاختيار من متعدد', 'من', ...(exam.essayMax ? ['المقالي', 'المجموع'] : []), 'الرصد', 'ملاحظات'];
+      const head = ['الطالب', 'الشعبة', 'اسم المستخدم', 'النموذج', 'الاختيار من متعدد', 'من', ...(exam.essayMax ? ['المقالي', 'المجموع'] : []), 'النسبة %', 'أقل من 30%', 'الرصد', 'ملاحظات'];
       const rows = res.map(r => [r.name, r.section || '', r.username || usernameOf(r.code), label(r.model), Number(r.score), max,
-        ...(exam.essayMax ? [r.essay ?? '', r.essay == null ? '' : Number(r.score) + Number(r.essay)] : []), r.method === 'auto' ? 'آلي' : 'بعد المراجعة', sheetNotes(r.answers).join(' · ')]);
-      const items = [['#', 'السؤال', 'السهولة %', 'التمييز', ...LETTERS.slice(0, 4).map(l => l + ' %'), 'فارغ %'],
-        ...ia.map((x, i) => [i + 1, x.q.stem, pct(x.correct, x.n), x.disc == null ? '' : +x.disc.toFixed(2), ...[0, 1, 2, 3].map(o => (o < x.dist.length ? pct(x.dist[o], x.n) : '')), pct(x.blank, x.n)])];
+        ...(exam.essayMax ? [r.essay ?? '', r.essay == null ? '' : Number(r.score) + Number(r.essay)] : []), Math.floor(sp(r).pct * 10 + 1e-6) / 10, sp(r).low ? 'نعم' : '', r.method === 'auto' ? 'آلي' : 'بعد المراجعة', sheetNotes(r.answers).join(' · ')]);
       const wb = XLSX.utils.book_new(); wb.Workbook = { Views: [{ RTL: true }] };
       XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([head, ...rows]), 'الدرجات');
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(items), 'تحليل الأسئلة');
+      if (res.length) for (const [name, aoa] of analysisSheets(analyzeExam(data, res), { exam: { ...exam, ...data.exam }, results: res, label })) {
+        const ws = XLSX.utils.aoa_to_sheet(aoa);
+        ws['!cols'] = (aoa[0] || []).map((_, i) => ({ wch: Math.min(60, Math.max(8, ...aoa.map(r => String(r[i] ?? '').length)) + 2) }));
+        XLSX.utils.book_append_sheet(wb, ws, name);
+      }
       XLSX.writeFile(wb, `itqan-omr-${exam.id}${sec ? '-section-' + sec.replace(/[^\w-]/g, '') : ''}.xlsx`);
     } catch (e) { fail(e); }
   };
