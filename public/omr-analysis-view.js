@@ -185,11 +185,38 @@ export function analysisHtml(a, { esc, exam, label, section }) {
   </section>`;
 }
 
+// ---------- الترويسة وكشف الدرجات المطبوع ----------
+// تتكرر مختصرة في الصفحات التالية (data-repeat في paginate)
+const today = () => { const d = new Date(), z = n => String(n).padStart(2, '0'); return LTR(`${d.getFullYear()}/${z(d.getMonth() + 1)}/${z(d.getDate())}`); };
+function brandHead(kicker, { esc, exam, section }) {
+  const h = exam.header || {};
+  return `<header class="op-head" data-repeat><div class="op-brand"><img src="assets/itqan-mark.svg" alt=""><div><b>إتقان</b><span>منصة بنك الأسئلة والتدريب</span></div></div>
+    <div class="op-title"><span>${kicker}${section ? ` — الشعبة ${esc(section)}` : ''}</span><h2>${esc(exam.title)}</h2></div>
+    <div class="op-meta">${[h.school, [h.subject, h.grade].filter(Boolean).join(' · ')].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}<span>${today()}</span></div></header>`;
+}
+// كشف مستقل لكل شعبة بملخصها. missing: [{name, section}] ممن لم تُرصد درجاتهم؛ notes: ملاحظات ورقة الطالب
+export function gradesHtml(results, { esc, exam, label, missing = [], notes }) {
+  const essay = Number(exam.essayMax) > 0, max = exam.items * Number(exam.mcqMark), by = x => x.section || '';
+  const sections = [...new Set([...results, ...missing].map(by))].sort((a, b) => a.localeCompare(b, 'ar', { numeric: true }));
+  return sections.map(sec => {
+    const list = results.filter(r => by(r) === sec).sort((a, b) => a.name.localeCompare(b.name, 'ar')).map(r => ({ r, s: studentPct(r, exam) }));
+    const ps = list.map(x => x.s.pct), avg = ps.reduce((a, b) => a + b, 0) / (ps.length || 1), gone = missing.filter(m => by(m) === sec).map(m => m.name).filter(Boolean);
+    const stats = [['عدد الطلاب', list.length], ['متوسط النسبة', pctText(ps.length ? avg : null)], ['أعلى نسبة', pctText(ps.length ? Math.max(...ps) : null)], ['أدنى نسبة', pctText(ps.length ? Math.min(...ps) : null)], ['أقل من 30%', list.filter(x => x.s.low).length]];
+    return `<div class="omr-keypage omr-respage op-page">${brandHead('كشف درجات الطلاب', { esc, exam, section: sec })}
+      <dl class="op-stats">${stats.map(([k, v]) => `<div><dt>${k}</dt><dd>${LTR(v)}</dd></div>`).join('')}</dl>
+      ${list.length ? `<table class="op-table${essay ? ' op-essay' : ''}"><thead><tr><th>م</th><th>اسم الطالب</th><th>النموذج</th><th>الاختيار<small>من ${mk(max)}</small></th>${essay ? `<th>المقالي<small>من ${mk(Number(exam.essayMax))}</small></th><th>المجموع<small>من ${mk(max + Number(exam.essayMax))}</small></th>` : ''}<th>النسبة</th><th>ملاحظات</th></tr></thead><tbody>
+      ${list.map(({ r, s }, i) => `<tr class="${i % 2 ? 'op-alt' : ''}${s.low ? ' op-low' : ''}"><td>${i + 1}</td><td class="op-name">${esc(r.name)}</td><td>${esc(label(r.model))}</td><td class="${essay ? '' : 'op-score'}">${mk(Number(r.score))}</td>${
+        essay ? `<td>${r.essay == null ? '—' : mk(Number(r.essay))}</td><td class="op-score">${r.essay == null ? '—' : mk(Number(r.score) + Number(r.essay))}</td>` : ''}<td class="op-pct"><b>${LTR(pctText(s.pct))}</b><i><u style="width:${Math.max(0, Math.min(100, s.pct || 0))}%"></u></i></td><td class="op-note">${s.low ? '<span class="omr-plow">▼ أقل من 30%</span>' : ''}${notes(r).map(esc).join('<br>')}</td></tr>`).join('')}</tbody></table>` : ''}
+      ${gone.length ? `<p class="op-missing"><b>لم تُرصد درجاتهم (${gone.length}):</b> ${gone.map(esc).join('، ')}</p>` : ''}
+      ${essay && list.length ? `<p class="op-foot">${basisText(exam)}</p>` : ''}</div>`;
+  });
+}
+
 // ---------- التقرير المطبوع ----------
 export function reportHtml(a, { esc, exam, label, section, lowList }) {
-  const h = exam.header || {}, lab = m => esc(label(m));
-  const pages = [`<div class="omr-keypage oa-report"><h2>${esc(exam.title)} — التحليل التربوي للأسئلة${section ? ` — الشعبة ${esc(section)}` : ''}</h2>
-    <p>${[h.school, h.subject, h.grade].filter(Boolean).map(esc).join(' · ')}${[h.school, h.subject, h.grade].some(Boolean) ? ' · ' : ''}عدد الطلاب ${a.n} · عدد الأسئلة ${a.k} · تاريخ التقرير ${esc(new Date().toLocaleDateString('ar-SA-u-ca-gregory-nu-latn'))}</p>
+  const lab = m => esc(label(m));
+  const pages = [`<div class="omr-keypage oa-report">${brandHead('التحليل التربوي للأسئلة', { esc, exam, section })}
+    <p>عدد الطلاب ${a.n} · عدد الأسئلة ${a.k}</p>
     ${warnings(a)}${tiles(a)}
     ${summary(a)}${figures(a, exam, true)}
     ${a.objectives.length ? `<h3>الإتقان حسب الهدف</h3>${objectives(a, esc)}` : ''}
@@ -200,8 +227,8 @@ export function reportHtml(a, { esc, exam, label, section, lowList }) {
       <td class="oa-r"><b>${VERDICT_MARK[x.verdict]} ${x.verdictLabel}</b><div class="oa-s">${x.reasons.join('؛ ')}.</div><div class="oa-s">${x.teach.join(' ')}</div></td></tr>`).join('')}</tbody></table>
     <p class="oa-s">▲ بجانب البديل: اختاره الأعلى أداءً أكثر من الأدنى.</p>
     <h3>شرح المؤشرات وطريقة الحساب</h3>${glossary()}</div>`];
-  if (lowList) pages.push(`<div class="omr-keypage oa-lowpage"><h2>${esc(exam.title)} — الطلاب الحاصلون على أقل من 30%${section ? ` — الشعبة ${esc(section)}` : ''}</h2><p>${basisText(exam)}</p>
-    ${lowList.length ? `<table><thead><tr><th>م</th><th>الطالب</th><th>الشعبة</th><th>الدرجة</th><th>من</th><th>النسبة</th></tr></thead><tbody>${lowList.map(({ r, s }, i) => `<tr><td>${i + 1}</td><td class="oa-r">${esc(r.name)}</td><td>${esc(r.section || '')}</td><td>${mk(s.got)}</td><td>${mk(s.max)}</td><td>${pctText(s.pct)}</td></tr>`).join('')}</tbody></table>` : '<p>لا يوجد طلاب أقل من 30%.</p>'}</div>`);
+  if (lowList) pages.push(`<div class="omr-keypage oa-lowpage op-page">${brandHead('الطلاب الحاصلون على أقل من 30%', { esc, exam, section })}<p>${basisText(exam)}</p>
+    ${lowList.length ? `<table class="op-table"><thead><tr><th>م</th><th>الطالب</th><th>الشعبة</th><th>الدرجة</th><th>من</th><th>النسبة</th></tr></thead><tbody>${lowList.map(({ r, s }, i) => `<tr class="${i % 2 ? 'op-alt' : ''}"><td>${i + 1}</td><td class="op-name">${esc(r.name)}</td><td>${esc(r.section || '')}</td><td>${mk(s.got)}</td><td>${mk(s.max)}</td><td>${pctText(s.pct)}</td></tr>`).join('')}</tbody></table>` : '<p>لا يوجد طلاب أقل من 30%.</p>'}</div>`);
   return pages;
 }
 export const lowStudents = (results, exam) => results.map(r => ({ r, s: studentPct(r, exam) })).filter(x => x.s.low).sort((p, q) => p.s.pct - q.s.pct || p.r.name.localeCompare(q.r.name, 'ar'));

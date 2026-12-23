@@ -9,7 +9,7 @@ import { mountPapers, paperSnapshot, examFromSnapshot, optsFromSnapshot } from '
 import { loadXlsx } from './staff.js';
 import * as queue from './omr-queue.js';
 import { analyzeExam, studentPct, pctText } from './omr-analysis.js';
-import { analysisHtml, reportHtml, analysisSheets, lowStudents, basisText } from './omr-analysis-view.js';
+import { analysisHtml, reportHtml, gradesHtml, analysisSheets, lowStudents, basisText } from './omr-analysis-view.js';
 
 const ttl = (ic, html, tag = 'h2', size = 30) => `<${tag} class="ttl">${icon(ic, size)}<span>${html}</span></${tag}>`;
 const fmt = n => (n == null || Number.isNaN(Number(n)) ? '—' : Number.isInteger(Number(n)) ? String(Number(n)) : Number(n).toFixed(2).replace(/\.?0+$/, ''));
@@ -449,14 +449,8 @@ async function tabResults(c, pre = null) {
   });
   body.querySelector('#omr-sec')?.addEventListener('change', e => tabResults({ ...c, sec: e.target.value, lowOnly }, data));
   body.querySelector('#omr-print-res').onclick = () => {
-    const h = exam.header || {}, total = r => (exam.essayMax && r.essay != null ? Number(r.score) + Number(r.essay) : null);
-    const list = [...res].sort((a, b) => (a.section || '').localeCompare(b.section || '', 'ar', { numeric: true }) || a.name.localeCompare(b.name, 'ar'));
-    printPages([`<div class="omr-keypage omr-respage"><h2>${esc(exam.title)} — كشف الدرجات${sec ? ` — الشعبة ${esc(sec)}` : ''}</h2>
-      <p>${[h.school, h.subject, h.grade].filter(Boolean).map(esc).join(' · ')}</p>
-      <table><thead><tr><th>م</th><th>الطالب</th><th>الشعبة</th><th>النموذج</th><th>الاختيار (من ${fmt(max)})</th>${exam.essayMax ? `<th>المقالي (من ${fmt(exam.essayMax)})</th><th>المجموع</th>` : ''}<th>النسبة</th><th>ملاحظات</th></tr></thead><tbody>
-      ${list.map((r, i) => `<tr><td>${i + 1}</td><td style="text-align:right">${esc(r.name)}</td><td>${esc(r.section || '')}</td><td>${esc(label(r.model))}</td><td>${fmt(r.score)}</td>
-        ${exam.essayMax ? `<td>${r.essay == null ? '' : fmt(r.essay)}</td><td>${total(r) == null ? '' : fmt(total(r))}</td>` : ''}<td>${pctText(sp(r).pct)}${sp(r).low ? `<div class="omr-plow">▼ ${LOW_TEXT}</div>` : ''}</td><td style="font-size:9pt">${sheetNotes(r.answers).map(esc).join('<br>')}</td></tr>`).join('')}</tbody></table>
-      <p>عدد الطلاب ${list.length} · المتوسط ${fmt(mean)} من ${fmt(max)} · أقل من 30%: ${lowCount()}${missing.length ? ` · لم تُرصد: ${missing.map(esc).join('، ')}` : ''}</p></div>`]);
+    const gone = exam.roster ? exam.roster.filter(x => !data.results.some(r => r.student === x.id) && (!sec || (x.section || '') === sec)) : data.missing.map(name => ({ name, section: sec }));
+    printPages(gradesHtml(res, { esc, exam: { ...exam, ...data.exam }, label, missing: gone, notes: r => sheetNotes(r.answers) }), { title: `${exam.title} - كشف الدرجات${sec ? ` - ${sec}` : ''}` });
   };
   const exportXlsx = async (res, sec) => {
     try {
@@ -465,11 +459,11 @@ async function tabResults(c, pre = null) {
       const rows = res.map(r => [r.name, r.section || '', r.username || usernameOf(r.code), label(r.model), Number(r.score), max,
         ...(exam.essayMax ? [r.essay ?? '', r.essay == null ? '' : Number(r.score) + Number(r.essay)] : []), Math.floor(sp(r).pct * 10 + 1e-6) / 10, sp(r).low ? 'نعم' : '', r.method === 'auto' ? 'آلي' : 'بعد المراجعة', sheetNotes(r.answers).join(' · ')]);
       const wb = XLSX.utils.book_new(); wb.Workbook = { Views: [{ RTL: true }] };
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([head, ...rows]), 'الدرجات');
+      const fit = aoa => { const ws = XLSX.utils.aoa_to_sheet(aoa); ws['!cols'] = (aoa[0] || []).map((_, i) => ({ wch: Math.min(60, Math.max(8, ...aoa.map(r => String(r[i] ?? '').length)) + 2) })); return ws; };
+      const main = fit([head, ...rows]); main['!autofilter'] = { ref: main['!ref'] };
+      XLSX.utils.book_append_sheet(wb, main, 'الدرجات');
       if (res.length) for (const [name, aoa] of analysisSheets(analyzeExam(data, res), { exam: { ...exam, ...data.exam }, results: res, label })) {
-        const ws = XLSX.utils.aoa_to_sheet(aoa);
-        ws['!cols'] = (aoa[0] || []).map((_, i) => ({ wch: Math.min(60, Math.max(8, ...aoa.map(r => String(r[i] ?? '').length)) + 2) }));
-        XLSX.utils.book_append_sheet(wb, ws, name);
+        XLSX.utils.book_append_sheet(wb, fit(aoa), name);
       }
       XLSX.writeFile(wb, `itqan-omr-${exam.id}${sec ? '-section-' + sec.replace(/[^\w-]/g, '') : ''}.xlsx`);
     } catch (e) { fail(e); }

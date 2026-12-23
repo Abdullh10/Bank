@@ -110,6 +110,7 @@ export async function analysisSteps({ browser, prepare, login, q, ok, T, BASE, O
     ok('print: names only when requested', /الطلاب الحاصلون على أقل من 30%/.test(t) && /القحطاني/.test(t));
     t = await print('#omr-print-res', 'grades.pdf');
     ok('print: grade sheet marks low students', (t.match(/▼ أقل من 30%/g) || []).length === n1);
+    ok('print: branded grade sheet per section', (t.match(/كشف درجات الطلاب — الشعبة 1/g) || []).length >= 1 && /كشف درجات الطلاب — الشعبة 2/.test(t) && /منصة بنك الأسئلة والتدريب/.test(t));
     ok('print: grade sheet split into whole pages, header repeated', fits(N), JSON.stringify(layout));
     await ctx.close();
 
