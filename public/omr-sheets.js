@@ -189,6 +189,62 @@ const isWebKitPrint = () => {
  * mode: 'sheet' ورقة A4 لكل صفحة | 'half' ورقتان A4 مصغّرتان (A5) في كل صفحة مع خط القص | 'quad' أربع أوراق ربع صفحة في كل صفحة مع خطوط القص
  *       | 'doc' مستند نصي متدفق (قوائم ومفاتيح)
  */
+// تقسيم المستندات إلى صفحات قبل الطباعة: Safari يتجاهل break-inside داخل الجداول والأعمدة ولا يكرر رأس الجدول، فيقطع
+// الرسوم والصفوف بين صفحتين. هنا يُقاس كل جزء بعرض الورقة، وما لا تتسع له الصفحة ينتقل كاملًا إلى التالية مع عنوانه.
+// يُقسم الجدول بين صفوفه (مع تكرار رأسه)، والعنصر [data-split] بين أبنائه، وما عداهما قطعة واحدة.
+// المقاس بوحدات CSS: Safari يحجز هوامشه ويصغّر الصفحة (≈ 163 × 233 مم على A4) فيؤخذ أقل منه.
+function paginate(box) {
+  const [w, h] = isWebKitPrint() ? [162, 224] : [186, 266], limit = h * 96 / 25.4;
+  box.classList.add('omr-measure'); box.style.width = w + 'mm';
+  for (const page of [...box.children]) {
+    const src = page.querySelector('.omr-doc > *');
+    if (!src || src.getBoundingClientRect().height <= limit) continue;
+    for (const t of src.querySelectorAll(':scope > table')) {
+      // أعمدة ثابتة العرض في كل الصفحات
+      const cells = [...(t.tHead?.rows[0]?.cells || [])], ws = cells.map(c => c.getBoundingClientRect().width), all = ws.reduce((a, b) => a + b, 0);
+      if (all) { cells.forEach((c, i) => { c.style.width = (100 * ws[i]) / all + '%'; }); t.style.tableLayout = 'fixed'; }
+    }
+    let root, last = page;
+    const open = () => {
+      const p = page.cloneNode(false), d = page.firstElementChild.cloneNode(false);
+      root = src.cloneNode(false); d.append(root); p.append(d); last.after(p); last = p;
+    };
+    const over = () => root.getBoundingClientRect().height > limit;
+    // ينقل العناوين الملاصقة في آخر الصفحة إلى الصفحة الجديدة، فلا يبقى عنوان دون محتواه
+    const turn = () => {
+      const carry = [];
+      while (root.children.length > 1 && /^H[2-4]$/.test(root.lastElementChild.tagName)) { carry.unshift(root.lastElementChild); root.lastElementChild.remove(); }
+      open(); root.append(...carry);
+    };
+    open();
+    for (const el of [...src.children]) {
+      const table = el.tagName === 'TABLE' && el.tBodies.length === 1, parts = table ? [...el.tBodies[0].rows] : 'split' in el.dataset ? [...el.children] : null;
+      if (!parts) {
+        root.append(el);
+        if (over() && root.children.length > 1) { el.remove(); turn(); root.append(el); }
+        continue;
+      }
+      let shell, into;
+      const shellIn = () => {
+        shell = el.cloneNode(false); into = shell;
+        if (table) { if (el.tHead) shell.append(el.tHead.cloneNode(true)); into = el.tBodies[0].cloneNode(false); shell.append(into); }
+        root.append(shell);
+      };
+      shellIn();
+      for (const x of parts) {
+        into.append(x);
+        if (!over()) continue;
+        const alone = into.children.length === 1;
+        if (alone && root.children.length === 1) continue; // أطول من صفحة كاملة: لا مفر من تركه
+        x.remove(); if (alone) shell.remove();
+        turn(); shellIn(); into.append(x);
+      }
+    }
+    page.remove();
+  }
+  box.classList.remove('omr-measure'); box.style.width = '';
+}
+
 export async function printPages(items, { mode = 'doc', title = '' } = {}) {
   document.querySelector('.omr-print')?.remove();
   document.getElementById('omr-page-rule')?.remove();
@@ -226,6 +282,7 @@ export async function printPages(items, { mode = 'doc', title = '' } = {}) {
     await Promise.race([new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))), wait(200)]);
   }
   if (document.fonts?.ready) await document.fonts.ready.catch(() => {});
+  if (mode === 'doc') paginate(box);
   // اسم ملف PDF المقترح
   const old = document.title;
   if (title) document.title = title;
