@@ -1938,6 +1938,31 @@ td.nowrap { white-space: nowrap; }
   .omr-codes th, .omr-codes td, .omr-keypage th, .omr-keypage td { border: 1px solid #555; padding: 4pt 6pt; text-align: center; }
   .omr-codes .omr-code { font-size: 13pt; font-weight: 700; }
   .omr-plow { font-weight: 700; font-size: 9pt; }
+  /* ترويسة إتقان وكشف الدرجات */
+  .op-head, .op-page, .op-page * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .op-head { display: grid; grid-template-columns: 1fr 1.7fr 1fr; align-items: center; gap: 8pt; padding: 0 0 7pt; margin: 0 0 8pt; border: 0; border-bottom: 2pt solid #12305a; background: none; box-shadow: none; position: static; }
+  .op-brand { display: flex; align-items: center; gap: 6pt; } .op-brand img { width: 38pt; height: 38pt; }
+  .op-brand b { display: block; font: 800 14pt/1.3 "Noto Kufi Arabic", "IBM Plex Sans Arabic", sans-serif; color: #12305a; } .op-brand span { display: block; font-size: 7.5pt; line-height: 1.4; color: #0b7384; }
+  .op-title { text-align: center; } .op-title span { display: block; font-size: 10pt; font-weight: 600; color: #0b7384; }
+  .op-head .op-title h2 { font-size: 14pt; line-height: 1.45; margin: 0; color: #12305a; }
+  .op-meta { text-align: end; font-size: 8.5pt; line-height: 1.6; color: #333; } .op-meta span { display: block; }
+  .op-head.mini { padding-bottom: 3pt; margin-bottom: 6pt; border-bottom-width: 1pt; } .op-head.mini .op-brand img { width: 20pt; height: 20pt; }
+  .op-head.mini .op-brand b { font-size: 10pt; } .op-head.mini .op-brand span, .op-head.mini .op-meta { display: none; } .op-head.mini { grid-template-columns: 1fr 3fr 1fr; }
+  .op-head.mini .op-title { display: flex; gap: 6pt; justify-content: center; align-items: baseline; } .op-head.mini .op-title span { font-size: 8.5pt; } .op-head.mini .op-title h2 { font-size: 9.5pt; }
+  .op-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5pt; margin: 0 0 8pt; }
+  .op-stats > div { background: #f0f5fa; border: 0.75pt solid #d3dfeb; border-radius: 6pt; padding: 4pt; text-align: center; }
+  .op-stats dt { font-size: 8.5pt; color: #333; } .op-stats dd { margin: 0; font-size: 13pt; font-weight: 700; color: #12305a; line-height: 1.4; }
+  .omr-keypage table.op-table { font-size: 10pt; line-height: 1.45; table-layout: fixed; }
+  .omr-keypage .op-table th { background: #12305a; color: #fff; border: 0.75pt solid #12305a; padding: 4pt 3pt; font-weight: 600; font-size: 9.5pt; } .op-table th small { display: block; font-size: 7.5pt; font-weight: 400; }
+  .omr-keypage .op-table td { border: 0; border-bottom: 0.75pt solid #d3dfeb; padding: 3pt; vertical-align: middle; background: #fff; color: #000; }
+  .omr-keypage .op-table .op-alt td { background: #f3f7fb; } .omr-keypage .op-table .op-low td { background: #fdf0ef; } .op-table tr:last-child td { border-bottom: 1pt solid #12305a; }
+  .omr-keypage .op-table td.op-name { text-align: right; font-weight: 600; padding-inline-start: 6pt; } .op-table .op-score { font-weight: 700; font-size: 11pt; }
+  .op-pct b { display: block; font-size: 9.5pt; line-height: 1.3; } .op-pct i { display: block; height: 3pt; margin: 1pt 5pt; background: #dfe7ef; border-radius: 2pt; } .op-pct u { display: block; height: 100%; background: #2a8fa0; border-radius: 2pt; } .op-low .op-pct u { background: #b3261e; }
+  .op-page .omr-plow { display: block; font-size: 8pt; line-height: 1.4; color: #a11a12; } .omr-keypage .op-table td.op-note { font-size: 8pt; line-height: 1.4; }
+  .op-page .op-table th:first-child { width: 6%; } .omr-respage .op-table th:nth-child(2) { width: 34%; } .omr-respage .op-table th:nth-child(3) { width: 10%; } .omr-respage .op-table th:nth-last-child(2) { width: 14%; } .omr-respage .op-table th:last-child { width: 24%; }
+  .omr-respage .op-essay th:nth-child(2) { width: 27%; } .omr-respage .op-essay th:nth-child(3) { width: 9%; } .omr-respage .op-essay th:last-child { width: 17%; }
+  .oa-lowpage .op-table th:nth-child(2) { width: 42%; }
+  .op-missing { margin: 8pt 0 0; padding: 5pt 8pt; font-size: 9pt; border: 0.75pt solid #d9c9a5; border-radius: 6pt; background: #fdf8ec; } .op-foot { margin: 6pt 0 0; font-size: 8pt; color: #333; }
   /* تقرير التحليل: ألوان فاتحة ثابتة ولو كان الجهاز في الوضع الليلي */
   .omr-print { --oa-1: #4a7f91; --oa-2: #000; --oa-3: #555; --ink: #000; --ink-2: #333; --muted: #333; --line: #bbb; --surface: #fff; --surface-2: #fff; --surface-3: #eee; --bad-soft: #e4e4e4; --warn-soft: #f3f3f3; --brand-2: #000; }
   .oa-report, .oa-report svg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }

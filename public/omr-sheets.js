@@ -204,16 +204,20 @@ function paginate(box) {
       const cells = [...(t.tHead?.rows[0]?.cells || [])], ws = cells.map(c => c.getBoundingClientRect().width), all = ws.reduce((a, b) => a + b, 0);
       if (all) { cells.forEach((c, i) => { c.style.width = (100 * ws[i]) / all + '%'; }); t.style.tableLayout = 'fixed'; }
     }
+    // الترويسة [data-repeat] تتكرر مختصرة في الصفحات التالية
+    const rep = src.querySelector(':scope > [data-repeat]'); let base = 0;
     let root, last = page;
     const open = () => {
       const p = page.cloneNode(false), d = page.firstElementChild.cloneNode(false);
-      root = src.cloneNode(false); d.append(root); p.append(d); last.after(p); last = p;
+      root = src.cloneNode(false); d.append(root); p.append(d); last.after(p);
+      if (rep && last !== page) { const m = rep.cloneNode(true); m.classList.add('mini'); root.append(m); base = 1; }
+      last = p;
     };
     const over = () => root.getBoundingClientRect().height > limit;
     // ينقل العناوين الملاصقة في آخر الصفحة إلى الصفحة الجديدة، فلا يبقى عنوان دون محتواه
     const turn = () => {
       const carry = [];
-      while (root.children.length > 1 && /^H[2-4]$/.test(root.lastElementChild.tagName)) { carry.unshift(root.lastElementChild); root.lastElementChild.remove(); }
+      while (root.children.length > base + 1 && /^H[2-4]$/.test(root.lastElementChild.tagName)) { carry.unshift(root.lastElementChild); root.lastElementChild.remove(); }
       open(); root.append(...carry);
     };
     open();
@@ -221,7 +225,7 @@ function paginate(box) {
       const table = el.tagName === 'TABLE' && el.tBodies.length === 1, parts = table ? [...el.tBodies[0].rows] : 'split' in el.dataset ? [...el.children] : null;
       if (!parts) {
         root.append(el);
-        if (over() && root.children.length > 1) { el.remove(); turn(); root.append(el); }
+        if (over() && root.children.length > base + 1) { el.remove(); turn(); root.append(el); }
         continue;
       }
       let shell, into;
@@ -235,7 +239,7 @@ function paginate(box) {
         into.append(x);
         if (!over()) continue;
         const alone = into.children.length === 1;
-        if (alone && root.children.length === 1) continue; // أطول من صفحة كاملة: لا مفر من تركه
+        if (alone && root.children.length === base + 1) continue; // أطول من صفحة كاملة: لا مفر من تركه
         x.remove(); if (alone) shell.remove();
         turn(); shellIn(); into.append(x);
       }
@@ -282,6 +286,7 @@ export async function printPages(items, { mode = 'doc', title = '' } = {}) {
     await Promise.race([new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))), wait(200)]);
   }
   if (document.fonts?.ready) await document.fonts.ready.catch(() => {});
+  await Promise.race([Promise.all([...box.querySelectorAll('img')].map(i => i.decode?.().catch(() => {}))), new Promise(r => setTimeout(r, 3000))]);
   if (mode === 'doc') paginate(box);
   // اسم ملف PDF المقترح
   const old = document.title;
