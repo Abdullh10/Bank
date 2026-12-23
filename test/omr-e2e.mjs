@@ -10,6 +10,7 @@ import os from 'node:os';
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { analysisSteps } from './omr-analysis-steps.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(execSync('npm root -g').toString().trim() + '/');
@@ -153,6 +154,12 @@ async function upload(page, jpeg, name, expect) {
 
 // ---------- 1) المتصفح الأول: المعلمة ----------
 const browser = await chromium.launch();
+// التحليل التربوي (اختبار مستقل بشعبتين). OMR_ONLY=analysis يشغّله وحده؛ وXLSX_FILE=<xlsx.full.min.js> لفحص ملف Excel
+await analysisSteps({ browser, prepare, login, q, ok, T, BASE, OUT, asRole });
+if (process.env.OMR_ONLY === 'analysis') {
+  ok('no page errors', !errors.length, errors.slice(0, 3).join(' | '));
+  console.log(results.join('\n')); await browser.close(); process.exit(results.some(x => x.startsWith('FAIL')) ? 1 : 0);
+}
 const ctx = await browser.newContext({ viewport: { width: 1200, height: 950 }, locale: 'ar' });
 await prepare(ctx);
 await ctx.addInitScript(SOUND_SPY);
@@ -398,7 +405,7 @@ ok('review approved', (await q(`select score::int s, method from omr_results whe
 await page.goto(BASE + `#/omr/${examId}/results`); await page.waitForSelector('.omr-ia', { timeout: 15000 });
 const rows = await page.locator('#omr-body table.list').first().locator('tbody tr').count();
 ok('results table lists 5 students', rows === 5, rows);
-ok('item analysis 10 questions', (await page.locator('.omr-ia tbody tr').count()) === 10);
+ok('item analysis 10 questions', (await page.locator('.omr-ia .oa-item').count()) === 10);
 await page.screenshot({ path: path.join(OUT, '7-results.png'), fullPage: true });
 
 // ---------- تصحيح شعبة كاملة من ملف PDF واحد ----------
