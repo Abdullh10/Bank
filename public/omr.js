@@ -7,11 +7,13 @@ import { loadQrGenerator } from './omr-qr.js';
 import { mountScanner, stopScanner, REASONS, answerText, sheetNotes } from './omr-scan.js';
 import { mountPapers, paperSnapshot, examFromSnapshot, optsFromSnapshot } from './exam.js';
 import { loadXlsx } from './staff.js';
+import * as queue from './omr-queue.js';
 
 const ttl = (ic, html, tag = 'h2', size = 30) => `<${tag} class="ttl">${icon(ic, size)}<span>${html}</span></${tag}>`;
 const fmt = n => (n == null || Number.isNaN(Number(n)) ? '—' : Number.isInteger(Number(n)) ? String(Number(n)) : Number(n).toFixed(2).replace(/\.?0+$/, ''));
 const pct = (a, b) => (b ? Math.round((100 * a) / b) : 0);
-window.addEventListener('hashchange', () => { if (!location.hash.startsWith('#/omr/')) stopScanner(); });
+// مغادرة تبويب المسح توقف الكاميرا (وإلا بقي المسح المتتابع يرسل أوراقًا من خلف تبويب آخر)
+window.addEventListener('hashchange', () => { if (!/^#\/omr\/\d+\/scan/.test(location.hash)) stopScanner(); });
 
 // ---------- حفظ الاختبار من منشئ الاختبارات ----------
 // exam: state.exam من exam.js (models[].mcq[] = {q, options, correct, order})
@@ -73,6 +75,39 @@ async function deleteExam(api, toast, e) {
   }
   toast('حُذف الاختبار نهائيًا');
   return true;
+}
+
+// حذف كل نتائج الاختبار ومسوحه لجميع الطلاب ليُعاد تصحيحه من الصفر (الاختبار ومفتاحه وأوراقه الصادرة باقية)
+async function clearResults(c, { essays, exportAll }) {
+  const { api, exam, toast, fail, dialog, state } = c;
+  if (exam.status !== 'open') return toast('الاختبار مغلق: أعد فتحه من «أوراق الإجابة» ثم احذف نتائجه', true);
+  const owner = state.user?.id || state.user?.username || 'me';
+  const local = (await queue.pending(owner).catch(() => [])).filter(x => x.exam === exam.id).length;
+  const dlg = dialog('حذف جميع النتائج وإعادة التصحيح', `
+    <p>يُحذف نهائيًا لجميع الطلاب${exam.sections.length === 1 ? '' : ' في كل الشعب'}، ولا يمكن التراجع:</p>
+    <ul class="omr-clear-list">
+      <li>الدرجات المرصودة: <b>${exam.results}</b>${essays ? `، ومعها درجات المقالي المُدخلة يدويًا: <b>${essays}</b>` : ''}</li>
+      <li>الأوراق التي تنتظر المراجعة: <b>${exam.review}</b></li>
+      <li>صور الأوراق الممسوحة والدرجات الملغاة وتحليل الأسئلة</li>
+      ${local ? `<li>القراءات المحفوظة على هذا الجهاز ولم تُرسل بعد: <b>${local}</b></li>` : ''}
+    </ul>
+    <p class="small muted">يبقى الاختبار ومفتاحه وأوراق الإجابة المطبوعة صالحة، فتمسح الأوراق نفسها من جديد. إن كنت تمسح بجهاز آخر فأغلق شاشة المسح فيه أولًا ثم افتحها بعد الحذف؛ والقراءات التي لم يرسلها ذلك الجهاز قد تُرصد لاحقًا.</p>
+    ${exam.results ? '<div class="notice">احتفظ بنسخة من الدرجات قبل حذفها: <button type="button" id="omr-clear-x">تصدير Excel</button></div>' : ''}
+    <label for="omr-clear-w" style="margin-top:.8rem">للتأكيد اكتب: حذف</label><input id="omr-clear-w" autocomplete="off">`,
+  '<button type="button" class="danger" id="omr-clear-go" disabled>حذف جميع النتائج</button>');
+  const w = dlg.querySelector('#omr-clear-w'), go = dlg.querySelector('#omr-clear-go');
+  w.oninput = () => { go.disabled = w.value.trim() !== 'حذف'; };
+  dlg.querySelector('#omr-clear-x')?.addEventListener('click', exportAll);
+  go.onclick = async () => {
+    if (go.disabled) return;
+    go.disabled = w.disabled = true;
+    try {
+      const { result } = await queue.clearExam(owner, exam.id, () => api('/omr/clear-results', { method: 'POST', body: { exam: exam.id, confirm: w.value.trim() }, keep: true }));
+      dlg.close();
+      toast(`حُذفت النتائج (${result.results} درجة). امسح الأوراق من جديد`);
+      location.hash = `#/omr/${exam.id}/scan`;
+    } catch (e) { fail(e); w.disabled = go.disabled = false; }
+  };
 }
 
 // ---------- قائمة الاختبارات ----------
@@ -336,7 +371,8 @@ async function tabResults(c, pre = null) {
     </div>
     <section class="card"><div class="actions" style="justify-content:space-between"><h3 style="margin:0">درجات الطلاب${sec ? ` — الشعبة ${esc(sec)}` : ''}</h3>
       <span class="actions">${secs.length > 1 ? `<select id="omr-sec" aria-label="الشعبة"><option value="">كل الشعب</option>${secs.map(x => `<option value="${esc(x)}"${x === sec ? ' selected' : ''}>الشعبة ${esc(x)}</option>`).join('')}</select>` : ''}
-        <button type="button" id="omr-xlsx">تصدير Excel</button><button type="button" id="omr-print-res">طباعة الدرجات</button></span></div>
+        <button type="button" id="omr-xlsx">تصدير Excel</button><button type="button" id="omr-print-res">طباعة الدرجات</button>
+        ${exam.results || exam.review ? '<button type="button" class="danger" id="omr-clear">حذف جميع النتائج وإعادة التصحيح</button>' : ''}</span></div>
       ${res.length ? `<table class="list omr-stack"><thead><tr><th>الطالب</th><th>الشعبة</th><th>النموذج</th><th>الاختيار (من ${fmt(max)})</th>${exam.essayMax ? `<th>المقالي (من ${fmt(exam.essayMax)})</th><th>المجموع</th>` : ''}<th>الرصد</th><th>ملاحظات</th><th></th></tr></thead><tbody>
         ${res.map(r => `<tr><td data-head>${esc(r.name)}</td><td data-label="الشعبة">${esc(r.section || '')}</td><td data-label="النموذج">(${esc(label(r.model))})</td><td data-label="الاختيار من ${fmt(max)}"><span><b>${fmt(r.score)}</b> <span class="small muted">${r.nCorrect}/${exam.items}</span></span></td>
           ${exam.essayMax ? `<td data-label="المقالي من ${fmt(exam.essayMax)}"><input type="number" class="omr-essay" data-essay="${r.id}" min="0" max="${exam.essayMax}" step="0.25" value="${r.essay ?? ''}" aria-label="درجة المقالي"></td><td data-label="المجموع">${r.essay == null ? '—' : fmt(Number(r.score) + Number(r.essay))}</td>` : ''}
@@ -354,8 +390,12 @@ async function tabResults(c, pre = null) {
           <td>${x.dist.map((d, o) => `<span class="${o === x.q.correct ? 'omr-right' : ''}">${LETTERS[o]} ${pct(d, x.n)}%</span>`).join(' ')}</td><td>${pct(x.blank, x.n)}%</td></tr>`).join('')}
       </tbody></table></div></section>` : ''}`;
   body.querySelectorAll('[data-essay]').forEach(inp => inp.onchange = async () => {
-    try { await api('/omr/essay', { method: 'POST', body: { id: Number(inp.dataset.essay), score: inp.value === '' ? null : Number(inp.value) } }); toast('حُفظت درجة المقالي'); }
-    catch (e) { fail(e); }
+    try {
+      const score = inp.value === '' ? null : Number(inp.value);
+      await api('/omr/essay', { method: 'POST', body: { id: Number(inp.dataset.essay), score } });
+      const r = data.results.find(x => x.id === Number(inp.dataset.essay)); if (r) r.essay = score; // للتصدير وعدّ ما سيُحذف
+      toast('حُفظت درجة المقالي');
+    } catch (e) { fail(e); }
   });
   body.querySelectorAll('[data-voidr]').forEach(b => b.onclick = async () => {
     const reason = prompt('سبب إلغاء الدرجة (مثل إعادة المسح):');
@@ -396,7 +436,7 @@ async function tabResults(c, pre = null) {
         ${exam.essayMax ? `<td>${r.essay == null ? '' : fmt(r.essay)}</td><td>${total(r) == null ? '' : fmt(total(r))}</td>` : ''}<td style="font-size:9pt">${sheetNotes(r.answers).map(esc).join('<br>')}</td></tr>`).join('')}</tbody></table>
       <p>عدد الطلاب ${list.length} · المتوسط ${fmt(mean)} من ${fmt(max)}${missing.length ? ` · لم تُرصد: ${missing.map(esc).join('، ')}` : ''}</p></div>`]);
   };
-  body.querySelector('#omr-xlsx').onclick = async () => {
+  const exportXlsx = async (res, sec) => {
     try {
       const XLSX = await loadXlsx();
       const head = ['الطالب', 'الشعبة', 'اسم المستخدم', 'النموذج', 'الاختيار من متعدد', 'من', ...(exam.essayMax ? ['المقالي', 'المجموع'] : []), 'الرصد', 'ملاحظات'];
@@ -410,4 +450,7 @@ async function tabResults(c, pre = null) {
       XLSX.writeFile(wb, `itqan-omr-${exam.id}${sec ? '-section-' + sec.replace(/[^\w-]/g, '') : ''}.xlsx`);
     } catch (e) { fail(e); }
   };
+  body.querySelector('#omr-xlsx').onclick = () => exportXlsx(res, sec);
+  body.querySelector('#omr-clear')?.addEventListener('click', () => clearResults(c, {
+    essays: data.results.filter(r => r.essay != null).length, exportAll: () => exportXlsx(data.results, '') }));
 }

@@ -30,8 +30,9 @@ const markError = (rec, error) => tx('readwrite', s => s.put({ ...rec, error }))
 // خطأ مؤقت (شبكة أو ازدحام): تبقى القراءة في الطابور. خطأ دائم (مثل اختبار مغلق): تبقى ومعها سببه ليراها المعلم.
 export const isTransient = e => !e?.status || e.status === 503 || /fetch|network|NetworkError|Load failed/i.test(e?.message || '');
 
-let flushing = null;
+let flushing = null, held = false;
 export function flush(owner, send, onResult) {
+  if (held) return Promise.resolve(0);
   flushing ||= (async () => {
     let sent = 0;
     try {
@@ -44,4 +45,17 @@ export function flush(owner, send, onResult) {
     return sent;
   })();
   return flushing;
+}
+
+// حذف نتائج اختبار لإعادة تصحيحه: قراءاته المحفوظة على هذا الجهاز لو أُرسلت بعد الحذف لأعادت درجات قديمة.
+// يُنتظر الإرسال الجاري ويُوقف الجديد أثناء الحذف، ولا تُمسح القراءات من الجهاز إلا بعد نجاحه على الخادم. تعيد نتيجة الحذف وعدد ما مُسح.
+export async function clearExam(owner, exam, serverDelete) {
+  held = true;
+  try {
+    await flushing?.catch(() => {});
+    const result = await serverDelete();
+    const mine = (await pending(owner).catch(() => [])).filter(x => x.exam === exam);
+    for (const x of mine) await remove(x.id);
+    return { result, removed: mine.length };
+  } finally { held = false; }
 }
