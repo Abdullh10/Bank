@@ -11,7 +11,8 @@ const END = 'A-Za-z0-9\\u0370-\\u03FF\\u00B2\\u00B3\\u00B9⁰-⁹₀-₉°%⁺�
 const START = 'A-Za-z0-9\\u0370-\\u03FF\\u00B2\\u00B3\\u00B9⁰-⁹₀-₉°';
 // قد يبدأ المقطع الطويل أيضًا بقوس أو جذر أو خط (مثل «(105 ÷ 300)» و«√(4 ÷ 28)» و«[↑↓] 2s»)، لكن المقطع المفرد لا يشمل هذه الرموز.
 const START_LONG = `${START}\\[(√|↑↓⇅½`;
-const RUN = new RegExp(`[${START_LONG}][${IN}]*[${END}]|[${START}%]`, 'g');
+// النقطتان بين طرفين لاتينيين أو رقميين («3 : 2» و«4:30») جزء من المقطع، وإلا عُزل كل طرف وحده فانقلبت النسبة أو الوقت؛ أما «الخطوة 1: 2» فلا.
+const RUN = new RegExp(`[${START_LONG}](?: :(?= [${START}])|[${IN}]|:(?=[${START}]))*[${END}]|[${START}%]`, 'g');
 const SKIP = new Set(['INPUT', 'TEXTAREA', 'SELECT', 'OPTION', 'SCRIPT', 'STYLE', 'CODE', 'PRE', 'NOSCRIPT']);
 const HAS_RTL = /[֐-ࣿ]/;
 const LATIN = /[A-Za-z0-9\u0370-\u03FF]/, SYMBOL = /[^A-Za-z0-9\u0370-\u03FF\s]|\s\S/;

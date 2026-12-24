@@ -43,6 +43,8 @@ async function rpc(fn, args = {}, retried = false) {
   if (error && isTransient(error)) throw Object.assign(new Error(BUSY), { status: 503 });
   if (error) {
     const msg = error.message || 'تعذر تنفيذ الطلب';
+    // PT403: إيقاف مؤقت لحسابات الطلاب (student_pause)؛ تعرض الواجهة شاشة السبب بدل رسالة خطأ
+    if (error.code === 'PT403') throw Object.assign(new Error(msg), { status: 403, paused: true });
     const status = error.code === '28000' || error.code === 'PGRST301' || /JWT expired|invalid JWT/i.test(msg) ? 401 : error.code === '42501' ? 403 : error.code === 'P0002' ? 404 : 400;
     throw Object.assign(new Error(msg), { errors: error.code === '22023' ? msg.split('؛ ') : undefined, status });
   }
@@ -296,6 +298,13 @@ export async function supaApi(path, { method = 'GET', body = {} } = {}) {
   if (p === '/staff/home') return rpc('staff_home_summary', { p_course: course });
   if (p === '/admin/rank/term') return method === 'GET' ? rpc('admin_get_rank_term') : rpc('admin_start_new_term', { p_note: body.note ?? null });
   if (p === '/admin/students') return rpc('admin_list_students');
+  if (p === '/admin/students/pause') {
+    try { return method === 'GET' ? await rpc('admin_get_student_pause') : await rpc('admin_set_student_pause', { p_active: !!body.active, p_reason: body.reason || null }); }
+    catch (e) {
+      if (/Could not find the function|does not exist/i.test(e.message)) throw Object.assign(new Error('الإيقاف المؤقت يتطلب تحديث قاعدة البيانات: نفّذ الملف student-pause-2026-12-24.sql ثم أعد تحميل الصفحة.'), { status: 400, needsSql: true });
+      throw e;
+    }
+  }
   if (p === '/admin/students/update') {
     await rpc('admin_update_student', { p_id: body.id, p_name: body.name, p_section: body.section, p_role: body.role, p_grade: body.grade ?? null });
     return { ok: true };

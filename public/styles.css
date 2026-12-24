@@ -887,6 +887,15 @@ fieldset.field legend { font-weight: 600; margin-bottom: .4rem; color: var(--ink
 .st-opt.ok[disabled], .st-opt.bad[disabled] { color: var(--ink); opacity: 1; }
 .as-bulk { display: flex; align-items: center; gap: .9rem; flex-wrap: wrap; margin: .3rem 0 .6rem; padding: .55rem .8rem; background: var(--surface-2); border-radius: 12px; }
 .as-bulk #as-del-many { margin-inline-start: auto; }
+.pz-on { border-color: var(--bad); }
+#pause-card .notice p, .st-paused .notice p { margin: .25rem 0 0; overflow-wrap: anywhere; }
+#pz-form textarea { width: 100%; }
+#pause-card .actions[hidden] { display: none; }
+#pz-form .field { display: grid; gap: .35rem; margin-top: .7rem; }
+#pz-form .actions, #pause-card .actions { margin-top: .6rem; }
+.st-paused .notice { margin: .8rem 0; }
+.st-paused .notice p { font-size: 1.05rem; font-weight: 600; white-space: pre-line; }
+.st-paused #pz-out { width: 100%; margin-top: .5rem; justify-content: center; }
 .as-chk { width: 2.4rem; text-align: center; }
 .as-chk input { width: 1.1rem; height: 1.1rem; margin: 0; }
 .as-table tr.picked td { background: var(--bad-soft); }
