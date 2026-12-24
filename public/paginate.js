@@ -48,7 +48,31 @@ function pagesOf(paper) {
     cur.push(a);
     if (cur.length === 1) pageTop = y0;
   });
+  // «انتهت الأسئلة» لا تُطبع وحدها في صفحة: ينتقل معها آخر سؤال
+  const last = pages[pages.length - 1], prev = pages[pages.length - 2];
+  if (prev && last.length === 1 && last[0].matches('.paper-end') && prev.length > 1 && prev[prev.length - 1].matches('.pq')) {
+    last.unshift(prev.pop());
+    while (prev.length > 1 && keepNext(prev[prev.length - 1])) last.unshift(prev.pop());
+  }
   return pages.filter(p => p.length);
+}
+
+// البدائل في أقل عدد من الأسطر يتسع لها عرض الصفحة فعلًا (بالقياس لا بعدد الحروف): صف واحد، ثم عمودان، ثم بديل في كل سطر
+const OPT_CLS = { 4: 'n4', 3: '', 2: 'two', 1: 'stack' };
+function fitOptions(root) {
+  const boxes = [...root.querySelectorAll('.pq-opts')];
+  root.classList.add('pp-natural');
+  const need = boxes.map(b => Math.max(0, ...[...b.children].map(s => s.getBoundingClientRect().width)));
+  root.classList.remove('pp-natural');
+  const plan = boxes.map((b, i) => {
+    const cs = getComputedStyle(b), gap = parseFloat(cs.columnGap) || 0, w = b.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const fits = n => need[i] <= (w - gap * (n - 1)) / n - 1;
+    const n = b.children.length;
+    return (n === 3 || n === 4) && fits(n) ? n : n > 1 && fits(2) ? 2 : 1;
+  });
+  const cls = plan.map(n => ('pq-opts ' + OPT_CLS[n]).trim());
+  boxes.forEach((b, i) => { b.className = cls[i]; });
+  return cls;
 }
 
 // يعيد بناء صفحة من وحداتها مع آبائها (القسم والقائمة) بنسخ سطحية، ويضبط بداية الترقيم في القوائم
@@ -83,6 +107,7 @@ export async function paginatePapers(out, mode = 'fixed') {
   const imgs = [...meas.querySelectorAll('img')].filter(i => !i.complete);
   if (imgs.length) await Promise.race([Promise.all(imgs.map(i => i.decode().catch(() => {}))), new Promise(r => setTimeout(r, 3000))]);
   document.body.classList.add('pp-measuring');
+  fitOptions(meas);
   const paged = Object.assign(document.createElement('div'), { className: 'papers-paged pp-' + mode });
   if (MODES[mode].zoom !== 1) paged.style.setProperty('--pp-zoom', MODES[mode].zoom.toFixed(3));
   for (const set of meas.querySelectorAll('.set-student, .set-key')) {
@@ -145,6 +170,11 @@ export async function studentPages(out) {
   const imgs = [...meas.querySelectorAll('img')].filter(i => !i.complete);
   if (imgs.length) await Promise.race([Promise.all(imgs.map(i => i.decode().catch(() => {}))), new Promise(r => setTimeout(r, 3000))]);
   document.body.classList.add('pp-measuring');
-  try { return Math.max(...[...set.children].map(p => pagesOf(p).length)); }
+  try {
+    // المعاينة على الشاشة تتبع توزيع البدائل نفسه
+    const cls = fitOptions(set);
+    papers.flatMap(p => [...p.querySelectorAll('.pq-opts')]).forEach((b, i) => { b.className = cls[i]; });
+    return Math.max(...[...set.children].map(p => pagesOf(p).length));
+  }
   finally { meas.remove(); document.body.classList.remove('pp-measuring'); }
 }

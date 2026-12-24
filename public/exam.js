@@ -253,7 +253,7 @@ export async function pageExam(ctx) {
           <div><label for="x-mmark">درجة سؤال الاختيار</label><input id="x-mmark" type="number" min="0.25" step="0.25" value="${o.mcqMark}"></div>
           ${noEssay ? '' : `<div><label for="x-emark">درجة السؤال المقالي</label><input id="x-emark" type="number" min="0" step="0.5" value="${o.essayMark}" title="صفر = حسب توزيع الدرجات في السؤال"><span class="small muted">صفر = حسب توزيع الدرجات في سلم التصحيح</span></div>`}
           <div><label for="x-seed">رقم الاختيار (لإعادة إنتاج الاختبار نفسه)</label><input id="x-seed" type="number" value="${o.seed}"></div>
-          <div><label for="x-density">تنسيق الورقة (A4)</label><select id="x-density">${[['auto', 'تلقائي: صفحتان قدر الإمكان'], ['normal', 'عادي'], ['compact', 'مضغوط']]
+          <div><label for="x-density">تنسيق الورقة (A4)</label><select id="x-density">${[['auto', 'تلقائي: أقل عدد من الصفحات'], ['normal', 'عادي'], ['compact', 'مضغوط']]
             .map(([v, t]) => `<option value="${v}" ${o.density === v ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
         </div>
         ${chk('opt', 'shuffleOptions', o.shuffleOptions, 'خلط ترتيب البدائل بين النماذج')}
@@ -533,7 +533,7 @@ export function mountPapers(out, { exam: ex, header: h, opts: o, hasAnswers, esc
     </article>`;
 
   // ---------- ملاءمة صفحات A4 ----------
-  const DENSITIES = ['', 'dense-1', 'dense-2'];
+  const DENSITIES = ['', 'dense-1', 'dense-2', 'dense-3'];
   // سطر واحد: يصغّر الخط تدريجيًا حتى يتسع النص في عرضه (لا يقل عن min نقطة). يعيد true إن اتسع.
   const fitLine = (el, min = 8) => {
     el.style.fontSize = ''; el.style.whiteSpace = 'nowrap';
@@ -551,17 +551,20 @@ export function mountPapers(out, { exam: ex, header: h, opts: o, hasAnswers, esc
   const fitPapers = async out => {
     if (document.fonts?.ready) await document.fonts.ready.catch(() => {});
     const papers = [...out.querySelectorAll('.paper')];
-    const setLevel = lv => papers.forEach(p => { p.classList.remove('dense-1', 'dense-2'); if (DENSITIES[lv]) p.classList.add(DENSITIES[lv]); });
+    const setLevel = lv => papers.forEach(p => { p.classList.remove('dense-1', 'dense-2', 'dense-3'); if (DENSITIES[lv]) p.classList.add(DENSITIES[lv]); });
     // عدد الصفحات بالتقسيم الفعلي للطباعة (الأسئلة لا تنقسم بين صفحتين)، لا بتقدير الارتفاع الكلي
     const maxPages = async () => { fitLines(papers); return studentPages(out); };
     let level = 0;
     if (o.density === 'compact') level = 2;
     else if (o.density === 'auto') {
-      // أخف تنسيق يجعل الورقة صفحتين أو أقل؛ وإن تعذّر يبقى التنسيق الذي يقلل عدد الصفحات أكثر
-      const tries = [];
-      for (const lv of [0, 1, 2]) { setLevel(lv); tries.push({ lv, pages: await maxPages() }); if (tries[tries.length - 1].pages <= 2) break; }
-      const fit = tries.find(t => t.pages <= 2);
-      level = fit ? fit.lv : tries.reduce((a, b) => (b.pages < a.pages ? b : a)).lv;
+      // أقل عدد صفحات بأخف تنسيق يحققه؛ والتنسيق الأصغر (dense-3) للوصول إلى صفحتين أو تقليل ما زاد عليهما، لا لضغط صفحتين في واحدة
+      let best = { lv: 0, pages: Infinity };
+      for (const lv of [0, 1, 2, 3]) {
+        if (best.pages === 1 || (lv === 3 && best.pages <= 2)) break;
+        setLevel(lv); const pages = await maxPages();
+        if (pages < best.pages) best = { lv, pages };
+      }
+      level = best.lv;
     }
     setLevel(level);
     const n = Math.max(1, await maxPages());

@@ -645,7 +645,7 @@ label.chk input { width: auto; }
 .pq-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1mm 5mm; padding-inline-start: 9mm; margin-top: 1mm; }
 .pq-opts.stack { grid-template-columns: 1fr; }
 .pq-opts.n4 { grid-template-columns: repeat(4, 1fr); }
-.pq-opts.n4.two { grid-template-columns: repeat(2, 1fr); }
+.pq-opts.two, .pq-opts.n4.two { grid-template-columns: repeat(2, 1fr); }
 .pq-opts b { color: var(--brand-p); }
 .paper-table { width: auto; margin: 1.5mm 9mm 1mm 0; }
 .answer-grid { margin-bottom: 3mm; table-layout: fixed; }
@@ -677,9 +677,12 @@ label.chk input { width: auto; }
 .pp-measure .paper { width: auto; min-height: 0; padding: 0; box-shadow: none; border-radius: 0; max-width: none; }
 .pp-measure .set-student, .pp-measure .set-key, .pp-measure .paper-q, .pp-measure .paper-mcq, .pp-measure .paper-essay { display: block; }
 .pp-measure .q-fig img { max-height: 200px; }
+.pp-natural .pq-opts { display: block; }
+.pp-natural .pq-opts > span { display: inline-block; white-space: nowrap; }
 @media print {
   body.exam-printing > *:not(.papers-paged) { display: none !important; }
-  body.exam-printing { margin: 0 !important; padding: 0 !important; background: #fff !important; }
+  /* min-height: ارتفاع الشاشة كان يضيف في Safari صفحة بيضاء بعد الاختبار ذي الصفحة الواحدة */
+  body.exam-printing { margin: 0 !important; padding: 0 !important; background: #fff !important; min-height: 0 !important; height: auto !important; display: block !important; }
   body.exam-printing::before, body.exam-printing::after { display: none !important; }
   body.exam-printing .papers-paged { display: block; }
   /* صفحة A4 كاملة بحشوة بدل هامش المتصفح؛ رقم الصفحة لكل نموذج في أسفلها */
@@ -931,7 +934,31 @@ fieldset.field legend { font-weight: 600; margin-bottom: .4rem; color: var(--ink
 .paper.dense-2 .paper-info td { height: 6.5mm; }
 .paper.dense-2 .paper-info th, .paper.dense-2 .paper-info td, .paper.dense-2 .answer-grid th, .paper.dense-2 .answer-grid td { padding: 1mm 2mm; }
 .paper.dense-2 .answer-grid td { height: 6.5mm; }
-.paper.dense-2 .paper-end { margin-top: 4mm; }
+/* الترويسة وجداول البيانات في التنسيق المضغوط: كانت تأخذ خُمسي الصفحة الأولى */
+.paper.dense-2 .paper-end, .paper.dense-3 .paper-end { margin-top: 2.5mm; padding-top: 1mm; font-size: 10pt; }
+.paper.dense-1 .paper-info, .paper.dense-1 .paper-meta, .paper.dense-1 .paper-instr { margin-top: 2mm; }
+.paper.dense-1 .paper-score .score-box { height: 7mm; }
+:is(.paper.dense-2, .paper.dense-3) :is(.paper-info, .paper-meta, .paper-instr) { margin-top: 1.6mm; }
+:is(.paper.dense-2, .paper.dense-3) :is(.paper-info, .paper-score, .answer-grid) :is(th, td) { padding: .5mm 2mm; line-height: 1.35; }
+:is(.paper.dense-2, .paper.dense-3) .paper-score .score-box { height: 5.5mm; }
+:is(.paper.dense-2, .paper.dense-3) .paper-info td { height: 6mm; }
+:is(.paper.dense-2, .paper.dense-3) .model-badge { padding: .5mm 3mm; line-height: 1.3; }
+:is(.paper.dense-2, .paper.dense-3) .paper-instr { padding: 1mm 3mm; }
+:is(.paper.dense-2, .paper.dense-3) .q-title { margin-bottom: 1.6mm; padding-bottom: .5mm; font-size: 11pt; line-height: 1.45; }
+:is(.paper.dense-2, .paper.dense-3) .answer-grid { margin-bottom: 1.6mm; }
+:is(.paper.dense-2, .paper.dense-3) .answer-grid td { height: 6mm; }
+:is(.paper.dense-2, .paper.dense-3) .paper-table :is(th, td) { padding: .5mm 2.5mm; }
+:is(.paper.dense-2, .paper.dense-3) .pq-n { min-width: 5.4mm; height: 5.4mm; font-size: 9pt; line-height: 1; }
+:is(.paper.dense-2, .paper.dense-3) .paper-head { padding: 1.8mm 4mm; }
+:is(.paper.dense-2, .paper.dense-3) .ph-logo img { height: 18mm; }
+:is(.paper.dense-2, .paper.dense-3) :is(.ph-right, .ph-left) { font-size: 9.5pt; line-height: 1.5; }
+.paper.dense-3 { font-size: 10.2pt; line-height: 1.36; }
+.paper.dense-3 .paper-q { margin-top: 1.8mm; }
+.paper.dense-3 .pq { padding: .4mm 0 .7mm; }
+.paper.dense-3 .pq-opts { gap: 0 4mm; margin-top: 0; }
+.paper.dense-3 .paper-table { font-size: 9.6pt; margin-block: .6mm; }
+.paper.dense-3 .answer-lines div { height: 6.4mm; }
+.paper.dense-3 .key-list li { padding: .6mm 0; font-size: 10pt; }
 
 /* ---------- لوحة المؤشرات ---------- */
 :root { --d-mark: #2f4f9f; --d-track: var(--surface-3); --d-seq-1: #9fb3e6; --d-seq-2: #5375cc; --d-seq-3: #1e3577; }
@@ -1917,7 +1944,7 @@ td.nowrap { white-space: nowrap; }
 .omr-measure .omr-doc > * { display: flow-root; }
 @media print {
   body.omr-printing > :not(.omr-print) { display: none !important; }
-  body.omr-printing { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+  body.omr-printing { background: #fff !important; margin: 0 !important; padding: 0 !important; min-height: 0 !important; }
   body.omr-printing::before, body.omr-printing::after { display: none !important; }
   body.omr-printing .omr-print { display: block; }
   /* كل عنصر صفحة مستقلة؛ لا فاصل بعد الأخيرة */
