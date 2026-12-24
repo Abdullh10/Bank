@@ -150,8 +150,9 @@ export async function pageDashboard(ctx) {
   document.getElementById('d-print').onclick = () => window.print();
   if (can('progress') && document.getElementById('honors')) loadHonors(ctx);
   if (can('review')) {
-    const NAMES = { create: 'إنشاء', edit: 'تعديل', status: 'تغيير الحالة', exclude: 'استبعاد', restore: 'إرجاع', duplicate: 'نسخ', approve: 'اعتماد', return: 'إعادة', reset: 'إلغاء الاعتماد' };
-    const ENT = { question: 'سؤال', objective: 'هدف', supplement: 'محتوى مكمّل', course: 'مقرر', subject: 'مادة', teacher_subject: 'إسناد معلم لمادة' };
+    const NAMES = { create: 'إنشاء', edit: 'تعديل', status: 'تغيير الحالة', exclude: 'استبعاد', restore: 'إرجاع', duplicate: 'نسخ', approve: 'اعتماد', return: 'إعادة', reset: 'إلغاء الاعتماد',
+      pause_all: 'إيقاف مؤقت للجميع', pause_reason: 'تعديل سبب الإيقاف', resume_all: 'إعادة التفعيل' };
+    const ENT = { question: 'سؤال', objective: 'هدف', supplement: 'محتوى مكمّل', course: 'مقرر', subject: 'مادة', teacher_subject: 'إسناد معلم لمادة', students: 'حسابات الطلاب' };
     try {
       const rows = await api('/revisions?limit=30');
       const el = document.getElementById('revs');

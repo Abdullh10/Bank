@@ -39,6 +39,9 @@ export async function pageTeacherProgress(ctx, section = '') {
     return `<td><span class="badge" title="${esc(why)}">غير مؤهل بعد</span>${why ? `<div class="small muted">${r.fast ? '' : 'يحتاج '}${esc(why)}</div>` : ''}</td>`;
   };
   const ar = (a, b) => String(a || '').localeCompare(String(b || ''), 'ar');
+  // «نخبة»: من حلّ 80% من أسئلة المقرر المعتمدة (الحساب نفسه في قائمة التميّز)
+  const isElite = st => !!quality[st.username]?.elite;
+  const eliteN = d.students.filter(isElite).length;
   const rankOf = st => ranks?.[st.username]?.rank ?? Infinity;
   const students = ranks && tpSort === 'rank'
     ? [...d.students].sort((a, b) => ar(a.section, b.section) || rankOf(a) - rankOf(b) || ar(a.name, b.name)) : d.students;
@@ -48,8 +51,9 @@ export async function pageTeacherProgress(ctx, section = '') {
         <select id="tp-sec"><option value="">كل الشعب</option>${d.sections.map(s => `<option ${s === section ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></label>
         ${ranks ? `<label class="small">الترتيب<select id="tp-sort"><option value="rank" ${tpSort === 'rank' ? 'selected' : ''}>الترتيب في الشعبة</option><option value="name" ${tpSort === 'name' ? 'selected' : ''}>الشعبة ثم الاسم</option></select></label>` : ''}</div></section>
     <section class="card">${ttl('students', 'الطلاب')}
+      ${eliteN ? `<p class="small tp-elite"><span class="badge elite">نخبة</span> ${eliteN === 1 ? 'طالب واحد' : eliteN === 2 ? 'طالبان' : eliteN <= 10 ? `${eliteN} طلاب` : `${eliteN} طالبًا`} حلّ 80% فأكثر من أسئلة المقرر.</p>` : ''}
       ${d.students.length ? `<div class="table-wrap"><table class="list"><thead><tr><th>الطالب</th><th>الصف</th><th>الشعبة</th>${ranks ? '<th>الترتيب في الشعبة</th>' : ''}<th>الجلسات</th><th>الأسئلة</th><th>نسبة الصحة</th><th>جودة التدريب</th><th>آخر نشاط</th></tr></thead><tbody>
-        ${students.map(s => `<tr><td>${esc(s.name)} <span class="small muted ltr">${esc(s.username)}</span></td><td>${esc(s.grade || '—')}</td><td>${esc(s.section || '—')}</td>
+        ${students.map(s => `<tr><td>${esc(s.name)} ${isElite(s) ? '<span class="badge elite" title="حلّ 80% من أسئلة المقرر">نخبة</span> ' : ''}<span class="small muted ltr">${esc(s.username)}</span></td><td>${esc(s.grade || '—')}</td><td>${esc(s.section || '—')}</td>
           ${ranks ? rCell(s) : ''}<td>${s.sessions}</td><td>${s.answered}</td><td>${s.answered ? pct(s.correct, s.answered) + '%' : '—'}</td>
           ${qCell(s)}<td class="small">${esc(hijri(s.lastActive))}</td></tr>`).join('')}
       </tbody></table></div>
@@ -584,6 +588,55 @@ export function parseStudentLines(text) {
 const adminFilter = { grade: '', section: '', q: '' };
 export const resetStaffState = () => { Object.assign(adminFilter, { grade: '', section: '', q: '' }); Object.assign(commsFilter, { subject: '', kind: '' }); };
 
+// الإيقاف المؤقت لكل حسابات الطلاب: السبب مطلوب ويظهر للطالب، ولا تتغير حالة كل حساب على حدة
+const PAUSE_REASONS = ['فترة الاختبارات', 'إجازة رسمية', 'صيانة وتحديث للمنصة'];
+async function pauseCard(ctx) {
+  const { esc, api, fail, toast } = ctx, el = document.getElementById('pause-card');
+  if (!el) return;
+  const head = ttl('sliders', 'إيقاف حسابات الطلاب مؤقتًا', 'h2', 30);
+  let p;
+  try { p = await api('/admin/students/pause'); } catch (e) {
+    if (!e?.stale) el.innerHTML = `${head}<p class="notice">${esc(e.message)}</p>`;
+    return;
+  }
+  const post = async (btn, body, msg) => {
+    btn.disabled = true;
+    try { p = await api('/admin/students/pause', { method: 'POST', body }); toast(msg); draw(); } catch (e) { btn.disabled = false; fail(e); }
+  };
+  // نموذج السبب: للإيقاف أول مرة، ولتعديل سبب إيقاف قائم
+  const form = () => {
+    const box = el.querySelector('#pz-form'), edit = p.active;
+    box.innerHTML = `<label class="field" for="pz-reason">سبب الإيقاف (يظهر للطلاب)
+        <textarea id="pz-reason" rows="2" maxlength="300" placeholder="مثال: فترة الاختبارات النهائية، ونعود يوم الأحد بإذن الله">${edit ? esc(p.reason) : ''}</textarea></label>
+      <div class="actions pz-quick">${PAUSE_REASONS.map(r => `<button type="button" class="small" data-r="${esc(r)}">${esc(r)}</button>`).join('')}</div>
+      <div class="actions"><button type="button" id="pz-go" class="${edit ? 'primary' : 'danger'}">${edit ? 'حفظ السبب' : 'إيقاف جميع الطلاب الآن'}</button><button type="button" id="pz-cancel">إلغاء</button></div>`;
+    const ta = box.querySelector('#pz-reason'); ta.focus();
+    box.querySelectorAll('[data-r]').forEach(b => { b.onclick = () => { ta.value = b.dataset.r; ta.focus(); }; });
+    box.querySelector('#pz-cancel').onclick = draw;
+    box.querySelector('#pz-go').onclick = e => {
+      const reason = ta.value.trim();
+      if (reason.length < 3) { ta.focus(); return toast('اكتب سبب الإيقاف؛ سيظهر للطلاب', true); }
+      if (!edit && !confirm(`إيقاف جميع حسابات الطلاب (${p.students}) في كل المقررات؟\n\nسيظهر لهم: «${reason}»\n\nلا يُحذف شيء، وتعيد التفعيل بزر واحد.`)) return;
+      post(e.currentTarget, { active: true, reason }, edit ? 'حُفظ السبب' : 'أُوقفت حسابات الطلاب مؤقتًا');
+    };
+  };
+  const draw = () => {
+    el.classList.toggle('pz-on', p.active);
+    el.innerHTML = p.active ? `${head}
+      <div class="notice bad" role="status"><b>حسابات الطلاب موقوفة الآن</b> منذ ${esc(hijri(p.at, true))}${p.by ? ` · ${esc(p.by)}` : ''}
+        <p dir="auto">السبب الظاهر للطلاب: «${esc(p.reason)}»</p></div>
+      <div class="actions"><button type="button" class="primary" id="pz-resume">إعادة تفعيل جميع الطلاب</button><button type="button" id="pz-open">تعديل السبب</button></div>
+      <div id="pz-form"></div>` : `${head}
+      <p class="small muted">يوقف دخول جميع الطلاب (${p.students}) إلى التدريب في كل المقررات، وتظهر لهم رسالة بالسبب. لا يُحذف شيء، ولا يتأثر حساب المعلم ولا الفريق.</p>
+      <div class="actions"><button type="button" class="danger" id="pz-open">إيقاف جميع الطلاب مؤقتًا</button></div>
+      <div id="pz-form"></div>`;
+    el.querySelector('#pz-open').onclick = e => { e.currentTarget.closest('.actions').hidden = true; form(); };
+    const rs = el.querySelector('#pz-resume');
+    if (rs) rs.onclick = () => { if (confirm('إعادة تفعيل جميع حسابات الطلاب الآن؟ من أوقفته منفردًا يبقى موقوفًا.')) post(rs, { active: false }, 'أُعيد تفعيل حسابات الطلاب'); };
+  };
+  draw();
+}
+
 export async function pageAdminStudents(ctx) {
   const { esc, $app, api, fail, toast } = ctx;
   const all = await api('/admin/students');
@@ -602,6 +655,7 @@ export async function pageAdminStudents(ctx) {
   $app.innerHTML = `
     <section class="hero"><div class="hero-ic">${icon('students', 52)}<div><h1>حسابات الطلاب</h1><p class="muted">الطالب يرى صفحة التدريب فقط: لا إجابات جماعية ولا مراجعة ولا منشئ اختبارات.</p></div></div>
       ${accountTabs('students', ctx)}</section>
+    ${ctx.state?.supabase ? '<section class="card" id="pause-card"></section>' : ''}
     <section class="card">${ttl('students', 'إضافة طلاب', 'h2', 30)}
       <div class="as-add">
         <div>
@@ -652,6 +706,7 @@ export async function pageAdminStudents(ctx) {
       </tbody></table></div>` : '<div class="empty">لا يوجد طلاب.</div>'}
     </section>`;
 
+  pauseCard(ctx);
   const showPreview = rows => {
     pending = rows;
     const el = document.getElementById('as-preview');

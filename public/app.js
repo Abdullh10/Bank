@@ -101,7 +101,14 @@ async function api(path, opts = {}) {
 }
 
 async function apiRaw(path, opts = {}) {
-  if (state.supabase) return supa.supaApi(path, opts);
+  if (state.supabase) {
+    try { return await supa.supaApi(path, opts); } catch (e) {
+      // أُوقفت حسابات الطلاب والصفحة مفتوحة: تظهر شاشة السبب مرة واحدة بدل رسالة خطأ لكل طلب
+      if (!e?.paused || state.user?.role !== 'student') throw e;
+      if (!state.user.paused) { state.user.paused = { reason: e.message.replace(/^.*?السبب:\s*/, '') }; route(); }
+      throw STALE;
+    }
+  }
   if (state.offline) throw new Error('تعذر الاتصال بقاعدة البيانات؛ تحقق من الإنترنت ثم أعد تحميل الصفحة.');
   const { method = 'GET', body } = opts;
   const res = await fetch('api' + path, {
@@ -1026,7 +1033,7 @@ function pageLogin() {
     try {
       const r = await api('/login', { method: 'POST', body: { username: user.value, password: pass.value } });
       state.user = r.user; renderUserbox();
-      if (r.user.role !== 'pending') toast('مرحبًا ' + r.user.displayName);
+      if (r.user.role !== 'pending' && !r.user.paused) toast('مرحبًا ' + r.user.displayName);
       location.hash = '#/'; route();
     } catch (err) { fail(err); btn.disabled = false; btn.textContent = 'دخول'; }
   };
@@ -1041,6 +1048,30 @@ function pagePending() {
     <button type="button" class="primary" id="p-out">تسجيل الخروج</button>
   </div></div>`;
   document.getElementById('p-out').onclick = async () => { state.user = null; await apiRaw('/logout', { method: 'POST' }).catch(() => {}); signedOut(); };
+}
+
+// إيقاف مؤقت لكل حسابات الطلاب (من صفحة الحسابات): يرى الطالب السبب، ويعود بزر واحد بعد إعادة التفعيل
+async function recheckPause() {
+  const r = await supa.supaApi('/me');
+  if (!r.user) { signedOut(); return true; }
+  state.user = r.user; renderUserbox(); route();
+  return !r.user.paused;
+}
+function pagePaused() {
+  const p = state.user.paused;
+  $app.innerHTML = `<div class="login-wrap"><div class="login-card st-paused">
+    ${LOGO}
+    <h1>${icon('history', 28)}<span>حسابات الطلاب موقوفة مؤقتًا</span></h1>
+    <p>مرحبًا ${esc(state.user.displayName)}</p>
+    <div class="notice" role="status"><b>السبب</b><p dir="auto">${esc(p.reason)}</p></div>
+    <p class="small muted">الإيقاف لجميع الطلاب. تدريبك ونقاطك محفوظة، وستعود المنصة كما تركتها عند إعادة التفعيل.</p>
+    <button type="button" class="primary" id="pz-retry">تحقق الآن</button>
+    <button type="button" id="pz-out">تسجيل الخروج</button>
+  </div></div>`;
+  document.getElementById('pz-retry').onclick = guard(async () => {
+    try { toast(await recheckPause() ? 'أُعيد تفعيل حسابك، أهلًا بعودتك' : 'ما زالت الحسابات موقوفة'); } catch (e) { fail(e); }
+  });
+  document.getElementById('pz-out').onclick = async () => { state.user = null; await apiRaw('/logout', { method: 'POST' }).catch(() => {}); signedOut(); };
 }
 
 // ---------- الموجّه ----------
@@ -1077,10 +1108,10 @@ async function route() {
   document.body.classList.remove('print-student', 'print-teacher', 'exam-printing', 'xprint-student', 'xprint-key', 'xprint-all');
   document.querySelector('.papers-paged')?.remove(); setPageRule(null); // إن لم يُطلق المتصفح afterprint
   // المنصة مغلقة: بلا دخول تظهر صفحة الدخول فقط، والحساب غير المفعّل يرى رسالة الانتظار.
-  const locked = !state.user || state.user.role === 'pending';
+  const locked = !state.user || state.user.role === 'pending' || !!state.user.paused;
   document.body.classList.toggle('locked', locked);
   document.body.classList.remove('booting');
-  if (locked) { if (state.user) pagePending(); else pageLogin(); window.scrollTo(0, 0); return; }
+  if (locked) { if (state.user?.paused) pagePaused(); else if (state.user) pagePending(); else pageLogin(); window.scrollTo(0, 0); return; }
   // القائمة حسب الدور: الطالب يرى «تدرّب» و«سجلي» فقط، و«حسابات الطلاب» للمشرف.
   const role = state.user.role, isStudent = role === 'student';
   document.querySelectorAll('[data-perm]').forEach(a => {
@@ -1357,6 +1388,8 @@ function pageBusy() {
 let hiddenAt = 0;
 document.addEventListener('visibilitychange', async () => {
   if (document.hidden) { hiddenAt = Date.now(); return; }
+  // شاشة الإيقاف المؤقت: يكفي الرجوع إلى التبويب ليعرف الطالب أنه أُعيد تفعيله
+  if (state.supabase && state.user?.paused) { recheckPause().catch(() => {}); return; }
   if (!state.supabase || !state.user || Date.now() - hiddenAt < 10 * 60 * 1000) return;
   document.body.classList.add('locked', 'booting');
   try {
@@ -1368,6 +1401,7 @@ document.addEventListener('visibilitychange', async () => {
   // الجلسة سليمة: تبقى الصفحة كما هي (دون إعادة رسم تُضيع اختبارًا قيد الإعداد أو تدريبًا قيد الحل)
   document.body.classList.toggle('locked', state.user.role === 'pending');
   document.body.classList.remove('booting');
+  if (state.user.paused) route();
 });
 
 // عرض الأرقام والوحدات والصيغ داخل النص العربي بترتيبها الصحيح (عرض فقط؛ لا يُكتب في البيانات)
