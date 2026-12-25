@@ -110,8 +110,8 @@ export function pageStudentConfirm(ctx) {
 // kind: «course» صفحة «تدرّب» للمقرر الدراسي، و«tahsili» قسم «الاستعداد للتحصيلي» (المواد الأربع ووحداتها)؛ لكل منهما دروسه فقط
 let homeKind = 'course';
 const SUBJECT_ICONS = { 1: 'drop', 2: 'molecule', 3: 'atom', 4: 'calc' };
-// مواد التحصيلي المفتوحة للطالب (رقم المادة في المقرر): الكيمياء والفيزياء والرياضيات حتى يجهز محتوى الأحياء
-const TAHSILI_OPEN = [2, 3, 4];
+// مواد التحصيلي المفتوحة للطالب (رقم المادة في المقرر): المواد الأربع
+const TAHSILI_OPEN = [1, 2, 3, 4];
 export async function pageStudentHome(ctx, kind = 'course') {
   const { state, esc, $app, api, fail } = ctx;
   homeKind = kind;
