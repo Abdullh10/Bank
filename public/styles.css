@@ -898,6 +898,8 @@ fieldset.field legend { font-weight: 600; margin-bottom: .4rem; color: var(--ink
 #pz-form .actions, #pause-card .actions { margin-top: .6rem; }
 .st-paused .notice { margin: .8rem 0; }
 .st-paused .notice p { font-size: 1.05rem; font-weight: 600; white-space: pre-line; }
+/* رابط داخل سبب الإيقاف: وحدة واحدة من اليسار لليمين، يُضغط فيفتح مباشرة */
+.notice .ext-link { color: inherit; text-decoration: underline; text-underline-offset: 3px; unicode-bidi: isolate; direction: ltr; display: inline-block; max-width: 100%; text-align: left; overflow-wrap: anywhere; word-break: break-all; }
 .st-paused #pz-out { width: 100%; margin-top: .5rem; justify-content: center; }
 .as-chk { width: 2.4rem; text-align: center; }
 .as-chk input { width: 1.1rem; height: 1.1rem; margin: 0; }

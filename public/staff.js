@@ -3,6 +3,7 @@ import { icon, line } from './icons.js';
 import { SITE_URL } from './config.js';
 import { ROLE_NAMES, STAFF_ROLES } from './roles.js';
 import { hijri } from './dates.js';
+import { linkify, escHtml } from './bidi.js';
 import { ITEMS as SURVEY_ITEMS, itemsFor, openFor, surveyResultsHtml, printSurveyReport } from './survey.js';
 import { courseOptions, groupCourses, enrollDialog, sIcon, subjectOf } from './subjects.js';
 
@@ -624,7 +625,7 @@ async function pauseCard(ctx) {
     el.classList.toggle('pz-on', p.active);
     el.innerHTML = p.active ? `${head}
       <div class="notice bad" role="status"><b>حسابات الطلاب موقوفة الآن</b> منذ ${esc(hijri(p.at, true))}${p.by ? ` · ${esc(p.by)}` : ''}
-        <p dir="auto">السبب الظاهر للطلاب: «${esc(p.reason)}»</p></div>
+        <p dir="auto">السبب الظاهر للطلاب: «${linkify(p.reason, escHtml)}»</p></div>
       <div class="actions"><button type="button" class="primary" id="pz-resume">إعادة تفعيل جميع الطلاب</button><button type="button" id="pz-open">تعديل السبب</button></div>
       <div id="pz-form"></div>` : `${head}
       <p class="small muted">يوقف دخول جميع الطلاب (${p.students}) إلى التدريب في كل المقررات، وتظهر لهم رسالة بالسبب. لا يُحذف شيء، ولا يتأثر حساب المعلم ولا الفريق.</p>
