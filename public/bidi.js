@@ -74,3 +74,20 @@ export function stemHtml(s, esc) {
   return ps.map(p => (!AR_CHAR.test(noMath(p)) && /[A-Za-z]/.test(p)
     ? `<span class="stem-p stem-en" dir="ltr" lang="en">${esc(p)}</span>` : `<span class="stem-p">${esc(p)}</span>`)).join('');
 }
+
+// روابط داخل نص عربي (مثل سبب إيقاف الحسابات): كل رابط http/https يصير رابطًا قابلًا للضغط يفتح في نافذة جديدة،
+// ويُعرض من اليسار لليمين وحدةً واحدة (dir="ltr" يستثنيه من العزل أعلاه)، فلا ينقلب «https://» إلى آخر السطر.
+// علامات الترقيم الملاصقة لآخر الرابط («.» «،» «)») تبقى خارجه. بقية النص تُهرَّب بالدالة الممرَّرة.
+const URL_RE = /https?:\/\/[^\s<>"'«»]+/g;
+export const escHtml = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export function linkify(s, esc) {
+  const text = String(s ?? '');
+  let out = '', i = 0;
+  for (const m of text.matchAll(URL_RE)) {
+    const url = m[0].replace(/[.,،؛:;!?؟)\]]+$/, '');
+    if (!url.replace(/^https?:\/\//, '')) continue;
+    out += esc(text.slice(i, m.index)) + `<a class="ext-link" href="${escHtml(url)}" target="_blank" rel="noopener noreferrer" dir="ltr">${escHtml(url)}</a>`;
+    i = m.index + url.length;
+  }
+  return out + esc(text.slice(i));
+}

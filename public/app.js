@@ -15,7 +15,7 @@ import { setPageRule } from './paginate.js';
 import { pageCourses, pickCourse, rememberCourse, courseLine, isProgram } from './courses.js';
 import { pageSubjects, pageSubject, pageCompare, renderContext, pushRecent } from './subjects.js';
 import { icon, line, hydrateIcons, CHAPTER_ICONS } from './icons.js';
-import { startBidi, stemHtml } from './bidi.js';
+import { startBidi, stemHtml, linkify } from './bidi.js';
 import { startMath } from './math.js';
 import { qImages, okImage, MAX_IMAGES } from './media.js';
 import { hijri } from './dates.js';
@@ -1063,7 +1063,7 @@ function pagePaused() {
     ${LOGO}
     <h1>${icon('history', 28)}<span>حسابات الطلاب موقوفة مؤقتًا</span></h1>
     <p>مرحبًا ${esc(state.user.displayName)}</p>
-    <div class="notice" role="status"><b>السبب</b><p dir="auto">${esc(p.reason)}</p></div>
+    <div class="notice" role="status"><b>السبب</b><p dir="auto">${linkify(p.reason, escRaw)}</p></div>
     <p class="small muted">الإيقاف لجميع الطلاب. تدريبك ونقاطك محفوظة، وستعود المنصة كما تركتها عند إعادة التفعيل.</p>
     <button type="button" class="primary" id="pz-retry">تحقق الآن</button>
     <button type="button" id="pz-out">تسجيل الخروج</button>
