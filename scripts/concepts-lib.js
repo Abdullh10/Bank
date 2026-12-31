@@ -7,7 +7,7 @@ const path_ = path;
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const SUBJECTS = { chem: 2, phys: 3, math: 4 };
+export const SUBJECTS = { bio: 1, chem: 2, phys: 3, math: 4 };
 const read = rel => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 
 // اتجاه النص: الأرقام مع الوحدات والصيغ والعمليات الحسابية تُكتب داخل $…$

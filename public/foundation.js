@@ -25,6 +25,8 @@ const SUBJECTS = {
     tone: { phys1: 'teal', phys2: 'navy', 'phys3-1': 'green', 'phys3-2': 'gold' } },
   math: { num: 4, title: 'الرياضيات', books: { 'math1-1': 'رياضيات 1-1', 'math1-2': 'رياضيات 1-2', 'math2-1': 'رياضيات 2-1', 'math2-2': 'رياضيات 2-2', 'math3-1': 'رياضيات 3-1', 'math3-2': 'رياضيات 3-2' },
     tone: { 'math1-1': 'teal', 'math1-2': 'navy', 'math2-1': 'green', 'math2-2': 'gold', 'math3-1': 'rose', 'math3-2': 'teal' } },
+  bio: { num: 1, title: 'الأحياء', books: { bio1: 'أحياء 1', bio2: 'أحياء 2', bio3: 'أحياء 3' },
+    tone: { bio1: 'teal', bio2: 'navy', bio3: 'green' } },
 };
 const SUBJ_KEY = 'itqan.foundation.subject';
 let SK = (() => { try { return SUBJECTS[sessionStorage.getItem(SUBJ_KEY)] ? sessionStorage.getItem(SUBJ_KEY) : 'chem'; } catch { return 'chem'; } })();
@@ -98,7 +100,7 @@ export async function foundationEntry(ctx, box) {
   const started = m.concepts.some(c => c.state !== 'new' || c.stage > 0);
   box.innerHTML = `<div class="fd-entry">
     <div class="fd-entry-txt">${ttl('layers', 'التأسيس <span class="badge info">اختياري</span>', 'h2', 30)}
-      <p class="muted">دروس قصيرة (نحو 7 دقائق) تبني الفكرة من أساسها قبل التجميعات، لمن يحتاجها. الكيمياء أولًا.</p>
+      <p class="muted">دروس قصيرة (نحو 7 دقائق) تبني الفكرة من أساسها قبل التجميعات، لمن يحتاجها.</p>
       ${m.resume ? `<p class="small">أكمل من حيث توقفت: <b>${esc(m.resume.title)}</b></p>` : ''}</div>
     <div class="fd-entry-side">${started ? `<span class="fd-level ${lv.cls}">${esc(lv.t)}</span><span class="small muted">أتقنت ${m.readiness.mastered} من ${m.readiness.total}</span>` : ''}
       <a class="btn primary" href="${m.resume ? `#/foundation/${encodeURIComponent(m.resume.id)}` : subjectHref('chem')}">${m.resume ? 'أكمل الدرس' : started ? 'خريطة التأسيس' : 'ابدأ التأسيس'} ←</a></div></div>`;
@@ -502,7 +504,7 @@ async function bankPage(ctx) {
 let Q = null; // عرض الأسئلة الجاري
 async function qsPage(ctx, key) {
   const { api } = ctx;
-  const m = /^(chem|phys|math)~(?:u(\d{1,3})|c~([a-z0-9][a-z0-9._-]{1,100}))$/.exec(key);
+  const m = /^(chem|phys|math|bio)~(?:u(\d{1,3})|c~([a-z0-9][a-z0-9._-]{1,100}))$/.exec(key);
   if (!m) { location.replace('#/foundation/bank'); return; }
   const pr = qsPrefs();
   if (!Q || Q.key !== key || Q.order !== pr.order || Q.count !== pr.count) {
@@ -649,6 +651,19 @@ function sendDialog(ctx, concept, studs) {
   dlg.showModal();
 }
 
+function figDialog(im, esc) {
+  const dlg = document.createElement('dialog');
+  dlg.className = 'fd-zoom';
+  dlg.setAttribute('aria-label', im.alt || 'الرسم');
+  dlg.innerHTML = `<div class="dlg-head"><b>الرسم مكبّرًا <span class="muted small">(اسحبه لترى بقيته)</span></b><button type="button" class="linklike" id="fz-x">إغلاق</button></div>
+    <div class="fz-body"><img src="${esc(im.getAttribute('src'))}" alt="${esc(im.alt || '')}"></div>`;
+  document.body.append(dlg);
+  dlg.querySelector('#fz-x').onclick = () => dlg.close();
+  dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
+  dlg.onclose = () => dlg.remove();
+  dlg.showModal();
+}
+
 // ---------- مشغّل الدرس ----------
 let L = null; // الدرس الجاري
 
@@ -769,6 +784,13 @@ function bind(ctx) {
     render(ctx);
   });
   $app.querySelectorAll('[data-go]').forEach(b => { b.onclick = () => go(ctx, Number(b.dataset.go)); });
+  // تكبير الرسم: الضغط على رسم الدرس يفتحه بعرضه الكامل (يُمرَّر أفقيًا على الهاتف) فتُقرأ تسمياته
+  $app.querySelectorAll('.fd-figs img').forEach(im => {
+    im.classList.add('fd-zoomable'); im.tabIndex = 0; im.setAttribute('role', 'button'); im.title = 'اضغط لتكبير الرسم';
+    const open = () => figDialog(im, ctx.esc);
+    im.onclick = open;
+    im.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } };
+  });
   document.getElementById('fd-back')?.addEventListener('click', () => go(ctx, L.stage - 1));
   document.getElementById('fd-next')?.addEventListener('click', () => {
     if (L.stage === 3 && L.step < c.example.steps.length) { L.step++; render(ctx); document.querySelector('.fd-ws:last-of-type')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }

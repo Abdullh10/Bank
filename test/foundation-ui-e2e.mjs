@@ -349,9 +349,21 @@ try {
   const rev = { warn: 0, ok: 0 };
   await eachBook(r, async () => { rev.warn += await r.locator('.fd-node .badge.warn').count(); rev.ok += await r.locator('.fd-node .badge.ok').count(); }, BASE);
   ok('reviewer: sees all lessons incl. drafts', rev.warn === 144 && rev.ok === 3, JSON.stringify(rev));
+  // الأحياء: رسم الدرس يُكبَّر بالضغط عليه
+  await r.goto(BASE + '#/foundation/bio.bact.cell'); await r.waitForSelector('#fd-next');
+  for (let i = 0; i < 2; i++) { const w = r.locator('.fd-q button, .fd-opt').first(); if (await w.count()) await w.click().catch(() => {}); await r.locator('#fd-next').click(); }
+  await r.waitForSelector('.fd-figs img.fd-zoomable');
+  const figW = await r.locator('.fd-figs img.fd-zoomable').first().evaluate(im => im.getBoundingClientRect().width);
+  await r.locator('.fd-figs img.fd-zoomable').first().click();
+  await r.waitForSelector('dialog.fd-zoom[open] .fz-body img');
+  const zoomW = await r.locator('dialog.fd-zoom .fz-body img').evaluate(im => im.getBoundingClientRect().width);
+  ok('bio lesson: diagram opens enlarged on click', zoomW > figW && /qimg\/fd\/bio\/bacterium\.svg$/.test(await r.locator('dialog.fd-zoom .fz-body img').getAttribute('src')), JSON.stringify({ figW, zoomW }));
+  await r.click('#fz-x'); await r.waitForSelector('dialog.fd-zoom', { state: 'detached', timeout: 3000 }).catch(() => {});
+  ok('bio lesson: zoom dialog closes and is removed', (await r.locator('dialog.fd-zoom').count()) === 0);
+  await r.goto(BASE + '#/foundation/subject/chem'); await r.waitForSelector('.fd-books');
   // الفيزياء: مادة ثانية بالبنية نفسها
   await r.goto(BASE + '#/foundation'); await r.waitForSelector('.fd-subj');
-  ok('reviewer: subject switcher shows chemistry, physics and math', (await r.locator('.fd-subj a').allInnerTexts()).join() === 'الكيمياء,الفيزياء,الرياضيات'
+  ok('reviewer: subject switcher shows chemistry, physics, math and biology', (await r.locator('.fd-subj a').allInnerTexts()).join() === 'الكيمياء,الفيزياء,الرياضيات,الأحياء'
     && (await r.locator('.fd-subj a[aria-current="page"]').getAttribute('data-subject')) === 'chem');
   await r.click('.fd-subj a[data-subject="phys"]');
   await r.waitForSelector('.fd-subj a[aria-current="page"][data-subject="phys"]');
