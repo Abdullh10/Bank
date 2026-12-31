@@ -37,7 +37,7 @@
    "topic": 1,
    "number": 5,
    "concepts": [
-    "bio.intro.biology"
+    "bio.intro.life-traits"
    ]
   },
   {
@@ -65,7 +65,7 @@
    "topic": 1,
    "number": 9,
    "concepts": [
-    "bio.intro.biology"
+    "bio.intro.life-traits"
    ]
   },
   {
@@ -93,7 +93,7 @@
    "topic": 1,
    "number": 13,
    "concepts": [
-    "bio.intro.biology"
+    "bio.intro.life-traits"
    ]
   },
   {
@@ -107,14 +107,14 @@
    "topic": 1,
    "number": 15,
    "concepts": [
-    "bio.intro.biology"
+    "bio.intro.life-traits"
    ]
   },
   {
    "topic": 1,
    "number": 16,
    "concepts": [
-    "bio.intro.biology"
+    "bio.intro.life-traits"
    ]
   },
   {
@@ -135,14 +135,14 @@
    "topic": 1,
    "number": 19,
    "concepts": [
-    "bio.intro.biology"
+    "bio.intro.life-traits"
    ]
   },
   {
    "topic": 1,
    "number": 20,
    "concepts": [
-    "bio.intro.biology"
+    "bio.intro.life-traits"
    ]
   },
   {
@@ -254,14 +254,14 @@
    "topic": 2,
    "number": 16,
    "concepts": [
-    "bio.intro.method"
+    "bio.intro.experiment"
    ]
   },
   {
    "topic": 2,
    "number": 17,
    "concepts": [
-    "bio.intro.method"
+    "bio.intro.experiment"
    ]
   },
   {
@@ -296,14 +296,14 @@
    "topic": 2,
    "number": 22,
    "concepts": [
-    "bio.intro.method"
+    "bio.intro.experiment"
    ]
   },
   {
    "topic": 2,
    "number": 23,
    "concepts": [
-    "bio.intro.method"
+    "bio.intro.experiment"
    ]
   },
   {
