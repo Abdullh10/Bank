@@ -114,20 +114,21 @@ try {
   await o.goto(BASE + '#/team');
   const row = o.locator('tr[data-user="ttphys"]'), box = o.locator('.tm-assign');
   const open = async () => { await row.locator('.tm-assign-btn').click(); await box.locator('.tm-pick .tm-chk').first().waitFor(); };
+  const tah = n => box.locator(`.tm-t[value="${n}"]`), picked = () => box.locator('.tm-tah .tm-chk:has(:checked)').allInnerTexts().then(a => a.map(x => x.trim()));
   const courseBox = t => box.locator('.tm-courses .tm-chk', { hasText: new RegExp(t) }).locator('input');
   await row.waitFor(); await open();
   ok('خيارات المواد مخفية قبل اختيار التحصيلي', !(await box.locator('.tm-tah').isVisible()));
   await courseBox('^\\s*فيزياء').first().check(); await courseBox('التحصيلي').check();
-  ok('تظهر المواد الأربع عند اختياره', (await box.locator('[data-tah]').count()) === 4 && (await box.locator('.tm-tah').isVisible()));
+  ok('تظهر المواد الأربع عند اختياره', (await box.locator('.tm-t').count()) === 4 && (await box.locator('.tm-tah').isVisible()));
   await box.locator('.tm-all').click(); await box.locator('.tm-asave').click();
   ok('لا يُحفظ بلا مادة', (await box.count()) === 1 && /مادة واحدة/.test(await box.locator('.tm-tah-now').innerText()));
-  await box.locator('[data-tah="3"]').click();
+  await tah(3).click();
   ok('وصف ما سيراه', /الفيزياء فقط/.test(await box.locator('.tm-tah-now').innerText()));
   await box.locator('.tm-courses').scrollIntoViewIfNeeded(); await shot(o, 'owner-ipad');
   await box.locator('.tm-asave').click(); await box.waitFor({ state: 'detached' });
   ok('الملخص في الجدول', /التحصيلي: الفيزياء/.test(await row.locator('.tm-sum').innerText()));
   await o.reload(); await row.waitFor(); await open();
-  ok('يُحفظ الاختيار', (await box.locator('[data-tah].on').allInnerTexts()).join() === 'الفيزياء' && /التحصيلي: الفيزياء/.test(await row.locator('.tm-sum').innerText()));
+  ok('يُحفظ الاختيار', (await box.locator('.tm-tah .tm-chk:has(:checked)').allInnerTexts().then(a => a.map(x => x.trim()))).join() === 'الفيزياء' && /التحصيلي: الفيزياء/.test(await row.locator('.tm-sum').innerText()));
   legacy = true; await row.locator('.tm-assign-btn').click(); await open();
   ok('قاعدة غير محدَّثة: لا خيارات ولا خطأ', (await box.locator('.tm-tah').count()) === 0 && (await courseBox('التحصيلي').isChecked()));
   legacy = false;
@@ -135,6 +136,16 @@ try {
   await op.locator('tr[data-user="ttphys"] .tm-assign-btn').click(); await op.locator('.tm-tah').scrollIntoViewIfNeeded(); await settle(op); await shot(op, 'owner-phone');
   ok('الجوال: الخيارات داخل الشاشة', await op.locator('.tm-tah').evaluate(el => { const r = el.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth + 1; }));
 
+  // معلم يرى المواد الأربع (بلا تحديد محفوظ): إلغاء مادة يجب أن يظهر فورًا ولو بقي المؤشر فوقها
+  await q(`delete from public.teacher_tahsili_subjects`);
+  await o.reload(); await row.waitFor(); await open();
+  ok('بلا تحديد: الأربع محددة', (await picked()).length === 4);
+  await shot(o, 'owner-all-ipad');
+  for (const n of [1, 2, 4]) await tah(n).click();
+  ok('إلغاء ثلاث مواد: تبقى الفيزياء', (await picked()).join() === 'الفيزياء' && /الفيزياء فقط/.test(await box.locator('.tm-tah-now').innerText()));
+  await shot(o, 'owner-phys-ipad');
+  await box.locator('.tm-asave').click(); await box.waitFor({ state: 'detached' });
+  ok('يُحفظ ويظهر في الجدول', /التحصيلي: الفيزياء/.test(await row.locator('.tm-sum').innerText()));
   // ---------- المعلم ----------
   const t = await newPage(IPAD); await login(t, 'ttphys');
   const OTHERS = /الكيمياء|الأحياء|الرياضيات/;

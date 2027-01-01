@@ -1070,6 +1070,8 @@ fieldset.field legend { font-weight: 600; margin-bottom: .4rem; color: var(--ink
 .tm-tah { flex-basis: 100%; display: grid; gap: .5rem; padding: .7rem .9rem; border-inline-start: 3px solid var(--brand); background: var(--surface-2, rgba(127,127,127,.06)); border-radius: .5rem; }
 .tm-tah[hidden] { display: none; }
 .tm-tah p { margin: 0; }
+.tm-tah-list { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; }
+.tm-tah-list .tm-chk { padding: .45rem 0; cursor: pointer; font-weight: 600; }
 .as-filters { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin-bottom: .5rem; }
 .as-filters select, .as-filters input { width: auto; min-width: 8rem; }
 .tm-pick { max-height: 18rem; overflow: auto; display: grid; gap: .05rem; }
@@ -1765,6 +1767,7 @@ dialog.flow-dlg { width: min(900px, calc(100vw - 24px)); }
 .chips { display: flex; flex-wrap: wrap; gap: .45rem; }
 .chip { border: 1.5px solid var(--line-2); background: var(--surface); border-radius: 12px; padding: .4rem .9rem; font-weight: 600; font-size: .92rem; color: var(--ink);
   display: inline-flex; gap: .4rem; align-items: center; box-shadow: none; min-height: 42px; }
+.chip:not(.on):hover { background: var(--surface); color: var(--ink); } /* المؤشر فوق غير المحددة لا يجعلها تبدو محددة */
 .chip.on { border-color: var(--brand-3); background: var(--brand-tint); color: var(--brand-2); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-3) 18%, transparent); }
 .chip:disabled { opacity: .5; text-decoration: line-through; }
 .chip small { font-weight: 500; color: var(--ink-3); font-size: .76rem; text-decoration: none; }
