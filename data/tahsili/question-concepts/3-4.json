@@ -48,6 +48,13 @@
    ]
   },
   {
+   "topic": 1,
+   "number": 7,
+   "concepts": [
+    "phys.forces.types"
+   ]
+  },
+  {
    "topic": 2,
    "number": 1,
    "concepts": [
@@ -120,6 +127,13 @@
   {
    "topic": 2,
    "number": 11,
+   "concepts": [
+    "phys.forces.newton1"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 12,
    "concepts": [
     "phys.forces.newton1"
    ]
@@ -286,6 +300,13 @@
    ]
   },
   {
+   "topic": 3,
+   "number": 24,
+   "concepts": [
+    "phys.forces.newton2"
+   ]
+  },
+  {
    "topic": 4,
    "number": 1,
    "concepts": [
@@ -416,6 +437,20 @@
   {
    "topic": 4,
    "number": 19,
+   "concepts": [
+    "phys.forces.apparent-weight"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 20,
+   "concepts": [
+    "phys.forces.apparent-weight"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 21,
    "concepts": [
     "phys.forces.apparent-weight"
    ]
@@ -556,6 +591,34 @@
   {
    "topic": 5,
    "number": 20,
+   "concepts": [
+    "phys.forces.normal-tension"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 21,
+   "concepts": [
+    "phys.forces.newton3"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 22,
+   "concepts": [
+    "phys.forces.normal-tension"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 23,
+   "concepts": [
+    "phys.forces.normal-tension"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 24,
    "concepts": [
     "phys.forces.normal-tension"
    ]

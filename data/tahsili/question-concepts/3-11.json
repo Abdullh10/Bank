@@ -118,6 +118,69 @@
    ]
   },
   {
+   "topic": 1,
+   "number": 17,
+   "concepts": [
+    "phys.energy.kinetic"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 18,
+   "concepts": [
+    "phys.energy.kinetic"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 19,
+   "concepts": [
+    "phys.energy.kinetic"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 20,
+   "concepts": [
+    "phys.energy.potential"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 21,
+   "concepts": [
+    "phys.energy.kinetic"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 22,
+   "concepts": [
+    "phys.energy.potential"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 23,
+   "concepts": [
+    "phys.energy.kinetic"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 24,
+   "concepts": [
+    "phys.energy.kinetic"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 25,
+   "concepts": [
+    "phys.energy.kinetic"
+   ]
+  },
+  {
    "topic": 2,
    "number": 1,
    "concepts": [
@@ -225,6 +288,20 @@
   {
    "topic": 2,
    "number": 16,
+   "concepts": [
+    "phys.energy.conservation"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 17,
+   "concepts": [
+    "phys.energy.collisions"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 18,
    "concepts": [
     "phys.energy.conservation"
    ]

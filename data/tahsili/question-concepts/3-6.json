@@ -146,6 +146,20 @@
    ]
   },
   {
+   "topic": 2,
+   "number": 13,
+   "concepts": [
+    "phys.motion2d.circular"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 14,
+   "concepts": [
+    "phys.motion2d.centripetal-calc"
+   ]
+  },
+  {
    "topic": 3,
    "number": 1,
    "concepts": [
@@ -176,6 +190,20 @@
   {
    "topic": 3,
    "number": 5,
+   "concepts": [
+    "phys.motion2d.relative"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 6,
+   "concepts": [
+    "phys.motion2d.relative"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 7,
    "concepts": [
     "phys.motion2d.relative"
    ]

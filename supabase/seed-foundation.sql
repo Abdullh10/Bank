@@ -7649,6 +7649,9 @@ select q.id, v.concept, v.prim from (values
 (5030101, 15, 'phys.intro.law-theory', true),
 (5030101, 16, 'phys.intro.law-theory', true),
 (5030101, 17, 'phys.intro.scientific-method', true),
+(5030101, 18, 'phys.intro.scientific-method', true),
+(5030101, 19, 'phys.intro.law-theory', true),
+(5030101, 20, 'phys.intro.law-theory', true),
 (5030102, 1, 'phys.intro.measurement', true),
 (5030102, 2, 'phys.intro.measurement', true),
 (5030102, 3, 'phys.intro.measurement', true),
@@ -7657,6 +7660,7 @@ select q.id, v.concept, v.prim from (values
 (5030102, 6, 'phys.intro.measurement', true),
 (5030102, 7, 'phys.intro.measurement', true),
 (5030102, 8, 'phys.intro.measurement', true),
+(5030102, 9, 'phys.intro.measurement', true),
 (5030103, 1, 'phys.intro.scalar-vector', true),
 (5030103, 2, 'phys.intro.scalar-vector', true),
 (5030103, 3, 'phys.intro.scalar-vector', true),
@@ -7670,6 +7674,9 @@ select q.id, v.concept, v.prim from (values
 (5030103, 11, 'phys.intro.scalar-vector', true),
 (5030103, 12, 'phys.intro.scalar-vector', true),
 (5030103, 13, 'phys.intro.prefixes', true),
+(5030103, 14, 'phys.intro.scalar-vector', true),
+(5030103, 15, 'phys.intro.scalar-vector', true),
+(5030103, 16, 'phys.intro.scalar-vector', true),
 (5030104, 1, 'phys.intro.si-units', true),
 (5030104, 2, 'phys.intro.si-units', true),
 (5030104, 3, 'phys.intro.si-units', true),
@@ -7700,7 +7707,11 @@ select q.id, v.concept, v.prim from (values
 (5030104, 28, 'phys.intro.prefixes', true),
 (5030104, 29, 'phys.intro.equations', true),
 (5030104, 30, 'phys.intro.si-units', true),
-(5030104, 31, 'phys.intro.prefixes', true)
+(5030104, 31, 'phys.intro.prefixes', true),
+(5030104, 32, 'phys.intro.prefixes', true),
+(5030104, 33, 'phys.intro.si-units', true),
+(5030104, 34, 'phys.intro.si-units', true),
+(5030104, 35, 'phys.intro.si-units', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -7745,6 +7756,8 @@ select q.id, v.concept, v.prim from (values
 (5031001, 36, 'phys.work.graph', true),
 (5031001, 37, 'phys.work.graph', true),
 (5031001, 38, 'phys.work.work', true),
+(5031001, 39, 'phys.work.work', true),
+(5031001, 40, 'phys.work.work', true),
 (5031002, 1, 'phys.work.power', true),
 (5031002, 2, 'phys.work.power', true),
 (5031002, 3, 'phys.work.power', true),
@@ -7763,6 +7776,11 @@ select q.id, v.concept, v.prim from (values
 (5031002, 16, 'phys.work.power', true),
 (5031002, 17, 'phys.work.power', true),
 (5031002, 18, 'phys.work.power', true),
+(5031002, 19, 'phys.work.power', true),
+(5031002, 20, 'phys.work.power', true),
+(5031002, 21, 'phys.work.power', true),
+(5031002, 22, 'phys.work.power', true),
+(5031002, 23, 'phys.work.power', true),
 (5031003, 1, 'phys.work.machines', true),
 (5031003, 2, 'phys.work.machines', true),
 (5031003, 3, 'phys.work.efficiency', true),
@@ -7784,7 +7802,11 @@ select q.id, v.concept, v.prim from (values
 (5031003, 19, 'phys.work.efficiency', true),
 (5031003, 20, 'phys.work.efficiency', true),
 (5031003, 21, 'phys.work.machines', true),
-(5031003, 22, 'phys.work.machines', true)
+(5031003, 22, 'phys.work.machines', true),
+(5031003, 23, 'phys.work.machines', true),
+(5031003, 24, 'phys.work.efficiency', true),
+(5031003, 25, 'phys.work.machines', true),
+(5031003, 26, 'phys.work.machines', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -7807,6 +7829,15 @@ select q.id, v.concept, v.prim from (values
 (5031101, 14, 'phys.energy.kinetic', true),
 (5031101, 15, 'phys.energy.kinetic', true),
 (5031101, 16, 'phys.energy.kinetic', true),
+(5031101, 17, 'phys.energy.kinetic', true),
+(5031101, 18, 'phys.energy.kinetic', true),
+(5031101, 19, 'phys.energy.kinetic', true),
+(5031101, 20, 'phys.energy.potential', true),
+(5031101, 21, 'phys.energy.kinetic', true),
+(5031101, 22, 'phys.energy.potential', true),
+(5031101, 23, 'phys.energy.kinetic', true),
+(5031101, 24, 'phys.energy.kinetic', true),
+(5031101, 25, 'phys.energy.kinetic', true),
 (5031102, 1, 'phys.energy.collisions', true),
 (5031102, 2, 'phys.energy.collisions', true),
 (5031102, 3, 'phys.energy.collisions', true),
@@ -7822,7 +7853,9 @@ select q.id, v.concept, v.prim from (values
 (5031102, 13, 'phys.energy.conservation', true),
 (5031102, 14, 'phys.energy.conservation', true),
 (5031102, 15, 'phys.energy.conservation', true),
-(5031102, 16, 'phys.energy.conservation', true)
+(5031102, 16, 'phys.energy.conservation', true),
+(5031102, 17, 'phys.energy.collisions', true),
+(5031102, 18, 'phys.energy.conservation', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -7864,6 +7897,13 @@ select q.id, v.concept, v.prim from (values
 (5031201, 33, 'phys.thermal.scales', true),
 (5031201, 34, 'phys.thermal.specific-heat', true),
 (5031201, 35, 'phys.thermal.specific-heat', true),
+(5031201, 36, 'phys.thermal.transfer', true),
+(5031201, 37, 'phys.thermal.temperature', true),
+(5031201, 38, 'phys.thermal.transfer', true),
+(5031201, 39, 'phys.thermal.transfer', true),
+(5031201, 40, 'phys.thermal.transfer', true),
+(5031201, 41, 'phys.thermal.temperature', true),
+(5031201, 42, 'phys.thermal.scales', true),
 (5031202, 1, 'phys.thermal.state-changes', true),
 (5031202, 2, 'phys.thermal.state-changes', true),
 (5031202, 3, 'phys.thermal.state-changes', true),
@@ -7887,7 +7927,10 @@ select q.id, v.concept, v.prim from (values
 (5031202, 21, 'phys.thermal.first-law', true),
 (5031202, 22, 'phys.thermal.state-changes', true),
 (5031202, 23, 'phys.thermal.first-law', true),
-(5031202, 24, 'phys.thermal.scales', true)
+(5031202, 24, 'phys.thermal.scales', true),
+(5031202, 25, 'phys.thermal.first-law', true),
+(5031202, 26, 'phys.thermal.state-changes', true),
+(5031202, 27, 'phys.thermal.first-law', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -7929,6 +7972,8 @@ select q.id, v.concept, v.prim from (values
 (5031301, 32, 'phys.matter.solids', true),
 (5031301, 33, 'phys.matter.gas-laws', true),
 (5031301, 34, 'phys.matter.solids', true),
+(5031301, 35, 'phys.matter.fluids', true),
+(5031301, 36, 'phys.matter.solids', true),
 (5031302, 1, 'phys.matter.liquid-forces', true),
 (5031302, 2, 'phys.matter.liquid-forces', true),
 (5031302, 3, 'phys.matter.liquid-forces', true),
@@ -7978,6 +8023,9 @@ select q.id, v.concept, v.prim from (values
 (5031303, 34, 'phys.matter.bernoulli', true),
 (5031303, 35, 'phys.matter.bernoulli', true),
 (5031303, 36, 'phys.matter.bernoulli', true),
+(5031303, 37, 'phys.matter.pascal', true),
+(5031303, 38, 'phys.matter.buoyancy', true),
+(5031303, 39, 'phys.matter.bernoulli', true),
 (5031304, 1, 'phys.matter.expansion', true),
 (5031304, 2, 'phys.matter.expansion', true),
 (5031304, 3, 'phys.matter.expansion', true),
@@ -7988,7 +8036,10 @@ select q.id, v.concept, v.prim from (values
 (5031304, 8, 'phys.matter.solids', true),
 (5031304, 9, 'phys.matter.expansion', true),
 (5031304, 10, 'phys.matter.solids', true),
-(5031304, 11, 'phys.matter.expansion', true)
+(5031304, 11, 'phys.matter.expansion', true),
+(5031304, 12, 'phys.matter.expansion', true),
+(5031304, 13, 'phys.matter.solids', true),
+(5031304, 14, 'phys.matter.expansion', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -8018,6 +8069,9 @@ select q.id, v.concept, v.prim from (values
 (5031401, 21, 'phys.waves.types', true),
 (5031401, 22, 'phys.waves.shm', true),
 (5031401, 23, 'phys.waves.shm', true),
+(5031401, 24, 'phys.waves.shm', true),
+(5031401, 25, 'phys.waves.hooke', true),
+(5031401, 26, 'phys.waves.hooke', true),
 (5031402, 1, 'phys.waves.types', true),
 (5031402, 2, 'phys.waves.speed', true),
 (5031402, 3, 'phys.waves.properties', true),
@@ -8050,6 +8104,11 @@ select q.id, v.concept, v.prim from (values
 (5031402, 30, 'phys.waves.properties', true),
 (5031402, 31, 'phys.waves.properties', true),
 (5031402, 32, 'phys.waves.properties', true),
+(5031402, 33, 'phys.waves.speed', true),
+(5031402, 34, 'phys.waves.speed', true),
+(5031402, 35, 'phys.waves.speed', true),
+(5031402, 36, 'phys.waves.properties', true),
+(5031402, 37, 'phys.waves.properties', true),
 (5031403, 1, 'phys.waves.behavior', true),
 (5031403, 2, 'phys.waves.behavior', true),
 (5031403, 3, 'phys.waves.behavior', true),
@@ -8082,6 +8141,10 @@ select q.id, v.concept, v.prim from (values
 (5031501, 16, 'phys.sound.nature', true),
 (5031501, 17, 'phys.sound.doppler', true),
 (5031501, 18, 'phys.sound.doppler', true),
+(5031501, 19, 'phys.sound.nature', true),
+(5031501, 20, 'phys.sound.nature', true),
+(5031501, 21, 'phys.sound.doppler', true),
+(5031501, 22, 'phys.sound.perception', true),
 (5031502, 1, 'phys.sound.pipes', true),
 (5031502, 2, 'phys.sound.pipes', true),
 (5031502, 3, 'phys.sound.pipes', true),
@@ -8095,7 +8158,8 @@ select q.id, v.concept, v.prim from (values
 (5031502, 11, 'phys.sound.pipes', true),
 (5031502, 12, 'phys.sound.pipes', true),
 (5031502, 13, 'phys.sound.strings', true),
-(5031502, 14, 'phys.sound.strings', true)
+(5031502, 14, 'phys.sound.strings', true),
+(5031502, 15, 'phys.sound.pipes', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -8115,6 +8179,8 @@ select q.id, v.concept, v.prim from (values
 (5031601, 11, 'phys.light.illuminance', true),
 (5031601, 12, 'phys.light.illuminance', true),
 (5031601, 13, 'phys.light.illuminance', true),
+(5031601, 14, 'phys.light.illuminance', true),
+(5031601, 15, 'phys.light.illuminance', true),
 (5031602, 1, 'phys.light.color', true),
 (5031602, 2, 'phys.light.color', true),
 (5031602, 3, 'phys.light.color', true),
@@ -8136,7 +8202,9 @@ select q.id, v.concept, v.prim from (values
 (5031602, 19, 'phys.light.color', true),
 (5031602, 20, 'phys.light.doppler', true),
 (5031602, 21, 'phys.light.doppler', true),
-(5031602, 22, 'phys.light.color', true)
+(5031602, 22, 'phys.light.color', true),
+(5031602, 23, 'phys.light.color', true),
+(5031602, 24, 'phys.light.polarization', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -8156,6 +8224,10 @@ select q.id, v.concept, v.prim from (values
 (5031701, 11, 'phys.mirrors.plane', true),
 (5031701, 12, 'phys.mirrors.reflection', true),
 (5031701, 13, 'phys.mirrors.plane', true),
+(5031701, 14, 'phys.mirrors.reflection', true),
+(5031701, 15, 'phys.mirrors.reflection', true),
+(5031701, 16, 'phys.mirrors.reflection', true),
+(5031701, 17, 'phys.mirrors.reflection', true),
 (5031702, 1, 'phys.mirrors.convex', true),
 (5031702, 2, 'phys.mirrors.convex', true),
 (5031702, 2, 'phys.mirrors.plane', false),
@@ -8190,7 +8262,15 @@ select q.id, v.concept, v.prim from (values
 (5031702, 29, 'phys.mirrors.concave', true),
 (5031702, 30, 'phys.mirrors.concave', true),
 (5031702, 31, 'phys.mirrors.convex', true),
-(5031702, 32, 'phys.mirrors.concave', true)
+(5031702, 32, 'phys.mirrors.concave', true),
+(5031702, 33, 'phys.mirrors.equation', true),
+(5031702, 34, 'phys.mirrors.equation', true),
+(5031702, 35, 'phys.mirrors.concave', true),
+(5031702, 36, 'phys.mirrors.equation', true),
+(5031702, 37, 'phys.mirrors.equation', true),
+(5031702, 38, 'phys.mirrors.equation', true),
+(5031702, 39, 'phys.mirrors.concave', true),
+(5031702, 40, 'phys.mirrors.equation', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -8222,6 +8302,7 @@ select q.id, v.concept, v.prim from (values
 (5031801, 22, 'phys.refraction.snell', true),
 (5031801, 23, 'phys.refraction.snell', true),
 (5031801, 24, 'phys.refraction.dispersion', true),
+(5031801, 25, 'phys.refraction.snell', true),
 (5031802, 1, 'phys.lenses.convex', true),
 (5031802, 2, 'phys.lenses.convex', true),
 (5031802, 3, 'phys.lenses.convex', true),
@@ -8231,6 +8312,10 @@ select q.id, v.concept, v.prim from (values
 (5031802, 7, 'phys.lenses.concave', true),
 (5031802, 8, 'phys.lenses.convex', true),
 (5031802, 9, 'phys.lenses.convex', true),
+(5031802, 10, 'phys.lenses.convex', true),
+(5031802, 11, 'phys.lenses.convex', true),
+(5031802, 12, 'phys.lenses.convex', true),
+(5031802, 13, 'phys.lenses.convex', true),
 (5031803, 1, 'phys.lenses.applications', true),
 (5031803, 2, 'phys.lenses.applications', true),
 (5031803, 3, 'phys.lenses.applications', true),
@@ -8259,6 +8344,7 @@ select q.id, v.concept, v.prim from (values
 (5031901, 7, 'phys.interference.double-slit', true),
 (5031901, 8, 'phys.interference.thin-film', true),
 (5031901, 9, 'phys.interference.thin-film', true),
+(5031901, 10, 'phys.interference.double-slit', true),
 (5031902, 1, 'phys.diffraction.grating', true),
 (5031902, 2, 'phys.diffraction.grating', true),
 (5031902, 3, 'phys.diffraction.grating', true),
@@ -8267,7 +8353,9 @@ select q.id, v.concept, v.prim from (values
 (5031902, 6, 'phys.diffraction.resolution', true),
 (5031902, 7, 'phys.diffraction.grating', true),
 (5031902, 8, 'phys.diffraction.grating', true),
-(5031902, 9, 'phys.diffraction.resolution', true)
+(5031902, 9, 'phys.diffraction.resolution', true),
+(5031902, 10, 'phys.diffraction.grating', true),
+(5031902, 11, 'phys.diffraction.grating', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -8290,6 +8378,9 @@ select q.id, v.concept, v.prim from (values
 (5030201, 14, 'phys.motion.displacement', true),
 (5030201, 15, 'phys.motion.displacement', true),
 (5030201, 16, 'phys.motion.displacement', true),
+(5030201, 17, 'phys.motion.displacement', true),
+(5030201, 18, 'phys.motion.displacement', true),
+(5030201, 19, 'phys.motion.displacement', true),
 (5030202, 1, 'phys.motion.position-time', true),
 (5030202, 2, 'phys.motion.position-time', true),
 (5030202, 3, 'phys.motion.position-time', true),
@@ -8310,6 +8401,7 @@ select q.id, v.concept, v.prim from (values
 (5030202, 18, 'phys.motion.position-time', true),
 (5030202, 19, 'phys.motion.position-time', true),
 (5030202, 20, 'phys.motion.velocity', true),
+(5030202, 21, 'phys.motion.velocity', true),
 (5030203, 1, 'phys.motion.velocity', true),
 (5030203, 2, 'phys.motion.velocity', true),
 (5030203, 3, 'phys.motion.speed-calc', true),
@@ -8356,6 +8448,11 @@ select q.id, v.concept, v.prim from (values
 (5032001, 22, 'phys.static.charge', true),
 (5032001, 23, 'phys.static.conductors', true),
 (5032001, 24, 'phys.static.charge', true),
+(5032001, 25, 'phys.static.charging', true),
+(5032001, 26, 'phys.static.conductors', true),
+(5032001, 27, 'phys.static.charge', true),
+(5032001, 28, 'phys.static.charge', true),
+(5032001, 29, 'phys.static.conductors', true),
 (5032002, 1, 'phys.static.coulomb', true),
 (5032002, 2, 'phys.static.coulomb', true),
 (5032002, 3, 'phys.static.coulomb', true),
@@ -8372,7 +8469,9 @@ select q.id, v.concept, v.prim from (values
 (5032002, 14, 'phys.static.coulomb', true),
 (5032002, 15, 'phys.static.coulomb', true),
 (5032002, 16, 'phys.static.coulomb', true),
-(5032002, 17, 'phys.static.coulomb', true)
+(5032002, 17, 'phys.static.coulomb', true),
+(5032002, 18, 'phys.static.coulomb', true),
+(5032002, 19, 'phys.static.coulomb', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -8400,6 +8499,8 @@ select q.id, v.concept, v.prim from (values
 (5032101, 19, 'phys.efield.millikan', true),
 (5032101, 20, 'phys.efield.potential', true),
 (5032101, 20, 'phys.static.conductors', false),
+(5032101, 21, 'phys.efield.lines', true),
+(5032101, 22, 'phys.efield.field', true),
 (5032102, 1, 'phys.efield.potential', true),
 (5032102, 2, 'phys.efield.potential', true),
 (5032102, 3, 'phys.efield.potential', true),
@@ -8413,6 +8514,10 @@ select q.id, v.concept, v.prim from (values
 (5032102, 11, 'phys.efield.lines', true),
 (5032102, 12, 'phys.efield.potential', true),
 (5032102, 13, 'phys.efield.potential', true),
+(5032102, 14, 'phys.efield.potential', true),
+(5032102, 15, 'phys.efield.potential', true),
+(5032102, 16, 'phys.efield.potential', true),
+(5032102, 17, 'phys.efield.potential', true),
 (5032103, 1, 'phys.efield.capacitor', true),
 (5032103, 2, 'phys.efield.capacitor', true),
 (5032103, 3, 'phys.efield.capacitor', true),
@@ -8425,7 +8530,13 @@ select q.id, v.concept, v.prim from (values
 (5032103, 10, 'phys.efield.capacitor', true),
 (5032103, 11, 'phys.efield.capacitor', true),
 (5032103, 12, 'phys.efield.capacitor', true),
-(5032103, 13, 'phys.efield.capacitor', true)
+(5032103, 13, 'phys.efield.capacitor', true),
+(5032103, 14, 'phys.efield.capacitor', true),
+(5032103, 15, 'phys.efield.capacitor', true),
+(5032103, 16, 'phys.efield.capacitor', true),
+(5032103, 17, 'phys.efield.capacitor', true),
+(5032103, 18, 'phys.efield.capacitor', true),
+(5032103, 19, 'phys.efield.capacitor', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -8461,6 +8572,14 @@ select q.id, v.concept, v.prim from (values
 (5032201, 26, 'phys.current.meters', true),
 (5032201, 27, 'phys.current.ohm', true),
 (5032201, 28, 'phys.current.ohm', true),
+(5032201, 29, 'phys.current.ohm', true),
+(5032201, 30, 'phys.current.meters', true),
+(5032201, 31, 'phys.current.ohm', true),
+(5032201, 32, 'phys.current.current', true),
+(5032201, 33, 'phys.current.ohm', true),
+(5032201, 34, 'phys.current.ohm', true),
+(5032201, 35, 'phys.current.ohm', true),
+(5032201, 36, 'phys.current.ohm', true),
 (5032202, 1, 'phys.current.power', true),
 (5032202, 2, 'phys.current.power', true),
 (5032202, 3, 'phys.current.power', true),
@@ -8493,7 +8612,11 @@ select q.id, v.concept, v.prim from (values
 (5032202, 27, 'phys.current.power', true),
 (5032202, 28, 'phys.current.energy', true),
 (5032202, 29, 'phys.current.energy', true),
-(5032202, 30, 'phys.current.current', true)
+(5032202, 30, 'phys.current.current', true),
+(5032202, 31, 'phys.current.power', true),
+(5032202, 32, 'phys.current.energy', true),
+(5032202, 33, 'phys.current.power', true),
+(5032202, 34, 'phys.current.energy', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -8528,7 +8651,16 @@ select q.id, v.concept, v.prim from (values
 (5032301, 22, 'phys.circuits.parallel', true),
 (5032301, 23, 'phys.circuits.series', true),
 (5032301, 24, 'phys.circuits.parallel', true),
-(5032302, 1, 'phys.circuits.combined', true)
+(5032301, 25, 'phys.circuits.parallel', true),
+(5032301, 26, 'phys.circuits.parallel', true),
+(5032301, 27, 'phys.circuits.series', true),
+(5032301, 28, 'phys.circuits.parallel', true),
+(5032301, 29, 'phys.circuits.series', true),
+(5032301, 30, 'phys.circuits.series', true),
+(5032302, 1, 'phys.circuits.combined', true),
+(5032302, 2, 'phys.circuits.combined', true),
+(5032302, 3, 'phys.circuits.combined', true),
+(5032302, 4, 'phys.circuits.combined', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -8542,6 +8674,7 @@ select q.id, v.concept, v.prim from (values
 (5032401, 5, 'phys.magnet.magnets', true),
 (5032401, 6, 'phys.magnet.magnets', true),
 (5032401, 7, 'phys.magnet.current-field', true),
+(5032401, 8, 'phys.magnet.current-field', true),
 (5032402, 1, 'phys.magnet.current-field', true),
 (5032402, 2, 'phys.magnet.current-field', true),
 (5032402, 3, 'phys.magnet.current-field', true),
@@ -8568,7 +8701,8 @@ select q.id, v.concept, v.prim from (values
 (5032402, 24, 'phys.magnet.particle', true),
 (5032402, 25, 'phys.magnet.particle', true),
 (5032402, 26, 'phys.magnet.particle', true),
-(5032402, 27, 'phys.magnet.wire-force', true)
+(5032402, 27, 'phys.magnet.wire-force', true),
+(5032402, 28, 'phys.magnet.wire-force', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -8595,6 +8729,11 @@ select q.id, v.concept, v.prim from (values
 (5032501, 18, 'phys.induction.generator', true),
 (5032501, 19, 'phys.induction.generator', true),
 (5032501, 20, 'phys.induction.lenz', true),
+(5032501, 21, 'phys.induction.faraday', true),
+(5032501, 22, 'phys.induction.generator', true),
+(5032501, 23, 'phys.induction.faraday', true),
+(5032501, 24, 'phys.induction.faraday', true),
+(5032501, 25, 'phys.induction.generator', true),
 (5032502, 1, 'phys.induction.lenz', true),
 (5032502, 2, 'phys.induction.lenz', true),
 (5032502, 3, 'phys.induction.lenz', true),
@@ -8604,7 +8743,12 @@ select q.id, v.concept, v.prim from (values
 (5032502, 7, 'phys.induction.transformer', true),
 (5032502, 8, 'phys.induction.transformer', true),
 (5032502, 9, 'phys.induction.transformer', true),
-(5032502, 10, 'phys.induction.transformer', true)
+(5032502, 10, 'phys.induction.transformer', true),
+(5032502, 11, 'phys.induction.transformer', true),
+(5032502, 12, 'phys.induction.lenz', true),
+(5032502, 13, 'phys.induction.lenz', true),
+(5032502, 14, 'phys.induction.transformer', true),
+(5032502, 15, 'phys.induction.transformer', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -8628,6 +8772,10 @@ select q.id, v.concept, v.prim from (values
 (5032601, 15, 'phys.em.mass-spectrometer', true),
 (5032601, 16, 'phys.em.mass-spectrometer', true),
 (5032601, 17, 'phys.em.thomson', true),
+(5032601, 18, 'phys.em.thomson', true),
+(5032601, 19, 'phys.em.thomson', true),
+(5032601, 20, 'phys.em.thomson', true),
+(5032601, 21, 'phys.em.mass-spectrometer', true),
 (5032602, 1, 'phys.em.waves', true),
 (5032602, 2, 'phys.em.waves', true),
 (5032602, 3, 'phys.em.waves', true),
@@ -8646,7 +8794,11 @@ select q.id, v.concept, v.prim from (values
 (5032602, 16, 'phys.em.spectrum', true),
 (5032602, 17, 'phys.em.waves', true),
 (5032602, 18, 'phys.em.waves', true),
-(5032602, 19, 'phys.em.waves', true)
+(5032602, 19, 'phys.em.waves', true),
+(5032602, 20, 'phys.em.waves', true),
+(5032602, 21, 'phys.em.waves', true),
+(5032602, 22, 'phys.em.waves', true),
+(5032602, 23, 'phys.em.waves', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -8699,6 +8851,11 @@ select q.id, v.concept, v.prim from (values
 (5032701, 44, 'phys.quantum.photoelectric', true),
 (5032701, 45, 'phys.quantum.photoelectric', true),
 (5032701, 46, 'phys.quantum.blackbody', true),
+(5032701, 47, 'phys.quantum.photoelectric', true),
+(5032701, 48, 'phys.quantum.photoelectric', true),
+(5032701, 49, 'phys.quantum.blackbody', true),
+(5032701, 50, 'phys.quantum.compton', true),
+(5032701, 51, 'phys.quantum.photoelectric', true),
 (5032702, 1, 'phys.quantum.debroglie', true),
 (5032702, 2, 'phys.quantum.debroglie', true),
 (5032702, 3, 'phys.quantum.debroglie', true),
@@ -8708,7 +8865,10 @@ select q.id, v.concept, v.prim from (values
 (5032702, 7, 'phys.quantum.debroglie', true),
 (5032702, 8, 'phys.quantum.debroglie', true),
 (5032702, 9, 'phys.quantum.debroglie', true),
-(5032702, 10, 'phys.quantum.debroglie', true)
+(5032702, 10, 'phys.quantum.debroglie', true),
+(5032702, 11, 'phys.quantum.debroglie', true),
+(5032702, 12, 'phys.quantum.debroglie', true),
+(5032702, 13, 'phys.quantum.debroglie', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -8753,13 +8913,26 @@ select q.id, v.concept, v.prim from (values
 (5032801, 36, 'phys.atom.bohr', true),
 (5032801, 37, 'phys.atom.rutherford', true),
 (5032801, 38, 'phys.atom.bohr', true),
+(5032801, 39, 'phys.atom.bohr', true),
+(5032801, 40, 'phys.atom.bohr', true),
+(5032801, 41, 'phys.atom.spectra', true),
+(5032801, 42, 'phys.atom.spectra', true),
+(5032801, 43, 'phys.atom.spectra', true),
+(5032801, 44, 'phys.atom.bohr', true),
+(5032801, 45, 'phys.atom.bohr', true),
+(5032801, 46, 'phys.atom.spectra', true),
+(5032801, 47, 'phys.atom.spectra', true),
+(5032801, 48, 'phys.atom.bohr', true),
 (5032802, 1, 'phys.atom.quantum-model', true),
 (5032802, 2, 'phys.atom.quantum-model', true),
 (5032802, 3, 'phys.atom.quantum-model', true),
 (5032802, 4, 'phys.atom.laser', true),
 (5032802, 5, 'phys.atom.laser', true),
 (5032802, 6, 'phys.atom.laser', true),
-(5032802, 7, 'phys.atom.laser', true)
+(5032802, 7, 'phys.atom.laser', true),
+(5032802, 8, 'phys.atom.laser', true),
+(5032802, 9, 'phys.atom.laser', true),
+(5032802, 10, 'phys.atom.laser', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -8773,6 +8946,10 @@ select q.id, v.concept, v.prim from (values
 (5032901, 5, 'phys.electronics.bands', true),
 (5032901, 6, 'phys.electronics.bands', true),
 (5032901, 7, 'phys.electronics.bands', true),
+(5032901, 8, 'phys.electronics.bands', true),
+(5032901, 9, 'phys.electronics.bands', true),
+(5032901, 10, 'phys.electronics.bands', true),
+(5032901, 11, 'phys.electronics.bands', true),
 (5032902, 1, 'phys.electronics.doping', true),
 (5032902, 2, 'phys.electronics.doping', true),
 (5032902, 3, 'phys.electronics.doping', true),
@@ -8786,7 +8963,9 @@ select q.id, v.concept, v.prim from (values
 (5032902, 11, 'phys.electronics.transistor', true),
 (5032902, 12, 'phys.electronics.transistor', true),
 (5032902, 13, 'phys.electronics.diode', true),
-(5032902, 14, 'phys.electronics.transistor', true)
+(5032902, 14, 'phys.electronics.transistor', true),
+(5032902, 15, 'phys.electronics.doping', true),
+(5032902, 16, 'phys.electronics.doping', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -8811,6 +8990,9 @@ select q.id, v.concept, v.prim from (values
 (5030301, 16, 'phys.accel.acceleration', true),
 (5030301, 17, 'phys.accel.acceleration', true),
 (5030301, 18, 'phys.accel.acceleration', true),
+(5030301, 19, 'phys.accel.acceleration', true),
+(5030301, 20, 'phys.accel.acceleration', true),
+(5030301, 21, 'phys.accel.acceleration', true),
 (5030302, 1, 'phys.accel.vt-graph', true),
 (5030302, 2, 'phys.accel.vt-graph', true),
 (5030302, 3, 'phys.accel.vt-graph', true),
@@ -8825,6 +9007,9 @@ select q.id, v.concept, v.prim from (values
 (5030302, 12, 'phys.accel.vt-graph', true),
 (5030302, 13, 'phys.accel.vt-graph', true),
 (5030302, 14, 'phys.accel.vt-graph', true),
+(5030302, 15, 'phys.accel.vt-graph', true),
+(5030302, 16, 'phys.accel.vt-graph', true),
+(5030302, 17, 'phys.accel.vt-graph', true),
 (5030303, 1, 'phys.accel.equations', true),
 (5030303, 2, 'phys.accel.equations', true),
 (5030303, 3, 'phys.accel.equations', true),
@@ -8836,6 +9021,9 @@ select q.id, v.concept, v.prim from (values
 (5030303, 9, 'phys.accel.equations', true),
 (5030303, 10, 'phys.accel.equations', true),
 (5030303, 11, 'phys.accel.equations', true),
+(5030303, 12, 'phys.accel.equations', true),
+(5030303, 13, 'phys.accel.equations', true),
+(5030303, 14, 'phys.accel.equations', true),
 (5030304, 1, 'phys.accel.free-fall', true),
 (5030304, 2, 'phys.accel.free-fall', true),
 (5030304, 3, 'phys.accel.free-fall', true),
@@ -8864,7 +9052,9 @@ select q.id, v.concept, v.prim from (values
 (5030304, 26, 'phys.accel.free-fall', true),
 (5030304, 27, 'phys.accel.free-fall', true),
 (5030304, 28, 'phys.accel.free-fall', true),
-(5030304, 29, 'phys.accel.free-fall-calc', true)
+(5030304, 29, 'phys.accel.free-fall-calc', true),
+(5030304, 30, 'phys.accel.free-fall-calc', true),
+(5030304, 31, 'phys.accel.free-fall-calc', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -8899,6 +9089,14 @@ select q.id, v.concept, v.prim from (values
 (5033001, 26, 'phys.nuclear.binding', true),
 (5033001, 27, 'phys.nuclear.isotopes', true),
 (5033001, 28, 'phys.nuclear.binding', true),
+(5033001, 29, 'phys.nuclear.nucleus', true),
+(5033001, 30, 'phys.nuclear.binding', true),
+(5033001, 31, 'phys.nuclear.binding', true),
+(5033001, 32, 'phys.nuclear.binding', true),
+(5033001, 33, 'phys.nuclear.nucleus', true),
+(5033001, 34, 'phys.nuclear.nucleus', true),
+(5033001, 35, 'phys.nuclear.nucleus', true),
+(5033001, 36, 'phys.nuclear.isotopes', true),
 (5033002, 1, 'phys.nuclear.decay', true),
 (5033002, 2, 'phys.nuclear.decay', true),
 (5033002, 3, 'phys.nuclear.decay', true),
@@ -8942,6 +9140,13 @@ select q.id, v.concept, v.prim from (values
 (5033002, 41, 'phys.nuclear.half-life', true),
 (5033002, 42, 'phys.nuclear.fission-fusion', true),
 (5033002, 43, 'phys.nuclear.fission-fusion', true),
+(5033002, 44, 'phys.nuclear.decay', true),
+(5033002, 45, 'phys.nuclear.decay', true),
+(5033002, 46, 'phys.nuclear.decay', true),
+(5033002, 47, 'phys.nuclear.fission-fusion', true),
+(5033002, 48, 'phys.nuclear.decay', true),
+(5033002, 49, 'phys.nuclear.decay', true),
+(5033002, 50, 'phys.nuclear.half-life', true),
 (5033003, 1, 'phys.nuclear.particles', true),
 (5033003, 2, 'phys.nuclear.particles', true),
 (5033003, 3, 'phys.nuclear.particles', true),
@@ -8953,7 +9158,10 @@ select q.id, v.concept, v.prim from (values
 (5033003, 9, 'phys.nuclear.particles', true),
 (5033003, 10, 'phys.nuclear.particles', true),
 (5033003, 11, 'phys.nuclear.particles', true),
-(5033003, 12, 'phys.nuclear.particles', true)
+(5033003, 12, 'phys.nuclear.particles', true),
+(5033003, 13, 'phys.nuclear.particles', true),
+(5033003, 14, 'phys.nuclear.particles', true),
+(5033003, 15, 'phys.nuclear.particles', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -8966,6 +9174,7 @@ select q.id, v.concept, v.prim from (values
 (5030401, 4, 'phys.forces.types', true),
 (5030401, 5, 'phys.forces.types', true),
 (5030401, 6, 'phys.forces.types', true),
+(5030401, 7, 'phys.forces.types', true),
 (5030402, 1, 'phys.forces.newton1', true),
 (5030402, 2, 'phys.forces.newton1', true),
 (5030402, 3, 'phys.forces.newton1', true),
@@ -8977,6 +9186,7 @@ select q.id, v.concept, v.prim from (values
 (5030402, 9, 'phys.forces.newton1', true),
 (5030402, 10, 'phys.forces.newton1', true),
 (5030402, 11, 'phys.forces.newton1', true),
+(5030402, 12, 'phys.forces.newton1', true),
 (5030403, 1, 'phys.forces.newton2', true),
 (5030403, 2, 'phys.forces.newton2', true),
 (5030403, 3, 'phys.forces.newton2', true),
@@ -9000,6 +9210,7 @@ select q.id, v.concept, v.prim from (values
 (5030403, 21, 'phys.forces.newton2', true),
 (5030403, 22, 'phys.forces.newton2', true),
 (5030403, 23, 'phys.forces.newton2', true),
+(5030403, 24, 'phys.forces.newton2', true),
 (5030404, 1, 'phys.forces.weight', true),
 (5030404, 2, 'phys.forces.weight', true),
 (5030404, 3, 'phys.forces.weight', true),
@@ -9021,6 +9232,8 @@ select q.id, v.concept, v.prim from (values
 (5030404, 17, 'phys.forces.apparent-weight', true),
 (5030404, 18, 'phys.forces.weight', true),
 (5030404, 19, 'phys.forces.apparent-weight', true),
+(5030404, 20, 'phys.forces.apparent-weight', true),
+(5030404, 21, 'phys.forces.apparent-weight', true),
 (5030405, 1, 'phys.forces.newton3', true),
 (5030405, 2, 'phys.forces.newton3', true),
 (5030405, 3, 'phys.forces.newton3', true),
@@ -9040,7 +9253,11 @@ select q.id, v.concept, v.prim from (values
 (5030405, 17, 'phys.forces.normal-tension', true),
 (5030405, 18, 'phys.forces.normal-tension', true),
 (5030405, 19, 'phys.forces.normal-tension', true),
-(5030405, 20, 'phys.forces.normal-tension', true)
+(5030405, 20, 'phys.forces.normal-tension', true),
+(5030405, 21, 'phys.forces.newton3', true),
+(5030405, 22, 'phys.forces.normal-tension', true),
+(5030405, 23, 'phys.forces.normal-tension', true),
+(5030405, 24, 'phys.forces.normal-tension', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -9061,6 +9278,10 @@ select q.id, v.concept, v.prim from (values
 (5030501, 12, 'phys.forces2d.incline', true),
 (5030501, 13, 'phys.forces2d.components', true),
 (5030501, 14, 'phys.forces2d.components', true),
+(5030501, 15, 'phys.forces2d.components', true),
+(5030501, 16, 'phys.forces2d.components', true),
+(5030501, 17, 'phys.forces2d.incline', true),
+(5030501, 18, 'phys.forces2d.components', true),
 (5030502, 1, 'phys.forces2d.addition', true),
 (5030502, 2, 'phys.forces2d.addition', true),
 (5030502, 3, 'phys.forces2d.addition', true),
@@ -9077,6 +9298,8 @@ select q.id, v.concept, v.prim from (values
 (5030502, 14, 'phys.forces2d.equilibrium', true),
 (5030502, 15, 'phys.forces2d.equilibrium', true),
 (5030502, 16, 'phys.forces2d.addition', true),
+(5030502, 17, 'phys.forces2d.equilibrium', true),
+(5030502, 18, 'phys.forces2d.addition', true),
 (5030503, 1, 'phys.forces2d.friction', true),
 (5030503, 2, 'phys.forces2d.friction', true),
 (5030503, 3, 'phys.forces2d.friction', true),
@@ -9094,7 +9317,9 @@ select q.id, v.concept, v.prim from (values
 (5030503, 14, 'phys.forces2d.friction', false),
 (5030503, 15, 'phys.forces2d.friction-calc', true),
 (5030503, 15, 'phys.forces2d.incline', false),
-(5030503, 16, 'phys.forces2d.friction', true)
+(5030503, 16, 'phys.forces2d.friction', true),
+(5030503, 17, 'phys.forces2d.friction', true),
+(5030503, 18, 'phys.forces2d.friction-calc', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -9121,11 +9346,15 @@ select q.id, v.concept, v.prim from (values
 (5030602, 10, 'phys.motion2d.centripetal-calc', true),
 (5030602, 11, 'phys.motion2d.centripetal-calc', true),
 (5030602, 12, 'phys.motion2d.centripetal-calc', true),
+(5030602, 13, 'phys.motion2d.circular', true),
+(5030602, 14, 'phys.motion2d.centripetal-calc', true),
 (5030603, 1, 'phys.motion2d.relative', true),
 (5030603, 2, 'phys.motion2d.relative', true),
 (5030603, 3, 'phys.motion2d.relative', true),
 (5030603, 4, 'phys.motion2d.relative', true),
-(5030603, 5, 'phys.motion2d.relative', true)
+(5030603, 5, 'phys.motion2d.relative', true),
+(5030603, 6, 'phys.motion2d.relative', true),
+(5030603, 7, 'phys.motion2d.relative', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -9147,6 +9376,10 @@ select q.id, v.concept, v.prim from (values
 (5030701, 13, 'phys.gravity.mass-types', true),
 (5030701, 14, 'phys.gravity.mass-types', true),
 (5030701, 15, 'phys.gravity.field', true),
+(5030701, 16, 'phys.gravity.field', true),
+(5030701, 17, 'phys.gravity.field', true),
+(5030701, 18, 'phys.gravity.mass-types', true),
+(5030701, 19, 'phys.gravity.universal', true),
 (5030702, 1, 'phys.gravity.satellites', true),
 (5030702, 2, 'phys.gravity.satellites', true),
 (5030702, 3, 'phys.gravity.kepler', true),
@@ -9156,7 +9389,9 @@ select q.id, v.concept, v.prim from (values
 (5030702, 7, 'phys.gravity.kepler', true),
 (5030702, 8, 'phys.gravity.satellites', true),
 (5030702, 9, 'phys.gravity.kepler', true),
-(5030702, 10, 'phys.gravity.kepler', true)
+(5030702, 10, 'phys.gravity.kepler', true),
+(5030702, 11, 'phys.gravity.kepler', true),
+(5030702, 12, 'phys.gravity.kepler', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -9188,6 +9423,12 @@ select q.id, v.concept, v.prim from (values
 (5030801, 23, 'phys.rotation.angular-linear', true),
 (5030801, 24, 'phys.rotation.angular', true),
 (5030801, 25, 'phys.rotation.angular', true),
+(5030801, 26, 'phys.rotation.angular', true),
+(5030801, 27, 'phys.rotation.angular', true),
+(5030801, 28, 'phys.rotation.angular', true),
+(5030801, 29, 'phys.rotation.angular', true),
+(5030801, 30, 'phys.rotation.angular', true),
+(5030801, 31, 'phys.rotation.angular-linear', true),
 (5030802, 1, 'phys.rotation.torque', true),
 (5030802, 2, 'phys.rotation.torque', true),
 (5030802, 3, 'phys.rotation.torque', true),
@@ -9205,6 +9446,8 @@ select q.id, v.concept, v.prim from (values
 (5030802, 15, 'phys.rotation.torque', true),
 (5030802, 16, 'phys.rotation.torque', true),
 (5030802, 17, 'phys.rotation.torque', true),
+(5030802, 18, 'phys.rotation.torque', true),
+(5030802, 19, 'phys.rotation.torque', true),
 (5030803, 1, 'phys.rotation.equilibrium', true),
 (5030803, 2, 'phys.rotation.equilibrium', true),
 (5030803, 3, 'phys.rotation.equilibrium', true),
@@ -9216,7 +9459,10 @@ select q.id, v.concept, v.prim from (values
 (5030803, 9, 'phys.rotation.equilibrium', true),
 (5030803, 10, 'phys.rotation.equilibrium', true),
 (5030803, 11, 'phys.rotation.stability', true),
-(5030803, 12, 'phys.rotation.rotating-frames', true)
+(5030803, 12, 'phys.rotation.rotating-frames', true),
+(5030803, 13, 'phys.rotation.equilibrium', true),
+(5030803, 14, 'phys.rotation.equilibrium', true),
+(5030803, 15, 'phys.rotation.equilibrium', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -9257,6 +9503,11 @@ select q.id, v.concept, v.prim from (values
 (5030901, 32, 'phys.momentum.momentum', true),
 (5030901, 33, 'phys.momentum.impulse', true),
 (5030901, 34, 'phys.momentum.impulse', true),
+(5030901, 35, 'phys.momentum.momentum', true),
+(5030901, 36, 'phys.momentum.impulse', true),
+(5030901, 37, 'phys.momentum.momentum', true),
+(5030901, 38, 'phys.momentum.impulse', true),
+(5030901, 39, 'phys.momentum.momentum', true),
 (5030902, 1, 'phys.momentum.conservation', true),
 (5030902, 2, 'phys.momentum.conservation', true),
 (5030902, 3, 'phys.momentum.collisions', true),
@@ -9269,7 +9520,8 @@ select q.id, v.concept, v.prim from (values
 (5030902, 10, 'phys.momentum.collisions', true),
 (5030902, 11, 'phys.momentum.conservation', true),
 (5030902, 12, 'phys.momentum.two-d', true),
-(5030902, 13, 'phys.momentum.collisions', true)
+(5030902, 13, 'phys.momentum.collisions', true),
+(5030902, 14, 'phys.momentum.collisions', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
