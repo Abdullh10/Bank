@@ -161,6 +161,27 @@
    ]
   },
   {
+   "topic": 2,
+   "number": 9,
+   "concepts": [
+    "bio.dna.replication"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 10,
+   "concepts": [
+    "bio.dna.replication"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 11,
+   "concepts": [
+    "bio.dna.replication"
+   ]
+  },
+  {
    "topic": 3,
    "number": 1,
    "concepts": [
@@ -252,6 +273,34 @@
    ]
   },
   {
+   "topic": 3,
+   "number": 14,
+   "concepts": [
+    "bio.dna.protein"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 15,
+   "concepts": [
+    "bio.dna.protein"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 16,
+   "concepts": [
+    "bio.dna.protein"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 17,
+   "concepts": [
+    "bio.dna.protein"
+   ]
+  },
+  {
    "topic": 4,
    "number": 1,
    "concepts": [
@@ -327,6 +376,34 @@
    "concepts": [
     "bio.dna.mutation",
     "bio.dna.protein"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 12,
+   "concepts": [
+    "bio.dna.mutation"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 13,
+   "concepts": [
+    "bio.dna.mutation"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 14,
+   "concepts": [
+    "bio.dna.mutation"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 15,
+   "concepts": [
+    "bio.dna.mutation"
    ]
   }
  ]

@@ -83,6 +83,20 @@
    ]
   },
   {
+   "topic": 1,
+   "number": 12,
+   "concepts": [
+    "bio.division.cycle"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 13,
+   "concepts": [
+    "bio.division.cycle"
+   ]
+  },
+  {
    "topic": 2,
    "number": 1,
    "concepts": [
@@ -196,6 +210,34 @@
    ]
   },
   {
+   "topic": 2,
+   "number": 17,
+   "concepts": [
+    "bio.division.mitosis"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 18,
+   "concepts": [
+    "bio.division.mitosis"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 19,
+   "concepts": [
+    "bio.division.mitosis"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 20,
+   "concepts": [
+    "bio.division.mitosis"
+   ]
+  },
+  {
    "topic": 3,
    "number": 1,
    "concepts": [
@@ -261,6 +303,27 @@
   {
    "topic": 3,
    "number": 10,
+   "concepts": [
+    "bio.division.regulation"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 11,
+   "concepts": [
+    "bio.division.regulation"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 12,
+   "concepts": [
+    "bio.division.regulation"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 13,
    "concepts": [
     "bio.division.regulation"
    ]

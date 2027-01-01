@@ -198,6 +198,76 @@
    ]
   },
   {
+   "topic": 1,
+   "number": 28,
+   "concepts": [
+    "bio.cell.types"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 29,
+   "concepts": [
+    "bio.cell.types"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 30,
+   "concepts": [
+    "bio.cell.types"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 31,
+   "concepts": [
+    "bio.cell.membrane"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 32,
+   "concepts": [
+    "bio.cell.membrane"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 33,
+   "concepts": [
+    "bio.cell.membrane"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 34,
+   "concepts": [
+    "bio.cell.membrane"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 35,
+   "concepts": [
+    "bio.cell.membrane"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 36,
+   "concepts": [
+    "bio.cell.organelles"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 37,
+   "concepts": [
+    "bio.cell.membrane"
+   ]
+  },
+  {
    "topic": 2,
    "number": 1,
    "concepts": [
@@ -313,6 +383,34 @@
   {
    "topic": 2,
    "number": 17,
+   "concepts": [
+    "bio.cell.molecules"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 18,
+   "concepts": [
+    "bio.cell.molecules"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 19,
+   "concepts": [
+    "bio.cell.molecules"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 20,
+   "concepts": [
+    "bio.cell.molecules"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 21,
    "concepts": [
     "bio.cell.molecules"
    ]
