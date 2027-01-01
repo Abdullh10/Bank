@@ -139,6 +139,69 @@
    ]
   },
   {
+   "topic": 1,
+   "number": 20,
+   "concepts": [
+    "phys.gravity.universal"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 21,
+   "concepts": [
+    "phys.gravity.universal"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 22,
+   "concepts": [
+    "phys.gravity.universal"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 23,
+   "concepts": [
+    "phys.gravity.field"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 24,
+   "concepts": [
+    "phys.gravity.field"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 25,
+   "concepts": [
+    "phys.gravity.field"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 26,
+   "concepts": [
+    "phys.gravity.mass-types"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 27,
+   "concepts": [
+    "phys.gravity.universal"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 28,
+   "concepts": [
+    "phys.gravity.universal"
+   ]
+  },
+  {
    "topic": 2,
    "number": 1,
    "concepts": [
@@ -220,6 +283,76 @@
    "number": 12,
    "concepts": [
     "phys.gravity.kepler"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 13,
+   "concepts": [
+    "phys.gravity.kepler"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 14,
+   "concepts": [
+    "phys.gravity.kepler"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 15,
+   "concepts": [
+    "phys.gravity.kepler"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 16,
+   "concepts": [
+    "phys.gravity.kepler"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 17,
+   "concepts": [
+    "phys.gravity.satellites"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 18,
+   "concepts": [
+    "phys.gravity.satellites"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 19,
+   "concepts": [
+    "phys.gravity.satellites"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 20,
+   "concepts": [
+    "phys.gravity.satellites"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 21,
+   "concepts": [
+    "phys.gravity.satellites"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 22,
+   "concepts": [
+    "phys.gravity.satellites"
    ]
   }
  ]
