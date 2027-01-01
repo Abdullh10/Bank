@@ -1647,6 +1647,121 @@
    "thinking_level": "تطبيق",
    "difficulty": "متوسط",
    "source_ref": "تجميعات منصة يلو للرياضيات · المتجهات · ص136 س95"
+  },
+  {
+   "topic": 12,
+   "year": null,
+   "stem": "إذا كان $\\vec{u} = \\langle a, 3, -1 \\rangle$ و$\\vec{v} = \\langle 2, -2, 4 \\rangle$، فما قيمة $a$ التي تجعل المتجهين متعامدين؟",
+   "options": [
+    "$-5$",
+    "$5$",
+    "$3$",
+    "$1$"
+   ],
+   "correct_index": 1,
+   "explanation": "المتجهان متعامدان إذا كان ضربهما الداخلي صفرًا: $2a - 6 - 4 = 0$، إذن $a = 5$.",
+   "distractor_notes": [
+    "أُخطئ في إشارة الحدين.",
+    "",
+    "أُهمل الحد الثاني.",
+    "أُهمل الحد الثالث."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "نمط ورد في التحصيلي · الفترة الأولى 1447هـ (بصياغة إتقان) · المتجهات",
+   "origin": "ai_generated"
+  },
+  {
+   "topic": 11,
+   "year": null,
+   "stem": "طول المتجه $\\overrightarrow{AB}$ الذي نقطة بدايته $A(1, 2, -1)$ ونقطة نهايته $B(3, -1, 5)$:",
+   "options": [
+    "$\\sqrt{29}$",
+    "$49$",
+    "$5$",
+    "$7$"
+   ],
+   "correct_index": 3,
+   "explanation": "$\\overrightarrow{AB} = \\langle 2, -3, 6 \\rangle$، وطوله $\\sqrt{4 + 9 + 36} = \\sqrt{49} = 7$.",
+   "distractor_notes": [
+    "أُهملت إحدى المركبات.",
+    "لم يؤخذ الجذر التربيعي.",
+    "جُمعت المركبات دون تربيع.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "نمط ورد في التحصيلي · الفترة الأولى 1447هـ (بصياغة إتقان) · المتجهات",
+   "origin": "ai_generated"
+  },
+  {
+   "topic": 4,
+   "year": null,
+   "stem": "متجهان متعامدان $\\vec{a}$ و$\\vec{b}$، حيث $|\\vec{a}| = 6$ و$|\\vec{b}| = 8$. مقدار محصلتهما:",
+   "options": [
+    "$2$",
+    "$10$",
+    "$14$",
+    "$48$"
+   ],
+   "correct_index": 1,
+   "explanation": "المتجهان متعامدان فمقدار المحصلة $\\sqrt{6^2 + 8^2} = \\sqrt{100} = 10$.",
+   "distractor_notes": [
+    "هذا للمتجهين في اتجاهين متعاكسين.",
+    "",
+    "هذا للمتجهين في الاتجاه نفسه.",
+    "ضُرب المقداران."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "نمط ورد في التحصيلي · الفترة الأولى 1447هـ (بصياغة إتقان) · المتجهات",
+   "origin": "ai_generated"
+  },
+  {
+   "topic": 14,
+   "year": null,
+   "stem": "إذا كان $\\vec{A} = \\langle 2, 5 \\rangle$ و$\\vec{B} = \\langle 1, -3 \\rangle$، فإن $2\\vec{A} - \\vec{B}$:",
+   "options": [
+    "$\\langle 1, 8 \\rangle$",
+    "$\\langle 3, 13 \\rangle$",
+    "$\\langle 3, 7 \\rangle$",
+    "$\\langle 5, 7 \\rangle$"
+   ],
+   "correct_index": 1,
+   "explanation": "$2\\vec{A} = \\langle 4, 10 \\rangle$، ثم $\\langle 4 - 1, 10 - (-3) \\rangle = \\langle 3, 13 \\rangle$.",
+   "distractor_notes": [
+    "لم يُضرب $\\vec{A}$ في $2$.",
+    "",
+    "طُرح $3$ بدل جمعه.",
+    "جُمع $\\vec{B}$ بدل طرحه."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "نمط ورد في التحصيلي · الفترة الأولى 1447هـ (بصياغة إتقان) · المتجهات",
+   "origin": "ai_generated"
+  },
+  {
+   "topic": 1,
+   "year": null,
+   "stem": "متجه طوله $12$ وحدة قُسم على مستقيم إلى ثلاث قطع متتالية أطوالها $2x$ و$5x$ و$x$. قيمة $x$:",
+   "options": [
+    "$0.5$",
+    "$1.5$",
+    "$2.5$",
+    "$4$"
+   ],
+   "correct_index": 1,
+   "explanation": "مجموع الأطوال يساوي طول المتجه: $2x + 5x + x = 8x = 12$، إذن $x = 1.5$.",
+   "distractor_notes": [
+    "قُسم $12$ على $24$.",
+    "",
+    "أُهمل أحد الحدود.",
+    "قُسم على $3$ عدد القطع."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "نمط ورد في التحصيلي · الفترة الأولى 1447هـ (بصياغة إتقان) · المتجهات",
+   "origin": "ai_generated"
   }
  ]
 }

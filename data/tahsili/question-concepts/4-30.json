@@ -90,6 +90,27 @@
    ]
   },
   {
+   "topic": 1,
+   "number": 12,
+   "concepts": [
+    "math.calc.power-rule"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 13,
+   "concepts": [
+    "math.calc.power-rule"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 14,
+   "concepts": [
+    "math.calc.power-rule"
+   ]
+  },
+  {
    "topic": 2,
    "number": 1,
    "concepts": [
@@ -317,6 +338,13 @@
    ]
   },
   {
+   "topic": 4,
+   "number": 7,
+   "concepts": [
+    "math.calc.product-quotient"
+   ]
+  },
+  {
    "topic": 5,
    "number": 1,
    "concepts": [
@@ -447,6 +475,13 @@
   {
    "topic": 5,
    "number": 19,
+   "concepts": [
+    "math.calc.applications"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 20,
    "concepts": [
     "math.calc.applications"
    ]
@@ -593,6 +628,27 @@
    ]
   },
   {
+   "topic": 6,
+   "number": 21,
+   "concepts": [
+    "math.calc.antiderivative"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 22,
+   "concepts": [
+    "math.calc.antiderivative"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 23,
+   "concepts": [
+    "math.calc.antiderivative"
+   ]
+  },
+  {
    "topic": 7,
    "number": 1,
    "concepts": [
@@ -714,6 +770,13 @@
    ]
   },
   {
+   "topic": 7,
+   "number": 18,
+   "concepts": [
+    "math.calc.definite"
+   ]
+  },
+  {
    "topic": 8,
    "number": 1,
    "concepts": [
@@ -753,6 +816,13 @@
   {
    "topic": 9,
    "number": 5,
+   "concepts": [
+    "math.calc.definite"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 6,
    "concepts": [
     "math.calc.definite"
    ]

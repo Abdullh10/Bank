@@ -301,6 +301,34 @@
    ]
   },
   {
+   "topic": 3,
+   "number": 16,
+   "concepts": [
+    "math.fa.symmetry"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 17,
+   "concepts": [
+    "math.fa.symmetry"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 18,
+   "concepts": [
+    "math.fa.symmetry"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 19,
+   "concepts": [
+    "math.fa.symmetry"
+   ]
+  },
+  {
    "topic": 4,
    "number": 1,
    "concepts": [
@@ -521,6 +549,27 @@
    ]
   },
   {
+   "topic": 6,
+   "number": 12,
+   "concepts": [
+    "math.fa.continuity"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 13,
+   "concepts": [
+    "math.fa.continuity"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 14,
+   "concepts": [
+    "math.fa.continuity"
+   ]
+  },
+  {
    "topic": 7,
    "number": 1,
    "concepts": [
@@ -579,6 +628,13 @@
   {
    "topic": 7,
    "number": 9,
+   "concepts": [
+    "math.fa.continuity"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 10,
    "concepts": [
     "math.fa.continuity"
    ]
@@ -684,6 +740,13 @@
   {
    "topic": 8,
    "number": 15,
+   "concepts": [
+    "math.fa.rate"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 16,
    "concepts": [
     "math.fa.rate"
    ]
@@ -878,6 +941,20 @@
    ]
   },
   {
+   "topic": 9,
+   "number": 28,
+   "concepts": [
+    "math.fa.parent"
+   ]
+  },
+  {
+   "topic": 9,
+   "number": 29,
+   "concepts": [
+    "math.fa.parent"
+   ]
+  },
+  {
    "topic": 10,
    "number": 1,
    "concepts": [
@@ -899,6 +976,13 @@
    "concepts": [
     "math.fa.graph-read",
     "math.fa.intervals"
+   ]
+  },
+  {
+   "topic": 10,
+   "number": 4,
+   "concepts": [
+    "math.fa.graph-read"
    ]
   },
   {
@@ -951,6 +1035,13 @@
    "concepts": [
     "math.fa.domain",
     "math.func.inverse"
+   ]
+  },
+  {
+   "topic": 12,
+   "number": 3,
+   "concepts": [
+    "math.fa.domain"
    ]
   },
   {

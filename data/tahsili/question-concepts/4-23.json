@@ -206,6 +206,13 @@
    ]
   },
   {
+   "topic": 2,
+   "number": 24,
+   "concepts": [
+    "math.exp.equations"
+   ]
+  },
+  {
    "topic": 3,
    "number": 1,
    "concepts": [
@@ -327,6 +334,13 @@
    ]
   },
   {
+   "topic": 5,
+   "number": 11,
+   "concepts": [
+    "math.log.convert"
+   ]
+  },
+  {
    "topic": 6,
    "number": 1,
    "concepts": [
@@ -378,6 +392,20 @@
   {
    "topic": 6,
    "number": 8,
+   "concepts": [
+    "math.log.function"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 9,
+   "concepts": [
+    "math.log.function"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 10,
    "concepts": [
     "math.log.function"
    ]
@@ -626,6 +654,41 @@
    ]
   },
   {
+   "topic": 7,
+   "number": 35,
+   "concepts": [
+    "math.log.evaluate"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 36,
+   "concepts": [
+    "math.log.evaluate"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 37,
+   "concepts": [
+    "math.log.evaluate"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 38,
+   "concepts": [
+    "math.log.evaluate"
+   ]
+  },
+  {
+   "topic": 7,
+   "number": 39,
+   "concepts": [
+    "math.log.evaluate"
+   ]
+  },
+  {
    "topic": 8,
    "number": 1,
    "concepts": [
@@ -802,6 +865,20 @@
    ]
   },
   {
+   "topic": 8,
+   "number": 26,
+   "concepts": [
+    "math.log.equations"
+   ]
+  },
+  {
+   "topic": 8,
+   "number": 27,
+   "concepts": [
+    "math.log.equations"
+   ]
+  },
+  {
    "topic": 9,
    "number": 1,
    "concepts": [
@@ -848,6 +925,13 @@
   {
    "topic": 10,
    "number": 3,
+   "concepts": [
+    "math.log.common"
+   ]
+  },
+  {
+   "topic": 10,
+   "number": 4,
    "concepts": [
     "math.log.common"
    ]
@@ -962,6 +1046,13 @@
   {
    "topic": 12,
    "number": 12,
+   "concepts": [
+    "math.log.properties"
+   ]
+  },
+  {
+   "topic": 12,
+   "number": 13,
    "concepts": [
     "math.log.properties"
    ]

@@ -1637,6 +1637,259 @@
    "thinking_level": "تطبيق",
    "difficulty": "سهل",
    "source_ref": "تجميعات منصة يلو للرياضيات · المصفوفات · ص56 س76"
+  },
+  {
+   "topic": 2,
+   "year": null,
+   "stem": "إذا كان $3\\begin{bmatrix} 2 & 1 \\\\ 0 & -1 \\end{bmatrix} - \\begin{bmatrix} x & 2 \\\\ 4 & 1 \\end{bmatrix} = \\begin{bmatrix} 1 & 1 \\\\ -4 & -4 \\end{bmatrix}$، فما قيمة $x$؟",
+   "options": [
+    "$7$",
+    "$1$",
+    "$-5$",
+    "$5$"
+   ],
+   "correct_index": 3,
+   "explanation": "العنصر الأول: $3 \\times 2 - x = 1$، إذن $6 - x = 1$ و$x = 5$.",
+   "distractor_notes": [
+    "جُمع بدل الطرح.",
+    "لم يُضرب العنصر في $3$.",
+    "أُخطئ في الإشارة.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "نمط ورد في التحصيلي · الفترة الأولى 1447هـ (بصياغة إتقان) · المصفوفات",
+   "origin": "ai_generated"
+  },
+  {
+   "topic": 1,
+   "year": null,
+   "stem": "في المصفوفة $\\begin{bmatrix} 2 & -1 & 6 \\\\ 3 & 0 & -4 \\\\ 5 & 7 & 1 \\end{bmatrix}$، قيمة العنصر $a_{32}$:",
+   "options": [
+    "$7$",
+    "$-4$",
+    "$5$",
+    "$0$"
+   ],
+   "correct_index": 0,
+   "explanation": "$a_{32}$ هو العنصر في الصف الثالث والعمود الثاني، وهو $7$.",
+   "distractor_notes": [
+    "",
+    "هذا العنصر $a_{23}$.",
+    "هذا العنصر $a_{31}$.",
+    "هذا العنصر $a_{22}$."
+   ],
+   "thinking_level": "تذكر",
+   "difficulty": "سهل",
+   "source_ref": "نمط ورد في التحصيلي · الفترة الأولى 1447هـ (بصياغة إتقان) · المصفوفات",
+   "origin": "ai_generated"
+  },
+  {
+   "topic": 1,
+   "year": null,
+   "stem": "إذا كانت $B = \\begin{bmatrix} 4 & 0 & -3 \\\\ 1 & 8 & 5 \\end{bmatrix}$، فإن قيمة العنصر $b_{23}$:",
+   "options": [
+    "$8$",
+    "$5$",
+    "$1$",
+    "$-3$"
+   ],
+   "correct_index": 1,
+   "explanation": "$b_{23}$ هو العنصر في الصف الثاني والعمود الثالث، وهو $5$.",
+   "distractor_notes": [
+    "هذا العنصر $b_{22}$.",
+    "",
+    "هذا العنصر $b_{21}$.",
+    "هذا العنصر $b_{13}$."
+   ],
+   "thinking_level": "تذكر",
+   "difficulty": "سهل",
+   "source_ref": "نمط ورد في التحصيلي · الفترة الأولى 1447هـ (بصياغة إتقان) · المصفوفات",
+   "origin": "ai_generated"
+  },
+  {
+   "topic": 5,
+   "year": null,
+   "stem": "قيمة المحددة $\\begin{vmatrix} 1 & 2 & 0 \\\\ 3 & -1 & 2 \\\\ 0 & 1 & 4 \\end{vmatrix}$:",
+   "options": [
+    "$-18$",
+    "$30$",
+    "$18$",
+    "$-30$"
+   ],
+   "correct_index": 3,
+   "explanation": "بالفك حول الصف الأول: $1\\big((-1)(4) - (2)(1)\\big) - 2\\big((3)(4) - (2)(0)\\big) + 0 = -6 - 24 = -30$.",
+   "distractor_notes": [
+    "أُخذت إشارة الحد الثاني موجبة.",
+    "أُخطئ في الإشارة.",
+    "أُخذت إشارة الحد الثاني موجبة وعُكست النتيجة.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "نمط ورد في التحصيلي · الفترة الأولى 1447هـ (بصياغة إتقان) · المصفوفات",
+   "origin": "ai_generated"
+  },
+  {
+   "topic": 3,
+   "year": null,
+   "stem": "ناتج $\\begin{bmatrix} 1 & 2 & -1 \\end{bmatrix} \\cdot \\begin{bmatrix} 3 & 0 \\\\ 1 & 2 \\\\ 2 & -1 \\end{bmatrix}$:",
+   "options": [
+    "$\\begin{bmatrix} 7 & 3 \\end{bmatrix}$",
+    "$\\begin{bmatrix} 3 \\\\ 5 \\end{bmatrix}$",
+    "$\\begin{bmatrix} 3 & 3 \\end{bmatrix}$",
+    "$\\begin{bmatrix} 3 & 5 \\end{bmatrix}$"
+   ],
+   "correct_index": 3,
+   "explanation": "الرتبة $1 \\times 3$ في $3 \\times 2$ تعطي $1 \\times 2$: العنصر الأول $3 + 2 - 2 = 3$، والثاني $0 + 4 + 1 = 5$.",
+   "distractor_notes": [
+    "أُهملت إشارة $-1$ عند الضرب.",
+    "الناتج مصفوفة صف لا عمود.",
+    "أُخطئ في حساب العنصر الثاني.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "نمط ورد في التحصيلي · الفترة الأولى 1447هـ (بصياغة إتقان) · المصفوفات",
+   "origin": "ai_generated"
+  },
+  {
+   "topic": 2,
+   "year": null,
+   "stem": "إذا كان $A = \\begin{bmatrix} 2 & 1 \\\\ 0 & 3 \\end{bmatrix}$ و$B = \\begin{bmatrix} 4 & 2 \\\\ 0 & 6 \\end{bmatrix}$، فإن $3A - B$ يساوي:",
+   "options": [
+    "$A + B$",
+    "$A$",
+    "$B$",
+    "$2A$"
+   ],
+   "correct_index": 1,
+   "explanation": "$3A = \\begin{bmatrix} 6 & 3 \\\\ 0 & 9 \\end{bmatrix}$، و$3A - B = \\begin{bmatrix} 2 & 1 \\\\ 0 & 3 \\end{bmatrix} = A$؛ لأن $B = 2A$ فإن $3A - 2A = A$.",
+   "distractor_notes": [
+    "$A + B = 3A$.",
+    "",
+    "$B = 2A$ فالناتج $A$.",
+    "$2A = B$."
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "source_ref": "نمط ورد في التحصيلي · الفترة الأولى 1447هـ (بصياغة إتقان) · المصفوفات",
+   "origin": "ai_generated"
+  },
+  {
+   "topic": 1,
+   "year": null,
+   "stem": "إذا كان $\\begin{bmatrix} 2x - 3 & 5 \\\\ 1 & 4 \\end{bmatrix} = \\begin{bmatrix} x + 4 & 5 \\\\ 1 & 4 \\end{bmatrix}$، فإن قيمة $x$:",
+   "options": [
+    "$1$",
+    "$\\dfrac{1}{3}$",
+    "$-7$",
+    "$7$"
+   ],
+   "correct_index": 3,
+   "explanation": "المصفوفتان المتساويتان عناصرهما المتناظرة متساوية: $2x - 3 = x + 4$، إذن $x = 7$.",
+   "distractor_notes": [
+    "طُرح $3$ من $4$.",
+    "جُمع معاملا $x$ بدل طرحهما.",
+    "أُخطئ في الإشارة.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "نمط ورد في التحصيلي · الفترة الأولى 1447هـ (بصياغة إتقان) · المصفوفات",
+   "origin": "ai_generated"
+  },
+  {
+   "topic": 1,
+   "year": null,
+   "stem": "رتبة المصفوفة $\\begin{bmatrix} 4 & -1 & 0 \\\\ 2 & 6 & 3 \\end{bmatrix}$:",
+   "options": [
+    "$2 \\times 3$",
+    "$2 \\times 2$",
+    "$3 \\times 2$",
+    "$6$"
+   ],
+   "correct_index": 0,
+   "explanation": "الرتبة عدد الصفوف × عدد الأعمدة: صفان وثلاثة أعمدة.",
+   "distractor_notes": [
+    "",
+    "أُهمل العمود الثالث.",
+    "بُدّل عدد الصفوف والأعمدة.",
+    "هذا عدد العناصر."
+   ],
+   "thinking_level": "تذكر",
+   "difficulty": "سهل",
+   "source_ref": "نمط ورد في التحصيلي · الفترة الأولى 1447هـ (بصياغة إتقان) · المصفوفات",
+   "origin": "ai_generated"
+  },
+  {
+   "topic": 7,
+   "year": null,
+   "stem": "قيمة $k$ التي تجعل المصفوفة $\\begin{bmatrix} k & 4 \\\\ 3 & 6 \\end{bmatrix}$ ليس لها نظير ضربي:",
+   "options": [
+    "$\\dfrac{1}{2}$",
+    "$8$",
+    "$2$",
+    "$-2$"
+   ],
+   "correct_index": 2,
+   "explanation": "لا يوجد نظير ضربي عندما تكون المحددة صفرًا: $6k - 12 = 0$، إذن $k = 2$.",
+   "distractor_notes": [
+    "عُكست القسمة.",
+    "ضُربت القيمة الصحيحة في $4$.",
+    "",
+    "أُخطئ في الإشارة."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "نمط ورد في التحصيلي · الفترة الأولى 1447هـ (بصياغة إتقان) · المصفوفات",
+   "origin": "ai_generated"
+  },
+  {
+   "topic": 7,
+   "year": null,
+   "stem": "النظير الضربي للمصفوفة $\\begin{bmatrix} 3 & 1 \\\\ 4 & 2 \\end{bmatrix}$:",
+   "options": [
+    "$\\dfrac{1}{2}\\begin{bmatrix} 2 & 1 \\\\ 4 & 3 \\end{bmatrix}$",
+    "$\\dfrac{1}{2}\\begin{bmatrix} 2 & -1 \\\\ -4 & 3 \\end{bmatrix}$",
+    "$\\dfrac{1}{10}\\begin{bmatrix} 2 & -1 \\\\ -4 & 3 \\end{bmatrix}$",
+    "$\\dfrac{1}{2}\\begin{bmatrix} 3 & -1 \\\\ -4 & 2 \\end{bmatrix}$"
+   ],
+   "correct_index": 1,
+   "explanation": "المحددة $3 \\times 2 - 1 \\times 4 = 2$، ونبدل عنصري القطر الرئيس ونغير إشارتي عنصري القطر الآخر، ثم نضرب في $\\dfrac{1}{2}$.",
+   "distractor_notes": [
+    "لم تُغيّر إشارتا القطر الآخر.",
+    "",
+    "جُمع حاصلا الضرب في المحددة بدل طرحهما.",
+    "لم يُبدّل عنصرا القطر الرئيس."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "نمط ورد في التحصيلي · الفترة الأولى 1447هـ (بصياغة إتقان) · المصفوفات",
+   "origin": "ai_generated"
+  },
+  {
+   "topic": 2,
+   "year": null,
+   "stem": "إذا كانت $A = \\begin{bmatrix} 6 & -2 & 0 \\end{bmatrix}$ و$B = \\begin{bmatrix} 1 & 4 & -1 \\end{bmatrix}$، فإن $\\dfrac{1}{2}A + 2B$:",
+   "options": [
+    "$\\begin{bmatrix} 5 & 9 & -2 \\end{bmatrix}$",
+    "$\\begin{bmatrix} 5 & 7 & -2 \\end{bmatrix}$",
+    "$\\begin{bmatrix} 4 & 3 & -1 \\end{bmatrix}$",
+    "$\\begin{bmatrix} 7 & 2 & -1 \\end{bmatrix}$"
+   ],
+   "correct_index": 1,
+   "explanation": "$\\dfrac{1}{2}A = \\begin{bmatrix} 3 & -1 & 0 \\end{bmatrix}$ و$2B = \\begin{bmatrix} 2 & 8 & -2 \\end{bmatrix}$، ومجموعهما $\\begin{bmatrix} 5 & 7 & -2 \\end{bmatrix}$.",
+   "distractor_notes": [
+    "أُخطئ في إشارة $-1$.",
+    "",
+    "ضُربت $B$ في $1$ فقط.",
+    "جُمعت المصفوفتان دون ضرب في العددين."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "نمط ورد في التحصيلي · الفترة الأولى 1447هـ (بصياغة إتقان) · المصفوفات",
+   "origin": "ai_generated"
   }
  ]
 }
