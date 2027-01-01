@@ -62,6 +62,55 @@
    ]
   },
   {
+   "topic": 1,
+   "number": 9,
+   "concepts": [
+    "phys.magnet.magnets"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 10,
+   "concepts": [
+    "phys.magnet.magnets"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 11,
+   "concepts": [
+    "phys.magnet.magnets"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 12,
+   "concepts": [
+    "phys.magnet.magnets"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 13,
+   "concepts": [
+    "phys.magnet.current-field"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 14,
+   "concepts": [
+    "phys.magnet.current-field"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 15,
+   "concepts": [
+    "phys.magnet.current-field"
+   ]
+  },
+  {
    "topic": 2,
    "number": 1,
    "concepts": [
@@ -255,6 +304,48 @@
    "number": 28,
    "concepts": [
     "phys.magnet.wire-force"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 29,
+   "concepts": [
+    "phys.magnet.wire-force"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 30,
+   "concepts": [
+    "phys.magnet.wire-force"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 31,
+   "concepts": [
+    "phys.magnet.wire-force"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 32,
+   "concepts": [
+    "phys.magnet.particle"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 33,
+   "concepts": [
+    "phys.magnet.devices"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 34,
+   "concepts": [
+    "phys.magnet.devices"
    ]
   }
  ]

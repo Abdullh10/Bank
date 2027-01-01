@@ -273,6 +273,20 @@
    ]
   },
   {
+   "topic": 2,
+   "number": 14,
+   "concepts": [
+    "phys.lenses.convex"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 15,
+   "concepts": [
+    "phys.lenses.concave"
+   ]
+  },
+  {
    "topic": 3,
    "number": 1,
    "concepts": [
@@ -347,6 +361,20 @@
   {
    "topic": 3,
    "number": 11,
+   "concepts": [
+    "phys.lenses.applications"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 12,
+   "concepts": [
+    "phys.lenses.applications"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 13,
    "concepts": [
     "phys.lenses.applications"
    ]
