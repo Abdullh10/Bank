@@ -452,6 +452,58 @@ insert into public.foundation_concepts (id, subject, title, summary, scope, book
 values ('bio.dna.mutation', 1, 'التنظيم الجيني والطفرات', 'التنظيم الجيني تحكم الخلية في الجينات التي تُنسخ. في بدائيات النوى يتم بالمنطقة الفعالة (المشغل والمحفز والجين المنظم والجينات البنائية)، وفي حقيقيات النوى بالتحكم في النسخ وتداخل RNA. الطفرة تغير دائم في DNA، وتسببها الأشعة والمواد الكيميائية أو تحدث تلقائيًا. طفرة الاستبدال تغير قاعدة واحدة، وطفرتا الإضافة والحذف تزيحان إطار القراءة. طفرة الخلية الجسمية لا تنتقل إلى الأبناء، وطفرة الخلية الجنسية تنتقل.', 'core', array['bio3-1:10-4']::text[], array['32:4']::text[], 112)
 on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
   books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('bio.eco.relations', 1, 'المخلوقات الحية وعلاقاتها المتبادلة', 'علم البيئة يدرس العلاقات بين المخلوقات الحية وبيئتها. العوامل الحيوية مخلوقات حية كالنبات والحيوان، والعوامل اللاحيوية غير حية كالضوء والحرارة والماء والتربة. مستويات التنظيم: المخلوق الحي، ثم الجماعة الحيوية (أفراد النوع الواحد في مكان وزمان واحد)، ثم المجتمع الحيوي (جماعات أنواع مختلفة)، ثم النظام البيئي (المجتمع مع العوامل اللاحيوية)، ثم المنطقة الحيوية، ثم الغلاف الحيوي. من العلاقات: التنافس والافتراس، والتكافل بأنواعه: التقايض (ينتفع الطرفان)، والتعايش (ينتفع أحدهما ولا يتأثر الآخر)، والتطفل (ينتفع أحدهما ويتضرر الآخر).', 'core', array['eco:1-1']::text[], array['33:1']::text[], 113)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('bio.eco.energy', 1, 'انتقال الطاقة في النظام البيئي', 'ذاتية التغذية (المنتجات) تصنع غذاءها بالبناء الضوئي أو البناء الكيميائي، وهي مصدر الطاقة لبقية المخلوقات. غير ذاتية التغذية (المستهلكات): آكلات الأعشاب، وآكلات اللحوم، والقارتة تأكل النبات والحيوان، والكانسة تتغذى على الجيف، والمحللات تحلل المادة العضوية الميتة وتعيد المغذيات. السلسلة الغذائية مسار واحد لانتقال الطاقة، والشبكة الغذائية سلاسل متداخلة. المستوى الغذائي كل خطوة في السلسلة. ينتقل نحو $10\%$ من الطاقة تقريبًا إلى المستوى التالي، فتمثل الأهرام البيئية (الطاقة والأعداد والكتلة الحيوية) تناقصها من المنتجات صعودًا.', 'core', array['eco:1-2']::text[], array['33:2']::text[], 114)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('bio.eco.cycles', 1, 'تدوير المواد', 'المادة في الغلاف الحيوي ثابتة تقريبًا وتدور بين المخلوقات والبيئة، والمغذيات عناصر يحتاج إليها المخلوق. دورة الماء: تبخر وتكاثف وهطول ونتح. دورة الكربون والأكسجين: يثبت البناء الضوئي ثاني أكسيد الكربون، ويعيده التنفس والتحلل والاحتراق. دورة النيتروجين: تثبت بكتيريا في التربة وفي عقد جذور البقوليات نيتروجين الهواء في مركبات يمتصها النبات، وتعيده المحللات وبكتيريا إزالة النترجة. دورة الفوسفور: دورة بطيئة بين الصخور والتربة والماء والمخلوقات.', 'core', array['eco:1-3']::text[], array['33:3']::text[], 115)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('bio.eco.community', 1, 'علم بيئة المجتمعات الحيوية', 'العامل المحدد عامل حيوي أو لاحيوي يقيد عدد المخلوقات أو تكاثرها أو توزيعها، ومدى التحمل قدرة المخلوق على البقاء ضمن مدى من العوامل. التعاقب البيئي تغير منتظم في المجتمع الحيوي بمرور الزمن. التعاقب الأولي يبدأ في منطقة بلا تربة كصخور بركانية جديدة، وتستوطنها الأنواع الرائدة كالأشنات. التعاقب الثانوي يحدث بعد اضطراب يزيل المجتمع ويبقي التربة كالحرائق. ينتهي التعاقب بمجتمع الذروة المستقر نسبيًا.', 'core', array['eco:2-1']::text[], array['34:1']::text[], 116)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('bio.eco.biomes', 1, 'المناطق الحيوية البرية', 'المنطقة الحيوية مجموعة كبيرة من الأنظمة البيئية تتشابه في المناخ والمخلوقات، ويحددها أساسًا الحرارة والهطول. من المناطق البرية: التندرا (تربة متجمدة دائمًا وأشجار قليلة)، والغابة الشمالية، والغابة المعتدلة، والغابة المطيرة الاستوائية (أغنى المناطق بالتنوع)، والأراضي العشبية، والسافانا، والصحراء (هطول قليل جدًا). تتكيف مخلوقات الصحراء بتقليل فقد الماء، كالنباتات العصارية التي تختزل أوراقها إلى أشواك وتقوم سيقانها الخضراء بالبناء الضوئي، والجمل الذي يتحمل العطش والحرارة.', 'core', array['eco:2-2']::text[], array['34:2']::text[], 117)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('bio.eco.aquatic', 1, 'الأنظمة البيئية المائية', 'الأنظمة المائية عذبة أو مالحة أو بينهما. في البحيرة منطقة شاطئية قريبة من الشاطئ ضحلة ودافئة غنية بالنباتات، ومنطقة اللجة المفتوحة المضيئة التي تعيش فيها العوالق، ومنطقة عميقة لا يصلها الضوء، وهي الأبرد في البحيرة. مصب النهر يختلط فيه الماء العذب بالمالح، وهو من أغنى الأنظمة إنتاجًا. في المحيط منطقة مضيئة يحدث فيها البناء الضوئي، ومنطقة معتمة. العوالق النباتية ذاتية التغذية وهي أساس السلاسل الغذائية المائية، والشعاب المرجانية من أغنى الأنظمة البحرية بالتنوع.', 'core', array['eco:2-3']::text[], array['34:3']::text[], 118)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('bio.eco.population', 1, 'ديناميكية الجماعة الحيوية', 'من خصائص الجماعة: الكثافة (عدد الأفراد في وحدة المساحة)، والتوزيع المكاني منتظم أو تكتلي أو عشوائي، ومعدل النمو. العوامل المحددة المعتمدة على الكثافة يزداد أثرها بازدياد الكثافة كالمرض والتنافس والافتراس والتطفل، وغير المعتمدة على الكثافة تؤثر مهما كانت الكثافة كالفيضانات والحرائق وتقلبات الطقس. النمو الأسي يحدث بلا قيود، ويتباطأ النمو اللوجستي حتى القدرة الاستيعابية، وهي أكبر عدد من أفراد النوع تدعمه البيئة مدة طويلة. استراتيجية المعدل: أفراد صغيرة قصيرة العمر تنتج مواليد كثيرة ولا تعتني بها، واستراتيجية السعة: أفراد كبيرة طويلة العمر تنتج مواليد قليلة وتعتني بها.', 'core', array['eco:3-1']::text[], array['35:1']::text[], 119)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('bio.eco.human', 1, 'الجماعة البشرية (السكانية)', 'نمت الجماعة البشرية ببطء قرونًا ثم تسارعت بعد تحسن الزراعة والطب والصحة العامة. علم السكان يدرس حجم الجماعة البشرية وكثافتها وتوزيعها ومعدل نموها. التحول الديموغرافي انتقال الجماعة من معدلي مواليد ووفيات مرتفعين إلى معدلين منخفضين، ويحدث النمو الصفري عندما يتساوى معدل المواليد مع معدل الوفيات. التركيب العمري يبين نسب الأفراد في الفئات العمرية، وتتوقع القاعدة العريضة لهرم الأعمار نموًا سريعًا. يزيد نمو السكان استهلاك الموارد.', 'core', array['eco:3-2']::text[], array['35:2']::text[], 120)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('bio.eco.biodiversity', 1, 'التنوع الحيوي', 'التنوع الحيوي تنوع المخلوقات الحية في منطقة ما، ومستوياته ثلاثة: التنوع الوراثي (تنوع الجينات داخل النوع ويساعده على التكيف مع التغيرات)، وتنوع الأنواع (عدد الأنواع ووفرتها)، وتنوع الأنظمة البيئية. تزداد الأنواع قرب خط الاستواء. للتنوع أهمية اقتصادية (غذاء وملابس وأدوية مصدرها مخلوقات حية)، وجمالية وعلمية، ويجعل النظام البيئي أكثر استقرارًا ويقدم خدمات كتنقية الهواء والماء وتلقيح النباتات.', 'core', array['eco:4-1']::text[], array['36:1']::text[], 121)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('bio.eco.threats', 1, 'أخطار تواجه التنوع الحيوي', 'الانقراض الطبيعي يحدث ببطء، والانقراض الجماعي يفقد فيه عدد كبير من الأنواع في مدة قصيرة، ومعدل الانقراض الحالي مرتفع بسبب الإنسان. أسباب فقد التنوع: الاستغلال الجائر، وفقدان الموطن، وتجزئة الموطن إلى قطع صغيرة فيزداد الحد البيئي، وهو منطقة الحدود بين نظامين بيئيين تختلف ظروفها عن داخلهما. التلوث: التضخم الحيوي يزيد تركيز المواد السامة في المستويات الغذائية العليا، والمطر الحمضي، والإثراء الغذائي. الأنواع الدخيلة تنافس الأنواع المحلية. أنواع الجزر أكثر عرضة للانقراض.', 'core', array['eco:4-2']::text[], array['36:2']::text[], 122)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('bio.eco.conservation', 1, 'المحافظة على التنوع الحيوي', 'الموارد المتجددة تتجدد بالعمليات الطبيعية كالماء والمخلوقات الحية والطاقة الشمسية، والموارد غير المتجددة محدودة لا تعوض كالنفط والفحم واليورانيوم. الاستخدام المستدام استعمال الموارد بمعدل يلبي حاجات الحاضر دون إضرار بالأجيال القادمة. للمحافظة على التنوع: المحميات الطبيعية، وممرات تربط أجزاء الموطن. إعادة تأهيل الأنظمة البيئية: المعالجة الحيوية استعمال مخلوقات حية كالبكتيريا أو النباتات لإزالة السموم من موقع ملوث، والزيادة الحيوية إضافة مفترسات طبيعية لنظام بيئي متضرر.', 'core', array['eco:4-3']::text[], array['36:3']::text[], 123)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('bio.behavior.basic', 1, 'السلوكيات الأساسية', 'السلوك استجابة المخلوق لمثير، ويتأثر بالوراثة والبيئة. السلوك الفطري موروث لا يحتاج إلى تعلم، ومنه نمط الفعل الثابت. السلوك المتعلم يتطور بالخبرة، ومنه: التعود، وهو توقف الاستجابة لمثير متكرر غير ضار، والسلوك المطبوع تعلم سريع في مرحلة حرجة من حياة الصغير كاتباع صغار البط أول جسم متحرك تراه، ورجوع السلمون إلى المجرى الذي فقس فيه. التعلم الكلاسيكي الشرطي ربط مثير جديد بمثير طبيعي كتجربة بافلوف، والتعلم الإجرائي الشرطي بالمحاولة والخطأ مع المكافأة أو العقاب، والسلوك الإدراكي تفكير وحل مشكلات كاستعمال القرد أداة.', 'core', array['eco:5-1']::text[], array['37:1']::text[], 124)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
+insert into public.foundation_concepts (id, subject, title, summary, scope, books, tahsili, sort)
+values ('bio.behavior.ecological', 1, 'السلوكيات البيئية', 'سلوكيات تساعد المخلوق على البقاء والتكاثر في بيئته. سلوك الصراع تهديد وتنافس بين أفراد النوع، وسيادة التسلسل الهرمي ترتيب الأفراد في الجماعة حسب قوتها، وتحديد منطقة النفوذ الدفاع عن منطقة ومواردها. البحث عن الغذاء، والهجرة انتقال موسمي، والسبات والبيات الصيفي خفض للأيض. سلوك المغازلة يجذب شريك التزاوج، ورعاية الصغار تزيد فرص بقائها. التواصل نقل المعلومات بالصوت أو الحركة أو المواد الكيميائية كالفيرومونات، والإيثار سلوك يفيد الآخرين على حساب الفرد.', 'core', array['eco:5-2']::text[], array['37:2']::text[], 125)
+on conflict (id) do update set subject = excluded.subject, title = excluded.title, summary = excluded.summary, scope = excluded.scope,
+  books = excluded.books, tahsili = excluded.tahsili, sort = excluded.sort, updated_at = now();
 
 -- المتطلبات السابقة: تُستبدل بالكامل لمفاهيم هذه المادة
 delete from public.foundation_prereqs where concept_id in (select id from public.foundation_concepts where subject = 1);
@@ -568,7 +620,18 @@ insert into public.foundation_prereqs (concept_id, prereq_id) values
 ('bio.dna.structure', 'bio.cell.molecules'),
 ('bio.dna.replication', 'bio.dna.structure'),
 ('bio.dna.protein', 'bio.dna.structure'),
-('bio.dna.mutation', 'bio.dna.protein');
+('bio.dna.mutation', 'bio.dna.protein'),
+('bio.eco.energy', 'bio.eco.relations'),
+('bio.eco.cycles', 'bio.eco.energy'),
+('bio.eco.community', 'bio.eco.relations'),
+('bio.eco.biomes', 'bio.eco.community'),
+('bio.eco.aquatic', 'bio.eco.community'),
+('bio.eco.population', 'bio.eco.relations'),
+('bio.eco.human', 'bio.eco.population'),
+('bio.eco.biodiversity', 'bio.eco.relations'),
+('bio.eco.threats', 'bio.eco.biodiversity'),
+('bio.eco.conservation', 'bio.eco.threats'),
+('bio.behavior.ecological', 'bio.behavior.basic');
 
 -- ربط الأسئلة بالمفاهيم: السؤال يُعرَّف بموضوعه ورقمه داخل الموضوع. يُستبدل الربط لأسئلة كل وحدة مربوطة.
 delete from public.question_concepts qc using public.questions q where q.id = qc.question_id and q.objective_id in (5010101, 5010102);
@@ -2342,6 +2405,98 @@ select q.id, v.concept, v.prim from (values
 (5013204, 15, 'bio.dna.mutation', true),
 (5013204, 16, 'bio.dna.mutation', true),
 (5013204, 17, 'bio.dna.mutation', true)
+) as v(obj, num, concept, prim)
+join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
+on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
+delete from public.question_concepts qc using public.questions q where q.id = qc.question_id and q.objective_id in (5013301, 5013302, 5013303);
+insert into public.question_concepts (question_id, concept_id, is_primary)
+select q.id, v.concept, v.prim from (values
+(5013301, 1, 'bio.eco.relations', true),
+(5013301, 2, 'bio.eco.relations', true),
+(5013301, 3, 'bio.eco.relations', true),
+(5013301, 4, 'bio.eco.relations', true),
+(5013301, 5, 'bio.eco.relations', true),
+(5013301, 6, 'bio.eco.relations', true),
+(5013301, 6, 'bio.eco.biomes', false),
+(5013301, 7, 'bio.eco.relations', true),
+(5013301, 8, 'bio.eco.relations', true),
+(5013301, 9, 'bio.eco.relations', true),
+(5013301, 10, 'bio.eco.relations', true),
+(5013301, 11, 'bio.eco.relations', true),
+(5013301, 12, 'bio.eco.relations', true),
+(5013301, 12, 'bio.eco.energy', false),
+(5013302, 1, 'bio.eco.energy', true),
+(5013302, 2, 'bio.eco.energy', true),
+(5013302, 3, 'bio.eco.energy', true),
+(5013302, 4, 'bio.eco.energy', true),
+(5013302, 5, 'bio.eco.energy', true),
+(5013302, 6, 'bio.eco.energy', true),
+(5013302, 7, 'bio.eco.energy', true),
+(5013302, 8, 'bio.eco.energy', true),
+(5013302, 8, 'bio.eco.aquatic', false),
+(5013303, 1, 'bio.eco.cycles', true),
+(5013303, 2, 'bio.eco.cycles', true)
+) as v(obj, num, concept, prim)
+join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
+on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
+delete from public.question_concepts qc using public.questions q where q.id = qc.question_id and q.objective_id in (5013401, 5013402, 5013403);
+insert into public.question_concepts (question_id, concept_id, is_primary)
+select q.id, v.concept, v.prim from (values
+(5013401, 1, 'bio.eco.community', true),
+(5013401, 2, 'bio.eco.community', true),
+(5013402, 1, 'bio.eco.biomes', true),
+(5013402, 2, 'bio.eco.biomes', true),
+(5013402, 3, 'bio.eco.biomes', true),
+(5013403, 1, 'bio.eco.aquatic', true),
+(5013403, 2, 'bio.eco.aquatic', true)
+) as v(obj, num, concept, prim)
+join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
+on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
+delete from public.question_concepts qc using public.questions q where q.id = qc.question_id and q.objective_id in (5013501, 5013502);
+insert into public.question_concepts (question_id, concept_id, is_primary)
+select q.id, v.concept, v.prim from (values
+(5013501, 1, 'bio.eco.population', true),
+(5013501, 2, 'bio.eco.population', true),
+(5013501, 3, 'bio.eco.population', true),
+(5013501, 4, 'bio.eco.population', true),
+(5013501, 5, 'bio.eco.population', true),
+(5013501, 6, 'bio.eco.population', true),
+(5013501, 7, 'bio.eco.population', true),
+(5013502, 1, 'bio.eco.human', true),
+(5013502, 2, 'bio.eco.human', true)
+) as v(obj, num, concept, prim)
+join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
+on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
+delete from public.question_concepts qc using public.questions q where q.id = qc.question_id and q.objective_id in (5013601, 5013602, 5013603);
+insert into public.question_concepts (question_id, concept_id, is_primary)
+select q.id, v.concept, v.prim from (values
+(5013601, 1, 'bio.eco.biodiversity', true),
+(5013601, 2, 'bio.eco.biodiversity', true),
+(5013602, 1, 'bio.eco.threats', true),
+(5013602, 2, 'bio.eco.threats', true),
+(5013602, 3, 'bio.eco.threats', true),
+(5013602, 3, 'bio.eco.energy', false),
+(5013603, 1, 'bio.eco.conservation', true),
+(5013603, 2, 'bio.eco.conservation', true),
+(5013603, 3, 'bio.eco.conservation', true),
+(5013603, 4, 'bio.eco.conservation', true)
+) as v(obj, num, concept, prim)
+join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
+on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
+delete from public.question_concepts qc using public.questions q where q.id = qc.question_id and q.objective_id in (5013701, 5013702);
+insert into public.question_concepts (question_id, concept_id, is_primary)
+select q.id, v.concept, v.prim from (values
+(5013701, 1, 'bio.behavior.basic', true),
+(5013701, 2, 'bio.behavior.basic', true),
+(5013701, 3, 'bio.behavior.basic', true),
+(5013701, 4, 'bio.behavior.basic', true),
+(5013701, 5, 'bio.behavior.basic', true),
+(5013702, 1, 'bio.behavior.ecological', true),
+(5013702, 2, 'bio.behavior.ecological', true),
+(5013702, 3, 'bio.behavior.ecological', true),
+(5013702, 4, 'bio.behavior.ecological', true),
+(5013702, 5, 'bio.behavior.ecological', true),
+(5013702, 6, 'bio.behavior.ecological', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;

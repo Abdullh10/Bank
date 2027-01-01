@@ -1,0 +1,166 @@
+{
+  "meta": {
+    "subject": 1,
+    "unit": 33,
+    "note": "ربط أسئلة الوحدة 33 بالمفاهيم. السؤال يُعرَّف بـ (topic, number) = موضوعه وترتيبه داخل موضوعه. أول مفهوم هو الأساسي."
+  },
+  "items": [
+    {
+      "topic": 1,
+      "number": 1,
+      "concepts": [
+        "bio.eco.relations"
+      ]
+    },
+    {
+      "topic": 1,
+      "number": 2,
+      "concepts": [
+        "bio.eco.relations"
+      ]
+    },
+    {
+      "topic": 1,
+      "number": 3,
+      "concepts": [
+        "bio.eco.relations"
+      ]
+    },
+    {
+      "topic": 1,
+      "number": 4,
+      "concepts": [
+        "bio.eco.relations"
+      ]
+    },
+    {
+      "topic": 1,
+      "number": 5,
+      "concepts": [
+        "bio.eco.relations"
+      ]
+    },
+    {
+      "topic": 1,
+      "number": 6,
+      "concepts": [
+        "bio.eco.relations",
+        "bio.eco.biomes"
+      ]
+    },
+    {
+      "topic": 1,
+      "number": 7,
+      "concepts": [
+        "bio.eco.relations"
+      ]
+    },
+    {
+      "topic": 1,
+      "number": 8,
+      "concepts": [
+        "bio.eco.relations"
+      ]
+    },
+    {
+      "topic": 1,
+      "number": 9,
+      "concepts": [
+        "bio.eco.relations"
+      ]
+    },
+    {
+      "topic": 1,
+      "number": 10,
+      "concepts": [
+        "bio.eco.relations"
+      ]
+    },
+    {
+      "topic": 1,
+      "number": 11,
+      "concepts": [
+        "bio.eco.relations"
+      ]
+    },
+    {
+      "topic": 1,
+      "number": 12,
+      "concepts": [
+        "bio.eco.relations",
+        "bio.eco.energy"
+      ]
+    },
+    {
+      "topic": 2,
+      "number": 1,
+      "concepts": [
+        "bio.eco.energy"
+      ]
+    },
+    {
+      "topic": 2,
+      "number": 2,
+      "concepts": [
+        "bio.eco.energy"
+      ]
+    },
+    {
+      "topic": 2,
+      "number": 3,
+      "concepts": [
+        "bio.eco.energy"
+      ]
+    },
+    {
+      "topic": 2,
+      "number": 4,
+      "concepts": [
+        "bio.eco.energy"
+      ]
+    },
+    {
+      "topic": 2,
+      "number": 5,
+      "concepts": [
+        "bio.eco.energy"
+      ]
+    },
+    {
+      "topic": 2,
+      "number": 6,
+      "concepts": [
+        "bio.eco.energy"
+      ]
+    },
+    {
+      "topic": 2,
+      "number": 7,
+      "concepts": [
+        "bio.eco.energy"
+      ]
+    },
+    {
+      "topic": 2,
+      "number": 8,
+      "concepts": [
+        "bio.eco.energy",
+        "bio.eco.aquatic"
+      ]
+    },
+    {
+      "topic": 3,
+      "number": 1,
+      "concepts": [
+        "bio.eco.cycles"
+      ]
+    },
+    {
+      "topic": 3,
+      "number": 2,
+      "concepts": [
+        "bio.eco.cycles"
+      ]
+    }
+  ]
+}
