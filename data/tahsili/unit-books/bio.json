@@ -1,7 +1,7 @@
 {
  "meta": {
   "subject": 1,
-  "note": "ربط وحدات الأحياء في قسم التحصيلي بدروس الكتب (data/curriculum/bio.json). الوحدات 1–8 من «أحياء 1»، و9–15 من «أحياء 2»، و16–26 من «أحياء 3». verified: اعتماد المعلم."
+  "note": "ربط وحدات الأحياء في قسم التحصيلي بدروس الكتب (data/curriculum/bio.json). الوحدات 1–8 من «أحياء 1»، و9–15 من «أحياء 2-1» (فصولها 1–7)، و16–26 من «أحياء 3-1» (فصولها 1–6). فصلا «أحياء 2-1» 8 و9 وفصول «أحياء 3-1» 7–10 ليست لها وحدات في قسم التحصيلي. verified: اعتماد المعلم."
  },
  "units": {
   "1": {
@@ -34,9 +34,9 @@
   },
   "5": {
    "lessons": [
+    "bio1:4-2",
     "bio1:5-1",
-    "bio1:5-2",
-    "bio1:5-3"
+    "bio1:5-2"
    ],
    "verified": false
   },
@@ -51,144 +51,136 @@
   "7": {
    "lessons": [
     "bio1:7-1",
-    "bio1:7-2"
+    "bio1:7-2",
+    "bio1:7-4"
    ],
    "verified": false
   },
   "8": {
    "lessons": [
+    "bio1:7-3",
     "bio1:8-1",
-    "bio1:8-2"
+    "bio1:8-2",
+    "bio1:8-3"
    ],
    "verified": false
   },
   "9": {
    "lessons": [
-    "bio2:1-1",
-    "bio2:1-2"
+    "bio2-1:1-1",
+    "bio2-1:1-2"
    ],
    "verified": false
   },
   "10": {
    "lessons": [
-    "bio2:2-1",
-    "bio2:2-2"
+    "bio2-1:2-1"
    ],
    "verified": false
   },
   "11": {
    "lessons": [
-    "bio2:3-1",
-    "bio2:3-2"
+    "bio2-1:2-2"
    ],
    "verified": false
   },
   "12": {
    "lessons": [
-    "bio2:4-1",
-    "bio2:4-2"
+    "bio2-1:3-1",
+    "bio2-1:3-2"
    ],
    "verified": false
   },
   "13": {
    "lessons": [
-    "bio2:5-1",
-    "bio2:5-2",
-    "bio2:5-3"
+    "bio2-1:4-1",
+    "bio2-1:4-2"
    ],
    "verified": false
   },
   "14": {
    "lessons": [
-    "bio2:6-1",
-    "bio2:6-2",
-    "bio2:6-3"
+    "bio2-1:5-1",
+    "bio2-1:5-2",
+    "bio2-1:5-3",
+    "bio2-1:6-1"
    ],
    "verified": false
   },
   "15": {
    "lessons": [
-    "bio2:7-1",
-    "bio2:7-2",
-    "bio2:7-3"
+    "bio2-1:6-2",
+    "bio2-1:7-1",
+    "bio2-1:7-2"
    ],
    "verified": false
   },
   "16": {
    "lessons": [
-    "bio3:1-1",
-    "bio3:1-2"
+    "bio3-1:1-1"
    ],
    "verified": false
   },
   "17": {
    "lessons": [
-    "bio3:2-1",
-    "bio3:2-2"
+    "bio3-1:1-2"
    ],
    "verified": false
   },
   "18": {
    "lessons": [
-    "bio3:3-1",
-    "bio3:3-2"
+    "bio3-1:2-1",
+    "bio3-1:2-3"
    ],
    "verified": false
   },
   "19": {
    "lessons": [
-    "bio3:4-1",
-    "bio3:4-2",
-    "bio3:4-3"
+    "bio3-1:2-2"
    ],
    "verified": false
   },
   "20": {
    "lessons": [
-    "bio3:5-1",
-    "bio3:5-2"
+    "bio3-1:3-1"
    ],
    "verified": false
   },
   "21": {
    "lessons": [
-    "bio3:6-1",
-    "bio3:6-2"
+    "bio3-1:3-2",
+    "bio3-1:3-3"
    ],
    "verified": false
   },
   "22": {
    "lessons": [
-    "bio3:7-1",
-    "bio3:7-2"
+    "bio3-1:4-1"
    ],
    "verified": false
   },
   "23": {
    "lessons": [
-    "bio3:8-1",
-    "bio3:8-2"
+    "bio3-1:4-2"
    ],
    "verified": false
   },
   "24": {
    "lessons": [
-    "bio3:9-1",
-    "bio3:9-2"
+    "bio3-1:4-3"
    ],
    "verified": false
   },
   "25": {
    "lessons": [
-    "bio3:10-1",
-    "bio3:10-2"
+    "bio3-1:5-1",
+    "bio3-1:5-2"
    ],
    "verified": false
   },
   "26": {
    "lessons": [
-    "bio3:11-1",
-    "bio3:11-2"
+    "bio3-1:6-1"
    ],
    "verified": false
   }

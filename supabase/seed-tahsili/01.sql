@@ -138,7 +138,7 @@ on conflict (id) do update set original_text = excluded.original_text, approved_
 insert into public.objectives (id, lesson_id, code, number, original_text, approved_text, thinking_level, review_status, required_essay)
 values (5011503, 50115, 'T-S1-U15-T03', 3, 'الفترة الضوئية والثمار والبذور', 'الفترة الضوئية والثمار والبذور', null, 'approved', 0)
 on conflict (id) do update set original_text = excluded.original_text, approved_text = excluded.approved_text, required_essay = 0;
-insert into public.lessons (id, chapter_id, number, title, summary) values (50116, 501, 16, 'ثاني ثانوي · الجهاز الهيكلي', 'الصف ثاني ثانوي')
+insert into public.lessons (id, chapter_id, number, title, summary) values (50116, 501, 16, 'ثالث ثانوي · الجهاز الهيكلي', 'الصف ثالث ثانوي')
 on conflict (id) do update set title = excluded.title, summary = excluded.summary;
 insert into public.objectives (id, lesson_id, code, number, original_text, approved_text, thinking_level, review_status, required_essay)
 values (5011601, 50116, 'T-S1-U16-T01', 1, 'تركيب العظام ووظائفها', 'تركيب العظام ووظائفها', null, 'approved', 0)
@@ -146,7 +146,7 @@ on conflict (id) do update set original_text = excluded.original_text, approved_
 insert into public.objectives (id, lesson_id, code, number, original_text, approved_text, thinking_level, review_status, required_essay)
 values (5011602, 50116, 'T-S1-U16-T02', 2, 'أجزاء الهيكل والمفاصل', 'أجزاء الهيكل والمفاصل', null, 'approved', 0)
 on conflict (id) do update set original_text = excluded.original_text, approved_text = excluded.approved_text, required_essay = 0;
-insert into public.lessons (id, chapter_id, number, title, summary) values (50117, 501, 17, 'ثاني ثانوي · الجهاز العضلي', 'الصف ثاني ثانوي')
+insert into public.lessons (id, chapter_id, number, title, summary) values (50117, 501, 17, 'ثالث ثانوي · الجهاز العضلي', 'الصف ثالث ثانوي')
 on conflict (id) do update set title = excluded.title, summary = excluded.summary;
 insert into public.objectives (id, lesson_id, code, number, original_text, approved_text, thinking_level, review_status, required_essay)
 values (5011701, 50117, 'T-S1-U17-T01', 1, 'أنواع العضلات', 'أنواع العضلات', null, 'approved', 0)
@@ -154,7 +154,7 @@ on conflict (id) do update set original_text = excluded.original_text, approved_
 insert into public.objectives (id, lesson_id, code, number, original_text, approved_text, thinking_level, review_status, required_essay)
 values (5011702, 50117, 'T-S1-U17-T02', 2, 'انقباض العضلات وأنواع الألياف', 'انقباض العضلات وأنواع الألياف', null, 'approved', 0)
 on conflict (id) do update set original_text = excluded.original_text, approved_text = excluded.approved_text, required_essay = 0;
-insert into public.lessons (id, chapter_id, number, title, summary) values (50118, 501, 18, 'ثاني ثانوي · الجهاز العصبي', 'الصف ثاني ثانوي')
+insert into public.lessons (id, chapter_id, number, title, summary) values (50118, 501, 18, 'ثالث ثانوي · الجهاز العصبي', 'الصف ثالث ثانوي')
 on conflict (id) do update set title = excluded.title, summary = excluded.summary;
 insert into public.objectives (id, lesson_id, code, number, original_text, approved_text, thinking_level, review_status, required_essay)
 values (5011801, 50118, 'T-S1-U18-T01', 1, 'الخلية العصبية والسيال العصبي ورد الفعل المنعكس', 'الخلية العصبية والسيال العصبي ورد الفعل المنعكس', null, 'approved', 0)
@@ -162,7 +162,7 @@ on conflict (id) do update set original_text = excluded.original_text, approved_
 insert into public.objectives (id, lesson_id, code, number, original_text, approved_text, thinking_level, review_status, required_essay)
 values (5011802, 50118, 'T-S1-U18-T02', 2, 'العقاقير وتأثيرها في الجهاز العصبي', 'العقاقير وتأثيرها في الجهاز العصبي', null, 'approved', 0)
 on conflict (id) do update set original_text = excluded.original_text, approved_text = excluded.approved_text, required_essay = 0;
-insert into public.lessons (id, chapter_id, number, title, summary) values (50119, 501, 19, 'ثاني ثانوي · تكوين الجهاز العصبي', 'الصف ثاني ثانوي')
+insert into public.lessons (id, chapter_id, number, title, summary) values (50119, 501, 19, 'ثالث ثانوي · تكوين الجهاز العصبي', 'الصف ثالث ثانوي')
 on conflict (id) do update set title = excluded.title, summary = excluded.summary;
 insert into public.objectives (id, lesson_id, code, number, original_text, approved_text, thinking_level, review_status, required_essay)
 values (5011901, 50119, 'T-S1-U19-T01', 1, 'الجهاز العصبي المركزي', 'الجهاز العصبي المركزي', null, 'approved', 0)
@@ -173,7 +173,7 @@ on conflict (id) do update set original_text = excluded.original_text, approved_
 insert into public.objectives (id, lesson_id, code, number, original_text, approved_text, thinking_level, review_status, required_essay)
 values (5011903, 50119, 'T-S1-U19-T03', 3, 'الحواس', 'الحواس', null, 'approved', 0)
 on conflict (id) do update set original_text = excluded.original_text, approved_text = excluded.approved_text, required_essay = 0;
-insert into public.lessons (id, chapter_id, number, title, summary) values (50120, 501, 20, 'ثاني ثانوي · جهاز الدوران', 'الصف ثاني ثانوي')
+insert into public.lessons (id, chapter_id, number, title, summary) values (50120, 501, 20, 'ثالث ثانوي · جهاز الدوران', 'الصف ثالث ثانوي')
 on conflict (id) do update set title = excluded.title, summary = excluded.summary;
 insert into public.objectives (id, lesson_id, code, number, original_text, approved_text, thinking_level, review_status, required_essay)
 values (5012001, 50120, 'T-S1-U20-T01', 1, 'القلب والأوعية الدموية', 'القلب والأوعية الدموية', null, 'approved', 0)
@@ -181,7 +181,7 @@ on conflict (id) do update set original_text = excluded.original_text, approved_
 insert into public.objectives (id, lesson_id, code, number, original_text, approved_text, thinking_level, review_status, required_essay)
 values (5012002, 50120, 'T-S1-U20-T02', 2, 'مكونات الدم وفصائله', 'مكونات الدم وفصائله', null, 'approved', 0)
 on conflict (id) do update set original_text = excluded.original_text, approved_text = excluded.approved_text, required_essay = 0;
-insert into public.lessons (id, chapter_id, number, title, summary) values (50121, 501, 21, 'ثاني ثانوي · الجهاز التنفسي والإخراجي', 'الصف ثاني ثانوي')
+insert into public.lessons (id, chapter_id, number, title, summary) values (50121, 501, 21, 'ثالث ثانوي · الجهاز التنفسي والإخراجي', 'الصف ثالث ثانوي')
 on conflict (id) do update set title = excluded.title, summary = excluded.summary;
 insert into public.objectives (id, lesson_id, code, number, original_text, approved_text, thinking_level, review_status, required_essay)
 values (5012101, 50121, 'T-S1-U21-T01', 1, 'الجهاز التنفسي', 'الجهاز التنفسي', null, 'approved', 0)
@@ -189,7 +189,7 @@ on conflict (id) do update set original_text = excluded.original_text, approved_
 insert into public.objectives (id, lesson_id, code, number, original_text, approved_text, thinking_level, review_status, required_essay)
 values (5012102, 50121, 'T-S1-U21-T02', 2, 'الجهاز الإخراجي', 'الجهاز الإخراجي', null, 'approved', 0)
 on conflict (id) do update set original_text = excluded.original_text, approved_text = excluded.approved_text, required_essay = 0;
-insert into public.lessons (id, chapter_id, number, title, summary) values (50122, 501, 22, 'ثاني ثانوي · الجهاز الهضمي', 'الصف ثاني ثانوي')
+insert into public.lessons (id, chapter_id, number, title, summary) values (50122, 501, 22, 'ثالث ثانوي · الجهاز الهضمي', 'الصف ثالث ثانوي')
 on conflict (id) do update set title = excluded.title, summary = excluded.summary;
 insert into public.objectives (id, lesson_id, code, number, original_text, approved_text, thinking_level, review_status, required_essay)
 values (5012201, 50122, 'T-S1-U22-T01', 1, 'الهضم في الفم والمريء والمعدة', 'الهضم في الفم والمريء والمعدة', null, 'approved', 0)
@@ -197,7 +197,7 @@ on conflict (id) do update set original_text = excluded.original_text, approved_
 insert into public.objectives (id, lesson_id, code, number, original_text, approved_text, thinking_level, review_status, required_essay)
 values (5012202, 50122, 'T-S1-U22-T02', 2, 'الهضم والامتصاص في الأمعاء والأعضاء الملحقة', 'الهضم والامتصاص في الأمعاء والأعضاء الملحقة', null, 'approved', 0)
 on conflict (id) do update set original_text = excluded.original_text, approved_text = excluded.approved_text, required_essay = 0;
-insert into public.lessons (id, chapter_id, number, title, summary) values (50123, 501, 23, 'ثاني ثانوي · التغذية', 'الصف ثاني ثانوي')
+insert into public.lessons (id, chapter_id, number, title, summary) values (50123, 501, 23, 'ثالث ثانوي · التغذية', 'الصف ثالث ثانوي')
 on conflict (id) do update set title = excluded.title, summary = excluded.summary;
 insert into public.objectives (id, lesson_id, code, number, original_text, approved_text, thinking_level, review_status, required_essay)
 values (5012301, 50123, 'T-S1-U23-T01', 1, 'الكربوهيدرات والدهون والبروتينات والسعرات', 'الكربوهيدرات والدهون والبروتينات والسعرات', null, 'approved', 0)
@@ -205,7 +205,7 @@ on conflict (id) do update set original_text = excluded.original_text, approved_
 insert into public.objectives (id, lesson_id, code, number, original_text, approved_text, thinking_level, review_status, required_essay)
 values (5012302, 50123, 'T-S1-U23-T02', 2, 'الفيتامينات والأملاح المعدنية', 'الفيتامينات والأملاح المعدنية', null, 'approved', 0)
 on conflict (id) do update set original_text = excluded.original_text, approved_text = excluded.approved_text, required_essay = 0;
-insert into public.lessons (id, chapter_id, number, title, summary) values (50124, 501, 24, 'ثاني ثانوي · جهاز الغدد الصم', 'الصف ثاني ثانوي')
+insert into public.lessons (id, chapter_id, number, title, summary) values (50124, 501, 24, 'ثالث ثانوي · جهاز الغدد الصم', 'الصف ثالث ثانوي')
 on conflict (id) do update set title = excluded.title, summary = excluded.summary;
 insert into public.objectives (id, lesson_id, code, number, original_text, approved_text, thinking_level, review_status, required_essay)
 values (5012401, 50124, 'T-S1-U24-T01', 1, 'الهرمونات والغدد الكظرية والدرقية وجارات الدرقية', 'الهرمونات والغدد الكظرية والدرقية وجارات الدرقية', null, 'approved', 0)
@@ -213,7 +213,7 @@ on conflict (id) do update set original_text = excluded.original_text, approved_
 insert into public.objectives (id, lesson_id, code, number, original_text, approved_text, thinking_level, review_status, required_essay)
 values (5012402, 50124, 'T-S1-U24-T02', 2, 'البنكرياس وتحت المهاد والنخامية', 'البنكرياس وتحت المهاد والنخامية', null, 'approved', 0)
 on conflict (id) do update set original_text = excluded.original_text, approved_text = excluded.approved_text, required_essay = 0;
-insert into public.lessons (id, chapter_id, number, title, summary) values (50125, 501, 25, 'ثاني ثانوي · الجهاز التكاثري الذكري والأنثوي', 'الصف ثاني ثانوي')
+insert into public.lessons (id, chapter_id, number, title, summary) values (50125, 501, 25, 'ثالث ثانوي · الجهاز التكاثري الذكري والأنثوي', 'الصف ثالث ثانوي')
 on conflict (id) do update set title = excluded.title, summary = excluded.summary;
 insert into public.objectives (id, lesson_id, code, number, original_text, approved_text, thinking_level, review_status, required_essay)
 values (5012501, 50125, 'T-S1-U25-T01', 1, 'الجهازان التناسليان وهرموناتهما', 'الجهازان التناسليان وهرموناتهما', null, 'approved', 0)
@@ -221,7 +221,7 @@ on conflict (id) do update set original_text = excluded.original_text, approved_
 insert into public.objectives (id, lesson_id, code, number, original_text, approved_text, thinking_level, review_status, required_essay)
 values (5012502, 50125, 'T-S1-U25-T02', 2, 'الإخصاب ونمو الجنين', 'الإخصاب ونمو الجنين', null, 'approved', 0)
 on conflict (id) do update set original_text = excluded.original_text, approved_text = excluded.approved_text, required_essay = 0;
-insert into public.lessons (id, chapter_id, number, title, summary) values (50126, 501, 26, 'ثاني ثانوي · جهاز المناعة', 'الصف ثاني ثانوي')
+insert into public.lessons (id, chapter_id, number, title, summary) values (50126, 501, 26, 'ثالث ثانوي · جهاز المناعة', 'الصف ثالث ثانوي')
 on conflict (id) do update set title = excluded.title, summary = excluded.summary;
 insert into public.objectives (id, lesson_id, code, number, original_text, approved_text, thinking_level, review_status, required_essay)
 values (5012601, 50126, 'T-S1-U26-T01', 1, 'المناعة غير المتخصصة والجهاز الليمفي', 'المناعة غير المتخصصة والجهاز الليمفي', null, 'approved', 0)
