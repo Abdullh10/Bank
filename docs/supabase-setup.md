@@ -86,7 +86,7 @@ select email, display_name, role from public.profiles order by created_at;
 - **تعديل `schema.sql`:** أعد تنفيذه كاملًا. هو آمن للتكرار، ولا يحذف بيانات.
 
 ## الاختبار
-- `test/supabase-e2e.mjs` يشغّل الواجهة في المتصفح على قاعدة PostgreSQL محلية مطابقة للمخطط. يستخدم محاكيًا لمكتبة supabase-js ينفذ كل طلب بدور `anon` أو `authenticated`، فتُختبر سياسات RLS والدوال فعليًا.
+- `test/supabase-e2e.mjs` يشغّل الواجهة في المتصفح على قاعدة PostgreSQL محلية مطابقة للمخطط. يستخدم محاكيًا لمكتبة supabase-js ينفذ كل طلب بدور `anon` أو `authenticated`، فتُختبر سياسات RLS والدوال فعليًا. تجهيز القاعدة بأمر واحد: `bash test/e2e-db.sh postgres://postgres@localhost:5432 sbtest`، ثم `PGURL=.../sbtest PG_MODULE=<مسار وحدة pg> XLSX_MODULE=<node_modules فيه xlsx> node test/supabase-e2e.mjs <مجلد الإخراج>`. تُجهَّز القاعدة من جديد قبل كل تشغيل.
 - النتيجة: 24 فحصًا ناجحًا:
   - الزائر لا يرى الإجابات.
   - الحساب غير المفعّل لا يرى الإجابات.

@@ -28,12 +28,14 @@ export async function subjectsSteps({ p, ok, pool, asRole, BASE, OUT }) {
   await login('owner');
   await p.goto(BASE + '#/'); await p.waitForSelector('.scard[data-subject="chem"]');
   const home = await p.locator('main').innerText();
-  ok('subjects: owner home is «المواد» with the chemistry card', (await p.locator('main h1').first().innerText()).trim() === 'المواد'
+  ok('subjects: owner home is «المواد» with the chemistry card', (await p.locator('main .page-head h1').innerText()).trim() === 'المواد'
     && (await p.locator('.scard[data-subject="chem"] h2').innerText()).includes('الكيمياء') && (await p.locator('.scard.add').count()) === 1);
   ok('subjects: totals row + shared programmes strip (التحصيلي)', (await p.locator('.totals .total').count()) === 4
     && (await p.locator('.program', { hasText: 'الاستعداد للتحصيلي' }).count()) === 1 && /2,580|2580/.test(home));
   ok('subjects: resume button for the current course', (await p.locator('#sj-resume').innerText()).includes('كيمياء 2-1'));
-  ok('subjects: header context pill «الكيمياء › كيمياء 2-1»', /الكيمياء\s*‹\s*كيمياء 2-1/.test(await p.locator('#ctx-btn').innerText()));
+  ok('subjects: header context pill is at the admin level', /الإدارة\s*‹\s*ادخل مقررًا/.test(await p.locator('#ctx-btn').innerText()));
+  ok('subjects: every window has its illustrated cover; التحصيلي has four', (await p.$$eval('.scard[data-subject]', cs => cs.every(c => c.querySelectorAll('.cover .s-art').length === 1)))
+    && JSON.stringify(await p.$$eval('.program .cover b', bs => bs.map(b => b.textContent))) === JSON.stringify(['الأحياء', 'الكيمياء', 'الفيزياء', 'الرياضيات']));
   await shot('owner-home-1280');
 
   // ---------- صفحة المادة ----------
@@ -47,6 +49,7 @@ export async function subjectsSteps({ p, ok, pool, asRole, BASE, OUT }) {
 
   // ---------- مبدّل السياق: يغيّر المقرر ويبقى في الصفحة ----------
   await p.goto(BASE + '#/bank'); await p.waitForSelector('#bank-count');
+  ok('subjects: header context pill «الكيمياء › كيمياء 2-1» inside the course', /الكيمياء\s*‹\s*كيمياء 2-1/.test(await p.locator('#ctx-btn').innerText()));
   await p.click('#ctx-btn'); await p.waitForSelector('#ctx-pop:not([hidden]) .sw-courses');
   ok('switcher: subjects column + courses grouped by grade', (await p.locator('#ctx-pop .sw-subj .it').count()) >= 2 && (await p.locator('#ctx-pop .sw-courses h6').count()) === 3);
   await shot('switcher-open-1280', false);
@@ -151,7 +154,7 @@ export async function subjectsSteps({ p, ok, pool, asRole, BASE, OUT }) {
   await p.goto(BASE + '#/course'); await p.waitForSelector('#ctx-btn');
   await p.click('#ctx-btn'); await p.waitForSelector('#ctx-pop:not([hidden])');
   ok('switcher (teacher, one subject): no subjects column', (await p.locator('#ctx-pop .sw-subj').count()) === 0 && (await p.locator('#ctx-pop [data-pick]').count()) === 1);
-  ok('teacher keeps the courses home (no «المواد»)', await p.goto(BASE + '#/').then(() => p.waitForSelector('.course-card')).then(() => true, () => false));
+  ok('teacher keeps his own home (no «المواد»)', await p.goto(BASE + '#/').then(() => p.waitForSelector('.th-courses')).then(async () => !(await p.locator('.scard').count()), () => false));
 
   // ---------- لقطات الهاتف والوضع الليلي ----------
   await login('owner');
