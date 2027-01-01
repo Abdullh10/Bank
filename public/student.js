@@ -8,7 +8,7 @@ import { qImages } from './media.js';
 import { icon, line, CHAPTER_ICONS } from './icons.js';
 import { hijri } from './dates.js';
 import { surveyForm } from './survey.js';
-import { sIcon } from './subjects.js';
+import { sIcon, programParts, programCover } from './subjects.js';
 import { foundationEntry, resetFoundation } from './foundation.js';
 
 const LETTERS = ['أ', 'ب', 'ج', 'د'];
@@ -62,12 +62,13 @@ const inSubject = (ctx, courseId) => {
   const c = myCourses(ctx).find(x => x.id === courseId);
   return !c || c.subjectId === curSubject(ctx);
 };
+const loadSubjects = async ctx => (stSubjects ||= await ctx.api('/subjects').catch(() => null)) || [];
 async function subjectTabs(ctx, onPick) {
   const ids = subjIds(ctx);
   if (ids.length < 2) return '';
-  if (!stSubjects) stSubjects = await ctx.api('/subjects').catch(() => []);
+  const all = await loadSubjects(ctx);
   const cur = curSubject(ctx), { esc } = ctx;
-  const list = ids.map(id => stSubjects.find(x => x.id === id) || { id, name: id, icon: 'book', color: 'teal' });
+  const list = ids.map(id => all.find(x => x.id === id) || { id, name: id, icon: 'book', color: 'teal' });
   setTimeout(() => document.querySelectorAll('[data-st-subj]').forEach(b => b.onclick = () => {
     if (b.dataset.stSubj === curSubject(ctx)) return;
     try { localStorage.setItem(SUBJ_KEY, b.dataset.stSubj); } catch { /* التخزين غير متاح */ }
@@ -113,7 +114,6 @@ export function pageStudentConfirm(ctx) {
 
 // kind: «course» صفحة «تدرّب» للمقرر الدراسي، و«tahsili» قسم «الاستعداد للتحصيلي» (المواد الأربع ووحداتها)؛ لكل منهما دروسه فقط
 let homeKind = 'course';
-const SUBJECT_ICONS = { 1: 'drop', 2: 'molecule', 3: 'atom', 4: 'calc' };
 // مواد التحصيلي المفتوحة للطالب (رقم المادة في المقرر): المواد الأربع
 const TAHSILI_OPEN = [1, 2, 3, 4];
 export async function pageStudentHome(ctx, kind = 'course') {
@@ -127,6 +127,8 @@ export async function pageStudentHome(ctx, kind = 'course') {
   // التحصيلي: رقم الوحدة ثابت، فقد تُضاف وحدة لصف سابق برقم أكبر؛ تُعرض الوحدات حسب الصف ثم الرقم
   if (kind === 'tahsili') for (const c of catalog) c.lessons = c.lessons.map((l, i) => [gradeRank(l.title), i, l]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
   const tabs = program ? '' : await subjectTabs(ctx, () => pageStudentHome(ctx, kind).catch(fail));
+  // ألوان مواد التحصيلي وأيقوناتها كما في بقية المنصة
+  const subjects = tahsili ? await loadSubjects(ctx) : [], parts = programParts(subjects);
   if (!catalog.length && program) {
     $app.innerHTML = `<section class="hero banner"><div class="hero-ic">${icon('exam', 64)}<div>
       <h1>الاستعداد للتحصيلي</h1>
@@ -142,9 +144,10 @@ export async function pageStudentHome(ctx, kind = 'course') {
   }
   const prefs = { count: 10, levels: 'graded', timed: false, lessons: [], ...loadPrefs() };
   const chosen = new Set(prefs.lessons);
+  const partOf = c => parts.find(s => s.name === c.title) || { icon: 'book', color: 'teal' };
   const multi = new Set(catalog.map(c => c.courseId)).size > 1;
   $app.innerHTML = `${tabs}
-    ${tahsili ? `<section class="hero banner"><div class="hero-ic">${icon('exam', 64)}<div>
+    ${tahsili ? `<section class="hero banner pg-hero">${programCover(subjects)}<div class="hero-ic"><div>
       <span class="eyebrow">${icon('spark', 18)} أسئلة تدريبية على نمط اختبار التحصيل الدراسي</span>
       <h1>الاستعداد للتحصيلي</h1>
       <p class="daily-line">${esc(dailyLine('student'))}</p>
@@ -160,8 +163,8 @@ export async function pageStudentHome(ctx, kind = 'course') {
     <ol class="st-steps"><li><b>١</b> ${tahsili ? 'اختر الوحدات' : 'اختر الدروس'}</li><li><b>٢</b> اضبط الجلسة</li><li><b>٣</b> ابدأ التدريب</li></ol>
     <div class="grid2 st-setup">
       <section class="card">${ttl('lessons', tahsili ? 'المواد والوحدات' : 'الدروس')}
-        ${catalog.map(c => `<details class="st-ch" ${catalog.length === 1 || c.lessons.some(l => chosen.has(l.id)) ? 'open' : ''}>
-          <summary>${tahsili ? `${icon(SUBJECT_ICONS[c.number] || 'chapters', 30)}<span><b>${esc(c.title)}</b></span>`
+        ${catalog.map(c => `<details class="st-ch ${tahsili ? 'win s-' + esc(partOf(c).color) : ''}" ${catalog.length === 1 || c.lessons.some(l => chosen.has(l.id)) ? 'open' : ''}>
+          <summary>${tahsili ? `${sIcon(partOf(c))}<span><b>${esc(c.title)}</b></span>`
             : `${icon(CHAPTER_ICONS[c.number] || 'chapters', 30)}<span>${multi && c.course ? `<small class="muted">${esc(c.course)} · </small>` : ''}<b>الفصل ${c.number}:</b> ${esc(c.title)}</span>`}</summary>
           ${c.lessons.map((l, i) => {
             const n = l.basic + l.apply + l.higher;

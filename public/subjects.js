@@ -1,7 +1,8 @@
 // تعدد المواد: رئيسية مالك المشروع («المواد»)، وصفحة المادة، ومبدّل السياق في الترويسة، وخطوات إضافة مادة ومقرر
 // وإسناد المعلمين والشعب. الهرمية: المادة ← الصف ← الفصل الدراسي ← المقرر.
-// المادة مشتقة دائمًا من «المقرر الحالي» (لا حالة عامة ثانية)، ولونها لون مميز فقط (شريط وأيقونة وشارة) لا يعيد تلوين الواجهة.
+// المادة مشتقة دائمًا من «المقرر الحالي» (لا حالة عامة ثانية)، ولونها يظهر في نافذتها (الغلاف والزر والشريط) وفي أيقونتها وشارتها، ولا يعيد تلوين بقية الواجهة.
 import { icon, line } from './icons.js';
+import { subjectArt } from './subject-art.js';
 
 // القوائم نفسها في admin_save_subject بقاعدة البيانات
 export const SUBJECT_ICONS = [['flask', 'دورق'], ['atom', 'ذرة'], ['leaf', 'ورقة نبات'], ['sigma', 'رياضيات'], ['globe', 'كرة أرضية'], ['book', 'كتاب'], ['dna', 'حمض نووي'], ['calc', 'آلة حاسبة']];
@@ -25,6 +26,23 @@ export const suggestCode = (subject, grade, term) => (subject && grade && term ?
 
 /** بلاطة المادة: أيقونتها البيضاء على لونها */
 export const sIcon = (s, size = '') => `<span class="sicon ${size} s-${escA(s?.color || 'teal')}" aria-hidden="true">${line(s?.icon || 'book', size === 'sm' ? 15 : size === 'lg' ? 32 : 24)}</span>`;
+/** غلاف نافذة المادة: تدرج بلونها ورسم يدل عليها (زخرفي)، وفوقهما المحتوى الأبيض */
+const cover = (s, html, cls = '') => `<div class="cover ${cls} s-${escA(s?.color || 'teal')}">${subjectArt(s?.icon || 'book')}<div class="cv-in">${html}</div></div>`;
+// مواد اختبار التحصيلي الأربع: لون المادة وأيقونتها كما ضبطها المالك إن كانت في المنصة، وإلا لون احتياطي لا تستعمله مادة أخرى
+const PROGRAM_PARTS = [['الأحياء', 'green', 'leaf'], ['الكيمياء', 'teal', 'flask'], ['الفيزياء', 'rose', 'atom'], ['الرياضيات', 'amber', 'sigma']];
+export function programParts(subjects) {
+  const real = PROGRAM_PARTS.map(([name]) => (subjects || []).find(s => String(s.name).trim() === name));
+  const used = new Set(real.filter(Boolean).map(s => s.color));
+  return PROGRAM_PARTS.map(([name, color, ic], i) => {
+    if (real[i]) return { name, color: real[i].color, icon: real[i].icon };
+    const c = used.has(color) ? SUBJECT_COLORS.map(x => x[0]).find(x => !used.has(x)) || color : color;
+    used.add(c);
+    return { name, color: c, icon: ic };
+  });
+}
+/** غلاف التحصيلي: أربع لوحات، لكل مادة لونها ورسمها ونسبتها من الاختبار */
+export const programCover = (subjects, cls = '') => `<div class="pg-cover ${cls}">${programParts(subjects).map(s => cover(s, `<b>${s.name}</b><span>25%</span>`)).join('')}</div>`;
+const programDots = subjects => `<span class="dots" aria-hidden="true">${programParts(subjects).map(s => `<i class="s-${escA(s.color)}"></i>`).join('')}</span>`;
 export const subjectOf = (c, subjects) => (c?.subjectId && subjects?.find(s => s.id === c.subjectId)) || null;
 // خطأ قراءة اختيارية يُهمل (تُعرض الصفحة دونها)، إلا الانتقال إلى صفحة أخرى فيوقف الرسم
 const soft = v => e => { if (e?.stale) throw e; return v; };
@@ -53,27 +71,33 @@ export async function pageSubjects(ctx) {
   const ready = subjects.filter(s => s.ready > 0).length, q = sum('questions'), ap = sum('approved');
   const gradesOf = s => {
     const gs = [...new Set(courses.filter(c => c.subjectId === s.id).map(c => c.grade))];
-    return gs.length === 3 ? 'الصفوف الثلاثة' : gs.length ? gs.map(g => 'الصف ' + g).join('، ') : '';
+    return gs.length === 3 ? 'الصفوف الثلاثة' : gs.length === 2 ? `الصفان ${gs.sort((a, b) => gradeNo(a) - gradeNo(b)).map(g => g.replace(' الثانوي', '')).join(' و')}` : gs.length ? `الصف ${gs[0]}` : '';
   };
+  const figures = rows => `<dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${num(v)}</dd></div>`).join('')}</dl>`;
+  const approvedBar = x => `<div class="prog"><div class="row"><span>الأسئلة المعتمدة</span><b>${pct(x.approved, x.questions)}%</b></div><div class="bar sbar"><span style="width:${pct(x.approved, x.questions)}%"></span></div></div>`;
   const card = s => {
     const empty = !s.courses;
     const status = s.ready ? `<span class="badge ok">${line('check', 13)} ${num(s.ready)} ${s.ready === 1 ? 'متاح' : 'متاحة'}</span>`
       : empty ? '<span class="badge brand">جديدة</span>' : `<span class="badge warn">${line('clock', 13)} قيد الإعداد</span>`;
     return `<article class="scard s-${escA(s.color)}" data-subject="${escA(s.id)}">
-      <div class="sh">${sIcon(s)}<div><h2>${esc(s.name)}</h2><p>${empty ? 'أُضيفت حديثًا' : `${nCourses(s.courses)}${gradesOf(s) ? ' · ' + gradesOf(s) : ''}`}</p></div></div>
-      ${empty ? '<p class="empty-note">لا مقررات بعد. لا تظهر المادة لأي معلم أو طالب حتى يُتاح أول مقرر فيها.</p>'
-        : `<dl><div><dt>أسئلة</dt><dd>${num(s.questions)}</dd></div><div><dt>طلاب</dt><dd>${num(s.students)}</dd></div><div><dt>معلمون</dt><dd>${num(s.teachers)}</dd></div></dl>
-        <div class="prog"><div class="row"><span>الأسئلة المعتمدة</span><b>${pct(s.approved, s.questions)}%</b></div><div class="bar sbar"><span style="width:${pct(s.approved, s.questions)}%"></span></div></div>`}
-      <div class="foot">${status}${empty ? `<button type="button" class="primary" data-add-course="${escA(s.id)}">${line('plus', 16)}إضافة مقرر</button>`
-        : `<a class="btn ${s.ready ? 'primary' : ''}" href="#/subject/${encodeURIComponent(s.id)}">فتح المادة</a>`}</div>
+      ${cover(s, `${status}<div class="cv-t"><h2>${esc(s.name)}</h2><p>${empty ? 'أُضيفت حديثًا' : `${nCourses(s.courses)}${gradesOf(s) ? ' · ' + gradesOf(s) : ''}`}</p></div>`)}
+      <div class="win-body">${empty ? '<p class="empty-note">لا مقررات بعد. لا تظهر المادة لأي معلم أو طالب حتى يُتاح أول مقرر فيها.</p>'
+        : `${figures([['أسئلة', s.questions], ['طلاب', s.students], ['معلمون', s.teachers]])}${approvedBar(s)}`}
+      ${empty ? `<button type="button" class="win-go" data-add-course="${escA(s.id)}">${line('plus', 18)}إضافة مقرر</button>`
+        : `<a class="btn win-go ${s.ready ? '' : 'soft'}" href="#/subject/${encodeURIComponent(s.id)}">فتح المادة${line('next', 18)}</a>`}</div>
     </article>`;
   };
+  // التحصيلي: نافذة من العائلة نفسها بعرض الصف؛ أرقامها من قائمة المقررات المحمّلة
+  const program = c => `<article class="program">${programCover(subjects)}
+      <div class="win-body"><div class="pg-t"><h3>${esc(c.title || c.code)}</h3>${statusBadge(c)}<p>الأحياء والكيمياء والفيزياء والرياضيات · 25% لكل مادة</p></div>
+        ${c.questions ? `${figures([['أسئلة', c.questions], ['طلاب', c.students], ...(c.teachers == null ? [] : [['معلمون', c.teachers]])])}${approvedBar(c)}` : ''}
+        <button type="button" class="win-go ${c.status === 'ready' ? 'prime' : 'soft'}" data-course="${c.id}">${c.status === 'ready' ? 'دخول' : 'متابعة الإعداد'}${line('next', 18)}</button></div>
+    </article>`;
   $app.innerHTML = `
     <div class="page-head">
       <div><h1>المواد</h1><p class="muted">اختر المادة لإدارة مقرراتها، أو أكمل من حيث توقفت.</p></div>
-      <div class="actions no-print">${cur ? `<button type="button" id="sj-resume" data-course="${cur.id}">${line('next', 16)}متابعة ${esc(cur.code)}</button>` : ''}
-        ${subjects.length ? `<a class="btn cmp-link" href="#/compare">${line('chart', 16)}مقارنة المواد</a>` : ''}
-        <button type="button" class="primary" id="sj-add">${line('plus', 16)}إضافة مادة</button></div>
+      <div class="actions no-print">${cur ? `<button type="button" class="primary" id="sj-resume" data-course="${cur.id}">${line('next', 16)}متابعة ${esc(cur.code)}</button>` : ''}
+        ${subjects.length ? `<a class="btn cmp-link" href="#/compare">${line('chart', 16)}مقارنة المواد</a>` : ''}</div>
     </div>
     <div class="totals">
       <div class="total"><b>${num(subjects.length)}</b><span>${subjects.length === 1 ? 'مادة' : 'مواد'} (${num(ready)} ${ready === 1 ? 'جاهزة' : 'جاهزة'})</span></div>
@@ -81,15 +105,12 @@ export async function pageSubjects(ctx) {
       <div class="total"><b>${num(q)}</b><span>سؤالًا · ${pct(ap, q)}% معتمدة</span></div>
       <div class="total"><b>${num(totals?.students ?? sum('students'))}</b><span>طالبًا · ${nTeachers(totals?.teachers ?? sum('teachers'))}</span></div>
     </div>
-    <div class="subjects">${subjects.map(card).join('')}
-      <button type="button" class="scard add" id="sj-add2"><span class="plus">${line('plus', 22)}</span><b>إضافة مادة</b><span class="small">الفيزياء، الأحياء… اسم ولون وأيقونة، ثم مقرراتها</span></button>
-    </div>
+    <div class="windows"><div class="subjects">${subjects.map(card).join('')}</div>
+    <button type="button" class="scard add" id="sj-add">${line('plus', 20)}<b>إضافة مادة</b><span>اسم ولون وأيقونة، ثم مقرراتها</span></button>
     ${programs.length ? `<div class="section-sub"><h2>برامج مشتركة بين المواد</h2><span>ليست تحت مادة واحدة</span></div>
-      ${programs.map(c => `<div class="program"><span class="dots" aria-hidden="true"><i class="s-green"></i><i class="s-teal"></i><i class="s-indigo"></i><i class="s-amber"></i></span>
-        <div class="grow"><h3>${esc(c.title || c.code)}</h3><p>الأحياء والكيمياء والفيزياء والرياضيات · 25% لكل مادة</p></div>
-        ${statusBadge(c)}<button type="button" data-course="${c.id}">${c.status === 'ready' ? 'دخول' : 'متابعة الإعداد'}</button></div>`).join('')}` : ''}`;
+      ${programs.map(program).join('')}` : ''}</div>`;
   $app.querySelectorAll('[data-course]').forEach(b => b.onclick = () => select(Number(b.dataset.course), true));
-  $app.querySelectorAll('#sj-add, #sj-add2').forEach(b => b.onclick = () => subjectDialog(ctx));
+  document.getElementById('sj-add').onclick = () => subjectDialog(ctx);
   $app.querySelectorAll('[data-add-course]').forEach(b => b.onclick = () => courseDialog(ctx, { subjectId: b.dataset.addCourse }));
 }
 
@@ -118,7 +139,7 @@ export async function pageCompare(ctx) {
     ${cols.length < 2 ? '<p class="notice info">تظهر المقارنة بوضوح حين تكون في المنصة مادتان أو أكثر.</p>' : ''}
     <div class="card cmp-card"><div class="table-wrap"><table class="cmp">
       <thead><tr><th></th>${cols.map(c => `<th scope="col" class="cmp-h ${c.shared ? '' : 's-' + escA(c.color)}">${c.shared
-        ? '<span class="dots" aria-hidden="true"><i class="s-green"></i><i class="s-teal"></i><i class="s-indigo"></i></span>' : sIcon(c)}<span>${esc(c.name)}</span></th>`).join('')}</tr></thead>
+        ? programDots(ctx.state.subjects) : sIcon(c)}<span>${esc(c.name)}</span></th>`).join('')}</tr></thead>
       <tbody>
         ${group('المحتوى')}
         ${metric('المقررات', c => c.courses, (v, c) => `${num(v)}<small> (${num(c.ready)} متاح)</small>`)}
@@ -217,12 +238,12 @@ export async function pageSubject(ctx, id) {
   const tabs = [['courses', 'المقررات', list.length], ['teachers', 'المعلمون', subjTeachers.length + staff.filter(u => (u.subjects || []).includes(id)).length], ['students', 'الطلاب والشعب', s.students]];
   $app.innerHTML = `
     <div class="crumbs"><a href="#/">المواد</a> ‹ ${esc(s.name)}</div>
-    <div class="subj-hero s-${escA(s.color)}"><div class="l">${sIcon(s, 'lg')}<div><h1>${esc(s.name)}</h1>
-      <p>${nCourses(list.length)} · ${num(s.questions)} سؤالًا · ${num(s.students)} طالبًا · ${nTeachers(s.teachers)}</p></div></div>
-      <div class="actions no-print"><button type="button" id="sj-edit">إعدادات المادة</button><button type="button" class="primary" id="sj-addc">${line('plus', 16)}إضافة مقرر</button></div></div>
+    ${cover(s, `<div class="cv-t"><h1>${esc(s.name)}</h1>
+      <p>${nCourses(list.length)} · ${num(s.questions)} سؤالًا · ${num(s.students)} طالبًا · ${nTeachers(s.teachers)}</p></div>
+      <div class="actions no-print"><button type="button" class="primary" id="sj-addc">${line('plus', 16)}إضافة مقرر</button><button type="button" id="sj-edit">إعدادات المادة</button></div>`, 'subj-hero')}
     ${s.ready ? '' : '<p class="notice info">هذه المادة لا تظهر لأي معلم أو طالب حتى يُتاح أول مقرر فيها.</p>'}
     <div class="stabs s-${escA(s.color)}" role="tablist">${tabs.map(([k, t, n]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${subjTab.tab === k}" class="${subjTab.tab === k ? 'on' : ''}">${t}<span class="c">${num(n)}</span></button>`).join('')}</div>
-    <div class="tabpane" data-pane="courses" ${subjTab.tab === 'courses' ? '' : 'hidden'}>${grades}</div>
+    <div class="tabpane s-${escA(s.color)}" data-pane="courses" ${subjTab.tab === 'courses' ? '' : 'hidden'}>${grades}</div>
     <div class="tabpane" data-pane="teachers" ${subjTab.tab === 'teachers' ? '' : 'hidden'}>${teachersTab}</div>
     <div class="tabpane" data-pane="students" ${subjTab.tab === 'students' ? '' : 'hidden'}>${studentsTab}</div>`;
   $app.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
@@ -296,15 +317,15 @@ export function subjectDialog(ctx, edit = null) {
       <span class="hint">${edit ? 'لا يتغير الرمز بعد الإنشاء.' : 'حروف إنجليزية صغيرة، يُستعمل داخليًا فقط.'}</span></div></div>
     <div class="fq"><label>الأيقونة</label><div class="icon-pick" role="radiogroup">${SUBJECT_ICONS.map(([k, t]) => `<button type="button" class="ipick" data-icon="${k}" role="radio" aria-label="${t}" title="${t}">${line(k, 22)}</button>`).join('')}</div></div>
     <div class="fq"><label>اللون</label><div class="swatches" role="radiogroup">${SUBJECT_COLORS.map(([k, t]) => `<button type="button" class="swatch s-${k}" data-color="${k}" role="radio" aria-label="${t}" title="${t}"></button>`).join('')}</div>
-      <span class="hint">لون مميز للمادة فقط (شريط البطاقة وأيقونتها وشارتها)؛ لا تتغير ألوان المنصة.</span></div>
+      <span class="hint">لون نافذة المادة وأيقونتها وشارتها فقط؛ لا تتغير ألوان المنصة.</span></div>
     <div class="fq"><label for="sb-sort">الترتيب في صفحة المواد</label><input id="sb-sort" type="number" min="0" max="999" value="${escA(v.sort)}" class="narrow"></div>`;
   const draw = () => {
     body.querySelectorAll('[data-icon]').forEach(b => { const on = b.dataset.icon === v.icon; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); });
     body.querySelectorAll('[data-color]').forEach(b => { const on = b.dataset.color === v.color; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); });
     body.querySelectorAll('.ipick').forEach(b => { b.className = `ipick s-${v.color}${b.dataset.icon === v.icon ? ' on' : ''}`; });
     aside.innerHTML = `<span class="cap">هكذا ستظهر في صفحة المواد</span>
-      <div class="pv-card s-${v.color}"><div class="sh">${sIcon(v)}<div><b>${esc(v.name || 'اسم المادة')}</b><span class="meta">${edit ? nCourses(edit.courses) : 'أُضيفت حديثًا'}</span></div></div>
-        <span class="badge ${edit?.ready ? 'ok' : 'brand'}">${edit?.ready ? 'متاحة' : 'جديدة'}</span></div>
+      ${cover(v, `<span class="badge ${edit?.ready ? 'ok' : 'brand'}">${edit?.ready ? 'متاحة' : 'جديدة'}</span>
+        <div class="cv-t"><b>${esc(v.name || 'اسم المادة')}</b><p>${edit ? nCourses(edit.courses) : 'أُضيفت حديثًا'}</p></div>`, 'pv-cover')}
       <div class="checklist"><b>بعد الإنشاء</b><div>أضف مقررات المادة (الصف والفصل)</div><div>أسند المعلمين والشعب</div><div>لا يراها أحد غيرك حتى يُتاح أول مقرر فيها</div></div>`;
   };
   body.querySelector('#sb-name').oninput = e => {
