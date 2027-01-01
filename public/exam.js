@@ -3,6 +3,7 @@ import { stemHtml } from './bidi.js';
 import { paginatePapers, printMode, setPageRule, studentPages } from './paginate.js';
 import { icon } from './icons.js';
 import { qImages, okImage } from './media.js';
+import { FIELDS, CHOICES_FREE, ORG_LOGO, normFree, freeHead, officialHead, readLogo, logoBytes } from './exam-head.js';
 const ttl = (ic, html, tag = 'h2', size = 30) => `<${tag} class="ttl">${icon(ic, size)}<span>${html}</span></${tag}>`;
 const LEVELS = ['تذكر', 'فهم', 'تطبيق', 'تحليل', 'تقويم', 'إبداع'];
 const DIFFS = ['سهل', 'متوسط', 'صعب'];
@@ -70,7 +71,7 @@ function loadHeader() {
   if (/الفصل الدراسي الثالث/.test(h.title || '')) h.title = DEFAULT_HEADER.title;
   return h;
 }
-function saveHeader(h) { try { localStorage.setItem(STORE_KEY, JSON.stringify(h)); } catch { /* التخزين غير متاح */ } }
+function saveHeader(h) { try { localStorage.setItem(STORE_KEY, JSON.stringify(h)); return true; } catch { return false; /* التخزين غير متاح أو ممتلئ */ } }
 
 // مولد أرقام عشوائية بذرة ثابتة: البذرة نفسها تعيد إنتاج الاختبار نفسه.
 function rng(seed) {
@@ -219,6 +220,25 @@ export async function pageExam(ctx) {
       <select data-hd="dateFormat" aria-label="صيغة التاريخ"><option value="num" ${h.dateFormat !== 'name' ? 'selected' : ''}>بالأرقام</option><option value="name" ${h.dateFormat === 'name' ? 'selected' : ''}>باسم الشهر</option></select>
       <button type="button" id="h-today">تاريخ اليوم</button>
     </div><div class="small muted" id="h-date-preview">سيُطبع: ${esc(dateText(h))}</div></div>`;
+  // ---------- الترويسة الحرة ----------
+  let fr = normFree(h.free, h);
+  const fsel = (k, label) => `<div><label for="hf-${k}">${label}</label><select id="hf-${k}" data-hf="${k}">${CHOICES_FREE[k].map(([v, t]) => `<option value="${v}" ${fr[k] === v ? 'selected' : ''}>${t}</option>`).join('')}</select></div>`;
+  const freeForm = () => `<div class="hd-free" id="hd-free">
+      <div class="form-grid">
+        <div style="grid-column:1/-1"><label for="hf-lines">أسطر الترويسة <span class="muted small">(كل سطر في سطر، حتى 7)</span></label><textarea id="hf-lines" rows="4" maxlength="600">${esc(fr.lines)}</textarea></div>
+        ${fsel('titleAt', 'مكان عنوان الاختبار')}${fsel('textSide', 'الترتيب')}
+        ${fsel('logo', 'الشعار')}${fsel('logoPos', 'مكان الشعار')}${fsel('logoSize', 'حجم الشعار')}
+        <div id="hf-up" style="grid-column:1/-1"><label for="hf-file">ملف الشعار</label><input id="hf-file" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+          <span class="small muted">يُفضّل PNG بخلفية شفافة. يُحفظ في هذا المتصفح، ومع الاختبار إذا حفظته للتصحيح الآلي.</span></div>
+        ${fsel('font', 'الخط')}${fsel('size', 'حجم الخط')}${fsel('color', 'لون النص')}${fsel('align', 'محاذاة الأسطر')}${fsel('frame', 'الإطار')}
+      </div>
+      <h3>خانات الجدول <span class="muted small">(قيمها من البيانات أدناه، والفارغة تُكتب باليد؛ بلا تحديد = بلا جدول)</span></h3>
+      <div class="chk-grid">${FIELDS.map(([k, label]) => `<label class="chk"><input type="checkbox" data-hfield="${k}" ${fr.fields.includes(k) ? 'checked' : ''}> ${label}</label>`).join('')}</div>
+      <details class="hd-custom" ${fr.custom.some(c => c.label) ? 'open' : ''}><summary>خانات إضافية من عندك</summary>
+        ${fr.custom.map((c, i) => `<div class="hd-crow"><input data-hcl="${i}" maxlength="40" value="${esc(c.label)}" placeholder="عنوان الخانة" aria-label="عنوان الخانة ${i + 1}"><input data-hcv="${i}" maxlength="80" value="${esc(c.value)}" placeholder="القيمة (أو اتركها فارغة)" aria-label="قيمة الخانة ${i + 1}"></div>`).join('')}</details>
+      <label class="chk"><input type="checkbox" id="hf-marks" ${fr.marks ? 'checked' : ''}> إضافة جدول الدرجة والمصحح والمراجع تحت الترويسة</label>
+      <h3>بيانات الاختبار</h3>
+    </div>`;
   const chk = (name, val, on, label) => `<label class="chk"><input type="checkbox" data-${name}="${esc(val)}" ${on ? 'checked' : ''}> ${esc(label)}</label>`;
 
   $app.innerHTML = `
@@ -259,9 +279,18 @@ export async function pageExam(ctx) {
         ${chk('opt', 'shuffleOptions', o.shuffleOptions, 'خلط ترتيب البدائل بين النماذج')}
         ${chk('opt', 'answerGrid', o.answerGrid, 'إضافة جدول إجابة لأسئلة الاختيار في ورقة الطالب')}
         ${chk('opt', 'approvedOnly', o.approvedOnly, 'الأسئلة المعتمدة فقط')}
-        ${ttl('exam', 'بيانات الكليشة').replace('class="ttl"', 'class="ttl" style="margin-top:1.2rem"')}
+      </section>
+      <section class="card hd-card">
+        ${ttl('exam', 'ترويسة الورقة')}
+        <div class="hd-styles" role="radiogroup" aria-label="شكل الترويسة">
+          ${[['official', 'الترويسة الرسمية', 'الشكل الثابت بشعار الجهة'], ['free', 'ترويسة حرة', 'أسطرك وشعارك وجدول بيانات تختار خاناته']].map(([v, t, d]) =>
+            `<label class="hd-style"><input type="radio" name="hd-style" value="${v}" ${(h.style === 'free') === (v === 'free') ? 'checked' : ''}><span><b>${t}</b><small>${d}</small></span></label>`).join('')}
+        </div>
+        <div class="hd-prev-wrap"><div class="small muted">هكذا تظهر في الورقة:</div><div class="hd-prev" id="hd-prev"></div>
+          <div class="actions"><button type="button" id="hd-apply" hidden>تطبيق الترويسة على الاختبار الحالي</button></div></div>
+        ${freeForm()}
         <div class="form-grid">
-          ${sel('country', 'الدولة')}${sel('org', 'الجهة')}${sel('dept', 'الإدارة')}${field('school', 'المدرسة')}
+          <div class="hd-official">${sel('country', 'الدولة')}${sel('org', 'الجهة')}${sel('dept', 'الإدارة')}</div>${field('school', 'المدرسة')}
           ${sel('title', 'عنوان الاختبار')}${sel('year', 'العام الدراسي')}${sel('subject', 'المادة')}${sel('grade', 'الصف')}
           ${sel('duration', 'الزمن')}${field('teacher', 'معلم المادة')}
           ${dateField()}
@@ -276,6 +305,33 @@ export async function pageExam(ctx) {
     </div>
     <div id="x-output"></div>`;
 
+  // بيانات الترويسة من الحقول إلى to (الترويسة المعتمدة عند الإنشاء، أو نسخة مؤقتة للمعاينة)
+  const readHeader = to => {
+    for (const i of $app.querySelectorAll('[data-h]')) to[i.dataset.h] = i.value.trim();
+    for (const i of $app.querySelectorAll('[data-hsel]')) {
+      const k = i.dataset.hsel;
+      to[k] = i.value === '__other' ? $app.querySelector(`[data-hother="${k}"]`).value.trim() : i.value;
+    }
+    for (const i of $app.querySelectorAll('[data-hd]')) to[i.dataset.hd] = i.value;
+    to.date = dateText(to);
+    to.style = $app.querySelector('[name="hd-style"]:checked')?.value === 'free' ? 'free' : 'official';
+    const f = { lines: $app.querySelector('#hf-lines').value, logoData: fr.logoData, marks: $app.querySelector('#hf-marks').checked,
+      fields: [...$app.querySelectorAll('[data-hfield]:checked')].map(i => i.dataset.hfield),
+      custom: fr.custom.map((_, i) => ({ label: $app.querySelector(`[data-hcl="${i}"]`).value, value: $app.querySelector(`[data-hcv="${i}"]`).value })) };
+    for (const i of $app.querySelectorAll('[data-hf]')) f[i.dataset.hf] = i.value;
+    // لم تُستعمل الحرة بعد: تبقى أسطرها تابعة لبيانات المدرسة
+    if (to.style === 'free' || to.free) to.free = normFree(f, to);
+    return to;
+  };
+  const preview = () => {
+    const t = readHeader({ ...h }), isFree = t.style === 'free', box = $app.querySelector('#hd-prev');
+    $app.querySelector('#hd-free').hidden = !isFree;
+    $app.querySelector('.hd-official').hidden = isFree;
+    $app.querySelector('#hf-up').hidden = $app.querySelector('#hf-logo').value !== 'own';
+    box.innerHTML = `<div class="hd-paper">${isFree ? freeHead(t, esc, state.exam ? fmtN(state.exam.total) : '30') : officialHead(t, esc)}</div>`;
+    $app.querySelector('#hd-apply').hidden = !state.exam;
+  };
+
   const read = () => {
     o.lessons = new Set([...$app.querySelectorAll('[data-ls]:checked')].map(i => i.dataset.ls));
     o.chapters = [...new Set([...o.lessons].map(k => Number(k.split(':')[0])))];
@@ -289,14 +345,8 @@ export async function pageExam(ctx) {
     o.essayMark = Math.max(0, Number($app.querySelector('#x-emark')?.value) || 0);
     o.seed = Number($app.querySelector('#x-seed').value) || 1;
     o.density = $app.querySelector('#x-density').value;
-    for (const i of $app.querySelectorAll('[data-h]')) h[i.dataset.h] = i.value.trim();
-    for (const i of $app.querySelectorAll('[data-hsel]')) {
-      const k = i.dataset.hsel;
-      h[k] = i.value === '__other' ? $app.querySelector(`[data-hother="${k}"]`).value.trim() : i.value;
-    }
-    for (const i of $app.querySelectorAll('[data-hd]')) h[i.dataset.hd] = i.value;
-    h.date = dateText(h);
-    saveHeader(h);
+    readHeader(h);
+    if (!saveHeader(h)) toast('تعذر حفظ الترويسة في هذا المتصفح؛ ستبقى لهذه الجلسة فقط', true);
   };
 
   const build = async () => {
@@ -329,7 +379,7 @@ export async function pageExam(ctx) {
     const essayMarks = q => o.essayMark || (q.marks || []).reduce((s, m) => s + Number(m.marks || 0), 0) || 4;
     const total = mcq.length * o.mcqMark + essay.reduce((s, q) => s + essayMarks(q), 0);
     state.exam = { models, total, essayMarks, notes };
-    render();
+    render(); preview();
   };
 
   const render = () => {
@@ -401,11 +451,13 @@ export async function pageExam(ctx) {
     const box = $app.querySelector(`[data-hother="${i.dataset.hsel}"]`);
     box.hidden = i.value !== '__other';
     if (!box.hidden) box.focus();
+    preview();
   };
   const previewDate = () => {
     const t = {};
     for (const i of $app.querySelectorAll('[data-hd]')) t[i.dataset.hd] = i.value;
     $app.querySelector('#h-date-preview').textContent = 'سيُطبع: ' + dateText(t);
+    preview();
   };
   for (const i of $app.querySelectorAll('[data-hd]')) i.onchange = previewDate;
   $app.querySelector('#h-today').onclick = () => {
@@ -414,6 +466,23 @@ export async function pageExam(ctx) {
     $app.querySelector('[data-hd="dateYear"]').value = `${HIJRI_NOW.y}هـ`;
     previewDate();
   };
+  for (const i of $app.querySelectorAll('[data-h], [data-hother], #hf-lines, [data-hcl], [data-hcv]')) i.oninput = preview;
+  for (const i of $app.querySelectorAll('[name="hd-style"], [data-hf], [data-hfield], #hf-marks')) i.onchange = preview;
+  $app.querySelector('#hf-file').onchange = async e => {
+    const inp = e.currentTarget, file = inp.files?.[0];
+    if (!file) return;
+    try {
+      fr.logoData = await readLogo(file); preview();
+      // الشعار يُحفظ فور رفعه، فلا يُعاد رفعه إن غادر المعلم الصفحة قبل الإنشاء
+      h.free = readHeader({ ...h, free: h.free || {} }).free; saveHeader(h);
+    } catch (err) { inp.value = ''; fail(err); }
+  };
+  $app.querySelector('#hd-apply').onclick = () => {
+    readHeader(h);
+    if (!saveHeader(h)) toast('تعذر حفظ الترويسة في هذا المتصفح؛ ستبقى لهذه الجلسة فقط', true);
+    render(); toast('طُبّقت الترويسة على الاختبار');
+  };
+  preview();
   $app.querySelector('#x-build').onclick = () => build().catch(fail);
   $app.querySelector('#x-reroll').onclick = () => { $app.querySelector('#x-seed').value = Math.floor(Math.random() * 1e6); build().catch(fail); };
   if (state.exam) render();
@@ -455,29 +524,16 @@ const fmtN = n => (Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/\.?0+
 // (التي تعرض النسخة المحفوظة مع الاختبار، فلا تضيع إن أُغلقت صفحة الإنشاء).
 // exam = {models:[{name, mcq:[{q, options, correct}], essay:[q]}], total, essayMarks(q)}؛ status: عنصر يُلحق به عدد الصفحات
 export function mountPapers(out, { exam: ex, header: h, opts: o, hasAnswers, esc, toast, fail, status = null, onSwap = null, extra = '' }) {
+  // الترويسة الحرة: جدول الدرجة والمصحح اختياري فيها، ورمز النموذج يبقى عند تعدد النماذج وفي المفتاح
+  const free = h.style === 'free' ? normFree(h.free, h) : null;
   const header = (m, kind) => `
-    <header class="paper-head">
-      <div class="ph-right">
-        <div>${esc(h.country)}</div><div>${esc(h.org)}</div><div>${esc(h.dept)}</div><div class="ph-school">${esc(h.school)}</div>
-      </div>
-      <div class="ph-logo"><img src="assets/org-logo.png" alt="شعار ${esc(h.org)}"></div>
-      <div class="ph-left">
-        <div class="ph-title">${esc(h.title)}</div>
-        <div>العام الدراسي ${esc(h.year)}</div>
-        <div>المادة: <b>${esc(h.subject)}</b></div>
-        <div>الزمن: ${esc(h.duration)}</div>
-      </div>
-    </header>
-    <table class="paper-info">
-      <tr><th>اسم الطالب</th><td colspan="3"></td><th>رقم الجلوس</th><td class="w-num"></td></tr>
-      <tr><th>الصف</th><td>${esc(h.grade)}</td><th>الشعبة</th><td class="w-num"></td><th>التاريخ</th><td>${esc(h.date)}</td></tr>
-    </table>
-    <div class="paper-meta">
+    ${free ? freeHead(h, esc, fmt(ex.total)) : officialHead(h, esc)}
+    ${!free || free.marks ? `<div class="paper-meta">
       <div class="model-badge">النموذج <b>(${m.name})</b>${kind === 'key' ? ' — مفتاح الإجابة' : ''}</div>
       <table class="paper-score"><tr><th>الدرجة المستحقة</th><td class="score-box"></td><th>من</th><td class="score-total">${fmt(ex.total)}</td></tr>
         <tr><th>كتابةً</th><td colspan="3"></td></tr></table>
       <table class="paper-score"><tr><th>المصحح</th><td class="sig"></td></tr><tr><th>المراجع</th><td class="sig"></td></tr></table>
-    </div>
+    </div>` : ex.models.length > 1 || kind === 'key' ? `<div class="pf-model">النموذج <b>(${m.name})</b>${kind === 'key' ? ' — مفتاح الإجابة' : ''}</div>` : ''}
     ${kind === 'student' && h.instructions ? `<p class="paper-instr"><b>تعليمات:</b> ${esc(h.instructions)}</p>` : ''}`;
 
   const fmt = n => (Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/\.?0+$/, ''));
@@ -544,7 +600,7 @@ export function mountPapers(out, { exam: ex, header: h, opts: o, hasAnswers, esc
   };
   // الترويسة وتعليمات الاختبار في سطر واحد قدر الإمكان (بدل ترحيل «اختبار الفصل الدراسي الأول» إلى سطر ثانٍ وترك فراغ فوق «المملكة العربية السعودية»)
   const fitLines = papers => papers.forEach(p => {
-    p.querySelectorAll('.ph-right > div, .ph-left > div').forEach(el => fitLine(el, 8));
+    p.querySelectorAll('.ph-right > div, .ph-left > div, .pf-text > div, .pf-title').forEach(el => fitLine(el, 8));
     const ins = p.querySelector('.paper-instr');
     if (ins && !fitLine(ins, 9)) { ins.style.whiteSpace = ''; ins.style.fontSize = '10pt'; }
   });
@@ -575,7 +631,7 @@ export function mountPapers(out, { exam: ex, header: h, opts: o, hasAnswers, esc
   // ---------- تصدير Word ----------
   const exportWord = async kind => {
     const [D, { buildExamDocx }, logo] = await Promise.all([loadDocx(), import('./exam-docx.js'),
-      fetch('assets/org-logo.png').then(r => (r.ok ? r.arrayBuffer() : null)).catch(() => null)]);
+      free?.logo === 'own' && free.logoData ? logoBytes(free.logoData.src) : fetch(ORG_LOGO).then(r => (r.ok ? r.arrayBuffer() : null)).catch(() => null)]);
     const doc = buildExamDocx(D, { exam: ex, header: h, opts: o, kind, logo, letters: LETTERS, ordinals: ORDINALS, fmt, images: await fetchImages(ex) });
     const blob = await D.Packer.toBlob(doc);
     // أسماء ملفات إنجليزية: بعض المتصفحات تتجاهل الأسماء العربية فيُحفظ الملف دون امتداد
