@@ -1977,6 +1977,121 @@
    "difficulty": "سهل",
    "source_ref": "تجميعات منصة أينشتاين للكيمياء · الحسابات الكيميائية · ص35 س22",
    "question_kind": "حساب"
+  },
+  {
+   "topic": 3,
+   "year": null,
+   "stem": "كتلة $3\\ \\text{mol}$ من الصوديوم علمًا بأن كتلته المولية $23\\ \\text{g/mol}$:",
+   "options": [
+    "$7.7\\ \\text{g}$",
+    "$23\\ \\text{g}$",
+    "$26\\ \\text{g}$",
+    "$69\\ \\text{g}$"
+   ],
+   "correct_index": 3,
+   "explanation": "$m = n \\times M = 3 \\times 23 = 69\\ \\text{g}$.",
+   "distractor_notes": [
+    "قُسمت الكتلة المولية على عدد المولات.",
+    "هذه كتلة مول واحد فقط.",
+    "جُمع العددان.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "نمط ورد في التحصيلي · الفترة الأولى 1447هـ (بصياغة إتقان) · الحسابات الكيميائية",
+   "origin": "ai_generated"
+  },
+  {
+   "topic": 3,
+   "year": null,
+   "stem": "عدد مولات $48\\ \\text{g}$ من المغنيسيوم علمًا بأن كتلته المولية $24\\ \\text{g/mol}$:",
+   "options": [
+    "$0.5\\ \\text{mol}$",
+    "$2\\ \\text{mol}$",
+    "$24\\ \\text{mol}$",
+    "$1152\\ \\text{mol}$"
+   ],
+   "correct_index": 1,
+   "explanation": "$n = \\dfrac{m}{M} = \\dfrac{48}{24} = 2\\ \\text{mol}$.",
+   "distractor_notes": [
+    "قُسمت الكتلة المولية على الكتلة.",
+    "",
+    "طُرحت الكتلة المولية من الكتلة.",
+    "ضُربت الكتلة في الكتلة المولية."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "نمط ورد في التحصيلي · الفترة الأولى 1447هـ (بصياغة إتقان) · الحسابات الكيميائية",
+   "origin": "ai_generated"
+  },
+  {
+   "topic": 3,
+   "year": null,
+   "stem": "كتلة $0.5\\ \\text{mol}$ من ثاني أكسيد الكربون $\\text{CO}_2$: $(\\text{C} = 12,\\ \\text{O} = 16)$",
+   "options": [
+    "$14\\ \\text{g}$",
+    "$22\\ \\text{g}$",
+    "$44\\ \\text{g}$",
+    "$88\\ \\text{g}$"
+   ],
+   "correct_index": 1,
+   "explanation": "الكتلة المولية $= 12 + 2 \\times 16 = 44\\ \\text{g/mol}$، والكتلة $= 0.5 \\times 44 = 22\\ \\text{g}$.",
+   "distractor_notes": [
+    "حُسبت كتلة ذرة أكسجين واحدة فقط.",
+    "",
+    "هذه كتلة مول كامل.",
+    "قُسمت الكتلة المولية على $0.5$."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "سهل",
+   "source_ref": "نمط ورد في التحصيلي · الفترة الأولى 1447هـ (بصياغة إتقان) · الحسابات الكيميائية",
+   "origin": "ai_generated"
+  },
+  {
+   "topic": 5,
+   "year": null,
+   "stem": "مركب صيغته الأولية $\\text{CH}_2\\text{O}$ وكتلته المولية $180\\ \\text{g/mol}$، فإن صيغته الجزيئية: $(\\text{C} = 12,\\ \\text{H} = 1,\\ \\text{O} = 16)$",
+   "options": [
+    "$\\text{C}_3\\text{H}_6\\text{O}_3$",
+    "$\\text{C}_6\\text{H}_{12}\\text{O}_6$",
+    "$\\text{C}_{12}\\text{H}_{24}\\text{O}_{12}$",
+    "$\\text{CH}_2\\text{O}$"
+   ],
+   "correct_index": 1,
+   "explanation": "كتلة الصيغة الأولية $= 30$، و$n = \\dfrac{180}{30} = 6$، فالصيغة الجزيئية $\\text{C}_6\\text{H}_{12}\\text{O}_6$.",
+   "distractor_notes": [
+    "ضُربت في $3$ بدل $6$.",
+    "",
+    "ضُربت في $12$.",
+    "هذه الصيغة الأولية نفسها."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "نمط ورد في التحصيلي · الفترة الأولى 1447هـ (بصياغة إتقان) · الحسابات الكيميائية",
+   "origin": "ai_generated"
+  },
+  {
+   "topic": 3,
+   "year": null,
+   "stem": "مركب كتلته المولية $63\\ \\text{g/mol}$، أي الصيغ الآتية تمثله؟ $(\\text{H} = 1,\\ \\text{N} = 14,\\ \\text{O} = 16)$",
+   "options": [
+    "$\\text{HNO}_3$",
+    "$\\text{HNO}_2$",
+    "$\\text{NO}_2$",
+    "$\\text{NH}_3$"
+   ],
+   "correct_index": 0,
+   "explanation": "$1 + 14 + 3 \\times 16 = 63\\ \\text{g/mol}$.",
+   "distractor_notes": [
+    "",
+    "كتلته $47\\ \\text{g/mol}$.",
+    "كتلته $46\\ \\text{g/mol}$.",
+    "كتلته $17\\ \\text{g/mol}$."
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "نمط ورد في التحصيلي · الفترة الأولى 1447هـ (بصياغة إتقان) · الحسابات الكيميائية",
+   "origin": "ai_generated"
   }
  ]
 }

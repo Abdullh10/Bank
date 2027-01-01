@@ -669,6 +669,98 @@
    "difficulty": "سهل",
    "source_ref": "تجميعات يلو للكيمياء 2026 · الكيمياء الكهربائية · س32",
    "question_kind": "حساب"
+  },
+  {
+   "topic": 3,
+   "year": null,
+   "stem": "بالاعتماد على جهود الاختزال القياسية، أي الأيونات الآتية أصعب اختزالًا؟",
+   "options": [
+    "$\\text{Ag}^+ + e^- \\rightarrow \\text{Ag}$  $(E^\\circ = +0.80\\ \\text{V})$",
+    "$\\text{Zn}^{2+} + 2e^- \\rightarrow \\text{Zn}$  $(E^\\circ = -0.76\\ \\text{V})$",
+    "$\\text{Cu}^{2+} + 2e^- \\rightarrow \\text{Cu}$  $(E^\\circ = +0.34\\ \\text{V})$",
+    "$\\text{Na}^+ + e^- \\rightarrow \\text{Na}$  $(E^\\circ = -2.71\\ \\text{V})$"
+   ],
+   "correct_index": 3,
+   "explanation": "كلما كان جهد الاختزال القياسي أكثر سالبية قلّ ميل الأيون إلى الاختزال، وأقلها $\\text{Na}^+$.",
+   "distractor_notes": [
+    "أعلى الجهود فهو أسهلها اختزالًا.",
+    "جهده أعلى من جهد الصوديوم فاختزاله أسهل.",
+    "جهده موجب فيُختزل بسهولة.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "source_ref": "نمط ورد في التحصيلي · الفترة الأولى 1447هـ (بصياغة إتقان) · الكيمياء الكهربائية",
+   "origin": "ai_generated"
+  },
+  {
+   "topic": 3,
+   "year": null,
+   "stem": "بالاعتماد على جهود الاختزال القياسية، أي الأقطاب الآتية يكون المهبط إذا وُصل بقطب الخارصين $(E^\\circ = -0.76\\ \\text{V})$؟",
+   "options": [
+    "الماغنسيوم $(E^\\circ = -2.37\\ \\text{V})$",
+    "الألومنيوم $(E^\\circ = -1.66\\ \\text{V})$",
+    "الليثيوم $(E^\\circ = -3.04\\ \\text{V})$",
+    "الفضة $(E^\\circ = +0.80\\ \\text{V})$"
+   ],
+   "correct_index": 3,
+   "explanation": "المهبط هو القطب ذو جهد الاختزال الأعلى؛ جهد الفضة أعلى من جهد الخارصين فيحدث عنده الاختزال.",
+   "distractor_notes": [
+    "جهده أقل من الخارصين فيكون مصعدًا.",
+    "جهده أقل من الخارصين فيكون مصعدًا.",
+    "أقلها جهدًا فيكون مصعدًا.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "source_ref": "نمط ورد في التحصيلي · الفترة الأولى 1447هـ (بصياغة إتقان) · الكيمياء الكهربائية",
+   "origin": "ai_generated"
+  },
+  {
+   "topic": 2,
+   "year": null,
+   "stem": "الرمز الاصطلاحي للخلية الجلفانية التي يحدث فيها التفاعل $\\text{Zn} + \\text{Cu}^{2+} \\rightarrow \\text{Zn}^{2+} + \\text{Cu}$:",
+   "options": [
+    "$\\text{Zn} \\mid \\text{Cu}^{2+} \\parallel \\text{Zn}^{2+} \\mid \\text{Cu}$",
+    "$\\text{Cu} \\mid \\text{Cu}^{2+} \\parallel \\text{Zn}^{2+} \\mid \\text{Zn}$",
+    "$\\text{Zn}^{2+} \\mid \\text{Zn} \\parallel \\text{Cu} \\mid \\text{Cu}^{2+}$",
+    "$\\text{Zn} \\mid \\text{Zn}^{2+} \\parallel \\text{Cu}^{2+} \\mid \\text{Cu}$"
+   ],
+   "correct_index": 3,
+   "explanation": "يُكتب المصعد (التأكسد) على اليسار: الفلز ثم أيونه، ثم القنطرة الملحية، ثم المهبط (الاختزال): الأيون ثم الفلز.",
+   "distractor_notes": [
+    "وُضع كل أيون في نصف الخلية الخطأ.",
+    "هذا رمز الخلية العكسية.",
+    "رُتب كل نصف خلية ترتيبًا معكوسًا.",
+    ""
+   ],
+   "thinking_level": "تطبيق",
+   "difficulty": "متوسط",
+   "source_ref": "نمط ورد في التحصيلي · الفترة الأولى 1447هـ (بصياغة إتقان) · الكيمياء الكهربائية",
+   "origin": "ai_generated"
+  },
+  {
+   "topic": 4,
+   "year": null,
+   "stem": "جهدا الاختزال القياسيان: $\\text{Ag}^+/\\text{Ag} = +0.80\\ \\text{V}$ و$\\text{Ni}^{2+}/\\text{Ni} = -0.26\\ \\text{V}$. التفاعل التلقائي:",
+   "options": [
+    "$\\text{Ni}^{2+} + 2\\text{Ag} \\rightarrow \\text{Ni} + 2\\text{Ag}^+$",
+    "$\\text{Ag} + \\text{Ni} \\rightarrow \\text{Ag}^+ + \\text{Ni}^{2+}$",
+    "$\\text{Ni} + \\text{Ni}^{2+} \\rightarrow 2\\text{Ni}$",
+    "$\\text{Ni} + 2\\text{Ag}^+ \\rightarrow \\text{Ni}^{2+} + 2\\text{Ag}$"
+   ],
+   "correct_index": 3,
+   "explanation": "الأيون ذو الجهد الأعلى ($\\text{Ag}^+$) يُختزل، والفلز ذو الجهد الأقل ($\\text{Ni}$) يتأكسد: $E^\\circ_{cell} = 0.80 - (-0.26) = +1.06\\ \\text{V}$.",
+   "distractor_notes": [
+    "هذا التفاعل العكسي وجهده سالب فهو غير تلقائي.",
+    "فيه تأكسد فقط بلا اختزال.",
+    "لا يتضمن عاملًا مؤكسدًا وعاملًا مختزلًا مختلفين.",
+    ""
+   ],
+   "thinking_level": "تحليل",
+   "difficulty": "متوسط",
+   "source_ref": "نمط ورد في التحصيلي · الفترة الأولى 1447هـ (بصياغة إتقان) · الكيمياء الكهربائية",
+   "origin": "ai_generated"
   }
  ]
 }

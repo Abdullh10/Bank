@@ -1,70 +1,511 @@
 {
- "meta": {"subject": 2, "unit": 6, "note": "ربط أسئلة الوحدة 6 بالمفاهيم. السؤال يُعرَّف بـ (topic, number) = موضوعه وترتيبه داخل موضوعه. أول مفهوم هو الأساسي. review: ملاحظة تحتاج قرار المعلم."},
+ "meta": {
+  "subject": 2,
+  "unit": 6,
+  "note": "ربط أسئلة الوحدة 6 بالمفاهيم. السؤال يُعرَّف بـ (topic, number) = موضوعه وترتيبه داخل موضوعه. أول مفهوم هو الأساسي. review: ملاحظة تحتاج قرار المعلم."
+ },
  "items": [
-  {"topic": 1, "number": 1, "concepts": ["chem.electrons.waves"]},
-  {"topic": 1, "number": 2, "concepts": ["chem.electrons.waves"]},
-  {"topic": 1, "number": 3, "concepts": ["chem.electrons.waves"]},
-  {"topic": 1, "number": 4, "concepts": ["chem.electrons.waves"], "exclude": "يعتمد على شكل (سهم) غير موجود في البنك، فلا يُفهم اتجاه الحركة من النص."},
-  {"topic": 1, "number": 5, "concepts": ["chem.electrons.waves"]},
-  {"topic": 1, "number": 6, "concepts": ["chem.electrons.waves"]},
-  {"topic": 1, "number": 7, "concepts": ["chem.electrons.waves"]},
-  {"topic": 1, "number": 8, "concepts": ["chem.electrons.waves"]},
-  {"topic": 1, "number": 9, "concepts": ["chem.electrons.waves"]},
-  {"topic": 1, "number": 10, "concepts": ["chem.electrons.waves"]},
-  {"topic": 1, "number": 11, "concepts": ["chem.electrons.waves"]},
-  {"topic": 1, "number": 12, "concepts": ["chem.electrons.waves"]},
-  {"topic": 1, "number": 13, "concepts": ["chem.electrons.waves"]},
-  {"topic": 1, "number": 14, "concepts": ["chem.electrons.waves"]},
-  {"topic": 1, "number": 15, "concepts": ["chem.electrons.waves"]},
-  {"topic": 1, "number": 16, "concepts": ["chem.electrons.waves"]},
-  {"topic": 1, "number": 17, "concepts": ["chem.electrons.waves"]},
-  {"topic": 2, "number": 1, "concepts": ["chem.electrons.quantum-photon"]},
-  {"topic": 2, "number": 2, "concepts": ["chem.electrons.quantum-photon"]},
-  {"topic": 2, "number": 3, "concepts": ["chem.electrons.quantum-photon"]},
-  {"topic": 2, "number": 4, "concepts": ["chem.electrons.quantum-photon"]},
-  {"topic": 2, "number": 5, "concepts": ["chem.electrons.quantum-photon"]},
-  {"topic": 2, "number": 6, "concepts": ["chem.electrons.quantum-photon"]},
-  {"topic": 2, "number": 7, "concepts": ["chem.electrons.quantum-photon"]},
-  {"topic": 2, "number": 8, "concepts": ["chem.electrons.quantum-photon"]},
-  {"topic": 3, "number": 1, "concepts": ["chem.electrons.bohr"]},
-  {"topic": 3, "number": 2, "concepts": ["chem.electrons.bohr"]},
-  {"topic": 3, "number": 3, "concepts": ["chem.electrons.bohr"]},
-  {"topic": 3, "number": 4, "concepts": ["chem.electrons.bohr"]},
-  {"topic": 3, "number": 5, "concepts": ["chem.electrons.bohr"]},
-  {"topic": 3, "number": 6, "concepts": ["chem.electrons.bohr"]},
-  {"topic": 3, "number": 7, "concepts": ["chem.electrons.bohr"]},
-  {"topic": 3, "number": 8, "concepts": ["chem.electrons.bohr"]},
-  {"topic": 3, "number": 9, "concepts": ["chem.electrons.bohr", "chem.electrons.orbitals"]},
-  {"topic": 4, "number": 1, "concepts": ["chem.electrons.quantum-model"]},
-  {"topic": 4, "number": 2, "concepts": ["chem.electrons.quantum-model"]},
-  {"topic": 4, "number": 3, "concepts": ["chem.electrons.quantum-model"]},
-  {"topic": 4, "number": 4, "concepts": ["chem.electrons.quantum-model"]},
-  {"topic": 4, "number": 5, "concepts": ["chem.electrons.quantum-model"]},
-  {"topic": 4, "number": 6, "concepts": ["chem.electrons.quantum-model"]},
-  {"topic": 5, "number": 1, "concepts": ["chem.electrons.orbitals"]},
-  {"topic": 5, "number": 2, "concepts": ["chem.electrons.orbitals"]},
-  {"topic": 5, "number": 3, "concepts": ["chem.electrons.orbitals"]},
-  {"topic": 5, "number": 4, "concepts": ["chem.electrons.orbitals"]},
-  {"topic": 5, "number": 5, "concepts": ["chem.electrons.orbitals"]},
-  {"topic": 5, "number": 6, "concepts": ["chem.electrons.orbitals"]},
-  {"topic": 5, "number": 7, "concepts": ["chem.electrons.orbitals"]},
-  {"topic": 5, "number": 8, "concepts": ["chem.electrons.orbitals"]},
-  {"topic": 5, "number": 9, "concepts": ["chem.electrons.orbitals"]},
-  {"topic": 5, "number": 10, "concepts": ["chem.electrons.orbitals"]},
-  {"topic": 5, "number": 11, "concepts": ["chem.electrons.orbitals"]},
-  {"topic": 5, "number": 12, "concepts": ["chem.electrons.orbitals"]},
-  {"topic": 5, "number": 13, "concepts": ["chem.electrons.orbitals"]},
-  {"topic": 5, "number": 14, "concepts": ["chem.electrons.orbitals"]},
-  {"topic": 5, "number": 15, "concepts": ["chem.electrons.orbitals"]},
-  {"topic": 5, "number": 16, "concepts": ["chem.electrons.orbitals"]},
-  {"topic": 5, "number": 17, "concepts": ["chem.electrons.orbitals"]},
-  {"topic": 5, "number": 18, "concepts": ["chem.electrons.configuration-rules", "chem.electrons.orbitals"]},
-  {"topic": 5, "number": 19, "concepts": ["chem.electrons.orbitals"]},
-  {"topic": 5, "number": 20, "concepts": ["chem.electrons.orbitals"]},
-  {"topic": 5, "number": 21, "concepts": ["chem.electrons.quantum-photon"]},
-  {"topic": 5, "number": 22, "concepts": ["chem.electrons.orbitals"]},
-  {"topic": 5, "number": 23, "concepts": ["chem.electrons.orbitals"], "exclude": "المفتاح «مختلفة في طاقتها» لا ينطبق على مجالات المستوى الثانوي الواحد المتساوية الطاقة (السؤال 20 من الموضوع نفسه): سؤال غامض."},
-  {"topic": 5, "number": 24, "concepts": ["chem.electrons.configuration-rules", "chem.electrons.orbitals"]},
-  {"topic": 5, "number": 25, "concepts": ["chem.electrons.orbitals"]}
+  {
+   "topic": 1,
+   "number": 1,
+   "concepts": [
+    "chem.electrons.waves"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 2,
+   "concepts": [
+    "chem.electrons.waves"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 3,
+   "concepts": [
+    "chem.electrons.waves"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 4,
+   "concepts": [
+    "chem.electrons.waves"
+   ],
+   "exclude": "يعتمد على شكل (سهم) غير موجود في البنك، فلا يُفهم اتجاه الحركة من النص."
+  },
+  {
+   "topic": 1,
+   "number": 5,
+   "concepts": [
+    "chem.electrons.waves"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 6,
+   "concepts": [
+    "chem.electrons.waves"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 7,
+   "concepts": [
+    "chem.electrons.waves"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 8,
+   "concepts": [
+    "chem.electrons.waves"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 9,
+   "concepts": [
+    "chem.electrons.waves"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 10,
+   "concepts": [
+    "chem.electrons.waves"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 11,
+   "concepts": [
+    "chem.electrons.waves"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 12,
+   "concepts": [
+    "chem.electrons.waves"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 13,
+   "concepts": [
+    "chem.electrons.waves"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 14,
+   "concepts": [
+    "chem.electrons.waves"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 15,
+   "concepts": [
+    "chem.electrons.waves"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 16,
+   "concepts": [
+    "chem.electrons.waves"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 17,
+   "concepts": [
+    "chem.electrons.waves"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 1,
+   "concepts": [
+    "chem.electrons.quantum-photon"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 2,
+   "concepts": [
+    "chem.electrons.quantum-photon"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 3,
+   "concepts": [
+    "chem.electrons.quantum-photon"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 4,
+   "concepts": [
+    "chem.electrons.quantum-photon"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 5,
+   "concepts": [
+    "chem.electrons.quantum-photon"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 6,
+   "concepts": [
+    "chem.electrons.quantum-photon"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 7,
+   "concepts": [
+    "chem.electrons.quantum-photon"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 8,
+   "concepts": [
+    "chem.electrons.quantum-photon"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 1,
+   "concepts": [
+    "chem.electrons.bohr"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 2,
+   "concepts": [
+    "chem.electrons.bohr"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 3,
+   "concepts": [
+    "chem.electrons.bohr"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 4,
+   "concepts": [
+    "chem.electrons.bohr"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 5,
+   "concepts": [
+    "chem.electrons.bohr"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 6,
+   "concepts": [
+    "chem.electrons.bohr"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 7,
+   "concepts": [
+    "chem.electrons.bohr"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 8,
+   "concepts": [
+    "chem.electrons.bohr"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 9,
+   "concepts": [
+    "chem.electrons.bohr",
+    "chem.electrons.orbitals"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 1,
+   "concepts": [
+    "chem.electrons.quantum-model"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 2,
+   "concepts": [
+    "chem.electrons.quantum-model"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 3,
+   "concepts": [
+    "chem.electrons.quantum-model"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 4,
+   "concepts": [
+    "chem.electrons.quantum-model"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 5,
+   "concepts": [
+    "chem.electrons.quantum-model"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 6,
+   "concepts": [
+    "chem.electrons.quantum-model"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 1,
+   "concepts": [
+    "chem.electrons.orbitals"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 2,
+   "concepts": [
+    "chem.electrons.orbitals"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 3,
+   "concepts": [
+    "chem.electrons.orbitals"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 4,
+   "concepts": [
+    "chem.electrons.orbitals"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 5,
+   "concepts": [
+    "chem.electrons.orbitals"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 6,
+   "concepts": [
+    "chem.electrons.orbitals"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 7,
+   "concepts": [
+    "chem.electrons.orbitals"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 8,
+   "concepts": [
+    "chem.electrons.orbitals"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 9,
+   "concepts": [
+    "chem.electrons.orbitals"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 10,
+   "concepts": [
+    "chem.electrons.orbitals"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 11,
+   "concepts": [
+    "chem.electrons.orbitals"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 12,
+   "concepts": [
+    "chem.electrons.orbitals"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 13,
+   "concepts": [
+    "chem.electrons.orbitals"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 14,
+   "concepts": [
+    "chem.electrons.orbitals"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 15,
+   "concepts": [
+    "chem.electrons.orbitals"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 16,
+   "concepts": [
+    "chem.electrons.orbitals"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 17,
+   "concepts": [
+    "chem.electrons.orbitals"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 18,
+   "concepts": [
+    "chem.electrons.configuration-rules",
+    "chem.electrons.orbitals"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 19,
+   "concepts": [
+    "chem.electrons.orbitals"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 20,
+   "concepts": [
+    "chem.electrons.orbitals"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 21,
+   "concepts": [
+    "chem.electrons.quantum-photon"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 22,
+   "concepts": [
+    "chem.electrons.orbitals"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 23,
+   "concepts": [
+    "chem.electrons.orbitals"
+   ],
+   "exclude": "المفتاح «مختلفة في طاقتها» لا ينطبق على مجالات المستوى الثانوي الواحد المتساوية الطاقة (السؤال 20 من الموضوع نفسه): سؤال غامض."
+  },
+  {
+   "topic": 5,
+   "number": 24,
+   "concepts": [
+    "chem.electrons.configuration-rules",
+    "chem.electrons.orbitals"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 25,
+   "concepts": [
+    "chem.electrons.orbitals"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 26,
+   "concepts": [
+    "chem.electrons.orbitals"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 27,
+   "concepts": [
+    "chem.electrons.orbitals"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 28,
+   "concepts": [
+    "chem.electrons.orbitals"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 29,
+   "concepts": [
+    "chem.electrons.orbitals"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 30,
+   "concepts": [
+    "chem.electrons.orbitals"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 31,
+   "concepts": [
+    "chem.electrons.orbitals"
+   ]
+  }
  ]
 }
