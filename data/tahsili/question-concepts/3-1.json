@@ -125,6 +125,27 @@
    ]
   },
   {
+   "topic": 1,
+   "number": 18,
+   "concepts": [
+    "phys.intro.scientific-method"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 19,
+   "concepts": [
+    "phys.intro.law-theory"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 20,
+   "concepts": [
+    "phys.intro.law-theory"
+   ]
+  },
+  {
    "topic": 2,
    "number": 1,
    "concepts": [
@@ -176,6 +197,13 @@
   {
    "topic": 2,
    "number": 8,
+   "concepts": [
+    "phys.intro.measurement"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 9,
    "concepts": [
     "phys.intro.measurement"
    ]
@@ -269,6 +297,27 @@
    "number": 13,
    "concepts": [
     "phys.intro.prefixes"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 14,
+   "concepts": [
+    "phys.intro.scalar-vector"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 15,
+   "concepts": [
+    "phys.intro.scalar-vector"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 16,
+   "concepts": [
+    "phys.intro.scalar-vector"
    ]
   },
   {
@@ -486,6 +535,34 @@
    "number": 31,
    "concepts": [
     "phys.intro.prefixes"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 32,
+   "concepts": [
+    "phys.intro.prefixes"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 33,
+   "concepts": [
+    "phys.intro.si-units"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 34,
+   "concepts": [
+    "phys.intro.si-units"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 35,
+   "concepts": [
+    "phys.intro.si-units"
    ]
   }
  ]

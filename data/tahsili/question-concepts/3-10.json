@@ -272,6 +272,20 @@
    ]
   },
   {
+   "topic": 1,
+   "number": 39,
+   "concepts": [
+    "phys.work.work"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 40,
+   "concepts": [
+    "phys.work.work"
+   ]
+  },
+  {
    "topic": 2,
    "number": 1,
    "concepts": [
@@ -393,6 +407,41 @@
   {
    "topic": 2,
    "number": 18,
+   "concepts": [
+    "phys.work.power"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 19,
+   "concepts": [
+    "phys.work.power"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 20,
+   "concepts": [
+    "phys.work.power"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 21,
+   "concepts": [
+    "phys.work.power"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 22,
+   "concepts": [
+    "phys.work.power"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 23,
    "concepts": [
     "phys.work.power"
    ]
@@ -547,6 +596,34 @@
   {
    "topic": 3,
    "number": 22,
+   "concepts": [
+    "phys.work.machines"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 23,
+   "concepts": [
+    "phys.work.machines"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 24,
+   "concepts": [
+    "phys.work.efficiency"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 25,
+   "concepts": [
+    "phys.work.machines"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 26,
    "concepts": [
     "phys.work.machines"
    ]

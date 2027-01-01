@@ -245,6 +245,20 @@
    ]
   },
   {
+   "topic": 1,
+   "number": 35,
+   "concepts": [
+    "phys.matter.fluids"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 36,
+   "concepts": [
+    "phys.matter.solids"
+   ]
+  },
+  {
    "topic": 2,
    "number": 1,
    "concepts": [
@@ -588,6 +602,27 @@
    ]
   },
   {
+   "topic": 3,
+   "number": 37,
+   "concepts": [
+    "phys.matter.pascal"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 38,
+   "concepts": [
+    "phys.matter.buoyancy"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 39,
+   "concepts": [
+    "phys.matter.bernoulli"
+   ]
+  },
+  {
    "topic": 4,
    "number": 1,
    "concepts": [
@@ -660,6 +695,27 @@
   {
    "topic": 4,
    "number": 11,
+   "concepts": [
+    "phys.matter.expansion"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 12,
+   "concepts": [
+    "phys.matter.expansion"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 13,
+   "concepts": [
+    "phys.matter.solids"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 14,
    "concepts": [
     "phys.matter.expansion"
    ]

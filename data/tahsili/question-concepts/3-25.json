@@ -146,6 +146,41 @@
    ]
   },
   {
+   "topic": 1,
+   "number": 21,
+   "concepts": [
+    "phys.induction.faraday"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 22,
+   "concepts": [
+    "phys.induction.generator"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 23,
+   "concepts": [
+    "phys.induction.faraday"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 24,
+   "concepts": [
+    "phys.induction.faraday"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 25,
+   "concepts": [
+    "phys.induction.generator"
+   ]
+  },
+  {
    "topic": 2,
    "number": 1,
    "concepts": [
@@ -211,6 +246,41 @@
   {
    "topic": 2,
    "number": 10,
+   "concepts": [
+    "phys.induction.transformer"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 11,
+   "concepts": [
+    "phys.induction.transformer"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 12,
+   "concepts": [
+    "phys.induction.lenz"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 13,
+   "concepts": [
+    "phys.induction.lenz"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 14,
+   "concepts": [
+    "phys.induction.transformer"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 15,
    "concepts": [
     "phys.induction.transformer"
    ]
