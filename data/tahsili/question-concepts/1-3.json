@@ -308,6 +308,62 @@
    ]
   },
   {
+   "topic": 1,
+   "number": 44,
+   "concepts": [
+    "bio.bact.cell"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 45,
+   "concepts": [
+    "bio.bact.cell"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 46,
+   "concepts": [
+    "bio.bact.cell"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 47,
+   "concepts": [
+    "bio.bact.growth"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 48,
+   "concepts": [
+    "bio.bact.growth"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 49,
+   "concepts": [
+    "bio.bact.growth"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 50,
+   "concepts": [
+    "bio.bact.importance"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 51,
+   "concepts": [
+    "bio.bact.importance"
+   ]
+  },
+  {
    "topic": 2,
    "number": 1,
    "concepts": [
@@ -524,6 +580,62 @@
    "number": 31,
    "concepts": [
     "bio.virus.diseases"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 32,
+   "concepts": [
+    "bio.virus.structure"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 33,
+   "concepts": [
+    "bio.virus.replication"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 34,
+   "concepts": [
+    "bio.virus.replication"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 35,
+   "concepts": [
+    "bio.virus.replication"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 36,
+   "concepts": [
+    "bio.virus.replication"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 37,
+   "concepts": [
+    "bio.virus.diseases"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 38,
+   "concepts": [
+    "bio.virus.structure"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 39,
+   "concepts": [
+    "bio.virus.replication"
    ]
   }
  ]
