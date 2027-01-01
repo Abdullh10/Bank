@@ -12,7 +12,7 @@ import { pageNotes, notesCard, noteDialog, resetNotesState } from './notes.js';
 import { PERMS, ROLE_NAMES, shortName, staffName } from './roles.js';
 import { dailyLine } from './daily.js';
 import { setPageRule } from './paginate.js';
-import { pageCourses, pickCourse, rememberCourse, courseLine, isProgram } from './courses.js';
+import { pageCourses, pickCourse, rememberCourse, courseLine, isProgram, setTahsiliScope, tahsiliScope, tahsiliNames } from './courses.js';
 import { pageSubjects, pageSubject, pageCompare, renderContext, pushRecent } from './subjects.js';
 import { icon, line, hydrateIcons, CHAPTER_ICONS } from './icons.js';
 import { startBidi, stemHtml, linkify } from './bidi.js';
@@ -261,6 +261,7 @@ const list = (arr, tag = 'ul') => (arr?.length ? `<${tag}>${arr.map(x => `<li>${
 
 // ---------- الترويسة والجلسة ----------
 function renderUserbox() {
+  setTahsiliScope(state.user?.tahsili);
   showCourseLine();
   const box = document.getElementById('userbox');
   if (state.user) {
@@ -325,7 +326,7 @@ const tahsiliView = () => state.user?.role === 'viewer' && state.course?.kind ==
 function classroomPanel() {
   const last = lastShown();
   return `<section class="card th-class">
-    <div class="th-class-txt">${ttl('screen', 'حصة التحصيلي')}
+    <div class="th-class-txt">${ttl('screen', `حصة التحصيلي${tahsiliScope() ? ` · ${tahsiliNames(tahsiliScope())}` : ''}`)}
       <p class="muted">اعرض دروس التأسيس المعتمدة لمادتك على الشاشة مرحلة مرحلة، ثم تابع إتقان طلابك في مفاهيمها.</p></div>
     <div class="th-class-acts">
       ${last ? `<a class="th-go primary" href="#/foundation/${encodeURIComponent(last.id)}/present"><span class="small">تابع آخر درس عرضته</span><b>${esc(last.title)}</b></a>` : ''}

@@ -321,7 +321,8 @@ export async function supaApi(path, { method = 'GET', body = {} } = {}) {
   if (p === '/admin/team/create') return adminUsers({ action: 'create', role: body.role, students: [{ name: body.name, username: body.username, password: body.password || '' }] });
   if (p === '/admin/team/teacher') {
     if (method === 'GET') return rpc('admin_get_teacher', { p_id: f.id });
-    return rpc('admin_set_teacher', { p_id: body.id, p_courses: body.courses || [], p_students: body.students || [] });
+    return rpc('admin_set_teacher', { p_id: body.id, p_courses: body.courses || [], p_students: body.students || [],
+      ...(body.tahsili ? { p_tahsili: body.tahsili } : {}) });
   }
   if (p === '/admin/team/scope') return rpc('admin_set_staff_subjects', { p_user: body.id, p_subjects: body.subjects || [] });
   if (p === '/admin/compare') return rpc('admin_compare_subjects');

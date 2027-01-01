@@ -5,6 +5,7 @@ import { ROLE_NAMES, STAFF_ROLES } from './roles.js';
 import { hijri } from './dates.js';
 import { linkify, escHtml } from './bidi.js';
 import { ITEMS as SURVEY_ITEMS, itemsFor, openFor, surveyResultsHtml, printSurveyReport } from './survey.js';
+import { TAHSILI_SUBJECTS, tahsiliNames, scopeNote } from './courses.js';
 import { courseOptions, groupCourses, enrollDialog, sIcon, subjectOf } from './subjects.js';
 
 const pct = (a, b) => (b ? Math.round((100 * a) / b) : 0);
@@ -51,6 +52,7 @@ export async function pageTeacherProgress(ctx, section = '') {
       <div class="tp-filters"><label class="small">الشعبة
         <select id="tp-sec"><option value="">كل الشعب</option>${d.sections.map(s => `<option ${s === section ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></label>
         ${ranks ? `<label class="small">الترتيب<select id="tp-sort"><option value="rank" ${tpSort === 'rank' ? 'selected' : ''}>الترتيب في الشعبة</option><option value="name" ${tpSort === 'name' ? 'selected' : ''}>الشعبة ثم الاسم</option></select></label>` : ''}</div></section>
+    ${scopeNote(ctx.state?.course, esc)}
     <section class="card">${ttl('students', 'الطلاب')}
       ${eliteN ? `<p class="small tp-elite"><span class="badge elite">نخبة</span> ${eliteN === 1 ? 'طالب واحد' : eliteN === 2 ? 'طالبان' : eliteN <= 10 ? `${eliteN} طلاب` : `${eliteN} طالبًا`} حلّ 80% فأكثر من أسئلة المقرر.</p>` : ''}
       ${d.students.length ? `<div class="table-wrap"><table class="list"><thead><tr><th>الطالب</th><th>الصف</th><th>الشعبة</th>${ranks ? '<th>الترتيب في الشعبة</th>' : ''}<th>الجلسات</th><th>الأسئلة</th><th>نسبة الصحة</th><th>جودة التدريب</th><th>آخر نشاط</th></tr></thead><tbody>
@@ -59,7 +61,7 @@ export async function pageTeacherProgress(ctx, section = '') {
           ${qCell(s)}<td class="small">${esc(hijri(s.lastActive))}</td></tr>`).join('')}
       </tbody></table></div>
       <p class="small muted">«جودة التدريب» تقرأ سرعة الإجابات وانتظامها: «متدرب جيد» تدريب منتظم بإجابات متأنية، «يحتاج متابعة» إجابات سريعة جدًا أو نسبة قريبة من التخمين (40% فأقل لأسئلة البدائل الثلاثة، و30% فأقل لأسئلة الأربعة)، «تدريب قليل» أجاب أقل من 30 إجابة محتسبة، و«لم يبدأ التدريب» لم يجب عن أي سؤال بعد.</p>
-      ${ranks ? '<p class="small muted">«الترتيب في الشعبة» هو ترتيب «قائمة التميّز» نفسه الذي يراه الطالب: بالنقاط ثم نسبة الصحة ثم أيام التدريب، بين كل طلاب الشعبة في هذا المقرر. يدخل الترتيب من أجاب 30 إجابة محتسبة فأكثر في 3 أيام تدريب فأكثر، دون إجابات سريعة جدًا.</p>' : ''}` : `<div class="empty">${ctx.state?.user?.role === 'viewer' ? 'لا يوجد طلاب مسندون لك على هذا المقرر بعد؛ يسندهم لك مالك المشروع.' : 'لا يوجد طلاب بعد.'}</div>`}
+      ${ranks ? '<p class="small muted">«الترتيب في الشعبة»' + (scopeNote(ctx.state?.course, esc) ? ' يُحسب كقائمة التميّز:' : ' هو ترتيب «قائمة التميّز» نفسه الذي يراه الطالب:') + ' بالنقاط ثم نسبة الصحة ثم أيام التدريب، بين كل طلاب الشعبة في هذا المقرر. يدخل الترتيب من أجاب 30 إجابة محتسبة فأكثر في 3 أيام تدريب فأكثر، دون إجابات سريعة جدًا.</p>' : ''}` : `<div class="empty">${ctx.state?.user?.role === 'viewer' ? 'لا يوجد طلاب مسندون لك على هذا المقرر بعد؛ يسندهم لك مالك المشروع.' : 'لا يوجد طلاب بعد.'}</div>`}
     </section>
     <section class="card">${ttl('objectives', 'الأهداف الأضعف')}
       <p class="small muted">أهداف أُجيب عن 5 أسئلة منها على الأقل، مرتبة من الأقل نسبة صحيحة.</p>
@@ -932,7 +934,7 @@ export async function pageAdminTeam(ctx) {
       <div class="table-wrap"><table class="list"><thead><tr><th>الاسم</th><th>اسم المستخدم</th><th>الدور</th><th>آخر دخول</th><th></th></tr></thead><tbody>
       ${all.map(u => (u.role === 'admin' || u.self) ? `<tr><td>${esc(u.name)}</td><td class="ltr">${esc(u.username)}</td><td>${esc(ROLE_NAMES[u.role])}</td><td class="small">${fmt(u.lastSignIn)}</td><td class="small muted">${u.self ? 'حسابك' : ''}</td></tr>`
         : `<tr data-id="${u.id}" data-user="${esc(u.username)}">
-          <td><input class="tm-n" value="${esc(u.name)}" aria-label="الاسم">${u.role === 'viewer' ? `<div class="small muted tm-sum">${u.assignedCourses || 0} مقرر · ${u.assignedStudents || 0} طالب مسند</div>` : ''}${scoped(u.role) ? `<div class="small tm-scope">${scopeText(u.subjects)}</div>` : ''}</td>
+          <td><input class="tm-n" value="${esc(u.name)}" aria-label="الاسم">${u.role === 'viewer' ? `<div class="small muted tm-sum">${u.assignedCourses || 0} مقرر · ${u.assignedStudents || 0} طالب مسند${u.tahsili?.length ? ` · التحصيلي: ${esc(tahsiliNames(u.tahsili))}` : ''}</div>` : ''}${scoped(u.role) ? `<div class="small tm-scope">${scopeText(u.subjects)}</div>` : ''}</td>
           <td><input class="tm-u ltr" value="${esc(u.username)}" aria-label="اسم المستخدم" style="max-width:10rem"></td>
           <td><select class="tm-r" aria-label="الدور">${roleOpts(u.role)}</select></td>
           <td class="small">${fmt(u.lastSignIn)}</td>
@@ -999,12 +1001,18 @@ export async function pageAdminTeam(ctx) {
     finally { btn.disabled = false; }
     students = students.filter(x => x.role === 'student');
     const selC = new Set(cur.courses), selS = new Set(cur.students);
+    // مواد التحصيلي: لا تحديد محفوظ = المواد كلها. القاعدة التي لم تُحدَّث بعد لا ترجع cur.tahsili فلا تظهر الخيارات
+    const prog = courses.find(c => c.kind === 'tahsili'), canT = !!prog && Array.isArray(cur.tahsili);
+    const selT = new Set(canT && selC.has(prog.id) ? (cur.tahsili.length ? cur.tahsili : TAHSILI_SUBJECTS.map(([n]) => n)) : []);
     const grades = [...new Set(students.map(x => x.grade).filter(Boolean))].sort(), sections = [...new Set(students.map(x => x.section).filter(Boolean))].sort();
     const row = document.createElement('tr'); row.className = 'tm-assign';
     row.innerHTML = `<td colspan="5"><div class="tm-assign-box">
       <h3>إسناد «${esc(tr.querySelector('.tm-n').value)}»</h3>
       <fieldset class="tm-courses"><legend>المقررات التي يراها المعلم</legend>
         ${groupCourses(courses, ctx.state?.subjects).map(([name, cs]) => `${name ? `<h4 class="tm-subj">${esc(name)}</h4>` : ''}${cs.map(c => `<label class="tm-chk"><input type="checkbox" class="tm-c" value="${c.id}" ${selC.has(c.id) ? 'checked' : ''}> ${esc(c.code)}${c.status === 'ready' ? '' : ' <span class="small muted">(قيد الإعداد: لا يظهر له حتى يصير متاحًا)</span>'}</label>`).join('')}`).join('')}
+        ${canT ? `<div class="tm-tah" role="group" aria-labelledby="tm-tah-h" hidden><b id="tm-tah-h">مواده في التحصيلي</b>
+          <div class="chips">${TAHSILI_SUBJECTS.map(([n, t]) => `<button type="button" class="chip" data-tah="${n}">${t}</button>`).join('')}</div>
+          <p class="small muted tm-tah-now" aria-live="polite"></p></div>` : ''}
       </fieldset>
       <fieldset class="tm-studs"><legend>الطلاب الذين يتابع تقدمهم (<span class="tm-count">0</span> مسندًا)</legend>
         <div class="as-filters">
@@ -1031,9 +1039,17 @@ export async function pageAdminTeam(ctx) {
         : '<div class="empty">لا يوجد طلاب مطابقون.</div>';
       $('.tm-count').textContent = selS.size;
     };
+    const drawT = () => {
+      if (!canT) return;
+      $('.tm-tah').hidden = !selC.has(prog.id);
+      row.querySelectorAll('[data-tah]').forEach(b => { const on = selT.has(Number(b.dataset.tah)); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+      $('.tm-tah-now').textContent = !selT.size ? 'اختر مادة واحدة على الأقل.' : selT.size === 4 ? 'يرى مواد التحصيلي الأربع.'
+        : `يرى في التحصيلي ${tahsiliNames([...selT])} فقط: دروس التأسيس وأسئلة التجميعات والاختبارات والمهام وتقدم الطلاب.`;
+    };
+    row.querySelectorAll('[data-tah]').forEach(b => b.onclick = () => { const n = Number(b.dataset.tah); selT.has(n) ? selT.delete(n) : selT.add(n); drawT(); });
     row.addEventListener('change', e => {
       if (e.target.classList.contains('tm-s')) { e.target.checked ? selS.add(e.target.value) : selS.delete(e.target.value); $('.tm-count').textContent = selS.size; }
-      else if (e.target.classList.contains('tm-c')) { const v = Number(e.target.value); e.target.checked ? selC.add(v) : selC.delete(v); }
+      else if (e.target.classList.contains('tm-c')) { const v = Number(e.target.value); e.target.checked ? selC.add(v) : selC.delete(v); drawT(); }
       else if (e.target.matches('.tm-fg, .tm-fs, .tm-fc')) draw();
     });
     $('.tm-fq').oninput = draw;
@@ -1041,14 +1057,17 @@ export async function pageAdminTeam(ctx) {
     $('.tm-none').onclick = () => { shown().forEach(x => selS.delete(x.id)); draw(); };
     $('.tm-acancel').onclick = () => { row.remove(); btn.setAttribute('aria-expanded', 'false'); };
     $('.tm-asave').onclick = async e => {
-      const b = e.currentTarget; if (b.disabled) return; b.disabled = true;
+      const b = e.currentTarget; if (b.disabled) return;
+      const sendT = canT && selC.has(prog.id);
+      if (sendT && !selT.size) { $('.tm-tah').scrollIntoView({ block: 'center' }); return toast('اختر مادة واحدة على الأقل من التحصيلي', true); }
+      b.disabled = true;
       try {
-        const r = await api('/admin/team/teacher', { method: 'POST', body: { id, courses: [...selC], students: [...selS] } });
-        tr.querySelector('.tm-sum').textContent = `${r.courses} مقرر · ${r.students} طالب مسند`;
+        const r = await api('/admin/team/teacher', { method: 'POST', body: { id, courses: [...selC], students: [...selS], ...(sendT ? { tahsili: [...selT] } : {}) } });
+        tr.querySelector('.tm-sum').textContent = `${r.courses} مقرر · ${r.students} طالب مسند${r.tahsili?.length ? ` · التحصيلي: ${tahsiliNames(r.tahsili)}` : ''}`;
         toast('تم حفظ الإسناد'); row.remove(); btn.setAttribute('aria-expanded', 'false');
       } catch (err) { fail(err); b.disabled = false; }
     };
-    draw();
+    draw(); drawT();
   }
   $app.querySelectorAll('tr[data-id]').forEach(tr => {
     const id = tr.dataset.id;
