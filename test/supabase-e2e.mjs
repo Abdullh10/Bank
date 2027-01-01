@@ -2,7 +2,8 @@
 // ومحاكي بسيط لمكتبة supabase-js ينفّذ كل استدعاء بدور anon أو authenticated كما في Supabase (فتُختبر سياسات RLS والدوال المحمية فعليًا).
 // التشغيل: PGURL=postgres://postgres@localhost:54329/sbtest PG_MODULE=<مسار وحدة pg> node test/supabase-e2e.mjs <مجلد الإخراج>
 // (ومعها XLSX_MODULE=<مجلد فيه حزمة xlsx>، وKATEX_DIR=<مجلد dist لحزمة katex> إن لم تكن katex بجوار وحدة pg)
-// قبل التشغيل: قاعدة فارغة فيها مخطط auth مبسّط (auth.users و auth.uid()) والدوران anon و authenticated، ثم schema.sql ثم supabase/seed/*.sql.
+// تجهيز القاعدة: bash test/e2e-db.sh <رابط الخادم> <اسم القاعدة>، أو يدويًا: قاعدة فارغة فيها مخطط auth مبسّط (auth.users و auth.uid()) والدوران anon و authenticated، ثم schema.sql ثم supabase/seed/*.sql وsupabase/seed-tahsili/*.sql (دون بقية المقررات: الفحوص تتوقعها فارغة).
+// E2E_PORT منفذ خادم الاختبار (8766 افتراضيًا). تُعاد القاعدة من جديد قبل كل تشغيل.
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,7 +19,7 @@ const require = createRequire(execSync('npm root -g').toString().trim() + '/');
 const { chromium } = require('playwright');
 const pg = createRequire(process.env.PG_MODULE + '/')('pg');
 const pool = new pg.Pool({ connectionString: process.env.PGURL });
-const OUT = process.argv[2] || '.';
+const OUT = process.argv[2] || '.', PORT = Number(process.env.E2E_PORT || 8766);
 // دالة الحافة admin-users تُختبر بمنطقها الحقيقي مع بدائل محلية لعمليات Supabase Auth.
 const fnTmp = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'fn-')), 'admin-users.mjs');
 fs.copyFileSync(path.join(root, 'supabase/functions/admin-users/index.ts'), fnTmp);
@@ -110,7 +111,7 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(404, { 'content-type': 'text/html' }); res.end('<h1>404</h1>'); return;
   }
   res.writeHead(200, { 'content-type': MIME[path.extname(file)] || 'application/octet-stream' }); res.end(fs.readFileSync(file));
-}).listen(8766);
+}).listen(PORT);
 
 const FAKE_SDK = `
 const M = location.origin + '/mock';
@@ -131,6 +132,8 @@ export function createClient() {
 
 const browser = await chromium.launch();
 const results = [], errors = [];
+// موضع التوقف: الرسالة والمحدد المنتظر وسطر ملف الاختبار
+const why = e => [e.message.split('\n')[0], (e.message.match(/waiting for [^\n\u001b]*/) || [''])[0], (e.stack.match(/[\w-]+\.mjs:\d+/) || [''])[0]].filter(Boolean).join(' | ');
 const ok = (n, v, extra = '') => results.push(`${v ? 'PASS' : 'FAIL'} ${n} ${extra}`);
 const ctx = await browser.newContext({ viewport: { width: Number(process.env.E2E_WIDTH || 1280), height: 900 }, locale: 'ar', acceptDownloads: true, deviceScaleFactor: Number(process.env.SHOT_SCALE || 1), colorScheme: process.env.E2E_DARK ? 'dark' : 'light' });
 await ctx.route('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js', r => r.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(process.env.XLSX_MODULE + '/xlsx/dist/xlsx.full.min.js', 'utf8') }));
@@ -146,7 +149,7 @@ const p = await ctx.newPage();
 const navShown = nav => p.$$eval(`.nav a[data-nav="${nav}"]`, as => as.some(a => !a.hidden));
 p.on('pageerror', e => errors.push('pageerror: ' + e.message));
 p.on('console', m => { if (m.type() === 'error' && !/fonts|ERR_FAILED|404/.test(m.text())) errors.push('console: ' + m.text()); });
-const BASE = `http://${process.env.E2E_HOST || 'localhost'}:8766/Bank/public/`;
+const BASE = `http://${process.env.E2E_HOST || 'localhost'}:${PORT}/Bank/public/`;
 const Q2 = sel => p.locator('#mcq-list .q').nth(1).locator(sel);
 
 try {
@@ -171,14 +174,14 @@ await p.click('#p-out'); await p.waitForSelector('#l-user');
 
 // المعلم: يرى المحتوى والإجابات ولا يرى أدوات المراجعة
 await p.fill('#l-user', 'view'); await p.fill('#l-pass', 'x'); await p.click('button[type=submit]');
-// الصفحة الأولى: المقررات الأربعة، كيمياء 2-1 متاح والبقية قيد الإعداد (لا تُفتح لغير المالك)
-await p.waitForSelector('.course-card');
+// رئيسية المعلم «يومي»: مقرراته المسندة المتاحة فقط
+await p.waitForSelector('.th-courses');
 ok('viewer: header visible after login', await p.locator('.topbar').isVisible());
-const courseCards = await p.$$eval('.course-card', cs => cs.map(c => c.querySelector('h2').textContent + ':' + (c.classList.contains('preparing') ? 'p' : 'r') + ':' + (c.querySelector('[data-course]') ? 'open' : 'locked')));
-ok('courses: scoped teacher sees only the assigned ready course (2-1)', JSON.stringify(courseCards) === JSON.stringify(['كيمياء 2-1:r:open']), JSON.stringify(courseCards));
+const courseCards = await p.$$eval('.th-courses li', ls => ls.map(l => l.querySelector('b').textContent + ':' + (l.querySelector('[data-course]') ? 'open' : 'locked')));
+ok('courses: scoped teacher sees only the assigned ready course (2-1)', JSON.stringify(courseCards) === JSON.stringify(['كيمياء 2-1:open']), JSON.stringify(courseCards));
 ok('courses: header line shows chosen course', (await p.locator('#brand-sub').innerText()).includes('كيمياء 2-1 · الصف الثاني الثانوي · الفصل الدراسي الأول'));
 await p.screenshot({ path: `${OUT}/courses.png`, fullPage: true });
-await p.locator('.course-card [data-course="1"]').first().click();
+await p.locator('.th-courses [data-course="1"]').first().click();
 await p.waitForSelector('.kpi .value');
 ok('courses: card opens course home', (await p.evaluate(() => location.hash)) === '#/course');
 ok('term: textbook, not memo (home)', !/مذكر/.test(await p.locator('main').innerText()));
@@ -269,20 +272,24 @@ ok('export objectives CSV', fs.readFileSync(await dl2.path(), 'utf8').trim().spl
 await p.click('#logout'); await p.waitForSelector('#l-user');
 await p.fill('#l-user', 'owner'); await p.fill('#l-pass', 'x'); await p.click('button[type=submit]'); await p.waitForSelector('#logout');
 ok('admin: students nav visible', await navShown('students'));
-{ // القائمة الجانبية: مغلقة، تُفتح بزر الثلاث شرطات، والاختيار ينقل ويغلقها، وEsc يغلقها
+{ // على الحاسب القائمة ثابتة بجانب المحتوى؛ ودون 1024px منزلقة: مغلقة، تُفتح بزر الثلاث شرطات، والاختيار ينقل ويغلقها، وEsc يغلقها
   const back = await p.evaluate(() => location.hash);
+  ok('sidebar: fixed beside the content on desktop, no menu button', await p.locator('[data-nav="students"]').isVisible() && !(await p.locator('#menu-btn').isVisible()));
+  const desk = p.viewportSize(); await p.setViewportSize({ width: 820, height: 1180 });
+  await p.waitForSelector('#menu-btn', { state: 'visible' }); await p.waitForTimeout(300);
   ok('drawer: closed by default', !(await p.locator('[data-nav="students"]').isVisible()));
   await p.click('#menu-btn');
   await p.waitForSelector('.drawer.open [data-nav="students"]', { state: 'visible' });
   ok('drawer: opens from the menu button', await p.getAttribute('#menu-btn', 'aria-expanded') === 'true');
-  await p.click('.drawer.open [data-nav="impact"]');
-  await p.waitForFunction(() => location.hash === '#/impact' && !document.querySelector('.drawer.open'));
+  await p.click('.drawer.open [data-nav="students"]');
+  await p.waitForFunction(() => location.hash === '#/students' && !document.querySelector('.drawer.open'));
   ok('drawer: choosing a section navigates and closes', await p.getAttribute('#menu-btn', 'aria-expanded') === 'false');
   await p.click('#menu-btn'); await p.waitForSelector('.drawer.open');
-  ok('drawer: current section highlighted', await p.$eval('.drawer [data-nav="impact"]', a => a.classList.contains('active')));
+  ok('drawer: current section highlighted', await p.$eval('.drawer [data-nav="students"]', a => a.classList.contains('active')));
   await p.keyboard.press('Escape');
   await p.waitForFunction(() => !document.querySelector('.drawer.open'));
   ok('drawer: Esc closes', true);
+  await p.setViewportSize(desk);
   await p.evaluate(h => { location.hash = h; }, back || '#/');
 }
 // مالك المشروع: يفتح المقرر «قيد الإعداد» ليتابعه، والتبديل بين المقررات يغيّر البنك والترويسة
@@ -422,8 +429,9 @@ ok('owner: team accounts created with roles', teamRows.includes('principal1:prin
 await p.screenshot({ path: `${OUT}/team.png`, fullPage: true });
 await p.goto(BASE + '#/students'); await p.waitForSelector('#as-file');
 ok('owner: team accounts not listed as students', !(await p.locator('.as-table').count()) || !(await p.locator('.as-table').innerText()).includes('مدير المدرسة التجريبي'));
+await p.goto(BASE + '#/settings');
+ok('owner: new-term card on the settings page shows when the term started', await p.locator('#rank-term-info', { hasText: 'بدأ احتساب' }).waitFor({ timeout: 5000 }).then(() => true, () => false) && await p.locator('#rank-new-term').isVisible());
 await p.goto(BASE + '#/students'); await p.waitForSelector('#as-file');
-ok('owner: new-term card on the students page shows when the term started', await p.locator('#rank-term-info', { hasText: 'بدأ احتساب' }).waitFor({ timeout: 5000 }).then(() => true, () => false) && await p.locator('#rank-new-term').isVisible());
 // ملف Excel حقيقي بعناوين عربية
 const XL = createRequire(process.env.XLSX_MODULE + '/')('xlsx');
 const wb = XL.utils.book_new();
@@ -718,7 +726,7 @@ const m2 = await asRole(OWNER, 'select to_jsonb(public.staff_send_comm($1::jsonb
 ok('owner: message and task sent to one student', m1.data?.n === 1 && m2.data?.n === 1, JSON.stringify([m1.error, m2.error]));
 await p.goto(BASE + '#/'); await p.waitForSelector('#st-task:not([hidden])');
 ok('student: home shows the current task card', (await p.locator('#st-task').innerText()).includes('مهمة الدرس'));
-await p.click('#menu-btn'); await p.locator('.drawer.open [data-nav="inbox"]').click(); await p.waitForSelector('.in-item');
+await p.locator('.nav [data-nav="inbox"]').click(); await p.waitForSelector('.in-item');
 ok('student: inbox lists the message and the task, title escaped (no HTML injected)', (await p.locator('.in-item').count()) === 2 && (await p.locator('.in-item b >> text=<b>الآن</b>').count()) === 1);
 ok('student: task shows lesson, required count and progress bar', (await p.locator('.is-task').innerText()).includes('10 سؤالًا') && (await p.locator('.is-task').innerText()).includes('مكافأة 25 نقطة') && (await p.locator('.is-task .bar').count()) === 1);
 await p.click('[data-reply^="2:"]'); await p.waitForSelector('.in-reply .badge.warn');
@@ -826,7 +834,8 @@ const otherStu = (await asRole('22222222-2222-2222-2222-222222222222', "select t
 ok('teacher cannot message a student outside his assignment', !!otherStu.error);
 await p.screenshot({ path: `${OUT}/teacher-comms.png`, fullPage: true });
 await pool.query('delete from public.comms');
-ok('teacher: «رصيد الدرجات» in the menu', await navShown('grades'));
+await p.goto(BASE + '#/progress');
+ok('teacher: «رصيد الدرجات» is a tab of the students section', await p.locator('.subtabs a[href="#/grades"]').waitFor({ timeout: 8000 }).then(() => true, () => false));
 await p.goto(BASE + '#/grades'); await p.waitForSelector('tr[data-id]');
 ok('teacher: grade balance lists the assigned student with 1 pending', (await p.locator('tr[data-id]').first().innerText()).includes('طالب ثان تجريبي') && (await p.locator('.hero .badge.warn').innerText()).includes('1 درجة'));
 await p.screenshot({ path: `${OUT}/teacher-grades.png`, fullPage: true });
@@ -862,7 +871,7 @@ await p.click('#logout'); await p.waitForSelector('#l-user');
 await p.fill('#l-user', 'principal1'); await p.fill('#l-pass', 'x'); await p.click('button[type=submit]'); await p.waitForSelector('#logout');
 const navOf = async () => p.$$eval('.nav a', as => as.filter(a => !a.hidden).map(a => a.dataset.nav));
 ok('principal: role label', (await p.locator('#userbox').innerText()).includes('مدير المدرسة'));
-ok('principal: nav = home, chapters, bank, dashboard, impact', JSON.stringify(await navOf()) === JSON.stringify(['home', 'chapters', 'bank', 'reports', 'impact']), JSON.stringify(await navOf()));
+ok('principal: nav = home, course, bank, dashboard, impact', JSON.stringify(await navOf()) === JSON.stringify(['home', 'course', 'bank', 'reports', 'impact']), JSON.stringify(await navOf()));
 await p.goto(BASE + '#/reports'); await p.waitForSelector('.d-cols');
 ok('principal: dashboard with weekly + section charts, no revisions/notes', (await p.locator('.d-col').count()) === 8 && (await p.locator('.d-bars').count()) >= 4 && !(await p.locator('#revs').count()));
 await p.screenshot({ path: `${OUT}/dashboard-principal.png`, fullPage: true });
@@ -877,7 +886,7 @@ ok('principal: questions readable, no review tools', (await p.locator('.review-p
 // المشرف التربوي: اطلاع + منشئ الاختبارات + لوحة المؤشرات، دون تعديل
 await p.click('#logout'); await p.waitForSelector('#l-user');
 await p.fill('#l-user', 'super1'); await p.fill('#l-pass', 'x'); await p.click('button[type=submit]'); await p.waitForSelector('#logout');
-ok('supervisor: nav includes exam builder + dashboard + impact, no progress/notes/accounts', JSON.stringify(await navOf()) === JSON.stringify(['home', 'chapters', 'bank', 'exam', 'reports', 'impact']), JSON.stringify(await navOf()));
+ok('supervisor: nav includes exam builder + dashboard + impact, no progress/notes/accounts', JSON.stringify(await navOf()) === JSON.stringify(['home', 'course', 'bank', 'exam', 'reports', 'impact']), JSON.stringify(await navOf()));
 await p.goto(BASE + '#/exam'); await p.waitForSelector('#x-build', { timeout: 20000 });
 await p.click('#x-build'); await p.waitForSelector('.set-key .answer-grid.key');
 ok('supervisor: exam built with its answer key', /[أبج]/.test(await p.locator('.set-key .answer-grid.key').first().innerText()));
@@ -949,13 +958,12 @@ ok('supervisor: answers visible, no edit/review tools', (await p.locator('#mcq-l
   await pool.query(`delete from public.practice_sessions where settings @> '{"e2e":"elite"}'`);
   await pool.query(`delete from auth.users where email = 'elite1@chem21.local'`);
 }
-
-// ---------- تعدد المواد (test/subjects-e2e-steps.mjs) ----------
-await subjectsSteps({ p, ok, pool, asRole, BASE, OUT });
-// ---------- تعدد المواد — المرحلة 4 (test/subjects-p4-e2e-steps.mjs) ----------
-await subjectsP4Steps({ p, ok, pool, asRole, BASE, OUT });
-
-} catch (e) { results.push('FAIL exception: ' + e.message.split('\n')[0]); await p.screenshot({ path: `${OUT}/supa-fail.png` }); }
+} catch (e) { results.push('FAIL exception: ' + why(e)); await p.screenshot({ path: `${OUT}/supa-fail.png` }); }
+// تعدد المواد: كل ملف خطوات مستقل، فلا يمنعه توقف ما قبله
+for (const [name, steps] of [['subjects', subjectsSteps], ['subjects-p4', subjectsP4Steps]]) {
+  try { await steps({ p, ok, pool, asRole, BASE, OUT }); }
+  catch (e) { results.push(`FAIL exception (${name}): ${why(e)}`); await p.screenshot({ path: `${OUT}/${name}-fail.png` }); }
+}
 console.log(results.join('\n'));
 console.log(errors.length ? 'ERRORS:\n' + errors.join('\n') : 'no console errors');
 await browser.close(); server.close(); await pool.end();

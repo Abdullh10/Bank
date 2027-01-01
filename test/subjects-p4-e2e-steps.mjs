@@ -194,7 +194,7 @@ export async function subjectsP4Steps({ p, ok, pool, asRole, BASE, OUT }) {
   await shots4('student-survey-physics', async () => { await go('#/inbox'); await p.waitForSelector('[data-survey]'); await p.click('[data-survey]'); await p.click('#sv-go'); await p.waitForSelector('.sv-item'); });
   // جلسة تدريب في الفيزياء (تغذي لوحة المقارنة)
   await go('#/'); await p.waitForSelector('.st-subj.on[data-st-subj="phys"]');
-  await p.locator('details.st-ch summary').first().click(); await p.locator('[data-lesson]').first().check();
+  await p.locator('details.st-ch').first().evaluate(d => { d.open = true; }); await p.locator('[data-lesson]').first().check();
   await p.selectOption('#s-count', '5'); await p.click('#s-start'); await p.waitForSelector('.st-opt');
   await p.waitForTimeout(3200); await p.locator('.st-opt').first().click(); await p.waitForSelector('.st-fb');
   ok('student tabs: a practice session in physics uses physics questions', (await pool.query(`select count(*)::int n from public.practice_answers a join public.practice_sessions s on s.id = a.session_id where s.user_id = $1 and a.question_id between 990001 and 990003`, [ST])).rows[0].n === 1);
