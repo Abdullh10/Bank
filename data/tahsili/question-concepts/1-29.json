@@ -97,6 +97,27 @@
    ]
   },
   {
+   "topic": 1,
+   "number": 14,
+   "concepts": [
+    "bio.division.cycle"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 15,
+   "concepts": [
+    "bio.division.cycle"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 16,
+   "concepts": [
+    "bio.division.cycle"
+   ]
+  },
+  {
    "topic": 2,
    "number": 1,
    "concepts": [
@@ -233,6 +254,41 @@
   {
    "topic": 2,
    "number": 20,
+   "concepts": [
+    "bio.division.mitosis"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 21,
+   "concepts": [
+    "bio.division.mitosis"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 22,
+   "concepts": [
+    "bio.division.mitosis"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 23,
+   "concepts": [
+    "bio.division.mitosis"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 24,
+   "concepts": [
+    "bio.division.mitosis"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 25,
    "concepts": [
     "bio.division.mitosis"
    ]
