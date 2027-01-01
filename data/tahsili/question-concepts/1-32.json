@@ -1,0 +1,333 @@
+{
+ "meta": {
+  "subject": 1,
+  "unit": 32,
+  "note": "ربط أسئلة الوحدة 32 بالمفاهيم. السؤال يُعرَّف بـ (topic, number) = موضوعه وترتيبه داخل موضوعه. أول مفهوم هو الأساسي."
+ },
+ "items": [
+  {
+   "topic": 1,
+   "number": 1,
+   "concepts": [
+    "bio.dna.structure"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 2,
+   "concepts": [
+    "bio.dna.structure"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 3,
+   "concepts": [
+    "bio.dna.structure"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 4,
+   "concepts": [
+    "bio.dna.structure"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 5,
+   "concepts": [
+    "bio.dna.structure"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 6,
+   "concepts": [
+    "bio.dna.structure"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 7,
+   "concepts": [
+    "bio.dna.structure"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 8,
+   "concepts": [
+    "bio.dna.structure"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 9,
+   "concepts": [
+    "bio.dna.structure"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 10,
+   "concepts": [
+    "bio.dna.structure"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 11,
+   "concepts": [
+    "bio.dna.structure"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 12,
+   "concepts": [
+    "bio.dna.structure"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 13,
+   "concepts": [
+    "bio.dna.structure"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 14,
+   "concepts": [
+    "bio.dna.structure"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 1,
+   "concepts": [
+    "bio.dna.replication"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 2,
+   "concepts": [
+    "bio.dna.replication"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 3,
+   "concepts": [
+    "bio.dna.replication"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 4,
+   "concepts": [
+    "bio.dna.replication"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 5,
+   "concepts": [
+    "bio.dna.replication"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 6,
+   "concepts": [
+    "bio.dna.replication"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 7,
+   "concepts": [
+    "bio.dna.replication",
+    "bio.dna.protein"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 8,
+   "concepts": [
+    "bio.dna.replication"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 1,
+   "concepts": [
+    "bio.dna.protein"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 2,
+   "concepts": [
+    "bio.dna.protein"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 3,
+   "concepts": [
+    "bio.dna.protein"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 4,
+   "concepts": [
+    "bio.dna.protein"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 5,
+   "concepts": [
+    "bio.dna.protein"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 6,
+   "concepts": [
+    "bio.dna.protein"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 7,
+   "concepts": [
+    "bio.dna.protein"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 8,
+   "concepts": [
+    "bio.dna.protein"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 9,
+   "concepts": [
+    "bio.dna.protein"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 10,
+   "concepts": [
+    "bio.dna.protein"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 11,
+   "concepts": [
+    "bio.dna.protein"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 12,
+   "concepts": [
+    "bio.dna.protein"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 13,
+   "concepts": [
+    "bio.dna.protein"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 1,
+   "concepts": [
+    "bio.dna.mutation"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 2,
+   "concepts": [
+    "bio.dna.mutation"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 3,
+   "concepts": [
+    "bio.dna.mutation"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 4,
+   "concepts": [
+    "bio.dna.mutation"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 5,
+   "concepts": [
+    "bio.dna.mutation"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 6,
+   "concepts": [
+    "bio.dna.mutation"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 7,
+   "concepts": [
+    "bio.dna.mutation"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 8,
+   "concepts": [
+    "bio.dna.mutation"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 9,
+   "concepts": [
+    "bio.dna.mutation"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 10,
+   "concepts": [
+    "bio.dna.mutation"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 11,
+   "concepts": [
+    "bio.dna.mutation",
+    "bio.dna.protein"
+   ]
+  }
+ ]
+}
