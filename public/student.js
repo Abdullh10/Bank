@@ -80,6 +80,10 @@ async function subjectTabs(ctx, onPick) {
 
 let session = null; // { id, questions, idx, answers: {qid: result}, order: {qid: [origIdx...]}, timeLimit, startedAt, timer, summary }
 
+// ترتيب صف الوحدة من بداية عنوانها «الصف · الموضوع»
+const GRADE_ORDER = ['أول ثانوي', 'ثاني ثانوي', 'ثالث ثانوي'];
+const gradeRank = t => { const r = GRADE_ORDER.indexOf(String(t).split(' · ')[0]); return r < 0 ? GRADE_ORDER.length : r; };
+
 export function pageStudentConfirm(ctx) {
   const { state, esc, $app, api, fail, toast } = ctx;
   $app.innerHTML = `<div class="login-wrap"><div class="login-card">
@@ -120,6 +124,8 @@ export async function pageStudentHome(ctx, kind = 'course') {
   if (session && !session.summary) return renderQuestion(ctx); // جلسة جارية
   const catalog = (await api('/student/catalog')).filter(c => (c.kind || 'course') === kind && (kind !== 'course' || inSubject(ctx, c.courseId))
     && (kind !== 'tahsili' || TAHSILI_OPEN.includes(c.number)));
+  // التحصيلي: رقم الوحدة ثابت، فقد تُضاف وحدة لصف سابق برقم أكبر؛ تُعرض الوحدات حسب الصف ثم الرقم
+  if (kind === 'tahsili') for (const c of catalog) c.lessons = c.lessons.map((l, i) => [gradeRank(l.title), i, l]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
   const tabs = program ? '' : await subjectTabs(ctx, () => pageStudentHome(ctx, kind).catch(fail));
   if (!catalog.length && program) {
     $app.innerHTML = `<section class="hero banner"><div class="hero-ic">${icon('exam', 64)}<div>
