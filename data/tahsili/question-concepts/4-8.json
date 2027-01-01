@@ -277,6 +277,20 @@
    ]
   },
   {
+   "topic": 5,
+   "number": 14,
+   "concepts": [
+    "math.circle.inscribed"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 15,
+   "concepts": [
+    "math.circle.inscribed"
+   ]
+  },
+  {
    "topic": 6,
    "number": 1,
    "concepts": [
@@ -400,6 +414,13 @@
    ]
   },
   {
+   "topic": 9,
+   "number": 5,
+   "concepts": [
+    "math.circle.segments"
+   ]
+  },
+  {
    "topic": 10,
    "number": 1,
    "concepts": [
@@ -467,6 +488,13 @@
   {
    "topic": 10,
    "number": 10,
+   "concepts": [
+    "math.circle.equation"
+   ]
+  },
+  {
+   "topic": 10,
+   "number": 11,
    "concepts": [
     "math.circle.equation"
    ]

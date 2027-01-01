@@ -85,6 +85,20 @@
    ]
   },
   {
+   "topic": 1,
+   "number": 12,
+   "concepts": [
+    "math.polar.plane"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 13,
+   "concepts": [
+    "math.polar.plane"
+   ]
+  },
+  {
    "topic": 2,
    "number": 1,
    "concepts": [
@@ -123,6 +137,13 @@
   {
    "topic": 2,
    "number": 6,
+   "concepts": [
+    "math.polar.plane"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 7,
    "concepts": [
     "math.polar.plane"
    ]
@@ -236,6 +257,13 @@
   {
    "topic": 5,
    "number": 5,
+   "concepts": [
+    "math.polar.equations"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 6,
    "concepts": [
     "math.polar.equations"
    ]

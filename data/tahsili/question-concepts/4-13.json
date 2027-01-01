@@ -97,6 +97,13 @@
    ]
   },
   {
+   "topic": 2,
+   "number": 11,
+   "concepts": [
+    "math.cx.imaginary"
+   ]
+  },
+  {
    "topic": 3,
    "number": 1,
    "concepts": [
@@ -240,6 +247,27 @@
    ]
   },
   {
+   "topic": 3,
+   "number": 21,
+   "concepts": [
+    "math.cx.operations"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 22,
+   "concepts": [
+    "math.cx.operations"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 23,
+   "concepts": [
+    "math.cx.operations"
+   ]
+  },
+  {
    "topic": 4,
    "number": 1,
    "concepts": [
@@ -296,6 +324,13 @@
    ]
   },
   {
+   "topic": 4,
+   "number": 9,
+   "concepts": [
+    "math.cx.discriminant"
+   ]
+  },
+  {
    "topic": 5,
    "number": 1,
    "concepts": [
@@ -350,6 +385,13 @@
   {
    "topic": 5,
    "number": 8,
+   "concepts": [
+    "math.cx.solve-quad"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 9,
    "concepts": [
     "math.cx.solve-quad"
    ]

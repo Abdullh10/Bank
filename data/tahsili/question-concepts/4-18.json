@@ -223,6 +223,13 @@
    ]
   },
   {
+   "topic": 2,
+   "number": 22,
+   "concepts": [
+    "math.seq.arithmetic"
+   ]
+  },
+  {
    "topic": 3,
    "number": 1,
    "concepts": [
@@ -330,6 +337,13 @@
    ]
   },
   {
+   "topic": 3,
+   "number": 16,
+   "concepts": [
+    "math.seq.arith-series"
+   ]
+  },
+  {
    "topic": 4,
    "number": 1,
    "concepts": [
@@ -505,6 +519,20 @@
   {
    "topic": 6,
    "number": 9,
+   "concepts": [
+    "math.seq.geometric"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 10,
+   "concepts": [
+    "math.seq.geometric"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 11,
    "concepts": [
     "math.seq.geometric"
    ]

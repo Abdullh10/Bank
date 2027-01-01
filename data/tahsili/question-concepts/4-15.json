@@ -146,6 +146,27 @@
    ]
   },
   {
+   "topic": 2,
+   "number": 16,
+   "concepts": [
+    "math.func.composition"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 17,
+   "concepts": [
+    "math.func.composition"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 18,
+   "concepts": [
+    "math.func.composition"
+   ]
+  },
+  {
    "topic": 3,
    "number": 1,
    "concepts": [
@@ -318,6 +339,27 @@
   {
    "topic": 3,
    "number": 25,
+   "concepts": [
+    "math.func.inverse"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 26,
+   "concepts": [
+    "math.func.inverse"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 27,
+   "concepts": [
+    "math.func.inverse"
+   ]
+  },
+  {
+   "topic": 3,
+   "number": 28,
    "concepts": [
     "math.func.inverse"
    ]

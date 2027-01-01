@@ -154,6 +154,20 @@
    ]
   },
   {
+   "topic": 2,
+   "number": 13,
+   "concepts": [
+    "math.line.equations"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 14,
+   "concepts": [
+    "math.line.equations"
+   ]
+  },
+  {
    "topic": 3,
    "number": 1,
    "concepts": [
@@ -252,6 +266,13 @@
    ]
   },
   {
+   "topic": 3,
+   "number": 15,
+   "concepts": [
+    "math.line.parallel-perp"
+   ]
+  },
+  {
    "topic": 4,
    "number": 1,
    "concepts": [
@@ -296,6 +317,13 @@
   {
    "topic": 4,
    "number": 7,
+   "concepts": [
+    "math.line.horizontal-vertical"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 8,
    "concepts": [
     "math.line.horizontal-vertical"
    ]
@@ -369,6 +397,13 @@
    "number": 10,
    "concepts": [
     "math.line.distance-lines"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 11,
+   "concepts": [
+    "math.line.distance-midpoint"
    ]
   }
  ]

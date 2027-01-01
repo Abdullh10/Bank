@@ -20,6 +20,13 @@
    ]
   },
   {
+   "topic": 1,
+   "number": 3,
+   "concepts": [
+    "math.vec.intro"
+   ]
+  },
+  {
    "topic": 2,
    "number": 1,
    "concepts": [
@@ -124,6 +131,13 @@
   {
    "topic": 4,
    "number": 5,
+   "concepts": [
+    "math.vec.resultant"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 6,
    "concepts": [
     "math.vec.resultant"
    ]
@@ -450,6 +464,13 @@
    ]
   },
   {
+   "topic": 11,
+   "number": 4,
+   "concepts": [
+    "math.vec.space"
+   ]
+  },
+  {
    "topic": 12,
    "number": 1,
    "concepts": [
@@ -459,6 +480,13 @@
   {
    "topic": 12,
    "number": 2,
+   "concepts": [
+    "math.vec.space"
+   ]
+  },
+  {
+   "topic": 12,
+   "number": 3,
    "concepts": [
     "math.vec.space"
    ]
@@ -501,6 +529,13 @@
   {
    "topic": 14,
    "number": 4,
+   "concepts": [
+    "math.vec.coordinate"
+   ]
+  },
+  {
+   "topic": 14,
+   "number": 5,
    "concepts": [
     "math.vec.coordinate"
    ]

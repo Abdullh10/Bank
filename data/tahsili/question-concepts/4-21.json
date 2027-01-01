@@ -55,6 +55,13 @@
    ]
   },
   {
+   "topic": 1,
+   "number": 8,
+   "concepts": [
+    "math.trig.angles"
+   ]
+  },
+  {
    "topic": 2,
    "number": 1,
    "concepts": [
@@ -240,6 +247,13 @@
    ]
   },
   {
+   "topic": 3,
+   "number": 23,
+   "concepts": [
+    "math.trig.right"
+   ]
+  },
+  {
    "topic": 4,
    "number": 1,
    "concepts": [
@@ -291,6 +305,13 @@
   {
    "topic": 5,
    "number": 3,
+   "concepts": [
+    "math.trig.any-angle"
+   ]
+  },
+  {
+   "topic": 5,
+   "number": 4,
    "concepts": [
     "math.trig.any-angle"
    ]
@@ -508,6 +529,13 @@
    ]
   },
   {
+   "topic": 8,
+   "number": 11,
+   "concepts": [
+    "math.trig.inverse"
+   ]
+  },
+  {
    "topic": 9,
    "number": 1,
    "concepts": [
@@ -606,6 +634,13 @@
    ]
   },
   {
+   "topic": 9,
+   "number": 15,
+   "concepts": [
+    "math.trig.any-angle"
+   ]
+  },
+  {
    "topic": 10,
    "number": 1,
    "concepts": [
@@ -655,6 +690,13 @@
    ]
   },
   {
+   "topic": 10,
+   "number": 8,
+   "concepts": [
+    "math.trig.law-sines"
+   ]
+  },
+  {
    "topic": 11,
    "number": 1,
    "concepts": [
@@ -734,6 +776,13 @@
   {
    "topic": 13,
    "number": 6,
+   "concepts": [
+    "math.trig.graphs"
+   ]
+  },
+  {
+   "topic": 13,
+   "number": 7,
    "concepts": [
     "math.trig.graphs"
    ]

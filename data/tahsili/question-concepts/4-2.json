@@ -204,6 +204,27 @@
    ]
   },
   {
+   "topic": 4,
+   "number": 17,
+   "concepts": [
+    "math.geo.angle-pairs"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 18,
+   "concepts": [
+    "math.geo.angle-pairs"
+   ]
+  },
+  {
+   "topic": 4,
+   "number": 19,
+   "concepts": [
+    "math.geo.angle-pairs"
+   ]
+  },
+  {
    "topic": 5,
    "number": 1,
    "concepts": [
@@ -384,6 +405,34 @@
    "number": 23,
    "concepts": [
     "math.geo.parallel-angles"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 24,
+   "concepts": [
+    "math.geo.parallel-angles"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 25,
+   "concepts": [
+    "math.geo.transversal-angles"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 26,
+   "concepts": [
+    "math.geo.parallel-angles"
+   ]
+  },
+  {
+   "topic": 6,
+   "number": 27,
+   "concepts": [
+    "math.geo.transversal-angles"
    ]
   }
  ]
