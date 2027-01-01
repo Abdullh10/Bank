@@ -3,6 +3,7 @@
 // الرسوم من HTML وCSS فقط: سلسلة واحدة بلون المنصة، وقيمة مكتوبة على كل عمود، وتلميح عند المرور أو التركيز.
 import { icon, line } from './icons.js';
 import { hijri } from './dates.js';
+import { scopeNote } from './courses.js';
 
 const pct = (a, b) => (b ? Math.round((100 * (a || 0)) / b) : 0);
 const num = n => Number(n || 0).toLocaleString('ar-SA-u-nu-latn');
@@ -77,6 +78,7 @@ export async function pageDashboard(ctx) {
     <div class="hero"><div class="hero-ic">${icon('reports', 52)}<div><h1>لوحة المؤشرات</h1>
       <p class="muted">أرقام مجمّعة تُحسب لحظيًا من قاعدة البيانات${can('progress') ? '' : '، دون أسماء الطلاب'}. آخر تحديث: ${esc(new Date(d.generatedAt).toLocaleString('ar-SA-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short' }))}</p></div></div>
       <div class="actions no-print"><button type="button" id="d-refresh">${line('clock', 17)}تحديث</button><button type="button" id="d-print">${line('print', 17)}طباعة</button></div></div>
+    ${scopeNote(ctx.state?.course, esc)}
 
     <h2 class="d-h">${icon('bank', 30)}بنك الأسئلة</h2>
     <div class="grid kpi">
@@ -133,7 +135,7 @@ export async function pageDashboard(ctx) {
             tip: r => `${r.l}: ${num(r.correct)} صحيحة من ${num(r.answers)}` })}</section>
     </div>` : '<div class="empty">لا توجد حسابات طلاب بعد.</div>'}
     ${can('progress') && (hasPractice || st.n) ? `<h2 class="d-h">${icon('trophy', 30)}المتميزون</h2>
-    <p class="small muted d-note">أفضل 3 طلاب في كل شعبة بنقاط التدريب في الفصل الدراسي الحالي، بالترتيب نفسه الذي يراه الطلاب في قائمة التميّز
+    <p class="small muted d-note">أفضل 3 طلاب في كل شعبة بنقاط التدريب في الفصل الدراسي الحالي${scopeNote(ctx.state?.course, esc) ? '' : '، بالترتيب نفسه الذي يراه الطلاب في قائمة التميّز'}
       (يدخل الترتيب من أجاب 30 إجابة محتسبة في 3 أيام فأكثر). وطلاب «النخبة»: من حلّ 80% من أسئلة المقرر المعتمدة.</p>
     <div id="honors" class="grid cards d-grid"><div class="card">جارٍ التحميل…</div></div>` : ''}
 

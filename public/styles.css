@@ -1067,6 +1067,9 @@ fieldset.field legend { font-weight: 600; margin-bottom: .4rem; color: var(--ink
 .tm-chk input { flex: none; }
 .tm-courses { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; }
 .tm-courses legend { width: auto; }
+.tm-tah { flex-basis: 100%; display: grid; gap: .5rem; padding: .7rem .9rem; border-inline-start: 3px solid var(--brand); background: var(--surface-2, rgba(127,127,127,.06)); border-radius: .5rem; }
+.tm-tah[hidden] { display: none; }
+.tm-tah p { margin: 0; }
 .as-filters { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin-bottom: .5rem; }
 .as-filters select, .as-filters input { width: auto; min-width: 8rem; }
 .tm-pick { max-height: 18rem; overflow: auto; display: grid; gap: .05rem; }
@@ -1830,7 +1833,7 @@ dl.review dd { margin: 0; display: flex; align-items: center; gap: .4rem; flex-w
 @media print { .ctx { display: none !important; }
   .cover { background: none; border: 1px solid #999; min-height: 0 !important; } .cover .s-art { display: none; }
   .cover h1, .cover h2, .cover b, .cover p, .cover span { color: #000; } }
-.tm-subj { margin: .5rem 0 .1rem; font-size: .82rem; color: var(--ink-2); font-weight: 600; }
+.tm-subj { flex-basis: 100%; margin: .5rem 0 .1rem; font-size: .82rem; color: var(--ink-2); font-weight: 600; }
 .tm-subj:first-of-type { margin-top: 0; }
 
 /* =====================================================================

@@ -2,6 +2,7 @@
 // الأرقام من دالة واحدة في قاعدة البيانات (staff_home_summary، supabase/staff-home-2026-12-05.sql).
 // إن لم تُطبَّق الدالة بعد، تُحسب الأرقام نفسها من الاستعلامات الخمسة الأصلية (المرحلة 1).
 // تُجلب بعد رسم الصفحة فلا تؤخرها، وتُحفظ دقيقة لكل مقرر، وتُمسح عند الخروج. المصدر المتعذر تُخفى بطاقته.
+import { tahsiliScope, tahsiliNames } from './courses.js';
 import { line } from './icons.js';
 
 const num = n => Number(n || 0).toLocaleString('ar-SA-u-nu-latn');
@@ -96,7 +97,7 @@ export function pageTeacherHome(ctx) {
     <section class="th-sec" id="th-students" hidden><h2 class="sec-h">طلابي${cur ? ` <span class="muted small">في ${esc(cur.code || cur.title || '')}</span>` : ''}</h2><div></div></section>
     <section class="th-sec" aria-labelledby="th-courses-h"><h2 class="sec-h" id="th-courses-h">${ready.length === 1 ? 'مقرري' : 'مقرراتي'}</h2>
       ${ready.length ? `<ul class="th-courses">${ready.map(c => `<li class="${cur?.id === c.id ? 'current' : ''}">
-        <div><b>${esc(c.kind === 'tahsili' ? c.title : c.code)}</b><span class="small muted">${c.kind === 'tahsili' ? 'التحصيلي' : `الصف ${esc(c.grade)} · الفصل الدراسي ${esc(c.term)}`}</span></div>
+        <div><b>${esc(c.kind === 'tahsili' ? c.title : c.code)}</b><span class="small muted">${c.kind === 'tahsili' ? esc(tahsiliNames(tahsiliScope())) : `الصف ${esc(c.grade)} · الفصل الدراسي ${esc(c.term)}`}</span></div>
         <span class="small muted th-cnum">${num(c.students)} طالبًا · ${num(c.questions)} سؤالًا</span>
         ${cur?.id === c.id ? '<span class="badge brand">الحالي</span>' : ''}
         <button type="button" class="${cur?.id === c.id ? 'primary' : ''}" data-course="${c.id}">${cur?.id === c.id ? 'فتح المقرر' : 'الانتقال إليه'}</button></li>`).join('')}</ul>`

@@ -3,6 +3,7 @@
 // الإتقان لا يُحسب هنا: تحسبه قاعدة البيانات من أداء الطالب (docs/tahsili-foundation-plan.md)، وإكمال الدرس لا يعني الإتقان.
 // الصيغ والأرقام بوحداتها مكتوبة في المحتوى داخل ‎$…$‎ فيرسمها math.js من اليسار لليمين.
 
+import { tahsiliScope, tahsiliNames } from './courses.js';
 import { stemHtml } from './bidi.js';
 import { qImages } from './media.js';
 import { icon, line } from './icons.js';
@@ -31,6 +32,10 @@ const SUBJECTS = {
 const SUBJ_KEY = 'itqan.foundation.subject';
 let SK = (() => { try { return SUBJECTS[sessionStorage.getItem(SUBJ_KEY)] ? sessionStorage.getItem(SUBJ_KEY) : 'chem'; } catch { return 'chem'; } })();
 const S = () => SUBJECTS[SK];
+// المعلم الذي أُسندت له مواد محددة من التحصيلي: لا يظهر له غيرها (والمنع نفسه في قاعدة البيانات)
+const allowedSubj = k => !tahsiliScope() || tahsiliScope().includes(SUBJECTS[k].num);
+const myKeys = () => Object.keys(SUBJECTS).filter(allowedSubj);
+const mySubjects = () => Object.entries(SUBJECTS).filter(([k]) => allowedSubj(k));
 const useSubject = k => { if (!SUBJECTS[k]) return; SK = k; try { sessionStorage.setItem(SUBJ_KEY, k); } catch { /* تخزين غير متاح */ } };
 const subjectOfBook = k => Object.keys(SUBJECTS).find(s => k in SUBJECTS[s].books);
 const subjectOfConcept = id => (SUBJECTS[String(id).split('.')[0]] ? String(id).split('.')[0] : 'chem');
@@ -39,7 +44,7 @@ export const subjectHref = k => `#/foundation/subject/${k}`;
 // آخر درس عرضه المعلم والدروس التي عرضها: على هذا الجهاز فقط (تفضيل واجهة، لا بيانات طلاب)
 const SHOWN_KEY = 'itqan.fd.shown';
 const readShown = () => { try { return JSON.parse(localStorage.getItem(SHOWN_KEY)) || {}; } catch { return {}; } };
-export const lastShown = () => Object.entries(readShown()).map(([id, v]) => ({ id, ...v })).sort((a, b) => b.at - a.at)[0] || null;
+export const lastShown = () => Object.entries(readShown()).map(([id, v]) => ({ id, ...v })).filter(x => allowedSubj(subjectOfConcept(x.id))).sort((a, b) => b.at - a.at)[0] || null;
 const markShown = (id, title) => { const all = readShown(); all[id] = { title, at: Date.now() };
   try { localStorage.setItem(SHOWN_KEY, JSON.stringify(Object.fromEntries(Object.entries(all).sort((a, b) => b[1].at - a[1].at).slice(0, 300)))); } catch { /* تخزين غير متاح */ } };
 // ترتيب ثابت للبدائل عند المعلم: الترتيب نفسه على الآيباد وعلى شاشة العرض (حروف البدائل لا تتغير بين التحضير والحصة)
@@ -113,6 +118,12 @@ export async function foundationEntry(ctx, box) {
 export async function pageFoundation(ctx, arg, sub, extra) {
   if (ctx.teacher) teacherDefault(ctx.state);
   if (arg !== null && sub !== 'present' && arg !== 'qs') presentOff();
+  if (ctx.teacher && tahsiliScope()) {
+    const want = ['class', 'bank', 'subject'].includes(arg) ? sub : arg === 'book' ? subjectOfBook(decodeURIComponent(sub || ''))
+      : arg === 'qs' ? decodeURIComponent(sub || '').split('~')[0] : arg ? subjectOfConcept(decodeURIComponent(arg)) : null;
+    if (SUBJECTS[want] && !allowedSubj(want)) return notMine(ctx, want);
+    if (!allowedSubj(SK)) useSubject(myKeys()[0]);
+  }
   if (arg === 'class') { if (SUBJECTS[sub]) useSubject(sub); return classPage(ctx); }
   // أسئلة التجميعات للعرض: اختيار الوحدة، ثم العرض (qs/<المادة>~u<الوحدة> أو qs/<المادة>~c~<المفهوم>)
   if (arg === 'bank') { if (SUBJECTS[sub]) useSubject(sub); return bankPage(ctx); }
@@ -123,6 +134,12 @@ export async function pageFoundation(ctx, arg, sub, extra) {
   if (arg) { useSubject(subjectOfConcept(decodeURIComponent(arg))); return lessonPage(ctx, arg, sub === 'present', extra); }
   presentOff();
   return mapPage(ctx, null);
+}
+// رابط قديم أو محفوظ لمادة غير مسندة
+function notMine({ esc, $app }, k) {
+  presentOff();
+  $app.innerHTML = `<div class="empty"><h2>${esc(SUBJECTS[k].title)} غير مسندة لك في التحصيلي</h2><p>المسند لك: ${esc(tahsiliNames(tahsiliScope()))}. لتغيير الإسناد تواصل مع مالك المشروع.</p>
+    <a class="btn primary" href="${subjectHref(myKeys()[0])}">افتح ${esc(SUBJECTS[myKeys()[0]].title)}</a></div>`;
 }
 // المعلم: تُفتح مادة تخصصه أول مرة (من مقرراته غير التحصيلي)، ويبقى له التنقل بين المواد. تفضيل واجهة فقط لا صلاحية
 let defaulted = false;
@@ -240,7 +257,7 @@ async function mapPage(ctx, bookId) {
 
   if (!bookId) {
     // ---------- المواد: تظهر للفريق كل مادة لها مفاهيم، وللطالب كل مادة فيها درس منشور ----------
-    const shown = (await Promise.all(Object.entries(SUBJECTS).map(async ([k, x]) => {
+    const shown = (await Promise.all(mySubjects().map(async ([k, x]) => {
       if (k === SK) return k;
       const mm = await api(`/foundation/map?subject=${x.num}`).catch(() => null);
       return mm && (mm.preview && !mm.teacher ? mm.concepts.length : mm.concepts.some(c => c.lesson)) ? k : null;
@@ -437,7 +454,7 @@ async function classPage(ctx) {
     const v = Object.values(x.states);
     return { x, s3: v.filter(st => st === 'mastered').length, s2: v.filter(st => st === 'review').length, s1: v.filter(st => st === 'learning').length, done: x.done.length };
   });
-  const nav = `<nav class="fd-switch fd-subj" aria-label="المادة">${Object.entries(SUBJECTS).map(([k, x]) => `<a href="#/foundation/class/${k}" class="${k === SK ? 'on' : ''}" ${k === SK ? 'aria-current="page"' : ''}><span>${esc(x.title)}</span></a>`).join('')}</nav>`;
+  const nav = mySubjects().length < 2 ? '' : `<nav class="fd-switch fd-subj" aria-label="المادة">${mySubjects().map(([k, x]) => `<a href="#/foundation/class/${k}" class="${k === SK ? 'on' : ''}" ${k === SK ? 'aria-current="page"' : ''}><span>${esc(x.title)}</span></a>`).join('')}</nav>`;
   $app.innerHTML = `<div class="crumbs"><a href="${subjectHref(SK)}">التأسيس · ${esc(S().title)}</a> ‹ إتقان طلابي</div>
     ${nav}
     <section class="hero banner fd-hero"><div class="hero-ic">${icon('users', 60)}<div>
@@ -483,7 +500,7 @@ async function bankPage(ctx) {
   const d = await api(`/foundation/bank?subject=${S().num}`);
   const pr = qsPrefs();
   const units = d.units.filter(u => u.questions > 0);
-  const nav = `<nav class="fd-switch fd-subj" aria-label="المادة">${Object.entries(SUBJECTS).map(([k, x]) => `<a href="#/foundation/bank/${k}" class="${k === SK ? 'on' : ''}" ${k === SK ? 'aria-current="page"' : ''}><span>${esc(x.title)}</span></a>`).join('')}</nav>`;
+  const nav = mySubjects().length < 2 ? '' : `<nav class="fd-switch fd-subj" aria-label="المادة">${mySubjects().map(([k, x]) => `<a href="#/foundation/bank/${k}" class="${k === SK ? 'on' : ''}" ${k === SK ? 'aria-current="page"' : ''}><span>${esc(x.title)}</span></a>`).join('')}</nav>`;
   $app.innerHTML = `<div class="crumbs"><a href="${subjectHref(SK)}">التأسيس · ${esc(S().title)}</a> ‹ أسئلة التجميعات</div>
     ${nav}
     <header class="fd-pagehead">${ttl('mcq', `أسئلة التجميعات للحصة · ${esc(S().title)}`, 'h1', 34)}

@@ -18,10 +18,19 @@ export function pickCourse(list, wanted, isOwner) {
     || list.find(c => c.status === 'ready') || list[0] || null;
 }
 
-const TAHSILI_LINE = 'الأحياء والكيمياء والفيزياء والرياضيات';
+// مواد التحصيلي بأرقامها في البرنامج، وما أُسند منها للمعلم الحالي (null = المواد كلها). عرض فقط: المنع في قاعدة البيانات
+export const TAHSILI_SUBJECTS = [[1, 'الأحياء'], [2, 'الكيمياء'], [3, 'الفيزياء'], [4, 'الرياضيات']];
+let scope = null;
+export const setTahsiliScope = nums => { scope = nums?.length ? nums.map(Number) : null; };
+export const tahsiliScope = () => scope;
+export const tahsiliNames = nums => TAHSILI_SUBJECTS.filter(([n]) => !nums?.length || nums.includes(n)).map(([, t]) => t).join(' و');
 // البرامج التي ليست مقررًا دراسيًا لمادة واحدة: «الاستعداد للتحصيلي» (أسئلته اختيار من متعدد فقط)
 export const isProgram = c => c?.kind === 'tahsili';
-export const courseLine = c => (!c ? '' : c.kind === 'tahsili' ? `${c.title || c.code} · ${TAHSILI_LINE}` : `${c.code} · الصف ${c.grade} · الفصل الدراسي ${c.term}`);
+export const courseLine = c => (!c ? '' : c.kind === 'tahsili' ? `${c.title || c.code} · ${tahsiliNames(scope)}` : `${c.code} · الصف ${c.grade} · الفصل الدراسي ${c.term}`);
+
+// معلم مقيَّد بمواد من التحصيلي: أرقام التقدم والترتيب محسوبة على مادته وحدها، فقد تختلف عما يراه الطالب لمواده كلها
+export const scopeNote = (course, esc) => (course?.kind === 'tahsili' && scope
+  ? `<p class="notice info">الأرقام في هذه الصفحة، ومنها النقاط والترتيب و«النخبة»، محسوبة على ${esc(tahsiliNames(scope))} وحدها؛ فقد يختلف الترتيب عن قائمة التميّز التي يراها الطالب لمواد التحصيلي كلها.</p>` : '');
 
 export function pageCourses(ctx) {
   const { esc, $app, courses, current, isOwner, select } = ctx;
@@ -29,7 +38,7 @@ export function pageCourses(ctx) {
     const ready = c.status === 'ready', open = ready || isOwner, isCur = current?.id === c.id;
     return `<article class="course-card ${ready ? '' : 'preparing'} ${isCur ? 'current' : ''}" ${open ? '' : 'aria-disabled="true"'}>
       <div class="cc-head">${icon(isProgram(c) ? 'exam' : 'chapters', 54, isProgram(c) ? 'gold' : TONE[c.grade] || 'navy')}
-        <div><h2>${esc(c.kind === 'tahsili' ? c.title : c.code)}</h2><p>${c.kind === 'tahsili' ? `${TAHSILI_LINE}<br>للمرحلة الثانوية كاملة` : `الصف ${esc(c.grade)}<br>الفصل الدراسي ${esc(c.term)}`}</p></div></div>
+        <div><h2>${esc(c.kind === 'tahsili' ? c.title : c.code)}</h2><p>${c.kind === 'tahsili' ? `${tahsiliNames(scope)}<br>للمرحلة الثانوية كاملة` : `الصف ${esc(c.grade)}<br>الفصل الدراسي ${esc(c.term)}`}</p></div></div>
       <div class="cc-status">${ready ? `<span class="badge ok">${line('check', 14)} متاح</span>` : `<span class="badge warn">${line('clock', 14)} قيد الإعداد</span>`}
         ${isCur ? '<span class="badge brand">المقرر الحالي</span>' : ''}</div>
       ${ready ? `<dl class="cc-nums"><div><dt>هدفًا</dt><dd>${num(c.objectives)}</dd></div><div><dt>سؤالًا</dt><dd>${num(c.questions)}</dd></div>
