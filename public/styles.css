@@ -2556,3 +2556,11 @@ html:not(.side-anim) .drawer, html:not(.side-anim) main, html:not(.side-anim) .f
 .fd-figs { justify-content: center; }
 .fd-figs .q-fig img { max-width: min(100%, 360px); max-height: 260px; }
 .fd-present .q-fig img { max-width: min(100%, 560px); max-height: 46vh; }
+/* رسوم الأحياء أعرض (لوحات بتسميات): تأخذ عرض البطاقة حتى 640px */
+.fd-figs .q-fig img[src*="/fd/bio/"] { width: 100%; max-width: 640px; max-height: 380px; }
+.fd-present .q-fig img[src*="/fd/bio/"] { max-width: min(100%, 900px); max-height: 52vh; }
+.fd-figs img.fd-zoomable { cursor: zoom-in; }
+dialog.fd-zoom { width: min(1100px, calc(100vw - 16px)); }
+.fd-zoom .dlg-head b { font-weight: 600; font-size: .9rem; }
+.fd-zoom .fz-body { overflow: auto; padding: .75rem; max-height: calc(100vh - 140px); background: #fff; }
+.fd-zoom .fz-body img { display: block; width: max(100%, 680px); max-width: none; height: auto; margin: 0 auto; }
