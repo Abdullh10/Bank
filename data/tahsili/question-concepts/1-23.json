@@ -139,6 +139,76 @@
    ]
   },
   {
+   "topic": 1,
+   "number": 20,
+   "concepts": [
+    "bio.nutr.calories"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 21,
+   "concepts": [
+    "bio.nutr.calories"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 22,
+   "concepts": [
+    "bio.nutr.calories"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 23,
+   "concepts": [
+    "bio.nutr.macro"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 24,
+   "concepts": [
+    "bio.nutr.macro"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 25,
+   "concepts": [
+    "bio.nutr.macro"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 26,
+   "concepts": [
+    "bio.nutr.macro"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 27,
+   "concepts": [
+    "bio.nutr.calories"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 28,
+   "concepts": [
+    "bio.nutr.calories"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 29,
+   "concepts": [
+    "bio.nutr.macro"
+   ]
+  },
+  {
    "topic": 2,
    "number": 1,
    "concepts": [
@@ -251,55 +321,6 @@
    ]
   },
   {
-   "topic": 1,
-   "number": 20,
-   "concepts": [
-    "bio.nutr.calories"
-   ]
-  },
-  {
-   "topic": 1,
-   "number": 21,
-   "concepts": [
-    "bio.nutr.calories"
-   ]
-  },
-  {
-   "topic": 1,
-   "number": 22,
-   "concepts": [
-    "bio.nutr.calories"
-   ]
-  },
-  {
-   "topic": 1,
-   "number": 23,
-   "concepts": [
-    "bio.nutr.macro"
-   ]
-  },
-  {
-   "topic": 1,
-   "number": 24,
-   "concepts": [
-    "bio.nutr.macro"
-   ]
-  },
-  {
-   "topic": 1,
-   "number": 25,
-   "concepts": [
-    "bio.nutr.macro"
-   ]
-  },
-  {
-   "topic": 1,
-   "number": 26,
-   "concepts": [
-    "bio.nutr.macro"
-   ]
-  },
-  {
    "topic": 2,
    "number": 17,
    "concepts": [
@@ -330,6 +351,13 @@
   {
    "topic": 2,
    "number": 21,
+   "concepts": [
+    "bio.nutr.vitamins"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 22,
    "concepts": [
     "bio.nutr.vitamins"
    ]

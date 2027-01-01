@@ -27,17 +27,73 @@
    ]
   },
   {
-   "topic": 2,
-   "number": 1,
-   "concepts": [
-    "bio.fish.body"
-   ]
-  },
-  {
    "topic": 1,
    "number": 4,
    "concepts": [
     "bio.vert.traits"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 5,
+   "concepts": [
+    "bio.vert.traits"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 6,
+   "concepts": [
+    "bio.vert.traits"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 7,
+   "concepts": [
+    "bio.vert.traits"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 8,
+   "concepts": [
+    "bio.vert.traits"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 9,
+   "concepts": [
+    "bio.vert.traits"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 10,
+   "concepts": [
+    "bio.vert.traits"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 11,
+   "concepts": [
+    "bio.vert.traits"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 12,
+   "concepts": [
+    "bio.vert.traits"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 1,
+   "concepts": [
+    "bio.fish.body"
    ]
   },
   {
@@ -318,6 +374,27 @@
    "number": 41,
    "concepts": [
     "bio.fish.body"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 42,
+   "concepts": [
+    "bio.fish.classes"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 43,
+   "concepts": [
+    "bio.fish.body"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 44,
+   "concepts": [
+    "bio.fish.classes"
    ]
   }
  ]

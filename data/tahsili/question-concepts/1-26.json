@@ -90,20 +90,6 @@
    ]
   },
   {
-   "topic": 2,
-   "number": 1,
-   "concepts": [
-    "bio.immune.specific"
-   ]
-  },
-  {
-   "topic": 2,
-   "number": 2,
-   "concepts": [
-    "bio.immune.specific"
-   ]
-  },
-  {
    "topic": 1,
    "number": 13,
    "concepts": [
@@ -122,6 +108,69 @@
    "number": 15,
    "concepts": [
     "bio.immune.innate"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 16,
+   "concepts": [
+    "bio.immune.innate"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 17,
+   "concepts": [
+    "bio.immune.innate"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 18,
+   "concepts": [
+    "bio.immune.innate"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 19,
+   "concepts": [
+    "bio.immune.innate"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 20,
+   "concepts": [
+    "bio.immune.innate"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 21,
+   "concepts": [
+    "bio.immune.innate"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 22,
+   "concepts": [
+    "bio.immune.innate"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 1,
+   "concepts": [
+    "bio.immune.specific"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 2,
+   "concepts": [
+    "bio.immune.specific"
    ]
   },
   {
@@ -204,6 +253,55 @@
   {
    "topic": 2,
    "number": 14,
+   "concepts": [
+    "bio.immune.specific"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 15,
+   "concepts": [
+    "bio.immune.specific"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 16,
+   "concepts": [
+    "bio.immune.specific"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 17,
+   "concepts": [
+    "bio.immune.specific"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 18,
+   "concepts": [
+    "bio.immune.specific"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 19,
+   "concepts": [
+    "bio.immune.specific"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 20,
+   "concepts": [
+    "bio.immune.specific"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 21,
    "concepts": [
     "bio.immune.specific"
    ]

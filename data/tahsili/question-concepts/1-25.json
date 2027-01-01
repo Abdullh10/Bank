@@ -83,31 +83,10 @@
    ]
   },
   {
-   "topic": 2,
-   "number": 1,
-   "concepts": [
-    "bio.repro.development"
-   ]
-  },
-  {
    "topic": 1,
    "number": 12,
    "concepts": [
     "bio.repro.female"
-   ]
-  },
-  {
-   "topic": 2,
-   "number": 2,
-   "concepts": [
-    "bio.repro.development"
-   ]
-  },
-  {
-   "topic": 2,
-   "number": 3,
-   "concepts": [
-    "bio.repro.development"
    ]
   },
   {
@@ -192,6 +171,97 @@
    "number": 24,
    "concepts": [
     "bio.repro.female"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 25,
+   "concepts": [
+    "bio.repro.female"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 26,
+   "concepts": [
+    "bio.repro.male"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 27,
+   "concepts": [
+    "bio.repro.male"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 28,
+   "concepts": [
+    "bio.repro.male"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 29,
+   "concepts": [
+    "bio.repro.male"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 30,
+   "concepts": [
+    "bio.repro.female"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 31,
+   "concepts": [
+    "bio.repro.female"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 32,
+   "concepts": [
+    "bio.repro.female"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 33,
+   "concepts": [
+    "bio.repro.female"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 34,
+   "concepts": [
+    "bio.repro.female"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 1,
+   "concepts": [
+    "bio.repro.development"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 2,
+   "concepts": [
+    "bio.repro.development"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 3,
+   "concepts": [
+    "bio.repro.development"
    ]
   },
   {
@@ -307,73 +377,10 @@
    ]
   },
   {
-   "topic": 1,
-   "number": 25,
-   "concepts": [
-    "bio.repro.female"
-   ]
-  },
-  {
    "topic": 2,
    "number": 20,
    "concepts": [
     "bio.repro.development"
-   ]
-  },
-  {
-   "topic": 1,
-   "number": 26,
-   "concepts": [
-    "bio.repro.male"
-   ]
-  },
-  {
-   "topic": 1,
-   "number": 27,
-   "concepts": [
-    "bio.repro.male"
-   ]
-  },
-  {
-   "topic": 1,
-   "number": 28,
-   "concepts": [
-    "bio.repro.male"
-   ]
-  },
-  {
-   "topic": 1,
-   "number": 29,
-   "concepts": [
-    "bio.repro.male"
-   ]
-  },
-  {
-   "topic": 1,
-   "number": 30,
-   "concepts": [
-    "bio.repro.female"
-   ]
-  },
-  {
-   "topic": 1,
-   "number": 31,
-   "concepts": [
-    "bio.repro.female"
-   ]
-  },
-  {
-   "topic": 1,
-   "number": 32,
-   "concepts": [
-    "bio.repro.female"
-   ]
-  },
-  {
-   "topic": 1,
-   "number": 33,
-   "concepts": [
-    "bio.repro.female"
    ]
   },
   {
@@ -400,6 +407,13 @@
   {
    "topic": 2,
    "number": 24,
+   "concepts": [
+    "bio.repro.development"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 25,
    "concepts": [
     "bio.repro.development"
    ]

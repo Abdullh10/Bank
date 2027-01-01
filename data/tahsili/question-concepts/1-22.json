@@ -118,83 +118,6 @@
    ]
   },
   {
-   "topic": 2,
-   "number": 1,
-   "concepts": [
-    "bio.digest.lower"
-   ]
-  },
-  {
-   "topic": 2,
-   "number": 2,
-   "concepts": [
-    "bio.digest.lower"
-   ]
-  },
-  {
-   "topic": 2,
-   "number": 3,
-   "concepts": [
-    "bio.digest.lower"
-   ]
-  },
-  {
-   "topic": 2,
-   "number": 4,
-   "concepts": [
-    "bio.digest.lower"
-   ]
-  },
-  {
-   "topic": 2,
-   "number": 5,
-   "concepts": [
-    "bio.digest.lower"
-   ]
-  },
-  {
-   "topic": 2,
-   "number": 6,
-   "concepts": [
-    "bio.digest.lower"
-   ]
-  },
-  {
-   "topic": 2,
-   "number": 7,
-   "concepts": [
-    "bio.digest.lower"
-   ]
-  },
-  {
-   "topic": 2,
-   "number": 8,
-   "concepts": [
-    "bio.digest.lower"
-   ]
-  },
-  {
-   "topic": 2,
-   "number": 9,
-   "concepts": [
-    "bio.digest.lower"
-   ]
-  },
-  {
-   "topic": 2,
-   "number": 10,
-   "concepts": [
-    "bio.digest.lower"
-   ]
-  },
-  {
-   "topic": 2,
-   "number": 11,
-   "concepts": [
-    "bio.digest.lower"
-   ]
-  },
-  {
    "topic": 1,
    "number": 17,
    "concepts": [
@@ -209,31 +132,10 @@
    ]
   },
   {
-   "topic": 2,
-   "number": 12,
-   "concepts": [
-    "bio.digest.lower"
-   ]
-  },
-  {
-   "topic": 2,
-   "number": 13,
-   "concepts": [
-    "bio.digest.lower"
-   ]
-  },
-  {
    "topic": 1,
    "number": 19,
    "concepts": [
     "bio.digest.upper"
-   ]
-  },
-  {
-   "topic": 2,
-   "number": 14,
-   "concepts": [
-    "bio.digest.lower"
    ]
   },
   {
@@ -321,6 +223,111 @@
    ]
   },
   {
+   "topic": 1,
+   "number": 32,
+   "concepts": [
+    "bio.digest.upper"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 1,
+   "concepts": [
+    "bio.digest.lower"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 2,
+   "concepts": [
+    "bio.digest.lower"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 3,
+   "concepts": [
+    "bio.digest.lower"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 4,
+   "concepts": [
+    "bio.digest.lower"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 5,
+   "concepts": [
+    "bio.digest.lower"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 6,
+   "concepts": [
+    "bio.digest.lower"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 7,
+   "concepts": [
+    "bio.digest.lower"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 8,
+   "concepts": [
+    "bio.digest.lower"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 9,
+   "concepts": [
+    "bio.digest.lower"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 10,
+   "concepts": [
+    "bio.digest.lower"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 11,
+   "concepts": [
+    "bio.digest.lower"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 12,
+   "concepts": [
+    "bio.digest.lower"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 13,
+   "concepts": [
+    "bio.digest.lower"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 14,
+   "concepts": [
+    "bio.digest.lower"
+   ]
+  },
+  {
    "topic": 2,
    "number": 15,
    "concepts": [
@@ -372,6 +379,27 @@
   {
    "topic": 2,
    "number": 22,
+   "concepts": [
+    "bio.digest.lower"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 23,
+   "concepts": [
+    "bio.digest.lower"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 24,
+   "concepts": [
+    "bio.digest.lower"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 25,
    "concepts": [
     "bio.digest.lower"
    ]
