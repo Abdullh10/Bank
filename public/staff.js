@@ -1011,8 +1011,8 @@ export async function pageAdminTeam(ctx) {
       <fieldset class="tm-courses"><legend>المقررات التي يراها المعلم</legend>
         ${groupCourses(courses, ctx.state?.subjects).map(([name, cs]) => `${name ? `<h4 class="tm-subj">${esc(name)}</h4>` : ''}${cs.map(c => `<label class="tm-chk"><input type="checkbox" class="tm-c" value="${c.id}" ${selC.has(c.id) ? 'checked' : ''}> ${esc(c.code)}${c.status === 'ready' ? '' : ' <span class="small muted">(قيد الإعداد: لا يظهر له حتى يصير متاحًا)</span>'}</label>`).join('')}`).join('')}
         ${canT ? `<div class="tm-tah" role="group" aria-labelledby="tm-tah-h" hidden><b id="tm-tah-h">مواده في التحصيلي</b>
-          <div class="chips">${TAHSILI_SUBJECTS.map(([n, t]) => `<button type="button" class="chip" data-tah="${n}">${t}</button>`).join('')}</div>
-          <p class="small muted tm-tah-now" aria-live="polite"></p></div>` : ''}
+          <div class="tm-tah-list">${TAHSILI_SUBJECTS.map(([n, t]) => `<label class="tm-chk"><input type="checkbox" class="tm-t" value="${n}"> ${t}</label>`).join('')}</div>
+          <p class="small tm-tah-now" aria-live="polite"></p></div>` : ''}
       </fieldset>
       <fieldset class="tm-studs"><legend>الطلاب الذين يتابع تقدمهم (<span class="tm-count">0</span> مسندًا)</legend>
         <div class="as-filters">
@@ -1042,13 +1042,13 @@ export async function pageAdminTeam(ctx) {
     const drawT = () => {
       if (!canT) return;
       $('.tm-tah').hidden = !selC.has(prog.id);
-      row.querySelectorAll('[data-tah]').forEach(b => { const on = selT.has(Number(b.dataset.tah)); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
-      $('.tm-tah-now').textContent = !selT.size ? 'اختر مادة واحدة على الأقل.' : selT.size === 4 ? 'يرى مواد التحصيلي الأربع.'
+      row.querySelectorAll('.tm-t').forEach(b => { b.checked = selT.has(Number(b.value)); });
+      $('.tm-tah-now').textContent = !selT.size ? 'اختر مادة واحدة على الأقل.' : selT.size === 4 ? 'يرى مواد التحصيلي الأربع. ألغِ تحديد المواد التي لا يدرّسها، ثم احفظ.'
         : `يرى في التحصيلي ${tahsiliNames([...selT])} فقط: دروس التأسيس وأسئلة التجميعات والاختبارات والمهام وتقدم الطلاب.`;
     };
-    row.querySelectorAll('[data-tah]').forEach(b => b.onclick = () => { const n = Number(b.dataset.tah); selT.has(n) ? selT.delete(n) : selT.add(n); drawT(); });
     row.addEventListener('change', e => {
       if (e.target.classList.contains('tm-s')) { e.target.checked ? selS.add(e.target.value) : selS.delete(e.target.value); $('.tm-count').textContent = selS.size; }
+      else if (e.target.classList.contains('tm-t')) { const v = Number(e.target.value); e.target.checked ? selT.add(v) : selT.delete(v); drawT(); }
       else if (e.target.classList.contains('tm-c')) { const v = Number(e.target.value); e.target.checked ? selC.add(v) : selC.delete(v); drawT(); }
       else if (e.target.matches('.tm-fg, .tm-fs, .tm-fc')) draw();
     });
