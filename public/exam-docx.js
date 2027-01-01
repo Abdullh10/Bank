@@ -3,6 +3,7 @@
 // كل سؤال يبقى في صفحة واحدة: فقراته مربوطة بـ keepNext/keepLines، والجداول لا تنقسم صفوفها.
 
 import { plainMath } from './math.js';
+import { freePlan } from './exam-head.js';
 
 const FONT = 'Arial';
 const NAVY = '1F2D6B';
@@ -34,7 +35,7 @@ export function buildExamDocx(D, { exam, header: h, opts: o, kind, logo, letters
     margins: { top: 60, bottom: 60, left: 100, right: 100 },
   });
   const table = (rows, x = {}) => new Table({
-    visuallyRightToLeft: true, width: { size: 100, type: WidthType.PERCENTAGE }, layout: TableLayoutType.FIXED,
+    visuallyRightToLeft: true, width: { size: 100, type: WidthType.PERCENTAGE }, layout: TableLayoutType.FIXED, ...(x.cols ? { columnWidths: x.cols } : {}),
     borders: x.borders || allBorders(line()),
     rows: rows.map(r => new TableRow({ children: r, cantSplit: true, height: x.rowHeight ? { value: x.rowHeight, rule: 'atLeast' } : undefined })),
   });
@@ -48,6 +49,32 @@ export function buildExamDocx(D, { exam, header: h, opts: o, kind, logo, letters
     return [para(new ImageRun({ data: got.data, transformation: { width: w, height: hgt } }), { align: AlignmentType.CENTER, keepNext: true, after: 60 })];
   });
 
+  // ---------- الترويسة الحرة ----------
+  // الترتيب والخانات من freePlan نفسها التي ترسم الورقة؛ الشعار بأبعاده الأصلية داخل ارتفاع الحجم المختار
+  const freeBlocks = () => {
+    const { f, lines, rows, blocks, below } = freePlan(h, fmt(exam.total));
+    const color = f.color === 'navy' ? NAVY : '111111', size = { s: 22, m: 26, l: 30 }[f.size];
+    const align = f.align === 'center' ? AlignmentType.CENTER : AlignmentType.START;
+    const maxH = { s: 62, m: 86, l: 112 }[f.logoSize], src = f.logo === 'own' ? f.logoData : { w: 444, h: 416 };
+    // «2-1» بعد حرف عربي يعرضها Word «1-2»؛ علامة LRM حول الأرقام تحفظ ترتيبها
+    const num = t => t.replace(/\d[\d\-–/.:]*\d/g, '\u200E$&\u200E');
+    const weight = { text: 34, logo: 18, gap: 34, table: 48 }, sum = blocks.reduce((s, b) => s + weight[b], 0);
+    const W = 10772, w = b => Math.round((weight[b] / sum) * W), tw = w('table') - 200;
+    const k = src ? Math.min(maxH / src.h, (w('logo') / 15 - 16) / src.w) : 1; // لا يتجاوز عرض خانته
+    const part = {
+      text: () => lines.map(t => p(num(t), { size, bold: true, color, align, after: 0 })),
+      logo: () => [new Paragraph({ alignment: AlignmentType.CENTER, children: logo ? [new ImageRun({ data: logo, transformation: { width: Math.round(src.w * k), height: Math.round(src.h * k) } })] : [] })],
+      gap: () => [p('')],
+      table: () => [table(rows.map(r => r.flatMap(c => [cell(p(c.label, { size: 22, bold: true, color, align: AlignmentType.CENTER, after: 0 }), { width: 20, fill: 'D9D9D9' }),
+        cell(p(num(c.value), { size: 22, bold: true, color, align: AlignmentType.CENTER, after: 0 }), r.length === 1 ? { span: 3, width: 80 } : { width: 30 })])), { rowHeight: 400, cols: [0.2, 0.3, 0.2, 0.3].map(x => Math.round(x * tw)) }), p('', { size: 2, after: 0, line: 20 })],
+    };
+    const edge = f.frame === 'box' ? line(color, 12) : none, bottom = f.frame === 'none' ? none : line(color, 12);
+    const out = blocks.length ? [table([blocks.map(b => cell(part[b](), { width: Math.round((weight[b] / sum) * 100) }))],
+      { cols: blocks.map(w), borders: { top: edge, left: edge, right: edge, bottom, insideHorizontal: none, insideVertical: none } })] : [];
+    if (below) out.push(p(num(below), { size: size + 2, bold: true, color, align: AlignmentType.CENTER, before: 80, after: 40 }));
+    out.push(spacer(60));
+    return out;
+  };
   // ---------- الكليشة ----------
   const head = (m, isKey) => {
     const right = [h.country, h.org, h.dept, h.school].filter(Boolean)
@@ -57,7 +84,8 @@ export function buildExamDocx(D, { exam, header: h, opts: o, kind, logo, letters
     const logoCell = logo
       ? [new Paragraph({ alignment: AlignmentType.CENTER, children: [new ImageRun({ data: logo, transformation: { width: 92, height: 86 } })] })]
       : [p('')];
-    const out = [
+    const isFree = h.style === 'free';
+    const out = isFree ? freeBlocks() : [
       table([[cell(right, { width: 38 }), cell(logoCell, { width: 24 }), cell(left, { width: 38 })]],
         { borders: { top: line(NAVY, 12), bottom: line(NAVY, 12), left: line(NAVY, 12), right: line(NAVY, 12), insideHorizontal: none, insideVertical: none } }),
       spacer(80),
@@ -66,12 +94,15 @@ export function buildExamDocx(D, { exam, header: h, opts: o, kind, logo, letters
         [th('الصف'), cell(h.grade || ''), th('الشعبة'), cell(''), th('التاريخ'), cell(h.date || '')],
       ]),
       spacer(80),
+    ];
+    const badge = `النموذج (${m.name})${isKey ? ' — مفتاح الإجابة' : ''}`;
+    if (isFree && !h.free?.marks) { if (isKey || exam.models.length > 1) out.push(p(badge, { bold: true, align: AlignmentType.CENTER, after: 60 })); }
+    else out.push(
       table([[
-        cell(p(`النموذج (${m.name})${isKey ? ' — مفتاح الإجابة' : ''}`, { bold: true, color: NAVY, align: AlignmentType.CENTER, after: 0 }), { width: 40 }),
+        cell(p(badge, { bold: true, color: NAVY, align: AlignmentType.CENTER, after: 0 }), { width: 40 }),
         th('الدرجة', { width: 11 }), cell('', { width: 12 }), th('من', { width: 7 }), cell(fmt(exam.total), { width: 8, bold: true }),
         th('المصحح', { width: 10 }), cell('', { width: 12 }),
-      ]]),
-    ];
+      ]]));
     if (!isKey && h.instructions) out.push(spacer(60), para([run('تعليمات: ', { bold: true, size: 22 }), run(h.instructions, { size: 22 })],
       { border: { right: line(NAVY, 18) }, indent: { right: 120 }, after: 100 }));
     return out;

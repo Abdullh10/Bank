@@ -619,6 +619,26 @@ label.chk input { width: auto; }
 .ph-left .ph-title { font-weight: 800; font-size: 12pt; }
 .ph-left b { color: var(--ink-p); }
 .ph-logo img { height: 27mm; width: auto; display: block; }
+/* الترويسة الحرة (exam-head.js) */
+.paper-free { --pf-ink: #111; --pf-fs: 13.5pt; color: var(--pf-ink); font-family: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", serif; font-weight: 700; font-size: var(--pf-fs); line-height: 1.6; }
+.pf-row { display: flex; align-items: center; gap: 6mm; }
+.pf-text, .pf-gap { flex: 1 1 0; min-width: 0; }
+.pf-text > div, .pf-title { white-space: nowrap; }
+.pf-a-center .pf-text { text-align: center; }
+.pf-logo { flex: none; }
+.pf-logo img { display: block; height: 22mm; max-width: 50mm; width: auto; object-fit: contain; }
+.pf-l-s .pf-logo img { height: 16mm; } .pf-l-l .pf-logo img { height: 30mm; }
+.pf-table { flex: 1.35 1 0; min-width: 0; width: auto; border-collapse: collapse; font-size: .86em; line-height: 1.4; }
+.pf-row > .pf-table { display: table; }
+.pf-table th, .pf-table td { border: .8pt solid #111; padding: 1.3mm 2mm; text-align: center; height: 9mm; font-weight: 700; }
+.pf-table th { background: #d9d9d9; white-space: nowrap; width: 1%; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.pf-title { text-align: center; font-size: 1.1em; margin-top: 2mm; }
+.pf-s-s { --pf-fs: 11.5pt; } .pf-s-l { --pf-fs: 15.5pt; }
+.pf-f-kufi { font-family: "Noto Kufi Arabic", "IBM Plex Sans Arabic", sans-serif; font-size: calc(var(--pf-fs) * .86); }
+.pf-c-navy { --pf-ink: #1f2d6b; }
+.pf-box { border: 1.2pt solid var(--pf-ink); border-radius: 2mm; padding: 3mm 4mm; }
+.pf-line { border-bottom: 1.2pt solid var(--pf-ink); padding-bottom: 2.5mm; }
+.pf-model { margin-top: 2mm; text-align: center; font-family: "Noto Kufi Arabic", sans-serif; font-size: 11pt; }
 .paper-info, .paper-score, .answer-grid, .paper-table { border-collapse: collapse; width: 100%; font-size: 11pt; }
 .paper-info { margin-top: 3mm; }
 .paper-info th, .paper-info td, .paper-score th, .paper-score td, .answer-grid th, .answer-grid td, .paper-table th, .paper-table td {
@@ -912,7 +932,7 @@ fieldset.field legend { font-weight: 600; margin-bottom: .4rem; color: var(--ink
 /* ---------- ورقة الاختبار: لا ينقسم سؤال بين صفحتين، وتنسيق مضغوط ليتسع في صفحتين ---------- */
 .pq, .key-list li { display: block; break-inside: avoid; page-break-inside: avoid; }
 .q-title { break-after: avoid; page-break-after: avoid; }
-.paper-table, .answer-grid, .answer-lines, .paper-head, .paper-info, .paper-meta, .paper-end { break-inside: avoid; page-break-inside: avoid; }
+.paper-table, .answer-grid, .answer-lines, .paper-head, .paper-free, .paper-info, .paper-meta, .paper-end { break-inside: avoid; page-break-inside: avoid; }
 .paper-q > .answer-grid { break-after: avoid; page-break-after: avoid; }
 @media print {
   /* الشبكة (grid) تمنع Safari من احترام عدم التقسيم؛ في الطباعة تصبح كتلًا عادية */
@@ -961,6 +981,24 @@ fieldset.field legend { font-weight: 600; margin-bottom: .4rem; color: var(--ink
 .paper.dense-3 .paper-table { font-size: 9.6pt; margin-block: .6mm; }
 .paper.dense-3 .answer-lines div { height: 6.4mm; }
 .paper.dense-3 .key-list li { padding: .6mm 0; font-size: 10pt; }
+
+:is(.paper.dense-2, .paper.dense-3) .paper-free { line-height: 1.4; }
+:is(.paper.dense-2, .paper.dense-3) .pf-table :is(th, td) { padding: .6mm 2mm; height: 7mm; }
+/* اختيار شكل الترويسة ومعاينتها في منشئ الاختبارات */
+.hd-styles { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin-bottom: 1rem; }
+.hd-style { display: flex; gap: .6rem; align-items: flex-start; margin: 0; padding: .75rem .9rem; border: 1.5px solid var(--line-2); border-radius: 12px; background: var(--surface); color: var(--ink); cursor: pointer; }
+.hd-style:has(:checked) { border-color: var(--brand-3); background: var(--brand-tint); }
+.hd-style input { flex: none; margin-top: .25rem; } .hd-style b, .hd-style small { display: block; } .hd-style small { color: var(--ink-3); font-weight: 400; }
+.hd-official { display: contents; } .hd-official[hidden], .hd-free[hidden] { display: none; }
+.hd-free h3 { margin: 1rem 0 .5rem; }
+.hd-custom { margin: .7rem 0; } .hd-custom > summary { cursor: pointer; font-weight: 600; }
+.hd-crow { display: grid; grid-template-columns: 1fr 1.4fr; gap: .5rem; margin-top: .5rem; }
+.hd-card { grid-column: 1 / -1; }
+.hd-prev-wrap { margin-bottom: 1rem; }
+.hd-prev { overflow-x: auto; background: #fff; border: 1px solid var(--line-2); border-radius: 10px; margin: .4rem 0 .6rem; }
+.hd-paper { --ink-p: #111; --brand-p: #1f2d6b; --line-p: #222; --soft-p: #eef1f8; width: 186mm; margin: 0 auto; padding: 4mm; box-sizing: content-box; color: #111; zoom: .9;
+  font-family: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", serif; font-size: 12.5pt; line-height: 1.6; }
+@media (max-width: 760px) { .hd-paper { zoom: .41; padding: 3mm; } }
 
 /* ---------- لوحة المؤشرات ---------- */
 :root { --d-mark: #2f4f9f; --d-track: var(--surface-3); --d-seq-1: #9fb3e6; --d-seq-2: #5375cc; --d-seq-3: #1e3577; }
