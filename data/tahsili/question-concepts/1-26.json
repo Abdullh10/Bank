@@ -160,6 +160,34 @@
    ]
   },
   {
+   "topic": 1,
+   "number": 23,
+   "concepts": [
+    "bio.immune.innate"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 24,
+   "concepts": [
+    "bio.immune.innate"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 25,
+   "concepts": [
+    "bio.immune.innate"
+   ]
+  },
+  {
+   "topic": 1,
+   "number": 26,
+   "concepts": [
+    "bio.immune.innate"
+   ]
+  },
+  {
    "topic": 2,
    "number": 1,
    "concepts": [
@@ -302,6 +330,13 @@
   {
    "topic": 2,
    "number": 21,
+   "concepts": [
+    "bio.immune.specific"
+   ]
+  },
+  {
+   "topic": 2,
+   "number": 22,
    "concepts": [
     "bio.immune.specific"
    ]

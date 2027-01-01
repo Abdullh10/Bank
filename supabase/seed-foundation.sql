@@ -601,6 +601,7 @@ select q.id, v.concept, v.prim from (values
 (5010101, 25, 'bio.intro.life-traits', true),
 (5010101, 26, 'bio.intro.biology', true),
 (5010101, 27, 'bio.intro.biology', true),
+(5010101, 28, 'bio.intro.life-traits', true),
 (5010102, 1, 'bio.intro.method', true),
 (5010102, 2, 'bio.intro.method', true),
 (5010102, 3, 'bio.intro.method', true),
@@ -700,7 +701,11 @@ select q.id, v.concept, v.prim from (values
 (5011002, 41, 'bio.fish.body', true),
 (5011002, 42, 'bio.fish.classes', true),
 (5011002, 43, 'bio.fish.body', true),
-(5011002, 44, 'bio.fish.classes', true)
+(5011002, 44, 'bio.fish.classes', true),
+(5011002, 45, 'bio.fish.classes', true),
+(5011002, 46, 'bio.fish.classes', true),
+(5011002, 47, 'bio.fish.classes', true),
+(5011002, 48, 'bio.fish.body', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -732,6 +737,9 @@ select q.id, v.concept, v.prim from (values
 (5011101, 23, 'bio.amph.body', true),
 (5011101, 24, 'bio.amph.body', true),
 (5011101, 25, 'bio.amph.body', true),
+(5011101, 26, 'bio.amph.body', true),
+(5011101, 27, 'bio.amph.body', true),
+(5011101, 28, 'bio.amph.body', true),
 (5011102, 1, 'bio.amph.diversity', true),
 (5011102, 2, 'bio.amph.diversity', true),
 (5011102, 3, 'bio.amph.diversity', true),
@@ -788,6 +796,11 @@ select q.id, v.concept, v.prim from (values
 (5011201, 27, 'bio.reptile.egg', true),
 (5011201, 28, 'bio.reptile.traits', true),
 (5011201, 29, 'bio.reptile.traits', true),
+(5011201, 30, 'bio.reptile.traits', true),
+(5011201, 31, 'bio.reptile.traits', true),
+(5011201, 32, 'bio.reptile.traits', true),
+(5011201, 33, 'bio.reptile.traits', true),
+(5011201, 34, 'bio.reptile.traits', true),
 (5011202, 1, 'bio.bird.body', true),
 (5011202, 2, 'bio.bird.body', true),
 (5011202, 3, 'bio.bird.body', true),
@@ -821,7 +834,11 @@ select q.id, v.concept, v.prim from (values
 (5011202, 31, 'bio.bird.body', true),
 (5011202, 32, 'bio.bird.body', true),
 (5011202, 33, 'bio.bird.diversity', true),
-(5011202, 34, 'bio.bird.diversity', true)
+(5011202, 34, 'bio.bird.diversity', true),
+(5011202, 35, 'bio.bird.body', true),
+(5011202, 36, 'bio.bird.body', true),
+(5011202, 37, 'bio.bird.body', true),
+(5011202, 38, 'bio.bird.body', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -865,6 +882,8 @@ select q.id, v.concept, v.prim from (values
 (5011301, 35, 'bio.mammal.traits', true),
 (5011301, 36, 'bio.mammal.traits', true),
 (5011301, 37, 'bio.mammal.traits', true),
+(5011301, 38, 'bio.mammal.traits', true),
+(5011301, 39, 'bio.mammal.traits', true),
 (5011302, 1, 'bio.mammal.feeding', true),
 (5011302, 2, 'bio.mammal.feeding', true),
 (5011302, 3, 'bio.mammal.feeding', true),
@@ -877,6 +896,8 @@ select q.id, v.concept, v.prim from (values
 (5011302, 10, 'bio.mammal.feeding', true),
 (5011302, 11, 'bio.mammal.feeding', true),
 (5011302, 12, 'bio.mammal.feeding', true),
+(5011302, 13, 'bio.mammal.feeding', true),
+(5011302, 14, 'bio.mammal.feeding', true),
 (5011303, 1, 'bio.mammal.groups', true),
 (5011303, 2, 'bio.mammal.groups', true),
 (5011303, 3, 'bio.mammal.groups', true),
@@ -941,6 +962,7 @@ select q.id, v.concept, v.prim from (values
 (5011401, 15, 'bio.plant.nonvascular', true),
 (5011401, 16, 'bio.plant.nonvascular', true),
 (5011401, 17, 'bio.plant.nonvascular', true),
+(5011401, 18, 'bio.plant.nonvascular', true),
 (5011402, 1, 'bio.plant.vascular', true),
 (5011402, 2, 'bio.plant.vascular', true),
 (5011402, 3, 'bio.plant.vascular', true),
@@ -960,6 +982,8 @@ select q.id, v.concept, v.prim from (values
 (5011402, 17, 'bio.plant.vascular', true),
 (5011402, 18, 'bio.plant.vascular', true),
 (5011402, 19, 'bio.plant.vascular', true),
+(5011402, 20, 'bio.plant.vascular', true),
+(5011402, 21, 'bio.plant.vascular', true),
 (5011403, 1, 'bio.plant.cells', true),
 (5011403, 2, 'bio.plant.cells', true),
 (5011403, 3, 'bio.plant.cells', true),
@@ -982,7 +1006,8 @@ select q.id, v.concept, v.prim from (values
 (5011403, 20, 'bio.plant.tissues', true),
 (5011403, 21, 'bio.plant.tissues', true),
 (5011403, 22, 'bio.plant.tissues', true),
-(5011403, 23, 'bio.plant.tissues', true)
+(5011403, 23, 'bio.plant.tissues', true),
+(5011403, 24, 'bio.plant.cells', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -1012,6 +1037,7 @@ select q.id, v.concept, v.prim from (values
 (5011501, 21, 'bio.plant.tropism', true),
 (5011501, 22, 'bio.plant.tropism', true),
 (5011501, 23, 'bio.plant.tropism', true),
+(5011501, 24, 'bio.plant.hormones', true),
 (5011502, 1, 'bio.flower.structure', true),
 (5011502, 2, 'bio.flower.structure', true),
 (5011502, 3, 'bio.flower.structure', true),
@@ -1031,6 +1057,7 @@ select q.id, v.concept, v.prim from (values
 (5011502, 17, 'bio.flower.structure', true),
 (5011502, 18, 'bio.flower.structure', true),
 (5011502, 19, 'bio.flower.structure', true),
+(5011502, 20, 'bio.flower.structure', true),
 (5011503, 1, 'bio.plant.fruits', true),
 (5011503, 2, 'bio.plant.fruits', true),
 (5011503, 3, 'bio.plant.photoperiod', true),
@@ -1086,6 +1113,8 @@ select q.id, v.concept, v.prim from (values
 (5011601, 29, 'bio.bone.structure', true),
 (5011601, 30, 'bio.bone.structure', true),
 (5011601, 31, 'bio.bone.structure', true),
+(5011601, 32, 'bio.bone.structure', true),
+(5011601, 33, 'bio.bone.structure', true),
 (5011602, 1, 'bio.skeleton.parts', true),
 (5011602, 2, 'bio.skeleton.parts', true),
 (5011602, 3, 'bio.skeleton.parts', true),
@@ -1121,7 +1150,10 @@ select q.id, v.concept, v.prim from (values
 (5011602, 33, 'bio.skeleton.joints', true),
 (5011602, 34, 'bio.skeleton.joints', true),
 (5011602, 35, 'bio.skeleton.joints', true),
-(5011602, 36, 'bio.skeleton.joints', true)
+(5011602, 36, 'bio.skeleton.joints', true),
+(5011602, 37, 'bio.skeleton.parts', true),
+(5011602, 38, 'bio.skeleton.parts', true),
+(5011602, 39, 'bio.skeleton.parts', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -1153,6 +1185,7 @@ select q.id, v.concept, v.prim from (values
 (5011701, 23, 'bio.muscle.types', true),
 (5011701, 24, 'bio.muscle.types', true),
 (5011701, 25, 'bio.muscle.types', true),
+(5011701, 26, 'bio.muscle.types', true),
 (5011702, 1, 'bio.muscle.contraction', true),
 (5011702, 2, 'bio.muscle.contraction', true),
 (5011702, 3, 'bio.muscle.contraction', true),
@@ -1171,7 +1204,9 @@ select q.id, v.concept, v.prim from (values
 (5011702, 16, 'bio.muscle.contraction', true),
 (5011702, 17, 'bio.muscle.contraction', true),
 (5011702, 18, 'bio.muscle.contraction', true),
-(5011702, 19, 'bio.muscle.contraction', true)
+(5011702, 19, 'bio.muscle.contraction', true),
+(5011702, 20, 'bio.muscle.contraction', true),
+(5011702, 21, 'bio.muscle.contraction', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -1204,6 +1239,8 @@ select q.id, v.concept, v.prim from (values
 (5011801, 24, 'bio.neuron.structure', true),
 (5011801, 25, 'bio.neuron.impulse', true),
 (5011801, 26, 'bio.neuron.impulse', true),
+(5011801, 27, 'bio.neuron.impulse', true),
+(5011801, 28, 'bio.neuron.impulse', true),
 (5011802, 1, 'bio.drugs.effects', true),
 (5011802, 2, 'bio.drugs.effects', true),
 (5011802, 3, 'bio.drugs.effects', true),
@@ -1220,7 +1257,8 @@ select q.id, v.concept, v.prim from (values
 (5011802, 14, 'bio.drugs.effects', true),
 (5011802, 15, 'bio.drugs.effects', true),
 (5011802, 16, 'bio.drugs.effects', true),
-(5011802, 17, 'bio.drugs.effects', true)
+(5011802, 17, 'bio.drugs.effects', true),
+(5011802, 18, 'bio.drugs.effects', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -1254,6 +1292,7 @@ select q.id, v.concept, v.prim from (values
 (5011901, 25, 'bio.cns.brain', true),
 (5011901, 26, 'bio.cns.brain', true),
 (5011901, 27, 'bio.cns.brain', true),
+(5011901, 28, 'bio.cns.brain', true),
 (5011902, 1, 'bio.pns.autonomic', true),
 (5011902, 2, 'bio.pns.autonomic', true),
 (5011902, 3, 'bio.pns.autonomic', true),
@@ -1319,6 +1358,8 @@ select q.id, v.concept, v.prim from (values
 (5010201, 30, 'bio.class.levels', true),
 (5010201, 31, 'bio.class.levels', true),
 (5010201, 32, 'bio.class.levels', true),
+(5010201, 33, 'bio.class.levels', true),
+(5010201, 34, 'bio.class.binomial', true),
 (5010202, 1, 'bio.class.domains', true),
 (5010202, 2, 'bio.class.domains', true),
 (5010202, 3, 'bio.class.domains', true),
@@ -1374,6 +1415,7 @@ select q.id, v.concept, v.prim from (values
 (5012001, 27, 'bio.blood.vessels', true),
 (5012001, 28, 'bio.heart.structure', true),
 (5012001, 29, 'bio.heart.structure', true),
+(5012001, 30, 'bio.heart.structure', true),
 (5012002, 1, 'bio.blood.components', true),
 (5012002, 2, 'bio.blood.components', true),
 (5012002, 3, 'bio.blood.components', true),
@@ -1409,7 +1451,10 @@ select q.id, v.concept, v.prim from (values
 (5012002, 33, 'bio.blood.components', true),
 (5012002, 34, 'bio.blood.components', true),
 (5012002, 35, 'bio.blood.components', true),
-(5012002, 36, 'bio.blood.components', true)
+(5012002, 36, 'bio.blood.components', true),
+(5012002, 37, 'bio.blood.types', true),
+(5012002, 38, 'bio.blood.components', true),
+(5012002, 39, 'bio.blood.types', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -1441,6 +1486,8 @@ select q.id, v.concept, v.prim from (values
 (5012101, 23, 'bio.resp.system', true),
 (5012101, 24, 'bio.resp.system', true),
 (5012101, 25, 'bio.resp.system', true),
+(5012101, 26, 'bio.resp.system', true),
+(5012101, 27, 'bio.resp.system', true),
 (5012102, 1, 'bio.excretion.kidney', true),
 (5012102, 2, 'bio.excretion.kidney', true),
 (5012102, 3, 'bio.excretion.kidney', true),
@@ -1502,6 +1549,7 @@ select q.id, v.concept, v.prim from (values
 (5012201, 30, 'bio.digest.upper', true),
 (5012201, 31, 'bio.digest.upper', true),
 (5012201, 32, 'bio.digest.upper', true),
+(5012201, 33, 'bio.digest.upper', true),
 (5012202, 1, 'bio.digest.lower', true),
 (5012202, 2, 'bio.digest.lower', true),
 (5012202, 3, 'bio.digest.lower', true),
@@ -1526,7 +1574,10 @@ select q.id, v.concept, v.prim from (values
 (5012202, 22, 'bio.digest.lower', true),
 (5012202, 23, 'bio.digest.lower', true),
 (5012202, 24, 'bio.digest.lower', true),
-(5012202, 25, 'bio.digest.lower', true)
+(5012202, 25, 'bio.digest.lower', true),
+(5012202, 26, 'bio.digest.lower', true),
+(5012202, 27, 'bio.digest.lower', true),
+(5012202, 28, 'bio.digest.lower', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -1562,6 +1613,7 @@ select q.id, v.concept, v.prim from (values
 (5012301, 27, 'bio.nutr.calories', true),
 (5012301, 28, 'bio.nutr.calories', true),
 (5012301, 29, 'bio.nutr.macro', true),
+(5012301, 30, 'bio.nutr.macro', true),
 (5012302, 1, 'bio.nutr.vitamins', true),
 (5012302, 2, 'bio.nutr.vitamins', true),
 (5012302, 3, 'bio.nutr.vitamins', true),
@@ -1623,6 +1675,10 @@ select q.id, v.concept, v.prim from (values
 (5012401, 31, 'bio.endo.adrenal-thyroid', true),
 (5012401, 32, 'bio.endo.hormones', true),
 (5012401, 33, 'bio.endo.adrenal-thyroid', true),
+(5012401, 34, 'bio.endo.adrenal-thyroid', true),
+(5012401, 35, 'bio.endo.adrenal-thyroid', true),
+(5012401, 36, 'bio.endo.adrenal-thyroid', true),
+(5012401, 37, 'bio.endo.adrenal-thyroid', true),
 (5012402, 1, 'bio.endo.pancreas', true),
 (5012402, 2, 'bio.endo.pancreas', true),
 (5012402, 3, 'bio.endo.pancreas', true),
@@ -1650,7 +1706,10 @@ select q.id, v.concept, v.prim from (values
 (5012402, 25, 'bio.endo.pituitary', true),
 (5012402, 26, 'bio.endo.pituitary', true),
 (5012402, 27, 'bio.endo.pancreas', true),
-(5012402, 28, 'bio.endo.pituitary', true)
+(5012402, 28, 'bio.endo.pituitary', true),
+(5012402, 29, 'bio.endo.pancreas', true),
+(5012402, 30, 'bio.endo.pancreas', true),
+(5012402, 31, 'bio.endo.pituitary', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -1691,6 +1750,8 @@ select q.id, v.concept, v.prim from (values
 (5012501, 32, 'bio.repro.female', true),
 (5012501, 33, 'bio.repro.female', true),
 (5012501, 34, 'bio.repro.female', true),
+(5012501, 35, 'bio.repro.female', true),
+(5012501, 36, 'bio.repro.male', true),
 (5012502, 1, 'bio.repro.development', true),
 (5012502, 2, 'bio.repro.development', true),
 (5012502, 3, 'bio.repro.development', true),
@@ -1715,7 +1776,8 @@ select q.id, v.concept, v.prim from (values
 (5012502, 22, 'bio.repro.development', true),
 (5012502, 23, 'bio.repro.development', true),
 (5012502, 24, 'bio.repro.development', true),
-(5012502, 25, 'bio.repro.development', true)
+(5012502, 25, 'bio.repro.development', true),
+(5012502, 26, 'bio.repro.development', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -1744,6 +1806,10 @@ select q.id, v.concept, v.prim from (values
 (5012601, 20, 'bio.immune.innate', true),
 (5012601, 21, 'bio.immune.innate', true),
 (5012601, 22, 'bio.immune.innate', true),
+(5012601, 23, 'bio.immune.innate', true),
+(5012601, 24, 'bio.immune.innate', true),
+(5012601, 25, 'bio.immune.innate', true),
+(5012601, 26, 'bio.immune.innate', true),
 (5012602, 1, 'bio.immune.specific', true),
 (5012602, 2, 'bio.immune.specific', true),
 (5012602, 3, 'bio.immune.specific', true),
@@ -1764,7 +1830,8 @@ select q.id, v.concept, v.prim from (values
 (5012602, 18, 'bio.immune.specific', true),
 (5012602, 19, 'bio.immune.specific', true),
 (5012602, 20, 'bio.immune.specific', true),
-(5012602, 21, 'bio.immune.specific', true)
+(5012602, 21, 'bio.immune.specific', true),
+(5012602, 22, 'bio.immune.specific', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -1811,6 +1878,12 @@ select q.id, v.concept, v.prim from (values
 (5012701, 35, 'bio.cell.membrane', true),
 (5012701, 36, 'bio.cell.organelles', true),
 (5012701, 37, 'bio.cell.membrane', true),
+(5012701, 38, 'bio.cell.types', true),
+(5012701, 39, 'bio.cell.organelles', true),
+(5012701, 40, 'bio.cell.organelles', true),
+(5012701, 41, 'bio.cell.organelles', true),
+(5012701, 42, 'bio.cell.organelles', true),
+(5012701, 43, 'bio.cell.membrane', true),
 (5012702, 1, 'bio.cell.molecules', true),
 (5012702, 2, 'bio.cell.molecules', true),
 (5012702, 3, 'bio.cell.molecules', true),
@@ -1832,7 +1905,11 @@ select q.id, v.concept, v.prim from (values
 (5012702, 18, 'bio.cell.molecules', true),
 (5012702, 19, 'bio.cell.molecules', true),
 (5012702, 20, 'bio.cell.molecules', true),
-(5012702, 21, 'bio.cell.molecules', true)
+(5012702, 21, 'bio.cell.molecules', true),
+(5012702, 22, 'bio.cell.molecules', true),
+(5012702, 23, 'bio.cell.molecules', true),
+(5012702, 24, 'bio.cell.molecules', true),
+(5012702, 25, 'bio.cell.molecules', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -1854,6 +1931,7 @@ select q.id, v.concept, v.prim from (values
 (5012801, 13, 'bio.energy.atp', true),
 (5012801, 14, 'bio.energy.atp', true),
 (5012801, 15, 'bio.energy.atp', true),
+(5012801, 16, 'bio.energy.atp', true),
 (5012802, 1, 'bio.energy.photosynthesis', true),
 (5012802, 2, 'bio.energy.photosynthesis', true),
 (5012802, 3, 'bio.energy.photosynthesis', true),
@@ -1870,6 +1948,8 @@ select q.id, v.concept, v.prim from (values
 (5012802, 14, 'bio.energy.photosynthesis', true),
 (5012802, 15, 'bio.energy.photosynthesis', true),
 (5012802, 16, 'bio.energy.photosynthesis', true),
+(5012802, 17, 'bio.energy.photosynthesis', true),
+(5012802, 18, 'bio.energy.photosynthesis', true),
 (5012803, 1, 'bio.energy.respiration', true),
 (5012803, 2, 'bio.energy.respiration', true),
 (5012803, 3, 'bio.energy.respiration', true),
@@ -1892,7 +1972,13 @@ select q.id, v.concept, v.prim from (values
 (5012803, 19, 'bio.energy.respiration', true),
 (5012803, 20, 'bio.energy.respiration', true),
 (5012803, 21, 'bio.energy.respiration', true),
-(5012803, 22, 'bio.energy.respiration', true)
+(5012803, 22, 'bio.energy.respiration', true),
+(5012803, 23, 'bio.energy.respiration', true),
+(5012803, 24, 'bio.energy.respiration', true),
+(5012803, 25, 'bio.energy.respiration', true),
+(5012803, 26, 'bio.energy.respiration', true),
+(5012803, 27, 'bio.energy.respiration', true),
+(5012803, 28, 'bio.energy.respiration', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -1912,6 +1998,9 @@ select q.id, v.concept, v.prim from (values
 (5012901, 11, 'bio.division.cycle', true),
 (5012901, 12, 'bio.division.cycle', true),
 (5012901, 13, 'bio.division.cycle', true),
+(5012901, 14, 'bio.division.cycle', true),
+(5012901, 15, 'bio.division.cycle', true),
+(5012901, 16, 'bio.division.cycle', true),
 (5012902, 1, 'bio.division.mitosis', true),
 (5012902, 2, 'bio.division.mitosis', true),
 (5012902, 3, 'bio.division.mitosis', true),
@@ -1933,6 +2022,11 @@ select q.id, v.concept, v.prim from (values
 (5012902, 18, 'bio.division.mitosis', true),
 (5012902, 19, 'bio.division.mitosis', true),
 (5012902, 20, 'bio.division.mitosis', true),
+(5012902, 21, 'bio.division.mitosis', true),
+(5012902, 22, 'bio.division.mitosis', true),
+(5012902, 23, 'bio.division.mitosis', true),
+(5012902, 24, 'bio.division.mitosis', true),
+(5012902, 25, 'bio.division.mitosis', true),
 (5012903, 1, 'bio.division.regulation', true),
 (5012903, 2, 'bio.division.regulation', true),
 (5012903, 3, 'bio.division.regulation', true),
@@ -2004,6 +2098,7 @@ select q.id, v.concept, v.prim from (values
 (5010301, 49, 'bio.bact.growth', true),
 (5010301, 50, 'bio.bact.importance', true),
 (5010301, 51, 'bio.bact.importance', true),
+(5010301, 52, 'bio.bact.growth', true),
 (5010302, 1, 'bio.virus.structure', true),
 (5010302, 2, 'bio.virus.structure', true),
 (5010302, 3, 'bio.virus.structure', true),
@@ -2042,7 +2137,10 @@ select q.id, v.concept, v.prim from (values
 (5010302, 36, 'bio.virus.replication', true),
 (5010302, 37, 'bio.virus.diseases', true),
 (5010302, 38, 'bio.virus.structure', true),
-(5010302, 39, 'bio.virus.replication', true)
+(5010302, 39, 'bio.virus.replication', true),
+(5010302, 40, 'bio.virus.replication', true),
+(5010302, 41, 'bio.virus.structure', true),
+(5010302, 42, 'bio.virus.diseases', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -2068,6 +2166,7 @@ select q.id, v.concept, v.prim from (values
 (5013001, 16, 'bio.genetics.meiosis', true),
 (5013001, 17, 'bio.genetics.meiosis', true),
 (5013001, 18, 'bio.genetics.meiosis', true),
+(5013001, 19, 'bio.genetics.meiosis', true),
 (5013002, 1, 'bio.genetics.mendel', true),
 (5013002, 2, 'bio.genetics.mendel', true),
 (5013002, 3, 'bio.genetics.mendel', true),
@@ -2087,6 +2186,8 @@ select q.id, v.concept, v.prim from (values
 (5013002, 17, 'bio.genetics.mendel', true),
 (5013002, 18, 'bio.genetics.mendel', true),
 (5013002, 19, 'bio.genetics.mendel', true),
+(5013002, 20, 'bio.genetics.mendel', true),
+(5013002, 21, 'bio.genetics.mendel', true),
 (5013003, 1, 'bio.genetics.linkage', true),
 (5013003, 2, 'bio.genetics.linkage', true),
 (5013003, 3, 'bio.genetics.linkage', true),
@@ -2118,6 +2219,10 @@ select q.id, v.concept, v.prim from (values
 (5013101, 14, 'bio.human.pedigree', true),
 (5013101, 15, 'bio.human.pedigree', true),
 (5013101, 16, 'bio.human.pedigree', true),
+(5013101, 17, 'bio.human.pedigree', true),
+(5013101, 18, 'bio.human.pedigree', true),
+(5013101, 19, 'bio.human.pedigree', true),
+(5013101, 20, 'bio.human.pedigree', true),
 (5013102, 1, 'bio.human.complex', true),
 (5013102, 2, 'bio.human.complex', true),
 (5013102, 3, 'bio.human.complex', true),
@@ -2143,6 +2248,10 @@ select q.id, v.concept, v.prim from (values
 (5013102, 23, 'bio.human.sexlinked', true),
 (5013102, 24, 'bio.human.complex', true),
 (5013102, 25, 'bio.human.complex', true),
+(5013102, 26, 'bio.human.complex', true),
+(5013102, 27, 'bio.human.complex', true),
+(5013102, 28, 'bio.human.complex', true),
+(5013102, 29, 'bio.human.complex', true),
 (5013103, 1, 'bio.human.chromosomes', true),
 (5013103, 2, 'bio.human.chromosomes', true),
 (5013103, 3, 'bio.human.chromosomes', true),
@@ -2157,7 +2266,9 @@ select q.id, v.concept, v.prim from (values
 (5013103, 11, 'bio.human.chromosomes', true),
 (5013103, 12, 'bio.human.chromosomes', true),
 (5013103, 13, 'bio.human.chromosomes', true),
-(5013103, 14, 'bio.human.chromosomes', true)
+(5013103, 14, 'bio.human.chromosomes', true),
+(5013103, 15, 'bio.human.chromosomes', true),
+(5013103, 16, 'bio.human.chromosomes', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -2178,6 +2289,10 @@ select q.id, v.concept, v.prim from (values
 (5013201, 12, 'bio.dna.structure', true),
 (5013201, 13, 'bio.dna.structure', true),
 (5013201, 14, 'bio.dna.structure', true),
+(5013201, 15, 'bio.dna.structure', true),
+(5013201, 16, 'bio.dna.structure', true),
+(5013201, 17, 'bio.dna.structure', true),
+(5013201, 18, 'bio.dna.structure', true),
 (5013202, 1, 'bio.dna.replication', true),
 (5013202, 2, 'bio.dna.replication', true),
 (5013202, 3, 'bio.dna.replication', true),
@@ -2207,6 +2322,8 @@ select q.id, v.concept, v.prim from (values
 (5013203, 15, 'bio.dna.protein', true),
 (5013203, 16, 'bio.dna.protein', true),
 (5013203, 17, 'bio.dna.protein', true),
+(5013203, 18, 'bio.dna.protein', true),
+(5013203, 19, 'bio.dna.protein', true),
 (5013204, 1, 'bio.dna.mutation', true),
 (5013204, 2, 'bio.dna.mutation', true),
 (5013204, 3, 'bio.dna.mutation', true),
@@ -2222,7 +2339,9 @@ select q.id, v.concept, v.prim from (values
 (5013204, 12, 'bio.dna.mutation', true),
 (5013204, 13, 'bio.dna.mutation', true),
 (5013204, 14, 'bio.dna.mutation', true),
-(5013204, 15, 'bio.dna.mutation', true)
+(5013204, 15, 'bio.dna.mutation', true),
+(5013204, 16, 'bio.dna.mutation', true),
+(5013204, 17, 'bio.dna.mutation', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -2262,6 +2381,11 @@ select q.id, v.concept, v.prim from (values
 (5010401, 31, 'bio.protist.protozoa', true),
 (5010401, 32, 'bio.protist.protozoa', true),
 (5010401, 33, 'bio.protist.protozoa', true),
+(5010401, 34, 'bio.protist.protozoa', true),
+(5010401, 35, 'bio.protist.intro', true),
+(5010401, 36, 'bio.protist.protozoa', true),
+(5010401, 37, 'bio.protist.intro', true),
+(5010401, 38, 'bio.protist.intro', true),
 (5010402, 1, 'bio.protist.diseases', true),
 (5010402, 2, 'bio.protist.protozoa', true),
 (5010402, 3, 'bio.protist.diseases', true),
@@ -2285,7 +2409,9 @@ select q.id, v.concept, v.prim from (values
 (5010402, 21, 'bio.protist.diseases', true),
 (5010402, 22, 'bio.protist.diseases', true),
 (5010402, 23, 'bio.protist.diseases', true),
-(5010402, 24, 'bio.protist.diseases', true)
+(5010402, 24, 'bio.protist.diseases', true),
+(5010402, 25, 'bio.protist.diseases', true),
+(5010402, 26, 'bio.protist.diseases', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -2326,6 +2452,9 @@ select q.id, v.concept, v.prim from (values
 (5010501, 32, 'bio.algae.types', true),
 (5010501, 33, 'bio.fungi.structure', true),
 (5010501, 34, 'bio.algae.types', true),
+(5010501, 35, 'bio.algae.types', true),
+(5010501, 36, 'bio.algae.types', true),
+(5010501, 37, 'bio.algae.types', true),
 (5010502, 1, 'bio.fungi.structure', true),
 (5010502, 2, 'bio.fungi.structure', true),
 (5010502, 3, 'bio.fungi.structure', true),
@@ -2357,6 +2486,8 @@ select q.id, v.concept, v.prim from (values
 (5010502, 29, 'bio.fungi.reproduction', true),
 (5010502, 30, 'bio.fungi.reproduction', true),
 (5010502, 31, 'bio.fungi.reproduction', true),
+(5010502, 32, 'bio.fungi.structure', true),
+(5010502, 33, 'bio.fungi.reproduction', true),
 (5010503, 1, 'bio.fungi.importance', true),
 (5010503, 2, 'bio.fungi.importance', true),
 (5010503, 3, 'bio.fungi.importance', true),
@@ -2373,7 +2504,8 @@ select q.id, v.concept, v.prim from (values
 (5010503, 14, 'bio.fungi.importance', true),
 (5010503, 15, 'bio.fungi.importance', true),
 (5010503, 16, 'bio.fungi.importance', true),
-(5010503, 17, 'bio.fungi.importance', true)
+(5010503, 17, 'bio.fungi.importance', true),
+(5010503, 18, 'bio.fungi.importance', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -2408,6 +2540,9 @@ select q.id, v.concept, v.prim from (values
 (5010601, 26, 'bio.animal.development', true),
 (5010601, 27, 'bio.animal.development', true),
 (5010601, 28, 'bio.animal.development', true),
+(5010601, 29, 'bio.animal.development', true),
+(5010601, 30, 'bio.animal.development', true),
+(5010601, 31, 'bio.animal.development', true),
 (5010602, 1, 'bio.animal.body-plan', true),
 (5010602, 2, 'bio.animal.body-plan', true),
 (5010602, 3, 'bio.animal.body-plan', true),
@@ -2429,6 +2564,7 @@ select q.id, v.concept, v.prim from (values
 (5010602, 19, 'bio.animal.body-plan', true),
 (5010602, 20, 'bio.animal.body-plan', true),
 (5010602, 21, 'bio.animal.body-plan', true),
+(5010602, 22, 'bio.animal.body-plan', true),
 (5010603, 1, 'bio.animal.sponges', true),
 (5010603, 2, 'bio.animal.sponges', true),
 (5010603, 3, 'bio.animal.sponges', true),
@@ -2455,7 +2591,10 @@ select q.id, v.concept, v.prim from (values
 (5010603, 24, 'bio.animal.cnidarians', true),
 (5010603, 25, 'bio.animal.cnidarians', true),
 (5010603, 26, 'bio.animal.cnidarians', true),
-(5010603, 27, 'bio.animal.cnidarians', true)
+(5010603, 27, 'bio.animal.cnidarians', true),
+(5010603, 28, 'bio.animal.cnidarians', true),
+(5010603, 29, 'bio.animal.sponges', true),
+(5010603, 30, 'bio.animal.cnidarians', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -2502,6 +2641,12 @@ select q.id, v.concept, v.prim from (values
 (5010701, 38, 'bio.worms.flatworms', true),
 (5010701, 39, 'bio.worms.flatworms', true),
 (5010701, 40, 'bio.worms.flatworms', true),
+(5010701, 41, 'bio.worms.flatworms', true),
+(5010701, 42, 'bio.worms.roundworms', true),
+(5010701, 43, 'bio.worms.roundworms', true),
+(5010701, 44, 'bio.worms.flatworms', true),
+(5010701, 45, 'bio.worms.roundworms', true),
+(5010701, 46, 'bio.worms.roundworms', true),
 (5010702, 1, 'bio.worms.annelids', true),
 (5010702, 2, 'bio.worms.annelids', true),
 (5010702, 3, 'bio.worms.annelids', true),
@@ -2517,7 +2662,8 @@ select q.id, v.concept, v.prim from (values
 (5010702, 13, 'bio.worms.annelids', true),
 (5010702, 14, 'bio.worms.annelids', true),
 (5010702, 15, 'bio.worms.annelids', true),
-(5010702, 16, 'bio.worms.annelids', true)
+(5010702, 16, 'bio.worms.annelids', true),
+(5010702, 17, 'bio.worms.annelids', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -2547,6 +2693,9 @@ select q.id, v.concept, v.prim from (values
 (5010801, 21, 'bio.mollusks.mollusks', true),
 (5010801, 22, 'bio.mollusks.mollusks', true),
 (5010801, 23, 'bio.mollusks.mollusks', true),
+(5010801, 24, 'bio.mollusks.mollusks', true),
+(5010801, 25, 'bio.mollusks.mollusks', true),
+(5010801, 26, 'bio.mollusks.mollusks', true),
 (5010802, 1, 'bio.arthro.traits', true),
 (5010802, 2, 'bio.arthro.traits', true),
 (5010802, 3, 'bio.arthro.traits', true),
@@ -2587,7 +2736,12 @@ select q.id, v.concept, v.prim from (values
 (5010802, 38, 'bio.arthro.classes', true),
 (5010802, 39, 'bio.arthro.classes', true),
 (5010802, 40, 'bio.arthro.insects', true),
-(5010802, 41, 'bio.arthro.insects', true)
+(5010802, 41, 'bio.arthro.insects', true),
+(5010802, 42, 'bio.arthro.classes', true),
+(5010802, 43, 'bio.arthro.insects', true),
+(5010802, 44, 'bio.arthro.insects', true),
+(5010802, 45, 'bio.arthro.insects', true),
+(5010802, 46, 'bio.arthro.insects', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
@@ -2623,6 +2777,10 @@ select q.id, v.concept, v.prim from (values
 (5010901, 27, 'bio.echino.body', true),
 (5010901, 28, 'bio.echino.classes', true),
 (5010901, 29, 'bio.echino.body', true),
+(5010901, 30, 'bio.echino.body', true),
+(5010901, 31, 'bio.echino.body', true),
+(5010901, 32, 'bio.echino.body', true),
+(5010901, 33, 'bio.echino.body', true),
 (5010902, 1, 'bio.chordate.traits', true),
 (5010902, 2, 'bio.chordate.traits', true),
 (5010902, 3, 'bio.echino.body', true),
@@ -2637,7 +2795,8 @@ select q.id, v.concept, v.prim from (values
 (5010902, 12, 'bio.chordate.traits', true),
 (5010902, 13, 'bio.chordate.traits', true),
 (5010902, 14, 'bio.chordate.traits', true),
-(5010902, 15, 'bio.chordate.traits', true)
+(5010902, 15, 'bio.chordate.traits', true),
+(5010902, 16, 'bio.chordate.traits', true)
 ) as v(obj, num, concept, prim)
 join public.questions q on q.objective_id = v.obj and q.type = 'mcq' and q.number = v.num
 on conflict (question_id, concept_id) do update set is_primary = excluded.is_primary;
